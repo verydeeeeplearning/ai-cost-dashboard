@@ -1,0 +1,54 @@
+{
+  "utc": "2026-10-14T11:06:13.397852+00:00",
+  "userInstruction": "성능에 대한 부분은 포기하자",
+  "scope": "이번 UI/UX 개선 완료 범위",
+  "excluded": [
+    "성능 최적화",
+    "반복 부하·성능 벤치마크",
+    "p95 등 응답 속도 목표의 달성",
+    "메모리 사용량 목표의 달성"
+  ],
+  "retained": [
+    "UI 동작",
+    "비용·계산값의 의미",
+    "저장·조회",
+    "권한·CAS·중복 쓰기 회귀",
+    "80GB 저장 상한과 최소 여유16GiB",
+    "기존 실패와 실제 실행 결과 기록"
+  ],
+  "performanceHistoricalResultsPreserved": true,
+  "performanceFailuresConvertedToPass": false,
+  "acceptanceIdsAndOriginalConditionsUnchanged": true,
+  "beforeFiles": [
+    {
+      "path": "docs/plans/PLAN_uiux-diagnostic-improvements.md",
+      "beforeFile": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/perf-scope-be850882-f020-4b8d-9a83-a98fb064909a/0.before",
+      "sha256": "65d62db28b6f82561bda1524f293489aa9751d6493e688139fe69b0daf1f5801"
+    },
+    {
+      "path": "docs/plans/uiux-diagnostic-improvements/01-scope-and-decisions.md",
+      "beforeFile": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/perf-scope-be850882-f020-4b8d-9a83-a98fb064909a/1.before",
+      "sha256": "24c82657a67146fa0932d5b2996fcadd0f71125d4a9d63a76cff39d158913a4f"
+    },
+    {
+      "path": "docs/plans/uiux-diagnostic-improvements/05-verification-and-acceptance.md",
+      "beforeFile": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/perf-scope-be850882-f020-4b8d-9a83-a98fb064909a/2.before",
+      "sha256": "b2b6008138cf42a99894c986568256a2756aa84431a9b6f75ae4b8bc9c266729"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/CURRENT-QA.md",
+      "beforeFile": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/perf-scope-be850882-f020-4b8d-9a83-a98fb064909a/3.before",
+      "sha256": "4594ed804fab26994b20fd76a3ba1f0cf3fbc8c7d4cc8324f012a1221fef2302"
+    },
+    {
+      "path": "HANDOFF.md",
+      "beforeFile": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/perf-scope-be850882-f020-4b8d-9a83-a98fb064909a/4.before",
+      "sha256": "c2974351dd019838114b5c9ebd19f0cd3dca01cfc723506fb0ad74359010a7f1"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/FINAL-REPORT.md",
+      "beforeFile": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/perf-scope-be850882-f020-4b8d-9a83-a98fb064909a/5.before",
+      "sha256": "a525935bb48cba1cff79c10827d8d72e6fe0d8b143a65d5d535bd96b362229f3"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/domain/enterprise/supply-chain-contract-cash.test.ts (8 tests | 1 failed) 80ms
+   ❯ 공급 약정·잔여 의무·추가 현금 투영 (8)
+     × 미확인 배부·만료한 비교 구간은 현금0과 배부unknown을 구분합니다 8ms
+ ❯ |node| test/unit/application/enterprise/registered-workload-result.test.ts (8 tests | 1 failed) 39ms
+   ❯ 등록 업무 결과의 동등성 (8)
+     × 요구보다 많은 시도와 시도 내역 없는 집계를 더 좁은 한도의 직접 결과로 재사용하지 않습니다 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/application/enterprise/registered-workload-result.test.ts > 등록 업무 결과의 동등성 > 요구보다 많은 시도와 시도 내역 없는 집계를 더 좁은 한도의 직접 결과로 재사용하지 않습니다
+AssertionError: expected 'direct' not to be 'direct' // Object.is equality
+ ❯ test/unit/application/enterprise/registered-workload-result.test.ts:151:40
+    149|       const result = await resolveRegisteredWorkloadResult(hasher, { .…
+    150|         resolved: { ...value.resolved, dataset } })
+    151|       expect(result.applicability).not.toBe('direct')
+       |                                        ^
+    152|       expect(result.quality.status).toBe('unknown')
+    153|       expect(result.counts).toMatchObject({ evaluated: '1', jointPasse…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/supply-chain-contract-cash.test.ts > 공급 약정·잔여 의무·추가 현금 투영 > 미확인 배부·만료한 비교 구간은 현금0과 배부unknown을 구분합니다
+AssertionError: expected { status: 'unknown', …(3) } to deeply equal { status: 'calculated', …(1) }
+
+- Expected
++ Received
+
+  {
+-   "status": "calculated",
+-   "value": Money {
++   "knownPartial": Money {
+      "amount": "0",
+      "currency": "KRW",
+    },
++   "missingFields": [
++     "paymentTiming",
++   ],
++   "reasonCode": "PAYMENT_TIMING_UNCONFIRMED",
++   "status": "unknown",
+  }
+
+ ❯ test/unit/domain/enterprise/supply-chain-contract-cash.test.ts:188:43
+    186|       allocatedPeriodCost: { keep: cost('30'), change: unknownCost('AL…
+    187|     expect(result.allocatedPeriodCostChange?.status).toBe('unknown')
+    188|     expect(result.futureCash.cashSavings).toEqual(cost('0'))
+       |                                           ^
+    189|     expect(result.paymentSubsets.transition).toEqual(cost('0'))
+    190|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 4 passed (6)
+      Tests  2 failed | 31 passed (33)
+   Start at  04:41:52
+   Duration  3.44s (transform 58%, import 29%, tests 12%, worker 1%)
+

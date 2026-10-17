@@ -2,6 +2,10 @@ import type { EnterpriseScope } from '@/domain/enterprise/context'
 import type { DecisionAnalysisJobView } from '@/application/enterprise/dtos/decision-analysis-jobs'
 import type { DecisionAnalysisStatus } from '@/application/enterprise/dtos/decision-analysis-status'
 import type { DecisionLaborOptions } from '@/application/enterprise/dtos/decision-labor-options'
+import type {
+  DecisionAxisSelection,
+  DecisionSensitivityAxesView,
+} from '@/application/enterprise/dtos/decision-sensitivity-axes'
 import type { FixDecisionAnalysisModelInput } from '@/domain/enterprise/decision-analysis-model'
 import type { EnqueueDecisionAnalysisJobInput } from '@/application/enterprise/ports/decision-analysis-executor'
 import { PlatformApiClient } from './platform-api-client'
@@ -13,6 +17,43 @@ import {
 
 export class DecisionAnalysisApiClient {
   constructor(private readonly api: PlatformApiClient) {}
+  sensitivityAxes(
+    input: Omit<DecisionAxisSelection, 'caseRevisionId' | 'modelSourceManifestHash'>,
+    signal?: AbortSignal,
+  ): Promise<DecisionSensitivityAxesView> {
+    const query = new URLSearchParams({
+      dataMode: input.dataMode,
+      evaluationRunId: id(input.evaluationRunId),
+      evaluationFingerprint: input.evaluationFingerprint,
+    })
+    return this.api.request(
+      `${enterprisePath(input, 'decision-cases')}/${id(input.caseId)}/sensitivity-axes?${query}`,
+      cancellation(signal),
+    )
+  }
+  prepareSensitivityAxes(
+    input: DecisionAxisSelection,
+    key: string,
+    signal?: AbortSignal,
+  ): Promise<DecisionSensitivityAxesView> {
+    if (input.dataMode !== 'demo')
+      throw new TypeError('합성 시연에서만 회사 변화 가정을 준비할 수 있습니다.')
+    return this.api.request(
+      `${enterprisePath(input, 'decision-cases')}/${id(input.caseId)}/sensitivity-axes`,
+      {
+        method: 'POST',
+        idempotencyKey: key,
+        ...cancellation(signal),
+        body: {
+          dataMode: input.dataMode,
+          evaluationRunId: id(input.evaluationRunId),
+          evaluationFingerprint: input.evaluationFingerprint,
+          caseRevisionId: id(input.caseRevisionId),
+          modelSourceManifestHash: input.modelSourceManifestHash,
+        },
+      },
+    )
+  }
   laborOptions(
     scope: EnterpriseScope,
     caseId: string,
@@ -26,6 +67,25 @@ export class DecisionAnalysisApiClient {
     return this.api.request(
       `${enterprisePath(scope, 'decision-cases')}/${id(caseId)}/analysis-models?${query}`,
       cancellation(signal),
+    )
+  }
+  prepareLaborRoles(
+    input: EnterpriseScope & {
+      caseId: string
+      evaluationRunId: string
+      evaluationFingerprint: string
+    },
+    key: string,
+    signal?: AbortSignal,
+  ): Promise<{ prepared: readonly unknown[]; unavailable: number; syntheticDependency: true }> {
+    return this.api.request(
+      `${enterprisePath(input, 'decision-cases')}/${id(input.caseId)}/evaluations/${id(input.evaluationRunId)}/labor-role-bindings/from-profile`,
+      {
+        method: 'POST',
+        body: { dataMode: input.dataMode, evaluationFingerprint: input.evaluationFingerprint },
+        idempotencyKey: key,
+        ...cancellation(signal),
+      },
     )
   }
   fixModel(

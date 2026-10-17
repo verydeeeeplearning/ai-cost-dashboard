@@ -14,11 +14,16 @@ export type DecisionReviewViewApiDependencies = Omit<
   readonly unitOfWork: EnterpriseObservationUnitOfWork
   readonly requestNow?: () => Date
 }
-const querySchema = z.strictObject({
+const legacyQuerySchema = z.strictObject({
   dataMode: z.enum(['demo', 'customer']),
   evaluationRunId: enterpriseUuidSchema,
   fingerprint: z.string().regex(/^[a-f0-9]{64}$/),
+  paymentClassificationId: enterpriseUuidSchema.optional(),
 })
+const querySchema = z.union([
+  legacyQuerySchema,
+  legacyQuerySchema.extend({ contractVersion: z.literal('token-supply-chain/1') }),
+])
 export function createDecisionReviewViewRoute(deps: DecisionReviewViewApiDependencies) {
   const service = new ReadDecisionReview(deps)
   return defineRoute(
@@ -35,7 +40,7 @@ export function createDecisionReviewViewRoute(deps: DecisionReviewViewApiDepende
         const caseId = enterpriseUuidSchema.safeParse(c.params.caseId)
         if (!query.success || !organizationId.success || !caseId.success)
           throw new PlatformError('MALFORMED_REQUEST')
-        const { dataMode, evaluationRunId, fingerprint } = query.data
+        const { dataMode, ...input } = query.data
         return {
           status: 200,
           headers: { 'Cache-Control': 'private, no-store' },
@@ -48,8 +53,8 @@ export function createDecisionReviewViewRoute(deps: DecisionReviewViewApiDepende
             {
               scope: { organizationId: organizationId.data.toLowerCase(), dataMode },
               caseId: caseId.data.toLowerCase(),
-              evaluationRunId: evaluationRunId.toLowerCase(),
-              fingerprint,
+              ...input,
+              evaluationRunId: input.evaluationRunId.toLowerCase(),
             },
           ),
         }

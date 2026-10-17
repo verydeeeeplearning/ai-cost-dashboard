@@ -4,6 +4,7 @@ import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import type { DecisionCostGraphsDto } from '@/application/enterprise/decision-cost-graphs'
 import type { evaluateDecisionSensitivity } from '@/application/enterprise/use-cases/evaluate-decision-sensitivity'
 import type { EnterpriseCostValueDto } from '@/application/enterprise/dtos/context'
+import type { DecisionMultiAxisSensitivityDocument } from '@/application/enterprise/dtos/decision-sensitivity-axes'
 import { decisionCostChartBars } from '@/application/enterprise/mappers/decision-comparison-graphs'
 import {
   analysisCostValue as costOf,
@@ -17,7 +18,8 @@ import chart from '@/presentation/components/period-cost-chart.module.css'
 import workspace from './decision-workspace.module.css'
 import styles from './decision-analysis-graphs.module.css'
 
-type SensitivityDocument = Awaited<ReturnType<typeof evaluateDecisionSensitivity>>
+type SensitivityDocument =
+  Awaited<ReturnType<typeof evaluateDecisionSensitivity>> | DecisionMultiAxisSensitivityDocument
 type AnalysisKind = 'cost_graphs' | 'sensitivity'
 export interface DecisionAnalysisGraphsProps {
   readonly display?: 'all' | 'trend_only'
@@ -113,6 +115,10 @@ function Figure({
           ))}
         </span>
       </figcaption>
+      <p>
+        점이 가깝거나 겹쳐 원하는 근거를 누르기 어려우면 표로 보기를 선택하세요. 대안과 조건을
+        확인한 뒤 해당 행의 근거 보기로 정확한 자료를 엽니다.
+      </p>
       {children(table)}
     </figure>
   )
@@ -217,14 +223,22 @@ function AnalysisTarget({
           <div className={styles.actions}>
             <ScreenAction
               unavailable={busy || !startAvailable.cost_graphs}
-              unavailableReason="이 안건에 사용할 고정 비용 자료가 없거나 분석이 진행 중입니다."
+              unavailableReason={
+                busy
+                  ? '고정 자료의 분석이 진행 중입니다.'
+                  : '이 안건에 사용할 고정 비용 자료가 없습니다.'
+              }
               onClick={() => onStart('cost_graphs')}
             >
               비용 추이·변화 분석
             </ScreenAction>
             <ScreenAction
               unavailable={busy || !startAvailable.sensitivity}
-              unavailableReason="이 안건의 수요별 비용 모델이 연결되지 않았거나 분석이 진행 중입니다."
+              unavailableReason={
+                busy
+                  ? '고정 자료의 분석이 진행 중입니다.'
+                  : '이 안건의 수요별 비용 모델이 연결되지 않았습니다.'
+              }
               onClick={() => onStart('sensitivity')}
             >
               수요 전환 조건 분석
@@ -447,6 +461,11 @@ function WaterfallGraph({
   readonly onDetails: (value: Detail) => void
 }) {
   const descriptionId = useId()
+  const conditionalModel = document.inputManifest.waterfall.groups.some(
+    (group) => group.key === 'fixed-model-api',
+  )
+  const modelExplanation =
+    '고정 모델과 공개 단가에 처리량·모델 구성·재시도를 차례로 대입한 조건부 계산입니다. 관측된 실제 원인을 뜻하지 않습니다. 시작·종료 비용은 원래 TCA를 유지하며, 캐시와 설명하지 못한 차이는 미설명 차이에 남깁니다.'
   const value = document.result.waterfall,
     model = decisionWaterfallChart(document)
   const rows: WaterfallRow[] = model.rows.map((row) => ({
@@ -475,6 +494,7 @@ function WaterfallGraph({
           <Amount cost={row.cost} />
           {row.note && <p>{row.note}</p>}
           <p>고정 순서에 따른 비용 차이 설명이며 검증된 인과 효과가 아닙니다.</p>
+          {conditionalModel && <p>{modelExplanation}</p>}
           <p>적용 순서: 처리량 → 모델 구성 → 재시도 → 캐시</p>
           <Pins pins={row.pins} />
         </>
@@ -490,6 +510,7 @@ function WaterfallGraph({
           고정 순서로 설명한 변화이며 검증된 인과 효과가 아닙니다. 확인하지 못한 변화는 미설명
           차이로 남습니다.
         </p>
+        {conditionalModel && <p role="note">{modelExplanation}</p>}
         {!value.comparisonAvailable && (
           <p>
             전체 총액이 확인되지 않아 미설명 차이를 계산할 수 없습니다. 알려진 부분을 전체 누적
@@ -510,7 +531,12 @@ function WaterfallGraph({
                       <Amount cost={r.cost} />
                     </td>
                     <td>
-                      {r.note ?? (r.key === 'residual' ? '귀속하지 않은 차이' : '고정 비용 범위')}
+                      {r.note ??
+                        (r.key === 'residual'
+                          ? '귀속하지 않은 차이'
+                          : conditionalModel && !['opening', 'closing'].includes(r.key)
+                            ? '고정 모델의 조건부 대입'
+                            : '고정 비용 범위')}
                     </td>
                     <td>
                       <ScreenAction onClick={() => details(r)}>근거 보기</ScreenAction>
@@ -568,22 +594,31 @@ function SensitivityGraph({
   readonly onDetails: (value: Detail) => void
 }) {
   const descriptionId = useId()
+  const multiAxis =
+    document.format === 'ai-cost-dashboard/decision-multi-axis-sensitivity' ? document : null
+  const axisLabel = multiAxis?.result.axisLabel ?? '수요'
+  const axisUnit =
+    multiAxis?.result.axisUnit ?? document.inputManifest.sourceManifest.model.axisUnit
+  const discrete = multiAxis?.inputManifest.axis.axis === 'assumption_scenarios'
+  const pointLabel = (value: string) =>
+    discrete
+      ? (multiAxis.result.scenarios.find((s) => s.pointValue === value)?.label ?? '시나리오 미확인')
+      : formatScreenAmount(value)
   const { points, pairs } = document.result,
     currency = document.inputManifest.policy.currency,
-    axisUnit = document.inputManifest.sourceManifest.model.axisUnit,
     plot = decisionSensitivityPlot(document)
   const details = (index: number, alternativeId: string) => {
     const point = points[index]!,
       alternative = point.alternatives.find((a) => a.id === alternativeId)!
     onDetails({
-      title: `${alternativeName(alternativeId)} · 수요 ${formatScreenAmount(point.value)} 근거`,
+      title: `${alternativeName(alternativeId)} · ${axisLabel} ${pointLabel(point.value)} 근거`,
       document,
       pointHash: point.inputManifestHash,
       body: (
         <>
           <Amount cost={alternative.cost} />
           <p>
-            수요 원값: {point.value} · {axisUnit}
+            {axisLabel} 원값: {discrete ? pointLabel(point.value) : point.value} · {axisUnit}
           </p>
           <p>
             {point.kind === 'boundary_limit'
@@ -597,7 +632,18 @@ function SensitivityGraph({
             <p>정책: {point.inputManifest.policy.id}</p>
             <p>정책 지문: {point.inputManifest.policy.contentHash}</p>
             <p>원천 입력 지문: {point.inputManifest.fixedInputManifestHash}</p>
-            <p>환율 원값: {point.inputManifest.values.fx}</p>
+            {point.inputManifest.format === 'decision-multi-axis-point/1' ? (
+              <>
+                <p>수요 원값: {point.inputManifest.values.demand}</p>
+                <p>임금 배율 원값: {point.inputManifest.values.wageMultiplier}</p>
+                <p>USD 환율 원값: {point.inputManifest.values.usdFxRate ?? '변경 가정 없음'}</p>
+                <p>
+                  GPU 활용률 원값: {point.inputManifest.values.gpuUtilization ?? '변경 가정 없음'}
+                </p>
+              </>
+            ) : (
+              <p>환율 원값: {point.inputManifest.values.fx}</p>
+            )}
           </details>
         </>
       ),
@@ -606,11 +652,17 @@ function SensitivityGraph({
   const alternativeIds = document.inputManifest.policy.alternativeIds
   return (
     <section>
-      <ScreenPanel title="수요별 전환 조건">
+      <ScreenPanel title={`${axisLabel}별 전환 조건`}>
         <p>
           직접비의 조건부 비교입니다. 전체 TCA·품질 통과·구매 추천을 확정하지 않습니다. 구간
           경계에서 선을 연결하지 않습니다.
         </p>
+        {multiAxis && (
+          <p>
+            회사에서 고정한 시나리오 범위입니다. 확률이나 신뢰구간이 아닙니다.
+            {discrete && ' 허용된 가정 조합만 비교하며 조합 사이의 값을 추정하지 않습니다.'}
+          </p>
+        )}
         <ul className={chart.legend}>
           {alternativeIds.map((id, i) => (
             <li key={id}>
@@ -623,17 +675,17 @@ function SensitivityGraph({
             </li>
           ))}
         </ul>
-        <Figure label="수요별 전환 조건">
+        <Figure label={`${axisLabel}별 전환 조건`}>
           {(table) =>
             table ? (
               <ScreenTable
-                label="수요별 고정 비용 표"
-                headings={['수요', '대안', '고정 비용', '적용 범위', '근거']}
+                label={`${axisLabel}별 고정 비용 표`}
+                headings={[axisLabel, '대안', '고정 비용', '적용 범위', '근거']}
               >
                 {points.map((p, index) =>
                   p.alternatives.map((a) => (
                     <tr key={`${index}:${a.id}`}>
-                      <th scope="row">{formatScreenAmount(p.value)}</th>
+                      <th scope="row">{pointLabel(p.value)}</th>
                       <td>{alternativeName(a.id)}</td>
                       <td>
                         <Amount cost={a.cost} />
@@ -659,29 +711,30 @@ function SensitivityGraph({
                 className={styles.plotScroll}
                 tabIndex={0}
                 role="region"
-                aria-label="수요별 고정 비용 곡선 가로 스크롤"
+                aria-label={`${axisLabel}별 고정 비용 곡선 가로 스크롤`}
               >
                 <svg
                   className={`${chart.svg} ${styles.curve}`}
                   viewBox="0 0 700 300"
                   role="group"
-                  aria-label="수요별 고정 비용 곡선"
+                  aria-label={`${axisLabel}별 고정 비용 곡선`}
                 >
                   <line x1="60" x2="640" y1={plot.zeroY} y2={plot.zeroY} className={chart.grid} />
                   <text x="10" y={plot.zeroY - 6}>
                     0 {currency}
                   </text>
-                  {plot.curves.map((curve) => (
-                    <polyline
-                      key={curve.key}
-                      data-segment={curve.segmentId}
-                      data-alternative={curve.alternativeId}
-                      points={curve.coordinates}
-                      fill="none"
-                      stroke={`var(--series-${(curve.seriesIndex % 5) + 1})`}
-                      strokeWidth="2"
-                    />
-                  ))}
+                  {!discrete &&
+                    plot.curves.map((curve) => (
+                      <polyline
+                        key={curve.key}
+                        data-segment={curve.segmentId}
+                        data-alternative={curve.alternativeId}
+                        points={curve.coordinates}
+                        fill="none"
+                        stroke={`var(--series-${(curve.seriesIndex % 5) + 1})`}
+                        strokeWidth="2"
+                      />
+                    ))}
                   {plot.dots.map((dot) => (
                     <g
                       key={`${dot.pointIndex}:${dot.alternativeId}`}
@@ -690,7 +743,7 @@ function SensitivityGraph({
                       data-value={dot.value}
                       role="button"
                       tabIndex={0}
-                      aria-label={`${alternativeName(dot.alternativeId)} 수요 ${formatScreenAmount(dot.value)} 비용 근거`}
+                      aria-label={`${alternativeName(dot.alternativeId)} ${axisLabel} ${pointLabel(dot.value)} 비용 근거`}
                       aria-describedby={`${descriptionId}-${dot.pointIndex}-${dot.alternativeIndex}`}
                       onClick={() => details(dot.pointIndex, dot.alternativeId)}
                       onKeyDown={(event) => {
@@ -723,10 +776,10 @@ function SensitivityGraph({
                     </g>
                   ))}
                   <text x="60" y="282">
-                    {formatScreenAmount(plot.minDemand)}
+                    {pointLabel(plot.minDemand)}
                   </text>
                   <text x="640" y="282" textAnchor="end">
-                    {formatScreenAmount(plot.maxDemand)}
+                    {pointLabel(plot.maxDemand)}
                   </text>
                 </svg>
               </div>
@@ -734,8 +787,8 @@ function SensitivityGraph({
           }
         </Figure>
         <p>
-          가로축은 월 수요, 세로축은 {currency}입니다. 빈 원은 경계 한계값입니다. 미확인 금액은
-          0점으로 그리지 않습니다.
+          가로축은 {multiAxis ? `${axisLabel} (${axisUnit})` : '월 수요'}, 세로축은 {currency}
+          입니다. 빈 원은 경계 한계값입니다. 미확인 금액은 0점으로 그리지 않습니다.
         </p>
         <ul className={styles.events}>
           {pairs.map((pair) => (

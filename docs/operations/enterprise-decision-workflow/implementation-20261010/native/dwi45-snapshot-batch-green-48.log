@@ -1,0 +1,31 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/application/tca/decision-fact-access.test.ts (19 tests | 1 failed) 30ms
+   ❯ 고정 입력 snapshot과 참조의 명시적 단일 조회 (1)
+     × batch 포트가 있으면 이중 재현 없이 참조를 받고 다음 호출은 다시 조회합니다 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/application/tca/decision-fact-access.test.ts > 고정 입력 snapshot과 참조의 명시적 단일 조회 > batch 포트가 있으면 이중 재현 없이 참조를 받고 다음 호출은 다시 조회합니다
+PlatformError: FORBIDDEN
+ ❯ accessError src/application/enterprise/access.ts:88:12
+     86|     )
+     87|   ) {
+     88|     return new PlatformError('FORBIDDEN')
+       |            ^
+     89|   }
+     90|   return null
+ ❯ requireEnterpriseAccess src/application/enterprise/access.ts:104:17
+ ❯ Object.requireReadAccess test/unit/application/tca/decision-fact-access.test.ts:67:7
+ ❯ requireTcaEvidenceAccess src/application/tca/evidence-access.ts:46:28
+ ❯ test/unit/application/tca/decision-fact-access.test.ts:417:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 22 passed (23)
+   Start at  07:07:33
+   Duration  7.36s (transform 74%, import 25%, tests 1%)
+

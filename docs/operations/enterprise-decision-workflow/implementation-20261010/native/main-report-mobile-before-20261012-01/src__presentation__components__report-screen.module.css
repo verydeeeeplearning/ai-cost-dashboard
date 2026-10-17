@@ -1,0 +1,183 @@
+/*
+ * 보고서 화면이다. 보고서는 A4 용지 폭으로 두고, 넓은 화면에서는 다른 화면과 같이 본문 왼쪽 여백에 맞춘 뒤 보고서
+ * 오른쪽에 작업 영역을 고정한다.
+ * 작업 영역과 보고서를 나란히 둘 폭이 없으면 작업 영역을 보고서 위에 둔다.
+ */
+.screen {
+  container: report-screen / inline-size;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 210mm);
+  justify-content: center;
+  gap: 16px;
+}
+
+.document {
+  min-width: 0;
+}
+
+.actions {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  min-width: 0;
+  padding: var(--card-padding);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--card-radius);
+  box-shadow: var(--shadow-1);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.primary,
+.secondary {
+  font: inherit;
+  font-size: var(--text-md);
+  padding: 6px 16px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.primary {
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.secondary {
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+/* 다른 문서로 이동하는 링크도 버튼과 같은 모양으로 표시한다. */
+a.secondary {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .secondary:hover {
+    background: var(--surface-2);
+  }
+}
+
+.secondary[aria-disabled='true'] {
+  cursor: progress;
+  color: var(--muted);
+  background: var(--surface-2);
+}
+
+.status {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+
+.hints {
+  margin: 0;
+  padding-left: 16px;
+  display: grid;
+  gap: 4px;
+  font-size: var(--text-sm);
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.contents {
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+/* 작업 영역을 보고서 위에 둘 때는 목차를 줄 바꿈하는 가로 목록으로 표시해 보고서를 아래로 밀지 않는다. */
+.contents ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  font-size: var(--text-md);
+}
+
+.contents a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  color: var(--ink-2);
+  text-decoration: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .contents a:hover {
+    color: var(--accent-ink);
+    text-decoration: underline;
+  }
+}
+
+/* 보고서(210mm)와 작업 영역(288px)을 나란히 둘 폭이 있으면 작업 영역을 보고서 오른쪽의 문맥 막대 아래에 고정한다. */
+@container report-screen (min-width: 1110px) {
+  .layout {
+    grid-template-columns: minmax(0, 210mm) 288px;
+    grid-template-areas: 'document actions';
+    justify-content: start;
+    align-items: start;
+    gap: 24px;
+  }
+
+  .document {
+    grid-area: document;
+  }
+
+  /* 작업 영역이 화면보다 길면 높이를 화면 높이로 제한하고 영역 안에서 스크롤해, 목차의 마지막 항목까지 볼 수 있게 한다. */
+  .actions {
+    grid-area: actions;
+    position: sticky;
+    top: calc(var(--bar-offset) + 16px);
+    max-height: calc(100vh - var(--bar-offset) - 32px);
+    overflow-y: auto;
+  }
+
+  .contents ol {
+    display: grid;
+    gap: 2px;
+    padding-left: 20px;
+    list-style: decimal;
+  }
+}
+
+@media print {
+  .layout {
+    display: block;
+  }
+
+  .actions {
+    display: none;
+  }
+}
+
+/* 휴대폰 너비에서는 손가락으로 누르는 링크의 높이를 44px 이상으로 둔다. */
+@media (max-width: 720px) {
+  a.secondary,
+  .contents a {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}

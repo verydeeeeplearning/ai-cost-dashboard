@@ -23,6 +23,8 @@ const CATALOG_TABLES = [
 
 function sourceFiles(directory: string): string[] {
   return readdirSync(directory).flatMap((name) => {
+    // 디자인 도구의 작업 사본(.design-autopilot 등)은 앱 코드가 아니므로 검사하지 않는다.
+    if (name.startsWith('.')) return []
     const path = join(directory, name)
     if (statSync(path).isDirectory()) return sourceFiles(path)
     return /\.(ts|tsx)$/.test(name) ? [path] : []
@@ -30,6 +32,15 @@ function sourceFiles(directory: string): string[] {
 }
 
 describe('가격 발행 자료의 삭제 경로', () => {
+  it('앱 코드는 검사하고 디자인 도구의 작업 사본 같은 점(.) 폴더는 검사하지 않는다', () => {
+    // Act
+    const files = sourceFiles('src')
+
+    // Assert
+    expect(files.some((path) => /[\\/]infrastructure[\\/]db[\\/]/.test(path))).toBe(true)
+    expect(files.filter((path) => /[\\/]\.[^\\/]/.test(path))).toEqual([])
+  })
+
   it('애플리케이션 코드에 발행·수집 테이블을 삭제하거나 비우는 SQL이 없다', () => {
     // Arrange
     const pattern = new RegExp(

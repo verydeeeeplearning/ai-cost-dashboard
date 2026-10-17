@@ -10,14 +10,22 @@ import type {
   StoredDecisionWorkflowEvaluation,
 } from '../ports/enterprise-evaluation-repository'
 import type { DecisionWorkspaceDto } from './decision-workspace'
+import type { StoredSupplyChainEvaluation } from './supply-chain-evaluation'
+import type { SupplyChainComparisonDto } from './supply-chain-comparison'
 import type { CostLedgerRevision } from '@/domain/tca/cost-ledger'
 import type { TcaPlanResult } from '@/application/tca/documents'
+import type {
+  PaymentClassificationSelection,
+  PaymentClassificationSummary,
+} from './payment-classification'
 
 export interface ReadDecisionReviewInput {
   readonly scope: EnterpriseScope
   readonly caseId: string
   readonly evaluationRunId: string
   readonly fingerprint: string
+  readonly paymentClassificationId?: string
+  readonly contractVersion?: 'token-supply-chain/1'
 }
 export interface DecisionReviewAction {
   readonly allowed: boolean
@@ -27,7 +35,10 @@ export interface DecisionReviewView extends EnterpriseScope {
   readonly workspace: DecisionWorkspaceDto | null
   readonly caseId: string
   readonly caseRevision: DecisionCaseRevision
-  readonly evaluation: StoredDecisionEvaluation | StoredDecisionWorkflowEvaluation
+  readonly evaluation:
+    StoredDecisionEvaluation | StoredDecisionWorkflowEvaluation | StoredSupplyChainEvaluation
+  readonly contractVersion?: 'token-supply-chain/1'
+  readonly supplyChain?: SupplyChainComparisonDto
   readonly alternatives: readonly DecisionPortfolioJson<AlternativeRevision>[]
   readonly currentDecision: DecisionRecord | null
   readonly currentDecisionMatchesEvaluation: boolean
@@ -35,8 +46,10 @@ export interface DecisionReviewView extends EnterpriseScope {
   readonly relatedInvestments: readonly DecisionPortfolioView[]
   readonly g06: {
     readonly basis: 'fixed_contract_payment_events'
-    readonly initialExpenditure: { readonly status: 'unknown'; readonly reasonCode: string }
-    readonly capitalExpenditure: { readonly status: 'unknown'; readonly reasonCode: string }
+    readonly sourceLedgerReason?: 'TCA_SOURCE_UNCONFIRMED'
+    readonly initialExpenditure: PaymentClassificationSummary['initialExpenditure']
+    readonly capitalExpenditure: PaymentClassificationSummary['capitalExpenditure']
+    readonly paymentClassifications: PaymentClassificationSelection
     readonly sourceLedgers: readonly {
       readonly alternativeRevisionId: string
       readonly evaluationRunId: string
@@ -48,6 +61,7 @@ export interface DecisionReviewView extends EnterpriseScope {
       readonly contracts: readonly DecisionPortfolioJson<CommercialContractRevision>[]
       readonly timeline: ContractTransitionPreviewResult | null
       readonly reasonCode: string | null
+      readonly paymentClassification: PaymentClassificationSummary
     }[]
   }
   readonly actions: {

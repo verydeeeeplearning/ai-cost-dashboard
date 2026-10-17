@@ -1,3 +1,4 @@
+import type { DecisionLaborPhase } from './decision-labor-phase'
 import type { EnterprisePeriod } from './context'
 import type { LaborCostReference } from './labor-cost-reference'
 
@@ -13,6 +14,7 @@ export interface DecisionAnalysisLaborSelection {
   readonly population: LaborCostReference['population']
   readonly timeBasis: 'worked'
   readonly reason: string
+  readonly phases?: readonly DecisionLaborPhase[]
 }
 export interface DecisionAnalysisLaborSource {
   readonly revisionId: string

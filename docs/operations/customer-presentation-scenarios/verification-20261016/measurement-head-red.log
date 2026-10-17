@@ -1,0 +1,29 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/observation-cross-workflows.test.ts (17 tests | 1 failed | 16 skipped) 39974ms
+   ❯ E06 실제 E02·관측 UoW·등록 감사 HTTP 교차검증 (17)
+     × measurement 확정·재방문·정정·동일키 반복과 stale CAS를 실제 감사와 대사한다 39971ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/observation-cross-workflows.test.ts > E06 실제 E02·관측 UoW·등록 감사 HTTP 교차검증 > measurement 확정·재방문·정정·동일키 반복과 stale CAS를 실제 감사와 대사한다
+TypeError: handler is not a function
+ ❯ callRoute test/support/http.ts:19:26
+     17|   params: Readonly<Record<string, string | string[]>> = {},
+     18| ): Promise<RouteResponse> {
+     19|   const response = await handler(request, { params: Promise.resolve(pa…
+       |                          ^
+     20|   const text = await response.text()
+     21|   return {
+ ❯ http test/integration/http/enterprise/observation-cross-workflows.test.ts:50:6
+ ❯ test/integration/http/enterprise/observation-cross-workflows.test.ts:173:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 16 skipped (17)
+   Start at  18:22:24
+   Duration  56.07s (tests 72%, transform 22%, import 6%)
+

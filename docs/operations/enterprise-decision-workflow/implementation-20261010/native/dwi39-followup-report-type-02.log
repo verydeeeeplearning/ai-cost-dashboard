@@ -1,0 +1,11 @@
+
+> ai-cost-dashboard@0.1.0 typecheck C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> tsc --noEmit
+
+test/unit/application/enterprise/decision-followup-comparison.test.ts(157,56): error TS2345: Argument of type '(_c: any, _s: any, _d: any, purpose: any) => Promise<void>' is not assignable to parameter of type '(context: RequestContext, document: DecisionFollowupComparisonDocument, purpose: "read" | "process" | "internal_report") => Promise<...>'.
+  Target signature provides too few arguments. Expected 4 or more, but got 3.
+test/unit/application/enterprise/decision-followup-comparison.test.ts(157,63): error TS7006: Parameter '_c' implicitly has an 'any' type.
+test/unit/application/enterprise/decision-followup-comparison.test.ts(157,66): error TS7006: Parameter '_s' implicitly has an 'any' type.
+test/unit/application/enterprise/decision-followup-comparison.test.ts(157,69): error TS7006: Parameter '_d' implicitly has an 'any' type.
+test/unit/application/enterprise/decision-followup-comparison.test.ts(157,72): error TS7006: Parameter 'purpose' implicitly has an 'any' type.
+ ELIFECYCLE  Command failed with exit code 2.

@@ -1,0 +1,93 @@
+
+Running 3 tests using 1 worker
+
+(node:302908) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 [chromium] › test\e2e\api-candidate.spec.ts:46:5 › 미분류 최신 모델의 수집 가격은 목록과 비교에 표시하고 적용일·계산 가격을 추정하지 않는다 (10.4s)
+(node:320636) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  2 [chromium] › test\e2e\api-candidate.spec.ts:148:5 › 개별 공급 가격·기준 변경 취소·고정 성능 채택이 보고서와 결과 2에 일치한다 (35.1s)
+(node:311012) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  3 [chromium] › test\e2e\api-candidate.spec.ts:201:5 › 부분 초안에 개별 API를 먼저 적용하고 최초 기준을 확인한 뒤 같은 가격으로 전체 계산한다 (31.6s)
+
+
+  1) [chromium] › test\e2e\api-candidate.spec.ts:46:5 › 미분류 최신 모델의 수집 가격은 목록과 비교에 표시하고 적용일·계산 가격을 추정하지 않는다 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByRole('table', { name: '모델 목록' }).getByRole('row').filter({ hasText: 'Browser Alpha' })
+    Expected substring: "$2"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" getByRole('table', { name: '모델 목록' }).getByRole('row').filter({ hasText: 'Browser Alpha' }) with timeout 5000ms
+      - waiting for getByRole('table', { name: '모델 목록' }).getByRole('row').filter({ hasText: 'Browser Alpha' })
+
+
+      122 |     .getByRole('row')
+      123 |     .filter({ hasText: 'Browser Alpha' })
+    > 124 |   await expect(row).toContainText('$2')
+          |                     ^
+      125 |   await expect(row).toContainText('$10')
+      126 |   await expect(row).toContainText('수집 가격')
+      127 |   await expect(row).not.toContainText('기록 없음')
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\api-candidate.spec.ts:124:21
+
+    Error Context: output\token-supply-chain-final-quality-20261013\native\fixture-suites-b7e593e5-5649-4fe6-b89d-7b8335470bf3\api\browser\api-candidate-미분류-최신-모델의-수-6a608-교에-표시하고-적용일·계산-가격을-추정하지-않는다-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-b7e593e5-5649-4fe6-b89d-7b8335470bf3\api\browser\api-candidate-미분류-최신-모델의-수-6a608-교에-표시하고-적용일·계산-가격을-추정하지-않는다-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\token-supply-chain-final-quality-20261013\native\fixture-suites-b7e593e5-5649-4fe6-b89d-7b8335470bf3\api\browser\api-candidate-미분류-최신-모델의-수-6a608-교에-표시하고-적용일·계산-가격을-추정하지-않는다-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [chromium] › test\e2e\api-candidate.spec.ts:148:5 › 개별 공급 가격·기준 변경 취소·고정 성능 채택이 보고서와 결과 2에 일치한다 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: page.goto: net::ERR_ABORTED; maybe frame was detached?
+    Call log:
+      - navigating to "http://127.0.0.1:3301/models?s=eyJ2ZXJzaW9uIjoxLCJzY2VuYXJpbyI6eyJzY2hlbWFWZXJzaW9uIjozLCJyZWxlYXNlSWQiOiJicm93c2VyLWRlY2lzaW9uLXJlbGVhc2UiLCJ3b3JrbG9hZFNldElkIjoiZW50ZXJwcmlzZSIsInByaWNpbmdDb25kaXRpb24iOiJyZXNlcnZlZF8xX3llYXIiLCJwZXJpb2RzIjpbeyJwZXJpb2RJZCI6IlkxIiwiZW1wbG95ZWVzIjoiNjAwMCJ9LHsicGVyaW9kSWQiOiJZMiIsImVtcGxveWVlcyI6IjMwMDAwIn0seyJwZXJpb2RJZCI6IlkzIiwiZW1wbG95ZWVzIjoiOTAwMDAifV0sIndvcmtsb2FkcyI6W3sid29ya2xvYWRJZCI6InByb2R1Y3Rpdml0eSIsInJlcXVpcmVkVGllciI6ImJhc2ljIiwiZGF0YVJlcXVpcmVtZW50IjoiYW55IiwicGFydGljaXBhdGlvblJhdGVzIjp7IlkxIjoiMC44IiwiWTIiOiIwLjgiLCJZMyI6IjAuOCJ9fSx7Indvcmtsb2FkSWQiOiJkYXRhLWFuYWx5c2lzIiwicmVxdWlyZWRUaWVyIjoiYmFsYW5jZWQiLCJkYXRhUmVxdWlyZW1lbnQiOiJhbnkiLCJwYXJ0aWNpcGF0aW9uUmF0ZXMiOnsiWTEiOiIwLjUiLCJZMiI6IjAuNSIsIlkzIjoiMC41In19LHsid29ya2xvYWRJZCI6InJlc2VhcmNoIiwicmVxdWlyZWRUaWVyIjoiYmFsYW5jZWQiLCJkYXRhUmVxdWlyZW1lbnQiOiJhbnkiLCJwYXJ0aWNpcGF0aW9uUmF0ZXMiOnsiWTEiOiIwLjMiLCJZMiI6IjAuMyIsIlkzIjoiMC4zIn19LHsid29ya2xvYWRJZCI6ImFnZW50aWMiLCJyZXF1aXJlZFRpZXIiOiJmbGFnc2hpcCIsImRhdGFSZXF1aXJlbWVudCI6ImFueSIsInBhcnRpY2lwYXRpb25SYXRlcyI6eyJZMSI6IjAuMDIiLCJZMiI6IjAuMDMiLCJZMyI6IjAuMDMifX1dLCJzZWxlY3Rpb24iOnsicHJvZHVjdGl2aXR5Ijoib3Blbi1hcGktYmFzaWMiLCJkYXRhLWFuYWx5c2lzIjoib3Blbi1hcGktYmFsYW5jZWQiLCJyZXNlYXJjaCI6Im5lb2Nsb3VkLWExMDAiLCJhZ2VudGljIjoib3Blbi1hcGktZmxhZ3NoaXAifSwiYmFzZWxpbmVTZWxlY3Rpb24iOnsicHJvZHVjdGl2aXR5IjoiY2xvc2VkLWFwaS1iYXNpYyIsImRhdGEtYW5hbHlzaXMiOiJjbG9zZWQtYXBpLWJhbGFuY2VkIiwicmVzZWFyY2giOiJjbG9zZWQtYXBpLWJhbGFuY2VkIiwiYWdlbnRpYyI6ImNsb3NlZC1hcGktZmxhZ3NoaXAifX19", waiting until "load"
+
+
+      154 |   )
+      155 |   const encoded = Buffer.from(JSON.stringify({ version: 1, scenario: input })).toString('base64url')
+    > 156 |   await page.goto(`/models?s=${encoded}`)
+          |              ^
+      157 |   const table = page.getByRole('table', { name: '모델별 성능과 비용' })
+      158 |   await expect(table).toBeVisible()
+      159 |   const row = table
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\api-candidate.spec.ts:156:14
+
+    Error Context: output\token-supply-chain-final-quality-20261013\native\fixture-suites-b7e593e5-5649-4fe6-b89d-7b8335470bf3\api\browser\api-candidate-개별-공급-가격·기준-변경-취소·고정-성능-채택이-보고서와-결과-2에-일치한다-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-b7e593e5-5649-4fe6-b89d-7b8335470bf3\api\browser\api-candidate-개별-공급-가격·기준-변경-취소·고정-성능-채택이-보고서와-결과-2에-일치한다-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\token-supply-chain-final-quality-20261013\native\fixture-suites-b7e593e5-5649-4fe6-b89d-7b8335470bf3\api\browser\api-candidate-개별-공급-가격·기준-변경-취소·고정-성능-채택이-보고서와-결과-2에-일치한다-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [chromium] › test\e2e\api-candidate.spec.ts:201:5 › 부분 초안에 개별 API를 먼저 적용하고 최초 기준을 확인한 뒤 같은 가격으로 전체 계산한다 
+
+    Test timeout of 30000ms exceeded.
+
+    Error Context: output\token-supply-chain-final-quality-20261013\native\fixture-suites-b7e593e5-5649-4fe6-b89d-7b8335470bf3\api\browser\api-candidate-부분-초안에-개별-AP-76c2d-초-기준을-확인한-뒤-같은-가격으로-전체-계산한다-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-b7e593e5-5649-4fe6-b89d-7b8335470bf3\api\browser\api-candidate-부분-초안에-개별-AP-76c2d-초-기준을-확인한-뒤-같은-가격으로-전체-계산한다-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\token-supply-chain-final-quality-20261013\native\fixture-suites-b7e593e5-5649-4fe6-b89d-7b8335470bf3\api\browser\api-candidate-부분-초안에-개별-AP-76c2d-초-기준을-확인한-뒤-같은-가격으로-전체-계산한다-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3 failed
+    [chromium] › test\e2e\api-candidate.spec.ts:46:5 › 미분류 최신 모델의 수집 가격은 목록과 비교에 표시하고 적용일·계산 가격을 추정하지 않는다 
+    [chromium] › test\e2e\api-candidate.spec.ts:148:5 › 개별 공급 가격·기준 변경 취소·고정 성능 채택이 보고서와 결과 2에 일치한다 
+    [chromium] › test\e2e\api-candidate.spec.ts:201:5 › 부분 초안에 개별 API를 먼저 적용하고 최초 기준을 확인한 뒤 같은 가격으로 전체 계산한다 

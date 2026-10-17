@@ -1,0 +1,55 @@
+{
+  "status": 201,
+  "value": {
+    "link": {
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "dataMode": "demo",
+      "id": "a34b37bf-4647-4000-904f-a434ab2d7252",
+      "allocationId": "e7c674a1-5e09-8ec3-af9a-b196c4c935f5",
+      "authorizationId": "93a587c2-c799-4ed0-90da-15437f8b47cf",
+      "portfolioRevisionId": "c60d2b55-703e-480a-a94b-7d4dc711bf60",
+      "amount": {
+        "amount": "72836.064",
+        "currency": "USD"
+      },
+      "period": {
+        "start": "2026-10-01T00:00:00+09:00",
+        "end": "2027-01-01T00:00:00+09:00",
+        "timeZone": "Asia/Seoul"
+      },
+      "budgetBasis": "cash",
+      "status": "released",
+      "baseline": null,
+      "supersedesLinkId": "765ddc23-c3db-471e-abcd-8664f48ba690"
+    },
+    "summary": {
+      "limit": {
+        "amount": "72836.064",
+        "currency": "USD"
+      },
+      "limitUsed": {
+        "amount": "0",
+        "currency": "USD"
+      },
+      "cashPaid": {
+        "amount": "0",
+        "currency": "USD"
+      },
+      "remaining": {
+        "amount": "72836.064",
+        "currency": "USD"
+      }
+    },
+    "baselineReapproved": false
+  },
+  "request": {
+    "url": "http://localhost:56632/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/804a5e9e-b5fc-4abd-b980-6f26dc84f133/budget-links",
+    "body": {
+      "expectedAuthorizationId": "93a587c2-c799-4ed0-90da-15437f8b47cf",
+      "allocationId": "e7c674a1-5e09-8ec3-af9a-b196c4c935f5",
+      "expectedCurrentLinkId": "765ddc23-c3db-471e-abcd-8664f48ba690",
+      "command": "release",
+      "dataMode": "demo"
+    }
+  }
+}

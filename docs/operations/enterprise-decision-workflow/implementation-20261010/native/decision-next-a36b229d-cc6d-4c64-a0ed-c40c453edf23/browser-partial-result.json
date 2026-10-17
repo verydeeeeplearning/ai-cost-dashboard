@@ -1,0 +1,23 @@
+{
+  "status": "partial_server_heap_oom",
+  "externalClerk": false,
+  "e0Url": "http://localhost:3198/enterprise/00000000-0000-4000-8000-000000000201/decision-cases/51f1b17d-bfd0-84ce-834e-ce5aaa69e1cb/review?dataMode=demo&evaluationRunId=56d56db1-4a6b-8b1b-8cf8-c56e2fe1ff16&fingerprint=52514058dab9e1fe7d915954b6905596beab3a9fe1017678a9e3a43aa79d6df8&macroAlternativeId=11c843eb-90bc-8a99-8a6e-45e8ba233702&macroPolicyId=5b9e3072-876f-8c96-a05e-f7e501da35af",
+  "e0PolicyText": "투자 가정 검토\n\n회사가 고정한 현금흐름과 할인율 정책을 확인합니다. 공개 기준금리를 현재 금리나 회사의 자본비용으로 확정하지 않습니다.\n\n투자 가정을 볼 대안\n현행 상담 지원\nAPI 구성 개선\nGPU 운영 검토\n투자 가정 확인회사 합성 투자 가정 준비\n회사의 고정 할인율 정책\n고정 정책을 선택하세요\n합성 기업 재무 시스템의 고정 운영 순현금 계획이 과거 연 3%를 시연 할인 정책으로 명시 채택합니다. 실제 지급·기업 WACC·수요 전망이 아닙니다.\n\n합성 현금흐름의 순현재가치(NPV): \n₩9.74만\n\n고정한 현금 유입과 유출을 할인해 합한 검토값입니다. 실제로 달성한 수익은 아닙니다.\n\n한국은행 기준금리 · 관측일 2024-11-28 · 공표값 연 3%\n\n한국은행 공개 통계 출처 · 공표일 2024-11-28\n\n회사 정책에서 채택한 시나리오 연율 3%\n\n합성 시나리오의 검토값이며 재무 부서가 확정한 성과가 아닙니다.",
+  "powerE1Text": "국내 전력 가정 검토\n\n과거 국내 공개요금과 회사의 합성 설비 설정으로 부분 전력비를 검토합니다. 현재 요금·실제 청구·전체 운영비는 확인된 값으로 표시하지 않습니다.\n\n자체 설비 대안\nGPU 운영 검토\n국내 전력 가정 확인\n회사 전력 설정으로 새 평가\n\n이미 비용을 고정한 대안입니다. 전력비를 따로 더하지 않고 기존 비용의 포함 범위를 함께 확인합니다.\n\n회사 전력 설정의 적용 범위\n\n미산정\n추가요금·세금과 적용 조건이 미확인인 부분 전력비입니다.\n확인된 부분 ₩231만\n\n합성 기업의 UTC 달력 한 달 청구주기·자체 설비 전력 시나리오에 2024-07-01 공개 참고 요금을 명시적으로 채택합니다. 현재 요금·지역 계약·실제 계량·현금 지급을 확정하지 않습니다.\n\n합성 설비 설정의 청구월만 적용합니다. 공급가격에 전력이 포함되거나 포함 여부가 불명확하면 별도 전력비를 추가하지 않습니다.",
+  "e1Url": "http://localhost:3198/enterprise/00000000-0000-4000-8000-000000000201/decision-cases/51f1b17d-bfd0-84ce-834e-ce5aaa69e1cb/review?dataMode=demo&evaluationRunId=d5f66d47-b900-8472-8a39-7fa8de775e7b&fingerprint=d131ceb29e3ce581f55a7bdfffa5e8846c45463b016684528e51331c740390ac",
+  "macroReloadVerified": true,
+  "e1PowerOriginalProfileRestored": true,
+  "e1PowerDuplicateDisabled": true,
+  "npv": "synthetic only; displayed KRW 9.74만",
+  "powerPartialKrw": "2309010",
+  "desktopWidth": 1280,
+  "mobileWidth": 390,
+  "mobileOverflow": 0,
+  "remaining": [
+    "E1 previous macro policy comparison",
+    "final no-write witness",
+    "post-style desktop screenshot"
+  ],
+  "nodeExit": 134,
+  "reason": "Next webpack development server and PGlite in one process reached 4 GiB JS heap"
+}

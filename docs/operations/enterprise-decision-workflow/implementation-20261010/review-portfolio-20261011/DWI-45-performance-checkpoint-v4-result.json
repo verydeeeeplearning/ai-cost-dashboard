@@ -1,0 +1,156 @@
+{
+  "status": "in_progress",
+  "sourceCheckpoint": "v4 explicit snapshot+references batch lookup; fresh validation per call, no write transaction cache",
+  "goalSatisfied": false,
+  "full50Business12MonthsConcurrency20Verified": false,
+  "seedPreparationResolved": false,
+  "verifiedRuns": [
+    "dwi45-actor-raw-green-25",
+    "dwi45-final-scoped-lint-28",
+    "dwi45-evidence-format-29",
+    "dwi45-rich-pg-actor-27",
+    "dwi45-hydration-green-32",
+    "dwi45-hydration-format-33",
+    "dwi45-hydration-lint-34",
+    "dwi45-hydration-doc-format-35",
+    "dwi45-fact-local-green-40",
+    "dwi45-fact-local-format-41",
+    "dwi45-fact-local-lint-42",
+    "dwi45-seed-one-dedup-pg-43",
+    "dwi45-fact-local-evidence-format-44",
+    "dwi45-snapshot-batch-green-46",
+    "dwi45-snapshot-batch-format-47",
+    "dwi45-snapshot-batch-lint-49",
+    "dwi45-snapshot-batch-green-50",
+    "dwi45-snapshot-batch-doc-format-51"
+  ],
+  "failedOrPartialRunsPreserved": [
+    "dwi45-views-pg-smoke-03",
+    "dwi45-views-pg-smoke-05",
+    "dwi45-rich-pg-baseline-07",
+    "dwi45-rich-pg-proof-21",
+    "dwi45-hydration-red-30",
+    "dwi45-dataset-raw-red-31",
+    "dwi45-fact-local-red-39",
+    "dwi45-snapshot-batch-red-45",
+    "dwi45-snapshot-batch-green-48"
+  ],
+  "sourceHashes": [
+    {
+      "path": "src/infrastructure/db/readonly-query-snapshot.ts",
+      "sha256": "bff8eb85693f74e8c543462ae63bc256b61aa2cf1c123a8732d989a17747b022"
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evaluation-repository.ts",
+      "sha256": "3917e48b95fcbb02c5a1597ccfb90d425101c1a1b8e8ce93c701bea67131ad67"
+    },
+    {
+      "path": "src/infrastructure/db/repositories/tca-evaluation-repository.ts",
+      "sha256": "693db461756c6abc744f16ed4d6193684009271eb4ba114d07857041691719e4"
+    },
+    {
+      "path": "test/unit/infrastructure/db/readonly-query-snapshot.test.ts",
+      "sha256": "7537188addf65d7d69f571fd1242558634d83898e02b1f81087fe9935ed3878a"
+    },
+    {
+      "path": "test/unit/infrastructure/db/readonly-fixed-proof-snapshot.test.ts",
+      "sha256": "6907c6e7408d216da92061d5e3572bfb00db1ac3584b5bb2c4ee7455b097c80f"
+    },
+    {
+      "path": "test/support/decision-views-load.ts",
+      "sha256": "641c9adacc79160df57ad8c77b46abcab18a46a34d9b67e79a514e87fe9e8b59"
+    },
+    {
+      "path": "test/integration/performance/enterprise-decision-views.test.ts",
+      "sha256": "888498ac456baa252428d0c9dc879197ebbe210483a14d25d32f3061ac59fd43"
+    },
+    {
+      "path": "test/integration/performance/enterprise-rich-decision-views.test.ts",
+      "sha256": "e37ba34a11459aa9e243b509a396c788c417eca8d973a740e6b41d38557fb616"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/review-portfolio-20261011/DWI-45-performance-next.md",
+      "sha256": "a58201ba54e62883d7a9fd5425668f05f5c160854b1f873ecd7a37b012afe812"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/review-portfolio-20261011/DWI-45-fixed-proof-boundary.md",
+      "sha256": "9f44e14b9a351360693abb13353d3765e1de34d61ebb6e15e9a3f6c01de05891"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/review-portfolio-20261011/DWI-45-rich-baseline-partial-result.json",
+      "sha256": "218098d39323666247a3f3265e38f747d3b4b49aba2752f4585a0943dfa39ad2"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/review-portfolio-20261011/DWI-45-rich-raw-cache-result.json",
+      "sha256": "9be771249f6898f74dc87efcafbde8e5617c0170f73fda75f084c1204cf10c8f"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/review-portfolio-20261011/DWI-45-rich-proof-partial-result.json",
+      "sha256": "87794a8726e1f71f8f2ce398ccf631e82f16ab6dd6ff544348c71a6315487b64"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/review-portfolio-20261011/DWI-45-rich-actor-result.json",
+      "sha256": "fa9ff509ca85e64dacc210a4a8f1a30a9c8b535a5d077823b307cdfee3617a25"
+    },
+    {
+      "path": "src/infrastructure/db/repositories/provider-offering-repository.ts",
+      "sha256": "f123752e73415293d402f365a3b0ff096a0498dfb80703458f94a9558f9cf502"
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-measurement-repository.ts",
+      "sha256": "c21f5e97cb6d1a81a468698f6439ddc54f020a5ea5fa070470ed8480b740ac30"
+    },
+    {
+      "path": "test/unit/infrastructure/db/readonly-repository-hydration.test.ts",
+      "sha256": "d9fd210fbd6cfdf4f042b5c3367daa10d443e419ce97d687cec8d5f95110563c"
+    },
+    {
+      "path": "src/infrastructure/db/repositories/tca-decision-fact-input-reader.ts",
+      "sha256": "b3920feb43cf26160ccc24cd5dce45d14c45a777d5623ac82827afbe4c41d492"
+    },
+    {
+      "path": "test/unit/infrastructure/db/tca-decision-fact-validation-dedup.test.ts",
+      "sha256": "c732c450b16b58a8ad3549e98c9cd4fc2b7b8f401731b935cce48ef98f8cb1b9"
+    },
+    {
+      "path": "test/integration/performance/enterprise-decision-seed-profile.test.ts",
+      "sha256": "2839a9248675500200f1b47ddbefc98367a8206ad33f6e3a6b16e664b203c717"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/review-portfolio-20261011/DWI-45-seed-one-dedup-result.json",
+      "sha256": "25da2f237fbea09e8a7985ce318a07185f4755d189253013974139afe2dd6c27"
+    },
+    {
+      "path": "src/application/enterprise/ports/decision-service-input-snapshots.ts",
+      "sha256": "07bb02d60a05b69be4929e3d0ab9ebc59b918f29f35b6ce32fc96960c2bb3b40"
+    },
+    {
+      "path": "src/infrastructure/db/repositories/decision-service-input-snapshots.ts",
+      "sha256": "ca1a9c73196e4b16be8a617db6ceecfc69646604a11abeaa1771258698da7318"
+    },
+    {
+      "path": "src/application/tca/decision-input-access.ts",
+      "sha256": "04d552df004959a3d7a3ecc1291a0f0b518ded225ce55ef5644b040f0a3628a4"
+    },
+    {
+      "path": "src/application/enterprise/use-cases/read-decision-workspace.ts",
+      "sha256": "65cb30aae991f4c0e1a62622debfbdeb067ab3cce2c6f661303853d0878d3022"
+    },
+    {
+      "path": "src/application/enterprise/use-cases/materialize-decision-service-costs.ts",
+      "sha256": "867da77565e152be88656fdd76aa8d9f863e11545355e490e0851ba37b2c150a"
+    },
+    {
+      "path": "test/unit/application/tca/decision-fact-access.test.ts",
+      "sha256": "365259e36e1e85a6553fbcb4c0c2946726b9eb9261065ad88d91980976392304"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/review-portfolio-20261011/DWI-45-fixed-proof-boundary.md",
+      "sha256": "9f44e14b9a351360693abb13353d3765e1de34d61ebb6e15e9a3f6c01de05891"
+    }
+  ],
+  "hydrationPgEffectVerified": false,
+  "latestSeedMilliseconds": 173511.5118,
+  "latestSeedExecutedSqlCount": 134749,
+  "batchPgEffectVerified": false
+}

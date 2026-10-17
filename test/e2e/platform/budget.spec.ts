@@ -228,7 +228,7 @@ test('승인 예산과 변경 화면을 해상도 5개에서 확인한다', asyn
       })
     ).status,
   ).toBe(201)
-  const directory = resolve('captures/phase2b-6-4')
+  const directory = resolve(process.env.PLATFORM_TEST_CAPTURE_ROOT ?? 'captures', 'phase2b-6-4')
   await mkdir(directory, { recursive: true })
   for (const [width, height] of [
     [2560, 1440],

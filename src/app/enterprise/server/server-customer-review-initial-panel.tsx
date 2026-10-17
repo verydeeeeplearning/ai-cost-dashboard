@@ -1,4 +1,5 @@
 'use client'
+import { ServerCommandErrorView } from '@/presentation/enterprise/server-command-error-view'
 import { useState } from 'react'
 import {
   customerReviewCreateBody,
@@ -101,7 +102,7 @@ export function ServerCustomerReviewInitialPanel({
         복사하지 않습니다. 실제 고객 연결은 보류하며, 고정 typed 자료 교체·새 평가는 아래에서 별도로
         확인합니다. 서버 writer가 비활성이면 저장을 거부합니다.
       </ScreenNotice>
-      {command.error && <p role="alert">{command.error}</p>}
+      <ServerCommandErrorView error={command.error} details={command.errorDetails} />
       <p>
         선택 구조 {fixtureId} · {scope?.dataMode ?? '범위 조회 중'}
       </p>
@@ -156,16 +157,34 @@ export function ServerCustomerReviewInitialPanel({
       </fieldset>
       <ScreenAction
         unavailable={command.busy || !scope || publicReferences === null}
+        unavailableReason={
+          command.busy
+            ? '요청을 처리하고 있습니다.'
+            : !scope
+              ? '자료 범위를 먼저 고정하세요.'
+              : '현재 권한으로 공개 근거를 먼저 조회하세요.'
+        }
         onClick={() => setConfirm(true)}
       >
         새 서버 초기 입력서 저장 확인
       </ScreenAction>
-      <ScreenAction unavailable={command.busy} onClick={() => void command.run(load)}>
+      <ScreenAction
+        unavailable={command.busy}
+        unavailableReason={'요청을 처리하고 있습니다.'}
+        onClick={() => void command.run(load)}
+      >
         현재 권한으로 서버 입력서 다시 조회
       </ScreenAction>
       {command.error && (
         <ScreenAction
           unavailable={command.busy || !scope || publicReferences === null}
+          unavailableReason={
+            command.busy
+              ? '요청을 처리하고 있습니다.'
+              : !scope
+                ? '자료 범위를 먼저 고정하세요.'
+                : '현재 권한으로 공개 근거를 먼저 조회하세요.'
+          }
           onClick={() => void create()}
         >
           같은 명령으로 초기 입력서 재시도
@@ -218,6 +237,11 @@ export function ServerCustomerReviewInitialPanel({
         <ScreenAction onClick={() => setConfirm(false)}>서버 초기 입력서 저장 취소</ScreenAction>
         <ScreenAction
           unavailable={command.busy || publicReferences === null}
+          unavailableReason={
+            command.busy
+              ? '요청을 처리하고 있습니다.'
+              : '현재 권한으로 공개 근거를 먼저 조회하세요.'
+          }
           onClick={() => void create()}
         >
           서버 초기 입력서 생성

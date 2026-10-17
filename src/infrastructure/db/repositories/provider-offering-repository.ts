@@ -1,4 +1,5 @@
 import 'server-only'
+import { memoReadonlyFixedProof } from '../readonly-query-snapshot'
 import { createHash } from 'node:crypto'
 import { sql } from 'drizzle-orm'
 import type { z } from 'zod'
@@ -117,7 +118,15 @@ export class DrizzleProviderOfferingRepository implements ProviderOfferingReposi
     const rows = await this.rows(
       sql`select * from ${sql.identifier(table)} where organization_id=${scope.organizationId}::uuid and data_mode=${scope.dataMode} and id=${id}::uuid`,
     )
-    return rows[0] ? decodeProviderRevision(rows[0], schema, scope) : null
+    const row = rows[0]
+    return row
+      ? memoReadonlyFixedProof(
+          this.database,
+          'provider',
+          { table, organizationId: scope.organizationId, dataMode: scope.dataMode, row },
+          async () => decodeProviderRevision(row, schema, scope),
+        )
+      : null
   }
   private identity(row: Row): ProviderOffering {
     const v = providerOfferingIdentitySchema.safeParse({

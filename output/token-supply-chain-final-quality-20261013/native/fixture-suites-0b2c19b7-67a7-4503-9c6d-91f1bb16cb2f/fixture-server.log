@@ -1,0 +1,91 @@
+
+Running 9 tests using 1 worker
+
+(node:314588) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 [chromium] › test\e2e\enterprise-ui-server\server.spec.ts:74:5 › TC 실제 HTTP·DB 저장·취소·반복 클릭·재방문·CSV와 화면 고정 지문 (31.6s)
+  ok 2 [chromium] › test\e2e\enterprise-ui-server\server.spec.ts:128:5 › TC 현재 역할·read 회수 금액 제거와 제한 메타 CSV (3.8s)
+  ok 3 [chromium] › test\e2e\enterprise-ui-server\server.spec.ts:157:5 › TC cached 전체 CSV는 서버 current 역할을 다시 확인하고 지문 불일치는409 (2.0s)
+  ok 4 [chromium] › test\e2e\enterprise-ui-server\server.spec.ts:178:5 › TC process 회수 성공 replay의 계약403 확인 (471ms)
+  x  5 [chromium] › test\e2e\enterprise-ui-server\server.spec.ts:205:5 › 실적 실제 preview·validate·cancel·confirm·CAS 정정과 과거 개정 보존 (9.0s)
+(node:328860) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 6 [chromium] › test\e2e\enterprise-ui-server\server.spec.ts:267:5 › Economic1 동일 명령 replay·process 회수403·복원 후 고정 동일 결과 (4.1s)
+  ok 7 [chromium] › test\e2e\enterprise-ui-server\server.spec.ts:318:5 › 서버503·감사실패 rollback 뒤 같은 키 재시도와 입력 보존 (2.8s)
+  ok 8 [chromium] › test\e2e\enterprise-ui-server\server.spec.ts:353:5 › 실적 current read403은 화면 결과를 제거하고 복원 후 같은 개정을 다시 읽는다 (2.1s)
+  x  9 [chromium] › test\e2e\enterprise-ui-server\server.spec.ts:388:5 › TC withdrawn 과거 고정 조회와 비회원404 (3.0m)
+
+
+  1) [chromium] › test\e2e\enterprise-ui-server\server.spec.ts:205:5 › 실적 실제 preview·validate·cancel·confirm·CAS 정정과 과거 개정 보존 
+
+    Error: expect(locator).toBeEnabled() failed
+
+    Locator: getByRole('button', { name: '서버 TC 미리보기', exact: true })
+    Expected: enabled
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeEnabled" getByRole('button', { name: '서버 TC 미리보기', exact: true }) with timeout 5000ms
+      - waiting for getByRole('button', { name: '서버 TC 미리보기', exact: true })
+
+
+      255 |   ).toEqual(first.revision)
+      256 |   await page.reload()
+    > 257 |   await expect(page.getByRole('button', { name: '서버 TC 미리보기', exact: true })).toBeEnabled()
+          |                                                                               ^
+      258 |   await page
+      259 |     .getByRole('tablist', { name: '서버 검토', exact: true })
+      260 |     .getByRole('tab', { name: '실적·경제성', exact: true })
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\enterprise-ui-server\server.spec.ts:257:79
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-0b2c19b7-67a7-4503-9c6d-91f1bb16cb2f\server\browser\enterprise-ui-server-serve-8b602-el·confirm·CAS-정정과-과거-개정-보존-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\token-supply-chain-final-quality-20261013\native\fixture-suites-0b2c19b7-67a7-4503-9c6d-91f1bb16cb2f\server\browser\enterprise-ui-server-serve-8b602-el·confirm·CAS-정정과-과거-개정-보존-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-0b2c19b7-67a7-4503-9c6d-91f1bb16cb2f\server\browser\enterprise-ui-server-serve-8b602-el·confirm·CAS-정정과-과거-개정-보존-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\token-supply-chain-final-quality-20261013\native\fixture-suites-0b2c19b7-67a7-4503-9c6d-91f1bb16cb2f\server\browser\enterprise-ui-server-serve-8b602-el·confirm·CAS-정정과-과거-개정-보존-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [chromium] › test\e2e\enterprise-ui-server\server.spec.ts:388:5 › TC withdrawn 과거 고정 조회와 비회원404 
+
+    Test timeout of 180000ms exceeded.
+
+    Error: locator.click: Test timeout of 180000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'TC 고정', exact: true })
+
+
+      435 |   )
+      436 |   await evidence(page, request, 'observation-withdraw-past-read')
+    > 437 |   await page.getByRole('button', { name: 'TC 고정', exact: true }).click()
+          |                                                                  ^
+      438 |   await control(request, { memberStatus: 'removed' })
+      439 |   await page.getByRole('button', { name: '현재 권한으로 TC 다시 조회', exact: true }).click()
+      440 |   await expect(
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\enterprise-ui-server\server.spec.ts:437:66
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-0b2c19b7-67a7-4503-9c6d-91f1bb16cb2f\server\browser\enterprise-ui-server-server-TC-withdrawn-과거-고정-조회와-비회원404-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\token-supply-chain-final-quality-20261013\native\fixture-suites-0b2c19b7-67a7-4503-9c6d-91f1bb16cb2f\server\browser\enterprise-ui-server-server-TC-withdrawn-과거-고정-조회와-비회원404-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-0b2c19b7-67a7-4503-9c6d-91f1bb16cb2f\server\browser\enterprise-ui-server-server-TC-withdrawn-과거-고정-조회와-비회원404-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\token-supply-chain-final-quality-20261013\native\fixture-suites-0b2c19b7-67a7-4503-9c6d-91f1bb16cb2f\server\browser\enterprise-ui-server-server-TC-withdrawn-과거-고정-조회와-비회원404-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [chromium] › test\e2e\enterprise-ui-server\server.spec.ts:205:5 › 실적 실제 preview·validate·cancel·confirm·CAS 정정과 과거 개정 보존 
+    [chromium] › test\e2e\enterprise-ui-server\server.spec.ts:388:5 › TC withdrawn 과거 고정 조회와 비회원404 
+  7 passed (4.0m)

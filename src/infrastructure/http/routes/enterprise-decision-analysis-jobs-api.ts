@@ -10,12 +10,14 @@ import { ReadDecisionAnalysisStatus } from '@/application/enterprise/use-cases/r
 import { ReadDecisionLaborOptions } from '@/application/enterprise/use-cases/read-decision-labor-options'
 import { createDecisionAnalysisConsumerRoute } from './enterprise-decision-analysis-consumer-api'
 import { HydrateDecisionSensitivity } from '@/application/enterprise/use-cases/hydrate-decision-sensitivity'
+import type { HydrateDecisionMultiAxisSensitivity } from '@/application/enterprise/use-cases/hydrate-decision-multi-axis-sensitivity'
 import { PublishedDecisionAnalysisLaborInputs } from '@/infrastructure/enterprise/published-decision-analysis-labor-inputs'
 import { PublishedDecisionAnalysisPublicInputs } from '@/infrastructure/enterprise/published-decision-analysis-public-inputs'
 import { decisionAnalysisModelSelectionSchema } from '@/infrastructure/persistence/decision-analysis-model-schema'
 import {
   decisionAnalysisFixedInputSchema,
   decisionAnalysisParametersSchema,
+  decisionAxisPolicyPinSchema,
   parseDecisionAnalysisJobResult,
 } from '@/infrastructure/persistence/decision-analysis-job-schema'
 import {
@@ -24,6 +26,10 @@ import {
 } from '@/infrastructure/persistence/enterprise-context-schema'
 import type { EnterpriseDecisionApiDependencies } from './enterprise-decisions-api'
 import { defineMutationRoute, defineRoute, type RouteParams } from '../route'
+import { ResolveSupplyChainAnalysisJob } from '@/application/enterprise/use-cases/resolve-supply-chain-analysis-job'
+import { FreezeSupplyChainEvaluation } from '@/application/enterprise/use-cases/freeze-supply-chain-evaluation'
+import { ReadSupplyChainEvaluation } from '@/application/enterprise/use-cases/read-supply-chain-evaluation'
+import { SUPPLY_CHAIN_ENGINE_ARTIFACT_HASH } from '@/application/enterprise/supply-chain-engine-artifact'
 
 const uuid = enterpriseUuidSchema.transform((v) => v.toLowerCase())
 const modeSchema = z.strictObject({ dataMode: enterpriseDataModeSchema })
@@ -34,6 +40,7 @@ const enqueueSchema = modeSchema.extend({
   comparisonEvaluationRunId: uuid.optional(),
   analysisKind: z.enum(['cost_graphs', 'sensitivity']),
   parameters: decisionAnalysisParametersSchema,
+  axisPolicyPin: decisionAxisPolicyPinSchema.optional(),
 })
 const modelSchema = decisionAnalysisModelSelectionSchema
   .omit({ scope: true, caseId: true })
@@ -51,7 +58,10 @@ function query<T>(request: Request, schema: z.ZodType<T>): T {
   if (!result.success) throw new PlatformError('MALFORMED_REQUEST')
   return result.data
 }
-export function createDecisionAnalysisServices(deps: EnterpriseDecisionApiDependencies) {
+export function createDecisionAnalysisServices(
+  deps: EnterpriseDecisionApiDependencies,
+  extensions?: { readonly multiAxis?: HydrateDecisionMultiAxisSensitivity },
+) {
   const decisions = new EnterpriseDecisions(deps)
   const sensitivity = new HydrateDecisionSensitivity({
     ...deps,
@@ -60,9 +70,21 @@ export function createDecisionAnalysisServices(deps: EnterpriseDecisionApiDepend
     publicLaborReferences: new PublishedDecisionAnalysisLaborInputs(deps.unitOfWork),
   })
   const resolver = new ResolveDecisionAnalysisJob({
+    multiAxis: extensions?.multiAxis,
     decisions,
-    costGraphs: new HydrateDecisionCostGraphs({ ...deps, workflowReader: decisions }),
+    costGraphs: new HydrateDecisionCostGraphs({
+      ...deps,
+      workflowReader: decisions,
+      publicReferences: new PublishedDecisionAnalysisPublicInputs(deps.unitOfWork),
+      modelReferences: sensitivity,
+    }),
     sensitivity,
+    supplyChain: new ResolveSupplyChainAnalysisJob({
+      ...deps,
+      decisions,
+      engineArtifactHash: SUPPLY_CHAIN_ENGINE_ARTIFACT_HASH,
+      ...(deps.supplyChainHydrator ? { hydrator: deps.supplyChainHydrator } : {}),
+    }),
   })
   const jobs = new DecisionAnalysisJobs({
     ...deps,
@@ -75,10 +97,36 @@ export function createDecisionAnalysisServices(deps: EnterpriseDecisionApiDepend
     },
   })
   const status = new ReadDecisionAnalysisStatus({ ...deps, decisions, jobs, sensitivity })
-  return { decisions, sensitivity, jobs, status }
+  return {
+    decisions,
+    sensitivity,
+    jobs,
+    status,
+    resolver,
+    freezeSupplyChain: new FreezeSupplyChainEvaluation({ ...deps, jobs, resolver }),
+    readSupplyChain: new ReadSupplyChainEvaluation({
+      ...deps,
+      resolver: {
+        requireAccess: (context, fixed, tx, purpose) => {
+          if (fixed.analysisKind !== 'supply_chain_comparison')
+            throw new PlatformError('UNSUPPORTED_SCHEMA_VERSION')
+          // 저장 문서를 strict repository에서 읽은 뒤에만 당시 핀의 현재 권리를 검사합니다.
+          return new ResolveSupplyChainAnalysisJob({
+            ...deps,
+            decisions,
+            engineArtifactHash: fixed.engineArtifactHash,
+            ...(deps.supplyChainHydrator ? { hydrator: deps.supplyChainHydrator } : {}),
+          }).requireStoredEvaluationAccess(context, fixed, tx, purpose)
+        },
+      },
+    }),
+  }
 }
-export function createDecisionAnalysisJobRoutes(deps: EnterpriseDecisionApiDependencies) {
-  const { decisions, sensitivity, jobs, status } = createDecisionAnalysisServices(deps)
+export function createDecisionAnalysisJobRoutes(
+  deps: EnterpriseDecisionApiDependencies,
+  extensions?: { readonly multiAxis?: HydrateDecisionMultiAxisSensitivity },
+) {
+  const { decisions, sensitivity, jobs, status } = createDecisionAnalysisServices(deps, extensions)
   const headers = { 'Cache-Control': 'private, no-store', 'Retry-After': '2' }
   const base = '/api/organizations/:organizationId/enterprise'
   const scope = (params: RouteParams, dataMode: 'demo' | 'customer') => ({

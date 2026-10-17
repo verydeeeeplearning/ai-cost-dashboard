@@ -1,0 +1,38 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ✓ |dom| test/unit/presentation/enterprise/portfolio-result-detail.test.tsx > 고정 조합 제약의 여러 판정 > 같은 후보의 비용·품질 판정을 모두 유지하며 중복 React key를 만들지 않습니다 203ms
+ ✓ |dom| test/unit/presentation/enterprise/portfolio-result-detail.test.tsx > S 조합 결과의 업무 설명과 접힌 원문 > unknown 판정을 미확인로 설명하고 비용 범위와 승인을 구분합니다 91ms
+ ✓ |dom| test/unit/presentation/enterprise/portfolio-result-detail.test.tsx > S 조합 결과의 업무 설명과 접힌 원문 > feasible 판정을 조건 충족로 설명하고 비용 범위와 승인을 구분합니다 49ms
+ ✓ |dom| test/unit/presentation/enterprise/portfolio-result-detail.test.tsx > S 조합 결과의 업무 설명과 접힌 원문 > violated 판정을 조건 위반로 설명하고 비용 범위와 승인을 구분합니다 43ms
+ ✓ |dom| test/unit/presentation/enterprise/portfolio-result-detail.test.tsx > S 조합 결과의 업무 설명과 접힌 원문 > 전체원가 범위여도 미산정 금액은 확정하지 않으며 고정 비용 근거 부족을 설명합니다 47ms
+ ✓ |dom| test/unit/presentation/enterprise/portfolio-result-detail.test.tsx > S 조합 결과의 업무 설명과 접힌 원문 > 미등록 사유와 사유 없음은 조건 충족을 만들지 않고 원문 제약 ID를 보존합니다 45ms
+ ✓ |dom| test/unit/presentation/enterprise/portfolio-result-detail.test.tsx > S 조합 결과의 업무 설명과 접힌 원문 > 기본으로 접힌 원문을 열면 상태·비용 범위·사유·제약 ID를 정확히 확인합니다 317ms
+ ✓ |dom| test/unit/presentation/enterprise/portfolio-result-detail.test.tsx > S 조합 결과의 업무 설명과 접힌 원문 > 계산값과 부분 금액의 0·음수·통화·소수를 보존하고 미산정을 전체 0으로 바꾸지 않습니다 66ms
+ ✓ |dom| test/unit/presentation/enterprise/portfolio-result-detail.test.tsx > S 조합 결과의 업무 설명과 접힌 원문 > 예시 입력 의존 true를 고객 실측으로 번역하지 않습니다 30ms
+ ✓ |dom| test/unit/presentation/enterprise/portfolio-result-detail.test.tsx > S 조합 결과의 업무 설명과 접힌 원문 > 예시 입력 의존 false를 고객 실측으로 번역하지 않습니다 31ms
+ ✓ |dom| test/unit/presentation/enterprise/portfolio-result-detail.test.tsx > S 조합 결과의 업무 설명과 접힌 원문 > 미리보기에서도 같은 설명과 원문을 유지하며 고정 저장으로 표시하지 않습니다 27ms
+ ✓ |dom| test/unit/presentation/enterprise/server-investment-preview-invalidation.test.tsx > 고정 후 이름 변경은 미리보기·열린 확인을 무효화하고 이전 평가만 명시적으로 출력합니다 548ms
+ ✓ |dom| test/unit/presentation/enterprise/server-investment-preview-invalidation.test.tsx > 고정 후 후보 변경은 미리보기·열린 확인을 무효화하고 이전 평가만 명시적으로 출력합니다 395ms
+ ✓ |dom| test/unit/presentation/enterprise/server-investment-preview-invalidation.test.tsx > 고정 후 시작 시각 변경은 미리보기·열린 확인을 무효화하고 이전 평가만 명시적으로 출력합니다 278ms
+ ✓ |dom| test/unit/presentation/enterprise/server-investment-preview-invalidation.test.tsx > 고정 후 준비 시각 변경은 미리보기·열린 확인을 무효화하고 이전 평가만 명시적으로 출력합니다 334ms
+ ✓ |dom| test/unit/presentation/enterprise/server-investment-preview-invalidation.test.tsx > 조회 세대가 바뀐 뒤 늦은 미리보기 응답은 현재 미리보기·고정 확인을 복원하지 않습니다 282ms
+ ✓ |dom| test/unit/presentation/enterprise/server-investment-preview-invalidation.test.tsx > 같은 조회 세대에서 후보 참조가 무효화되면 취소되지 않은 늦은 미리보기도 복원하지 않습니다 171ms
+ ✓ |dom| test/unit/presentation/enterprise/server-investment-preview-invalidation.test.tsx > 조회 세대가 바뀐 뒤 늦은 고정 응답은 이전 조회 평가와 저장 참조를 바꾸지 않습니다 288ms
+ ✓ |dom| test/unit/presentation/enterprise/server-investment-preview-invalidation.test.tsx > 다른 고정 대안으로 교체한 뒤 이전 자원 연결을 확인하지 않으면 저장을 막고 명시 해제 후에만 복구합니다 195ms
+ ✓ |dom| test/unit/presentation/enterprise/server-investment-recovery.test.tsx > 409 비교 조회의 연결 실패 뒤에도 초안과 비교 재시도를 유지합니다 236ms
+ ✓ |dom| test/unit/presentation/enterprise/server-investment-recovery.test.tsx > 409 비교 조회의 서버 오류 뒤에도 초안과 비교 재시도를 유지합니다 93ms
+ ✓ |dom| test/unit/presentation/enterprise/server-investment-recovery.test.tsx > 조합 create POST 성공 뒤 GET 422는 쓰기 재전송 없이 알려진 대상·개정의 조회만 재시도합니다 109ms
+ ✓ |dom| test/unit/presentation/enterprise/server-investment-recovery.test.tsx > 조합 create POST 성공 뒤 GET 503는 쓰기 재전송 없이 알려진 대상·개정의 조회만 재시도합니다 77ms
+ ✓ |dom| test/unit/presentation/enterprise/server-investment-recovery.test.tsx > 조합 revise POST 성공 뒤 GET 422는 쓰기 재전송 없이 알려진 대상·개정의 조회만 재시도합니다 95ms
+ ✓ |dom| test/unit/presentation/enterprise/server-investment-recovery.test.tsx > 조합 revise POST 성공 뒤 GET 503는 쓰기 재전송 없이 알려진 대상·개정의 조회만 재시도합니다 95ms
+ ✓ |dom| test/unit/presentation/enterprise/server-investment-recovery.test.tsx > 조합 고정 응답이 유실되면 원래 개정·미리보기 지문·요청 키로 다시 확인합니다 271ms
+ ✓ |dom| test/unit/presentation/enterprise/server-investment-recovery.test.tsx > 생성 응답이 유실되면 입력을 잠그고 같은 본문·키로 결과를 다시 확인합니다 47ms
+ ✓ |dom| test/unit/presentation/enterprise/server-investment-recovery.test.tsx > 422 뒤 수정한 입력은 원래 대상·CAS를 유지하여 새 키로 개정 저장합니다 51ms
+ ✓ |dom| test/unit/presentation/enterprise/server-investment-recovery.test.tsx > 409 뒤 최신 개정을 조회해 비교하더라도 초안을 덮지 않고 명시적 기준 적용 뒤 저장합니다 57ms
+
+ Test Files  3 passed (3)
+      Tests  29 passed (29)
+   Start at  17:32:35
+   Duration  27.41s (environment 55%, tests 17%, setup 13%, import 9%, transform 6%)
+

@@ -1,0 +1,438 @@
+{
+  "format": "presentation-coverage-diagnosis/1",
+  "createdAt": "2026-10-16T22:27:53.926829+00:00",
+  "runId": "911327d4-0494-48aa-ad14-be0fec18c7f0",
+  "command": {
+    "args": [
+      "test:coverage",
+      "--maxWorkers=2",
+      "--coverage.reportsDirectory=C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\customer-presentation-scenarios\\verification-20261016\\gates-911327d4-0494-48aa-ad14-be0fec18c7f0\\coverage"
+    ],
+    "log": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\customer-presentation-scenarios\\verification-20261016\\gates-911327d4-0494-48aa-ad14-be0fec18c7f0\\test-coverage.log",
+    "startedAt": "2026-10-16T19:47:25.483Z",
+    "finishedAt": "2026-10-16T22:19:00.367Z",
+    "elapsedMs": 9094883,
+    "code": 1
+  },
+  "sourceLog": "docs/operations/customer-presentation-scenarios/verification-20261016/gates-911327d4-0494-48aa-ad14-be0fec18c7f0/test-coverage.log",
+  "sourceSha256": "11f7bec94d0401dff6f40865472303c104a0b220d46eb4b29435f3c234855e68",
+  "stats": {
+    "files": {
+      "passed": 1261,
+      "failed": 3,
+      "skipped": 16,
+      "total": 1280
+    },
+    "tests": {
+      "passed": 10594,
+      "failed": 2,
+      "skipped": 64,
+      "total": 10660
+    },
+    "durationSeconds": 9081.21
+  },
+  "failures": [
+    {
+      "file": "test/integration/http/enterprise/decision-native-gpu-axis-jobs.test.ts",
+      "title": "test/integration/http/enterprise/decision-native-gpu-axis-jobs.test.ts > 신규 GPU·FX receipt의 격리 복원",
+      "error": "Error: Hook timed out in 60000ms.",
+      "phase": "hook",
+      "timeoutMs": 60000,
+      "excerpt": "test/integration/http/enterprise/decision-native-gpu-axis-jobs.test.ts > 신규 GPU·FX receipt의 격리 복원\nError: Hook timed out in 60000ms.\nIf this is a long-running hook, pass a timeout value as the last argument or configure it globally with \"hookTimeout\".\n ❯ test/integration/http/enterprise/decision-native-gpu-axis-jobs.test.ts:245:3\n    243| describe('신규 GPU·FX receipt의 격리 복원', () => {\n    244|   let restored: Awaited<ReturnType<typeof createDecisionMultiAxisResto…\n    245|   beforeAll(async () => {\n       |   ^\n    246|     restored = await createDecisionMultiAxisRestoreFixture(f, complete…\n    247|   })\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯",
+      "observedAssertionMismatch": false
+    },
+    {
+      "file": "test/integration/db/enterprise/observation-references-coverage.test.ts",
+      "title": "test/integration/db/enterprise/observation-references-coverage.test.ts > E06 관측·가치·reviewData 거부와 GET 저장 불변 > 재무 승인과 동시에 금액 변경은 거부하고 검토한 금액 그대로만 승인한다: 합성 고객 계약 자료",
+      "error": "Error: Test timed out in 30000ms.",
+      "phase": "test",
+      "timeoutMs": 30000,
+      "excerpt": "test/integration/db/enterprise/observation-references-coverage.test.ts > E06 관측·가치·reviewData 거부와 GET 저장 불변 > 재무 승인과 동시에 금액 변경은 거부하고 검토한 금액 그대로만 승인한다: 합성 고객 계약 자료\nError: Test timed out in 30000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".\n ❯ test/integration/db/enterprise/observation-references-coverage.test.ts:225:3\n    223|     ).toEqual(draft)\n    224|   })\n    225|   it('재무 승인과 동시에 금액 변경은 거부하고 검토한 금액 그대로만 승인한다: 합성 고객 계약 자료', async () …\n       |   ^\n    226|     await f.close()\n    227|     f = await createObservationCoverageFixture({ dataMode: 'customer' …\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯",
+      "observedAssertionMismatch": false
+    },
+    {
+      "file": "test/integration/http/enterprise/presentation-seed-coordinator.test.ts",
+      "title": "test/integration/http/enterprise/presentation-seed-coordinator.test.ts > 실제 자원·계약 API를 순서대로 준비하고 실패 뒤 완료 단계를 재실행하지 않습니다",
+      "error": "Error: Test timed out in 30000ms.",
+      "phase": "test",
+      "timeoutMs": 30000,
+      "excerpt": "test/integration/http/enterprise/presentation-seed-coordinator.test.ts > 실제 자원·계약 API를 순서대로 준비하고 실패 뒤 완료 단계를 재실행하지 않습니다\nError: Test timed out in 30000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".\n ❯ test/integration/http/enterprise/presentation-seed-coordinator.test.ts:19:1\n     17| } from '../../../support/enterprise-test-storage'\n     18|\n     19| it('실제 자원·계약 API를 순서대로 준비하고 실패 뒤 완료 단계를 재실행하지 않습니다', async () => {\n       | ^\n     20|   const f = await createPresentationFixture()\n     21|   try {\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯",
+      "observedAssertionMismatch": false
+    }
+  ],
+  "skippedFiles": [
+    {
+      "file": "test/integration/performance/enterprise-billing-batch-postgres.test.ts",
+      "tests": 1,
+      "sourceGates": [
+        {
+          "line": 6,
+          "environmentNames": [
+            "ENTERPRISE_BILLING_BATCH_POSTGRES"
+          ],
+          "methods": []
+        },
+        {
+          "line": 7,
+          "environmentNames": [
+            "ENTERPRISE_TEST_POSTGRES_PORT"
+          ],
+          "methods": []
+        },
+        {
+          "line": 25,
+          "environmentNames": [],
+          "methods": [
+            "it.skip"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "test/integration/performance/enterprise-decision-seed-profile.test.ts",
+      "tests": 1,
+      "sourceGates": [
+        {
+          "line": 23,
+          "environmentNames": [
+            "ENTERPRISE_DECISION_SEED_PROFILE"
+          ],
+          "methods": []
+        },
+        {
+          "line": 24,
+          "environmentNames": [
+            "ENTERPRISE_TEST_POSTGRES_PORT"
+          ],
+          "methods": []
+        },
+        {
+          "line": 26,
+          "environmentNames": [],
+          "methods": [
+            "it.skipIf"
+          ]
+        },
+        {
+          "line": 80,
+          "environmentNames": [
+            "ENTERPRISE_TEST_STORAGE_RUN_ID"
+          ],
+          "methods": []
+        }
+      ]
+    },
+    {
+      "file": "test/integration/performance/enterprise-decision-views.test.ts",
+      "tests": 1,
+      "sourceGates": [
+        {
+          "line": 30,
+          "environmentNames": [
+            "ENTERPRISE_DECISION_LOAD_MODE"
+          ],
+          "methods": []
+        },
+        {
+          "line": 33,
+          "environmentNames": [
+            "ENTERPRISE_TEST_POSTGRES_PORT"
+          ],
+          "methods": [
+            "it.skipIf"
+          ]
+        },
+        {
+          "line": 236,
+          "environmentNames": [
+            "ENTERPRISE_TEST_STORAGE_RUN_ID"
+          ],
+          "methods": []
+        }
+      ]
+    },
+    {
+      "file": "test/integration/db/enterprise/common-transaction-retry.test.ts",
+      "tests": 8,
+      "sourceGates": [
+        {
+          "line": 18,
+          "environmentNames": [
+            "ENTERPRISE_COMMON_RETRY_TEST_PORT"
+          ],
+          "methods": []
+        },
+        {
+          "line": 19,
+          "environmentNames": [],
+          "methods": [
+            "describe.skip"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "test/integration/performance/enterprise-rich-decision-views.test.ts",
+      "tests": 3,
+      "sourceGates": [
+        {
+          "line": 43,
+          "environmentNames": [
+            "ENTERPRISE_DECISION_RICH_PROFILE",
+            "ENTERPRISE_TEST_POSTGRES_PORT"
+          ],
+          "methods": []
+        },
+        {
+          "line": 169,
+          "environmentNames": [
+            "ENTERPRISE_TEST_STORAGE_RUN_ID"
+          ],
+          "methods": []
+        },
+        {
+          "line": 177,
+          "environmentNames": [],
+          "methods": [
+            "it.skipIf"
+          ]
+        },
+        {
+          "line": 271,
+          "environmentNames": [],
+          "methods": [
+            "it.skipIf"
+          ]
+        },
+        {
+          "line": 340,
+          "environmentNames": [],
+          "methods": [
+            "it.skipIf"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "test/integration/db/enterprise/decision-analysis-job-concurrency.test.ts",
+      "tests": 2,
+      "sourceGates": [
+        {
+          "line": 40,
+          "environmentNames": [
+            "ENTERPRISE_TEST_POSTGRES_PORT"
+          ],
+          "methods": [
+            "describe.skipIf"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "test/integration/db/enterprise/current-rights-export-race.test.ts",
+      "tests": 1,
+      "sourceGates": [
+        {
+          "line": 12,
+          "environmentNames": [
+            "ENTERPRISE_RIGHTS_GUARD_NATIVE_PG"
+          ],
+          "methods": []
+        },
+        {
+          "line": 14,
+          "environmentNames": [],
+          "methods": [
+            "describe.skipIf"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "test/integration/db/enterprise/decision-commercial-concurrency.test.ts",
+      "tests": 1,
+      "sourceGates": [
+        {
+          "line": 30,
+          "environmentNames": [
+            "ENTERPRISE_TEST_POSTGRES_PORT"
+          ],
+          "methods": [
+            "describe.skipIf"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "test/integration/db/enterprise/decision-investment-budget-commands.test.ts",
+      "tests": 1,
+      "sourceGates": [
+        {
+          "line": 18,
+          "environmentNames": [
+            "ENTERPRISE_TEST_POSTGRES_PORT"
+          ],
+          "methods": []
+        },
+        {
+          "line": 24,
+          "environmentNames": [
+            "ENTERPRISE_TEST_POSTGRES_PORT"
+          ],
+          "methods": [
+            "it.skipIf"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "test/integration/db/enterprise/decision-investment-concurrency.test.ts",
+      "tests": 1,
+      "sourceGates": [
+        {
+          "line": 27,
+          "environmentNames": [
+            "ENTERPRISE_TEST_POSTGRES_PORT"
+          ],
+          "methods": [
+            "describe.skipIf"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "test/integration/db/enterprise/evidence-acceptance-pg-rights.test.ts",
+      "tests": 1,
+      "sourceGates": [
+        {
+          "line": 12,
+          "environmentNames": [
+            "ENTERPRISE_EVIDENCE_NATIVE_PG"
+          ],
+          "methods": []
+        },
+        {
+          "line": 14,
+          "environmentNames": [],
+          "methods": [
+            "describe.skipIf"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "test/integration/db/enterprise/evidence-d4-native-rights.test.ts",
+      "tests": 12,
+      "sourceGates": [
+        {
+          "line": 19,
+          "environmentNames": [
+            "ENTERPRISE_EVIDENCE_NATIVE_PG"
+          ],
+          "methods": []
+        },
+        {
+          "line": 24,
+          "environmentNames": [],
+          "methods": [
+            "describe.skipIf"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "test/integration/db/enterprise/evidence-rights-guard-postfix.test.ts",
+      "tests": 1,
+      "sourceGates": [
+        {
+          "line": 11,
+          "environmentNames": [
+            "ENTERPRISE_EVIDENCE_NATIVE_PG"
+          ],
+          "methods": []
+        },
+        {
+          "line": 13,
+          "environmentNames": [],
+          "methods": [
+            "describe.skipIf"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "test/integration/db/enterprise/postgres-concurrency.test.ts",
+      "tests": 2,
+      "sourceGates": [
+        {
+          "line": 25,
+          "environmentNames": [
+            "ENTERPRISE_TEST_POSTGRES_PORT"
+          ],
+          "methods": []
+        },
+        {
+          "line": 26,
+          "environmentNames": [],
+          "methods": [
+            "describe.skip"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "test/integration/http/enterprise/evidence-correction-native-next-retry.test.ts",
+      "tests": 15,
+      "sourceGates": [
+        {
+          "line": 36,
+          "environmentNames": [
+            "ENTERPRISE_EVIDENCE_CORRECTION_NATIVE_NEXT"
+          ],
+          "methods": []
+        },
+        {
+          "line": 37,
+          "environmentNames": [
+            "ENTERPRISE_EVIDENCE_NATIVE_PG"
+          ],
+          "methods": []
+        },
+        {
+          "line": 95,
+          "environmentNames": [],
+          "methods": [
+            "describe.skipIf"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "test/integration/http/enterprise/evidence-d4-next-tcp.test.ts",
+      "tests": 8,
+      "sourceGates": [
+        {
+          "line": 22,
+          "environmentNames": [
+            "ENTERPRISE_EVIDENCE_D4_NEXT"
+          ],
+          "methods": []
+        },
+        {
+          "line": 56,
+          "environmentNames": [],
+          "methods": [
+            "describe.skipIf"
+          ]
+        }
+      ]
+    }
+  ],
+  "extraSkippedTests": {
+    "failedGpuSetup": 4,
+    "declaredBackupSkip": 1
+  },
+  "coverageSummaryPresent": false,
+  "note": "전체 명령은 종료1입니다. 3개 실패는 test/hook 제한 시간 초과이며 해당 assertion의 실제 충족을 입증하지 않습니다. coverage 요약이 생성되지 않아 기준 비율은 미확정입니다. 개별 파일의 비계측 집중 재실행과 전체 계측 검사를 구분합니다. 환경 변수는 소스의 조건 이름만 기록하고 실제 값/환경 파일을 읽지 않았습니다.",
+  "previousAnalysis": "docs/operations/customer-presentation-scenarios/verification-20261016/coverage-diagnosis-7510e695-64b1-4510-949d-694107483d9c.json"
+}

@@ -1,5 +1,7 @@
 'use client'
 
+import { DecisionHeaderTools } from './decision-header-tools'
+
 import { useEffect, useEffectEvent, useMemo, useRef, useState } from 'react'
 import type { EnterpriseScopeDto } from '@/application/enterprise/dtos/context'
 import type { DecisionPortfolioView } from '@/application/enterprise/dtos/decision-portfolio'
@@ -16,6 +18,7 @@ export interface DecisionPortfolioClientProps {
   readonly api: PlatformApiClient
   readonly scope: EnterpriseScopeDto
   readonly identityKey: string
+  readonly organizationName?: string
   readonly portfolioId: string
   readonly initialEvaluation?: PortfolioEvaluationSelection
   readonly initialComparison?: PortfolioEvaluationSelection
@@ -33,8 +36,10 @@ export function DecisionPortfolioClient(props: DecisionPortfolioClientProps) {
   )
 }
 function PortfolioTarget({
+  organizationName,
   api,
   scope,
+  identityKey,
   portfolioId,
   initialEvaluation,
   initialComparison,
@@ -134,6 +139,10 @@ function PortfolioTarget({
   }
   return (
     <EnterpriseShell
+      organizationLabel={organizationName}
+      headerTools={
+        <DecisionHeaderTools api={api} scope={scope} identityKey={identityKey} screen="X01" />
+      }
       tabs={[]}
       readOnlyComparison={
         view ? { currency: view.portfolio.revision.currency, costBasis: 'multiple' } : null
@@ -147,6 +156,7 @@ function PortfolioTarget({
       }}
       statusLabel={busy ? '조회 중' : '조합 검토'}
       navHrefs={{
+        analysis: `/enterprise/${scope.organizationId}/analysis?dataMode=${scope.dataMode}`,
         home: `/enterprise/${scope.organizationId}/decision-home?dataMode=${scope.dataMode}`,
         investment: `/enterprise/${scope.organizationId}/portfolios/${portfolioId}/decision?dataMode=${scope.dataMode}`,
       }}
@@ -182,6 +192,7 @@ function PortfolioTarget({
           </p>
           <ScreenAction
             unavailable={busy}
+            unavailableReason={'요청을 처리하고 있습니다.'}
             onClick={() => void read(selected.current, comparison.current).catch(() => undefined)}
           >
             다시 조회

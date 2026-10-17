@@ -1,3 +1,4 @@
+import { enterpriseUiPort } from './enterprise-ui-runtime-paths'
 // 정식 migration을 적용한 격리 memory DB를 사용하며 과거 디스크 fixture를 보존합니다.
 import { randomUUID } from 'node:crypto'
 import { createEnterpriseTestPglite } from './enterprise-test-storage'
@@ -205,7 +206,7 @@ export async function createUiV6V7Fixture() {
       recordObservationAudit: recordEnterpriseObservationAudit,
     }
     const parsed = parsePlatformConfig({
-      DATABASE_URL: 'postgresql://postgres@localhost:3192/postgres?sslmode=disable',
+      DATABASE_URL: `postgresql://postgres@localhost:${enterpriseUiPort(3192)}/postgres?sslmode=disable`,
       NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: 'pk_test_fixture',
       CLERK_SECRET_KEY: 'sk_test_fixture',
     })

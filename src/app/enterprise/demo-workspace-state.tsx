@@ -47,7 +47,7 @@ export function useDemoWorkspace(scope: DemoWorkspaceScope): DemoWorkspaceFeedba
       })
       .catch((caught) => {
         if (active.current) {
-          setError(caught instanceof Error ? caught.message : '시연 기록 조회 실패')
+          setError(caught instanceof Error ? caught.message : '브라우저 기록 조회 실패')
           setLoading(false)
           setInitialized(true)
         }
@@ -73,14 +73,14 @@ export function useDemoWorkspace(scope: DemoWorkspaceScope): DemoWorkspaceFeedba
       if (active.current) {
         setState(next)
         setError('')
-        setMessage(
-          '이 브라우저에 합성 시연 기록을 저장했습니다. 서버 저장·실제 고객 실적이 아닙니다.',
-        )
+        setMessage('이 브라우저에 기록을 저장했습니다. 서버 저장·실제 고객 실적이 아닙니다.')
       }
       return true
     } catch (caught) {
       if (active.current)
-        setError(caught instanceof Error ? caught.message : '시연 저장 실패 · 입력은 유지됩니다.')
+        setError(
+          caught instanceof Error ? caught.message : '브라우저 저장 실패 · 입력은 유지됩니다.',
+        )
       return false
     } finally {
       busy.current = false

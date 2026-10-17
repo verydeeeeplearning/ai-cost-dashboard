@@ -1,3 +1,5 @@
+import * as currentUi from './current-ui-flows'
+import { enterpriseUiOutputRoot } from '../../support/enterprise-ui-runtime-paths'
 import { test, expect, type APIRequestContext, type Page } from '@playwright/test'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { randomUUID } from 'node:crypto'
@@ -6,7 +8,7 @@ const headers = { Authorization: 'Bearer synthetic-session' }
 const org = '00000000-0000-4000-8000-000000000201'
 const base = `/api/organizations/${org}/enterprise`
 const root = '/enterprise/synthetic-server/screens'
-const output = `${process.env.ENTERPRISE_UI_REPAIR_OUTPUT ?? 'output/enterprise-ui-v6v7/final'}/evidence`
+const output = `${enterpriseUiOutputRoot('output/enterprise-ui-v6v7/final')}/evidence`
 async function control(request: APIRequestContext, data: unknown) {
   const r = await request.post('/__ui-fixture/control', { headers, data })
   expect(r.status()).toBe(200)
@@ -166,6 +168,8 @@ test('J01/J03/J04/J05/J06 원래 여정에 필요한 실제 조작 포트의 재
     (await page.getByRole('button', { name: /금액 근거|원천 비용 상세/ }).count()) > 0,
     { tableDetails: await page.getByRole('table').allTextContents() },
   )
+  await currentUi.revealWorkspaceContext(page)
+  const comparisonContext = (await stats(request)).bootstrap.decision.revision.period
   await fact(
     page,
     'EE-UX-01',
@@ -173,7 +177,12 @@ test('J01/J03/J04/J05/J06 원래 여정에 필요한 실제 조작 포트의 재
     await page
       .getByRole('banner')
       .innerText()
-      .then((t) => t.includes(org)),
+      .then(
+        (t) =>
+          t.includes(org) &&
+          t.includes(comparisonContext.start) &&
+          t.includes(comparisonContext.end),
+      ),
     { header: await page.getByRole('banner').innerText() },
   )
   const cashOptions = await page.getByLabel('금액 기준').locator('option').allTextContents()
@@ -215,6 +224,7 @@ test('J01/J03/J04/J05/J06 원래 여정에 필요한 실제 조작 포트의 재
     },
   )
   await ready(page, 'portfolio')
+  await currentUi.completePortfolioChoices(page, request)
   await click(page, '서버 조합 개정 저장')
   await expect(page.getByTestId('investment-revision')).toBeVisible()
   await click(page, '서버 조합 미리보기')
@@ -224,7 +234,7 @@ test('J01/J03/J04/J05/J06 원래 여정에 필요한 실제 조작 포트의 재
     page,
     'EE-UX-07',
     'portfolio-choice-dependency-controls',
-    (await page.getByLabel('선택 안건').count()) > 0,
+    (await page.getByLabel('조합에 포함').count()) > 0,
     {
       oracle: { ACS: { cash: 10000000, hours: 130 }, BCS: { cash: 11000000, hours: 150 } },
       currentSelectedControls: await page.getByRole('checkbox').count(),
@@ -254,6 +264,7 @@ test('J07 일부 결과 실적 정정은 새 개정·경제 평가를 만들고 
   request,
 }) => {
   await ready(page, 'actuals')
+  await page.getByRole('tab', { name: '실적·경제성', exact: true }).click()
   const initial = await stats(request),
     rows = JSON.parse(initial.bootstrap.measurement.sourceText)
   const cohort = 'v7-' + randomUUID()
@@ -262,7 +273,7 @@ test('J07 일부 결과 실적 정정은 새 개정·경제 평가를 만들고 
     rows[0].sourceRecordKey = 'v7-' + randomUUID()
     rows[0].outcomeId = rows[0].sourceRecordKey
     rows[0].status = status
-    await page.getByLabel('합성 실적 파일').setInputFiles({
+    await page.getByLabel('실적 자료 파일').setInputFiles({
       name: `${status}.json`,
       mimeType: 'application/json',
       buffer: Buffer.from(JSON.stringify(rows)),

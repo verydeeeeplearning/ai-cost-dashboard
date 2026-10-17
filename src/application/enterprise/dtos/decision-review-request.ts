@@ -2,6 +2,7 @@ import type { EnterpriseScope } from '@/domain/enterprise/context'
 import type { DecisionReviewState } from '@/domain/enterprise/decision-review-request'
 import type { DecisionWorkAssigneeOptions } from './decision-work-items'
 export interface DecisionReviewRequestDto extends EnterpriseScope {
+  readonly evaluationContractVersion?: 'token-supply-chain/1'
   readonly requestId: string
   readonly revisionId: string
   readonly generation: number
@@ -30,6 +31,7 @@ export interface DecisionReviewRequestDto extends EnterpriseScope {
   } | null
 }
 export interface CreateDecisionReviewInput {
+  readonly contractVersion?: 'token-supply-chain/1'
   readonly scope: EnterpriseScope
   readonly caseId: string
   readonly evaluationRunId: string
@@ -45,6 +47,7 @@ export interface CreateDecisionReviewInput {
   } | null
 }
 export interface TransitionDecisionReviewInput {
+  readonly contractVersion?: 'token-supply-chain/1'
   readonly scope: EnterpriseScope
   readonly caseId: string
   readonly requestId: string
@@ -62,6 +65,8 @@ export interface DecisionReviewRequestView {
   readonly assigneeOptions: DecisionWorkAssigneeOptions
 }
 export interface DecisionReviewRequestList extends EnterpriseScope {
+  readonly evaluationContractVersion?: 'token-supply-chain/1'
+  readonly canCreateReasonCode?: string | null
   readonly caseId: string
   readonly evaluationRunId: string | null
   readonly evaluationFingerprint: string | null
@@ -72,6 +77,7 @@ export interface DecisionReviewRequestList extends EnterpriseScope {
   readonly reviewedMeans: 'review_only'
 }
 export interface AssignDecisionReviewInput {
+  readonly contractVersion?: 'token-supply-chain/1'
   readonly scope: EnterpriseScope
   readonly caseId: string
   readonly requestId: string

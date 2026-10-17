@@ -1,0 +1,32 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/token-supply-chain-demo-journey.test.ts (2 tests | 2 failed) 5332ms
+   ❯ 세 업무의 등록 공급망 시연 저장 (2)
+     × 한 DB의 세 실제 안건이 등록→job→고정→선택→적용→후속 원천을 고정 ID로 이어갑니다 4483ms
+     × 고정 예상과 적용 뒤 등록한 관측을 구분하며 실제 고객·현금 절감 확인으로 표시하지 않습니다 847ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/token-supply-chain-demo-journey.test.ts > 세 업무의 등록 공급망 시연 저장 > 한 DB의 세 실제 안건이 등록→job→고정→선택→적용→후속 원천을 고정 ID로 이어갑니다
+ FAIL  |db| test/integration/http/enterprise/token-supply-chain-demo-journey.test.ts > 세 업무의 등록 공급망 시연 저장 > 고정 예상과 적용 뒤 등록한 관측을 구분하며 실제 고객·현금 절감 확인으로 표시하지 않습니다
+error: new row for relation "source_evidence" violates check constraint "ck_source_evidence_url"
+ ❯ pe.Ue node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pg-protocol/src/parser.ts:442:11
+ ❯ pe.tt node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pg-protocol/src/parser.ts:220:16
+ ❯ pe.parse node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pg-protocol/src/parser.ts:104:21
+ ❯ N.qe node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/pglite.ts:753:26
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/pglite.ts:706:14
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:5922000
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2616044
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2648530
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2649134
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:5569870
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  07:22:51
+   Duration  14.51s (transform 49%, tests 37%, import 14%)
+

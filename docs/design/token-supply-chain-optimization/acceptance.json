@@ -1,0 +1,1887 @@
+{
+  "schemaVersion": "tso-acceptance-design/2",
+  "status": "planned_trimmed_design_not_executed",
+  "asOf": "2026-10-13",
+  "sourceRefs": [
+    "README.md",
+    "scope-decisions.json",
+    "09-enterprise-scope-reduction.md",
+    "02-screen-and-interaction-design.md",
+    "04-decision-calculation-spec.md",
+    "05-api-storage-state-security.md",
+    "06-synthetic-scenario-and-validation.md",
+    "ux-spec.json",
+    "design-coverage.csv"
+  ],
+  "scope": {
+    "originalFeatureIds": 16,
+    "coreFeatureResponsibilities": 9,
+    "researchQuestionIds": 24,
+    "activeQuestions": 14,
+    "partialQuestions": 7,
+    "outOfNewScopeQuestions": 3,
+    "analysisPresentationPurposes": 7,
+    "surfaces": 7,
+    "criteria": 64,
+    "retiredCriteria": 16,
+    "originalCriteria": 80,
+    "customerConnection": "held",
+    "runtimeVerification": "not_executed",
+    "existingDeliveryState": "unchanged"
+  },
+  "criteria": [
+    {
+      "id": "TSC-A001",
+      "featureIds": ["TSO-F01"],
+      "questionIds": ["Q23"],
+      "graphIds": ["TSO-G01"],
+      "surfaces": ["PUBLIC", "D02", "D03", "EVIDENCE"],
+      "priority": "P0",
+      "preconditions": [
+        "소비하는 고정 source/model/endpoint·지표/단위·조건·시점·권리와 coverage를 준비합니다. 미제공 CI는 미확인으로 둡니다.",
+        "현재 범위의 04 계산 정책·11개 E 예제와 06의 V01~V05·축소 여정을 준비합니다. 필요한 scope·현재 권한·개정·권리를 확인하며 실제 고객 원천은 활성화하지 않습니다."
+      ],
+      "action": "PUBLIC에서 서로 다른 단위·recipe·시점의 후보를 선택하고 TSO-G01의 표와 근거 상세를 엽니다.",
+      "expectedResults": [
+        "그래프·표·상세가 같은 snapshot·원값·단위·설정·효력일·coverage를 표시합니다.",
+        "비교할 수 없는 조건은 차이와 제한 사유를 설명하며 통합 순위를 만들지 않습니다."
+      ],
+      "evidenceType": "contract",
+      "apiRefs": ["existing:public-read", "existing:evidence-read"],
+      "status": "planned",
+      "originFeatureIds": ["TSO-F01"],
+      "originGraphIds": ["TSO-G01"]
+    },
+    {
+      "id": "TSC-A002",
+      "featureIds": ["TSO-F01"],
+      "questionIds": ["Q23"],
+      "graphIds": ["TSO-G01"],
+      "surfaces": ["PUBLIC", "D02", "D03", "EVIDENCE"],
+      "priority": "P0",
+      "preconditions": [
+        "소비하는 고정 source/model/endpoint·지표/단위·조건·시점·권리와 coverage를 준비합니다. 미제공 CI는 미확인으로 둡니다.",
+        "현재 범위의 04 계산 정책·11개 E 예제와 06의 V01~V05·축소 여정을 준비합니다. 필요한 scope·현재 권한·개정·권리를 확인하며 실제 고객 원천은 활성화하지 않습니다."
+      ],
+      "action": "METR의 성공 수준과 scaffold를 바꾸며 시간 지평과 CI 설명을 확인합니다.",
+      "expectedResults": [
+        "사람 전문가 과제 길이와 agent runtime·API latency·고객 성공확률을 구분합니다.",
+        "성공 수준·CI 수준·측정/외삽·방법론·갱신 종료를 각각 표시합니다."
+      ],
+      "evidenceType": "interaction",
+      "apiRefs": ["existing:public-read", "existing:evidence-read"],
+      "status": "planned",
+      "originFeatureIds": ["TSO-F01"],
+      "originGraphIds": ["TSO-G01"]
+    },
+    {
+      "id": "TSC-A003",
+      "featureIds": ["TSO-F01"],
+      "questionIds": ["Q23"],
+      "graphIds": ["TSO-G01"],
+      "surfaces": ["PUBLIC", "D02", "D03", "EVIDENCE"],
+      "priority": "P0",
+      "preconditions": [
+        "소비하는 고정 source/model/endpoint·지표/단위·조건·시점·권리와 coverage를 준비합니다. 미제공 CI는 미확인으로 둡니다.",
+        "현재 범위의 04 계산 정책·11개 E 예제와 06의 V01~V05·축소 여정을 준비합니다. 필요한 scope·현재 권한·개정·권리를 확인하며 실제 고객 원천은 활성화하지 않습니다."
+      ],
+      "action": "source head가 바뀐 뒤 현재 읽기 권리가 유지되는 D03의 고정 근거를 조회합니다.",
+      "expectedResults": [
+        "과거 원값·조건·manifest는 바뀌지 않으며 현재 차이는 별도로 표시합니다.",
+        "원문이 없으면 hash만으로 완전 재현했다고 표시하지 않습니다."
+      ],
+      "evidenceType": "integration",
+      "apiRefs": ["existing:decision-views", "existing:evidence-read"],
+      "status": "planned",
+      "originFeatureIds": ["TSO-F01"],
+      "originGraphIds": ["TSO-G01"]
+    },
+    {
+      "id": "TSC-A004",
+      "featureIds": ["TSO-F01"],
+      "questionIds": ["Q23"],
+      "graphIds": ["TSO-G01"],
+      "surfaces": ["PUBLIC", "D02", "D03", "EVIDENCE"],
+      "priority": "P0",
+      "preconditions": [
+        "소비하는 고정 source/model/endpoint·지표/단위·조건·시점·권리와 coverage를 준비합니다. 미제공 CI는 미확인으로 둡니다.",
+        "현재 범위의 04 계산 정책·11개 E 예제와 06의 V01~V05·축소 여정을 준비합니다. 필요한 scope·현재 권한·개정·권리를 확인하며 실제 고객 원천은 활성화하지 않습니다."
+      ],
+      "action": "schemaVersion이 생략되었거나 2인 기존 공개 snapshot, 새 score·duration·CI의 v3 및 미지원 지표 버전을 각각 요청합니다.",
+      "expectedResults": [
+        "기존 index/accuracy 의미와 payload를 유지합니다.",
+        "새 단위·CI·성공 기준을 typed 값으로 소비하고 미지원 버전은 지원 정보와 안전한 오류를 반환합니다."
+      ],
+      "evidenceType": "contract",
+      "apiRefs": ["existing:public-read", "existing:evidence-read"],
+      "status": "planned",
+      "originFeatureIds": ["TSO-F01"],
+      "originGraphIds": ["TSO-G01"]
+    },
+    {
+      "id": "TSC-A005",
+      "featureIds": ["TSO-F02"],
+      "questionIds": ["Q01", "Q02", "Q10"],
+      "graphIds": ["TSO-G02"],
+      "surfaces": ["PUBLIC", "D02"],
+      "priority": "P0",
+      "preconditions": [
+        "기존 WorkloadRequirementRevision/OutcomeDefinition, 필수 능력·품질/SLO·처리 정책과 등록 dataset/fact/evidence 참조를 준비합니다. 관련 결과의 집단·구성·기간·표본·split/holdout metadata를 확인하며 새 시험 계획을 요구하지 않습니다.",
+        "현재 범위의 04 계산 정책·11개 E 예제와 06의 V01~V05·축소 여정을 준비합니다. 필요한 scope·현재 권한·개정·권리를 확인하며 실제 고객 원천은 활성화하지 않습니다."
+      ],
+      "action": "기존 /services/:serviceId/outcomes kind=requirement 명령으로 합성 업무의 필수 조건 개정을 저장합니다.",
+      "expectedResults": [
+        "기존 WorkloadRequirementRevision과 결과 정의·서비스 scope·권한·transaction·감사를 재사용합니다.",
+        "필요한 능력/정책 필드는 명시적 호환 확장하며 새 requirement profile 집약·동일 의미 route를 만들지 않습니다."
+      ],
+      "evidenceType": "integration",
+      "apiRefs": ["existing:requirement-command"],
+      "status": "planned",
+      "originFeatureIds": ["TSO-F02"],
+      "originGraphIds": ["TSO-G02"]
+    },
+    {
+      "id": "TSC-A006",
+      "featureIds": ["TSO-F02"],
+      "questionIds": ["Q01", "Q02", "Q10"],
+      "graphIds": ["TSO-G02"],
+      "surfaces": ["PUBLIC", "D02"],
+      "priority": "P0",
+      "preconditions": [
+        "기존 WorkloadRequirementRevision/OutcomeDefinition, 필수 능력·품질/SLO·처리 정책과 등록 dataset/fact/evidence 참조를 준비합니다. 관련 결과의 집단·구성·기간·표본·split/holdout metadata를 확인하며 새 시험 계획을 요구하지 않습니다.",
+        "현재 범위의 04 계산 정책·11개 E 예제와 06의 V01~V05·축소 여정을 준비합니다. 필요한 scope·현재 권한·개정·권리를 확인하며 실제 고객 원천은 활성화하지 않습니다."
+      ],
+      "action": "같은 업무 조건에서 pass/fail/unknown 후보의 TSO-G02 행렬과 필터를 확인합니다.",
+      "expectedResults": [
+        "확인한 평가 범위와 가능·불가·미확인을 분리합니다.",
+        "필수 위반은 excluded, 미확인은 pending_validation이며 공개 점수로 eligible로 바꾸지 않습니다."
+      ],
+      "evidenceType": "synthetic_oracle",
+      "apiRefs": ["API-N06", "existing:decision-views"],
+      "status": "planned",
+      "originFeatureIds": ["TSO-F02"],
+      "originGraphIds": ["TSO-G02"]
+    },
+    {
+      "id": "TSC-A007",
+      "featureIds": ["TSO-F02"],
+      "questionIds": ["Q01", "Q02", "Q10"],
+      "graphIds": ["TSO-G02"],
+      "surfaces": ["PUBLIC", "D02"],
+      "priority": "P0",
+      "preconditions": [
+        "기존 WorkloadRequirementRevision/OutcomeDefinition, 필수 능력·품질/SLO·처리 정책과 등록 dataset/fact/evidence 참조를 준비합니다. 관련 결과의 집단·구성·기간·표본·split/holdout metadata를 확인하며 새 시험 계획을 요구하지 않습니다.",
+        "현재 범위의 04 계산 정책·11개 E 예제와 06의 V01~V05·축소 여정을 준비합니다. 필요한 scope·현재 권한·개정·권리를 확인하며 실제 고객 원천은 활성화하지 않습니다."
+      ],
+      "action": "높은 공개 지수와 related benchmark applicability를 D02 업무 요구에 대조합니다.",
+      "expectedResults": [
+        "공개 지수와 고객 업무 합격률을 별도 근거로 표시합니다.",
+        "related는 실측 품질 binding이 아니며 검증할 rubric과 누락 근거를 제시합니다."
+      ],
+      "evidenceType": "interaction",
+      "apiRefs": ["API-N01", "existing:public-read"],
+      "status": "planned",
+      "originFeatureIds": ["TSO-F02"],
+      "originGraphIds": ["TSO-G02"]
+    },
+    {
+      "id": "TSC-A008",
+      "featureIds": ["TSO-F02"],
+      "questionIds": ["Q01", "Q02", "Q10"],
+      "graphIds": ["TSO-G02"],
+      "surfaces": ["PUBLIC", "D02"],
+      "priority": "P0",
+      "preconditions": [
+        "기존 WorkloadRequirementRevision/OutcomeDefinition, 필수 능력·품질/SLO·처리 정책과 등록 dataset/fact/evidence 참조를 준비합니다. 관련 결과의 집단·구성·기간·표본·split/holdout metadata를 확인하며 새 시험 계획을 요구하지 않습니다.",
+        "현재 범위의 04 계산 정책·11개 E 예제와 06의 V01~V05·축소 여정을 준비합니다. 필요한 scope·현재 권한·개정·권리를 확인하며 실제 고객 원천은 활성화하지 않습니다."
+      ],
+      "action": "04 E11 조건의 저가 후보가 있는 업무의 requirement 개정을 바꾸고 새 분석을 요청합니다.",
+      "expectedResults": [
+        "새 requirement 기준으로 필수 조건을 다시 판정합니다.",
+        "04 E11처럼 조건부 원가는 보존하되 SLO fail·정책 unknown 후보를 확정 추천하지 않습니다."
+      ],
+      "evidenceType": "synthetic_oracle",
+      "apiRefs": ["existing:requirement-command", "API-N06"],
+      "status": "planned",
+      "originFeatureIds": ["TSO-F02"],
+      "originGraphIds": ["TSO-G02"]
+    },
+    {
+      "id": "TSC-A009",
+      "featureIds": ["TSO-F03"],
+      "questionIds": ["Q02", "Q10", "Q14"],
+      "graphIds": [],
+      "surfaces": ["PUBLIC", "D02"],
+      "priority": "P0",
+      "preconditions": [
+        "허용된 회사 업무/기존 안건과 선택한 model_endpoint 또는 gpu_recipe의 고정 출처·가격/측정 조건을 준비합니다.",
+        "현재 범위의 04 계산 정책·11개 E 예제와 06의 V01~V05·축소 여정을 준비합니다. 필요한 scope·현재 권한·개정·권리를 확인하며 실제 고객 원천은 활성화하지 않습니다."
+      ],
+      "action": "PUBLIC의 모델 endpoint와 GPU recipe 선택을 각각 접근 가능한 기존 회사 안건으로 보내 N01 preview를 요청합니다.",
+      "expectedResults": [
+        "서버가 등록 원천과 고정 조건을 해석해 대상 업무·정규화 조건·previewHash를 반환합니다.",
+        "탐색/preview만으로 case·alternative·evaluation·선택·승인을 생성하지 않습니다.",
+        "GPU 측정 recipe를 공급 offer/배정으로 간주하지 않으며 가격/offer 미확인은 unknown입니다. 서버가 고정 참조를 해석하고 전달 branch를 검사합니다."
+      ],
+      "evidenceType": "integration",
+      "apiRefs": ["API-N01"],
+      "status": "planned",
+      "originFeatureIds": ["TSO-F03"],
+      "originGraphIds": ["TSO-G03"]
+    },
+    {
+      "id": "TSC-A010",
+      "featureIds": ["TSO-F03"],
+      "questionIds": ["Q02", "Q10", "Q14"],
+      "graphIds": [],
+      "surfaces": ["PUBLIC", "D02"],
+      "priority": "P0",
+      "preconditions": [
+        "허용된 회사 업무/기존 안건과 선택한 model_endpoint 또는 gpu_recipe의 고정 출처·가격/측정 조건을 준비합니다.",
+        "현재 범위의 04 계산 정책·11개 E 예제와 06의 V01~V05·축소 여정을 준비합니다. 필요한 scope·현재 권한·개정·권리를 확인하며 실제 고객 원천은 활성화하지 않습니다."
+      ],
+      "action": "같은 preview 입력·expectedCaseRevisionId·expectedPreviewHash와 현재 권한으로 N02 저장 후 재조회합니다.",
+      "expectedResults": [
+        "새 case/alternative revision에 선택 원천·조건을 보존하며 동일 멱등 요청은 같은 receipt입니다.",
+        "freeze·선택·승인·지급·runtime을 자동 생성하지 않습니다."
+      ],
+      "evidenceType": "integration",
+      "apiRefs": ["API-N02", "existing:decision-views"],
+      "status": "planned",
+      "originFeatureIds": ["TSO-F03"],
+      "originGraphIds": ["TSO-G03"]
+    },
+    {
+      "id": "TSC-A011",
+      "featureIds": ["TSO-F03"],
+      "questionIds": ["Q02", "Q10", "Q14"],
+      "graphIds": [],
+      "surfaces": ["PUBLIC", "D02"],
+      "priority": "P0",
+      "preconditions": [
+        "허용된 회사 업무/기존 안건과 선택한 model_endpoint 또는 gpu_recipe의 고정 출처·가격/측정 조건을 준비합니다.",
+        "현재 범위의 04 계산 정책·11개 E 예제와 06의 V01~V05·축소 여정을 준비합니다. 필요한 scope·현재 권한·개정·권리를 확인하며 실제 고객 원천은 활성화하지 않습니다."
+      ],
+      "action": "preview 후 개정/조건을 바꾸거나 응답 순서를 뒤집은 상태에서 저장을 시도합니다.",
+      "expectedResults": [
+        "실패/충돌을 성공으로 표시하지 않고 선택·필터·가정·대상 업무를 보존합니다.",
+        "예전 응답이 현재 조건을 덮어쓰지 않으며 다시 읽기/새 preview를 제공합니다."
+      ],
+      "evidenceType": "synthetic_journey",
+      "apiRefs": ["API-N01", "API-N02"],
+      "status": "planned",
+      "originFeatureIds": ["TSO-F03"],
+      "originGraphIds": ["TSO-G03"]
+    },
+    {
+      "id": "TSC-A012",
+      "featureIds": ["TSO-F03"],
+      "questionIds": ["Q02", "Q10", "Q14"],
+      "graphIds": [],
+      "surfaces": ["PUBLIC", "D02"],
+      "priority": "P0",
+      "preconditions": [
+        "허용된 회사 업무/기존 안건과 선택한 model_endpoint 또는 gpu_recipe의 고정 출처·가격/측정 조건을 준비합니다.",
+        "현재 범위의 04 계산 정책·11개 E 예제와 06의 V01~V05·축소 여정을 준비합니다. 필요한 scope·현재 권한·개정·권리를 확인하며 실제 고객 원천은 활성화하지 않습니다."
+      ],
+      "action": "성공 receipt와 필수 근거 unknown이 있는 대안을 N07로 검토용 고정하고 D03을 조회합니다.",
+      "expectedResults": [
+        "목적·manifest·미확인과 제한된 다음 행동을 함께 고정합니다.",
+        "미확인 packet 고정은 검토 기록이며 실행 적격 선택·추천·승인 완료가 아닙니다."
+      ],
+      "evidenceType": "integration",
+      "apiRefs": ["API-N07", "existing:review-actions"],
+      "status": "planned",
+      "originFeatureIds": ["TSO-F03"],
+      "originGraphIds": ["TSO-G03"]
+    },
+    {
+      "id": "TSC-A018",
+      "featureIds": ["TSO-F02"],
+      "questionIds": ["Q01", "Q02", "Q04", "Q06", "Q15"],
+      "graphIds": ["TSO-G02"],
+      "surfaces": ["D02", "D03"],
+      "priority": "P0",
+      "preconditions": [
+        "기존 WorkloadRequirementRevision/OutcomeDefinition, 필수 능력·품질/SLO·처리 정책과 등록 dataset/fact/evidence 참조를 준비합니다. 관련 결과의 집단·구성·기간·표본·split/holdout metadata를 확인하며 새 시험 계획을 요구하지 않습니다.",
+        "현재 범위의 04 계산 정책·11개 E 예제와 06의 V01~V05·축소 여정을 준비합니다. 필요한 scope·현재 권한·개정·권리를 확인하며 실제 고객 원천은 활성화하지 않습니다."
+      ],
+      "action": "등록된 합성 measurement dataset/fact/evidence 결과 참조를 기존 안건·대안/요구에 연결해 조회합니다.",
+      "expectedResults": [
+        "현재 scope·권리·같은 정의/pack·cohort·config·기간·split/holdout metadata와 표본·누락·정정을 검사합니다.",
+        "동등하지 않은 결과 연결을 거부하거나 제한하며 공개 proxy·합성·관측을 구분합니다. 임의 점수를 실측으로 받지 않고 독립 검증 계획 생성이 선행 조건이 아닙니다."
+      ],
+      "evidenceType": "contract",
+      "apiRefs": ["existing:registered-results-binding", "existing:fact-feed"],
+      "status": "planned",
+      "originFeatureIds": ["TSO-F05"],
+      "originGraphIds": ["TSO-G05"]
+    },
+    {
+      "id": "TSC-A020",
+      "featureIds": ["TSO-F02"],
+      "questionIds": ["Q01", "Q02", "Q04", "Q06", "Q15"],
+      "graphIds": ["TSO-G02"],
+      "surfaces": ["D02", "D03"],
+      "priority": "P0",
+      "preconditions": [
+        "기존 WorkloadRequirementRevision/OutcomeDefinition, 필수 능력·품질/SLO·처리 정책과 등록 dataset/fact/evidence 참조를 준비합니다. 관련 결과의 집단·구성·기간·표본·split/holdout metadata를 확인하며 새 시험 계획을 요구하지 않습니다.",
+        "현재 범위의 04 계산 정책·11개 E 예제와 06의 V01~V05·축소 여정을 준비합니다. 필요한 scope·현재 권한·개정·권리를 확인하며 실제 고객 원천은 활성화하지 않습니다."
+      ],
+      "action": "등록 결과의 표본/누락·필수 unknown과 남은 확인 조건을 보고 허용된 검토 packet을 고정합니다.",
+      "expectedResults": [
+        "확인 부분·누락·현재 허용 결론을 같이 고정하고 남은 조건을 기존 검토 기록에 연결합니다.",
+        "고정은 실행 적격/고객 검증 완료가 아니며 새 검증 계획·시험 실행을 자동 생성하지 않습니다."
+      ],
+      "evidenceType": "synthetic_journey",
+      "apiRefs": ["API-N07", "existing:decision-views"],
+      "status": "planned",
+      "originFeatureIds": ["TSO-F05"],
+      "originGraphIds": ["TSO-G05"]
+    },
+    {
+      "id": "TSC-A025",
+      "featureIds": ["TSO-F07"],
+      "questionIds": ["Q04", "Q09", "Q11", "Q24"],
+      "graphIds": ["TSO-G07"],
+      "surfaces": ["D02", "D04"],
+      "priority": "P0",
+      "preconditions": [
+        "같은 기간/집단의 고유 사용·청구·credit 및 등록 구성의 입력량/cache·검색/도구/검수 비용을 준비합니다. 원천 포함 관계와 대사 범위가 필요하며 전수 raw trace는 필수가 아닙니다.",
+        "현재 범위의 04 계산 정책·11개 E 예제와 06의 V01~V05·축소 여정을 준비합니다. 필요한 scope·현재 권한·개정·권리를 확인하며 실제 고객 원천은 활성화하지 않습니다."
+      ],
+      "action": "04 E02의 원천 meter 계약으로 TSO-G07의 비용과 원값 표를 조회합니다.",
+      "expectedResults": [
+        "부분집합 토큰을 일반 input/output에 다시 더하지 않고 04 E02와 일치합니다.",
+        "원천 단위·요율을 보존하고 부분집합 위반은 invalid입니다."
+      ],
+      "evidenceType": "synthetic_oracle",
+      "apiRefs": ["API-N06", "existing:fact-feed"],
+      "status": "planned",
+      "originFeatureIds": ["TSO-F07"],
+      "originGraphIds": ["TSO-G07"]
+    },
+    {
+      "id": "TSC-A026",
+      "featureIds": ["TSO-F07"],
+      "questionIds": ["Q04", "Q09", "Q11", "Q24"],
+      "graphIds": ["TSO-G07"],
+      "surfaces": ["D02", "D04"],
+      "priority": "P0",
+      "preconditions": [
+        "같은 기간/집단의 고유 사용·청구·credit 및 등록 구성의 입력량/cache·검색/도구/검수 비용을 준비합니다. 원천 포함 관계와 대사 범위가 필요하며 전수 raw trace는 필수가 아닙니다.",
+        "현재 범위의 04 계산 정책·11개 E 예제와 06의 V01~V05·축소 여정을 준비합니다. 필요한 scope·현재 권한·개정·권리를 확인하며 실제 고객 원천은 활성화하지 않습니다."
+      ],
+      "action": "같은 집단의 전체 시도 비용·직접 joint 결과만 있는 집계 경로와, 선택된 root/attempt/retry/fallback 상세가 있는 경로를 각각 조회합니다.",
+      "expectedResults": [
+        "성공한 마지막 호출뿐 아니라 해당 집단의 고유 유료 시도와 도구/검수 비용을 포함합니다.",
+        "추적 누락·미귀속·coverage를 표시하고 token/attempt를 typed 계산에 소비합니다.",
+        "집계만으로 비용·직접 공동 분모를 확인할 수 있으면 그 범위의 업무당 원가를 계산합니다. 원인별 상세가 없으면 그 분해만 partial이며 전수 raw trace 수집을 선행 요구하지 않습니다."
+      ],
+      "evidenceType": "integration",
+      "apiRefs": ["API-N06", "existing:fact-feed"],
+      "status": "planned",
+      "originFeatureIds": ["TSO-F07"],
+      "originGraphIds": ["TSO-G07"]
+    },
+    {
+      "id": "TSC-A027",
+      "featureIds": ["TSO-F07"],
+      "questionIds": ["Q04", "Q09", "Q11", "Q24"],
+      "graphIds": ["TSO-G07"],
+      "surfaces": ["D02", "D04"],
+      "priority": "P0",
+      "preconditions": [
+        "같은 기간/집단의 고유 사용·청구·credit 및 등록 구성의 입력량/cache·검색/도구/검수 비용을 준비합니다. 원천 포함 관계와 대사 범위가 필요하며 전수 raw trace는 필수가 아닙니다.",
+        "현재 범위의 04 계산 정책·11개 E 예제와 06의 V01~V05·축소 여정을 준비합니다. 필요한 scope·현재 권한·개정·권리를 확인하며 실제 고객 원천은 활성화하지 않습니다."
+      ],
+      "action": "04 E02의 gateway 추정·provider 청구·credit·effective/cash를 basis별로 조회합니다.",
+      "expectedResults": [
+        "같은 사건의 관점을 더하지 않고 oracle과 일치합니다.",
+        "정정·환급·잔차를 표시하며 누락 조정을 0 또는 알려진 하한으로 단정하지 않습니다."
+      ],
+      "evidenceType": "synthetic_oracle",
+      "apiRefs": ["API-N06", "existing:fact-feed"],
+      "status": "planned",
+      "originFeatureIds": ["TSO-F07"],
+      "originGraphIds": ["TSO-G07"]
+    },
+    {
+      "id": "TSC-A028",
+      "featureIds": ["TSO-F07"],
+      "questionIds": ["Q04", "Q09", "Q11", "Q24"],
+      "graphIds": ["TSO-G07"],
+      "surfaces": ["D02", "D04"],
+      "priority": "P0",
+      "preconditions": [
+        "같은 기간/집단의 고유 사용·청구·credit 및 등록 구성의 입력량/cache·검색/도구/검수 비용을 준비합니다. 원천 포함 관계와 대사 범위가 필요하며 전수 raw trace는 필수가 아닙니다.",
+        "현재 범위의 04 계산 정책·11개 E 예제와 06의 V01~V05·축소 여정을 준비합니다. 필요한 scope·현재 권한·개정·권리를 확인하며 실제 고객 원천은 활성화하지 않습니다."
+      ],
+      "action": "04 E01/E06의 공유 배부와 공동 채택 분모로 안건/조직 합계·단위 원가를 조회합니다.",
+      "expectedResults": [
+        "배부+미배부를 보존하고 공유 사건은 한 번만 합산합니다.",
+        "공동 분모 0은 미산정이며 요청당 비용과 성공 업무당 원가를 구분합니다."
+      ],
+      "evidenceType": "synthetic_oracle",
+      "apiRefs": ["API-N06", "existing:decision-views"],
+      "status": "planned",
+      "originFeatureIds": ["TSO-F07"],
+      "originGraphIds": ["TSO-G07"]
+    },
+    {
+      "id": "TSC-A029",
+      "featureIds": ["TSO-F07"],
+      "questionIds": ["Q08", "Q09", "Q17"],
+      "graphIds": ["TSO-G07"],
+      "surfaces": ["D02"],
+      "priority": "P1",
+      "preconditions": [
+        "같은 기간/집단의 고유 사용·청구·credit 및 등록 구성의 입력량/cache·검색/도구/검수 비용을 준비합니다. 원천 포함 관계와 대사 범위가 필요하며 전수 raw trace는 필수가 아닙니다.",
+        "현재 범위의 04 계산 정책·11개 E 예제와 06의 V01~V05·축소 여정을 준비합니다. 필요한 scope·현재 권한·개정·권리를 확인하며 실제 고객 원천은 활성화하지 않습니다."
+      ],
+      "action": "등록된 RAG 구성의 indexing·retrieval·generation 비용과 같은 기간/수요로 04 E03의 공통 구성 원가를 조회합니다.",
+      "expectedResults": [
+        "일회 비용과 조회별 비용·공동 채택을 같은 범위로 계산해 E03 원값과 일치합니다.",
+        "정의된 구성의 비용을 F07에 포함하며 top-k/chunk/TTL 튜닝 또는 RAG 설계 job을 요구하지 않습니다."
+      ],
+      "evidenceType": "synthetic_oracle",
+      "apiRefs": ["API-N06"],
+      "status": "planned",
+      "originFeatureIds": ["TSO-F08"],
+      "originGraphIds": ["TSO-G08"]
+    },
+    {
+      "id": "TSC-A030",
+      "featureIds": ["TSO-F07"],
+      "questionIds": ["Q08", "Q09", "Q17"],
+      "graphIds": ["TSO-G07"],
+      "surfaces": ["D02"],
+      "priority": "P1",
+      "preconditions": [
+        "같은 기간/집단의 고유 사용·청구·credit 및 등록 구성의 입력량/cache·검색/도구/검수 비용을 준비합니다. 원천 포함 관계와 대사 범위가 필요하며 전수 raw trace는 필수가 아닙니다.",
+        "현재 범위의 04 계산 정책·11개 E 예제와 06의 V01~V05·축소 여정을 준비합니다. 필요한 scope·현재 권한·개정·권리를 확인하며 실제 고객 원천은 활성화하지 않습니다."
+      ],
+      "action": "이미 등록된 검색 구성의 검색 지표와 같은 평가 집단의 최종 품질·SLO·채택 결과를 대조합니다.",
+      "expectedResults": [
+        "검색 지표가 최종 답변 합격률로 바뀌지 않습니다.",
+        "같은 pack의 인용/품질/채택과 미측정 범위를 별도로 표시합니다."
+      ],
+      "evidenceType": "synthetic_oracle",
+      "apiRefs": ["existing:registered-results-binding", "API-N06"],
+      "status": "planned",
+      "originFeatureIds": ["TSO-F08"],
+      "originGraphIds": ["TSO-G08"]
+    },
+    {
+      "id": "TSC-A031",
+      "featureIds": ["TSO-F07"],
+      "questionIds": ["Q08", "Q09", "Q17"],
+      "graphIds": ["TSO-G07"],
+      "surfaces": ["D02"],
+      "priority": "P1",
+      "preconditions": [
+        "같은 기간/집단의 고유 사용·청구·credit 및 등록 구성의 입력량/cache·검색/도구/검수 비용을 준비합니다. 원천 포함 관계와 대사 범위가 필요하며 전수 raw trace는 필수가 아닙니다.",
+        "현재 범위의 04 계산 정책·11개 E 예제와 06의 V01~V05·축소 여정을 준비합니다. 필요한 scope·현재 권한·개정·권리를 확인하며 실제 고객 원천은 활성화하지 않습니다."
+      ],
+      "action": "등록 후보의 입력량·tokenizer·문맥 한계를 대조해 같은 기간의 비용/적격성을 조회합니다.",
+      "expectedResults": [
+        "문자 수를 근거 없이 같은 token 수로 바꾸지 않습니다.",
+        "모델별 문맥/출력 여유·절단·domain을 설명하고 불가/미확인을 구분합니다."
+      ],
+      "evidenceType": "contract",
+      "apiRefs": ["API-N06"],
+      "status": "planned",
+      "originFeatureIds": ["TSO-F08"],
+      "originGraphIds": ["TSO-G08"]
+    },
+    {
+      "id": "TSC-A033",
+      "featureIds": ["TSO-F09"],
+      "questionIds": ["Q12", "Q13", "Q15", "Q16", "Q18", "Q21"],
+      "graphIds": ["TSO-G09"],
+      "surfaces": ["PUBLIC", "D02", "X01"],
+      "priority": "P1",
+      "preconditions": [
+        "용량 또는 마감별 공급을 결정할 안건의 수요·SLO·선언한 공급안·확인된 적격/확보 용량과 측정 적용 범위를 준비합니다. 전체 도착 trace·scheduler 입력은 요구하지 않습니다.",
+        "현재 범위의 04 계산 정책·11개 E 예제와 06의 V01~V05·축소 여정을 준비합니다. 필요한 scope·현재 권한·개정·권리를 확인하며 실제 고객 원천은 활성화하지 않습니다."
+      ],
+      "action": "같은 길이·동시성·engine의 goodput과 합성 배정으로 TSO-G09의 필요/확보/부족을 조회합니다.",
+      "expectedResults": [
+        "공개 peak·공개 quota·측정 goodput·tenant 배정량을 구분합니다.",
+        "안건 배정량을 다른 안건이나 전사 확보량으로 확대하지 않습니다."
+      ],
+      "evidenceType": "synthetic_oracle",
+      "apiRefs": ["API-N06"],
+      "status": "planned",
+      "originFeatureIds": ["TSO-F09"],
+      "originGraphIds": ["TSO-G09"]
+    },
+    {
+      "id": "TSC-A034",
+      "featureIds": ["TSO-F09"],
+      "questionIds": ["Q12", "Q13", "Q15", "Q16", "Q18", "Q21"],
+      "graphIds": ["TSO-G09"],
+      "surfaces": ["PUBLIC", "D02", "X01"],
+      "priority": "P1",
+      "preconditions": [
+        "용량 또는 마감별 공급을 결정할 안건의 수요·SLO·선언한 공급안·확인된 적격/확보 용량과 측정 적용 범위를 준비합니다. 전체 도착 trace·scheduler 입력은 요구하지 않습니다.",
+        "현재 범위의 04 계산 정책·11개 E 예제와 06의 V01~V05·축소 여정을 준비합니다. 필요한 scope·현재 권한·개정·권리를 확인하며 실제 고객 원천은 활성화하지 않습니다."
+      ],
+      "action": "평균만 있는 후보와 p95/p99·queue·burst coverage가 있는 후보의 SLO를 비교합니다.",
+      "expectedResults": [
+        "평균 latency/peak throughput으로 p99·SLO를 보증하지 않습니다.",
+        "측정 범위·여유·공동 품질/SLO에 따라 pass/fail/unknown을 반환합니다."
+      ],
+      "evidenceType": "synthetic_oracle",
+      "apiRefs": ["API-N06"],
+      "status": "planned",
+      "originFeatureIds": ["TSO-F09"],
+      "originGraphIds": ["TSO-G09"]
+    },
+    {
+      "id": "TSC-A035",
+      "featureIds": ["TSO-F09"],
+      "questionIds": ["Q12", "Q13", "Q15", "Q16", "Q18", "Q21"],
+      "graphIds": ["TSO-G09"],
+      "surfaces": ["PUBLIC", "D02", "X01"],
+      "priority": "P1",
+      "preconditions": [
+        "용량 또는 마감별 공급을 결정할 안건의 수요·SLO·선언한 공급안·확인된 적격/확보 용량과 측정 적용 범위를 준비합니다. 전체 도착 trace·scheduler 입력은 요구하지 않습니다.",
+        "현재 범위의 04 계산 정책·11개 E 예제와 06의 V01~V05·축소 여정을 준비합니다. 필요한 scope·현재 권한·개정·권리를 확인하며 실제 고객 원천은 활성화하지 않습니다."
+      ],
+      "action": "04 E04 수요를 자원 경계 양쪽과 0으로 바꾸어 용량·비용을 조회합니다.",
+      "expectedResults": [
+        "정수 칩·묶음·비용 계단이 04 E04 oracle과 일치합니다.",
+        "수요 0에서도 취소 불가 최소 의무가 남습니다."
+      ],
+      "evidenceType": "synthetic_oracle",
+      "apiRefs": ["API-N06"],
+      "status": "planned",
+      "originFeatureIds": ["TSO-F09"],
+      "originGraphIds": ["TSO-G09"]
+    },
+    {
+      "id": "TSC-A036",
+      "featureIds": ["TSO-F09"],
+      "questionIds": ["Q12", "Q13", "Q15", "Q16", "Q18", "Q21"],
+      "graphIds": ["TSO-G09"],
+      "surfaces": ["PUBLIC", "D02", "X01"],
+      "priority": "P1",
+      "preconditions": [
+        "용량 또는 마감별 공급을 결정할 안건의 수요·SLO·선언한 공급안·확인된 적격/확보 용량과 측정 적용 범위를 준비합니다. 전체 도착 trace·scheduler 입력은 요구하지 않습니다.",
+        "현재 범위의 04 계산 정책·11개 E 예제와 06의 V01~V05·축소 여정을 준비합니다. 필요한 scope·현재 권한·개정·권리를 확인하며 실제 고객 원천은 활성화하지 않습니다."
+      ],
+      "action": "측정과 다른 길이·정밀도·동시성·공유 간섭의 분석을 요청합니다.",
+      "expectedResults": [
+        "등록 curve 밖은 근거 제한/미확인을 표시합니다.",
+        "임의 선형 확대·품질 보존을 가정하지 않고 검증 조건을 제공합니다."
+      ],
+      "evidenceType": "contract",
+      "apiRefs": ["existing:registered-results-read", "API-N06"],
+      "status": "planned",
+      "originFeatureIds": ["TSO-F09"],
+      "originGraphIds": ["TSO-G09"]
+    },
+    {
+      "id": "TSC-A037",
+      "featureIds": ["TSO-F09"],
+      "questionIds": ["Q11", "Q12", "Q13", "Q18"],
+      "graphIds": ["TSO-G09"],
+      "surfaces": ["D02", "X01"],
+      "priority": "P1",
+      "preconditions": [
+        "용량 또는 마감별 공급을 결정할 안건의 수요·SLO·선언한 공급안·확인된 적격/확보 용량과 측정 적용 범위를 준비합니다. 전체 도착 trace·scheduler 입력은 요구하지 않습니다.",
+        "현재 범위의 04 계산 정책·11개 E 예제와 06의 V01~V05·축소 여정을 준비합니다. 필요한 scope·현재 권한·개정·권리를 확인하며 실제 고객 원천은 활성화하지 않습니다."
+      ],
+      "action": "같은 수요와 명시한 마감에 대해 선언한 실시간/batch/예비 공급안을 비교합니다.",
+      "expectedResults": [
+        "해당 요금·마감·확보 조건과 부족/미확인을 같은 표로 반환하며 batch/Flex를 실시간 SLO 충족으로 자동 해석하지 않습니다.",
+        "root별 일정·시간대 최적 배분은 생성하지 않으며 관측되지 않은 queue/마감 충족을 확정하지 않습니다."
+      ],
+      "evidenceType": "synthetic_oracle",
+      "apiRefs": ["API-N06"],
+      "status": "planned",
+      "originFeatureIds": ["TSO-F10"],
+      "originGraphIds": ["TSO-G10"]
+    },
+    {
+      "id": "TSC-A038",
+      "featureIds": ["TSO-F09"],
+      "questionIds": ["Q11", "Q12", "Q13", "Q18"],
+      "graphIds": ["TSO-G09"],
+      "surfaces": ["D02", "X01"],
+      "priority": "P1",
+      "preconditions": [
+        "용량 또는 마감별 공급을 결정할 안건의 수요·SLO·선언한 공급안·확인된 적격/확보 용량과 측정 적용 범위를 준비합니다. 전체 도착 trace·scheduler 입력은 요구하지 않습니다.",
+        "현재 범위의 04 계산 정책·11개 E 예제와 06의 V01~V05·축소 여정을 준비합니다. 필요한 scope·현재 권한·개정·권리를 확인하며 실제 고객 원천은 활성화하지 않습니다."
+      ],
+      "action": "등록된 fallback 구성의 종단 관측 또는 선언한 지연 한계를 같은 기준안과 비교합니다.",
+      "expectedResults": [
+        "첫 실패·재시도 비용과 관측된 종단/대기 포함 범위를 보존합니다.",
+        "fallback 자체 지연만으로 마감 충족을 확정하지 않으며 상세 trace가 없으면 원인별 분해를 partial로 제한합니다."
+      ],
+      "evidenceType": "synthetic_oracle",
+      "apiRefs": ["API-N06"],
+      "status": "planned",
+      "originFeatureIds": ["TSO-F10"],
+      "originGraphIds": ["TSO-G10"]
+    },
+    {
+      "id": "TSC-A039",
+      "featureIds": ["TSO-F09"],
+      "questionIds": ["Q11", "Q12", "Q13", "Q18"],
+      "graphIds": ["TSO-G09"],
+      "surfaces": ["D02", "X01"],
+      "priority": "P1",
+      "preconditions": [
+        "용량 또는 마감별 공급을 결정할 안건의 수요·SLO·선언한 공급안·확인된 적격/확보 용량과 측정 적용 범위를 준비합니다. 전체 도착 trace·scheduler 입력은 요구하지 않습니다.",
+        "현재 범위의 04 계산 정책·11개 E 예제와 06의 V01~V05·축소 여정을 준비합니다. 필요한 scope·현재 권한·개정·권리를 확인하며 실제 고객 원천은 활성화하지 않습니다."
+      ],
+      "action": "같은 기반의 다른 브랜드 및 금지된 복구 경로를 예비 조합으로 요청합니다.",
+      "expectedResults": [
+        "브랜드 수를 독립 복구 수·독립 장애 확률로 쓰지 않습니다.",
+        "정책·quota·실제 배정으로 조합을 제한하며 허용되지 않은 조합을 적격으로 선택하지 않습니다."
+      ],
+      "evidenceType": "synthetic_oracle",
+      "apiRefs": ["API-N06"],
+      "status": "planned",
+      "originFeatureIds": ["TSO-F10"],
+      "originGraphIds": ["TSO-G10"]
+    },
+    {
+      "id": "TSC-A041",
+      "featureIds": ["TSO-F11"],
+      "questionIds": ["Q08", "Q09", "Q14", "Q15", "Q16", "Q17", "Q18", "Q20"],
+      "graphIds": ["TSO-G11"],
+      "surfaces": ["PUBLIC", "D02", "X01"],
+      "priority": "P1",
+      "preconditions": [
+        "동일 workload/recipe·수요·적용 가능한 공급가격·물리 자원과 관련 국내 비용/FX를 준비합니다. 자가 운영은 해당 안건에서만 비교하고 누락 전체 요금은 partial입니다.",
+        "현재 범위의 04 계산 정책·11개 E 예제와 06의 V01~V05·축소 여정을 준비합니다. 필요한 scope·현재 권한·개정·권리를 확인하며 실제 고객 원천은 활성화하지 않습니다."
+      ],
+      "action": "API/임대/자가 운영의 모델·engine·품질·부하·물리 칩·strictV2로 TSO-G11을 조회합니다.",
+      "expectedResults": [
+        "동등 조건과 같은 basis 곡선을 직접 비교합니다.",
+        "TP/EP·prefill/decode를 무조건 곱하지 않고 고유 물리 자원·공유 pool을 구분합니다."
+      ],
+      "evidenceType": "synthetic_oracle",
+      "apiRefs": ["API-N06"],
+      "status": "planned",
+      "originFeatureIds": ["TSO-F11"],
+      "originGraphIds": ["TSO-G11"]
+    },
+    {
+      "id": "TSC-A042",
+      "featureIds": ["TSO-F11"],
+      "questionIds": ["Q08", "Q09", "Q14", "Q15", "Q16", "Q17", "Q18", "Q20"],
+      "graphIds": ["TSO-G11"],
+      "surfaces": ["PUBLIC", "D02", "X01"],
+      "priority": "P1",
+      "preconditions": [
+        "동일 workload/recipe·수요·적용 가능한 공급가격·물리 자원과 관련 국내 비용/FX를 준비합니다. 자가 운영은 해당 안건에서만 비교하고 누락 전체 요금은 partial입니다.",
+        "현재 범위의 04 계산 정책·11개 E 예제와 06의 V01~V05·축소 여정을 준비합니다. 필요한 scope·현재 권한·개정·권리를 확인하며 실제 고객 원천은 활성화하지 않습니다."
+      ],
+      "action": "04 E09의 GPU 포함 IT·PUE·시설 kWh·임대료로 원가 상세를 비교합니다.",
+      "expectedResults": [
+        "GPU를 IT에 다시 더하거나 PUE를 중복 적용하지 않고 oracle과 일치합니다.",
+        "임대 포함 전력을 참고 추정과 다시 합산하지 않습니다."
+      ],
+      "evidenceType": "synthetic_oracle",
+      "apiRefs": ["API-N06"],
+      "status": "planned",
+      "originFeatureIds": ["TSO-F11"],
+      "originGraphIds": ["TSO-G11"]
+    },
+    {
+      "id": "TSC-A043",
+      "featureIds": ["TSO-F11"],
+      "questionIds": ["Q08", "Q09", "Q14", "Q15", "Q16", "Q17", "Q18", "Q20"],
+      "graphIds": ["TSO-G11"],
+      "surfaces": ["PUBLIC", "D02", "X01"],
+      "priority": "P1",
+      "preconditions": [
+        "동일 workload/recipe·수요·적용 가능한 공급가격·물리 자원과 관련 국내 비용/FX를 준비합니다. 자가 운영은 해당 안건에서만 비교하고 누락 전체 요금은 partial입니다.",
+        "현재 범위의 04 계산 정책·11개 E 예제와 06의 V01~V05·축소 여정을 준비합니다. 필요한 scope·현재 권한·개정·권리를 확인하며 실제 고객 원천은 활성화하지 않습니다."
+      ],
+      "action": "국내 요금 일부 누락 또는 04 E10의 교차 환율 날짜 불일치 상태에서 원화 총액을 조회합니다.",
+      "expectedResults": [
+        "확인한 kWh·에너지 부분합·원 통화는 보존합니다.",
+        "전체 요금/같은 날짜 FX가 없으면 affected 총액·순위는 partial/unknown이며 0으로 바꾸지 않습니다."
+      ],
+      "evidenceType": "synthetic_oracle",
+      "apiRefs": ["API-N06", "existing:evidence-read"],
+      "status": "planned",
+      "originFeatureIds": ["TSO-F11"],
+      "originGraphIds": ["TSO-G11"]
+    },
+    {
+      "id": "TSC-A044",
+      "featureIds": ["TSO-F11"],
+      "questionIds": ["Q08", "Q09", "Q14", "Q15", "Q16", "Q17", "Q18", "Q20"],
+      "graphIds": ["TSO-G11"],
+      "surfaces": ["PUBLIC", "D02", "X01"],
+      "priority": "P1",
+      "preconditions": [
+        "동일 workload/recipe·수요·적용 가능한 공급가격·물리 자원과 관련 국내 비용/FX를 준비합니다. 자가 운영은 해당 안건에서만 비교하고 누락 전체 요금은 partial입니다.",
+        "현재 범위의 04 계산 정책·11개 E 예제와 06의 V01~V05·축소 여정을 준비합니다. 필요한 scope·현재 권한·개정·권리를 확인하며 실제 고객 원천은 활성화하지 않습니다."
+      ],
+      "action": "보유/신규 장비·정수 자원·최소 약정·curve domain으로 기간 원가와 현금을 각각 조회합니다.",
+      "expectedResults": [
+        "기간 원가와 초기 자본/미래 지급을 같은 손익으로 합치지 않습니다.",
+        "계단·domain 때문에 없는 전환점을 만들지 않고 확인한 구간·가정을 표시합니다."
+      ],
+      "evidenceType": "synthetic_oracle",
+      "apiRefs": ["API-N06", "API-N07"],
+      "status": "planned",
+      "originFeatureIds": ["TSO-F11"],
+      "originGraphIds": ["TSO-G11"]
+    },
+    {
+      "id": "TSC-A045",
+      "featureIds": ["TSO-F12"],
+      "questionIds": ["Q14", "Q19", "Q20", "Q21"],
+      "graphIds": ["TSO-G12"],
+      "surfaces": ["D02", "D03", "X01"],
+      "priority": "P1",
+      "preconditions": [
+        "관련 계약의 유효 단가·minimum·잔여 의무·취소/전환·초기 지급과 동일 기간/통화의 cash/period_cost 기준을 준비합니다.",
+        "현재 범위의 04 계산 정책·11개 E 예제와 06의 V01~V05·축소 여정을 준비합니다. 필요한 scope·현재 권한·개정·권리를 확인하며 실제 고객 원천은 활성화하지 않습니다."
+      ],
+      "action": "04 E07의 잔여 의무·새 공급·전환·과거 지급으로 유지/이전/갱신을 비교합니다.",
+      "expectedResults": [
+        "잔여·새·전환 지급을 포함하고 과거 지급은 미래 비교에 다시 넣지 않습니다.",
+        "증분 미래 지급=변경−기준, 현금 절감=기준−변경을 구분해 04 E07과 일치합니다."
+      ],
+      "evidenceType": "synthetic_oracle",
+      "apiRefs": ["API-N06"],
+      "status": "planned",
+      "originFeatureIds": ["TSO-F12"],
+      "originGraphIds": ["TSO-G12"]
+    },
+    {
+      "id": "TSC-A046",
+      "featureIds": ["TSO-F12"],
+      "questionIds": ["Q14", "Q19", "Q20", "Q21"],
+      "graphIds": ["TSO-G12"],
+      "surfaces": ["D02", "D03", "X01"],
+      "priority": "P1",
+      "preconditions": [
+        "관련 계약의 유효 단가·minimum·잔여 의무·취소/전환·초기 지급과 동일 기간/통화의 cash/period_cost 기준을 준비합니다.",
+        "현재 범위의 04 계산 정책·11개 E 예제와 06의 V01~V05·축소 여정을 준비합니다. 필요한 scope·현재 권한·개정·권리를 확인하며 실제 고객 원천은 활성화하지 않습니다."
+      ],
+      "action": "04 E06의 공유 배부 변경과 minimum·미사용·잔여 약정을 비교합니다.",
+      "expectedResults": [
+        "배부 감소를 유지되는 공유 계약의 지급 절감으로 계산하지 않습니다.",
+        "최소 지급·초과·미사용·잔여 의무의 계약 효력 범위를 설명합니다."
+      ],
+      "evidenceType": "synthetic_oracle",
+      "apiRefs": ["API-N06"],
+      "status": "planned",
+      "originFeatureIds": ["TSO-F12"],
+      "originGraphIds": ["TSO-G12"]
+    },
+    {
+      "id": "TSC-A047",
+      "featureIds": ["TSO-F12"],
+      "questionIds": ["Q14", "Q19", "Q20", "Q21"],
+      "graphIds": ["TSO-G12"],
+      "surfaces": ["D02", "D03", "X01"],
+      "priority": "P1",
+      "preconditions": [
+        "관련 계약의 유효 단가·minimum·잔여 의무·취소/전환·초기 지급과 동일 기간/통화의 cash/period_cost 기준을 준비합니다.",
+        "현재 범위의 04 계산 정책·11개 E 예제와 06의 V01~V05·축소 여정을 준비합니다. 필요한 scope·현재 권한·개정·권리를 확인하며 실제 고객 원천은 활성화하지 않습니다."
+      ],
+      "action": "D03/X01에서 합성 계약 일정·한도·승인·예산 연결·지급을 조회합니다.",
+      "expectedResults": [
+        "각각 사건과 자료 성격을 유지합니다.",
+        "공개 정가 할인/승인 기록을 실현 현금 절감으로 표시하지 않습니다."
+      ],
+      "evidenceType": "integration",
+      "apiRefs": ["existing:investment-budget-actions", "existing:decision-views"],
+      "status": "planned",
+      "originFeatureIds": ["TSO-F12"],
+      "originGraphIds": ["TSO-G12"]
+    },
+    {
+      "id": "TSC-A048",
+      "featureIds": ["TSO-F12"],
+      "questionIds": ["Q14", "Q19", "Q20", "Q21"],
+      "graphIds": ["TSO-G12"],
+      "surfaces": ["D02", "D03", "X01"],
+      "priority": "P1",
+      "preconditions": [
+        "관련 계약의 유효 단가·minimum·잔여 의무·취소/전환·초기 지급과 동일 기간/통화의 cash/period_cost 기준을 준비합니다.",
+        "현재 범위의 04 계산 정책·11개 E 예제와 06의 V01~V05·축소 여정을 준비합니다. 필요한 scope·현재 권한·개정·권리를 확인하며 실제 고객 원천은 활성화하지 않습니다."
+      ],
+      "action": "해지·갱신·전환 공수·유효 가격이 일부 unknown인 전환 대안을 고정합니다.",
+      "expectedResults": [
+        "알려진 지급과 누락을 보존하며 확정 절감·회수기간을 만들지 않습니다.",
+        "고정·선택이 구매·체결·지급·공급 계정 생성을 시작하지 않습니다."
+      ],
+      "evidenceType": "synthetic_journey",
+      "apiRefs": ["API-N07", "existing:review-actions"],
+      "status": "planned",
+      "originFeatureIds": ["TSO-F12"],
+      "originGraphIds": ["TSO-G12"]
+    },
+    {
+      "id": "TSC-A049",
+      "featureIds": ["TSO-F02"],
+      "questionIds": ["Q02", "Q10", "Q13", "Q20", "Q22", "Q23"],
+      "graphIds": ["TSO-G02"],
+      "surfaces": ["PUBLIC", "D02", "D03", "X01"],
+      "priority": "P0",
+      "preconditions": [
+        "기존 WorkloadRequirementRevision/OutcomeDefinition, 필수 능력·품질/SLO·처리 정책과 등록 dataset/fact/evidence 참조를 준비합니다. 관련 결과의 집단·구성·기간·표본·split/holdout metadata를 확인하며 새 시험 계획을 요구하지 않습니다.",
+        "현재 범위의 04 계산 정책·11개 E 예제와 06의 V01~V05·축소 여정을 준비합니다. 필요한 scope·현재 권한·개정·권리를 확인하며 실제 고객 원천은 활성화하지 않습니다."
+      ],
+      "action": "데이터 등급 정책과 endpoint별 processing/storage·retention·license를 TSO-G02의 정책 열에서 확인합니다.",
+      "expectedResults": [
+        "한국 저장과 한국 처리를 다른 조건으로 판정합니다.",
+        "필수 확인·위반·미확인을 표시하고 공개 정책을 tenant 적용 사실로 바꾸지 않습니다."
+      ],
+      "evidenceType": "contract",
+      "apiRefs": ["existing:requirement-command", "API-N06"],
+      "status": "planned",
+      "originFeatureIds": ["TSO-F13"],
+      "originGraphIds": ["TSO-G13"]
+    },
+    {
+      "id": "TSC-A050",
+      "featureIds": ["TSO-F02"],
+      "questionIds": ["Q02", "Q10", "Q13", "Q20", "Q22", "Q23"],
+      "graphIds": ["TSO-G02"],
+      "surfaces": ["PUBLIC", "D02", "D03", "X01"],
+      "priority": "P0",
+      "preconditions": [
+        "기존 WorkloadRequirementRevision/OutcomeDefinition, 필수 능력·품질/SLO·처리 정책과 등록 dataset/fact/evidence 참조를 준비합니다. 관련 결과의 집단·구성·기간·표본·split/holdout metadata를 확인하며 새 시험 계획을 요구하지 않습니다.",
+        "현재 범위의 04 계산 정책·11개 E 예제와 06의 V01~V05·축소 여정을 준비합니다. 필요한 scope·현재 권한·개정·권리를 확인하며 실제 고객 원천은 활성화하지 않습니다."
+      ],
+      "action": "공개 quota·합성 tenant 배정·예약·EOL/status로 수요별 가능 경로를 조회합니다.",
+      "expectedResults": [
+        "공개 quota를 확보 용량으로 쓰지 않고 효력·배정 범위를 표시합니다.",
+        "부족한 근거는 unknown, 확인한 필수 위반은 fail/excluded입니다."
+      ],
+      "evidenceType": "synthetic_oracle",
+      "apiRefs": ["API-N06"],
+      "status": "planned",
+      "originFeatureIds": ["TSO-F13"],
+      "originGraphIds": ["TSO-G13"]
+    },
+    {
+      "id": "TSC-A051",
+      "featureIds": ["TSO-F02"],
+      "questionIds": ["Q02", "Q10", "Q13", "Q20", "Q22", "Q23"],
+      "graphIds": ["TSO-G02"],
+      "surfaces": ["PUBLIC", "D02", "D03", "X01"],
+      "priority": "P0",
+      "preconditions": [
+        "기존 WorkloadRequirementRevision/OutcomeDefinition, 필수 능력·품질/SLO·처리 정책과 등록 dataset/fact/evidence 참조를 준비합니다. 관련 결과의 집단·구성·기간·표본·split/holdout metadata를 확인하며 새 시험 계획을 요구하지 않습니다.",
+        "현재 범위의 04 계산 정책·11개 E 예제와 06의 V01~V05·축소 여정을 준비합니다. 필요한 scope·현재 권한·개정·권리를 확인하며 실제 고객 원천은 활성화하지 않습니다."
+      ],
+      "action": "04 E11 후보의 성공 분석을 검토용으로 고정하고 추천·선택을 확인합니다.",
+      "expectedResults": [
+        "unknown packet은 제한을 기록해 고정할 수 있으나 후보는 pending_validation입니다.",
+        "싸다는 이유로 fail/unknown 후보를 확정 실행 적격 추천/선택에 포함하지 않습니다."
+      ],
+      "evidenceType": "synthetic_oracle",
+      "apiRefs": ["API-N06", "API-N07", "existing:review-actions"],
+      "status": "planned",
+      "originFeatureIds": ["TSO-F13"],
+      "originGraphIds": ["TSO-G13"]
+    },
+    {
+      "id": "TSC-A052",
+      "featureIds": ["TSO-F02"],
+      "questionIds": ["Q02", "Q10", "Q13", "Q20", "Q22", "Q23"],
+      "graphIds": ["TSO-G02"],
+      "surfaces": ["PUBLIC", "D02", "D03", "X01"],
+      "priority": "P0",
+      "preconditions": [
+        "기존 WorkloadRequirementRevision/OutcomeDefinition, 필수 능력·품질/SLO·처리 정책과 등록 dataset/fact/evidence 참조를 준비합니다. 관련 결과의 집단·구성·기간·표본·split/holdout metadata를 확인하며 새 시험 계획을 요구하지 않습니다.",
+        "현재 범위의 04 계산 정책·11개 E 예제와 06의 V01~V05·축소 여정을 준비합니다. 필요한 scope·현재 권한·개정·권리를 확인하며 실제 고객 원천은 활성화하지 않습니다."
+      ],
+      "action": "같은 기반 또는 처리 권리가 없는 대체 region으로 preview·분석을 요청합니다.",
+      "expectedResults": [
+        "공통 기반과 복구 정책·권리를 확인해 제외/미확인 이유를 제공합니다.",
+        "status를 미래 확률로 바꾸거나 같은 기반을 독립 대체로 보장하지 않습니다."
+      ],
+      "evidenceType": "security",
+      "apiRefs": ["API-N01", "API-N06"],
+      "status": "planned",
+      "originFeatureIds": ["TSO-F13"],
+      "originGraphIds": ["TSO-G13"]
+    },
+    {
+      "id": "TSC-A053",
+      "featureIds": ["TSO-F14"],
+      "questionIds": ["Q20", "Q23"],
+      "graphIds": [],
+      "surfaces": ["D01", "D04"],
+      "priority": "P1",
+      "preconditions": [
+        "고정 참조에 실제 영향을 주는 source/가격/권리/종료/조건 개정과 기존 안건 의존을 준비합니다. 시장 전체 이벤트 수집은 요구하지 않습니다.",
+        "현재 범위의 04 계산 정책·11개 E 예제와 06의 V01~V05·축소 여정을 준비합니다. 필요한 scope·현재 권한·개정·권리를 확인하며 실제 고객 원천은 활성화하지 않습니다."
+      ],
+      "action": "가격·모델·방법론·EOL·정책의 새 revision에 영향받는 D01 안건을 조회합니다.",
+      "expectedResults": [
+        "고정 dependency에 연결된 영향·조건·다음 행동을 제공합니다.",
+        "모든 안건을 무조건 영향 대상으로 하거나 과거 평가를 새 값으로 쓰지 않습니다."
+      ],
+      "evidenceType": "integration",
+      "apiRefs": ["existing:decision-views", "existing:work-signals"],
+      "status": "planned",
+      "originFeatureIds": ["TSO-F14"],
+      "originGraphIds": ["TSO-G14"]
+    },
+    {
+      "id": "TSC-A054",
+      "featureIds": ["TSO-F14"],
+      "questionIds": ["Q20", "Q23"],
+      "graphIds": [],
+      "surfaces": ["D01", "D04"],
+      "priority": "P1",
+      "preconditions": [
+        "고정 참조에 실제 영향을 주는 source/가격/권리/종료/조건 개정과 기존 안건 의존을 준비합니다. 시장 전체 이벤트 수집은 요구하지 않습니다.",
+        "현재 범위의 04 계산 정책·11개 E 예제와 06의 V01~V05·축소 여정을 준비합니다. 필요한 scope·현재 권한·개정·권리를 확인하며 실제 고객 원천은 활성화하지 않습니다."
+      ],
+      "action": "같은 source event를 재전송하고 D01/알림을 반복 조회합니다.",
+      "expectedResults": [
+        "같은 논리 사건의 신호를 중복 생성하지 않습니다.",
+        "GET/읽음은 신호 해결·선택·승인·source 재수집이 아닙니다."
+      ],
+      "evidenceType": "contract",
+      "apiRefs": ["existing:decision-views", "existing:work-signals"],
+      "status": "planned",
+      "originFeatureIds": ["TSO-F14"],
+      "originGraphIds": ["TSO-G14"]
+    },
+    {
+      "id": "TSC-A055",
+      "featureIds": ["TSO-F14"],
+      "questionIds": ["Q20", "Q23"],
+      "graphIds": [],
+      "surfaces": ["D01", "D04"],
+      "priority": "P1",
+      "preconditions": [
+        "고정 참조에 실제 영향을 주는 source/가격/권리/종료/조건 개정과 기존 안건 의존을 준비합니다. 시장 전체 이벤트 수집은 요구하지 않습니다.",
+        "현재 범위의 04 계산 정책·11개 E 예제와 06의 V01~V05·축소 여정을 준비합니다. 필요한 scope·현재 권한·개정·권리를 확인하며 실제 고객 원천은 활성화하지 않습니다."
+      ],
+      "action": "종료/갱신 중단/지연 source와 허용 과거 snapshot을 D01/D04에서 조회합니다.",
+      "expectedResults": [
+        "종료/지연을 오류·빈 시장·모델 능력 0과 구분합니다.",
+        "과거 coverage·새 자료 미제공·재검토 범위를 표시합니다."
+      ],
+      "evidenceType": "interaction",
+      "apiRefs": ["existing:decision-views", "existing:evidence-read"],
+      "status": "planned",
+      "originFeatureIds": ["TSO-F14"],
+      "originGraphIds": ["TSO-G14"]
+    },
+    {
+      "id": "TSC-A056",
+      "featureIds": ["TSO-F14"],
+      "questionIds": ["Q20", "Q23"],
+      "graphIds": [],
+      "surfaces": ["D01", "D04"],
+      "priority": "P1",
+      "preconditions": [
+        "고정 참조에 실제 영향을 주는 source/가격/권리/종료/조건 개정과 기존 안건 의존을 준비합니다. 시장 전체 이벤트 수집은 요구하지 않습니다.",
+        "현재 범위의 04 계산 정책·11개 E 예제와 06의 V01~V05·축소 여정을 준비합니다. 필요한 scope·현재 권한·개정·권리를 확인하며 실제 고객 원천은 활성화하지 않습니다."
+      ],
+      "action": "변경 영향을 받은 안건의 새 검토를 시작하고 과거 선택/승인 packet을 비교합니다.",
+      "expectedResults": [
+        "새 안건/개정으로 검토하고 과거 선택/승인을 자동 수정하지 않습니다.",
+        "권리 회수는 현재 접근을 제한하되 허용된 식별자/hash/metadata를 보존합니다."
+      ],
+      "evidenceType": "integration",
+      "apiRefs": ["existing:follow-up-actions", "existing:review-actions"],
+      "status": "planned",
+      "originFeatureIds": ["TSO-F14"],
+      "originGraphIds": ["TSO-G14"]
+    },
+    {
+      "id": "TSC-A057",
+      "featureIds": ["TSO-F15"],
+      "questionIds": ["Q06", "Q11", "Q24"],
+      "graphIds": ["TSO-G15"],
+      "surfaces": ["D04"],
+      "priority": "P1",
+      "preconditions": [
+        "고정 기대안·적용 범위와 같은 집단의 전체 비용·직접 joint 결과·누락·검수/현금 참조를 준비합니다. 고객 인과 ROI를 자동 가정하지 않습니다.",
+        "현재 범위의 04 계산 정책·11개 E 예제와 06의 V01~V05·축소 여정을 준비합니다. 필요한 scope·현재 권한·개정·권리를 확인하며 실제 고객 원천은 활성화하지 않습니다."
+      ],
+      "action": "04 E01/E12의 같은 root/cohort 완료·품질·SLO·안전·채택을 D04에서 확인합니다.",
+      "expectedResults": [
+        "직접 joint를 분모로 쓰고 주변 비율을 곱하지 않습니다.",
+        "분모 0과 채택/공동 채택 차이를 04 oracle대로 유지합니다."
+      ],
+      "evidenceType": "synthetic_oracle",
+      "apiRefs": ["API-N06", "existing:fact-feed", "existing:decision-views"],
+      "status": "planned",
+      "originFeatureIds": ["TSO-F15"],
+      "originGraphIds": ["TSO-G15"]
+    },
+    {
+      "id": "TSC-A058",
+      "featureIds": ["TSO-F15"],
+      "questionIds": ["Q06", "Q11", "Q24"],
+      "graphIds": ["TSO-G15"],
+      "surfaces": ["D04"],
+      "priority": "P1",
+      "preconditions": [
+        "고정 기대안·적용 범위와 같은 집단의 전체 비용·직접 joint 결과·누락·검수/현금 참조를 준비합니다. 고객 인과 ROI를 자동 가정하지 않습니다.",
+        "현재 범위의 04 계산 정책·11개 E 예제와 06의 V01~V05·축소 여정을 준비합니다. 필요한 scope·현재 권한·개정·권리를 확인하며 실제 고객 원천은 활성화하지 않습니다."
+      ],
+      "action": "고정 configuration·시점·대상/실제 적용·합성 actual을 D04에 연결합니다.",
+      "expectedResults": [
+        "호출/승인 자체를 적용 완료로 쓰지 않고 별도 증거를 확인합니다.",
+        "적용 coverage·합성 의존·같은 기간/recipe/cohort를 표시합니다."
+      ],
+      "evidenceType": "integration",
+      "apiRefs": ["existing:execution-observation-actions", "existing:decision-views"],
+      "status": "planned",
+      "originFeatureIds": ["TSO-F15"],
+      "originGraphIds": ["TSO-G15"]
+    },
+    {
+      "id": "TSC-A059",
+      "featureIds": ["TSO-F15"],
+      "questionIds": ["Q06", "Q11", "Q24"],
+      "graphIds": ["TSO-G15"],
+      "surfaces": ["D04"],
+      "priority": "P1",
+      "preconditions": [
+        "고정 기대안·적용 범위와 같은 집단의 전체 비용·직접 joint 결과·누락·검수/현금 참조를 준비합니다. 고객 인과 ROI를 자동 가정하지 않습니다.",
+        "현재 범위의 04 계산 정책·11개 E 예제와 06의 V01~V05·축소 여정을 준비합니다. 필요한 scope·현재 권한·개정·권리를 확인하며 실제 고객 원천은 활성화하지 않습니다."
+      ],
+      "action": "수요·난도·가격·개정·동시 적용이 다른 expected/actual의 원 비교와 조정 비교를 엽니다.",
+      "expectedResults": [
+        "frozenExpected를 최신 조건으로 덮어쓰지 않습니다.",
+        "조정/제한 사유를 설명하며 관측 전후 차이를 고객 인과 절감으로 선언하지 않습니다."
+      ],
+      "evidenceType": "synthetic_journey",
+      "apiRefs": ["existing:decision-views", "existing:follow-up-actions"],
+      "status": "planned",
+      "originFeatureIds": ["TSO-F15"],
+      "originGraphIds": ["TSO-G15"]
+    },
+    {
+      "id": "TSC-A060",
+      "featureIds": ["TSO-F15"],
+      "questionIds": ["Q06", "Q11", "Q24"],
+      "graphIds": ["TSO-G15"],
+      "surfaces": ["D04"],
+      "priority": "P1",
+      "preconditions": [
+        "고정 기대안·적용 범위와 같은 집단의 전체 비용·직접 joint 결과·누락·검수/현금 참조를 준비합니다. 고객 인과 ROI를 자동 가정하지 않습니다.",
+        "현재 범위의 04 계산 정책·11개 E 예제와 06의 V01~V05·축소 여정을 준비합니다. 필요한 scope·현재 권한·개정·권리를 확인하며 실제 고객 원천은 활성화하지 않습니다."
+      ],
+      "action": "04 E12 공수·API·급여와 미확인 재투입/매출의 가치 및 ROI를 확인합니다.",
+      "expectedResults": [
+        "시간 가치·확보 여력·재투입·현금 절감·매출을 별도 표시합니다.",
+        "같은 편익을 원가와 ROI에 중복 반영하거나 실제 고객 성과/매출을 만들지 않습니다."
+      ],
+      "evidenceType": "synthetic_oracle",
+      "apiRefs": ["API-N06", "existing:decision-views"],
+      "status": "planned",
+      "originFeatureIds": ["TSO-F15"],
+      "originGraphIds": ["TSO-G15"]
+    },
+    {
+      "id": "TSC-A065",
+      "featureIds": ["TSO-F01", "TSO-F02", "TSO-F03", "TSO-F07", "TSO-F15"],
+      "questionIds": [
+        "Q02",
+        "Q04",
+        "Q06",
+        "Q09",
+        "Q10",
+        "Q11",
+        "Q13",
+        "Q14",
+        "Q20",
+        "Q22",
+        "Q23",
+        "Q24"
+      ],
+      "graphIds": ["TSO-G01", "TSO-G02", "TSO-G07", "TSO-G15"],
+      "surfaces": ["PUBLIC", "D02", "D03", "D04", "EVIDENCE"],
+      "priority": "P0",
+      "preconditions": [
+        "다른 조직·demo/customer 합성 격리 fixture와 PUBLIC 요청이 있습니다.",
+        "06의 합성 fixture와 05의 현재 계약/신규 제안 경계를 사용합니다."
+      ],
+      "action": "조직/mode를 바꾸어 view·상세·분석·저장·cache·출력을 요청합니다.",
+      "expectedResults": [
+        "현재 조직·dataMode·부모 참조를 확인하고 다른 scope 자료를 반환/변경하지 않습니다.",
+        "PUBLIC은 허용 public-published만 반환하며 customer fixture를 실제 고객 연결로 기록하지 않습니다."
+      ],
+      "evidenceType": "security",
+      "apiRefs": ["API-N01", "API-N02", "API-N06", "API-N07", "existing:decision-views"],
+      "status": "planned",
+      "originFeatureIds": ["TSO-F01", "TSO-F03", "TSO-F07", "TSO-F13", "TSO-F15"],
+      "originGraphIds": ["TSO-G01", "TSO-G03", "TSO-G07", "TSO-G13", "TSO-G15"]
+    },
+    {
+      "id": "TSC-A066",
+      "featureIds": ["TSO-F01", "TSO-F02", "TSO-F03"],
+      "questionIds": [
+        "Q01",
+        "Q02",
+        "Q04",
+        "Q06",
+        "Q10",
+        "Q13",
+        "Q14",
+        "Q15",
+        "Q20",
+        "Q21",
+        "Q22",
+        "Q23",
+        "Q24"
+      ],
+      "graphIds": ["TSO-G01", "TSO-G02"],
+      "surfaces": ["D02", "D03", "X01", "EVIDENCE"],
+      "priority": "P0",
+      "preconditions": [
+        "권한·자료 권리가 회수된 actor에게 과거 URL·hash·receipt·cache가 남아 있습니다.",
+        "06의 합성 fixture와 05의 현재 계약/신규 제안 경계를 사용합니다."
+      ],
+      "action": "과거 요청을 재전송하고 cache hit·고정 상세·내보내기를 요청합니다.",
+      "expectedResults": [
+        "과거 역할/hash/receipt를 현재 권한 증명으로 쓰지 않습니다.",
+        "현재 action·membership·권리를 확인하고 금지된 원문/파생값을 반환하지 않습니다."
+      ],
+      "evidenceType": "security",
+      "apiRefs": [
+        "API-N01",
+        "API-N02",
+        "API-N07",
+        "existing:evidence-read",
+        "existing:review-actions"
+      ],
+      "status": "planned",
+      "originFeatureIds": ["TSO-F01", "TSO-F03", "TSO-F05", "TSO-F13", "TSO-F16"],
+      "originGraphIds": ["TSO-G01", "TSO-G03", "TSO-G05", "TSO-G13", "TSO-G16"]
+    },
+    {
+      "id": "TSC-A067",
+      "featureIds": ["TSO-F02", "TSO-F03", "TSO-F12"],
+      "questionIds": ["Q01", "Q02", "Q04", "Q06", "Q10", "Q14", "Q15", "Q19", "Q20", "Q21", "Q24"],
+      "graphIds": ["TSO-G02", "TSO-G12"],
+      "surfaces": ["D02", "D03", "X01"],
+      "priority": "P0",
+      "preconditions": [
+        "두 편집자와 바뀔 수 있는 case/source·권리·input/projection이 있습니다.",
+        "06의 합성 fixture와 05의 현재 계약/신규 제안 경계를 사용합니다."
+      ],
+      "action": "같은/다른 body의 멱등 재시도와 동시 저장/freeze를 요청합니다.",
+      "expectedResults": [
+        "같은 key/body는 같은 receipt, 다른 body는 충돌입니다.",
+        "expected revision·preview/input/projection hash·현재 권리를 검사하고 실패 transaction은 부분 저장하지 않습니다."
+      ],
+      "evidenceType": "contract",
+      "apiRefs": [
+        "API-N02",
+        "existing:requirement-command",
+        "existing:registered-results-read",
+        "existing:registered-results-binding",
+        "API-N07"
+      ],
+      "status": "planned",
+      "originFeatureIds": ["TSO-F03", "TSO-F05", "TSO-F12", "TSO-F16"],
+      "originGraphIds": ["TSO-G03", "TSO-G05", "TSO-G12", "TSO-G16"]
+    },
+    {
+      "id": "TSC-A068",
+      "featureIds": ["TSO-F01", "TSO-F03", "TSO-F14"],
+      "questionIds": ["Q02", "Q10", "Q14", "Q20", "Q23"],
+      "graphIds": ["TSO-G01"],
+      "surfaces": ["PUBLIC", "D01", "D02", "D03", "D04", "EVIDENCE"],
+      "priority": "P0",
+      "preconditions": [
+        "사건 수·원천 수집 상태를 비교할 수 있는 합성 저장소가 있습니다.",
+        "06의 합성 fixture와 05의 현재 계약/신규 제안 경계를 사용합니다."
+      ],
+      "action": "GET·근거 조회·N01을 반복해 전후 업무/신호/job/승인 기록을 대조합니다.",
+      "expectedResults": [
+        "case·alternative·evaluation·선택·승인·job·신호를 생성하지 않습니다.",
+        "조회 응답에서 외부 원천을 재수집하지 않으며 로그에 원문/금액을 무조건 남기지 않습니다."
+      ],
+      "evidenceType": "contract",
+      "apiRefs": ["API-N01", "existing:public-read", "existing:decision-views"],
+      "status": "planned",
+      "originFeatureIds": ["TSO-F01", "TSO-F03", "TSO-F14"],
+      "originGraphIds": ["TSO-G01", "TSO-G03", "TSO-G14"]
+    },
+    {
+      "id": "TSC-A069",
+      "featureIds": ["TSO-F02", "TSO-F03", "TSO-F07", "TSO-F15"],
+      "questionIds": ["Q01", "Q02", "Q04", "Q06", "Q09", "Q10", "Q11", "Q14", "Q15", "Q24"],
+      "graphIds": ["TSO-G02", "TSO-G07", "TSO-G15"],
+      "surfaces": ["D02", "D03", "D04"],
+      "priority": "P0",
+      "preconditions": [
+        "customer adapter·계정·실제 수입은 보류이고 demo 합성 원천이 등록되어 있습니다.",
+        "06의 합성 fixture와 05의 현재 계약/신규 제안 경계를 사용합니다."
+      ],
+      "action": "preview·초안·등록 합성 결과 연결·job·freeze·재조회를 진행합니다.",
+      "expectedResults": [
+        "합성 저장/재조회는 동작하며 dataMode·adapterKind·sourceKind를 구분합니다.",
+        "실제 고객 API/파일/운영 자료를 활성화하거나 고객 검증·지급·효과를 주장하지 않습니다."
+      ],
+      "evidenceType": "integration",
+      "apiRefs": [
+        "API-N01",
+        "API-N02",
+        "existing:registered-results-read",
+        "existing:registered-results-binding",
+        "API-N06",
+        "API-N07"
+      ],
+      "status": "planned",
+      "originFeatureIds": ["TSO-F03", "TSO-F05", "TSO-F07", "TSO-F15"],
+      "originGraphIds": ["TSO-G03", "TSO-G05", "TSO-G07", "TSO-G15"]
+    },
+    {
+      "id": "TSC-A070",
+      "featureIds": [
+        "TSO-F01",
+        "TSO-F02",
+        "TSO-F03",
+        "TSO-F07",
+        "TSO-F09",
+        "TSO-F11",
+        "TSO-F12",
+        "TSO-F14",
+        "TSO-F15"
+      ],
+      "questionIds": [
+        "Q01",
+        "Q02",
+        "Q04",
+        "Q06",
+        "Q08",
+        "Q09",
+        "Q10",
+        "Q11",
+        "Q12",
+        "Q13",
+        "Q14",
+        "Q15",
+        "Q16",
+        "Q17",
+        "Q18",
+        "Q19",
+        "Q20",
+        "Q21",
+        "Q22",
+        "Q23",
+        "Q24"
+      ],
+      "graphIds": ["TSO-G01", "TSO-G02", "TSO-G07", "TSO-G09", "TSO-G11", "TSO-G12", "TSO-G15"],
+      "surfaces": ["PUBLIC", "D01", "D02", "D03", "X01", "D04", "EVIDENCE"],
+      "priority": "P0",
+      "preconditions": [
+        "확인된 0·누락·분모 0·미측정·권한 제한·적용 불가와 성공 계산의 unknown packet이 있습니다.",
+        "06의 합성 fixture와 05의 현재 계약/신규 제안 경계를 사용합니다."
+      ],
+      "action": "그래프·표·근거·고정·선택 행동을 확인합니다.",
+      "expectedResults": [
+        "상태를 같은 0으로 바꾸지 않고 affected 출력과 필요한 근거를 표시합니다.",
+        "unknown packet은 검토 목적 고정이 가능해도 실행 적격 추천/선택은 금지하며 pending_validation을 보존합니다."
+      ],
+      "evidenceType": "synthetic_journey",
+      "apiRefs": ["API-N06", "API-N07", "existing:decision-views"],
+      "status": "planned",
+      "originFeatureIds": [
+        "TSO-F01",
+        "TSO-F02",
+        "TSO-F03",
+        "TSO-F04",
+        "TSO-F05",
+        "TSO-F06",
+        "TSO-F07",
+        "TSO-F08",
+        "TSO-F09",
+        "TSO-F10",
+        "TSO-F11",
+        "TSO-F12",
+        "TSO-F13",
+        "TSO-F14",
+        "TSO-F15",
+        "TSO-F16"
+      ],
+      "originGraphIds": [
+        "TSO-G01",
+        "TSO-G02",
+        "TSO-G03",
+        "TSO-G04",
+        "TSO-G05",
+        "TSO-G06",
+        "TSO-G07",
+        "TSO-G08",
+        "TSO-G09",
+        "TSO-G10",
+        "TSO-G11",
+        "TSO-G12",
+        "TSO-G13",
+        "TSO-G14",
+        "TSO-G15",
+        "TSO-G16"
+      ]
+    },
+    {
+      "id": "TSC-A071",
+      "featureIds": ["TSO-F01", "TSO-F02", "TSO-F03", "TSO-F11", "TSO-F12"],
+      "questionIds": [
+        "Q01",
+        "Q02",
+        "Q08",
+        "Q09",
+        "Q10",
+        "Q13",
+        "Q14",
+        "Q15",
+        "Q16",
+        "Q17",
+        "Q18",
+        "Q19",
+        "Q20",
+        "Q21",
+        "Q22",
+        "Q23",
+        "Q24"
+      ],
+      "graphIds": ["TSO-G01", "TSO-G02", "TSO-G11", "TSO-G12"],
+      "surfaces": ["PUBLIC", "D02", "D03", "X01", "EVIDENCE"],
+      "priority": "P0",
+      "preconditions": [
+        "제한 내부 금액·원천과 재배포가 금지/미확인인 자료, 허용 공개 참조가 있습니다.",
+        "06의 합성 fixture와 05의 현재 계약/신규 제안 경계를 사용합니다."
+      ],
+      "action": "차액·순위·좌표·interval·tooltip·count·CSV/print·bulk를 요청합니다.",
+      "expectedResults": [
+        "문자만 숨기고 제한 금액을 역산할 수 있는 값은 제공하지 않습니다.",
+        "허용 요약/제한을 표시하며 식별 가능한 파생 자료에 무제한 이용권을 가정하지 않습니다."
+      ],
+      "evidenceType": "security",
+      "apiRefs": ["API-N01", "API-N06", "existing:evidence-read", "existing:decision-views"],
+      "status": "planned",
+      "originFeatureIds": ["TSO-F01", "TSO-F03", "TSO-F11", "TSO-F12", "TSO-F13", "TSO-F16"],
+      "originGraphIds": ["TSO-G01", "TSO-G03", "TSO-G11", "TSO-G12", "TSO-G13", "TSO-G16"]
+    },
+    {
+      "id": "TSC-A072",
+      "featureIds": ["TSO-F01", "TSO-F03", "TSO-F07"],
+      "questionIds": ["Q02", "Q04", "Q08", "Q09", "Q10", "Q11", "Q14", "Q17", "Q23", "Q24"],
+      "graphIds": ["TSO-G01", "TSO-G07"],
+      "surfaces": ["PUBLIC", "D02", "D03", "EVIDENCE"],
+      "priority": "P0",
+      "preconditions": [
+        "schemaVersion이 생략되었거나 2인 기존 공개 snapshot·job v1·model-costs와 새 metric v3/feed v2/job v2 fixture가 있습니다.",
+        "06의 합성 fixture와 05의 현재 계약/신규 제안 경계를 사용합니다."
+      ],
+      "action": "기존/신규 명시 버전·미지원 버전·알 수 없는 field를 각각 요청합니다.",
+      "expectedResults": [
+        "model-costs strict GET/body·period_cost와 cost_graphs/sensitivity를 유지합니다.",
+        "새 공급망/cash/pipeline을 old decoder에 넣지 않으며 DTO/codec/executor/reader를 함께 등록하고 미지원 입력을 거부합니다."
+      ],
+      "evidenceType": "contract",
+      "apiRefs": [
+        "API-N06",
+        "API-N07",
+        "existing:model-costs-preview",
+        "existing:model-costs-freeze",
+        "existing:analysis-jobs"
+      ],
+      "status": "planned",
+      "originFeatureIds": ["TSO-F01", "TSO-F03", "TSO-F07", "TSO-F08"],
+      "originGraphIds": ["TSO-G01", "TSO-G03", "TSO-G07", "TSO-G08"]
+    },
+    {
+      "id": "TSC-A073",
+      "featureIds": ["TSO-F03", "TSO-F09"],
+      "questionIds": [
+        "Q01",
+        "Q02",
+        "Q04",
+        "Q06",
+        "Q10",
+        "Q12",
+        "Q13",
+        "Q14",
+        "Q15",
+        "Q16",
+        "Q18",
+        "Q21",
+        "Q24"
+      ],
+      "graphIds": ["TSO-G09"],
+      "surfaces": ["D02", "D03", "X01"],
+      "priority": "P0",
+      "preconditions": [
+        "lease가 있는 긴 job과 cancel·새 generation·뒤집힌 응답 순서가 있습니다.",
+        "06의 합성 fixture와 05의 현재 계약/신규 제안 경계를 사용합니다."
+      ],
+      "action": "취소/조건 변경 뒤 이전 완료 결과와 새 응답을 수신합니다.",
+      "expectedResults": [
+        "lease/CAS·cancel·입력 hash·현재 처리 권리를 검사하고 늦은 결과를 자동 freeze하지 않습니다.",
+        "옛 응답/실패/처리 미확인을 최신 성공으로 쓰지 않고 현재 편집/job 문맥을 보존합니다."
+      ],
+      "evidenceType": "integration",
+      "apiRefs": ["API-N06", "API-N07", "existing:analysis-jobs"],
+      "status": "planned",
+      "originFeatureIds": ["TSO-F03", "TSO-F04", "TSO-F06", "TSO-F09", "TSO-F16"],
+      "originGraphIds": ["TSO-G03", "TSO-G04", "TSO-G06", "TSO-G09", "TSO-G16"]
+    },
+    {
+      "id": "TSC-A074",
+      "featureIds": ["TSO-F07", "TSO-F11", "TSO-F12", "TSO-F15"],
+      "questionIds": [
+        "Q01",
+        "Q04",
+        "Q06",
+        "Q08",
+        "Q09",
+        "Q11",
+        "Q14",
+        "Q15",
+        "Q16",
+        "Q17",
+        "Q18",
+        "Q19",
+        "Q20",
+        "Q21",
+        "Q24"
+      ],
+      "graphIds": ["TSO-G07", "TSO-G11", "TSO-G12", "TSO-G15"],
+      "surfaces": ["D02", "D03", "X01", "D04"],
+      "priority": "P0",
+      "preconditions": [
+        "04 E01/E02/E06/E12 경제 사건·배부·부분집합·direct joint와 정정 체인이 있습니다.",
+        "06의 합성 fixture와 05의 현재 계약/신규 제안 경계를 사용합니다."
+      ],
+      "action": "비용 분해·조직 합계·단위 원가·관측을 대사합니다.",
+      "expectedResults": [
+        "고유 사건·배부+미배부·opening+delta+잔차=closing·같은 cohort 분자/분모를 보존합니다.",
+        "표시 반올림·주변 비율·다른 기간/통화/basis로 재계산하거나 직접 합산하지 않습니다."
+      ],
+      "evidenceType": "synthetic_oracle",
+      "apiRefs": ["API-N06", "existing:fact-feed", "existing:decision-views"],
+      "status": "planned",
+      "originFeatureIds": [
+        "TSO-F04",
+        "TSO-F07",
+        "TSO-F08",
+        "TSO-F11",
+        "TSO-F12",
+        "TSO-F15",
+        "TSO-F16"
+      ],
+      "originGraphIds": [
+        "TSO-G04",
+        "TSO-G07",
+        "TSO-G08",
+        "TSO-G11",
+        "TSO-G12",
+        "TSO-G15",
+        "TSO-G16"
+      ]
+    },
+    {
+      "id": "TSC-A075",
+      "featureIds": ["TSO-F01", "TSO-F07", "TSO-F09", "TSO-F14"],
+      "questionIds": [
+        "Q01",
+        "Q04",
+        "Q09",
+        "Q11",
+        "Q12",
+        "Q13",
+        "Q15",
+        "Q16",
+        "Q18",
+        "Q20",
+        "Q21",
+        "Q23",
+        "Q24"
+      ],
+      "graphIds": ["TSO-G01", "TSO-G07", "TSO-G09"],
+      "surfaces": ["PUBLIC", "D01", "D02", "X01", "D04"],
+      "priority": "P0",
+      "preconditions": [
+        "여러 cursor 페이지·일부 실패·지연된 dataThrough·전체 집계 계약이 있습니다.",
+        "06의 합성 fixture와 05의 현재 계약/신규 제안 경계를 사용합니다."
+      ],
+      "action": "필터/페이지를 이동하며 총계·순위·범위·재시도를 확인합니다.",
+      "expectedResults": [
+        "한 페이지를 전사/전체 후보 결과로 표시하지 않습니다.",
+        "coverage·cursor·asOf/dataThrough·집계 범위를 표시하고 실패를 빈 시장/확인된 0으로 바꾸지 않습니다."
+      ],
+      "evidenceType": "integration",
+      "apiRefs": ["existing:public-read", "existing:fact-feed", "existing:decision-views"],
+      "status": "planned",
+      "originFeatureIds": ["TSO-F01", "TSO-F07", "TSO-F09", "TSO-F14", "TSO-F16"],
+      "originGraphIds": ["TSO-G01", "TSO-G07", "TSO-G09", "TSO-G14", "TSO-G16"]
+    },
+    {
+      "id": "TSC-A076",
+      "featureIds": ["TSO-F01", "TSO-F07", "TSO-F12", "TSO-F14", "TSO-F15"],
+      "questionIds": ["Q04", "Q06", "Q09", "Q11", "Q14", "Q19", "Q20", "Q21", "Q23", "Q24"],
+      "graphIds": ["TSO-G01", "TSO-G07", "TSO-G12", "TSO-G15"],
+      "surfaces": ["D01", "D03", "D04", "EVIDENCE"],
+      "priority": "P0",
+      "preconditions": [
+        "supersedes·취소·중복 source/fact와 과거 고정 평가/선택/승인이 있습니다.",
+        "06의 합성 fixture와 05의 현재 계약/신규 제안 경계를 사용합니다."
+      ],
+      "action": "정정 재처리와 등록 cache 조건/TTL 만료 후 현재 projection·cache 재사용·신호·과거 packet을 조회합니다.",
+      "expectedResults": [
+        "정정 체인/경제 사건 키로 대사하며 모순 revision은 invalid입니다.",
+        "과거 금액·선택·승인을 수정하지 않고 현재/고정 차이와 재현 한계를 표시합니다.",
+        "등록 구성/cache의 권리·TTL/유효기간·source 개정 조건이 바뀌면 재사용 가능 여부를 다시 검사하고, 금지된 cache를 최신 결과로 반환하거나 고정하지 않습니다. 기존 기록 자동 삭제·새 TTL 튜닝 기능은 요구하지 않습니다."
+      ],
+      "evidenceType": "integration",
+      "apiRefs": ["existing:fact-feed", "existing:work-signals", "existing:decision-views"],
+      "status": "planned",
+      "originFeatureIds": ["TSO-F01", "TSO-F07", "TSO-F12", "TSO-F14", "TSO-F15"],
+      "originGraphIds": ["TSO-G01", "TSO-G07", "TSO-G12", "TSO-G14", "TSO-G15"]
+    },
+    {
+      "id": "TSC-A077",
+      "featureIds": [
+        "TSO-F01",
+        "TSO-F02",
+        "TSO-F03",
+        "TSO-F07",
+        "TSO-F09",
+        "TSO-F11",
+        "TSO-F12",
+        "TSO-F14",
+        "TSO-F15"
+      ],
+      "questionIds": [
+        "Q01",
+        "Q02",
+        "Q04",
+        "Q06",
+        "Q08",
+        "Q09",
+        "Q10",
+        "Q11",
+        "Q12",
+        "Q13",
+        "Q14",
+        "Q15",
+        "Q16",
+        "Q17",
+        "Q18",
+        "Q19",
+        "Q20",
+        "Q21",
+        "Q22",
+        "Q23",
+        "Q24"
+      ],
+      "graphIds": ["TSO-G01", "TSO-G02", "TSO-G07", "TSO-G09", "TSO-G11", "TSO-G12", "TSO-G15"],
+      "surfaces": ["PUBLIC", "D01", "D02", "D03", "X01", "D04", "EVIDENCE"],
+      "priority": "P0",
+      "preconditions": [
+        "02/ux-spec의 keyboard·focus·양 theme·reduced-motion·확대·print 조건과 같은 graph payload가 있습니다.",
+        "06의 합성 fixture와 05의 현재 계약/신규 제안 경계를 사용합니다."
+      ],
+      "action": "키보드 필터·drawer/dialog·복구·표 전환을 수행하고 양 theme·인쇄를 확인합니다.",
+      "expectedResults": [
+        "hover 없이 단위·상태·제외·다음 행동을 읽고 focus를 복원합니다.",
+        "같은 payload의 정확한 표를 제공하며 theme/print에서도 scope·source·합성 의존·고정 기준·제한을 보존합니다."
+      ],
+      "evidenceType": "interaction",
+      "apiRefs": ["existing:public-read", "existing:decision-views", "existing:evidence-read"],
+      "status": "planned",
+      "originFeatureIds": [
+        "TSO-F01",
+        "TSO-F02",
+        "TSO-F03",
+        "TSO-F04",
+        "TSO-F05",
+        "TSO-F06",
+        "TSO-F07",
+        "TSO-F08",
+        "TSO-F09",
+        "TSO-F10",
+        "TSO-F11",
+        "TSO-F12",
+        "TSO-F13",
+        "TSO-F14",
+        "TSO-F15",
+        "TSO-F16"
+      ],
+      "originGraphIds": [
+        "TSO-G01",
+        "TSO-G02",
+        "TSO-G03",
+        "TSO-G04",
+        "TSO-G05",
+        "TSO-G06",
+        "TSO-G07",
+        "TSO-G08",
+        "TSO-G09",
+        "TSO-G10",
+        "TSO-G11",
+        "TSO-G12",
+        "TSO-G13",
+        "TSO-G14",
+        "TSO-G15",
+        "TSO-G16"
+      ]
+    },
+    {
+      "id": "TSC-A078",
+      "featureIds": [
+        "TSO-F01",
+        "TSO-F02",
+        "TSO-F03",
+        "TSO-F07",
+        "TSO-F09",
+        "TSO-F11",
+        "TSO-F12",
+        "TSO-F14",
+        "TSO-F15"
+      ],
+      "questionIds": [
+        "Q01",
+        "Q02",
+        "Q04",
+        "Q06",
+        "Q08",
+        "Q09",
+        "Q10",
+        "Q11",
+        "Q12",
+        "Q13",
+        "Q14",
+        "Q15",
+        "Q16",
+        "Q17",
+        "Q18",
+        "Q19",
+        "Q20",
+        "Q21",
+        "Q22",
+        "Q23",
+        "Q24"
+      ],
+      "graphIds": ["TSO-G01", "TSO-G02", "TSO-G07", "TSO-G09", "TSO-G11", "TSO-G12", "TSO-G15"],
+      "surfaces": ["PUBLIC", "D01", "D02", "D03", "X01", "D04", "EVIDENCE"],
+      "priority": "P0",
+      "preconditions": [
+        "02/ux-spec의 작은 viewport·확대·터치 및 긴 이름·오류·unknown 조건이 있습니다.",
+        "06의 합성 fixture와 05의 현재 계약/신규 제안 경계를 사용합니다."
+      ],
+      "action": "모바일에서 읽기·근거·전달·허용 명령·취소/복구를 수행합니다.",
+      "expectedResults": [
+        "desktop의 필수 범위·단위·basis·제외/누락·합성 의존·다음 행동을 같은 의미로 제공합니다.",
+        "조밀한 표에 접근 가능한 대안/스크롤 안내를 제공하고 잘림으로 명령 확인 조건을 잃지 않습니다."
+      ],
+      "evidenceType": "interaction",
+      "apiRefs": ["API-N01", "API-N02", "API-N07", "existing:decision-views"],
+      "status": "planned",
+      "originFeatureIds": [
+        "TSO-F01",
+        "TSO-F02",
+        "TSO-F03",
+        "TSO-F04",
+        "TSO-F05",
+        "TSO-F06",
+        "TSO-F07",
+        "TSO-F08",
+        "TSO-F09",
+        "TSO-F10",
+        "TSO-F11",
+        "TSO-F12",
+        "TSO-F13",
+        "TSO-F14",
+        "TSO-F15",
+        "TSO-F16"
+      ],
+      "originGraphIds": [
+        "TSO-G01",
+        "TSO-G02",
+        "TSO-G03",
+        "TSO-G04",
+        "TSO-G05",
+        "TSO-G06",
+        "TSO-G07",
+        "TSO-G08",
+        "TSO-G09",
+        "TSO-G10",
+        "TSO-G11",
+        "TSO-G12",
+        "TSO-G13",
+        "TSO-G14",
+        "TSO-G15",
+        "TSO-G16"
+      ]
+    },
+    {
+      "id": "TSC-A079",
+      "featureIds": ["TSO-F01", "TSO-F03", "TSO-F09"],
+      "questionIds": [
+        "Q01",
+        "Q02",
+        "Q04",
+        "Q06",
+        "Q10",
+        "Q12",
+        "Q13",
+        "Q14",
+        "Q15",
+        "Q16",
+        "Q18",
+        "Q21",
+        "Q23",
+        "Q24"
+      ],
+      "graphIds": ["TSO-G01", "TSO-G09"],
+      "surfaces": ["PUBLIC", "D02", "D03", "X01"],
+      "priority": "P0",
+      "preconditions": [
+        "05의 제안 상한·기존 quota/4,000bytes·summary/preview/job 목표·50업무/동시20 측정 계획이 있습니다.",
+        "06의 합성 fixture와 05의 현재 계약/신규 제안 경계를 사용합니다."
+      ],
+      "action": "상한 경계/초과·timeout·quota·긴 계산을 검증하고 후속 구현에서 p95를 측정합니다.",
+      "expectedResults": [
+        "분할/집계/명시적 거부·재시도 조건을 제공하며 조용한 잘림·가짜 0을 반환하지 않습니다.",
+        "측정 전 목표를 현재 달성/PASS로 기록하지 않고 기존 상한을 변경하지 않습니다."
+      ],
+      "evidenceType": "performance_measurement",
+      "apiRefs": ["API-N01", "API-N06", "existing:analysis-jobs"],
+      "status": "planned",
+      "originFeatureIds": ["TSO-F01", "TSO-F03", "TSO-F04", "TSO-F06", "TSO-F09", "TSO-F16"],
+      "originGraphIds": ["TSO-G01", "TSO-G03", "TSO-G04", "TSO-G06", "TSO-G09", "TSO-G16"]
+    },
+    {
+      "id": "TSC-A080",
+      "featureIds": ["TSO-F01", "TSO-F02", "TSO-F07", "TSO-F14", "TSO-F15"],
+      "questionIds": ["Q01", "Q02", "Q04", "Q06", "Q09", "Q11", "Q15", "Q20", "Q23", "Q24"],
+      "graphIds": ["TSO-G01", "TSO-G02", "TSO-G07", "TSO-G15"],
+      "surfaces": ["D01", "D03", "D04", "EVIDENCE"],
+      "priority": "P0",
+      "preconditions": [
+        "raw 기한/삭제 의무와 기존 증거·보관 자료 삭제 금지·현재 읽기 권리 회수가 있습니다.",
+        "06의 합성 fixture와 05의 현재 계약/신규 제안 경계를 사용합니다."
+      ],
+      "action": "계약·모의 응답으로 접근·보존 metadata·처분 책임을 확인합니다.",
+      "expectedResults": [
+        "고정 불변성과 계속 조회/재배포 권리를 구분하고 허용 metadata/hash 범위를 설명합니다.",
+        "이번 기준은 자료 자동 삭제·이력 변경·상한 변경·운영 처분 승인이 아니며 구체적 처분 승인을 별도로 남깁니다."
+      ],
+      "evidenceType": "archival_review",
+      "apiRefs": ["existing:evidence-read", "existing:decision-views"],
+      "status": "planned",
+      "originFeatureIds": ["TSO-F01", "TSO-F05", "TSO-F07", "TSO-F14", "TSO-F15"],
+      "originGraphIds": ["TSO-G01", "TSO-G05", "TSO-G07", "TSO-G14", "TSO-G15"]
+    }
+  ],
+  "scopeAuthority": "scope-decisions.json",
+  "retiredCriteria": [
+    {
+      "id": "TSC-A013",
+      "originFeatureIds": ["TSO-F04"],
+      "status": "retired_from_current_design",
+      "reason": "New DAG/curve/portfolio optimizer responsibility removed; applicable cost/SLO/shared/approval safeguards kept in core and existing flows."
+    },
+    {
+      "id": "TSC-A014",
+      "originFeatureIds": ["TSO-F04"],
+      "status": "retired_from_current_design",
+      "reason": "New DAG/curve/portfolio optimizer responsibility removed; applicable cost/SLO/shared/approval safeguards kept in core and existing flows."
+    },
+    {
+      "id": "TSC-A015",
+      "originFeatureIds": ["TSO-F04"],
+      "status": "retired_from_current_design",
+      "reason": "New DAG/curve/portfolio optimizer responsibility removed; applicable cost/SLO/shared/approval safeguards kept in core and existing flows."
+    },
+    {
+      "id": "TSC-A016",
+      "originFeatureIds": ["TSO-F04"],
+      "status": "retired_from_current_design",
+      "reason": "New DAG/curve/portfolio optimizer responsibility removed; applicable cost/SLO/shared/approval safeguards kept in core and existing flows."
+    },
+    {
+      "id": "TSC-A017",
+      "originFeatureIds": ["TSO-F05"],
+      "status": "retired_from_current_design",
+      "reason": "Independent validation-plan/holdout operations excluded; result equivalence covered by A018."
+    },
+    {
+      "id": "TSC-A019",
+      "originFeatureIds": ["TSO-F05"],
+      "status": "retired_from_current_design",
+      "reason": "Independent validation-plan/holdout operations excluded; result equivalence covered by A018."
+    },
+    {
+      "id": "TSC-A021",
+      "originFeatureIds": ["TSO-F06"],
+      "status": "retired_from_current_design",
+      "reason": "New DAG/curve/portfolio optimizer responsibility removed; applicable cost/SLO/shared/approval safeguards kept in core and existing flows."
+    },
+    {
+      "id": "TSC-A022",
+      "originFeatureIds": ["TSO-F06"],
+      "status": "retired_from_current_design",
+      "reason": "New DAG/curve/portfolio optimizer responsibility removed; applicable cost/SLO/shared/approval safeguards kept in core and existing flows."
+    },
+    {
+      "id": "TSC-A023",
+      "originFeatureIds": ["TSO-F06"],
+      "status": "retired_from_current_design",
+      "reason": "New DAG/curve/portfolio optimizer responsibility removed; applicable cost/SLO/shared/approval safeguards kept in core and existing flows."
+    },
+    {
+      "id": "TSC-A024",
+      "originFeatureIds": ["TSO-F06"],
+      "status": "retired_from_current_design",
+      "reason": "New DAG/curve/portfolio optimizer responsibility removed; applicable cost/SLO/shared/approval safeguards kept in core and existing flows."
+    },
+    {
+      "id": "TSC-A032",
+      "originFeatureIds": ["TSO-F08"],
+      "status": "retired_from_current_design",
+      "reason": "Cache TTL tuning excluded; current scope/rights/cache protection kept in common criteria."
+    },
+    {
+      "id": "TSC-A040",
+      "originFeatureIds": ["TSO-F10"],
+      "status": "retired_from_current_design",
+      "reason": "No new scheduler/routing workflow; freeze and no automatic execution protected by A012/A068/A069/A073."
+    },
+    {
+      "id": "TSC-A061",
+      "originFeatureIds": ["TSO-F16"],
+      "status": "retired_from_current_design",
+      "reason": "New DAG/curve/portfolio optimizer responsibility removed; applicable cost/SLO/shared/approval safeguards kept in core and existing flows."
+    },
+    {
+      "id": "TSC-A062",
+      "originFeatureIds": ["TSO-F16"],
+      "status": "retired_from_current_design",
+      "reason": "New DAG/curve/portfolio optimizer responsibility removed; applicable cost/SLO/shared/approval safeguards kept in core and existing flows."
+    },
+    {
+      "id": "TSC-A063",
+      "originFeatureIds": ["TSO-F16"],
+      "status": "retired_from_current_design",
+      "reason": "New DAG/curve/portfolio optimizer responsibility removed; applicable cost/SLO/shared/approval safeguards kept in core and existing flows."
+    },
+    {
+      "id": "TSC-A064",
+      "originFeatureIds": ["TSO-F16"],
+      "status": "retired_from_current_design",
+      "reason": "New DAG/curve/portfolio optimizer responsibility removed; applicable cost/SLO/shared/approval safeguards kept in core and existing flows."
+    }
+  ]
+}

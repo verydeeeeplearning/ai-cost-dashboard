@@ -1,0 +1,103 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/domain/enterprise/workload-supply-chain-requirement.test.ts (4 tests | 3 failed) 23ms
+   ❯ 기존 업무 요구의 공급 조건 (4)
+     × 중복·과도한 목록·잘못된 버전과 문맥·보존 한도를 거부합니다 4ms
+     × 저가와 무관하게 SLO 실패는 제외하고 정책 미확인은 확인 대기로 남깁니다 1ms
+     × 확인 결과와 근거 성격을 보존하며 빈 검사는 적격으로 만들지 않습니다 0ms
+ ❯ |node| test/unit/infrastructure/enterprise/service-outcomes-supply-chain-schema.test.ts (3 tests | 3 failed) 24ms
+   ❯ 기존 요구 HTTP의 명시 공급 조건 분기 (3)
+     × 구형 strict 본문을 보존하고 새 조건은 명시 버전에서만 허용합니다 3ms
+     × 새 필드도 서버 메타데이터·자유 JSON·중복 요구를 받지 않습니다 1ms
+     × 저장 parser는 구형 hash 입력의 필드 구성을 바꾸지 않습니다 19ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/domain/enterprise/workload-supply-chain-requirement.test.ts > 기존 업무 요구의 공급 조건 > 중복·과도한 목록·잘못된 버전과 문맥·보존 한도를 거부합니다
+AssertionError: expected [Function] to throw an error
+ ❯ test/unit/domain/enterprise/workload-supply-chain-requirement.test.ts:52:141
+     50|     ]
+     51|     for (const value of invalid)
+     52|       expect(() => assertWorkloadRequirementRevision({ ...requirement,…
+       |                                                                                                                                             ^
+     53|   })
+     54|   it('저가와 무관하게 SLO 실패는 제외하고 정책 미확인은 확인 대기로 남깁니다', () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/workload-supply-chain-requirement.test.ts > 기존 업무 요구의 공급 조건 > 저가와 무관하게 SLO 실패는 제외하고 정책 미확인은 확인 대기로 남깁니다
+TypeError: assessWorkloadCandidate is not a function
+ ❯ test/unit/domain/enterprise/workload-supply-chain-requirement.test.ts:55:12
+     53|   })
+     54|   it('저가와 무관하게 SLO 실패는 제외하고 정책 미확인은 확인 대기로 남깁니다', () => {
+     55|     expect(assessWorkloadCandidate([
+       |            ^
+     56|       { condition: 'quality', state: 'pass', basis: 'synthetic', reaso…
+     57|       { condition: 'slo', state: 'fail', basis: 'synthetic', reason: '…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/workload-supply-chain-requirement.test.ts > 기존 업무 요구의 공급 조건 > 확인 결과와 근거 성격을 보존하며 빈 검사는 적격으로 만들지 않습니다
+TypeError: assessWorkloadCandidate is not a function
+ ❯ test/unit/domain/enterprise/workload-supply-chain-requirement.test.ts:72:12
+     70|       { condition: 'policy', state: 'pass', basis: 'synthetic', reason…
+     71|     ] as const
+     72|     expect(assessWorkloadCandidate(checks)).toMatchObject({ status: 'e…
+       |            ^
+     73|     expect(assessWorkloadCandidate([])).toMatchObject({ status: 'pendi…
+     74|     expect(assessWorkloadCandidate(checks.slice(0, 1))).toMatchObject(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  |node| test/unit/infrastructure/enterprise/service-outcomes-supply-chain-schema.test.ts > 기존 요구 HTTP의 명시 공급 조건 분기 > 구형 strict 본문을 보존하고 새 조건은 명시 버전에서만 허용합니다
+TypeError: Cannot read properties of undefined (reading 'parse')
+ ❯ test/unit/infrastructure/enterprise/service-outcomes-supply-chain-schema.test.ts:21:41
+     19| describe('기존 요구 HTTP의 명시 공급 조건 분기', () => {
+     20|   it('구형 strict 본문을 보존하고 새 조건은 명시 버전에서만 허용합니다', () => {
+     21|     expect(serviceOutcomeSaveBodySchema.parse(legacy)).toEqual(legacy)
+       |                                         ^
+     22|     expect(serviceOutcomeSaveBodySchema.safeParse({ ...legacy, fields:…
+     23|     const next = { ...legacy, contractVersion: 'token-supply-chain/1',…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  |node| test/unit/infrastructure/enterprise/service-outcomes-supply-chain-schema.test.ts > 기존 요구 HTTP의 명시 공급 조건 분기 > 새 필드도 서버 메타데이터·자유 JSON·중복 요구를 받지 않습니다
+TypeError: Cannot read properties of undefined (reading 'safeParse')
+ ❯ test/unit/infrastructure/enterprise/service-outcomes-supply-chain-schema.test.ts:34:44
+     32|       { ...next, fields: { ...next.fields, supplyChain: { ...supplyCha…
+     33|       { ...next, fields: { ...next.fields, supplyChain: { ...supplyCha…
+     34|     ]) expect(serviceOutcomeSaveBodySchema.safeParse(invalid).success)…
+       |                                            ^
+     35|   })
+     36|   it('저장 parser는 구형 hash 입력의 필드 구성을 바꾸지 않습니다', () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  |node| test/unit/infrastructure/enterprise/service-outcomes-supply-chain-schema.test.ts > 기존 요구 HTTP의 명시 공급 조건 분기 > 저장 parser는 구형 hash 입력의 필드 구성을 바꾸지 않습니다
+ZodError: [
+  {
+    "code": "unrecognized_keys",
+    "keys": [
+      "supplyChain"
+    ],
+    "path": [],
+    "message": "Unrecognized key: \"supplyChain\""
+  }
+]
+ ❯ test/unit/infrastructure/enterprise/service-outcomes-supply-chain-schema.test.ts:41:46
+     39|       payloadHash: '0'.repeat(64), createdAt: '2026-10-13T00:00:00Z', …
+     40|     expect(workloadRequirementRevisionSchema.parse(revision)).toEqual(…
+     41|     expect(workloadRequirementRevisionSchema.parse({ ...revision, supp…
+       |                                              ^
+     42|   })
+     43| })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  6 failed | 1 passed (7)
+   Start at  03:04:01
+   Duration  986ms (transform 62%, import 30%, tests 7%, worker 1%)
+

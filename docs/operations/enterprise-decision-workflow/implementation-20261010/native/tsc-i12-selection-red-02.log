@@ -1,0 +1,2816 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |dom| test/unit/presentation/components/hardware-comparison-screen.test.tsx (31 tests | 2 failed) 5236ms
+   ❯ HardwareComparisonScreen 조건과 그래프 (12)
+     × GPU 읽기 선택은 측정 recipe와 가격 항목을 구분하며 기존 적용을 호출하지 않습니다 1022ms
+     × 측정 출처 전환 중에는 이전 recipe 선택을 해제합니다 1009ms
+ ❯ |dom| test/unit/presentation/components/model-performance-screen.test.tsx (21 tests | 2 failed) 5477ms
+   ❯ ModelPerformanceScreen (21)
+     × 모델·endpoint 읽기 선택은 고정 참조 한 번만 보내며 기존 적용은 호출하지 않습니다 1015ms
+     × 다른 출처를 읽는 동안 옛 선택을 해제하고 이전 버튼을 다시 전달하지 않습니다 1018ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/components/hardware-comparison-screen.test.tsx > HardwareComparisonScreen 조건과 그래프 > GPU 읽기 선택은 측정 recipe와 가격 항목을 구분하며 기존 적용을 호출하지 않습니다
+TestingLibraryElementError: Unable to find role="button" and name "B200 검토 근거 선택"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"_screen_587db9"[39m
+    [36m>[39m
+      [36m<p>[39m
+        [0mGPU 비교 조작은 참고 분석에만 사용한다.[0m
+        [0m ‘조합에 적용’은 대상 업무의 대안·측정 곡선·가격·운영점을 현재 입력에 반영한다.[0m
+      [36m</p>[39m
+      [36m<p[39m
+        [33maria-label[39m=[32m"비교 상태"[39m
+        [33mclass[39m=[32m"_srOnly_587db9"[39m
+        [33mrole[39m=[32m"status"[39m
+      [36m/>[39m
+      [36m<section[39m
+        [33maria-label[39m=[32m"비교 결론"[39m
+        [33mclass[39m=[32m"_conclusion_587db9"[39m
+      [36m>[39m
+        [36m<p>[39m
+          [0m이 조건에서는 API api-balanced의 월 비용이 가장 낮다. 가장 낮은 측정 하드웨어 B200보다 월 $14,800 낮다.[0m
+        [36m</p>[39m
+      [36m</section>[39m
+      [36m<section[39m
+        [33maria-label[39m=[32m"비교 조건"[39m
+        [33mclass[39m=[32m"_conditions_587db9"[39m
+      [36m>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"_field_587db9"[39m
+        [36m>[39m
+          [36m<span>[39m
+            [0m대상 업무[0m
+          [36m</span>[39m
+          [36m<select>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"chat"[39m
+            [36m>[39m
+              [0m업무 chat (400M 토큰/월)[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"analysis"[39m
+            [36m>[39m
+              [0m업무 analysis (100M 토큰/월)[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"agent"[39m
+            [36m>[39m
+              [0m업무 agent (60M 토큰/월)[0m
+            [36m</option>[39m
+          [36m</select>[39m
+        [36m</label>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"_field_587db9"[39m
+        [36m>[39m
+          [36m<span>[39m
+            [0m모델[0m
+          [36m</span>[39m
+          [36m<select>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"alpha-bench"[39m
+            [36m>[39m
+              [0mAlpha-Bench · Balanced[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"omega-bench"[39m
+            [36m>[39m
+              [0mOmega-Bench · Flagship[0m
+            [36m</option>[39m
+          [36m</select>[39m
+        [36m</label>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"_field_587db9"[39m
+        [36m>[39m
+          [36m<span>[39m
+            [0m측정 길이[0m
+          [36m</span>[39m
+          [36m<select>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m""[39m
+            [36m>[39m
+              [0m업무 길이에 가장 가까운 길이[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"1k/1k"[39m
+            [36m>[39m
+              [0m1k/1k[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"8k/1k"[39m
+            [36m>[39m
+              [0m8k/1k[0m
+            [36m</option>[39m
+          [36m</select>[39m
+        [36m</label>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"_field_587db9"[39m
+        [36m>[39m
+          [36m<span>[39m
+            [0m정밀도[0m
+          [36m</span>[39m
+          [36m<select>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"fp4"[39m
+            [36m>[39m
+              [0mFP4[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"fp8"[39m
+            [36m>[39m
+              [0mFP8[0m
+            [36m</option>[39m
+          [36m</select>[39m
+        [36m</label>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"_field_587db9"[39m
+        [36m>[39m
+          [36m<span>[39m
+            [0m가격 지역[0m
+          [36m</span>[39m
+          [36m<select>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"default"[39m
+            [36m>[39m
+              [0m기본(미국 중심)[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"asia"[39m
+            [36m>[39m
+              [0m아시아(서울·도쿄·싱가포르)[0m
+            [36m</option>[39m
+          [36m</select>[39m
+        [36m</label>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"_pointField_587db9"[39m
+        [36m>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"_field_587db9"[39m
+          [36m>[39m
+            [36m<span>[39m
+              [0m운영점(토큰/초)[0m
+            [36m</span>[39m
+            [36m<input[39m
+              [33minputmode[39m=[32m"decimal"[39m
+              [33mmin[39m=[32m"1"[39m
+              [33mstep[39m=[32m"1"[39m
+              [33mtype[39m=[32m"number"[39m
+              [33mvalue[39m=[32m"30"[39m
+            [36m/>[39m
+          [36m</label>[39m
+          [36m<input[39m
+            [33maria-label[39m=[32m"운영점 조절"[39m
+            [33mclass[39m=[32m"_slider_587db9"[39m
+            [33mmax[39m=[32m"90"[39m
+            [33mmin[39m=[32m"1"[39m
+            [33mstep[39m=[32m"1"[39m
+            [33mtype[39m=[32m"range"[39m
+            [33mvalue[39m=[32m"30"[39m
+          [36m/>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"_readouts_587db9"[39m
+        [36m>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"_summaryLine_587db9"[39m
+          [36m>[39m
+            [0m선택 조건: Alpha-Bench · FP8 · 1k/1k[0m
+          [36m</p>[39m
+          [36m<p>[39m
+            [0m업무 길이 1,000·1,000토큰에 가장 가까운 1k/1k · 근사값[0m
+          [36m</p>[39m
+          [36m<p>[39m
+            [0m직접 정한 운영점이다.[0m
+          [36m</p>[39m
+          [36m<p>[39m
+            [0m기본 가격은 가격 목록의 공개 온디맨드 중앙값이며, 대부분 미국 지역 가격이다.[0m
+          [36m</p>[39m
+          [36m<p>[39m
+            [0m월 40B 토큰 · 가동률 75% · 여유율 1 · 운영 고정비 $1,000/월[0m
+          [36m</p>[39m
+        [36m</div>[39m
+      [36m</section>[39m
+      [36m<section[39m
+        [33maria-busy[39m=[32m"false"[39m
+        [33maria-label[39m=[32m"GPU 하드웨어 곡선"[39m
+        [33mclass[39m=[32m"_panel_587db9"[39m
+        [33mdata-stale[39m=[32m"false"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"_chartArea_587db9"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"_chartHeader_587db9"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33maria-label[39m=[32m"세로축 지표"[39m
+              [33mclass[39m=[32m"_metrics_587db9"[39m
+              [33mrole[39m=[32m"group"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33maria-pressed[39m=[32m"true"[39m
+                [33mclass[39m=[32m"_metric_587db9"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mGPU당 처리량[0m
+              [36m</button>[39m
+              [36m<button[39m
+       ...
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"_screen_587db9"[39m
+    [36m>[39m
+      [36m<p>[39m
+        [0mGPU 비교 조작은 참고 분석에만 사용한다.[0m
+        [0m ‘조합에 적용’은 대상 업무의 대안·측정 곡선·가격·운영점을 현재 입력에 반영한다.[0m
+      [36m</p>[39m
+      [36m<p[39m
+        [33maria-label[39m=[32m"비교 상태"[39m
+        [33mclass[39m=[32m"_srOnly_587db9"[39m
+        [33mrole[39m=[32m"status"[39m
+      [36m/>[39m
+      [36m<section[39m
+        [33maria-label[39m=[32m"비교 결론"[39m
+        [33mclass[39m=[32m"_conclusion_587db9"[39m
+      [36m>[39m
+        [36m<p>[39m
+          [0m이 조건에서는 API api-balanced의 월 비용이 가장 낮다. 가장 낮은 측정 하드웨어 B200보다 월 $14,800 낮다.[0m
+        [36m</p>[39m
+      [36m</section>[39m
+      [36m<section[39m
+        [33maria-label[39m=[32m"비교 조건"[39m
+        [33mclass[39m=[32m"_conditions_587db9"[39m
+      [36m>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"_field_587db9"[39m
+        [36m>[39m
+          [36m<span>[39m
+            [0m대상 업무[0m
+          [36m</span>[39m
+          [36m<select>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"chat"[39m
+            [36m>[39m
+              [0m업무 chat (400M 토큰/월)[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"analysis"[39m
+            [36m>[39m
+              [0m업무 analysis (100M 토큰/월)[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"agent"[39m
+            [36m>[39m
+              [0m업무 agent (60M 토큰/월)[0m
+            [36m</option>[39m
+          [36m</select>[39m
+        [36m</label>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"_field_587db9"[39m
+        [36m>[39m
+          [36m<span>[39m
+            [0m모델[0m
+          [36m</span>[39m
+          [36m<select>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"alpha-bench"[39m
+            [36m>[39m
+              [0mAlpha-Bench · Balanced[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"omega-bench"[39m
+            [36m>[39m
+              [0mOmega-Bench · Flagship[0m
+            [36m</option>[39m
+          [36m</select>[39m
+        [36m</label>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"_field_587db9"[39m
+        [36m>[39m
+          [36m<span>[39m
+            [0m측정 길이[0m
+          [36m</span>[39m
+          [36m<select>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m""[39m
+            [36m>[39m
+              [0m업무 길이에 가장 가까운 길이[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"1k/1k"[39m
+            [36m>[39m
+              [0m1k/1k[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"8k/1k"[39m
+            [36m>[39m
+              [0m8k/1k[0m
+            [36m</option>[39m
+          [36m</select>[39m
+        [36m</label>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"_field_587db9"[39m
+        [36m>[39m
+          [36m<span>[39m
+            [0m정밀도[0m
+          [36m</span>[39m
+          [36m<select>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"fp4"[39m
+            [36m>[39m
+              [0mFP4[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"fp8"[39m
+            [36m>[39m
+              [0mFP8[0m
+            [36m</option>[39m
+          [36m</select>[39m
+        [36m</label>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"_field_587db9"[39m
+        [36m>[39m
+          [36m<span>[39m
+            [0m가격 지역[0m
+          [36m</span>[39m
+          [36m<select>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"default"[39m
+            [36m>[39m
+              [0m기본(미국 중심)[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"asia"[39m
+            [36m>[39m
+              [0m아시아(서울·도쿄·싱가포르)[0m
+            [36m</option>[39m
+          [36m</select>[39m
+        [36m</label>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"_pointField_587db9"[39m
+        [36m>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"_field_587db9"[39m
+          [36m>[39m
+            [36m<span>[39m
+              [0m운영점(토큰/초)[0m
+            [36m</span>[39m
+            [36m<input[39m
+              [33minputmode[39m=[32m"decimal"[39m
+              [33mmin[39m=[32m"1"[39m
+              [33mstep[39m=[32m"1"[39m
+              [33mtype[39m=[32m"number"[39m
+              [33mvalue[39m=[32m"30"[39m
+            [36m/>[39m
+          [36m</label>[39m
+          [36m<input[39m
+            [33maria-label[39m=[32m"운영점 조절"[39m
+            [33mclass[39m=[32m"_slider_587db9"[39m
+            [33mmax[39m=[32m"90"[39m
+            [33mmin[39m=[32m"1"[39m
+            [33mstep[39m=[32m"1"[39m
+            [33mtype[39m=[32m"range"[39m
+            [33mvalue[39m=[32m"30"[39m
+          [36m/>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"_readouts_587db9"[39m
+        [36m>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"_summaryLine_587db9"[39m
+          [36m>[39m
+            [0m선택 조건: Alpha-Bench · FP8 · 1k/1k[0m
+          [36m</p>[39m
+          [36m<p>[39m
+            [0m업무 길이 1,000·1,000토큰에 가장 가까운 1k/1k · 근사값[0m
+          [36m</p>[39m
+          [36m<p>[39m
+            [0m직접 정한 운영점이다.[0m
+          [36m</p>[39m
+          [36m<p>[39m
+            [0m기본 가격은 가격 목록의 공개 온디맨드 중앙값이며, 대부분 미국 지역 가격이다.[0m
+          [36m</p>[39m
+          [36m<p>[39m
+            [0m월 40B 토큰 · 가동률 75% · 여유율 1 · 운영 고정비 $1,000/월[0m
+          [36m</p>[39m
+        [36m</div>[39m
+      [36m</section>[39m
+      [36m<section[39m
+        [33maria-busy[39m=[32m"false"[39m
+        [33maria-label[39m=[32m"GPU 하드웨어 곡선"[39m
+        [33mclass[39m=[32m"_panel_587db9"[39m
+        [33mdata-stale[39m=[32m"false"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"_chartArea_587db9"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"_chartHeader_587db9"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33maria-label[39m=[32m"세로축 지표"[39m
+              [33mclass[39m=[32m"_metrics_587db9"[39m
+              [33mrole[39m=[32m"group"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33maria-pressed[39m=[32m"true"[39m
+                [33mclass[39m=[32m"_metric_587db9"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mGPU당 처리량[0m
+              [36m</button>[39m
+              [36m<button[39m
+       ...
+ ❯ waitForWrapper node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ test/unit/presentation/components/hardware-comparison-screen.test.tsx:140:40
+    138|     render(<HardwareComparisonScreen initialScenario={scenario} servic…
+    139|       initialState={{settings:LARGE}} chartLoader={fakeChart().loader}…
+    140|     await userEvent.click(await screen.findByRole('button',{name:'B200…
+       |                                        ^
+    141|     const row = value.hardware.find(row=>row.hardwareId==='b200')!
+    142|     expect(onEvidenceSelection).toHaveBeenCalledTimes(1)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |dom| test/unit/presentation/components/hardware-comparison-screen.test.tsx > HardwareComparisonScreen 조건과 그래프 > 측정 출처 전환 중에는 이전 recipe 선택을 해제합니다
+TestingLibraryElementError: Unable to find role="button" and name "B200 검토 근거 선택"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"_screen_587db9"[39m
+    [36m>[39m
+      [36m<p>[39m
+        [0mGPU 비교 조작은 참고 분석에만 사용한다.[0m
+      [36m</p>[39m
+      [36m<p[39m
+        [33maria-label[39m=[32m"비교 상태"[39m
+        [33mclass[39m=[32m"_srOnly_587db9"[39m
+        [33mrole[39m=[32m"status"[39m
+      [36m/>[39m
+      [36m<section[39m
+        [33maria-label[39m=[32m"비교 결론"[39m
+        [33mclass[39m=[32m"_conclusion_587db9"[39m
+      [36m>[39m
+        [36m<p>[39m
+          [0m이 조건에서는 API api-balanced의 월 비용이 가장 낮다. 가장 낮은 측정 하드웨어 B200보다 월 $14,800 낮다.[0m
+        [36m</p>[39m
+      [36m</section>[39m
+      [36m<section[39m
+        [33maria-label[39m=[32m"비교 조건"[39m
+        [33mclass[39m=[32m"_conditions_587db9"[39m
+      [36m>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"_field_587db9"[39m
+        [36m>[39m
+          [36m<span>[39m
+            [0m대상 업무[0m
+          [36m</span>[39m
+          [36m<select>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"chat"[39m
+            [36m>[39m
+              [0m업무 chat (400M 토큰/월)[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"analysis"[39m
+            [36m>[39m
+              [0m업무 analysis (100M 토큰/월)[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"agent"[39m
+            [36m>[39m
+              [0m업무 agent (60M 토큰/월)[0m
+            [36m</option>[39m
+          [36m</select>[39m
+        [36m</label>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"_field_587db9"[39m
+        [36m>[39m
+          [36m<span>[39m
+            [0m모델[0m
+          [36m</span>[39m
+          [36m<select>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"alpha-bench"[39m
+            [36m>[39m
+              [0mAlpha-Bench · Balanced[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"omega-bench"[39m
+            [36m>[39m
+              [0mOmega-Bench · Flagship[0m
+            [36m</option>[39m
+          [36m</select>[39m
+        [36m</label>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"_field_587db9"[39m
+        [36m>[39m
+          [36m<span>[39m
+            [0m측정 길이[0m
+          [36m</span>[39m
+          [36m<select>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m""[39m
+            [36m>[39m
+              [0m업무 길이에 가장 가까운 길이[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"1k/1k"[39m
+            [36m>[39m
+              [0m1k/1k[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"8k/1k"[39m
+            [36m>[39m
+              [0m8k/1k[0m
+            [36m</option>[39m
+          [36m</select>[39m
+        [36m</label>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"_field_587db9"[39m
+        [36m>[39m
+          [36m<span>[39m
+            [0m정밀도[0m
+          [36m</span>[39m
+          [36m<select>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"fp4"[39m
+            [36m>[39m
+              [0mFP4[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"fp8"[39m
+            [36m>[39m
+              [0mFP8[0m
+            [36m</option>[39m
+          [36m</select>[39m
+        [36m</label>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"_field_587db9"[39m
+        [36m>[39m
+          [36m<span>[39m
+            [0m가격 지역[0m
+          [36m</span>[39m
+          [36m<select>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"default"[39m
+            [36m>[39m
+              [0m기본(미국 중심)[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"asia"[39m
+            [36m>[39m
+              [0m아시아(서울·도쿄·싱가포르)[0m
+            [36m</option>[39m
+          [36m</select>[39m
+        [36m</label>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"_pointField_587db9"[39m
+        [36m>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"_field_587db9"[39m
+          [36m>[39m
+            [36m<span>[39m
+              [0m운영점(토큰/초)[0m
+            [36m</span>[39m
+            [36m<input[39m
+              [33minputmode[39m=[32m"decimal"[39m
+              [33mmin[39m=[32m"1"[39m
+              [33mstep[39m=[32m"1"[39m
+              [33mtype[39m=[32m"number"[39m
+              [33mvalue[39m=[32m"30"[39m
+            [36m/>[39m
+          [36m</label>[39m
+          [36m<input[39m
+            [33maria-label[39m=[32m"운영점 조절"[39m
+            [33mclass[39m=[32m"_slider_587db9"[39m
+            [33mmax[39m=[32m"90"[39m
+            [33mmin[39m=[32m"1"[39m
+            [33mstep[39m=[32m"1"[39m
+            [33mtype[39m=[32m"range"[39m
+            [33mvalue[39m=[32m"30"[39m
+          [36m/>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"_readouts_587db9"[39m
+        [36m>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"_summaryLine_587db9"[39m
+          [36m>[39m
+            [0m선택 조건: Alpha-Bench · FP8 · 1k/1k[0m
+          [36m</p>[39m
+          [36m<p>[39m
+            [0m업무 길이 1,000·1,000토큰에 가장 가까운 1k/1k · 근사값[0m
+          [36m</p>[39m
+          [36m<p>[39m
+            [0m직접 정한 운영점이다.[0m
+          [36m</p>[39m
+          [36m<p>[39m
+            [0m기본 가격은 가격 목록의 공개 온디맨드 중앙값이며, 대부분 미국 지역 가격이다.[0m
+          [36m</p>[39m
+          [36m<p>[39m
+            [0m월 40B 토큰 · 가동률 75% · 여유율 1 · 운영 고정비 $1,000/월[0m
+          [36m</p>[39m
+        [36m</div>[39m
+      [36m</section>[39m
+      [36m<section[39m
+        [33maria-busy[39m=[32m"false"[39m
+        [33maria-label[39m=[32m"GPU 하드웨어 곡선"[39m
+        [33mclass[39m=[32m"_panel_587db9"[39m
+        [33mdata-stale[39m=[32m"false"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"_chartArea_587db9"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"_chartHeader_587db9"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33maria-label[39m=[32m"세로축 지표"[39m
+              [33mclass[39m=[32m"_metrics_587db9"[39m
+              [33mrole[39m=[32m"group"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33maria-pressed[39m=[32m"true"[39m
+                [33mclass[39m=[32m"_metric_587db9"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mGPU당 처리량[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33maria-pressed[39m=[32m"false"[39m
+              ...
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"_screen_587db9"[39m
+    [36m>[39m
+      [36m<p>[39m
+        [0mGPU 비교 조작은 참고 분석에만 사용한다.[0m
+      [36m</p>[39m
+      [36m<p[39m
+        [33maria-label[39m=[32m"비교 상태"[39m
+        [33mclass[39m=[32m"_srOnly_587db9"[39m
+        [33mrole[39m=[32m"status"[39m
+      [36m/>[39m
+      [36m<section[39m
+        [33maria-label[39m=[32m"비교 결론"[39m
+        [33mclass[39m=[32m"_conclusion_587db9"[39m
+      [36m>[39m
+        [36m<p>[39m
+          [0m이 조건에서는 API api-balanced의 월 비용이 가장 낮다. 가장 낮은 측정 하드웨어 B200보다 월 $14,800 낮다.[0m
+        [36m</p>[39m
+      [36m</section>[39m
+      [36m<section[39m
+        [33maria-label[39m=[32m"비교 조건"[39m
+        [33mclass[39m=[32m"_conditions_587db9"[39m
+      [36m>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"_field_587db9"[39m
+        [36m>[39m
+          [36m<span>[39m
+            [0m대상 업무[0m
+          [36m</span>[39m
+          [36m<select>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"chat"[39m
+            [36m>[39m
+              [0m업무 chat (400M 토큰/월)[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"analysis"[39m
+            [36m>[39m
+              [0m업무 analysis (100M 토큰/월)[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"agent"[39m
+            [36m>[39m
+              [0m업무 agent (60M 토큰/월)[0m
+            [36m</option>[39m
+          [36m</select>[39m
+        [36m</label>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"_field_587db9"[39m
+        [36m>[39m
+          [36m<span>[39m
+            [0m모델[0m
+          [36m</span>[39m
+          [36m<select>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"alpha-bench"[39m
+            [36m>[39m
+              [0mAlpha-Bench · Balanced[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"omega-bench"[39m
+            [36m>[39m
+              [0mOmega-Bench · Flagship[0m
+            [36m</option>[39m
+          [36m</select>[39m
+        [36m</label>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"_field_587db9"[39m
+        [36m>[39m
+          [36m<span>[39m
+            [0m측정 길이[0m
+          [36m</span>[39m
+          [36m<select>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m""[39m
+            [36m>[39m
+              [0m업무 길이에 가장 가까운 길이[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"1k/1k"[39m
+            [36m>[39m
+              [0m1k/1k[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"8k/1k"[39m
+            [36m>[39m
+              [0m8k/1k[0m
+            [36m</option>[39m
+          [36m</select>[39m
+        [36m</label>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"_field_587db9"[39m
+        [36m>[39m
+          [36m<span>[39m
+            [0m정밀도[0m
+          [36m</span>[39m
+          [36m<select>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"fp4"[39m
+            [36m>[39m
+              [0mFP4[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"fp8"[39m
+            [36m>[39m
+              [0mFP8[0m
+            [36m</option>[39m
+          [36m</select>[39m
+        [36m</label>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"_field_587db9"[39m
+        [36m>[39m
+          [36m<span>[39m
+            [0m가격 지역[0m
+          [36m</span>[39m
+          [36m<select>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"default"[39m
+            [36m>[39m
+              [0m기본(미국 중심)[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"asia"[39m
+            [36m>[39m
+              [0m아시아(서울·도쿄·싱가포르)[0m
+            [36m</option>[39m
+          [36m</select>[39m
+        [36m</label>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"_pointField_587db9"[39m
+        [36m>[39m
+          [36m<label[39m
+            [33mclass[39m=[32m"_field_587db9"[39m
+          [36m>[39m
+            [36m<span>[39m
+              [0m운영점(토큰/초)[0m
+            [36m</span>[39m
+            [36m<input[39m
+              [33minputmode[39m=[32m"decimal"[39m
+              [33mmin[39m=[32m"1"[39m
+              [33mstep[39m=[32m"1"[39m
+              [33mtype[39m=[32m"number"[39m
+              [33mvalue[39m=[32m"30"[39m
+            [36m/>[39m
+          [36m</label>[39m
+          [36m<input[39m
+            [33maria-label[39m=[32m"운영점 조절"[39m
+            [33mclass[39m=[32m"_slider_587db9"[39m
+            [33mmax[39m=[32m"90"[39m
+            [33mmin[39m=[32m"1"[39m
+            [33mstep[39m=[32m"1"[39m
+            [33mtype[39m=[32m"range"[39m
+            [33mvalue[39m=[32m"30"[39m
+          [36m/>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"_readouts_587db9"[39m
+        [36m>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"_summaryLine_587db9"[39m
+          [36m>[39m
+            [0m선택 조건: Alpha-Bench · FP8 · 1k/1k[0m
+          [36m</p>[39m
+          [36m<p>[39m
+            [0m업무 길이 1,000·1,000토큰에 가장 가까운 1k/1k · 근사값[0m
+          [36m</p>[39m
+          [36m<p>[39m
+            [0m직접 정한 운영점이다.[0m
+          [36m</p>[39m
+          [36m<p>[39m
+            [0m기본 가격은 가격 목록의 공개 온디맨드 중앙값이며, 대부분 미국 지역 가격이다.[0m
+          [36m</p>[39m
+          [36m<p>[39m
+            [0m월 40B 토큰 · 가동률 75% · 여유율 1 · 운영 고정비 $1,000/월[0m
+          [36m</p>[39m
+        [36m</div>[39m
+      [36m</section>[39m
+      [36m<section[39m
+        [33maria-busy[39m=[32m"false"[39m
+        [33maria-label[39m=[32m"GPU 하드웨어 곡선"[39m
+        [33mclass[39m=[32m"_panel_587db9"[39m
+        [33mdata-stale[39m=[32m"false"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"_chartArea_587db9"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"_chartHeader_587db9"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33maria-label[39m=[32m"세로축 지표"[39m
+              [33mclass[39m=[32m"_metrics_587db9"[39m
+              [33mrole[39m=[32m"group"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33maria-pressed[39m=[32m"true"[39m
+                [33mclass[39m=[32m"_metric_587db9"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mGPU당 처리량[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33maria-pressed[39m=[32m"false"[39m
+              ...
+ ❯ waitForWrapper node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ test/unit/presentation/components/hardware-comparison-screen.test.tsx:165:30
+    163|     const second = {compareHardware:()=>new Promise<{ok:true;value:typ…
+    164|     const ui = render(<HardwareComparisonScreen {...props} services={f…
+    165|     const old = await screen.findByRole('button',{name:'B200 검토 근거 선택'…
+       |                              ^
+    166|     await userEvent.click(old)
+    167|     ui.rerender(<HardwareComparisonScreen {...props} services={second}…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |dom| test/unit/presentation/components/model-performance-screen.test.tsx > ModelPerformanceScreen > 모델·endpoint 읽기 선택은 고정 참조 한 번만 보내며 기존 적용은 호출하지 않습니다
+TestingLibraryElementError: Unable to find role="button" and name `/Alpha.*검토 근거 선택/`
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"_screen_8738a0"[39m
+      [33mdata-snapshot-id[39m=[32m"epoch-2026-09-30"[39m
+    [36m>[39m
+      [36m<section[39m
+        [33maria-label[39m=[32m"비교 조건"[39m
+        [33mclass[39m=[32m"_controls_8738a0"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"_field_8738a0"[39m
+        [36m>[39m
+          [36m<label[39m
+            [33mfor[39m=[32m"_r_4_"[39m
+          [36m>[39m
+            [0m기준 업무[0m
+          [36m</label>[39m
+          [36m<select[39m
+            [33mid[39m=[32m"_r_4_"[39m
+          [36m>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"chat"[39m
+            [36m>[39m
+              [0m업무 chat[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"analysis"[39m
+            [36m>[39m
+              [0m업무 analysis[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"agent"[39m
+            [36m>[39m
+              [0m업무 agent[0m
+            [36m</option>[39m
+          [36m</select>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"_field_8738a0"[39m
+        [36m>[39m
+          [36m<label[39m
+            [33mfor[39m=[32m"_r_5_"[39m
+          [36m>[39m
+            [0m성능 지표[0m
+          [36m</label>[39m
+          [36m<select[39m
+            [33mid[39m=[32m"_r_5_"[39m
+          [36m>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"eci"[39m
+            [36m>[39m
+              [0mECI(종합 지수)[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"gpqa_diamond"[39m
+            [36m>[39m
+              [0mGPQA diamond(과학 추론 정답률)[0m
+            [36m</option>[39m
+          [36m</select>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"_field_8738a0"[39m
+        [36m>[39m
+          [36m<label[39m
+            [33mfor[39m=[32m"_r_6_"[39m
+          [36m>[39m
+            [0m공개 여부[0m
+          [36m</label>[39m
+          [36m<select[39m
+            [33mid[39m=[32m"_r_6_"[39m
+          [36m>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m""[39m
+            [36m>[39m
+              [0m전체[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"open"[39m
+            [36m>[39m
+              [0m공개 가중치[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"closed"[39m
+            [36m>[39m
+              [0m비공개[0m
+            [36m</option>[39m
+          [36m</select>[39m
+        [36m</div>[39m
+        [36m<fieldset[39m
+          [33mclass[39m=[32m"_viewToggle_8738a0"[39m
+        [36m>[39m
+          [36m<legend>[39m
+            [0m보기 방식[0m
+          [36m</legend>[39m
+          [36m<label>[39m
+            [36m<input[39m
+              [33mchecked[39m=[32m""[39m
+              [33mname[39m=[32m"models-view"[39m
+              [33mtype[39m=[32m"radio"[39m
+              [33mvalue[39m=[32m"chart"[39m
+            [36m/>[39m
+            [0m그래프[0m
+          [36m</label>[39m
+          [36m<label>[39m
+            [36m<input[39m
+              [33mname[39m=[32m"models-view"[39m
+              [33mtype[39m=[32m"radio"[39m
+              [33mvalue[39m=[32m"table"[39m
+            [36m/>[39m
+            [0m표[0m
+          [36m</label>[39m
+        [36m</fieldset>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"_field_8738a0"[39m
+        [36m>[39m
+          [0m모델 검색[0m
+          [36m<input[39m
+            [33mmaxlength[39m=[32m"200"[39m
+            [33mtype[39m=[32m"search"[39m
+            [33mvalue[39m=[32m""[39m
+          [36m/>[39m
+        [36m</label>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"_shape_8738a0"[39m
+        [36m>[39m
+          [0m요청 1건: 입력 2,000토큰, 출력 500토큰, 반복 배수 1[0m
+        [36m</p>[39m
+      [36m</section>[39m
+      [36m<section[39m
+        [33maria-label[39m=[32m"비교 결론"[39m
+        [33mclass[39m=[32m"_conclusion_8738a0"[39m
+      [36m>[39m
+        [36m<p>[39m
+          [0m기준 업무의 요구 등급 이상 모델 중 파레토 선의 모델은 2개이며, 혼합 단가가 가장 낮은 모델은 Alpha($0.14)다.[0m
+        [36m</p>[39m
+      [36m</section>[39m
+      [36m<p>[39m
+        [0m견적 기준자료: [0m
+        [0msynthetic-release[0m
+        [0m · 탐색 모델·가격:[0m
+        [0m [0m
+        [0msynthetic-release[0m
+        [0m · 성능: [0m
+        [0mepoch-2026-09-30[0m
+      [36m</p>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"_frame_cdc922"[39m
+      [36m>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"_hint_cdc922"[39m
+        [36m>[39m
+          [0m점 위에 마우스를 올리면 지표, 가격, 출처를 표시한다. 선은 파레토 선이다.[0m
+        [36m</p>[39m
+        [36m<ul[39m
+          [33maria-label[39m=[32m"품질 등급 색"[39m
+          [33mclass[39m=[32m"_legend_cdc922"[39m
+        [36m>[39m
+          [36m<li[39m
+            [33mclass[39m=[32m"_legendItem_cdc922"[39m
+            [33mstyle[39m=[32m"--swatch: var(--series-3);"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"_swatch_cdc922"[39m
+            [36m/>[39m
+            [0mBasic[0m
+          [36m</li>[39m
+          [36m<li[39m
+            [33mclass[39m=[32m"_legendItem_cdc922"[39m
+            [33mstyle[39m=[32m"--swatch: var(--series-1);"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"_swatch_cdc922"[39m
+            [36m/>[39m
+            [0mBalanced[0m
+          [36m</li>[39m
+          [36m<li[39m
+            [33mclass[39m=[32m"_legendItem_cdc922"[39m
+            [33mstyle[39m=[32m"--swatch: var(--series-6);"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"_swatch_cdc922"[39m
+            [36m/>[39m
+            [0mFlagship[0m
+          [36m</li>[39m
+          [36m<li[39m
+            [33mclass[39m=[32m"_legendItem_cdc922"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"_frontierSwatch_cdc922"[39m
+            [36m/>[39m
+            [0m파레토 선: 더 싸면서 지수가 같거나 높은 다른 모델이 없는 모델을 연결한 선[0m
+          [36m</li>[39m
+          [36m<li[39m
+            [33mclass[39m=[32m"_legendItem_cdc922"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"_selectedSwatch_cdc922"[39m
+            [36m/>[39m
+            [0m큰 점: 기준 업무에 선택한 대안의 모델[0m
+       ...
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"_screen_8738a0"[39m
+      [33mdata-snapshot-id[39m=[32m"epoch-2026-09-30"[39m
+    [36m>[39m
+      [36m<section[39m
+        [33maria-label[39m=[32m"비교 조건"[39m
+        [33mclass[39m=[32m"_controls_8738a0"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"_field_8738a0"[39m
+        [36m>[39m
+          [36m<label[39m
+            [33mfor[39m=[32m"_r_4_"[39m
+          [36m>[39m
+            [0m기준 업무[0m
+          [36m</label>[39m
+          [36m<select[39m
+            [33mid[39m=[32m"_r_4_"[39m
+          [36m>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"chat"[39m
+            [36m>[39m
+              [0m업무 chat[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"analysis"[39m
+            [36m>[39m
+              [0m업무 analysis[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"agent"[39m
+            [36m>[39m
+              [0m업무 agent[0m
+            [36m</option>[39m
+          [36m</select>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"_field_8738a0"[39m
+        [36m>[39m
+          [36m<label[39m
+            [33mfor[39m=[32m"_r_5_"[39m
+          [36m>[39m
+            [0m성능 지표[0m
+          [36m</label>[39m
+          [36m<select[39m
+            [33mid[39m=[32m"_r_5_"[39m
+          [36m>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"eci"[39m
+            [36m>[39m
+              [0mECI(종합 지수)[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"gpqa_diamond"[39m
+            [36m>[39m
+              [0mGPQA diamond(과학 추론 정답률)[0m
+            [36m</option>[39m
+          [36m</select>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"_field_8738a0"[39m
+        [36m>[39m
+          [36m<label[39m
+            [33mfor[39m=[32m"_r_6_"[39m
+          [36m>[39m
+            [0m공개 여부[0m
+          [36m</label>[39m
+          [36m<select[39m
+            [33mid[39m=[32m"_r_6_"[39m
+          [36m>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m""[39m
+            [36m>[39m
+              [0m전체[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"open"[39m
+            [36m>[39m
+              [0m공개 가중치[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"closed"[39m
+            [36m>[39m
+              [0m비공개[0m
+            [36m</option>[39m
+          [36m</select>[39m
+        [36m</div>[39m
+        [36m<fieldset[39m
+          [33mclass[39m=[32m"_viewToggle_8738a0"[39m
+        [36m>[39m
+          [36m<legend>[39m
+            [0m보기 방식[0m
+          [36m</legend>[39m
+          [36m<label>[39m
+            [36m<input[39m
+              [33mchecked[39m=[32m""[39m
+              [33mname[39m=[32m"models-view"[39m
+              [33mtype[39m=[32m"radio"[39m
+              [33mvalue[39m=[32m"chart"[39m
+            [36m/>[39m
+            [0m그래프[0m
+          [36m</label>[39m
+          [36m<label>[39m
+            [36m<input[39m
+              [33mname[39m=[32m"models-view"[39m
+              [33mtype[39m=[32m"radio"[39m
+              [33mvalue[39m=[32m"table"[39m
+            [36m/>[39m
+            [0m표[0m
+          [36m</label>[39m
+        [36m</fieldset>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"_field_8738a0"[39m
+        [36m>[39m
+          [0m모델 검색[0m
+          [36m<input[39m
+            [33mmaxlength[39m=[32m"200"[39m
+            [33mtype[39m=[32m"search"[39m
+            [33mvalue[39m=[32m""[39m
+          [36m/>[39m
+        [36m</label>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"_shape_8738a0"[39m
+        [36m>[39m
+          [0m요청 1건: 입력 2,000토큰, 출력 500토큰, 반복 배수 1[0m
+        [36m</p>[39m
+      [36m</section>[39m
+      [36m<section[39m
+        [33maria-label[39m=[32m"비교 결론"[39m
+        [33mclass[39m=[32m"_conclusion_8738a0"[39m
+      [36m>[39m
+        [36m<p>[39m
+          [0m기준 업무의 요구 등급 이상 모델 중 파레토 선의 모델은 2개이며, 혼합 단가가 가장 낮은 모델은 Alpha($0.14)다.[0m
+        [36m</p>[39m
+      [36m</section>[39m
+      [36m<p>[39m
+        [0m견적 기준자료: [0m
+        [0msynthetic-release[0m
+        [0m · 탐색 모델·가격:[0m
+        [0m [0m
+        [0msynthetic-release[0m
+        [0m · 성능: [0m
+        [0mepoch-2026-09-30[0m
+      [36m</p>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"_frame_cdc922"[39m
+      [36m>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"_hint_cdc922"[39m
+        [36m>[39m
+          [0m점 위에 마우스를 올리면 지표, 가격, 출처를 표시한다. 선은 파레토 선이다.[0m
+        [36m</p>[39m
+        [36m<ul[39m
+          [33maria-label[39m=[32m"품질 등급 색"[39m
+          [33mclass[39m=[32m"_legend_cdc922"[39m
+        [36m>[39m
+          [36m<li[39m
+            [33mclass[39m=[32m"_legendItem_cdc922"[39m
+            [33mstyle[39m=[32m"--swatch: var(--series-3);"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"_swatch_cdc922"[39m
+            [36m/>[39m
+            [0mBasic[0m
+          [36m</li>[39m
+          [36m<li[39m
+            [33mclass[39m=[32m"_legendItem_cdc922"[39m
+            [33mstyle[39m=[32m"--swatch: var(--series-1);"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"_swatch_cdc922"[39m
+            [36m/>[39m
+            [0mBalanced[0m
+          [36m</li>[39m
+          [36m<li[39m
+            [33mclass[39m=[32m"_legendItem_cdc922"[39m
+            [33mstyle[39m=[32m"--swatch: var(--series-6);"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"_swatch_cdc922"[39m
+            [36m/>[39m
+            [0mFlagship[0m
+          [36m</li>[39m
+          [36m<li[39m
+            [33mclass[39m=[32m"_legendItem_cdc922"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"_frontierSwatch_cdc922"[39m
+            [36m/>[39m
+            [0m파레토 선: 더 싸면서 지수가 같거나 높은 다른 모델이 없는 모델을 연결한 선[0m
+          [36m</li>[39m
+          [36m<li[39m
+            [33mclass[39m=[32m"_legendItem_cdc922"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"_selectedSwatch_cdc922"[39m
+            [36m/>[39m
+            [0m큰 점: 기준 업무에 선택한 대안의 모델[0m
+       ...
+ ❯ waitForWrapper node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ test/unit/presentation/components/model-performance-screen.test.tsx:123:40
+    121|     render(<ModelPerformanceScreen initialScenario={scenario} services…
+    122|       chartLoader={fakeChart().loader} onEvidenceSelection={onEvidence…
+    123|     await userEvent.click(await screen.findByRole('button',{name:/Alph…
+       |                                        ^
+    124|     expect(onEvidenceSelection).toHaveBeenCalledTimes(1)
+    125|     expect(onEvidenceSelection).toHaveBeenCalledWith({kind:'model_endp…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |dom| test/unit/presentation/components/model-performance-screen.test.tsx > ModelPerformanceScreen > 다른 출처를 읽는 동안 옛 선택을 해제하고 이전 버튼을 다시 전달하지 않습니다
+TestingLibraryElementError: Unable to find role="button" and name `/Alpha.*검토 근거 선택/`
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"_screen_8738a0"[39m
+      [33mdata-snapshot-id[39m=[32m"epoch-2026-09-30"[39m
+    [36m>[39m
+      [36m<section[39m
+        [33maria-label[39m=[32m"비교 조건"[39m
+        [33mclass[39m=[32m"_controls_8738a0"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"_field_8738a0"[39m
+        [36m>[39m
+          [36m<label[39m
+            [33mfor[39m=[32m"_r_c_"[39m
+          [36m>[39m
+            [0m기준 업무[0m
+          [36m</label>[39m
+          [36m<select[39m
+            [33mid[39m=[32m"_r_c_"[39m
+          [36m>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"chat"[39m
+            [36m>[39m
+              [0m업무 chat[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"analysis"[39m
+            [36m>[39m
+              [0m업무 analysis[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"agent"[39m
+            [36m>[39m
+              [0m업무 agent[0m
+            [36m</option>[39m
+          [36m</select>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"_field_8738a0"[39m
+        [36m>[39m
+          [36m<label[39m
+            [33mfor[39m=[32m"_r_d_"[39m
+          [36m>[39m
+            [0m성능 지표[0m
+          [36m</label>[39m
+          [36m<select[39m
+            [33mid[39m=[32m"_r_d_"[39m
+          [36m>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"eci"[39m
+            [36m>[39m
+              [0mECI(종합 지수)[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"gpqa_diamond"[39m
+            [36m>[39m
+              [0mGPQA diamond(과학 추론 정답률)[0m
+            [36m</option>[39m
+          [36m</select>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"_field_8738a0"[39m
+        [36m>[39m
+          [36m<label[39m
+            [33mfor[39m=[32m"_r_e_"[39m
+          [36m>[39m
+            [0m공개 여부[0m
+          [36m</label>[39m
+          [36m<select[39m
+            [33mid[39m=[32m"_r_e_"[39m
+          [36m>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m""[39m
+            [36m>[39m
+              [0m전체[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"open"[39m
+            [36m>[39m
+              [0m공개 가중치[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"closed"[39m
+            [36m>[39m
+              [0m비공개[0m
+            [36m</option>[39m
+          [36m</select>[39m
+        [36m</div>[39m
+        [36m<fieldset[39m
+          [33mclass[39m=[32m"_viewToggle_8738a0"[39m
+        [36m>[39m
+          [36m<legend>[39m
+            [0m보기 방식[0m
+          [36m</legend>[39m
+          [36m<label>[39m
+            [36m<input[39m
+              [33mchecked[39m=[32m""[39m
+              [33mname[39m=[32m"models-view"[39m
+              [33mtype[39m=[32m"radio"[39m
+              [33mvalue[39m=[32m"chart"[39m
+            [36m/>[39m
+            [0m그래프[0m
+          [36m</label>[39m
+          [36m<label>[39m
+            [36m<input[39m
+              [33mname[39m=[32m"models-view"[39m
+              [33mtype[39m=[32m"radio"[39m
+              [33mvalue[39m=[32m"table"[39m
+            [36m/>[39m
+            [0m표[0m
+          [36m</label>[39m
+        [36m</fieldset>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"_field_8738a0"[39m
+        [36m>[39m
+          [0m모델 검색[0m
+          [36m<input[39m
+            [33mmaxlength[39m=[32m"200"[39m
+            [33mtype[39m=[32m"search"[39m
+            [33mvalue[39m=[32m""[39m
+          [36m/>[39m
+        [36m</label>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"_shape_8738a0"[39m
+        [36m>[39m
+          [0m요청 1건: 입력 2,000토큰, 출력 500토큰, 반복 배수 1[0m
+        [36m</p>[39m
+      [36m</section>[39m
+      [36m<section[39m
+        [33maria-label[39m=[32m"비교 결론"[39m
+        [33mclass[39m=[32m"_conclusion_8738a0"[39m
+      [36m>[39m
+        [36m<p>[39m
+          [0m기준 업무의 요구 등급 이상 모델 중 파레토 선의 모델은 2개이며, 혼합 단가가 가장 낮은 모델은 Alpha($0.14)다.[0m
+        [36m</p>[39m
+      [36m</section>[39m
+      [36m<p>[39m
+        [0m견적 기준자료: [0m
+        [0msynthetic-release[0m
+        [0m · 탐색 모델·가격:[0m
+        [0m [0m
+        [0msynthetic-release[0m
+        [0m · 성능: [0m
+        [0mepoch-2026-09-30[0m
+      [36m</p>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"_frame_cdc922"[39m
+      [36m>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"_hint_cdc922"[39m
+        [36m>[39m
+          [0m점 위에 마우스를 올리면 지표, 가격, 출처를 표시한다. 선은 파레토 선이다.[0m
+        [36m</p>[39m
+        [36m<ul[39m
+          [33maria-label[39m=[32m"품질 등급 색"[39m
+          [33mclass[39m=[32m"_legend_cdc922"[39m
+        [36m>[39m
+          [36m<li[39m
+            [33mclass[39m=[32m"_legendItem_cdc922"[39m
+            [33mstyle[39m=[32m"--swatch: var(--series-3);"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"_swatch_cdc922"[39m
+            [36m/>[39m
+            [0mBasic[0m
+          [36m</li>[39m
+          [36m<li[39m
+            [33mclass[39m=[32m"_legendItem_cdc922"[39m
+            [33mstyle[39m=[32m"--swatch: var(--series-1);"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"_swatch_cdc922"[39m
+            [36m/>[39m
+            [0mBalanced[0m
+          [36m</li>[39m
+          [36m<li[39m
+            [33mclass[39m=[32m"_legendItem_cdc922"[39m
+            [33mstyle[39m=[32m"--swatch: var(--series-6);"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"_swatch_cdc922"[39m
+            [36m/>[39m
+            [0mFlagship[0m
+          [36m</li>[39m
+          [36m<li[39m
+            [33mclass[39m=[32m"_legendItem_cdc922"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"_frontierSwatch_cdc922"[39m
+            [36m/>[39m
+            [0m파레토 선: 더 싸면서 지수가 같거나 높은 다른 모델이 없는 모델을 연결한 선[0m
+          [36m</li>[39m
+          [36m<li[39m
+            [33mclass[39m=[32m"_legendItem_cdc922"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"_selectedSwatch_cdc922"[39m
+            [36m/>[39m
+            [0m큰 점: 기준 업무에 선택한 대안의 모델[0m
+          [36m</li>[39m
+        [36m</ul>[39m
+        [36m<div[39m
+          [33maria-describedby[39m=[32m"_r_f_"[39m
+          [33maria-label[39m=[32m"모델별 혼합 단가와 성능 지표 산점도"[39m
+          [33mclass[39m=[32m"_canvas_cdc922"[39m
+          [33mdata-status[39m=[32m"ready"[39m
+          [33mrole[39m=[32m"img"[39m
+        [36m/>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"_srOnly_cdc922"[39m
+          [33mid[39m=[32m"_r_f_"[39m
+        [36m>[39m
+          [0m업무 analysis 업무 기준으로 모델 3개를 비교했다. 파레토 선의 모델은 Beta, Gamma다.[0m
+        [36m</p>[39m
+      [36m</div>[39m
+      [36m<p>[39m
+        [0m현재 선택: [0m
+        [0mGPU 임대[0m
+        [0m · [0m
+        [0mAlpha, Omega 7B[0m
+      [36m</p>[39m
+      [36m<p[39m
+        [33mrole[39m=[32m"status"[39m
+      [36m>[39m
+        [0m후보 표 [0m
+        [0m4[0m
+        [0m개 · 검색·공개 조건 제외[0m
+        [0m [0m
+        [0m0[0m
+        [0m개 · 그래프[0m
+        [0m [0m
+        [0m3[0m
+        [0m개 · 그래프 제외 [0m
+        [0m1[0m
+        [0m개. 가격·성능·수요가 없거나 로그 축의 양수 조건을 충족하지 않은 행은 표에서 확인한다.[0m
+      [36m</p>[39m
+      [36m<p>[39m
+        [0m표를 좌우로 이동하면 성능·단가·후보를 함께 볼 수 있습니다.[0m
+      [36m</p>[39m
+      [36m<div[39m
+        [33maria-label[39m=[32m"모델 비교 표 가로 스크롤"[39m
+        [33mclass[39m=[32m"_tableFrame_8738a0"[39m
+        [33mdata-testid[39m=[32m"model-candidates"[39m
+        [33mrole[39m=[32m"region"[39m
+        [33mtabindex[39m=[32m"0"[39m
+      [36m>[39m
+        [36m<table[39m
+          [33maria-label[39m=[32m"모델별 성능과 비용"[39m
+          [33mclass[39m=[32m"_table_8738a0"[39m
+        [36m>[39m
+          [36m<thead>[39m
+            [36m<tr>[39m
+              [36m<th[39m
+                [33mscope[39m=[32m"col"[39m
+              [36m>[39m
+                [0m모델[0m
+              [36m</th>[39m
+              [36m<th[39m
+                [33mscope[39m=[32m"col"[39m
+              [36m>[39m
+                [0m공급사 · 공개 여부[0m
+              [36m</th>[39m
+              [36m<th[39m
+                [33mscope[39m=[32m"col"[39m
+              [36m>[39m
+                [0m등급[0m
+              [36m</th>[39m
+              [36m<th[39m
+                [33maria-sort[39m=[32m"descending"[39m
+                [33mscope[39m=[32m"col"[39m
+              [36m>[39m
+                [36m<button[39m
+                  [33maria-label[39m=[32m"ECI 기준으로 정렬"[39m
+                  [33mclass[39m=[32m"_sort_8738a0"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mECI[0m
+                [36m</button>[39m
+              [36m</th>[39m
+              [36m<th[39m
+                [33mscope[39m=[32m"col"[39m
+              [36m>[39m
+                [0m입력 단가(100만 토큰당)[0m
+              [36m</th>[39m
+              [36m<th[39m
+                [33mscope[39m=[32m"col"[39m
+              [36m>[39m
+                [0m출력 단가(100만 토큰당)[0m
+              [36m</th>[39m
+              [36m<th[39m
+                [33mscope[39m=[32m"col"[39m
+              [36m>[39m
+                [36m<button[39m
+                  [33maria-label[39m=[32m"혼합 단가(100만 토큰당) 기준으로 정렬"[39m
+                  [33mclass[39m=[32m"_sort_8738a0"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0m혼합 단가(100만 토큰당)[0m
+                [36m</button>[39m
+              [36m</th>[39m
+              [36m<th[39m
+                [33mscope[39m=[32m"col"[39m
+              [36m>[39m
+                [36m<button[39m
+                  [33maria-label[39m=[32m"요청 1건 비용 기준으로 정렬"[39m
+                  [33mclass[39m=[32m"_sort_8738a0"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0m요청 1건 비용[0m
+                [36m</button>[39m
+              [36m</th>[39m
+              [36m<th[39m
+                [33mscope[39m=[32m"col"[39m
+              [36m>[39m
+                [36m<button[39m
+                  [33maria-label[39m=[32m"지수 ÷ 혼합 단가 기준으로 정렬"[39m
+                  [33mclass[39m=[32m"_sort_8738a0"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0m지수 ÷ 혼합 단가[0m
+                [36m</button>[39m
+              [36m</th>[39m
+              [36m<th[39m
+                [33mscope[39m=[32m"col"[39m
+              [36m>[39m
+                [0m자체 운영(100만 토큰당)[0m
+              [36m</th>[39m
+              [36m<th[39m
+                [33mscope[39m=[32m"col"[39m
+              [36m>[39m
+                [0m업무별 조합[0m
+              [36m</th>[39m
+            [36m</tr>[39m
+          [36m</thead>[39m
+          [36m<tbody>[39m
+            [36m<tr>[39m
+              [36m<th[39m
+                [33mscope[39m=[32m"row"[39m
+              [36m>[39m
+                [0mBeta[0m
+              [36m</th>[39m
+              [36m<td[39m
+                [33mclass[39m=[32m"_company_8738a0"[39m
+              [36m>[39m
+                [0mClosed Co[0m
+                [0m ·[0m
+                [0m [0m
+                [0m비공개[0m
+              [36m</td>[39m
+              [36m<td[39m
+                [33mclass[39m=[32m"_tier_8738a0"[39m
+              [36m>[39m
+                [0mFlagship[0m
+              [36m</td>[39m
+              [36m<td[39m
+                [33mclass[39m=[32m"_number_8738a0"[39m
+              [36m>[39m
+                [0m150[0m
+                [36m<span[39m
+                  [33mclass[39m=[32m"_interval_8738a0"[39m
+                [36m>[39m
+                  [0m148~152[0m
+                [36m</span>[39m
+              [36m</td>[39m
+              [36m<td[39m
+                [33mclass[39m=[32m"_number_8738a0"[39m
+              [36m>[39m
+                [0m$5[0m
+              [36m</td>[39m
+              [36m<td[39m
+                [33mclass[39m=[32m"_number_8738a0"[39m
+              [36m>[39m
+                [0m$2.50[0m
+              [36m</td>[39m
+              [36m<td[39m
+                [33mclass[39m=[32m"_number_8738a0"[39m
+              [36m>[39m
+                [0m$4.50[0m
+              [36m</td>[39m
+              [36m<td[39m
+                [33mclass[39m=[32m"_number_8738a0"[39m
+              [36m>[39m
+                [0m$0.0113[0m
+              [36m</td>[39m
+              [36m<td[39m
+                [33mclass[39m=[32m"_number_8738a0"[39m
+              [36m>[39m
+                [0m33[0m
+              [36m</td>[39m
+              [36m<td[39m
+                [33mclass[39m=[32m"_selfHost_8738a0"[39m
+              [36m>[39m
+                [0m-[0m
+              [36m</td>[39m
+              [36m<td>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"_badges_8738a0"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"_badge_8738a0"[39m
+                  [36m>[39m
+                    [0m파레토 선[0m
+                  [36m</span>[39m
+                [36m</div>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"_muted_8738a0"[39m
+                [36m/>[39m
+                [36m<button[39m
+                  [33mclass[39m=[32m"_apply_8738a0"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0m후보에 추가[0m
+                [36m</button>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"_muted_8738a0"[39m
+                [36m>[39m
+                  [0m가격·조건 검토 필요[0m
+                [36m</span>[39m
+              [36m</td>[39m
+            [36m</tr>[39m
+            [36m<tr>[39m
+              [36m<th[39m
+                [33mscope[39m=[32m"row"[39m
+              [36m>[39m
+                [0mGamma[0m
+              [36m</th>[39m
+              [36m<td[39m
+                [33mclass[39m=[32m"_company_8738a0"[39m
+              [36m>[39m
+                [0mOpen Lab[0m
+                [0m ·[0m
+                [0m [0m
+                [0m공개 가중치[0m
+              [36m</td>[39m
+              [36m<td[39m
+                [33mclass[39m=[32m"_tier_8738a0"[39m
+              [36m>[39m
+                [0mBasic[0m
+              [36m</td>[39m
+              [36m<td[39m
+                [33mclass[39m=[32m"_number_8738a0"[39m
+              [36m>[39m
+                [0m145[0m
+                [36m<span[39m
+                  [33mclass[39m=[32m"_interval_8738a0"[39m
+                [36m>[39m
+                  [0m144~146[0m
+                [36m</span>[39m
+              [36m</td>[39m
+              [36m<td[39m
+                [33mclass[39m=[32m"_number_8738a0"[39m
+              [36m>[39m
+                [0m$0.050[0m
+              [36m</td>[39m
+              [36m<td[39m
+                [33mclass[39m=[32m"_number_8738a0"[39m
+              [36m>[39m
+                [0m$0.10[0m
+              [36m</td>[39m
+              [36m<td[39m
+                [33mclass[39m=[32m"_number_8738a0"[39m
+              [36m>[39m
+                [0m$0.060[0m
+              [36m</td>[39m
+              [36m<td[39m
+                [33mclass[39m=[32m"_number_8738a0"[39m
+              [36m>[39m
+                [0m$0.00015[0m
+              [36m</td>[39m
+              [36m<td[39m
+                [33mclass[39m=[32m"_number_8738a0"[39m
+              [36m>[39m
+                [0m2,417[0m
+              [36m</td>[39m
+              [36m<td[39m
+                [33mclass[39m=[32m"_selfHost_8738a0"[39m
+              [36m>[39m
+                [0m-[0m
+              [36m</td>[39m
+              [36m<td>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"_badges_8738a0"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"_badge_8738a0"[39m
+                  [36m>[39m
+                    [0m파레토 선[0m
+                  [36m</span>[39m
+                [36m</div>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"_muted_8738a0"[39m
+                [36m/>[39m
+                [36m<button[39m
+                  [33mclass[39m=[32m"_apply_8738a0"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0m후보에 추가[0m
+                [36m</button>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"_muted_8738a0"[39m
+                [36m>[39m
+                  [0m가격·조건 검토 필요[0m
+                [36m</span>[39m
+              [36m</td>[39m
+            [36m</tr>[39m
+            [36m<tr[39m
+              [33mdata-selected[39m=[32m"true"[39m
+            [36m>[39m
+              [36m<th[39m
+                [33mscope[39m=[32m"row"[39m
+              [36m>[39m
+                [0mAlpha[0m
+              [36m</th>[39m
+              [36m<td[39m
+                [33mclass[39m=[32m"_company_8738a0"[39m
+              [36m>[39m
+                [0mOpen Lab[0m
+                [0m ·[0m
+                [0m [0m
+                [0m공개 가중치[0m
+              [36m</td>[39m
+              [36m<td[39m
+                [33mclass[39m=[32m"_tier_8738a0"[39m
+              [36m>[39m
+                [0mBalanced[0m
+              [36m</td>[39m
+              [36m<td[39m
+                [33mclass[39m=[32m"_number_8738a0"[39m
+              [36m>[39m
+                [0m140[0m
+                [36m<span[39m
+                  [33mclass[39m=[32m"_interval_8738a0"[39m
+                [36m>[39m
+                  [0m138~142[0m
+                [36m</span>[39m
+              [36m</td>[39m
+              [36m<td[39m
+                [33mclass[39m=[32m"_number_8738a0"[39m
+              [36m>[39m
+                [0m$0.10[0m
+              [36m</td>[39m
+              [36m<td[39m
+                [33mclass[39m=[32m"_number_8738a0"[39m
+              [36m>[39m
+                [0m$0.30[0m
+              [36m</td>[39m
+              [36m<td[39m
+                [33mclass[39m=[32m"_number_8738a0"[39m
+              [36m>[39m
+                [0m$0.14[0m
+              [36m</td>[39m
+              [36m<td[39m
+                [33mclass[39m=[32m"_number_8738a0"[39m
+              [36m>[39m
+                [0m$0.00035[0m
+              [36m</td>[39m
+              [36m<td[39m
+                [33mclass[39m=[32m"_number_8738a0"[39m
+              [36m>[39m
+                [0m1,000[0m
+              [36m</td>[39m
+              [36m<td[39m
+                [33mclass[39m=[32m"_selfHost_8738a0"[39m
+              [36m>[39m
+                [0m-[0m
+              [36m</td>[39m
+              [36m<td>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"_badges_8738a0"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"_badge_8738a0"[39m
+                  [36m>[39m
+                    [0m선택한 대안의 모델[0m
+                  [36m</span>[39m
+                [36m</div>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"_muted_8738a0"[39m
+                [36m/>[39m
+                [36m<button[39m
+                  [33mclass[39m=[32m"_apply_8738a0"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0m후보에 추가[0m
+                [36m</button>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"_muted_8738a0"[39m
+                [36m>[39m
+                  [0m가격·조건 검토 필요[0m
+                [36m</span>[39m
+              [36m</td>[39m
+            [36m</tr>[39m
+            [36m<tr>[39m
+              [36m<th[39m
+                [33mscope[39m=[32m"row"[39m
+              [36m>[39m
+                [0mDelta[0m
+              [36m</th>[39m
+              [36m<td[39m
+                [33mclass[39m=[32m"_company_8738a0"[39m
+              [36m>[39m
+                [0mClosed Co[0m
+                [0m ·[0m
+                [0m [0m
+                [0m비공개[0m
+              [36m</td>[39m
+              [36m<td[39m
+                [33mclass[39m=[32m"_tier_8738a0"[39m
+              [36m>[39m
+                [0mBalanced[0m
+              [36m</td>[39m
+              [36m<td[39m
+                [33mclass[39m=[32m"_number_8738a0"[39m
+              [36m>[39m
+                [0m성능 미확인[0m
+              [36m</td>[39m
+              [36m<td[39m
+                [33mclass[39m=[32m"_number_8738a0"[39m
+              [36m>[39m
+                [0m가격 미확인[0m
+              [36m</td>[39m
+              [36m<td[39m
+                [33mclass[39m=[32m"_number_8738a0"[39m
+              [36m>[39m
+                [0m가격 미확인[0m
+              [36m</td>[39m
+              [36m<td[39m
+                [33mclass[39m=[32m"_number_8738a0"[39m
+              [36m>[39m
+                [0m계산 조건 확인 필요[0m
+              [36m</td>[39m
+              [36m<td[39m
+                [33mclass[39m=[32m"_number_8738a0"[39m
+              [36m>[39m
+                [0m계산 조건 확인 필요[0m
+              [36m</td>[39m
+              [36m<td[39m
+                [33mclass[39m=[32m"_number_8738a0"[39m
+              [36m>[39m
+                [0m-[0m
+              [36m</td>[39m
+              [36m<td[39m
+                [33mclass[39m=[32m"_selfHost_8738a0"[39m
+              [36m>[39m
+                [0m-[0m
+              [36m</td>[39m
+              [36m<td>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"_badges_8738a0"[39m
+                [36m/>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"_muted_8738a0"[39m
+                [36m>[39m
+                  [0m출처에 같은 이름의 모델이 없다 · 계산할 단가가 없다[0m
+                [36m</span>[39m
+                [36m<button[39m
+                  [33mclass[39m=[32m"_apply_8738a0"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0m후보에 추가[0m
+                [36m</button>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"_muted_8738a0"[39m
+                [36m>[39m
+                  [0m가격·조건 검토 필요[0m
+                [36m</span>[39m
+              [36m</td>[39m
+            [36m</tr>[39m
+          [36m</tbody>[39m
+        [36m</table>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"_notes_8738a0"[39m
+      [36m>[39m
+        [36m<p>[39m
+          [0m검토 후보 [0m
+          [0m0[0m
+          [0m개다. 후보 추가는 계산과 기준 조합을 바꾸지 않는다.[0m
+        [36m</p>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"_note_8738a0"[39m
+        [36m>[39m
+          [36m<h2>[39m
+            [0m등급 역전 1쌍[0m
+          [36m</h2>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"_muted_8738a0"[39m
+          [36m>[39m
+            [0m낮은 등급 모델의 지수가 높은 등급 모델보다 신뢰 구간을 넘어 높은 쌍이다. 등급 기준은 기준정보의 분류이며, 이 화면은 등급을 바꾸지 않는다.[0m
+          [36m</p>[39m
+          [36m<ul>[39m
+            [36m<li>[39m
+              [0mGamma(Basic) &gt; Alpha(Balanced)[0m
+            [36m</li>[39m
+          [36m</ul>[39m
+        [36m</section>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"_note_8738a0"[39m
+        [36m>[39m
+          [36m<h2>[39m
+            [0m성능 자료 없음 1개[0m
+          [36m</h2>[39m
+          [36m<ul>[39m
+            [36m<li>[39m
+              [0mDelta: 출처에 같은 이름의 모델이 없다[0m
+            [36m</li>[39m
+          [36m</ul>[39m
+        [36m</section>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"_note_8738a0"[39m
+        [36m>[39m
+          [36m<h2>[39m
+            [0m자료 출처와 제한[0m
+          [36m</h2>[39m
+          [36m<p>[39m
+            [0m성능 자료: Epoch AI, ‘Capabilities & benchmarking’.[0m
+            [0m [0m
+            [36m<a[39m
+              [33mhref[39m=[32m"https://creativecommons.org/licenses/by/4.0/"[39m
+              [33mrel[39m=[32m"noreferrer noopener"[39m
+              [33mtarget[39m=[32m"_blank"[39m
+            [36m>[39m
+              [0m사용 허가 조건[0m
+            [36m</a>[39m
+          [36m</p>[39m
+          [36m<p>[39m
+            [0m가격 자료: 합성 기준정보(단가 기준 2026-06)의 모델별 대표 단가[0m
+          [36m</p>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"_muted_8738a0"[39m
+          [36m>[39m
+            [0m벤치마크 점수는 공개 과제의 결과이며, 조직의 업무 품질과 다를 수 있다. 응답 속도와 첫 토큰 지연은 공개 표시가 가능한 출처가 없어 표시하지 않는다.[0m
+          [36m</p>[39m
+        [36m</section>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"_screen_8738a0"[39m
+      [33mdata-snapshot-id[39m=[32m"epoch-2026-09-30"[39m
+    [36m>[39m
+      [36m<section[39m
+        [33maria-label[39m=[32m"비교 조건"[39m
+        [33mclass[39m=[32m"_controls_8738a0"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"_field_8738a0"[39m
+        [36m>[39m
+          [36m<label[39m
+            [33mfor[39m=[32m"_r_c_"[39m
+          [36m>[39m
+            [0m기준 업무[0m
+          [36m</label>[39m
+          [36m<select[39m
+            [33mid[39m=[32m"_r_c_"[39m
+          [36m>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"chat"[39m
+            [36m>[39m
+              [0m업무 chat[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"analysis"[39m
+            [36m>[39m
+              [0m업무 analysis[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"agent"[39m
+            [36m>[39m
+              [0m업무 agent[0m
+            [36m</option>[39m
+          [36m</select>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"_field_8738a0"[39m
+        [36m>[39m
+          [36m<label[39m
+            [33mfor[39m=[32m"_r_d_"[39m
+          [36m>[39m
+            [0m성능 지표[0m
+          [36m</label>[39m
+          [36m<select[39m
+            [33mid[39m=[32m"_r_d_"[39m
+          [36m>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"eci"[39m
+            [36m>[39m
+              [0mECI(종합 지수)[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"gpqa_diamond"[39m
+            [36m>[39m
+              [0mGPQA diamond(과학 추론 정답률)[0m
+            [36m</option>[39m
+          [36m</select>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"_field_8738a0"[39m
+        [36m>[39m
+          [36m<label[39m
+            [33mfor[39m=[32m"_r_e_"[39m
+          [36m>[39m
+            [0m공개 여부[0m
+          [36m</label>[39m
+          [36m<select[39m
+            [33mid[39m=[32m"_r_e_"[39m
+          [36m>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m""[39m
+            [36m>[39m
+              [0m전체[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"open"[39m
+            [36m>[39m
+              [0m공개 가중치[0m
+            [36m</option>[39m
+            [36m<option[39m
+              [33mvalue[39m=[32m"closed"[39m
+            [36m>[39m
+              [0m비공개[0m
+            [36m</option>[39m
+          [36m</select>[39m
+        [36m</div>[39m
+        [36m<fieldset[39m
+          [33mclass[39m=[32m"_viewToggle_8738a0"[39m
+        [36m>[39m
+          [36m<legend>[39m
+            [0m보기 방식[0m
+          [36m</legend>[39m
+          [36m<label>[39m
+            [36m<input[39m
+              [33mchecked[39m=[32m""[39m
+              [33mname[39m=[32m"models-view"[39m
+              [33mtype[39m=[32m"radio"[39m
+              [33mvalue[39m=[32m"chart"[39m
+            [36m/>[39m
+            [0m그래프[0m
+          [36m</label>[39m
+          [36m<label>[39m
+            [36m<input[39m
+              [33mname[39m=[32m"models-view"[39m
+              [33mtype[39m=[32m"radio"[39m
+              [33mvalue[39m=[32m"table"[39m
+            [36m/>[39m
+            [0m표[0m
+          [36m</label>[39m
+        [36m</fieldset>[39m
+        [36m<label[39m
+          [33mclass[39m=[32m"_field_8738a0"[39m
+        [36m>[39m
+          [0m모델 검색[0m
+          [36m<input[39m
+            [33mmaxlength[39m=[32m"200"[39m
+            [33mtype[39m=[32m"search"[39m
+            [33mvalue[39m=[32m""[39m
+          [36m/>[39m
+        [36m</label>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"_shape_8738a0"[39m
+        [36m>[39m
+          [0m요청 1건: 입력 2,000토큰, 출력 500토큰, 반복 배수 1[0m
+        [36m</p>[39m
+      [36m</section>[39m
+      [36m<section[39m
+        [33maria-label[39m=[32m"비교 결론"[39m
+        [33mclass[39m=[32m"_conclusion_8738a0"[39m
+      [36m>[39m
+        [36m<p>[39m
+          [0m기준 업무의 요구 등급 이상 모델 중 파레토 선의 모델은 2개이며, 혼합 단가가 가장 낮은 모델은 Alpha($0.14)다.[0m
+        [36m</p>[39m
+      [36m</section>[39m
+      [36m<p>[39m
+        [0m견적 기준자료: [0m
+        [0msynthetic-release[0m
+        [0m · 탐색 모델·가격:[0m
+        [0m [0m
+        [0msynthetic-release[0m
+        [0m · 성능: [0m
+        [0mepoch-2026-09-30[0m
+      [36m</p>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"_frame_cdc922"[39m
+      [36m>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"_hint_cdc922"[39m
+        [36m>[39m
+          [0m점 위에 마우스를 올리면 지표, 가격, 출처를 표시한다. 선은 파레토 선이다.[0m
+        [36m</p>[39m
+        [36m<ul[39m
+          [33maria-label[39m=[32m"품질 등급 색"[39m
+          [33mclass[39m=[32m"_legend_cdc922"[39m
+        [36m>[39m
+          [36m<li[39m
+            [33mclass[39m=[32m"_legendItem_cdc922"[39m
+            [33mstyle[39m=[32m"--swatch: var(--series-3);"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"_swatch_cdc922"[39m
+            [36m/>[39m
+            [0mBasic[0m
+          [36m</li>[39m
+          [36m<li[39m
+            [33mclass[39m=[32m"_legendItem_cdc922"[39m
+            [33mstyle[39m=[32m"--swatch: var(--series-1);"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"_swatch_cdc922"[39m
+            [36m/>[39m
+            [0mBalanced[0m
+          [36m</li>[39m
+          [36m<li[39m
+            [33mclass[39m=[32m"_legendItem_cdc922"[39m
+            [33mstyle[39m=[32m"--swatch: var(--series-6);"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"_swatch_cdc922"[39m
+            [36m/>[39m
+            [0mFlagship[0m
+          [36m</li>[39m
+          [36m<li[39m
+            [33mclass[39m=[32m"_legendItem_cdc922"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"_frontierSwatch_cdc922"[39m
+            [36m/>[39m
+            [0m파레토 선: 더 싸면서 지수가 같거나 높은 다른 모델이 없는 모델을 연결한 선[0m
+          [36m</li>[39m
+          [36m<li[39m
+            [33mclass[39m=[32m"_legendItem_cdc922"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"_selectedSwatch_cdc922"[39m
+            [36m/>[39m
+            [0m큰 점: 기준 업무에 선택한 대안의 모델[0m
+          [36m</li>[39m
+        [36m</ul>[39m
+        [36m<div[39m
+          [33maria-describedby[39m=[32m"_r_f_"[39m
+          [33maria-label[39m=[32m"모델별 혼합 단가와 성능 지표 산점도"[39m
+          [33mclass[39m=[32m"_canvas_cdc922"[39m
+          [33mdata-status[39m=[32m"ready"[39m
+          [33mrole[39m=[32m"img"[39m
+        [36m/>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"_srOnly_cdc922"[39m
+          [33mid[39m=[32m"_r_f_"[39m
+        [36m>[39m
+          [0m업무 analysis 업무 기준으로 모델 3개를 비교했다. 파레토 선의 모델은 Beta, Gamma다.[0m
+        [36m</p>[39m
+      [36m</div>[39m
+      [36m<p>[39m
+        [0m현재 선택: [0m
+        [0mGPU 임대[0m
+        [0m · [0m
+        [0mAlpha, Omega 7B[0m
+      [36m</p>[39m
+      [36m<p[39m
+        [33mrole[39m=[32m"status"[39m
+      [36m>[39m
+        [0m후보 표 [0m
+        [0m4[0m
+        [0m개 · 검색·공개 조건 제외[0m
+        [0m [0m
+        [0m0[0m
+        [0m개 · 그래프[0m
+        [0m [0m
+        [0m3[0m
+        [0m개 · 그래프 제외 [0m
+        [0m1[0m
+        [0m개. 가격·성능·수요가 없거나 로그 축의 양수 조건을 충족하지 않은 행은 표에서 확인한다.[0m
+      [36m</p>[39m
+      [36m<p>[39m
+        [0m표를 좌우로 이동하면 성능·단가·후보를 함께 볼 수 있습니다.[0m
+      [36m</p>[39m
+      [36m<div[39m
+        [33maria-label[39m=[32m"모델 비교 표 가로 스크롤"[39m
+        [33mclass[39m=[32m"_tableFrame_8738a0"[39m
+        [33mdata-testid[39m=[32m"model-candidates"[39m
+        [33mrole[39m=[32m"region"[39m
+        [33mtabindex[39m=[32m"0"[39m
+      [36m>[39m
+        [36m<table[39m
+          [33maria-label[39m=[32m"모델별 성능과 비용"[39m
+          [33mclass[39m=[32m"_table_8738a0"[39m
+        [36m>[39m
+          [36m<thead>[39m
+            [36m<tr>[39m
+              [36m<th[39m
+                [33mscope[39m=[32m"col"[39m
+              [36m>[39m
+                [0m모델[0m
+              [36m</th>[39m
+              [36m<th[39m
+                [33mscope[39m=[32m"col"[39m
+              [36m>[39m
+                [0m공급사 · 공개 여부[0m
+              [36m</th>[39m
+              [36m<th[39m
+                [33mscope[39m=[32m"col"[39m
+              [36m>[39m
+                [0m등급[0m
+              [36m</th>[39m
+              [36m<th[39m
+                [33maria-sort[39m=[32m"descending"[39m
+                [33mscope[39m=[32m"col"[39m
+              [36m>[39m
+                [36m<button[39m
+                  [33maria-label[39m=[32m"ECI 기준으로 정렬"[39m
+                  [33mclass[39m=[32m"_sort_8738a0"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0mECI[0m
+                [36m</button>[39m
+              [36m</th>[39m
+              [36m<th[39m
+                [33mscope[39m=[32m"col"[39m
+              [36m>[39m
+                [0m입력 단가(100만 토큰당)[0m
+              [36m</th>[39m
+              [36m<th[39m
+                [33mscope[39m=[32m"col"[39m
+              [36m>[39m
+                [0m출력 단가(100만 토큰당)[0m
+              [36m</th>[39m
+              [36m<th[39m
+                [33mscope[39m=[32m"col"[39m
+              [36m>[39m
+                [36m<button[39m
+                  [33maria-label[39m=[32m"혼합 단가(100만 토큰당) 기준으로 정렬"[39m
+                  [33mclass[39m=[32m"_sort_8738a0"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0m혼합 단가(100만 토큰당)[0m
+                [36m</button>[39m
+              [36m</th>[39m
+              [36m<th[39m
+                [33mscope[39m=[32m"col"[39m
+              [36m>[39m
+                [36m<button[39m
+                  [33maria-label[39m=[32m"요청 1건 비용 기준으로 정렬"[39m
+                  [33mclass[39m=[32m"_sort_8738a0"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0m요청 1건 비용[0m
+                [36m</button>[39m
+              [36m</th>[39m
+              [36m<th[39m
+                [33mscope[39m=[32m"col"[39m
+              [36m>[39m
+                [36m<button[39m
+                  [33maria-label[39m=[32m"지수 ÷ 혼합 단가 기준으로 정렬"[39m
+                  [33mclass[39m=[32m"_sort_8738a0"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0m지수 ÷ 혼합 단가[0m
+                [36m</button>[39m
+              [36m</th>[39m
+              [36m<th[39m
+                [33mscope[39m=[32m"col"[39m
+              [36m>[39m
+                [0m자체 운영(100만 토큰당)[0m
+              [36m</th>[39m
+              [36m<th[39m
+                [33mscope[39m=[32m"col"[39m
+              [36m>[39m
+                [0m업무별 조합[0m
+              [36m</th>[39m
+            [36m</tr>[39m
+          [36m</thead>[39m
+          [36m<tbody>[39m
+            [36m<tr>[39m
+              [36m<th[39m
+                [33mscope[39m=[32m"row"[39m
+              [36m>[39m
+                [0mBeta[0m
+              [36m</th>[39m
+              [36m<td[39m
+                [33mclass[39m=[32m"_company_8738a0"[39m
+              [36m>[39m
+                [0mClosed Co[0m
+                [0m ·[0m
+                [0m [0m
+                [0m비공개[0m
+              [36m</td>[39m
+              [36m<td[39m
+                [33mclass[39m=[32m"_tier_8738a0"[39m
+              [36m>[39m
+                [0mFlagship[0m
+              [36m</td>[39m
+              [36m<td[39m
+                [33mclass[39m=[32m"_number_8738a0"[39m
+              [36m>[39m
+                [0m150[0m
+                [36m<span[39m
+                  [33mclass[39m=[32m"_interval_8738a0"[39m
+                [36m>[39m
+                  [0m148~152[0m
+                [36m</span>[39m
+              [36m</td>[39m
+              [36m<td[39m
+                [33mclass[39m=[32m"_number_8738a0"[39m
+              [36m>[39m
+                [0m$5[0m
+              [36m</td>[39m
+              [36m<td[39m
+                [33mclass[39m=[32m"_number_8738a0"[39m
+              [36m>[39m
+                [0m$2.50[0m
+              [36m</td>[39m
+              [36m<td[39m
+                [33mclass[39m=[32m"_number_8738a0"[39m
+              [36m>[39m
+                [0m$4.50[0m
+              [36m</td>[39m
+              [36m<td[39m
+                [33mclass[39m=[32m"_number_8738a0"[39m
+              [36m>[39m
+                [0m$0.0113[0m
+              [36m</td>[39m
+              [36m<td[39m
+                [33mclass[39m=[32m"_number_8738a0"[39m
+              [36m>[39m
+                [0m33[0m
+              [36m</td>[39m
+              [36m<td[39m
+                [33mclass[39m=[32m"_selfHost_8738a0"[39m
+              [36m>[39m
+                [0m-[0m
+              [36m</td>[39m
+              [36m<td>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"_badges_8738a0"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"_badge_8738a0"[39m
+                  [36m>[39m
+                    [0m파레토 선[0m
+                  [36m</span>[39m
+                [36m</div>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"_muted_8738a0"[39m
+                [36m/>[39m
+                [36m<button[39m
+                  [33mclass[39m=[32m"_apply_8738a0"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0m후보에 추가[0m
+                [36m</button>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"_muted_8738a0"[39m
+                [36m>[39m
+                  [0m가격·조건 검토 필요[0m
+                [36m</span>[39m
+              [36m</td>[39m
+            [36m</tr>[39m
+            [36m<tr>[39m
+              [36m<th[39m
+                [33mscope[39m=[32m"row"[39m
+              [36m>[39m
+                [0mGamma[0m
+              [36m</th>[39m
+              [36m<td[39m
+                [33mclass[39m=[32m"_company_8738a0"[39m
+              [36m>[39m
+                [0mOpen Lab[0m
+                [0m ·[0m
+                [0m [0m
+                [0m공개 가중치[0m
+              [36m</td>[39m
+              [36m<td[39m
+                [33mclass[39m=[32m"_tier_8738a0"[39m
+              [36m>[39m
+                [0mBasic[0m
+              [36m</td>[39m
+              [36m<td[39m
+                [33mclass[39m=[32m"_number_8738a0"[39m
+              [36m>[39m
+                [0m145[0m
+                [36m<span[39m
+                  [33mclass[39m=[32m"_interval_8738a0"[39m
+                [36m>[39m
+                  [0m144~146[0m
+                [36m</span>[39m
+              [36m</td>[39m
+              [36m<td[39m
+                [33mclass[39m=[32m"_number_8738a0"[39m
+              [36m>[39m
+                [0m$0.050[0m
+              [36m</td>[39m
+              [36m<td[39m
+                [33mclass[39m=[32m"_number_8738a0"[39m
+              [36m>[39m
+                [0m$0.10[0m
+              [36m</td>[39m
+              [36m<td[39m
+                [33mclass[39m=[32m"_number_8738a0"[39m
+              [36m>[39m
+                [0m$0.060[0m
+              [36m</td>[39m
+              [36m<td[39m
+                [33mclass[39m=[32m"_number_8738a0"[39m
+              [36m>[39m
+                [0m$0.00015[0m
+              [36m</td>[39m
+              [36m<td[39m
+                [33mclass[39m=[32m"_number_8738a0"[39m
+              [36m>[39m
+                [0m2,417[0m
+              [36m</td>[39m
+              [36m<td[39m
+                [33mclass[39m=[32m"_selfHost_8738a0"[39m
+              [36m>[39m
+                [0m-[0m
+              [36m</td>[39m
+              [36m<td>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"_badges_8738a0"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"_badge_8738a0"[39m
+                  [36m>[39m
+                    [0m파레토 선[0m
+                  [36m</span>[39m
+                [36m</div>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"_muted_8738a0"[39m
+                [36m/>[39m
+                [36m<button[39m
+                  [33mclass[39m=[32m"_apply_8738a0"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0m후보에 추가[0m
+                [36m</button>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"_muted_8738a0"[39m
+                [36m>[39m
+                  [0m가격·조건 검토 필요[0m
+                [36m</span>[39m
+              [36m</td>[39m
+            [36m</tr>[39m
+            [36m<tr[39m
+              [33mdata-selected[39m=[32m"true"[39m
+            [36m>[39m
+              [36m<th[39m
+                [33mscope[39m=[32m"row"[39m
+              [36m>[39m
+                [0mAlpha[0m
+              [36m</th>[39m
+              [36m<td[39m
+                [33mclass[39m=[32m"_company_8738a0"[39m
+              [36m>[39m
+                [0mOpen Lab[0m
+                [0m ·[0m
+                [0m [0m
+                [0m공개 가중치[0m
+              [36m</td>[39m
+              [36m<td[39m
+                [33mclass[39m=[32m"_tier_8738a0"[39m
+              [36m>[39m
+                [0mBalanced[0m
+              [36m</td>[39m
+              [36m<td[39m
+                [33mclass[39m=[32m"_number_8738a0"[39m
+              [36m>[39m
+                [0m140[0m
+                [36m<span[39m
+                  [33mclass[39m=[32m"_interval_8738a0"[39m
+                [36m>[39m
+                  [0m138~142[0m
+                [36m</span>[39m
+              [36m</td>[39m
+              [36m<td[39m
+                [33mclass[39m=[32m"_number_8738a0"[39m
+              [36m>[39m
+                [0m$0.10[0m
+              [36m</td>[39m
+              [36m<td[39m
+                [33mclass[39m=[32m"_number_8738a0"[39m
+              [36m>[39m
+                [0m$0.30[0m
+              [36m</td>[39m
+              [36m<td[39m
+                [33mclass[39m=[32m"_number_8738a0"[39m
+              [36m>[39m
+                [0m$0.14[0m
+              [36m</td>[39m
+              [36m<td[39m
+                [33mclass[39m=[32m"_number_8738a0"[39m
+              [36m>[39m
+                [0m$0.00035[0m
+              [36m</td>[39m
+              [36m<td[39m
+                [33mclass[39m=[32m"_number_8738a0"[39m
+              [36m>[39m
+                [0m1,000[0m
+              [36m</td>[39m
+              [36m<td[39m
+                [33mclass[39m=[32m"_selfHost_8738a0"[39m
+              [36m>[39m
+                [0m-[0m
+              [36m</td>[39m
+              [36m<td>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"_badges_8738a0"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"_badge_8738a0"[39m
+                  [36m>[39m
+                    [0m선택한 대안의 모델[0m
+                  [36m</span>[39m
+                [36m</div>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"_muted_8738a0"[39m
+                [36m/>[39m
+                [36m<button[39m
+                  [33mclass[39m=[32m"_apply_8738a0"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0m후보에 추가[0m
+                [36m</button>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"_muted_8738a0"[39m
+                [36m>[39m
+                  [0m가격·조건 검토 필요[0m
+                [36m</span>[39m
+              [36m</td>[39m
+            [36m</tr>[39m
+            [36m<tr>[39m
+              [36m<th[39m
+                [33mscope[39m=[32m"row"[39m
+              [36m>[39m
+                [0mDelta[0m
+              [36m</th>[39m
+              [36m<td[39m
+                [33mclass[39m=[32m"_company_8738a0"[39m
+              [36m>[39m
+                [0mClosed Co[0m
+                [0m ·[0m
+                [0m [0m
+                [0m비공개[0m
+              [36m</td>[39m
+              [36m<td[39m
+                [33mclass[39m=[32m"_tier_8738a0"[39m
+              [36m>[39m
+                [0mBalanced[0m
+              [36m</td>[39m
+              [36m<td[39m
+                [33mclass[39m=[32m"_number_8738a0"[39m
+              [36m>[39m
+                [0m성능 미확인[0m
+              [36m</td>[39m
+              [36m<td[39m
+                [33mclass[39m=[32m"_number_8738a0"[39m
+              [36m>[39m
+                [0m가격 미확인[0m
+              [36m</td>[39m
+              [36m<td[39m
+                [33mclass[39m=[32m"_number_8738a0"[39m
+              [36m>[39m
+                [0m가격 미확인[0m
+              [36m</td>[39m
+              [36m<td[39m
+                [33mclass[39m=[32m"_number_8738a0"[39m
+              [36m>[39m
+                [0m계산 조건 확인 필요[0m
+              [36m</td>[39m
+              [36m<td[39m
+                [33mclass[39m=[32m"_number_8738a0"[39m
+              [36m>[39m
+                [0m계산 조건 확인 필요[0m
+              [36m</td>[39m
+              [36m<td[39m
+                [33mclass[39m=[32m"_number_8738a0"[39m
+              [36m>[39m
+                [0m-[0m
+              [36m</td>[39m
+              [36m<td[39m
+                [33mclass[39m=[32m"_selfHost_8738a0"[39m
+              [36m>[39m
+                [0m-[0m
+              [36m</td>[39m
+              [36m<td>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"_badges_8738a0"[39m
+                [36m/>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"_muted_8738a0"[39m
+                [36m>[39m
+                  [0m출처에 같은 이름의 모델이 없다 · 계산할 단가가 없다[0m
+                [36m</span>[39m
+                [36m<button[39m
+                  [33mclass[39m=[32m"_apply_8738a0"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0m후보에 추가[0m
+                [36m</button>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"_muted_8738a0"[39m
+                [36m>[39m
+                  [0m가격·조건 검토 필요[0m
+                [36m</span>[39m
+              [36m</td>[39m
+            [36m</tr>[39m
+          [36m</tbody>[39m
+        [36m</table>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"_notes_8738a0"[39m
+      [36m>[39m
+        [36m<p>[39m
+          [0m검토 후보 [0m
+          [0m0[0m
+          [0m개다. 후보 추가는 계산과 기준 조합을 바꾸지 않는다.[0m
+        [36m</p>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"_note_8738a0"[39m
+        [36m>[39m
+          [36m<h2>[39m
+            [0m등급 역전 1쌍[0m
+          [36m</h2>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"_muted_8738a0"[39m
+          [36m>[39m
+            [0m낮은 등급 모델의 지수가 높은 등급 모델보다 신뢰 구간을 넘어 높은 쌍이다. 등급 기준은 기준정보의 분류이며, 이 화면은 등급을 바꾸지 않는다.[0m
+          [36m</p>[39m
+          [36m<ul>[39m
+            [36m<li>[39m
+              [0mGamma(Basic) &gt; Alpha(Balanced)[0m
+            [36m</li>[39m
+          [36m</ul>[39m
+        [36m</section>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"_note_8738a0"[39m
+        [36m>[39m
+          [36m<h2>[39m
+            [0m성능 자료 없음 1개[0m
+          [36m</h2>[39m
+          [36m<ul>[39m
+            [36m<li>[39m
+              [0mDelta: 출처에 같은 이름의 모델이 없다[0m
+            [36m</li>[39m
+          [36m</ul>[39m
+        [36m</section>[39m
+        [36m<section[39m
+          [33mclass[39m=[32m"_note_8738a0"[39m
+        [36m>[39m
+          [36m<h2>[39m
+            [0m자료 출처와 제한[0m
+          [36m</h2>[39m
+          [36m<p>[39m
+            [0m성능 자료: Epoch AI, ‘Capabilities & benchmarking’.[0m
+            [0m [0m
+            [36m<a[39m
+              [33mhref[39m=[32m"https://creativecommons.org/licenses/by/4.0/"[39m
+              [33mrel[39m=[32m"noreferrer noopener"[39m
+              [33mtarget[39m=[32m"_blank"[39m
+            [36m>[39m
+              [0m사용 허가 조건[0m
+            [36m</a>[39m
+          [36m</p>[39m
+          [36m<p>[39m
+            [0m가격 자료: 합성 기준정보(단가 기준 2026-06)의 모델별 대표 단가[0m
+          [36m</p>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"_muted_8738a0"[39m
+          [36m>[39m
+            [0m벤치마크 점수는 공개 과제의 결과이며, 조직의 업무 품질과 다를 수 있다. 응답 속도와 첫 토큰 지연은 공개 표시가 가능한 출처가 없어 표시하지 않는다.[0m
+          [36m</p>[39m
+        [36m</section>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ test/unit/presentation/components/model-performance-screen.test.tsx:149:30
+    147|     const props = {initialScenario:scenario,chartLoader:fakeChart().lo…
+    148|     const ui = render(<ModelPerformanceScreen {...props} services={fir…
+    149|     const old = await screen.findByRole('button',{name:/Alpha.*검토 근거 선…
+       |                              ^
+    150|     await userEvent.click(old)
+    151|     ui.rerender(<ModelPerformanceScreen {...props} services={second}/>)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  4 failed | 48 passed (52)
+   Start at  04:39:21
+   Duration  37.00s (environment 48%, tests 29%, setup 11%, import 7%, transform 5%)
+

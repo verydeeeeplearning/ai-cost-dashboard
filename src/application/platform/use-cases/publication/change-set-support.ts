@@ -110,7 +110,10 @@ function reasonOf(reason: string | undefined, path: string): string {
   return trimmed
 }
 
-function candidateValue(payload: PriceCandidatePayload, evidenceId: string): PriceChangeValue {
+export function candidateValue(
+  payload: PriceCandidatePayload,
+  evidenceId: string,
+): PriceChangeValue {
   return {
     modelId: payload.modelId === '' ? null : payload.modelId,
     optionId: payload.optionId,

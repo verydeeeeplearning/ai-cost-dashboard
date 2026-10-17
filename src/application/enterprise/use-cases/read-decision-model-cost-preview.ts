@@ -20,9 +20,22 @@ import { enterpriseCostToDto } from '../mappers/alternative'
 const amount = (value: Money | null) =>
   value === null ? null : { amount: value.amount.toString(), currency: value.currency }
 function laborReference(model: DecisionAnalysisModel, alternativeRevisionId: string) {
-  const basis = model.model.segments
+  const alternative = model.model.segments
     .flatMap((segment) => segment.alternatives)
-    .find((alternative) => alternative.id === alternativeRevisionId)?.laborBasis
+    .find((alternative) => alternative.id === alternativeRevisionId)
+  const basis = alternative?.laborBasis
+  if (alternative?.roleLaborBases)
+    return {
+      laborReferences: alternative.roleLaborBases.map((basis) => ({
+        publisher: basis.source.publisher,
+        sourceLocation: basis.source.sourceLocation,
+        periodLabel: `${basis.reference.sourcePeriod.start.slice(0, 10)} ~ ${basis.reference.sourcePeriod.end.slice(0, 10)} (종료일 미포함)`,
+        roleId: basis.selection.roleId,
+        reason: basis.selection.reason,
+        employerBurden: 'unknown' as const,
+        phases: basis.selection.phases,
+      })),
+    }
   return basis
     ? {
         laborReference: {
@@ -204,6 +217,14 @@ export class ReadDecisionModelCostPreview {
         missingFields: value.missingFields,
         eligible: value.eligibleForMaterialization,
         ...laborReference(model, value.alternativeRevisionId),
+        ...(value.roleLaborRows
+          ? {
+              roleLaborRows: value.roleLaborRows.map((row) => ({
+                ...row,
+                cost: enterpriseCostToDto(row.cost),
+              })),
+            }
+          : {}),
       }))
       if (!alternatives.some((value) => !value.isBaseline && value.eligible))
         reasons.push('CANDIDATE_COST_UNAVAILABLE')

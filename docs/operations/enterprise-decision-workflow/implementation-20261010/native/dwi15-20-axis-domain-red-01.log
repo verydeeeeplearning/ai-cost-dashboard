@@ -1,0 +1,40 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/domain/enterprise/decision-multi-axis-sensitivity.test.ts (3 tests | 3 failed) 9ms
+   × USD API 부분만 환율을 바꾸며 KRW 임금과 KRW API 가격 및 원본 모델은 보존합니다 5ms
+   × 임금 축은 동일 고정 공수의 인건비만 바꾸고 API 비용은 유지합니다 1ms
+   × GPU 가격·청구시간만으로 처리 용량을 만들지 않고 명시 용량 미달은 미산정으로 남깁니다 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/domain/enterprise/decision-multi-axis-sensitivity.test.ts > USD API 부분만 환율을 바꾸며 KRW 임금과 KRW API 가격 및 원본 모델은 보존합니다
+Error: 새 축의 고정 구성 요소 계산이 필요합니다.
+ ❯ evaluateDecisionAxisPoint src/domain/enterprise/decision-multi-axis-sensitivity.ts:39:9
+
+ ❯ test/unit/domain/enterprise/decision-multi-axis-sensitivity.test.ts:17:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/decision-multi-axis-sensitivity.test.ts > 임금 축은 동일 고정 공수의 인건비만 바꾸고 API 비용은 유지합니다
+Error: 새 축의 고정 구성 요소 계산이 필요합니다.
+ ❯ evaluateDecisionAxisPoint src/domain/enterprise/decision-multi-axis-sensitivity.ts:39:9
+
+ ❯ test/unit/domain/enterprise/decision-multi-axis-sensitivity.test.ts:24:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/decision-multi-axis-sensitivity.test.ts > GPU 가격·청구시간만으로 처리 용량을 만들지 않고 명시 용량 미달은 미산정으로 남깁니다
+Error: 새 축의 고정 구성 요소 계산이 필요합니다.
+ ❯ evaluateDecisionAxisPoint src/domain/enterprise/decision-multi-axis-sensitivity.ts:39:9
+
+ ❯ test/unit/domain/enterprise/decision-multi-axis-sensitivity.test.ts:31:10
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed (3)
+   Start at  06:14:12
+   Duration  263ms (transform 67%, import 23%, tests 7%, worker 4%)
+

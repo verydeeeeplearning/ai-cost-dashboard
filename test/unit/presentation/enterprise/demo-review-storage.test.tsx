@@ -115,7 +115,7 @@ describe('시연 검토안의 브라우저 저장 화면 흐름', () => {
       vi.stubGlobal('navigator', { locks: {} })
       vi.stubGlobal('crypto', webcrypto)
       expect(renderToString(view)).toBe(server)
-      expect(server).toContain('시연 기록을 불러오는 중')
+      expect(server).toContain('기록을 불러오는 중')
       expect(server).not.toContain('브라우저 저장 기능 미연결')
     } finally {
       vi.unstubAllGlobals()
@@ -129,15 +129,13 @@ describe('시연 검토안의 브라우저 저장 화면 흐름', () => {
         <Flow />
       </EnterpriseDemoStateProvider>,
     )
-    await waitFor(() =>
-      expect(screen.getByRole('button', { name: '시연 검토안 저장' })).toBeEnabled(),
-    )
-    await user.click(screen.getByRole('button', { name: '시연 검토안 저장' }))
-    await screen.findByRole('link', { name: '저장된 시연 검토안 열기' })
+    await waitFor(() => expect(screen.getByRole('button', { name: '검토안 저장' })).toBeEnabled())
+    await user.click(screen.getByRole('button', { name: '검토안 저장' }))
+    await screen.findByRole('link', { name: '저장된 검토안 열기' })
     const original = (await repo.read(scope)).reviews[0]!
     await user.click(screen.getByTestId('enterprise-load-reference'))
     expect(
-      screen.getByText('현재 입력은 저장된 시연 검토안과 다릅니다. 옛 고정본은 바뀌지 않았습니다.'),
+      screen.getByText('현재 입력은 저장된 검토안과 다릅니다. 옛 고정본은 바뀌지 않았습니다.'),
     ).toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: '시연 화면 왕복' }))
     const overview = screen.getByRole('region', { name: '조합 개요' })
@@ -151,8 +149,8 @@ describe('시연 검토안의 브라우저 저장 화면 흐름', () => {
       screen.getByRole('textbox', { name: '재검토 조건 (한 줄에 하나)' }),
       '예산 기준 변경\n품질 자료 확인',
     )
-    await user.click(screen.getByRole('button', { name: '시연 선택 기록 저장' }))
-    await screen.findByRole('region', { name: '저장된 시연 선택 기록' })
+    await user.click(screen.getByRole('button', { name: '선택 기록 저장' }))
+    await screen.findByRole('region', { name: '저장된 선택 기록' })
     expect(screen.getByRole('button', { name: '투자 한도 승인 · 조건 확인 필요' })).toBeDisabled()
     mounted.unmount()
     render(
@@ -160,9 +158,9 @@ describe('시연 검토안의 브라우저 저장 화면 흐름', () => {
         <DemoSavedReviewClient reviewId={original.id} />
       </EnterpriseDemoStateProvider>,
     )
-    await screen.findByRole('region', { name: '저장된 시연 선택 기록' })
+    await screen.findByRole('region', { name: '저장된 선택 기록' })
     expect(screen.getByRole('region', { name: '조합 개요' })).toHaveTextContent('11,000,000원')
-    expect(screen.getByRole('region', { name: '저장된 시연 선택 기록' })).toHaveTextContent(
+    expect(screen.getByRole('region', { name: '저장된 선택 기록' })).toHaveTextContent(
       '예산 기준 변경',
     )
     const loaded = await repo.read(scope)
@@ -195,7 +193,7 @@ describe('시연 검토안의 브라우저 저장 화면 흐름', () => {
     await waitFor(() => expect(button).toBeEnabled())
     await user.click(button)
     await screen.findByRole('alert')
-    expect(screen.queryByText(/시연 검토안을 저장했습니다/)).not.toBeInTheDocument()
+    expect(screen.queryByText(/검토안을 저장했습니다/)).not.toBeInTheDocument()
     await user.dblClick(button)
     await waitFor(() => expect(screen.getByLabelText('저장 건수')).toHaveTextContent('1'))
     const commands = save.mock.calls.map(([document]) => document)
@@ -221,7 +219,9 @@ describe('시연 검토안의 브라우저 저장 화면 흐름', () => {
     values.set(demoReviewBrowserKey(scope), '{invalid')
     await user.click(screen.getByRole('button', { name: '기록 조회' }))
     await screen.findByRole('alert')
-    await user.click(screen.getByRole('button', { name: '오류 자료 보관 후 새 시연 기록 시작' }))
+    await user.click(
+      screen.getByRole('button', { name: '오류 자료 보관 후 새 브라우저 기록 시작' }),
+    )
     await waitFor(() => expect(screen.getByLabelText('저장 건수')).toHaveTextContent('0'))
     expect(screen.getByLabelText('편집 선택')).toHaveTextContent('A+C+S')
     expect(
@@ -309,7 +309,7 @@ describe('시연 검토안의 브라우저 저장 화면 흐름', () => {
     await user.click(screen.getByRole('button', { name: '저장 요청' }))
     await screen.findByRole('alert')
     expect(screen.getByLabelText('편집 선택')).toHaveTextContent('A+C+S')
-    expect(screen.queryByText(/시연 검토안을 저장했습니다/)).not.toBeInTheDocument()
+    expect(screen.queryByText(/검토안을 저장했습니다/)).not.toBeInTheDocument()
     expect((await repo.read(scope)).reviews).toHaveLength(0)
   })
 })

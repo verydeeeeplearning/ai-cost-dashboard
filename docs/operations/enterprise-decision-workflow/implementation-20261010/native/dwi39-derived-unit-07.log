@@ -1,0 +1,44 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/application/enterprise/read-followup-csv.test.ts (3 tests | 1 failed) 17ms
+   × 선택 비교와 고정 귀속만 보고 목적으로 재인가하며 미확인 값과 합성 표시를 보존한다 12ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/application/enterprise/read-followup-csv.test.ts > 선택 비교와 고정 귀속만 보고 목적으로 재인가하며 미확인 값과 합성 표시를 보존한다
+AssertionError: expected '"field","value"\r\n"format","ai-cost-…' to contain 'syntheticDependency,true'
+
+- Expected
++ Received
+
+- syntheticDependency,true
++ "field","value"
++ "format","ai-cost-dashboard/enterprise-derived-csv"
++ "version","1"
++ "view","followup"
++ "organizationId","00000000-0000-4000-8000-000000000001"
++ "dataMode","demo"
++ "syntheticDependency","true"
++ "outputPolicy","enterprise-review-output/1-full"
++ "sourcePin","{""kind"":""followup_comparison"",""id"":""00000000-0000-4000-8000-000000000004"",""payloadHash"":""aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa""}"
++ "comparison","{""organizationId"":""00000000-0000-4000-8000-000000000001"",""dataMode"":""demo"",""id"":""00000000-0000-4000-8000-000000000004"",""caseId"":""00000000-0000-4000-8000-000000000002"",""decisionRecordId"":""00000000-0000-4000-8000-000000000003"",""payloadHash"":""aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"",""syntheticDependency"":true,""result"":{""cost"":{""status"":""unknown"",""reasonCode"":""COST_MISSING""}},""sourcePins"":[],""samples"":[]}"
++ "valueAttributions","[]"
++
+
+ ❯ test/unit/application/enterprise/read-followup-csv.test.ts:54:24
+     52|     file = await f.reader.execute(f.context, input)
+     53|   expect(file.content).toContain('COST_MISSING')
+     54|   expect(file.content).toContain('syntheticDependency,true')
+       |                        ^
+     55|   expect(f.comparison).toHaveBeenCalledTimes(3)
+     56|   expect(f.comparison).toHaveBeenCalledWith(expect.anything(), scope, …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 18 passed (19)
+   Start at  01:27:40
+   Duration  716ms (transform 72%, import 18%, tests 9%, worker 2%)
+

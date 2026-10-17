@@ -1,5 +1,10 @@
 import type { ScenarioRepository } from '@/application/ports/scenario-repository'
 import type { ShareStateCodec } from '@/application/ports/share-state-codec'
+import type { ReferenceDataRepository } from '@/application/ports/reference-data-repository'
+import type { ModelCatalogRepository } from '@/application/ports/model-catalog-repository'
+import type { BenchmarkRepository } from '@/application/ports/benchmark-repository'
+import type { GpuPriceCatalogRepository } from '@/application/ports/gpu-price-catalog-repository'
+import type { ModelPerformanceRepository } from '@/application/ports/model-performance-repository'
 import { AnalyzeCrossover } from '@/application/use-cases/analyze-crossover'
 import { ApplyHardwareOption } from '@/application/use-cases/apply-hardware-option'
 import { BuildDeploymentMix } from '@/application/use-cases/build-deployment-mix'
@@ -7,6 +12,11 @@ import { BuildReport } from '@/application/use-cases/build-report'
 import { CalculateScenario } from '@/application/use-cases/calculate-scenario'
 import { ComposeDecisionSummary } from '@/application/use-cases/compose-decision-summary'
 import { CreateDefaultScenario } from '@/application/use-cases/create-default-scenario'
+import { CreateManifestScenario } from '@/application/reference-data/create-manifest-scenario'
+import {
+  HttpReferenceManifest,
+  ManifestCurrentDataRepository,
+} from '@/infrastructure/reference-data/http-reference-manifest'
 import { DeleteScenario } from '@/application/use-cases/delete-scenario'
 import { ExportResultCsv } from '@/application/use-cases/export-result-csv'
 import { ExportResultJson } from '@/application/use-cases/export-result-json'
@@ -109,6 +119,7 @@ export interface Container {
 }
 
 export interface ContainerOptions {
+  readonly useReferencePipeline?: boolean
   /** 시나리오 저장소다. 지정하지 않으면 브라우저 저장소(localStorage)를 사용한다. */
   readonly storage?: () => ScenarioStorage
   /**
@@ -130,6 +141,15 @@ export interface ContainerOptions {
  * 후보 목록, GPU 가격 목록, 모델 성능 스냅숏도 처음 조회할 때 불러온다.
  */
 export function createContainer(options: ContainerOptions = {}): Container {
+  const originalFetch = options.fetchJson ?? sameOriginJsonFetcher
+  const manifestSession = options.useReferencePipeline
+    ? new HttpReferenceManifest(originalFetch, new Sha256Hasher())
+    : null
+  const useHttp = options.catalogMode === 'http' || manifestSession !== null
+  const bundledPipeline = options.catalogMode !== 'http' && manifestSession !== null
+  const choose = async <T>(local: () => Promise<T>, remote: () => Promise<T>): Promise<T> =>
+    bundledPipeline && !(await manifestSession!.current()) ? local() : remote()
+  const referenceFetch = manifestSession?.fetch ?? originalFetch
   const bundledReleases = new JsonReferenceDataRepository(
     [workbookRelease, modelSampleRelease],
     workbookRelease.releaseId,
@@ -141,35 +161,114 @@ export function createContainer(options: ContainerOptions = {}): Container {
         (module) => module.default,
       ),
   })
-  const published =
-    options.catalogMode === 'http'
-      ? new HttpReferenceData({
-          fetchJson: options.fetchJson ?? sameOriginJsonFetcher,
-          hasher: new Sha256Hasher(),
-          fallback: { referenceData: bundledReleases, catalogs: bundledCatalogs },
-        })
-      : null
-  const referenceData = published ?? bundledReleases
-  const catalogs = published ?? bundledCatalogs
+  const published = useHttp
+    ? new HttpReferenceData({
+        fetchJson: referenceFetch,
+        ...(manifestSession
+          ? {
+              assertCurrentRights: (releaseId: string) =>
+                manifestSession.assertReleaseReadable(releaseId),
+            }
+          : {}),
+        hasher: new Sha256Hasher(),
+        fallback: { referenceData: bundledReleases, catalogs: bundledCatalogs },
+      })
+    : null
+  const referenceData: ReferenceDataRepository =
+    published && bundledPipeline
+      ? {
+          getRelease: (id) =>
+            choose(
+              () => bundledReleases.getRelease(id),
+              () => published.getRelease(id),
+            ),
+          listReleases: () =>
+            choose(
+              () => bundledReleases.listReleases(),
+              () => published.listReleases(),
+            ),
+          getDefaultReleaseId: () =>
+            choose(
+              () => bundledReleases.getDefaultReleaseId(),
+              () => published.getDefaultReleaseId(),
+            ),
+        }
+      : (published ?? bundledReleases)
+  const catalogs: ModelCatalogRepository =
+    published && bundledPipeline
+      ? {
+          getCatalog: (id) =>
+            choose(
+              () => bundledCatalogs.getCatalog(id),
+              () => published.getCatalog(id),
+            ),
+        }
+      : (published ?? bundledCatalogs)
   const bundledBenchmarks = createBundledBenchmarkRepository()
-  const fetchJson = options.fetchJson ?? sameOriginJsonFetcher
-  const httpCurrent =
-    options.catalogMode === 'http' ? new HttpCurrentDataRepository(fetchJson) : null
+  const fetchJson = referenceFetch
+  const httpCurrent = useHttp ? new HttpCurrentDataRepository(fetchJson) : null
+  const bundledCurrent = new BundledCurrentData(bundledReleases, new BundledCompanionData())
+  const current =
+    manifestSession && httpCurrent
+      ? new ManifestCurrentDataRepository(
+          manifestSession,
+          bundledPipeline ? bundledCurrent : httpCurrent,
+        )
+      : httpCurrent
   // HTTP 배포는 공개 발행 릴리스의 성능 스냅숏(K4)도 읽는다(2C 5-7). 번들 방식은 번들 스냅숏만 사용한다.
-  const benchmarks =
+  const remoteBenchmarks =
     httpCurrent === null ? bundledBenchmarks : new HttpBenchmarkRepository(fetchJson, httpCurrent)
+  const benchmarks: BenchmarkRepository = bundledPipeline
+    ? {
+        getSnapshot: (id) =>
+          choose(
+            () => bundledBenchmarks.getSnapshot(id),
+            () => remoteBenchmarks.getSnapshot(id),
+          ),
+        getSummary: (id) =>
+          choose(
+            () => bundledBenchmarks.getSummary(id),
+            () => remoteBenchmarks.getSummary(id),
+          ),
+      }
+    : remoteBenchmarks
   const candidates = createBundledCandidateRepository()
   // 하드웨어 대안이 있는 시나리오만 벤치마크 스냅숏을 불러온다. 하드웨어 대안이 없으면, 스냅숏을 조회하지 않는다.
   const bundledPrices = createBundledGpuPriceRepository()
   // HTTP 배포는 공개 발행 릴리스의 GPU 시간 가격으로 만든 가격 목록(K5)도 읽는다(2D 7-3).
-  const prices =
+  const remotePrices =
     httpCurrent === null
       ? bundledPrices
       : new HttpGpuPriceCatalogRepository(fetchJson, httpCurrent, bundledPrices)
+  const prices: GpuPriceCatalogRepository = bundledPipeline
+    ? {
+        getCatalog: () =>
+          choose(
+            () => bundledPrices.getCatalog(),
+            () => remotePrices.getCatalog(),
+          ),
+      }
+    : remotePrices
   const bundledPerformance = createBundledModelPerformanceRepository()
   const httpPerformance =
     httpCurrent === null ? null : new HttpModelPerformanceRepository(fetchJson, httpCurrent)
-  const performance = httpPerformance ?? bundledPerformance
+  const performance: ModelPerformanceRepository =
+    httpPerformance && bundledPipeline
+      ? {
+          getSnapshot: (id, context) =>
+            choose(
+              () => bundledPerformance.getSnapshot(id, context),
+              () => httpPerformance.getSnapshot(id),
+            ),
+          getVersionedSnapshot: (id, context) =>
+            choose(
+              () =>
+                bundledPerformance.getVersionedSnapshot?.(id, context) ??
+                bundledPerformance.getSnapshot(id, context),
+              () => httpPerformance.getVersionedSnapshot(id),
+            ),
+        }
+      : (httpPerformance ?? bundledPerformance)
   const dependencies = {
     referenceData,
     hasher: new Sha256Hasher(),
@@ -178,13 +277,14 @@ export function createContainer(options: ContainerOptions = {}): Container {
     modelPerformance: performance,
     performanceContext: options.performanceContext,
   }
-  const bundledCurrent = new BundledCurrentData(bundledReleases, new BundledCompanionData())
   const scenarios = new LocalStorageScenarioRepository(
     options.storage ?? (() => globalThis.localStorage),
   )
+  const exchangeRates = httpCurrent === null ? null : new HttpExchangeRateReader(fetchJson)
   return Object.freeze({
     currentModelPerformance: async (source: ModelPerformanceSource) => {
-      if (httpPerformance !== null) return httpPerformance.currentSnapshotId(source)
+      if (httpPerformance !== null && !(bundledPipeline && !(await manifestSession!.current())))
+        return httpPerformance.currentSnapshotId(source)
       if (source.scope?.kind === 'organization')
         throw new ApplicationError(
           'MODEL_PERFORMANCE_SNAPSHOT_NOT_FOUND',
@@ -192,8 +292,14 @@ export function createContainer(options: ContainerOptions = {}): Container {
         )
       return LATEST_MODEL_PERFORMANCE_SNAPSHOT_ID
     },
-    exchangeRates: httpCurrent === null ? null : new HttpExchangeRateReader(fetchJson),
-    createDefaultScenario: new CreateDefaultScenario({ referenceData }),
+    get exchangeRates() {
+      return options.catalogMode === 'http' || manifestSession?.hasPublishedData
+        ? exchangeRates
+        : null
+    },
+    createDefaultScenario: manifestSession
+      ? new CreateManifestScenario(referenceData, () => manifestSession.refresh())
+      : new CreateDefaultScenario({ referenceData }),
     readDecisionWorkloads: new ReadDecisionWorkloads({ referenceData }),
     setDecisionBaseline: new SetDecisionBaseline(dependencies),
     applyApiCandidate: new ApplyApiCandidate(dependencies),
@@ -241,7 +347,8 @@ export function createContainer(options: ContainerOptions = {}): Container {
     }),
     previewPriceImpact: new PreviewPriceImpact(dependencies),
     resolveCurrentDataBundle: new ResolveCurrentDataBundle({
-      current: httpCurrent ?? bundledCurrent,
+      allowFallback: () => !manifestSession?.requiresPublishedData,
+      current: current ?? bundledCurrent,
       fallback: {
         referenceData: bundledReleases,
         benchmarks: bundledBenchmarks,

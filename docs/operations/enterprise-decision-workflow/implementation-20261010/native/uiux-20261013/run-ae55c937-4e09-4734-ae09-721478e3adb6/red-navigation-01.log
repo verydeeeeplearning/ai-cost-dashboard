@@ -1,0 +1,32 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/server-navigation-guard.test.tsx [ test/unit/presentation/enterprise/server-navigation-guard.test.tsx ]
+Error: Failed to resolve import "@/app/enterprise/server/server-navigation-guard" from "test/unit/presentation/enterprise/server-navigation-guard.test.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/unit/presentation/enterprise/server-navigation-guard.test.tsx:4:0
+  18 |  const __vi_import_0__ = await import("@testing-library/react");
+  19 |  const __vi_import_1__ = await import("@testing-library/user-event");
+  20 |  const __vi_import_2__ = await import("@/app/enterprise/server/server-navigation-guard");
+     |                                       ^
+  21 |  const __vi_import_3__ = await import("react/jsx-dev-runtime");
+  22 |  
+ ❯ TransformPluginContext._formatLog node_modules/.pnpm/vite@8.3.1_@types+node@22.20.4_esbuild@0.28.2_tsx@4.23.15/node_modules/vite/dist/node/chunks/node.js:8736:39
+ ❯ TransformPluginContext.error node_modules/.pnpm/vite@8.3.1_@types+node@22.20.4_esbuild@0.28.2_tsx@4.23.15/node_modules/vite/dist/node/chunks/node.js:8733:14
+ ❯ normalizeUrl node_modules/.pnpm/vite@8.3.1_@types+node@22.20.4_esbuild@0.28.2_tsx@4.23.15/node_modules/vite/dist/node/chunks/node.js:26423:18
+ ❯ node_modules/.pnpm/vite@8.3.1_@types+node@22.20.4_esbuild@0.28.2_tsx@4.23.15/node_modules/vite/dist/node/chunks/node.js:26493:30
+ ❯ TransformPluginContext.transform node_modules/.pnpm/vite@8.3.1_@types+node@22.20.4_esbuild@0.28.2_tsx@4.23.15/node_modules/vite/dist/node/chunks/node.js:26459:4
+ ❯ EnvironmentPluginContainer.transform node_modules/.pnpm/vite@8.3.1_@types+node@22.20.4_esbuild@0.28.2_tsx@4.23.15/node_modules/vite/dist/node/chunks/node.js:8515:14
+ ❯ loadAndTransform node_modules/.pnpm/vite@8.3.1_@types+node@22.20.4_esbuild@0.28.2_tsx@4.23.15/node_modules/vite/dist/node/chunks/node.js:19998:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  23:19:11
+   Duration  1.92s (environment 73%, setup 25%, transform 2%)
+

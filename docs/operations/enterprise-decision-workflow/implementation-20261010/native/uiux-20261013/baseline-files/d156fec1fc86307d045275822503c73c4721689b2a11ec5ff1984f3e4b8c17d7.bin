@@ -1,0 +1,203 @@
+.notice {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  font-size: var(--text-sm);
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.section {
+  display: grid;
+  gap: 10px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.heading {
+  margin: 0;
+  font-size: var(--text-md);
+  font-weight: 700;
+}
+
+.heading:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.note {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.warning {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: 1.55;
+  font-weight: 600;
+  color: var(--warn-ink);
+}
+
+.form {
+  display: grid;
+  gap: 6px;
+}
+
+.label {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  font-size: var(--text-md);
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.input[aria-invalid='true'] {
+  border-color: var(--warn-ink);
+}
+
+.error {
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--warn-ink);
+}
+
+.primary,
+.secondary,
+.danger {
+  font: inherit;
+  font-size: var(--text-sm);
+  padding: 5px 12px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.primary {
+  border: 1px solid transparent;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+
+.secondary {
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .secondary:hover {
+    background: var(--surface-2);
+  }
+}
+
+.secondary[aria-expanded='true'] {
+  background: var(--surface-3);
+}
+
+.danger {
+  border: 1px solid transparent;
+  background: var(--crit-ink);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+
+.confirm {
+  display: grid;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--warn-ink);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+/* 확인 문구와 알림에는 시나리오 이름이 들어가므로, 공백 없는 긴 이름도 창 폭 안에서 줄을 바꾼다. */
+.confirmText {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: 1.55;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.message {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+
+/* 비어 있어도 알림 영역은 접근성 트리에 남기고, 화면에서는 자리를 차지하지 않게 한다. */
+.message:empty {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+}
+
+/* 이름과 저장 시각을 왼쪽에, 버튼을 오른쪽에 둔다. 폭이 좁으면 버튼을 다음 줄로 옮긴다. */
+.entry {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.entryText {
+  display: grid;
+  gap: 2px;
+  flex: 1 1 240px;
+  min-width: 0;
+}
+
+.entryName {
+  font-size: var(--text-md);
+  font-weight: 600;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.entryTime {
+  font-size: var(--text-sm);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.entry .confirm {
+  flex-basis: 100%;
+}

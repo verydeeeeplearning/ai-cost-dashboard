@@ -1,0 +1,24 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/infrastructure/enterprise/aws-price-list-gpu.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/infrastructure/enterprise/aws-price-list-gpu.test.ts [ test/unit/infrastructure/enterprise/aws-price-list-gpu.test.ts ]
+Error: Cannot find package '@/infrastructure/enterprise/aws-price-list-gpu-registry' imported from C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/unit/infrastructure/enterprise/aws-price-list-gpu.test.ts
+ ❯ test/unit/infrastructure/enterprise/aws-price-list-gpu.test.ts:2:1
+      1| import { expect, it } from 'vitest'
+      2| import { AwsPriceListGpuRegistry, prepareAwsPriceListGpuSource } from …
+       | ^
+      3| import { prepareAwsPublicGpuSources } from '@/infrastructure/enterpris…
+      4|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  04:32:05
+   Duration  212ms (worker 97%, environment 3%)
+

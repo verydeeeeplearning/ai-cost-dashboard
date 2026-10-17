@@ -1,0 +1,52 @@
+
+> ai-cost-dashboard@0.1.0 test C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> vitest run "test/unit/presentation/enterprise/decision-notifications.test.ts" "--maxWorkers" "1"
+
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/presentation/enterprise/decision-notifications.test.ts (3 tests | 2 failed) 12ms
+   ❯ ACP 알림의 작업 범위와 고정 근거 (3)
+     × 현재 조직의 작업을 같은 평가 링크로 연결하고 원천의 외부 주소를 쓰지 않습니다 8ms
+     × 다른 조직·자료 모드의 응답을 현재 알림으로 표시하지 않습니다 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/presentation/enterprise/decision-notifications.test.ts > ACP 알림의 작업 범위와 고정 근거 > 현재 조직의 작업을 같은 평가 링크로 연결하고 원천의 외부 주소를 쓰지 않습니다
+AssertionError: expected [] to have a length of 2 but got +0
+
+- Expected
++ Received
+
+- 2
++ 0
+
+ ❯ test/unit/presentation/enterprise/decision-notifications.test.ts:14:19
+     12|       home.context,
+     13|     )
+     14|     expect(items).toHaveLength(2)
+       |                   ^
+     15|     expect(items[0]?.href).toBe(
+     16|       `/enterprise/${home.context.organizationId}/decision-cases/${lin…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |node| test/unit/presentation/enterprise/decision-notifications.test.ts > ACP 알림의 작업 범위와 고정 근거 > 다른 조직·자료 모드의 응답을 현재 알림으로 표시하지 않습니다
+AssertionError: expected [Function] to throw an error
+ ❯ test/unit/presentation/enterprise/decision-notifications.test.ts:22:92
+     20|   it('다른 조직·자료 모드의 응답을 현재 알림으로 표시하지 않습니다', () => {
+     21|     const home = decisionHomeFixture()
+     22|     expect(() => decisionNotificationsOf(home, { ...home.context, data…
+       |                                                                                            ^
+     23|     expect(() =>
+     24|       decisionNotificationsOf(home, { ...home.context, organizationId:…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed (3)
+   Start at  14:55:45
+   Duration  279ms (transform 58%, import 24%, tests 13%, worker 6%)
+
+ ELIFECYCLE  Test failed. See above for more details.

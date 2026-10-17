@@ -56,7 +56,7 @@ export async function requireEvidenceReferenceAccess(
   scope: EnterpriseScope,
   references: readonly EnterpriseEvidenceRef[],
   targets: readonly EnterpriseApplicabilityTarget[],
-  purpose: 'read' | 'process',
+  purpose: 'read' | 'process' | 'internal_report',
 ): Promise<void> {
   for (const ref of references.toSorted((a, b) =>
     `${a.revisionId}:${a.applicabilityRevisionId}`.localeCompare(
@@ -120,7 +120,11 @@ export async function requireEvidenceReferenceAccess(
     if (!control || !rights) throw new PlatformError('VALIDATION_REQUIRED')
     if (control.state === 'access_restricted') throw new PlatformError('EVIDENCE_ACCESS_REVOKED')
     const uses =
-      purpose === 'read' ? (['read'] as const) : (['read', 'process', 'internal_report'] as const)
+      purpose === 'process'
+        ? (['read', 'process', 'internal_report'] as const)
+        : purpose === 'internal_report'
+          ? (['read', 'internal_report'] as const)
+          : (['read'] as const)
     const denied = uses
       .map((use) => decideEnterpriseSourceUse(rights, use, context.now.toISOString()))
       .filter((decision) => !decision.allowed)
@@ -129,6 +133,13 @@ export async function requireEvidenceReferenceAccess(
     )
       throw new PlatformError('EVIDENCE_ACCESS_REVOKED')
     if (denied.length) throw new PlatformError('VALIDATION_REQUIRED')
+    if (purpose === 'internal_report')
+      await tx.evidence.requireCurrentRights(
+        source.context,
+        source.id,
+        uses,
+        context.now.toISOString(),
+      )
     if (purpose === 'process') {
       if (control.state !== 'available') throw new PlatformError('EVIDENCE_ACCESS_REVOKED')
       if (binding.applicability.status === 'not_applicable')

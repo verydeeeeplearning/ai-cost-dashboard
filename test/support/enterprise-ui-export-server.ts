@@ -1,3 +1,4 @@
+import { enterpriseUiPort, enterpriseUiOutputRoot } from './enterprise-ui-runtime-paths'
 import { seedUiExportPortfolio } from './enterprise-ui-export-portfolio'
 import { DrizzleEnterpriseReviewUnitOfWork } from '@/infrastructure/db/enterprise-review-unit-of-work'
 import { DrizzleEnterpriseReviewExportUnitOfWork } from '@/infrastructure/db/enterprise-review-export-unit-of-work'
@@ -16,6 +17,7 @@ import { createEnterpriseServiceRoutes } from '@/infrastructure/http/routes/ente
 import { createEnterpriseServiceOutcomeRoutes } from '@/infrastructure/http/routes/enterprise-service-outcomes-api'
 import { createWorkloadMappingRoutes } from '@/infrastructure/http/routes/enterprise-workload-mapping-api'
 import { createEnterpriseDecisionRoutes } from '@/infrastructure/http/routes/enterprise-decisions-api'
+import { createDecisionEvaluationOptionsRoute } from '@/infrastructure/http/routes/enterprise-decision-evaluation-options-api'
 import { DrizzleEnterpriseOperatingUnitOfWork } from '@/infrastructure/db/enterprise-operating-unit-of-work'
 import { DrizzleWorkloadMappingUnitOfWork } from '@/infrastructure/db/enterprise-workload-mapping-unit-of-work'
 import { recordOperatingAudit } from '@/application/enterprise/use-cases/enterprise-operations'
@@ -42,7 +44,7 @@ import type { RouteHandler } from '@/infrastructure/http/route'
 import type { SyntheticServerBootstrap } from '@/application/enterprise/dtos/synthetic-server'
 import { USER_ID, ORG_ID } from './platform-db'
 async function main() {
-  const port = Number(process.env.ENTERPRISE_UI_SERVER_PORT ?? '3188')
+  const port = enterpriseUiPort(3188)
   if (!Number.isInteger(port) || port < 1024 || port > 65535)
     throw new Error('합성 서버 포트 범위가 유효하지 않습니다.')
   process.env.NEXT_PUBLIC_ENTERPRISE_SYNTHETIC_PORT = String(port)
@@ -150,6 +152,7 @@ async function main() {
     ...createEnterpriseServiceRoutes(deps),
     ...createEnterpriseServiceOutcomeRoutes(deps),
     ...createEnterpriseDecisionRoutes(deps),
+    decisionEvaluationOptionsRead: createDecisionEvaluationOptionsRoute(deps),
     ...operatingRoutes,
     operatingList: operatingRoutes.list,
     ...mappingRoutes,
@@ -258,6 +261,12 @@ async function main() {
     ['POST', 'decision-cases', 'casesCreate', []],
     ['GET', 'decision-cases', 'casesList', []],
     ['GET', 'decision-cases/([^/]+)', 'caseRead', ['caseId']],
+    [
+      'GET',
+      'decision-cases/([^/]+)/evaluation-options',
+      'decisionEvaluationOptionsRead',
+      ['caseId'],
+    ],
     ['POST', 'decision-cases/([^/]+)/revisions', 'caseRevise', ['caseId']],
     ['POST', 'decision-cases/([^/]+)/evaluations/preview', 'decisionPreview', ['caseId']],
     ['POST', 'decision-cases/([^/]+)/evaluations', 'decisionFreeze', ['caseId']],
@@ -477,7 +486,10 @@ async function main() {
     console.log(`UI export synthetic HTTP/DB server http://127.0.0.1:${port}`),
   )
   const close = async () => {
-    const output = process.env.ENTERPRISE_UI_OUTPUT_DIRECTORY ?? 'output/enterprise-ui-exports'
+    const output = enterpriseUiOutputRoot(
+      'output/enterprise-ui-exports',
+      'ENTERPRISE_UI_OUTPUT_DIRECTORY',
+    )
     await mkdir(output, { recursive: true })
     await writeFile(
       `${output}/server-journal.json`,
@@ -487,13 +499,43 @@ async function main() {
         2,
       ),
     )
+    const phase = async (name: string) => {
+      if (!process.env.TSC_FIXTURE_STAGE_ROOT) return
+      await writeFile(
+        `${output}/server-shutdown-${name}.json`,
+        JSON.stringify(
+          {
+            phase: name,
+            utc: new Date().toISOString(),
+            pid: process.pid,
+            ppid: process.ppid,
+            dataDirectory: fixture.dataDirectory,
+          },
+          null,
+          2,
+        ) + '\n',
+        { flag: 'wx' },
+      )
+    }
+    await phase('journal_written')
     server.close()
-    await fixture.close()
+    // Next의 요청·파일 감시를 먼저 닫은 뒤 DB와 저장 용량 검사를 마칩니다.
     await application.close()
+    await phase('next_closed')
+    await fixture.close()
+    await phase('fixture_budget_closed')
+    // 실제 정상 종료 여부는 부모가 exitCode와 signalCode로 별도 확인합니다.
+    await phase('normal_exit')
     process.exit(0)
   }
-  process.on('SIGINT', () => void close())
-  process.on('SIGTERM', () => void close())
+  const stop = () => {
+    void close().catch((error: unknown) => {
+      process.stderr.write(`UI_FIXTURE_SHUTDOWN_FAILED: ${String(error)}\n`)
+      process.exit(1)
+    })
+  }
+  process.on('SIGINT', stop)
+  process.on('SIGTERM', stop)
 }
 void main().catch((error) => {
   console.error(error)

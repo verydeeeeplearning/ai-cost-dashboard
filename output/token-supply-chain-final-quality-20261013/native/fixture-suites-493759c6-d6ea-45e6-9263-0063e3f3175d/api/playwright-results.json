@@ -1,0 +1,289 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\node_modules\\.pnpm\\@playwright+test@1.63.0\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--config",
+      "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\fixture-stage.config.ts"
+    ],
+    "configFile": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\fixture-stage.config.ts",
+    "rootDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/output/token-supply-chain-final-quality-20261013/native/fixture-suites-493759c6-d6ea-45e6-9263-0063e3f3175d/api/browser",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/e2e",
+        "testIgnore": [
+          "platform/**",
+          "token-supply-chain-ui/**"
+        ],
+        "testMatch": [
+          "api-candidate.spec.ts"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-493759c6-d6ea-45e6-9263-0063e3f3175d\\api\\playwright-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "api-candidate.spec.ts",
+      "file": "api-candidate.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "미분류 최신 모델의 수집 가격은 목록과 비교에 표시하고 적용일·계산 가격을 추정하지 않는다",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 8342,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('table', { name: '모델 목록' }).getByRole('row').filter({ hasText: 'Browser Alpha' })\nExpected substring: \u001b[32m\"$2\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('table', { name: '모델 목록' }).getByRole('row').filter({ hasText: 'Browser Alpha' }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('table', { name: '모델 목록' }).getByRole('row').filter({ hasText: 'Browser Alpha' })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('table', { name: '모델 목록' }).getByRole('row').filter({ hasText: 'Browser Alpha' })\nExpected substring: \u001b[32m\"$2\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('table', { name: '모델 목록' }).getByRole('row').filter({ hasText: 'Browser Alpha' }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('table', { name: '모델 목록' }).getByRole('row').filter({ hasText: 'Browser Alpha' })\u001b[22m\n\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\api-candidate.spec.ts:124:21",
+                    "location": {
+                      "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\api-candidate.spec.ts",
+                      "column": 21,
+                      "line": 124
+                    },
+                    "snippet": "  122 |     .getByRole('row')\n  123 |     .filter({ hasText: 'Browser Alpha' })\n> 124 |   await expect(row).toContainText('$2')\n      |                     ^\n  125 |   await expect(row).toContainText('$10')\n  126 |   await expect(row).toContainText('수집 가격')\n  127 |   await expect(row).not.toContainText('기록 없음')"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\api-candidate.spec.ts",
+                        "column": 21,
+                        "line": 124
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('table', { name: '모델 목록' }).getByRole('row').filter({ hasText: 'Browser Alpha' })\nExpected substring: \u001b[32m\"$2\"\u001b[39m\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('table', { name: '모델 목록' }).getByRole('row').filter({ hasText: 'Browser Alpha' }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('table', { name: '모델 목록' }).getByRole('row').filter({ hasText: 'Browser Alpha' })\u001b[22m\n\n\n  122 |     .getByRole('row')\n  123 |     .filter({ hasText: 'Browser Alpha' })\n> 124 |   await expect(row).toContainText('$2')\n      |                     ^\n  125 |   await expect(row).toContainText('$10')\n  126 |   await expect(row).toContainText('수집 가격')\n  127 |   await expect(row).not.toContainText('기록 없음')\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\api-candidate.spec.ts:124:21"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T08:35:25.672Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-493759c6-d6ea-45e6-9263-0063e3f3175d\\api\\browser\\api-candidate-미분류-최신-모델의-수-6a608-교에-표시하고-적용일·계산-가격을-추정하지-않는다-chromium\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-493759c6-d6ea-45e6-9263-0063e3f3175d\\api\\browser\\api-candidate-미분류-최신-모델의-수-6a608-교에-표시하고-적용일·계산-가격을-추정하지-않는다-chromium\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\api-candidate.spec.ts",
+                    "column": 21,
+                    "line": 124
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "ada4b00fcf79b3abf0d8-82a87587a6eaec335325",
+          "file": "api-candidate.spec.ts",
+          "line": 46,
+          "column": 5
+        },
+        {
+          "title": "개별 공급 가격·기준 변경 취소·고정 성능 채택이 보고서와 결과 2에 일치한다",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 14127,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('table', { name: '모델별 성능과 비용' })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('table', { name: '모델별 성능과 비용' }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('table', { name: '모델별 성능과 비용' })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('table', { name: '모델별 성능과 비용' })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('table', { name: '모델별 성능과 비용' }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('table', { name: '모델별 성능과 비용' })\u001b[22m\n\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\api-candidate.spec.ts:155:23",
+                    "location": {
+                      "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\api-candidate.spec.ts",
+                      "column": 23,
+                      "line": 155
+                    },
+                    "snippet": "  153 |   await page.goto(`/models?s=${encoded}`)\n  154 |   const table = page.getByRole('table', { name: '모델별 성능과 비용' })\n> 155 |   await expect(table).toBeVisible()\n      |                       ^\n  156 |   const row = table\n  157 |     .getByRole('row')\n  158 |     .filter({ has: page.getByRole('rowheader', { name: 'Browser Alpha', exact: true }) })"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\api-candidate.spec.ts",
+                        "column": 23,
+                        "line": 155
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('table', { name: '모델별 성능과 비용' })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('table', { name: '모델별 성능과 비용' }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('table', { name: '모델별 성능과 비용' })\u001b[22m\n\n\n  153 |   await page.goto(`/models?s=${encoded}`)\n  154 |   const table = page.getByRole('table', { name: '모델별 성능과 비용' })\n> 155 |   await expect(table).toBeVisible()\n      |                       ^\n  156 |   const row = table\n  157 |     .getByRole('row')\n  158 |     .filter({ has: page.getByRole('rowheader', { name: 'Browser Alpha', exact: true }) })\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\api-candidate.spec.ts:155:23"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T08:35:36.609Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-493759c6-d6ea-45e6-9263-0063e3f3175d\\api\\browser\\api-candidate-개별-공급-가격·기준-변경-취소·고정-성능-채택이-보고서와-결과-2에-일치한다-chromium\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-493759c6-d6ea-45e6-9263-0063e3f3175d\\api\\browser\\api-candidate-개별-공급-가격·기준-변경-취소·고정-성능-채택이-보고서와-결과-2에-일치한다-chromium\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\api-candidate.spec.ts",
+                    "column": 23,
+                    "line": 155
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "ada4b00fcf79b3abf0d8-b39c62e161290b39b5d7",
+          "file": "api-candidate.spec.ts",
+          "line": 145,
+          "column": 5
+        },
+        {
+          "title": "부분 초안에 개별 API를 먼저 적용하고 최초 기준을 확인한 뒤 같은 가격으로 전체 계산한다",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 30125,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 30000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\api-candidate.spec.ts",
+                        "column": 68,
+                        "line": 203
+                      },
+                      "message": "Error: locator.selectOption: Test timeout of 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('combobox', { name: '견적 방식', exact: true })\u001b[22m\n\n\n  201 |   const f = await fixture(page)\n  202 |   await page.goto('/workloads')\n> 203 |   await page.getByRole('combobox', { name: '견적 방식', exact: true }).selectOption('enterprise')\n      |                                                                    ^\n  204 |   await page.getByRole('combobox', { name: '단가 조건', exact: true }).selectOption('on_demand')\n  205 |   await page.getByRole('button', { name: '표 보기', exact: true }).click()\n  206 |   for (const field of await page.getByRole('textbox', { name: /년차 직원 수/ }).all())\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\api-candidate.spec.ts:203:68"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T08:35:53.411Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-493759c6-d6ea-45e6-9263-0063e3f3175d\\api\\browser\\api-candidate-부분-초안에-개별-AP-76c2d-초-기준을-확인한-뒤-같은-가격으로-전체-계산한다-chromium\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-493759c6-d6ea-45e6-9263-0063e3f3175d\\api\\browser\\api-candidate-부분-초안에-개별-AP-76c2d-초-기준을-확인한-뒤-같은-가격으로-전체-계산한다-chromium\\trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "ada4b00fcf79b3abf0d8-f14ee8b505ce4e995949",
+          "file": "api-candidate.spec.ts",
+          "line": 198,
+          "column": 5
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-13T08:35:23.610Z",
+    "duration": 61964.831999999995,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 3,
+    "flaky": 0
+  }
+}

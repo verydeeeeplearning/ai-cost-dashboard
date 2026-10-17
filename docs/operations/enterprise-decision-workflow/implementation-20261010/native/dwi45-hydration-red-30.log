@@ -1,0 +1,39 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/infrastructure/db/readonly-repository-hydration.test.ts (2 tests | 2 failed) 38ms
+   × 공급 revision의 고정 decode만 공유하고 현재 offering head 검증은 매번 수행한다 15ms
+   × 측정 dataset의 정확한 row·고정 정의 검증은 같은 RO snapshot 안에서만 공유한다 22ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/infrastructure/db/readonly-repository-hydration.test.ts > 공급 revision의 고정 decode만 공유하고 현재 offering head 검증은 매번 수행한다
+AssertionError: expected "safeParse" to be called 1 times, but got 2 times
+ ❯ test/unit/infrastructure/db/readonly-repository-hydration.test.ts:26:18
+     24|   await repo.getOffering(h.scope,o.offering.id)
+     25|   await repo.getOffering(h.scope,o.offering.id)
+     26|   expect(decode).toHaveBeenCalledTimes(1)
+       |                  ^
+     27|   expect(head).toHaveBeenCalledTimes(2)
+     28|   snapshot.close()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |node| test/unit/infrastructure/db/readonly-repository-hydration.test.ts > 측정 dataset의 정확한 row·고정 정의 검증은 같은 RO snapshot 안에서만 공유한다
+AssertionError: expected "safeParse" to be called 1 times, but got 2 times
+ ❯ test/unit/infrastructure/db/readonly-repository-hydration.test.ts:47:17
+     45|   ;(first!.records as unknown[]).length=0
+     46|   expect((await repo.getDatasetRevision(dataset,dataset.id))!.records)…
+     47|   expect(parse).toHaveBeenCalledTimes(1)
+       |                 ^
+     48|   snapshot.close()
+     49|   await new DrizzleEnterpriseMeasurementRepository(createReadonlyQuery…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  06:18:03
+   Duration  883ms (import 56%, transform 38%, tests 5%, worker 1%)
+

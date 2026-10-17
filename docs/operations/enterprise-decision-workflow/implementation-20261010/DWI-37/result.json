@@ -1,0 +1,86 @@
+{
+  "card": "DWI-37",
+  "status": "backend_and_component_verified",
+  "gitSha": "da07be2565d19bea2e664dc490027da6d66bf75f",
+  "workingTreeChanges": true,
+  "sourceHashes": {
+    "src/application/enterprise/prepared-commercial-feed.ts": "ae2d4668e2004dfcbfcba818cad4ce7a0b6db2c0864330d0b854f2ca08852cbe",
+    "src/application/enterprise/use-cases/prepare-synthetic-commercial-feed.ts": "8622d58a0470a00a4bd312830d84d1e38ed3464300fd101b9a79583c74eb2020",
+    "src/application/enterprise/use-cases/read-decision-commercial-plan.ts": "1cf6dafa134654078a8b218718c1ed791ea3911f1bedcd4bf8735ab501ed81cc",
+    "src/application/enterprise/use-cases/refresh-synthetic-commercial-revenue.ts": "9969e8c4368cf023bddcbe8b9c4704d7815130ff77fb0433e21f7a4fd97f342e",
+    "src/application/enterprise/use-cases/observations.ts": "dcf1e255610b699dab91fa011a53e46ea966c0c1e0191ff4809851eb8ecb691a",
+    "src/application/enterprise/ports/observation-repository.ts": "e4495da42749b474b327461e5b5f8ac66c27fc68359cb8324c17c7027cb89d4b",
+    "src/infrastructure/db/repositories/enterprise-observation-repository.ts": "7686b5d1e2d16ac34b986aac993e24efcdd9798e3361d01d52ab985d431a565d",
+    "src/infrastructure/http/routes/enterprise-decision-commercial-api.ts": "8c98b1b3a98c2f73ce714dcc9bc8a225e8920ae4e080f26675b17ac6e6a195d1",
+    "src/infrastructure/api-client/decision-commercial-api-client.ts": "06a7269730a31dc8594c20b5cc69ffc9ec6e9dac6f82fef52b4ac62bf0df669c",
+    "src/app/enterprise/decision-commercial-client.tsx": "f8979340bb963b99096a5bf628868cc60f8852f7bebe919ca808301a1dea0ca7",
+    "src/presentation/enterprise/decision-commercial-screen.tsx": "c38bf2fe9b3e9d566cd68e33a95154e48a4e2855aefe73a7dac362793b463ade",
+    "test/integration/http/enterprise/decision-commercial-plan.test.ts": "add92be4beba32a071da8b61d56903f32518a5789bb0be81cd959545456e061e"
+  },
+  "fixture": {
+    "name": "createDecisionCommercialFixture",
+    "databases": 1,
+    "migrationsThrough": "0076",
+    "mappingPurpose": "commercial-revenue-json-identity/1",
+    "schemaVersions": {
+      "observation": 1,
+      "revenueParser": "enterprise-revenue-json/1"
+    },
+    "engine": "existing evaluateCommercialPlan"
+  },
+  "red": {
+    "run": "dwi37-commercial-unit-red-01",
+    "expected": "미구현 민감도의 수요0/지원비/단위·품질·원가 반례 실패",
+    "actual": "3 tests failed",
+    "exitCode": 1
+  },
+  "green": [
+    {
+      "run": "dwi37-commercial-unit-green-08",
+      "expected": "가정/합성 거래 기여·권한·head·API·UI·기존 상품 엔진 회귀",
+      "actual": "5 files, 22 tests passed",
+      "exitCode": 0
+    },
+    {
+      "run": "dwi37-commercial-lock-green-09",
+      "expected": "write 잠금 누락과 잠금 뒤 stale 상품 거절",
+      "actual": "passed",
+      "exitCode": 0
+    },
+    {
+      "run": "dwi37-commercial-ui-green-10",
+      "expected": "정밀 큰 금액 표 보존과 잘못된 그래프 제한",
+      "actual": "passed",
+      "exitCode": 0
+    },
+    {
+      "run": "dwi37-commercial-http-green-01",
+      "command": [
+        "pnpm",
+        "exec",
+        "vitest",
+        "run",
+        "test/integration/http/enterprise/decision-commercial-plan.test.ts"
+      ],
+      "expected": "정상 E02 source/mapping 준비→합성 feed 고정/갱신→재조회, 과거 hash와 stale head, 격리·customer·중복query·late audit rollback",
+      "actual": "1 fixture, 3 tests passed; runner 14.03s",
+      "exitCode": 0
+    }
+  ],
+  "checks": [
+    "dwi37-commercial-lock-type-10",
+    "dwi37-commercial-lint-04",
+    "dwi37-commercial-arch-01"
+  ],
+  "remaining": [
+    "root Next/composition 연결의 전체 제품 브라우저",
+    "durable 회사 prepare registry와 prepared feed 연결",
+    "DWI-44 실제 PostgreSQL 경합/잠금순서/serialization 재시도 검증"
+  ],
+  "scope": {
+    "customerIntegration": false,
+    "externalUpload": false,
+    "production": false,
+    "push": false
+  }
+}

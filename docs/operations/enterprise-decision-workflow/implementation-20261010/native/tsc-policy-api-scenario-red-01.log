@@ -1,0 +1,151 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/application/enterprise/supply-chain-comparison.test.ts (11 tests | 1 failed) 49ms
+   ❯ 공통 공급망 비교 fragment (11)
+     × 같은 대안의 복수 공급 조건은 임의로 하나를 골라 실행 적격으로 표시하지 않습니다 12ms
+ ❯ |node| test/unit/application/enterprise/registered-supply-chain-scenario-read.test.ts (6 tests | 1 failed) 27ms
+   ❯ 저장 선언안의 동일 snapshot 읽기 (6)
+     × 등록 packet의 정책 미확인을 capture 부재 때 유지하고 sidecar로 회사 policy만 판정합니다 15ms
+ ❯ |node| test/unit/application/enterprise/registered-supply-chain-scenarios.test.ts (11 tests | 1 failed) 18ms
+   ❯ 등록 선언안의 관측 근거와 계획 공급 구간 (11)
+     × 고정 model endpoint의 API 선언만 GPU capacity를 비적용하며 누락 GPU 구성은 unknown으로 남깁니다 7ms
+ ❯ |node| test/unit/application/enterprise/registered-supply-chain-endpoint-policy.test.ts (9 tests | 9 failed) 9ms
+   ❯ 등록 endpoint 조건의 회사 policy 판정 (9)
+     × 등록 문서가 없으면 공개 가격·AA나 QA pass만으로 policy pass를 만들지 않습니다 4ms
+     × 명시한 요구 위반은 품질 점수로 덮지 않습니다 1ms
+     × 명시한 요구 위반은 품질 점수로 덮지 않습니다 0ms
+     × 명시한 요구 위반은 품질 점수로 덮지 않습니다 0ms
+     × 명시한 요구 위반은 품질 점수로 덮지 않습니다 0ms
+     × 명시한 요구 위반은 품질 점수로 덮지 않습니다 0ms
+     × 명시한 요구 위반은 품질 점수로 덮지 않습니다 0ms
+     × 같은 고정 회사 요구의 조건과 합성 문서가 확인되면 synthetic policy pass를 반환합니다 0ms
+     × 요구한 license·보존·tenant 조건의 미확인은 unknown으로 남깁니다 1ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 12 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/application/enterprise/registered-supply-chain-endpoint-policy.test.ts > 등록 endpoint 조건의 회사 policy 판정 > 등록 문서가 없으면 공개 가격·AA나 QA pass만으로 policy pass를 만들지 않습니다
+PlatformError: VALIDATION_REQUIRED
+ ❯ evaluateRegisteredEndpointPolicy src/application/enterprise/registered-supply-chain-endpoint-policy.ts:16:9
+     14| export function evaluateRegisteredEndpointPolicy(_requirement: Workloa…
+     15|   _policy: RegisteredEndpointPolicy | null, _evidence: EnterpriseEvide…
+     16|   throw new PlatformError('VALIDATION_REQUIRED')
+       |         ^
+     17| }
+     18|
+ ❯ test/unit/application/enterprise/registered-supply-chain-endpoint-policy.test.ts:18:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/12]⎯
+
+ FAIL  |node| test/unit/application/enterprise/registered-supply-chain-endpoint-policy.test.ts > 등록 endpoint 조건의 회사 policy 판정 > 명시한 요구 위반은 품질 점수로 덮지 않습니다
+ FAIL  |node| test/unit/application/enterprise/registered-supply-chain-endpoint-policy.test.ts > 등록 endpoint 조건의 회사 policy 판정 > 명시한 요구 위반은 품질 점수로 덮지 않습니다
+ FAIL  |node| test/unit/application/enterprise/registered-supply-chain-endpoint-policy.test.ts > 등록 endpoint 조건의 회사 policy 판정 > 명시한 요구 위반은 품질 점수로 덮지 않습니다
+ FAIL  |node| test/unit/application/enterprise/registered-supply-chain-endpoint-policy.test.ts > 등록 endpoint 조건의 회사 policy 판정 > 명시한 요구 위반은 품질 점수로 덮지 않습니다
+ FAIL  |node| test/unit/application/enterprise/registered-supply-chain-endpoint-policy.test.ts > 등록 endpoint 조건의 회사 policy 판정 > 명시한 요구 위반은 품질 점수로 덮지 않습니다
+ FAIL  |node| test/unit/application/enterprise/registered-supply-chain-endpoint-policy.test.ts > 등록 endpoint 조건의 회사 policy 판정 > 명시한 요구 위반은 품질 점수로 덮지 않습니다
+PlatformError: VALIDATION_REQUIRED
+ ❯ evaluateRegisteredEndpointPolicy src/application/enterprise/registered-supply-chain-endpoint-policy.ts:16:9
+     14| export function evaluateRegisteredEndpointPolicy(_requirement: Workloa…
+     15|   _policy: RegisteredEndpointPolicy | null, _evidence: EnterpriseEvide…
+     16|   throw new PlatformError('VALIDATION_REQUIRED')
+       |         ^
+     17| }
+     18|
+ ❯ test/unit/application/enterprise/registered-supply-chain-endpoint-policy.test.ts:23:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/12]⎯
+
+ FAIL  |node| test/unit/application/enterprise/registered-supply-chain-endpoint-policy.test.ts > 등록 endpoint 조건의 회사 policy 판정 > 같은 고정 회사 요구의 조건과 합성 문서가 확인되면 synthetic policy pass를 반환합니다
+PlatformError: VALIDATION_REQUIRED
+ ❯ evaluateRegisteredEndpointPolicy src/application/enterprise/registered-supply-chain-endpoint-policy.ts:16:9
+     14| export function evaluateRegisteredEndpointPolicy(_requirement: Workloa…
+     15|   _policy: RegisteredEndpointPolicy | null, _evidence: EnterpriseEvide…
+     16|   throw new PlatformError('VALIDATION_REQUIRED')
+       |         ^
+     17| }
+     18|
+ ❯ test/unit/application/enterprise/registered-supply-chain-endpoint-policy.test.ts:26:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/12]⎯
+
+ FAIL  |node| test/unit/application/enterprise/registered-supply-chain-endpoint-policy.test.ts > 등록 endpoint 조건의 회사 policy 판정 > 요구한 license·보존·tenant 조건의 미확인은 unknown으로 남깁니다
+PlatformError: VALIDATION_REQUIRED
+ ❯ evaluateRegisteredEndpointPolicy src/application/enterprise/registered-supply-chain-endpoint-policy.ts:16:9
+     14| export function evaluateRegisteredEndpointPolicy(_requirement: Workloa…
+     15|   _policy: RegisteredEndpointPolicy | null, _evidence: EnterpriseEvide…
+     16|   throw new PlatformError('VALIDATION_REQUIRED')
+       |         ^
+     17| }
+     18|
+ ❯ test/unit/application/enterprise/registered-supply-chain-endpoint-policy.test.ts:30:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/12]⎯
+
+ FAIL  |node| test/unit/application/enterprise/registered-supply-chain-scenario-read.test.ts > 저장 선언안의 동일 snapshot 읽기 > 등록 packet의 정책 미확인을 capture 부재 때 유지하고 sidecar로 회사 policy만 판정합니다
+AssertionError: expected undefined to deeply equal [ ObjectContaining{…} ]
+
+- Expected:
+[
+  ObjectContaining {
+    "condition": "policy",
+    "state": "unknown",
+  },
+]
+
++ Received:
+undefined
+
+ ❯ test/unit/application/enterprise/registered-supply-chain-scenario-read.test.ts:66:44
+     64|     for (const [declaration,state] of [[undefined,'unknown'],[policy,'…
+     65|       const f = await fixture(declaration),result = await f.service.pr…
+     66|       expect(result.evidence?.[0]?.checks).toEqual([expect.objectConta…
+       |                                            ^
+     67|       expect(result.capacity?.[0]?.evaluation.alternatives[0]?.executi…
+     68|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/12]⎯
+
+ FAIL  |node| test/unit/application/enterprise/registered-supply-chain-scenarios.test.ts > 등록 선언안의 관측 근거와 계획 공급 구간 > 고정 model endpoint의 API 선언만 GPU capacity를 비적용하며 누락 GPU 구성은 unknown으로 남깁니다
+PlatformError: VALIDATION_REQUIRED
+ ❯ projectRegisteredScenarioCapacity src/application/enterprise/registered-supply-chain-scenarios.ts:139:32
+    137|     : null
+    138|   const topology = declaration.topology
+    139|   if (topology === null) throw new PlatformError('VALIDATION_REQUIRED')
+       |                                ^
+    140|   const evaluation = evaluateSupplyChainCapacity({ basis, demand: decl…
+    141|     deadlineRequirement: input.deadlineRequirement,
+ ❯ row test/unit/application/enterprise/registered-supply-chain-scenarios.test.ts:59:57
+ ❯ test/unit/application/enterprise/registered-supply-chain-scenarios.test.ts:63:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/12]⎯
+
+ FAIL  |node| test/unit/application/enterprise/supply-chain-comparison.test.ts > 공통 공급망 비교 fragment > 같은 대안의 복수 공급 조건은 임의로 하나를 골라 실행 적격으로 표시하지 않습니다
+AssertionError: expected { …(16) } to match object { …(2) }
+(75 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "eligibility": "pending_validation",
+-   "executionEligible": false,
++   "eligibility": "eligible",
++   "executionEligible": true,
+  }
+
+ ❯ test/unit/application/enterprise/supply-chain-comparison.test.ts:286:31
+    284|     expect((await createSupplyChainComparison(hasher, { ...common, cap…
+    285|     const ambiguous = await createSupplyChainComparison(hasher, { ...c…
+    286|     expect(ambiguous.rows[0]).toMatchObject({ eligibility: 'pending_va…
+       |                               ^
+    287|     expect(ambiguous.rows[0]?.capacity).toHaveLength(2)
+    288|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/12]⎯
+
+
+ Test Files  4 failed (4)
+      Tests  12 failed | 25 passed (37)
+   Start at  06:22:45
+   Duration  1.74s (transform 62%, import 28%, tests 9%, worker 2%)
+

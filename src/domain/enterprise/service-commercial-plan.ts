@@ -10,12 +10,20 @@ import {
   type EnterprisePeriod,
 } from './context'
 import { assertEnterpriseRevision, type EnterpriseRevision } from './revision'
+export const COMMERCIAL_BILLING_UNITS = [
+  'conversation',
+  'action',
+  'credit',
+  'account',
+  'effective_completion',
+] as const
+export type CommercialBillingUnit = (typeof COMMERCIAL_BILLING_UNITS)[number]
 export interface CommercialPlanFields {
   readonly providerInput?: ProviderInputRef
   readonly priceTiers?: readonly { readonly upTo: string | null; readonly price: string }[]
   readonly outcomeUnitsPerBillingUnit?: string | null
   readonly period: EnterprisePeriod
-  readonly unit: 'conversation' | 'action' | 'credit' | 'effective_completion'
+  readonly unit: CommercialBillingUnit
   readonly currency: string
   readonly demand: string | null
   readonly price: string | null
@@ -50,6 +58,8 @@ export interface ServiceCommercialPlanRevision extends EnterpriseScope, Enterpri
 }
 export function assertCommercialPlanFields(f: CommercialPlanFields): void {
   assertEnterprisePeriod(f.period)
+  if (!COMMERCIAL_BILLING_UNITS.includes(f.unit))
+    throw new InvalidInputError('unit', '지원하는 청구 단위를 명시해야 합니다.')
   if (f.providerInput) assertProviderInputRef(f.providerInput)
   let lower = parseEnterpriseDecimal('0')
   for (const [i, tier] of (f.priceTiers ?? []).entries()) {

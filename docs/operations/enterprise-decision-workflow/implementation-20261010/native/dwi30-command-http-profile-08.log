@@ -1,0 +1,12 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+{"readonlySnapshot":{"hits":6491,"misses":53,"resets":[{"sql":"select payload from enterprise_applicability_revisions where scope_key='public' and id::text=lower($1)","count":1}]}}
+{"readonlySnapshot":{"hits":6491,"misses":53,"resets":[{"sql":"select payload from enterprise_applicability_revisions where scope_key='public' and id::text=lower($1)","count":1}]}}
+{"syntheticStepTimings":[{"name":"command-options GET","durationMs":7608,"queries":8050,"reads":8048,"topQueries":[{"sql":"select * from \"provider_offering_revisions\" where organization_id=$1::uuid and data_mode=$2 and id=$3::uuid","count":2112},{"sql":"select * from provider_offerings where organization_id=$1::uuid and data_mode=$2 and id=$3::uuid","count":960},{"sql":"select * from business_service_revisions where id=$1 and organization_id=$2 and data_mode=$3","count":864},{"sql":"select * from outcome_definition_revisions where id=$1 and organization_id=$2 and data_mode=$3","count":684},{"sql":"select * from tca_boundary_revisions where id=$1 and organization_id=$2 and data_mode=$3","count":588}]}]}
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  23:49:02
+   Duration  30.67s (tests 77%, transform 17%, import 6%)
+

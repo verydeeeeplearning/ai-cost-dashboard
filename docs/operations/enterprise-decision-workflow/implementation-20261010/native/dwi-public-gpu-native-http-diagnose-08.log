@@ -1,0 +1,56 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/public-gpu.test.ts (1 test | 1 failed) 8284ms
+   × 정상 회사 설정이 별도 클라우드 대안과 고정 공개 가격 후보를 만들고 GET은 저장하지 않습니다 1068ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/public-gpu.test.ts > 정상 회사 설정이 별도 클라우드 대안과 고정 공개 가격 후보를 만들고 GET은 저장하지 않습니다
+Error: Failed query: insert into source_evidence
+      (id,source_id,run_id,scope_key,organization_id,source_url,page_index,raw_hash,raw_bytes,byte_length,content_type,observed_at,parser_version,safe_response_metadata)
+      values ($1,$2,$3,$4,$5,
+        $6,$7,$8,$9,$10,
+        $11,$12,$13,$14::jsonb)
+      on conflict (run_id,page_index,raw_hash) do nothing
+      returning id,source_id,run_id,organization_id,source_url,page_index,raw_hash,byte_length,content_type,observed_at,parser_version,safe_response_metadata
+params: 7c334369-fbd1-47c3-8769-c4fb8ed239ff,08b54722-3c16-8749-a217-57865eb827c8,2240578e-01a6-4fd9-a1d6-48ded855f88d,public,,https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html,0,9691d6a88e1afb5e4d07a91c8c09b2e61d388845dbfced090486038af82788d8,{"actualTransactionRateConfirmed":false,"derived":{"asOf":"2026-10-09","from":"USD","provider":"ECB","rate":"1341.486703551669","to":"KRW"},"format":"ai-cost-dashboard/fixed-public-ecb-cross-reference","originalReference":{"crossReference":{"baseUnits":"112060","derivation":"EUR quotes multiplied by 100000; USD to KRW ratio remains exact.","from":"USD","itemId":"USD-KRW","quoteAmount":"150327000","to":"KRW"},"currency":"KRW","effectivePeriod":null,"excludedCostComponents":["transaction_or_settlement_rate","spread_and_bank_fees","future_exchange_rate"],"kind":"exchange_rate","license":{"attribution":"European Central Bank, euro foreign exchange reference rates, 9 October 2026. USD/KRW is derived from the published EUR quotes. The original information is available free of charge from the ECB website.","evidenceLocation":"https://www.ecb.europa.eu/services/using-our-site/disclaimer/html/index.en.html","licenseLocation":"https://www.ecb.europa.eu/services/using-our-site/disclaimer/html/index.en.html","name":"ECB free-use copyright policy","restrictions":["Reproduce accurately and cite ECB; identify the derived cross rate explicitly.","For sold documents disclose free availability before payment and at each access.","Commercial links must open the ECB page in the full browser window; no embedded frame.","Information reference only; ECB discourages use for transactions."]},"observedAt":"2026-10-09","publishedAt":"2026-10-09","publisher":"European Central Bank","quotesAgainstEUR":{"KRW":"1503.27","USD":"1.1206"},"retrievedAt":"2026-10-10T19:32:48.000Z","revisionId":"ecb-fx-2026-10-09","sourceLocation":"https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html","unit":"KRW/USD"},"rounding":"decimal-12-half-even","version":1},1795,application/json,Sun Oct 11 2026 04:32:48 GMT+0900 (대한민국 표준시),fixed-public-ecb-cross-reference/1,{"referenceRevisionId":"ecb-fx-2026-10-09","sourceObservationDate":"2026-10-09","derivation":"EUR quotes multiplied by 100000; USD to KRW ratio remains exact.","rounding":"decimal-12-half-even"}
+ ❯ PglitePreparedQuery.queryWithCache node_modules/.pnpm/drizzle-orm@0.45.3_@electri_fdc20887411c2fe976489391090b9dcc/node_modules/src/pg-core/session.ts:73:11
+ ❯ DrizzleIngestionRepository.addEvidence src/infrastructure/db/repositories/ingestion-repository.ts:406:22
+    404|
+    405|   async addEvidence(evidence: NewEvidence): Promise<EvidenceRecord> {
+    406|     const inserted = await this.database.execute(sql`insert into sourc…
+       |                      ^
+    407|       (id,source_id,run_id,scope_key,organization_id,source_url,page_i…
+    408|       values (${evidence.id},${evidence.sourceId},${evidence.runId},${…
+ ❯ src/application/platform/use-cases/ingestion/execute-source-run.ts:213:26
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/base.ts:514:24
+
+Caused by: error: new row for relation "source_evidence" violates check constraint "ck_source_evidence_metadata"
+ ❯ pe.Ue node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-2BOC2OMW.js:1:17959
+ ❯ pe.tt node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-2BOC2OMW.js:1:15347
+ ❯ pe.parse node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-2BOC2OMW.js:1:14021
+ ❯ N.qe node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/index.js:5:1762
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/index.js:5:1155
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:5922000
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2616044
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2648530
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2649134
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:5569870
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { length: 751, severity: 'ERROR', code: '23514', detail: 'Failing row contains (7c334369-fbd1-47c3-8769-c4fb8ed239ff, 08b54722-3c16-8749-a217-57865eb827c8, 2240578e-01a6-4fd9-a1d6-48ded855f88d, public, null, https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_r..., 0, 9691d6a88e1afb5e4d07a91c8c09b2e61d388845dbfced090486038af82788d8, \x7b2261637475616c5472616e73616374696f6e52617465436f6e6669726d65..., 1795, application/json, 2026-10-11 04:32:48+09, fixed-public-ecb-cross-reference/1, {"rounding": "decimal-12-half-even", "derivation": "EUR quotes m..., 2026-10-12 09:42:54.546+09).', hint: undefined, position: undefined, internalPosition: undefined, internalQuery: undefined, where: undefined, schema: 'public', table: 'source_evidence', dataType: undefined, constraint: 'ck_source_evidence_metadata', file: 'execMain.c', routine: 'ExecConstraints', query: 'insert into source_evidence
+      (id,source_id,run_id,scope_key,organization_id,source_url,page_index,raw_hash,raw_bytes,byte_length,content_type,observed_at,parser_version,safe_response_metadata)
+      values ($1,$2,$3,$4,$5,
+        $6,$7,$8,$9,$10,
+        $11,$12,$13,$14::jsonb)
+      on conflict (run_id,page_index,raw_hash) do nothing
+      returning id,source_id,run_id,organization_id,source_url,page_index,raw_hash,byte_length,content_type,observed_at,parser_version,safe_response_metadata', params: [ '7c334369-fbd1-47c3-8769-c4fb8ed239ff', '08b54722-3c16-8749-a217-57865eb827c8', '2240578e-01a6-4fd9-a1d6-48ded855f88d', 'public', null, 'https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html', 0, '9691d6a88e1afb5e4d07a91c8c09b2e61d388845dbfced090486038af82788d8', '<Buffer(1795) ...>', 1795, 'application/json', '2026-10-10T19:32:48.000Z', 'fixed-public-ecb-cross-reference/1', '{"referenceRevisionId":"ecb-fx-2026-10-09","sourceObservationDate":"2026-10-09","derivation":"EUR quotes multiplied by 100000; USD to KRW ratio remains exact.","rounding":"decimal-12-half-even"}' ], queryOptions: { rowMode: 'object', parsers: { '1082': 'Function<1082>', '1114': 'Function<1114>', '1115': 'Function<1115>', '1182': 'Function<1182>', '1184': 'Function<1184>', '1185': 'Function<1185>', '1186': 'Function<1186>', '1187': 'Function<1187>', '1231': 'Function<1231>' } } }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  09:42:37
+   Duration  17.31s (tests 48%, transform 39%, import 12%)
+

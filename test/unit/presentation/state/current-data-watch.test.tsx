@@ -55,6 +55,24 @@ afterEach(() => {
 })
 
 describe('현재 자료 감시(2D 6-2)', () => {
+  it('가격이 같아도 환율 또는 발행 묶음이 바뀌면 새 평가를 안내한다', async () => {
+    const load = vi
+      .fn<() => Promise<CurrentDataBundleDto>>()
+      .mockResolvedValueOnce({
+        ...bundle('same'),
+        referenceDataSnapshotId: 'snapshot-1',
+        exchangeRateRevisionId: 'fx-1',
+      })
+      .mockResolvedValueOnce({
+        ...bundle('same'),
+        referenceDataSnapshotId: 'snapshot-2',
+        exchangeRateRevisionId: 'fx-2',
+      })
+    render(<Probe load={load} />)
+    await waitFor(() => expect(screen.getByTestId('latest')).toHaveTextContent('same'))
+    fireEvent.focus(window)
+    await waitFor(() => expect(screen.getByTestId('changed')).toHaveTextContent('true'))
+  })
   it('가격 ID가 같고 성능만 바뀌어도 알리며 늦게 도착한 이전 조회로 되돌리지 않는다', async () => {
     let resolveOld!: (value: CurrentDataBundleDto) => void
     const old = new Promise<CurrentDataBundleDto>((resolve) => {

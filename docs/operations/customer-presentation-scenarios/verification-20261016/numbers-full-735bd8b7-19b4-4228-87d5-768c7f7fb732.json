@@ -1,0 +1,4120 @@
+{
+  "kind": "independent-numeric-checks/2",
+  "inputManifest": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\customer-presentation-scenarios\\verification-20261016\\readbacks-8c6c2c1c-9fca-4d32-b6a8-82402d22c385\\manifest.json",
+  "sourceHash": "872aeea23b88abecf9fbb63be5d3877ee6e9216ce093eea86545b664c3e97ead",
+  "casesChecked": [
+    "CS-A01",
+    "CS-A02",
+    "CS-A03",
+    "CS-A04",
+    "CS-A05",
+    "CS-A06",
+    "CS-B01",
+    "CS-B02",
+    "CS-B03",
+    "CS-B04",
+    "CS-B05",
+    "CS-B06",
+    "CS-C01",
+    "CS-C02",
+    "CS-C03",
+    "CS-C04",
+    "CS-C05",
+    "CS-C06",
+    "CS-D01",
+    "CS-D02",
+    "CS-D03",
+    "CS-D04",
+    "CS-D05",
+    "CS-D06",
+    "CS-E01",
+    "CS-E02",
+    "CS-E03",
+    "CS-E04",
+    "CS-E05",
+    "CS-E06",
+    "CS-F01",
+    "CS-F02",
+    "CS-F03",
+    "CS-F04",
+    "CS-F05",
+    "CS-F06",
+    "CS-G01",
+    "CS-G02",
+    "CS-G03",
+    "CS-G04",
+    "CS-G05",
+    "CS-G06",
+    "CS-H01",
+    "CS-H02",
+    "CS-H03",
+    "CS-H04",
+    "CS-H05",
+    "CS-H06",
+    "CS-I01",
+    "CS-I02",
+    "CS-I03",
+    "CS-I04",
+    "CS-I05",
+    "CS-I06",
+    "CS-J01",
+    "CS-J02",
+    "CS-J03",
+    "CS-J04",
+    "CS-J05",
+    "CS-J06"
+  ],
+  "remainingFamilies": [],
+  "checks": [
+    {
+      "case": "CS-A01",
+      "path": "cost-0.total",
+      "actual": "11",
+      "expected": "11",
+      "basis": "고정 공개 API단가×계획 토큰; 캐시/배치의 과금 조건; GPU 인스턴스 올림",
+      "passed": true
+    },
+    {
+      "case": "CS-A01",
+      "path": "cost-0.wholeTca",
+      "actual": false,
+      "expected": false,
+      "basis": "계획 직접비로 실현 성과를 주장하지 않음",
+      "passed": true
+    },
+    {
+      "case": "CS-A01",
+      "path": "cost-1.total",
+      "actual": "33",
+      "expected": "33",
+      "basis": "고정 공개 API단가×계획 토큰; 캐시/배치의 과금 조건; GPU 인스턴스 올림",
+      "passed": true
+    },
+    {
+      "case": "CS-A01",
+      "path": "cost-1.wholeTca",
+      "actual": false,
+      "expected": false,
+      "basis": "계획 직접비로 실현 성과를 주장하지 않음",
+      "passed": true
+    },
+    {
+      "case": "CS-A01",
+      "path": "workflow.10c6da69-8f55-8def-8e95-8d9a73fbbc38",
+      "actual": "11",
+      "expected": "11",
+      "basis": "TCA와 고정 안건의 같은 원가",
+      "passed": true
+    },
+    {
+      "case": "CS-A01",
+      "path": "workflow.2e655257-bee5-8247-891b-85fe469e12de",
+      "actual": "33",
+      "expected": "33",
+      "basis": "TCA와 고정 안건의 같은 원가",
+      "passed": true
+    },
+    {
+      "case": "CS-A02",
+      "path": "gpu.monthlyRequired",
+      "actual": "2",
+      "expected": "2",
+      "basis": "요청×총 토큰/관측 처리율/가동 시간/이용률×여유",
+      "passed": true
+    },
+    {
+      "case": "CS-A02",
+      "path": "gpu.peakRequired",
+      "actual": "605",
+      "expected": "605",
+      "basis": "60초 최고 구간의 처리량과8GPU 인스턴스 단위",
+      "passed": true
+    },
+    {
+      "case": "CS-A02",
+      "path": "cost-0.total",
+      "actual": "2662.4",
+      "expected": "2662.4",
+      "basis": "고정 공개 API단가×계획 토큰; 캐시/배치의 과금 조건; GPU 인스턴스 올림",
+      "passed": true
+    },
+    {
+      "case": "CS-A02",
+      "path": "cost-0.wholeTca",
+      "actual": false,
+      "expected": false,
+      "basis": "계획 직접비로 실현 성과를 주장하지 않음",
+      "passed": true
+    },
+    {
+      "case": "CS-A02",
+      "path": "cost-1.total",
+      "actual": "3890227.2",
+      "expected": "3890227.2000000000",
+      "basis": "고정 공개 API단가×계획 토큰; 캐시/배치의 과금 조건; GPU 인스턴스 올림",
+      "passed": true
+    },
+    {
+      "case": "CS-A02",
+      "path": "cost-1.wholeTca",
+      "actual": false,
+      "expected": false,
+      "basis": "계획 직접비로 실현 성과를 주장하지 않음",
+      "passed": true
+    },
+    {
+      "case": "CS-A02",
+      "path": "workflow.193b42fe-c92b-8744-8261-67826daa464c",
+      "actual": "2662.4",
+      "expected": "2662.4",
+      "basis": "TCA와 고정 안건의 같은 원가",
+      "passed": true
+    },
+    {
+      "case": "CS-A02",
+      "path": "workflow.3f19050d-dba5-849c-8c90-7375fafe1a36",
+      "actual": "3890227.2",
+      "expected": "3890227.2000000000",
+      "basis": "TCA와 고정 안건의 같은 원가",
+      "passed": true
+    },
+    {
+      "case": "CS-A03",
+      "path": "cost-0.total",
+      "actual": "120",
+      "expected": "120",
+      "basis": "고정 공개 API단가×계획 토큰; 캐시/배치의 과금 조건; GPU 인스턴스 올림",
+      "passed": true
+    },
+    {
+      "case": "CS-A03",
+      "path": "cost-0.wholeTca",
+      "actual": false,
+      "expected": false,
+      "basis": "계획 직접비로 실현 성과를 주장하지 않음",
+      "passed": true
+    },
+    {
+      "case": "CS-A03",
+      "path": "cost-1.total",
+      "actual": "525",
+      "expected": "525",
+      "basis": "고정 공개 API단가×계획 토큰; 캐시/배치의 과금 조건; GPU 인스턴스 올림",
+      "passed": true
+    },
+    {
+      "case": "CS-A03",
+      "path": "cost-1.wholeTca",
+      "actual": false,
+      "expected": false,
+      "basis": "계획 직접비로 실현 성과를 주장하지 않음",
+      "passed": true
+    },
+    {
+      "case": "CS-A03",
+      "path": "workflow.12743b61-43b5-8e43-8476-0ee6e1063a24",
+      "actual": "120",
+      "expected": "120",
+      "basis": "TCA와 고정 안건의 같은 원가",
+      "passed": true
+    },
+    {
+      "case": "CS-A03",
+      "path": "workflow.062bcedb-e66c-8f57-83e2-11f5b2631a76",
+      "actual": "525",
+      "expected": "525",
+      "basis": "TCA와 고정 안건의 같은 원가",
+      "passed": true
+    },
+    {
+      "case": "CS-A04",
+      "path": "cost-0.total",
+      "actual": "450",
+      "expected": "450",
+      "basis": "고정 공개 API단가×계획 토큰; 캐시/배치의 과금 조건; GPU 인스턴스 올림",
+      "passed": true
+    },
+    {
+      "case": "CS-A04",
+      "path": "cost-0.wholeTca",
+      "actual": false,
+      "expected": false,
+      "basis": "계획 직접비로 실현 성과를 주장하지 않음",
+      "passed": true
+    },
+    {
+      "case": "CS-A04",
+      "path": "cost-1.total",
+      "actual": "295.5",
+      "expected": "295.500",
+      "basis": "고정 공개 API단가×계획 토큰; 캐시/배치의 과금 조건; GPU 인스턴스 올림",
+      "passed": true
+    },
+    {
+      "case": "CS-A04",
+      "path": "cost-1.wholeTca",
+      "actual": false,
+      "expected": false,
+      "basis": "계획 직접비로 실현 성과를 주장하지 않음",
+      "passed": true
+    },
+    {
+      "case": "CS-A04",
+      "path": "workflow.e2af1d9f-9d48-85fe-8aa9-cefc4ad81d6f",
+      "actual": "450",
+      "expected": "450",
+      "basis": "TCA와 고정 안건의 같은 원가",
+      "passed": true
+    },
+    {
+      "case": "CS-A04",
+      "path": "workflow.8b34fa15-7229-8ae5-8929-887006566401",
+      "actual": "295.5",
+      "expected": "295.500",
+      "basis": "TCA와 고정 안건의 같은 원가",
+      "passed": true
+    },
+    {
+      "case": "CS-A05",
+      "path": "cost-0.total",
+      "actual": "66",
+      "expected": "66",
+      "basis": "고정 공개 API단가×계획 토큰; 캐시/배치의 과금 조건; GPU 인스턴스 올림",
+      "passed": true
+    },
+    {
+      "case": "CS-A05",
+      "path": "cost-0.wholeTca",
+      "actual": false,
+      "expected": false,
+      "basis": "계획 직접비로 실현 성과를 주장하지 않음",
+      "passed": true
+    },
+    {
+      "case": "CS-A05",
+      "path": "cost-1.total",
+      "actual": "33",
+      "expected": "33.00",
+      "basis": "고정 공개 API단가×계획 토큰; 캐시/배치의 과금 조건; GPU 인스턴스 올림",
+      "passed": true
+    },
+    {
+      "case": "CS-A05",
+      "path": "cost-1.wholeTca",
+      "actual": false,
+      "expected": false,
+      "basis": "계획 직접비로 실현 성과를 주장하지 않음",
+      "passed": true
+    },
+    {
+      "case": "CS-A05",
+      "path": "workflow.84c0bf5b-ad10-888e-8260-eb02ea127f05",
+      "actual": "66",
+      "expected": "66",
+      "basis": "TCA와 고정 안건의 같은 원가",
+      "passed": true
+    },
+    {
+      "case": "CS-A05",
+      "path": "workflow.d7f88aca-52de-8cf4-8b25-3c45d19d9052",
+      "actual": "33",
+      "expected": "33.00",
+      "basis": "TCA와 고정 안건의 같은 원가",
+      "passed": true
+    },
+    {
+      "case": "CS-A06",
+      "path": "cost-0.total",
+      "actual": "44",
+      "expected": "44",
+      "basis": "고정 공개 API단가×계획 토큰; 캐시/배치의 과금 조건; GPU 인스턴스 올림",
+      "passed": true
+    },
+    {
+      "case": "CS-A06",
+      "path": "cost-0.wholeTca",
+      "actual": false,
+      "expected": false,
+      "basis": "계획 직접비로 실현 성과를 주장하지 않음",
+      "passed": true
+    },
+    {
+      "case": "CS-A06",
+      "path": "cost-1.total",
+      "actual": "132",
+      "expected": "132",
+      "basis": "고정 공개 API단가×계획 토큰; 캐시/배치의 과금 조건; GPU 인스턴스 올림",
+      "passed": true
+    },
+    {
+      "case": "CS-A06",
+      "path": "cost-1.wholeTca",
+      "actual": false,
+      "expected": false,
+      "basis": "계획 직접비로 실현 성과를 주장하지 않음",
+      "passed": true
+    },
+    {
+      "case": "CS-A06",
+      "path": "workflow.f6e99b5e-16dc-8c7e-8e63-5764b4426cfa",
+      "actual": "44",
+      "expected": "44",
+      "basis": "TCA와 고정 안건의 같은 원가",
+      "passed": true
+    },
+    {
+      "case": "CS-A06",
+      "path": "workflow.49544db5-ff61-8328-8c2f-c4d23f5d9dac",
+      "actual": "132",
+      "expected": "132",
+      "basis": "TCA와 고정 안건의 같은 원가",
+      "passed": true
+    },
+    {
+      "case": "CS-B01",
+      "path": "model.summary.time.inquiries",
+      "actual": "20000",
+      "expected": "20000",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B01",
+      "path": "model.summary.time.calls",
+      "actual": "22000",
+      "expected": "22000.0",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B01",
+      "path": "model.summary.time.inputTokens",
+      "actual": "66000000",
+      "expected": "66000000.0",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B01",
+      "path": "model.summary.time.outputTokens",
+      "actual": "11000000",
+      "expected": "11000000.0",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B01",
+      "path": "model.summary.time.acceptedItems",
+      "actual": "14000",
+      "expected": "14000.0",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B01",
+      "path": "model.summary.time.fallbackItems",
+      "actual": "6000",
+      "expected": "6000.0",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B01",
+      "path": "model.summary.time.baselineMinutes",
+      "actual": "160000",
+      "expected": "160000",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B01",
+      "path": "model.summary.time.reviewMinutes",
+      "actual": "60000",
+      "expected": "60000",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B01",
+      "path": "model.summary.time.acceptedAdjustmentMinutes",
+      "actual": "42000",
+      "expected": "42000.0",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B01",
+      "path": "model.summary.time.fallbackMinutes",
+      "actual": "48000",
+      "expected": "48000.0",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B01",
+      "path": "model.summary.time.operationsMinutes",
+      "actual": "4800",
+      "expected": "4800",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B01",
+      "path": "model.summary.time.alternativeMinutes",
+      "actual": "154800",
+      "expected": "154800.0",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B01",
+      "path": "model.summary.time.netMinutes",
+      "actual": "5200",
+      "expected": "5200.0",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B01",
+      "path": "model.threshold",
+      "actual": "0.648",
+      "expected": "0.648",
+      "basis": "비교 공수=기준 공수 방정식",
+      "passed": true
+    },
+    {
+      "case": "CS-B01",
+      "path": "model.availableRedeploymentMinutes",
+      "actual": "5200",
+      "expected": "5200.0",
+      "basis": "순공수가 양수일 때만 재투입 가능",
+      "passed": true
+    },
+    {
+      "case": "CS-B02",
+      "path": "model.summary.time.inquiries",
+      "actual": "20000",
+      "expected": "20000",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B02",
+      "path": "model.summary.time.calls",
+      "actual": "22000",
+      "expected": "22000.0",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B02",
+      "path": "model.summary.time.inputTokens",
+      "actual": "66000000",
+      "expected": "66000000.0",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B02",
+      "path": "model.summary.time.outputTokens",
+      "actual": "11000000",
+      "expected": "11000000.0",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B02",
+      "path": "model.summary.time.acceptedItems",
+      "actual": "12000",
+      "expected": "12000.0",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B02",
+      "path": "model.summary.time.fallbackItems",
+      "actual": "8000",
+      "expected": "8000.0",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B02",
+      "path": "model.summary.time.baselineMinutes",
+      "actual": "160000",
+      "expected": "160000",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B02",
+      "path": "model.summary.time.reviewMinutes",
+      "actual": "60000",
+      "expected": "60000",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B02",
+      "path": "model.summary.time.acceptedAdjustmentMinutes",
+      "actual": "36000",
+      "expected": "36000.0",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B02",
+      "path": "model.summary.time.fallbackMinutes",
+      "actual": "64000",
+      "expected": "64000.0",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B02",
+      "path": "model.summary.time.operationsMinutes",
+      "actual": "4800",
+      "expected": "4800",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B02",
+      "path": "model.summary.time.alternativeMinutes",
+      "actual": "164800",
+      "expected": "164800.0",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B02",
+      "path": "model.summary.time.netMinutes",
+      "actual": "-4800",
+      "expected": "-4800.0",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B02",
+      "path": "model.threshold",
+      "actual": "0.648",
+      "expected": "0.648",
+      "basis": "비교 공수=기준 공수 방정식",
+      "passed": true
+    },
+    {
+      "case": "CS-B02",
+      "path": "model.availableRedeploymentMinutes",
+      "actual": "0",
+      "expected": "0",
+      "basis": "순공수가 양수일 때만 재투입 가능",
+      "passed": true
+    },
+    {
+      "case": "CS-B03",
+      "path": "model.summary.time.inquiries",
+      "actual": "20000",
+      "expected": "20000",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B03",
+      "path": "model.summary.time.calls",
+      "actual": "22000",
+      "expected": "22000.0",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B03",
+      "path": "model.summary.time.inputTokens",
+      "actual": "66000000",
+      "expected": "66000000.0",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B03",
+      "path": "model.summary.time.outputTokens",
+      "actual": "11000000",
+      "expected": "11000000.0",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B03",
+      "path": "model.summary.time.acceptedItems",
+      "actual": "12960",
+      "expected": "12960.000",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B03",
+      "path": "model.summary.time.fallbackItems",
+      "actual": "7040",
+      "expected": "7040.000",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B03",
+      "path": "model.summary.time.baselineMinutes",
+      "actual": "160000",
+      "expected": "160000",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B03",
+      "path": "model.summary.time.reviewMinutes",
+      "actual": "60000",
+      "expected": "60000",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B03",
+      "path": "model.summary.time.acceptedAdjustmentMinutes",
+      "actual": "38880",
+      "expected": "38880.000",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B03",
+      "path": "model.summary.time.fallbackMinutes",
+      "actual": "56320",
+      "expected": "56320.000",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B03",
+      "path": "model.summary.time.operationsMinutes",
+      "actual": "4800",
+      "expected": "4800",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B03",
+      "path": "model.summary.time.alternativeMinutes",
+      "actual": "160000",
+      "expected": "160000.000",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B03",
+      "path": "model.summary.time.netMinutes",
+      "actual": "0",
+      "expected": "0.000",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B03",
+      "path": "model.threshold",
+      "actual": "0.648",
+      "expected": "0.648",
+      "basis": "비교 공수=기준 공수 방정식",
+      "passed": true
+    },
+    {
+      "case": "CS-B03",
+      "path": "model.availableRedeploymentMinutes",
+      "actual": "0",
+      "expected": "0.000",
+      "basis": "순공수가 양수일 때만 재투입 가능",
+      "passed": true
+    },
+    {
+      "case": "CS-B04",
+      "path": "model.summary.time.inquiries",
+      "actual": "20000",
+      "expected": "20000",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B04",
+      "path": "model.summary.time.calls",
+      "actual": "25000",
+      "expected": "25000.00",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B04",
+      "path": "model.summary.time.inputTokens",
+      "actual": "75000000",
+      "expected": "75000000.00",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B04",
+      "path": "model.summary.time.outputTokens",
+      "actual": "12500000",
+      "expected": "12500000.00",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B04",
+      "path": "model.summary.time.acceptedItems",
+      "actual": "14000",
+      "expected": "14000.0",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B04",
+      "path": "model.summary.time.fallbackItems",
+      "actual": "6000",
+      "expected": "6000.0",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B04",
+      "path": "model.summary.time.baselineMinutes",
+      "actual": "160000",
+      "expected": "160000",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B04",
+      "path": "model.summary.time.reviewMinutes",
+      "actual": "60000",
+      "expected": "60000",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B04",
+      "path": "model.summary.time.acceptedAdjustmentMinutes",
+      "actual": "42000",
+      "expected": "42000.0",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B04",
+      "path": "model.summary.time.fallbackMinutes",
+      "actual": "48000",
+      "expected": "48000.0",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B04",
+      "path": "model.summary.time.operationsMinutes",
+      "actual": "4800",
+      "expected": "4800",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B04",
+      "path": "model.summary.time.alternativeMinutes",
+      "actual": "154800",
+      "expected": "154800.0",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B04",
+      "path": "model.summary.time.netMinutes",
+      "actual": "5200",
+      "expected": "5200.0",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B04",
+      "path": "model.threshold",
+      "actual": "0.648",
+      "expected": "0.648",
+      "basis": "비교 공수=기준 공수 방정식",
+      "passed": true
+    },
+    {
+      "case": "CS-B04",
+      "path": "model.availableRedeploymentMinutes",
+      "actual": "5200",
+      "expected": "5200.0",
+      "basis": "순공수가 양수일 때만 재투입 가능",
+      "passed": true
+    },
+    {
+      "case": "CS-B05",
+      "path": "model.summary.time.inquiries",
+      "actual": "20000",
+      "expected": "20000",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B05",
+      "path": "model.summary.time.calls",
+      "actual": "22000",
+      "expected": "22000.0",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B05",
+      "path": "model.summary.time.inputTokens",
+      "actual": "66000000",
+      "expected": "66000000.0",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B05",
+      "path": "model.summary.time.outputTokens",
+      "actual": "11000000",
+      "expected": "11000000.0",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B05",
+      "path": "model.summary.time.acceptedItems",
+      "actual": "14000",
+      "expected": "14000.0",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B05",
+      "path": "model.summary.time.fallbackItems",
+      "actual": "6000",
+      "expected": "6000.0",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B05",
+      "path": "model.summary.time.baselineMinutes",
+      "actual": "160000",
+      "expected": "160000",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B05",
+      "path": "model.summary.time.reviewMinutes",
+      "actual": "60000",
+      "expected": "60000",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B05",
+      "path": "model.summary.time.acceptedAdjustmentMinutes",
+      "actual": "42000",
+      "expected": "42000.0",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B05",
+      "path": "model.summary.time.fallbackMinutes",
+      "actual": "48000",
+      "expected": "48000.0",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B05",
+      "path": "model.summary.time.operationsMinutes",
+      "actual": "4800",
+      "expected": "4800",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B05",
+      "path": "model.summary.time.alternativeMinutes",
+      "actual": "154800",
+      "expected": "154800.0",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B05",
+      "path": "model.summary.time.netMinutes",
+      "actual": "5200",
+      "expected": "5200.0",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B05",
+      "path": "model.threshold",
+      "actual": "0.648",
+      "expected": "0.648",
+      "basis": "비교 공수=기준 공수 방정식",
+      "passed": true
+    },
+    {
+      "case": "CS-B05",
+      "path": "model.availableRedeploymentMinutes",
+      "actual": "5200",
+      "expected": "5200.0",
+      "basis": "순공수가 양수일 때만 재투입 가능",
+      "passed": true
+    },
+    {
+      "case": "CS-B05",
+      "path": "baseline.summary.time.inquiries",
+      "actual": "10000",
+      "expected": "10000",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B05",
+      "path": "baseline.summary.time.calls",
+      "actual": "11000",
+      "expected": "11000.0",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B05",
+      "path": "baseline.summary.time.inputTokens",
+      "actual": "33000000",
+      "expected": "33000000.0",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B05",
+      "path": "baseline.summary.time.outputTokens",
+      "actual": "5500000",
+      "expected": "5500000.0",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B05",
+      "path": "baseline.summary.time.acceptedItems",
+      "actual": "7000",
+      "expected": "7000.0",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B05",
+      "path": "baseline.summary.time.fallbackItems",
+      "actual": "3000",
+      "expected": "3000.0",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B05",
+      "path": "baseline.summary.time.baselineMinutes",
+      "actual": "80000",
+      "expected": "80000",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B05",
+      "path": "baseline.summary.time.reviewMinutes",
+      "actual": "30000",
+      "expected": "30000",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B05",
+      "path": "baseline.summary.time.acceptedAdjustmentMinutes",
+      "actual": "21000",
+      "expected": "21000.0",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B05",
+      "path": "baseline.summary.time.fallbackMinutes",
+      "actual": "24000",
+      "expected": "24000.0",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B05",
+      "path": "baseline.summary.time.operationsMinutes",
+      "actual": "4800",
+      "expected": "4800",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B05",
+      "path": "baseline.summary.time.alternativeMinutes",
+      "actual": "79800",
+      "expected": "79800.0",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B05",
+      "path": "baseline.summary.time.netMinutes",
+      "actual": "200",
+      "expected": "200.0",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B05",
+      "path": "baseline.threshold",
+      "actual": "0.696",
+      "expected": "0.696",
+      "basis": "비교 공수=기준 공수 방정식",
+      "passed": true
+    },
+    {
+      "case": "CS-B05",
+      "path": "baseline.availableRedeploymentMinutes",
+      "actual": "200",
+      "expected": "200.0",
+      "basis": "순공수가 양수일 때만 재투입 가능",
+      "passed": true
+    },
+    {
+      "case": "CS-B06",
+      "path": "model.summary.time.inquiries",
+      "actual": "20000",
+      "expected": "20000",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B06",
+      "path": "model.summary.time.calls",
+      "actual": "22000",
+      "expected": "22000.0",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B06",
+      "path": "model.summary.time.inputTokens",
+      "actual": "66000000",
+      "expected": "66000000.0",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B06",
+      "path": "model.summary.time.outputTokens",
+      "actual": "11000000",
+      "expected": "11000000.0",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B06",
+      "path": "model.summary.time.acceptedItems",
+      "actual": "14000",
+      "expected": "14000.0",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B06",
+      "path": "model.summary.time.fallbackItems",
+      "actual": "6000",
+      "expected": "6000.0",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B06",
+      "path": "model.summary.time.baselineMinutes",
+      "actual": "160000",
+      "expected": "160000",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B06",
+      "path": "model.summary.time.reviewMinutes",
+      "actual": "60000",
+      "expected": "60000",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B06",
+      "path": "model.summary.time.acceptedAdjustmentMinutes",
+      "actual": "42000",
+      "expected": "42000.0",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B06",
+      "path": "model.summary.time.fallbackMinutes",
+      "actual": "48000",
+      "expected": "48000.0",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B06",
+      "path": "model.summary.time.operationsMinutes",
+      "actual": "6400",
+      "expected": "6400",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B06",
+      "path": "model.summary.time.alternativeMinutes",
+      "actual": "156400",
+      "expected": "156400.0",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B06",
+      "path": "model.summary.time.netMinutes",
+      "actual": "3600",
+      "expected": "3600.0",
+      "basis": "건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰",
+      "passed": true
+    },
+    {
+      "case": "CS-B06",
+      "path": "model.threshold",
+      "actual": "0.664",
+      "expected": "0.664",
+      "basis": "비교 공수=기준 공수 방정식",
+      "passed": true
+    },
+    {
+      "case": "CS-B06",
+      "path": "model.availableRedeploymentMinutes",
+      "actual": "3600",
+      "expected": "3600.0",
+      "basis": "순공수가 양수일 때만 재투입 가능",
+      "passed": true
+    },
+    {
+      "case": "CS-C01",
+      "path": "partial.total.status",
+      "actual": "unknown",
+      "expected": "unknown",
+      "basis": "누락·환산·부분 기간의 입력 조건",
+      "passed": true
+    },
+    {
+      "case": "CS-C01",
+      "path": "partial.total.reason",
+      "actual": true,
+      "expected": true,
+      "basis": "원시 비용 행의 미확인 사유",
+      "passed": true
+    },
+    {
+      "case": "CS-C01",
+      "path": "partial.knownPartial",
+      "actual": "350000",
+      "expected": "350000",
+      "basis": "확인한 행만 더하고 포함 비용은 중복 제외",
+      "passed": true
+    },
+    {
+      "case": "CS-C02",
+      "path": "cash.total.status",
+      "actual": "calculated",
+      "expected": "calculated",
+      "basis": "누락·환산·부분 기간의 입력 조건",
+      "passed": true
+    },
+    {
+      "case": "CS-C02",
+      "path": "cash.total",
+      "actual": "12000000",
+      "expected": "12000000",
+      "basis": "현금 발생일/비용 기간·월할·환산·중복 제외의 독립 합계",
+      "passed": true
+    },
+    {
+      "case": "CS-C02",
+      "path": "period.total.status",
+      "actual": "calculated",
+      "expected": "calculated",
+      "basis": "누락·환산·부분 기간의 입력 조건",
+      "passed": true
+    },
+    {
+      "case": "CS-C02",
+      "path": "period.total",
+      "actual": "500000",
+      "expected": "500000.000000000000000000000000000000000000000000000000000000",
+      "basis": "현금 발생일/비용 기간·월할·환산·중복 제외의 독립 합계",
+      "passed": true
+    },
+    {
+      "case": "CS-C02",
+      "path": "no-policy.total.status",
+      "actual": "unknown",
+      "expected": "unknown",
+      "basis": "누락·환산·부분 기간의 입력 조건",
+      "passed": true
+    },
+    {
+      "case": "CS-C02",
+      "path": "no-policy.total.reason",
+      "actual": true,
+      "expected": true,
+      "basis": "원시 비용 행의 미확인 사유",
+      "passed": true
+    },
+    {
+      "case": "CS-C03",
+      "path": "transition.total.status",
+      "actual": "calculated",
+      "expected": "calculated",
+      "basis": "누락·환산·부분 기간의 입력 조건",
+      "passed": true
+    },
+    {
+      "case": "CS-C03",
+      "path": "transition.total",
+      "actual": "3900000",
+      "expected": "3900000",
+      "basis": "현금 발생일/비용 기간·월할·환산·중복 제외의 독립 합계",
+      "passed": true
+    },
+    {
+      "case": "CS-C03",
+      "path": "steady.total.status",
+      "actual": "calculated",
+      "expected": "calculated",
+      "basis": "누락·환산·부분 기간의 입력 조건",
+      "passed": true
+    },
+    {
+      "case": "CS-C03",
+      "path": "steady.total",
+      "actual": "700000",
+      "expected": "700000",
+      "basis": "현금 발생일/비용 기간·월할·환산·중복 제외의 독립 합계",
+      "passed": true
+    },
+    {
+      "case": "CS-C04",
+      "path": "reconciled.total.status",
+      "actual": "calculated",
+      "expected": "calculated",
+      "basis": "누락·환산·부분 기간의 입력 조건",
+      "passed": true
+    },
+    {
+      "case": "CS-C04",
+      "path": "reconciled.total",
+      "actual": "1000000",
+      "expected": "1000000",
+      "basis": "현금 발생일/비용 기간·월할·환산·중복 제외의 독립 합계",
+      "passed": true
+    },
+    {
+      "case": "CS-C05",
+      "path": "no-fx.total.status",
+      "actual": "unknown",
+      "expected": "unknown",
+      "basis": "누락·환산·부분 기간의 입력 조건",
+      "passed": true
+    },
+    {
+      "case": "CS-C05",
+      "path": "no-fx.total.reason",
+      "actual": true,
+      "expected": true,
+      "basis": "원시 비용 행의 미확인 사유",
+      "passed": true
+    },
+    {
+      "case": "CS-C05",
+      "path": "fixed-fx.total.status",
+      "actual": "calculated",
+      "expected": "calculated",
+      "basis": "누락·환산·부분 기간의 입력 조건",
+      "passed": true
+    },
+    {
+      "case": "CS-C05",
+      "path": "fixed-fx.total",
+      "actual": "1341486.703551669",
+      "expected": "1341486.703551669000",
+      "basis": "현금 발생일/비용 기간·월할·환산·중복 제외의 독립 합계",
+      "passed": true
+    },
+    {
+      "case": "CS-C06",
+      "path": "missing.total.status",
+      "actual": "unknown",
+      "expected": "unknown",
+      "basis": "누락·환산·부분 기간의 입력 조건",
+      "passed": true
+    },
+    {
+      "case": "CS-C06",
+      "path": "missing.total.reason",
+      "actual": true,
+      "expected": true,
+      "basis": "원시 비용 행의 미확인 사유",
+      "passed": true
+    },
+    {
+      "case": "CS-C06",
+      "path": "missing.knownPartial",
+      "actual": "500000",
+      "expected": "500000",
+      "basis": "확인한 행만 더하고 포함 비용은 중복 제외",
+      "passed": true
+    },
+    {
+      "case": "CS-C06",
+      "path": "completed.total.status",
+      "actual": "calculated",
+      "expected": "calculated",
+      "basis": "누락·환산·부분 기간의 입력 조건",
+      "passed": true
+    },
+    {
+      "case": "CS-C06",
+      "path": "completed.total",
+      "actual": "700000",
+      "expected": "700000",
+      "basis": "현금 발생일/비용 기간·월할·환산·중복 제외의 독립 합계",
+      "passed": true
+    },
+    {
+      "case": "CS-D01",
+      "path": "allocation-0.allocations.632fad0d-1e54-4d9e-bafa-2f6f96116d1f",
+      "actual": "300000",
+      "expected": "300000",
+      "basis": "원천 금액×비율/가중치; 최소 단위 아래 절사 후 최대 나머지와 고정 ID 순서",
+      "passed": true
+    },
+    {
+      "case": "CS-D01",
+      "path": "allocation-0.allocations.69273a07-2554-4faa-bc61-73efeb0e0796",
+      "actual": "600000",
+      "expected": "600000",
+      "basis": "원천 금액×비율/가중치; 최소 단위 아래 절사 후 최대 나머지와 고정 ID 순서",
+      "passed": true
+    },
+    {
+      "case": "CS-D01",
+      "path": "allocation-0.total",
+      "actual": "1000000",
+      "expected": "1000000",
+      "basis": "원천 비용 입력",
+      "passed": true
+    },
+    {
+      "case": "CS-D01",
+      "path": "allocation-0.unallocated",
+      "actual": "100000",
+      "expected": "100000",
+      "basis": "원천 총액−배부 합계",
+      "passed": true
+    },
+    {
+      "case": "CS-D02",
+      "path": "allocation-0.allocations.4bf25d89-acb3-4fe2-b70d-311a71f3e9c8",
+      "actual": "500000",
+      "expected": "500000",
+      "basis": "원천 금액×비율/가중치; 최소 단위 아래 절사 후 최대 나머지와 고정 ID 순서",
+      "passed": true
+    },
+    {
+      "case": "CS-D02",
+      "path": "allocation-0.allocations.632fad0d-1e54-4d9e-bafa-2f6f96116d1f",
+      "actual": "300000",
+      "expected": "300000",
+      "basis": "원천 금액×비율/가중치; 최소 단위 아래 절사 후 최대 나머지와 고정 ID 순서",
+      "passed": true
+    },
+    {
+      "case": "CS-D02",
+      "path": "allocation-0.allocations.69273a07-2554-4faa-bc61-73efeb0e0796",
+      "actual": "200000",
+      "expected": "200000",
+      "basis": "원천 금액×비율/가중치; 최소 단위 아래 절사 후 최대 나머지와 고정 ID 순서",
+      "passed": true
+    },
+    {
+      "case": "CS-D02",
+      "path": "allocation-0.total",
+      "actual": "1000000",
+      "expected": "1000000",
+      "basis": "원천 비용 입력",
+      "passed": true
+    },
+    {
+      "case": "CS-D02",
+      "path": "allocation-0.unallocated",
+      "actual": "0",
+      "expected": "0",
+      "basis": "원천 총액−배부 합계",
+      "passed": true
+    },
+    {
+      "case": "CS-D03",
+      "path": "allocation-0.allocations.4bf25d89-acb3-4fe2-b70d-311a71f3e9c8",
+      "actual": "34",
+      "expected": "34",
+      "basis": "원천 금액×비율/가중치; 최소 단위 아래 절사 후 최대 나머지와 고정 ID 순서",
+      "passed": true
+    },
+    {
+      "case": "CS-D03",
+      "path": "allocation-0.allocations.632fad0d-1e54-4d9e-bafa-2f6f96116d1f",
+      "actual": "34",
+      "expected": "34",
+      "basis": "원천 금액×비율/가중치; 최소 단위 아래 절사 후 최대 나머지와 고정 ID 순서",
+      "passed": true
+    },
+    {
+      "case": "CS-D03",
+      "path": "allocation-0.allocations.69273a07-2554-4faa-bc61-73efeb0e0796",
+      "actual": "33",
+      "expected": "33",
+      "basis": "원천 금액×비율/가중치; 최소 단위 아래 절사 후 최대 나머지와 고정 ID 순서",
+      "passed": true
+    },
+    {
+      "case": "CS-D03",
+      "path": "allocation-0.total",
+      "actual": "101",
+      "expected": "101",
+      "basis": "원천 비용 입력",
+      "passed": true
+    },
+    {
+      "case": "CS-D03",
+      "path": "allocation-0.unallocated",
+      "actual": "0",
+      "expected": "0",
+      "basis": "원천 총액−배부 합계",
+      "passed": true
+    },
+    {
+      "case": "CS-D04",
+      "path": "allocation-0.allocations.632fad0d-1e54-4d9e-bafa-2f6f96116d1f",
+      "actual": "1000000",
+      "expected": "1000000",
+      "basis": "원천 금액×비율/가중치; 최소 단위 아래 절사 후 최대 나머지와 고정 ID 순서",
+      "passed": true
+    },
+    {
+      "case": "CS-D04",
+      "path": "allocation-0.allocations.69273a07-2554-4faa-bc61-73efeb0e0796",
+      "actual": "1000000",
+      "expected": "1000000",
+      "basis": "원천 금액×비율/가중치; 최소 단위 아래 절사 후 최대 나머지와 고정 ID 순서",
+      "passed": true
+    },
+    {
+      "case": "CS-D04",
+      "path": "allocation-0.total",
+      "actual": "2000000",
+      "expected": "2000000",
+      "basis": "원천 비용 입력",
+      "passed": true
+    },
+    {
+      "case": "CS-D04",
+      "path": "allocation-0.unallocated",
+      "actual": "0",
+      "expected": "0",
+      "basis": "원천 총액−배부 합계",
+      "passed": true
+    },
+    {
+      "case": "CS-D05",
+      "path": "capacity-summary.capacity",
+      "actual": "100",
+      "expected": "100",
+      "basis": "고정 자원의 가용100 GPU시간",
+      "passed": true
+    },
+    {
+      "case": "CS-D05",
+      "path": "capacity-summary.demand",
+      "actual": "110",
+      "expected": "110",
+      "basis": "두 업무의 수요60+50을 합산; 예약을 수요에 다시 더하지 않음",
+      "passed": true
+    },
+    {
+      "case": "CS-D05",
+      "path": "capacity-summary.reservation",
+      "actual": "110",
+      "expected": "110",
+      "basis": "두 업무의 예약60+50을 별도 합산",
+      "passed": true
+    },
+    {
+      "case": "CS-D05",
+      "path": "capacity-summary.capacityStatus",
+      "actual": "violated",
+      "expected": "violated",
+      "basis": "수요110>가용100이므로 용량초과",
+      "passed": true
+    },
+    {
+      "case": "CS-D05",
+      "path": "capacity-summary.actual",
+      "actual": null,
+      "expected": null,
+      "basis": "수요·예약을 실제 사용으로 표시하지 않음",
+      "passed": true
+    },
+    {
+      "case": "CS-D05",
+      "path": "capacity-summary.utilization",
+      "actual": null,
+      "expected": null,
+      "basis": "실제 사용 미관측은 이용률0이 아님",
+      "passed": true
+    },
+    {
+      "case": "CS-D05",
+      "path": "capacity-summary.technicalSloValidated",
+      "actual": false,
+      "expected": false,
+      "basis": "예약 집계는 기술 SLO 검증이 아님",
+      "passed": true
+    },
+    {
+      "case": "CS-D05",
+      "path": "capacity-summary.sameBasis",
+      "actual": true,
+      "expected": true,
+      "basis": "같은 자원·고정기간·GPU시간의 네 개 원시 입력",
+      "passed": true
+    },
+    {
+      "case": "CS-D06",
+      "path": "allocation-0.allocations.09cc83cc-8eeb-444d-8de6-64fa3a08fb72",
+      "actual": "400000",
+      "expected": "400000",
+      "basis": "원천 금액×비율/가중치; 최소 단위 아래 절사 후 최대 나머지와 고정 ID 순서",
+      "passed": true
+    },
+    {
+      "case": "CS-D06",
+      "path": "allocation-0.allocations.af74eb0f-c142-43fe-80d7-1c690c9c0952",
+      "actual": "600000",
+      "expected": "600000",
+      "basis": "원천 금액×비율/가중치; 최소 단위 아래 절사 후 최대 나머지와 고정 ID 순서",
+      "passed": true
+    },
+    {
+      "case": "CS-D06",
+      "path": "allocation-0.total",
+      "actual": "1000000",
+      "expected": "1000000",
+      "basis": "원천 비용 입력",
+      "passed": true
+    },
+    {
+      "case": "CS-D06",
+      "path": "allocation-0.unallocated",
+      "actual": "0",
+      "expected": "0",
+      "basis": "원천 총액−배부 합계",
+      "passed": true
+    },
+    {
+      "case": "CS-D06",
+      "path": "allocation-1.allocations.09cc83cc-8eeb-444d-8de6-64fa3a08fb72",
+      "actual": "600000",
+      "expected": "600000",
+      "basis": "원천 금액×비율/가중치; 최소 단위 아래 절사 후 최대 나머지와 고정 ID 순서",
+      "passed": true
+    },
+    {
+      "case": "CS-D06",
+      "path": "allocation-1.allocations.af74eb0f-c142-43fe-80d7-1c690c9c0952",
+      "actual": "400000",
+      "expected": "400000",
+      "basis": "원천 금액×비율/가중치; 최소 단위 아래 절사 후 최대 나머지와 고정 ID 순서",
+      "passed": true
+    },
+    {
+      "case": "CS-D06",
+      "path": "allocation-1.total",
+      "actual": "1000000",
+      "expected": "1000000",
+      "basis": "원천 비용 입력",
+      "passed": true
+    },
+    {
+      "case": "CS-D06",
+      "path": "allocation-1.unallocated",
+      "actual": "0",
+      "expected": "0",
+      "basis": "원천 총액−배부 합계",
+      "passed": true
+    },
+    {
+      "case": "CS-E01",
+      "path": "transition-0.cash.keep",
+      "actual": "-1500000",
+      "expected": "-1500000",
+      "basis": "고정 계약 지급 사건의 반개구간 합계; 부호와 발생 시점 보존",
+      "passed": true
+    },
+    {
+      "case": "CS-E01",
+      "path": "transition-0.sunk.keep",
+      "actual": "0",
+      "expected": "0",
+      "basis": "기준 시점 전의 이미 지급한 현금과 향후 지출을 분리",
+      "passed": true
+    },
+    {
+      "case": "CS-E01",
+      "path": "transition-0.periodCost.keep",
+      "actual": "1500000",
+      "expected": "1500000",
+      "basis": "계약 서비스 기간과 비교 기간의 독립 월할",
+      "passed": true
+    },
+    {
+      "case": "CS-E01",
+      "path": "transition-0.cash.change",
+      "actual": "-1500000",
+      "expected": "-1500000",
+      "basis": "고정 계약 지급 사건의 반개구간 합계; 부호와 발생 시점 보존",
+      "passed": true
+    },
+    {
+      "case": "CS-E01",
+      "path": "transition-0.sunk.change",
+      "actual": "0",
+      "expected": "0",
+      "basis": "기준 시점 전의 이미 지급한 현금과 향후 지출을 분리",
+      "passed": true
+    },
+    {
+      "case": "CS-E01",
+      "path": "transition-0.periodCost.change",
+      "actual": "1500000",
+      "expected": "1500000",
+      "basis": "계약 서비스 기간과 비교 기간의 독립 월할",
+      "passed": true
+    },
+    {
+      "case": "CS-E01",
+      "path": "transition-0.realizedSavings",
+      "actual": false,
+      "expected": false,
+      "basis": "계획 계약 조건은 실현 절감이 아님",
+      "passed": true
+    },
+    {
+      "case": "CS-E01",
+      "path": "transition-1.cash.keep",
+      "actual": "-3000000",
+      "expected": "-3000000",
+      "basis": "고정 계약 지급 사건의 반개구간 합계; 부호와 발생 시점 보존",
+      "passed": true
+    },
+    {
+      "case": "CS-E01",
+      "path": "transition-1.sunk.keep",
+      "actual": "0",
+      "expected": "0",
+      "basis": "기준 시점 전의 이미 지급한 현금과 향후 지출을 분리",
+      "passed": true
+    },
+    {
+      "case": "CS-E01",
+      "path": "transition-1.periodCost.keep",
+      "actual": "3000000",
+      "expected": "3000000",
+      "basis": "계약 서비스 기간과 비교 기간의 독립 월할",
+      "passed": true
+    },
+    {
+      "case": "CS-E01",
+      "path": "transition-1.cash.change",
+      "actual": "-3000000",
+      "expected": "-3000000",
+      "basis": "고정 계약 지급 사건의 반개구간 합계; 부호와 발생 시점 보존",
+      "passed": true
+    },
+    {
+      "case": "CS-E01",
+      "path": "transition-1.sunk.change",
+      "actual": "0",
+      "expected": "0",
+      "basis": "기준 시점 전의 이미 지급한 현금과 향후 지출을 분리",
+      "passed": true
+    },
+    {
+      "case": "CS-E01",
+      "path": "transition-1.periodCost.change",
+      "actual": "3000000",
+      "expected": "3000000",
+      "basis": "계약 서비스 기간과 비교 기간의 독립 월할",
+      "passed": true
+    },
+    {
+      "case": "CS-E01",
+      "path": "transition-1.realizedSavings",
+      "actual": false,
+      "expected": false,
+      "basis": "계획 계약 조건은 실현 절감이 아님",
+      "passed": true
+    },
+    {
+      "case": "CS-E02",
+      "path": "transition-0.cash.keep",
+      "actual": "-4000000",
+      "expected": "-4000000",
+      "basis": "고정 계약 지급 사건의 반개구간 합계; 부호와 발생 시점 보존",
+      "passed": true
+    },
+    {
+      "case": "CS-E02",
+      "path": "transition-0.sunk.keep",
+      "actual": "0",
+      "expected": "0",
+      "basis": "기준 시점 전의 이미 지급한 현금과 향후 지출을 분리",
+      "passed": true
+    },
+    {
+      "case": "CS-E02",
+      "path": "transition-0.periodCost.keep",
+      "actual": "3000000",
+      "expected": "3000000",
+      "basis": "계약 서비스 기간과 비교 기간의 독립 월할",
+      "passed": true
+    },
+    {
+      "case": "CS-E02",
+      "path": "transition-0.cash.change",
+      "actual": "-4000000",
+      "expected": "-4000000",
+      "basis": "고정 계약 지급 사건의 반개구간 합계; 부호와 발생 시점 보존",
+      "passed": true
+    },
+    {
+      "case": "CS-E02",
+      "path": "transition-0.sunk.change",
+      "actual": "0",
+      "expected": "0",
+      "basis": "기준 시점 전의 이미 지급한 현금과 향후 지출을 분리",
+      "passed": true
+    },
+    {
+      "case": "CS-E02",
+      "path": "transition-0.periodCost.change",
+      "actual": "3000000",
+      "expected": "3000000",
+      "basis": "계약 서비스 기간과 비교 기간의 독립 월할",
+      "passed": true
+    },
+    {
+      "case": "CS-E02",
+      "path": "transition-0.realizedSavings",
+      "actual": false,
+      "expected": false,
+      "basis": "계획 계약 조건은 실현 절감이 아님",
+      "passed": true
+    },
+    {
+      "case": "CS-E02",
+      "path": "transition-1.cash.keep",
+      "actual": "-1000000",
+      "expected": "-1000000",
+      "basis": "고정 계약 지급 사건의 반개구간 합계; 부호와 발생 시점 보존",
+      "passed": true
+    },
+    {
+      "case": "CS-E02",
+      "path": "transition-1.sunk.keep",
+      "actual": "0",
+      "expected": "0",
+      "basis": "기준 시점 전의 이미 지급한 현금과 향후 지출을 분리",
+      "passed": true
+    },
+    {
+      "case": "CS-E02",
+      "path": "transition-1.periodCost.keep",
+      "actual": "2000000",
+      "expected": "2000000",
+      "basis": "계약 서비스 기간과 비교 기간의 독립 월할",
+      "passed": true
+    },
+    {
+      "case": "CS-E02",
+      "path": "transition-1.cash.change",
+      "actual": "-1000000",
+      "expected": "-1000000",
+      "basis": "고정 계약 지급 사건의 반개구간 합계; 부호와 발생 시점 보존",
+      "passed": true
+    },
+    {
+      "case": "CS-E02",
+      "path": "transition-1.sunk.change",
+      "actual": "0",
+      "expected": "0",
+      "basis": "기준 시점 전의 이미 지급한 현금과 향후 지출을 분리",
+      "passed": true
+    },
+    {
+      "case": "CS-E02",
+      "path": "transition-1.periodCost.change",
+      "actual": "2000000",
+      "expected": "2000000",
+      "basis": "계약 서비스 기간과 비교 기간의 독립 월할",
+      "passed": true
+    },
+    {
+      "case": "CS-E02",
+      "path": "transition-1.realizedSavings",
+      "actual": false,
+      "expected": false,
+      "basis": "계획 계약 조건은 실현 절감이 아님",
+      "passed": true
+    },
+    {
+      "case": "CS-E02",
+      "path": "transition-2.cash.keep",
+      "actual": "-1000000",
+      "expected": "-1000000",
+      "basis": "고정 계약 지급 사건의 반개구간 합계; 부호와 발생 시점 보존",
+      "passed": true
+    },
+    {
+      "case": "CS-E02",
+      "path": "transition-2.sunk.keep",
+      "actual": "0",
+      "expected": "0",
+      "basis": "기준 시점 전의 이미 지급한 현금과 향후 지출을 분리",
+      "passed": true
+    },
+    {
+      "case": "CS-E02",
+      "path": "transition-2.periodCost.keep",
+      "actual": "1000000",
+      "expected": "1000000",
+      "basis": "계약 서비스 기간과 비교 기간의 독립 월할",
+      "passed": true
+    },
+    {
+      "case": "CS-E02",
+      "path": "transition-2.cash.change",
+      "actual": "-1000000",
+      "expected": "-1000000",
+      "basis": "고정 계약 지급 사건의 반개구간 합계; 부호와 발생 시점 보존",
+      "passed": true
+    },
+    {
+      "case": "CS-E02",
+      "path": "transition-2.sunk.change",
+      "actual": "0",
+      "expected": "0",
+      "basis": "기준 시점 전의 이미 지급한 현금과 향후 지출을 분리",
+      "passed": true
+    },
+    {
+      "case": "CS-E02",
+      "path": "transition-2.periodCost.change",
+      "actual": "1000000",
+      "expected": "1000000",
+      "basis": "계약 서비스 기간과 비교 기간의 독립 월할",
+      "passed": true
+    },
+    {
+      "case": "CS-E02",
+      "path": "transition-2.realizedSavings",
+      "actual": false,
+      "expected": false,
+      "basis": "계획 계약 조건은 실현 절감이 아님",
+      "passed": true
+    },
+    {
+      "case": "CS-E03",
+      "path": "transition-0.cash.keep",
+      "actual": "-3000000",
+      "expected": "-3000000",
+      "basis": "고정 계약 지급 사건의 반개구간 합계; 부호와 발생 시점 보존",
+      "passed": true
+    },
+    {
+      "case": "CS-E03",
+      "path": "transition-0.sunk.keep",
+      "actual": "0",
+      "expected": "0",
+      "basis": "기준 시점 전의 이미 지급한 현금과 향후 지출을 분리",
+      "passed": true
+    },
+    {
+      "case": "CS-E03",
+      "path": "transition-0.periodCost.keep",
+      "actual": "3000000",
+      "expected": "3000000",
+      "basis": "계약 서비스 기간과 비교 기간의 독립 월할",
+      "passed": true
+    },
+    {
+      "case": "CS-E03",
+      "path": "transition-0.cash.change",
+      "actual": "-8100000",
+      "expected": "-8100000",
+      "basis": "고정 계약 지급 사건의 반개구간 합계; 부호와 발생 시점 보존",
+      "passed": true
+    },
+    {
+      "case": "CS-E03",
+      "path": "transition-0.sunk.change",
+      "actual": "0",
+      "expected": "0",
+      "basis": "기준 시점 전의 이미 지급한 현금과 향후 지출을 분리",
+      "passed": true
+    },
+    {
+      "case": "CS-E03",
+      "path": "transition-0.periodCost.change",
+      "actual": "8100000",
+      "expected": "8100000",
+      "basis": "계약 서비스 기간과 비교 기간의 독립 월할",
+      "passed": true
+    },
+    {
+      "case": "CS-E03",
+      "path": "transition-0.realizedSavings",
+      "actual": false,
+      "expected": false,
+      "basis": "계획 계약 조건은 실현 절감이 아님",
+      "passed": true
+    },
+    {
+      "case": "CS-E03",
+      "path": "remaining-obligations.cash.keep",
+      "actual": "-3000000",
+      "expected": "-3000000",
+      "basis": "고정 계약 지급 사건의 반개구간 합계; 부호와 발생 시점 보존",
+      "passed": true
+    },
+    {
+      "case": "CS-E03",
+      "path": "remaining-obligations.sunk.keep",
+      "actual": "0",
+      "expected": "0",
+      "basis": "기준 시점 전의 이미 지급한 현금과 향후 지출을 분리",
+      "passed": true
+    },
+    {
+      "case": "CS-E03",
+      "path": "remaining-obligations.periodCost.keep",
+      "actual": "3000000",
+      "expected": "3000000",
+      "basis": "계약 서비스 기간과 비교 기간의 독립 월할",
+      "passed": true
+    },
+    {
+      "case": "CS-E03",
+      "path": "remaining-obligations.cash.change",
+      "actual": "-8100000",
+      "expected": "-8100000",
+      "basis": "고정 계약 지급 사건의 반개구간 합계; 부호와 발생 시점 보존",
+      "passed": true
+    },
+    {
+      "case": "CS-E03",
+      "path": "remaining-obligations.sunk.change",
+      "actual": "0",
+      "expected": "0",
+      "basis": "기준 시점 전의 이미 지급한 현금과 향후 지출을 분리",
+      "passed": true
+    },
+    {
+      "case": "CS-E03",
+      "path": "remaining-obligations.periodCost.change",
+      "actual": "8100000",
+      "expected": "8100000",
+      "basis": "계약 서비스 기간과 비교 기간의 독립 월할",
+      "passed": true
+    },
+    {
+      "case": "CS-E03",
+      "path": "remaining-obligations.realizedSavings",
+      "actual": false,
+      "expected": false,
+      "basis": "계획 계약 조건은 실현 절감이 아님",
+      "passed": true
+    },
+    {
+      "case": "CS-E04",
+      "path": "transition-0.cash.keep",
+      "actual": "-3000000",
+      "expected": "-3000000",
+      "basis": "고정 계약 지급 사건의 반개구간 합계; 부호와 발생 시점 보존",
+      "passed": true
+    },
+    {
+      "case": "CS-E04",
+      "path": "transition-0.sunk.keep",
+      "actual": "0",
+      "expected": "0",
+      "basis": "기준 시점 전의 이미 지급한 현금과 향후 지출을 분리",
+      "passed": true
+    },
+    {
+      "case": "CS-E04",
+      "path": "transition-0.periodCost.keep",
+      "actual": "3000000",
+      "expected": "3000000",
+      "basis": "계약 서비스 기간과 비교 기간의 독립 월할",
+      "passed": true
+    },
+    {
+      "case": "CS-E04",
+      "path": "transition-0.cash.change",
+      "actual": "-3000000",
+      "expected": "-3000000",
+      "basis": "고정 계약 지급 사건의 반개구간 합계; 부호와 발생 시점 보존",
+      "passed": true
+    },
+    {
+      "case": "CS-E04",
+      "path": "transition-0.sunk.change",
+      "actual": "0",
+      "expected": "0",
+      "basis": "기준 시점 전의 이미 지급한 현금과 향후 지출을 분리",
+      "passed": true
+    },
+    {
+      "case": "CS-E04",
+      "path": "transition-0.periodCost.change",
+      "actual": "3000000",
+      "expected": "3000000",
+      "basis": "계약 서비스 기간과 비교 기간의 독립 월할",
+      "passed": true
+    },
+    {
+      "case": "CS-E04",
+      "path": "transition-0.realizedSavings",
+      "actual": false,
+      "expected": false,
+      "basis": "계획 계약 조건은 실현 절감이 아님",
+      "passed": true
+    },
+    {
+      "case": "CS-E04",
+      "path": "transition-1.cash.keep",
+      "actual": "-2000000",
+      "expected": "-2000000",
+      "basis": "고정 계약 지급 사건의 반개구간 합계; 부호와 발생 시점 보존",
+      "passed": true
+    },
+    {
+      "case": "CS-E04",
+      "path": "transition-1.sunk.keep",
+      "actual": "0",
+      "expected": "0",
+      "basis": "기준 시점 전의 이미 지급한 현금과 향후 지출을 분리",
+      "passed": true
+    },
+    {
+      "case": "CS-E04",
+      "path": "transition-1.periodCost.keep",
+      "actual": "2000000",
+      "expected": "2000000",
+      "basis": "계약 서비스 기간과 비교 기간의 독립 월할",
+      "passed": true
+    },
+    {
+      "case": "CS-E04",
+      "path": "transition-1.cash.change",
+      "actual": "-2000000",
+      "expected": "-2000000",
+      "basis": "고정 계약 지급 사건의 반개구간 합계; 부호와 발생 시점 보존",
+      "passed": true
+    },
+    {
+      "case": "CS-E04",
+      "path": "transition-1.sunk.change",
+      "actual": "0",
+      "expected": "0",
+      "basis": "기준 시점 전의 이미 지급한 현금과 향후 지출을 분리",
+      "passed": true
+    },
+    {
+      "case": "CS-E04",
+      "path": "transition-1.periodCost.change",
+      "actual": "2000000",
+      "expected": "2000000",
+      "basis": "계약 서비스 기간과 비교 기간의 독립 월할",
+      "passed": true
+    },
+    {
+      "case": "CS-E04",
+      "path": "transition-1.realizedSavings",
+      "actual": false,
+      "expected": false,
+      "basis": "계획 계약 조건은 실현 절감이 아님",
+      "passed": true
+    },
+    {
+      "case": "CS-E04",
+      "path": "transition-2.cash.keep",
+      "actual": "-1000000",
+      "expected": "-1000000",
+      "basis": "고정 계약 지급 사건의 반개구간 합계; 부호와 발생 시점 보존",
+      "passed": true
+    },
+    {
+      "case": "CS-E04",
+      "path": "transition-2.sunk.keep",
+      "actual": "0",
+      "expected": "0",
+      "basis": "기준 시점 전의 이미 지급한 현금과 향후 지출을 분리",
+      "passed": true
+    },
+    {
+      "case": "CS-E04",
+      "path": "transition-2.periodCost.keep",
+      "actual": "1000000",
+      "expected": "1000000",
+      "basis": "계약 서비스 기간과 비교 기간의 독립 월할",
+      "passed": true
+    },
+    {
+      "case": "CS-E04",
+      "path": "transition-2.cash.change",
+      "actual": "-1000000",
+      "expected": "-1000000",
+      "basis": "고정 계약 지급 사건의 반개구간 합계; 부호와 발생 시점 보존",
+      "passed": true
+    },
+    {
+      "case": "CS-E04",
+      "path": "transition-2.sunk.change",
+      "actual": "0",
+      "expected": "0",
+      "basis": "기준 시점 전의 이미 지급한 현금과 향후 지출을 분리",
+      "passed": true
+    },
+    {
+      "case": "CS-E04",
+      "path": "transition-2.periodCost.change",
+      "actual": "1000000",
+      "expected": "1000000",
+      "basis": "계약 서비스 기간과 비교 기간의 독립 월할",
+      "passed": true
+    },
+    {
+      "case": "CS-E04",
+      "path": "transition-2.realizedSavings",
+      "actual": false,
+      "expected": false,
+      "basis": "계획 계약 조건은 실현 절감이 아님",
+      "passed": true
+    },
+    {
+      "case": "CS-E05",
+      "path": "transition-0.cash.keep",
+      "actual": "-3000",
+      "expected": "-3000",
+      "basis": "고정 계약 지급 사건의 반개구간 합계; 부호와 발생 시점 보존",
+      "passed": true
+    },
+    {
+      "case": "CS-E05",
+      "path": "transition-0.sunk.keep",
+      "actual": "0",
+      "expected": "0",
+      "basis": "기준 시점 전의 이미 지급한 현금과 향후 지출을 분리",
+      "passed": true
+    },
+    {
+      "case": "CS-E05",
+      "path": "transition-0.periodCost.keep",
+      "actual": "3000",
+      "expected": "3000",
+      "basis": "계약 서비스 기간과 비교 기간의 독립 월할",
+      "passed": true
+    },
+    {
+      "case": "CS-E05",
+      "path": "transition-0.cash.change",
+      "actual": "-3000",
+      "expected": "-3000",
+      "basis": "고정 계약 지급 사건의 반개구간 합계; 부호와 발생 시점 보존",
+      "passed": true
+    },
+    {
+      "case": "CS-E05",
+      "path": "transition-0.sunk.change",
+      "actual": "0",
+      "expected": "0",
+      "basis": "기준 시점 전의 이미 지급한 현금과 향후 지출을 분리",
+      "passed": true
+    },
+    {
+      "case": "CS-E05",
+      "path": "transition-0.periodCost.change",
+      "actual": "3000",
+      "expected": "3000",
+      "basis": "계약 서비스 기간과 비교 기간의 독립 월할",
+      "passed": true
+    },
+    {
+      "case": "CS-E05",
+      "path": "transition-0.realizedSavings",
+      "actual": false,
+      "expected": false,
+      "basis": "계획 계약 조건은 실현 절감이 아님",
+      "passed": true
+    },
+    {
+      "case": "CS-E06",
+      "path": "transition-0.cash.keep",
+      "actual": "-2000000",
+      "expected": "-2000000",
+      "basis": "고정 계약 지급 사건의 반개구간 합계; 부호와 발생 시점 보존",
+      "passed": true
+    },
+    {
+      "case": "CS-E06",
+      "path": "transition-0.sunk.keep",
+      "actual": "0",
+      "expected": "0",
+      "basis": "기준 시점 전의 이미 지급한 현금과 향후 지출을 분리",
+      "passed": true
+    },
+    {
+      "case": "CS-E06",
+      "path": "transition-0.cash.change",
+      "actual": "-2000000",
+      "expected": "-2000000",
+      "basis": "고정 계약 지급 사건의 반개구간 합계; 부호와 발생 시점 보존",
+      "passed": true
+    },
+    {
+      "case": "CS-E06",
+      "path": "transition-0.sunk.change",
+      "actual": "0",
+      "expected": "0",
+      "basis": "기준 시점 전의 이미 지급한 현금과 향후 지출을 분리",
+      "passed": true
+    },
+    {
+      "case": "CS-E06",
+      "path": "transition-0.realizedSavings",
+      "actual": false,
+      "expected": false,
+      "basis": "계획 계약 조건은 실현 절감이 아님",
+      "passed": true
+    },
+    {
+      "case": "CS-E06",
+      "path": "transition-1.cash.keep",
+      "actual": "-2000000",
+      "expected": "-2000000",
+      "basis": "고정 계약 지급 사건의 반개구간 합계; 부호와 발생 시점 보존",
+      "passed": true
+    },
+    {
+      "case": "CS-E06",
+      "path": "transition-1.sunk.keep",
+      "actual": "0",
+      "expected": "0",
+      "basis": "기준 시점 전의 이미 지급한 현금과 향후 지출을 분리",
+      "passed": true
+    },
+    {
+      "case": "CS-E06",
+      "path": "transition-1.cash.change",
+      "actual": "-2000000",
+      "expected": "-2000000",
+      "basis": "고정 계약 지급 사건의 반개구간 합계; 부호와 발생 시점 보존",
+      "passed": true
+    },
+    {
+      "case": "CS-E06",
+      "path": "transition-1.sunk.change",
+      "actual": "0",
+      "expected": "0",
+      "basis": "기준 시점 전의 이미 지급한 현금과 향후 지출을 분리",
+      "passed": true
+    },
+    {
+      "case": "CS-E06",
+      "path": "transition-1.realizedSavings",
+      "actual": false,
+      "expected": false,
+      "basis": "계획 계약 조건은 실현 절감이 아님",
+      "passed": true
+    },
+    {
+      "case": "CS-F01",
+      "path": "portfolio.sourceRevision",
+      "actual": "1ba4cceb-a228-4c62-856c-b6fb78f18e17",
+      "expected": "1ba4cceb-a228-4c62-856c-b6fb78f18e17",
+      "basis": "원래 조합 입력 개정과 고정 평가 연결",
+      "passed": true
+    },
+    {
+      "case": "CS-F01",
+      "path": "portfolio.cash",
+      "actual": "11000000",
+      "expected": "11000000",
+      "basis": "원시 후보 투자액×비율+같은 원천의 공유 비용; 결과값을 기대값으로 복사하지 않음",
+      "passed": true
+    },
+    {
+      "case": "CS-F01",
+      "path": "portfolio.periodCost",
+      "actual": "2000000",
+      "expected": "2000000",
+      "basis": "현금 입력을 기간 원가로 자동 승격하지 않음",
+      "passed": true
+    },
+    {
+      "case": "CS-F01",
+      "path": "portfolio.human",
+      "actual": "9000",
+      "expected": "9000",
+      "basis": "고정 후보 공수×적용 비율; 미확인 공수 유지",
+      "passed": true
+    },
+    {
+      "case": "CS-F01",
+      "path": "portfolio.missingDependencies",
+      "actual": [],
+      "expected": [],
+      "basis": "선택 집합의 의존 항목 차집합",
+      "passed": true
+    },
+    {
+      "case": "CS-F01",
+      "path": "portfolio.constraint.cash",
+      "actual": "feasible",
+      "expected": "feasible",
+      "basis": "실제 필요량과 해당 역할·현금 한도의 독립 비교",
+      "passed": true
+    },
+    {
+      "case": "CS-F01",
+      "path": "portfolio.constraint.human_minutes",
+      "actual": "feasible",
+      "expected": "feasible",
+      "basis": "실제 필요량과 해당 역할·현금 한도의 독립 비교",
+      "passed": true
+    },
+    {
+      "case": "CS-F01",
+      "path": "portfolio.status",
+      "actual": "unknown",
+      "expected": "unknown",
+      "basis": "한도·의존 위반 우선, 품질 근거는 미확인",
+      "passed": true
+    },
+    {
+      "case": "CS-F01",
+      "path": "portfolio.realizedRoi",
+      "actual": false,
+      "expected": false,
+      "basis": "조합 선택이 실현 ROI를 뜻하지 않음",
+      "passed": true
+    },
+    {
+      "case": "CS-F02",
+      "path": "portfolio.sourceRevision",
+      "actual": "61f55a66-8929-4b12-8d48-f536e43dcd3a",
+      "expected": "61f55a66-8929-4b12-8d48-f536e43dcd3a",
+      "basis": "원래 조합 입력 개정과 고정 평가 연결",
+      "passed": true
+    },
+    {
+      "case": "CS-F02",
+      "path": "portfolio.cash",
+      "actual": "11000000",
+      "expected": "11000000",
+      "basis": "원시 후보 투자액×비율+같은 원천의 공유 비용; 결과값을 기대값으로 복사하지 않음",
+      "passed": true
+    },
+    {
+      "case": "CS-F02",
+      "path": "portfolio.periodCost",
+      "actual": "2000000",
+      "expected": "2000000",
+      "basis": "현금 입력을 기간 원가로 자동 승격하지 않음",
+      "passed": true
+    },
+    {
+      "case": "CS-F02",
+      "path": "portfolio.human",
+      "actual": "9000",
+      "expected": "9000",
+      "basis": "고정 후보 공수×적용 비율; 미확인 공수 유지",
+      "passed": true
+    },
+    {
+      "case": "CS-F02",
+      "path": "portfolio.missingDependencies",
+      "actual": [],
+      "expected": [],
+      "basis": "선택 집합의 의존 항목 차집합",
+      "passed": true
+    },
+    {
+      "case": "CS-F02",
+      "path": "portfolio.constraint.cash",
+      "actual": "violated",
+      "expected": "violated",
+      "basis": "실제 필요량과 해당 역할·현금 한도의 독립 비교",
+      "passed": true
+    },
+    {
+      "case": "CS-F02",
+      "path": "portfolio.constraint.human_minutes",
+      "actual": "feasible",
+      "expected": "feasible",
+      "basis": "실제 필요량과 해당 역할·현금 한도의 독립 비교",
+      "passed": true
+    },
+    {
+      "case": "CS-F02",
+      "path": "portfolio.status",
+      "actual": "violated",
+      "expected": "violated",
+      "basis": "한도·의존 위반 우선, 품질 근거는 미확인",
+      "passed": true
+    },
+    {
+      "case": "CS-F02",
+      "path": "portfolio.realizedRoi",
+      "actual": false,
+      "expected": false,
+      "basis": "조합 선택이 실현 ROI를 뜻하지 않음",
+      "passed": true
+    },
+    {
+      "case": "CS-F03",
+      "path": "portfolio.sourceRevision",
+      "actual": "9d6996f1-4533-4fe2-9bfd-e150e4b53c16",
+      "expected": "9d6996f1-4533-4fe2-9bfd-e150e4b53c16",
+      "basis": "원래 조합 입력 개정과 고정 평가 연결",
+      "passed": true
+    },
+    {
+      "case": "CS-F03",
+      "path": "portfolio.cash",
+      "actual": "11000000",
+      "expected": "11000000",
+      "basis": "원시 후보 투자액×비율+같은 원천의 공유 비용; 결과값을 기대값으로 복사하지 않음",
+      "passed": true
+    },
+    {
+      "case": "CS-F03",
+      "path": "portfolio.periodCost",
+      "actual": "2000000",
+      "expected": "2000000",
+      "basis": "현금 입력을 기간 원가로 자동 승격하지 않음",
+      "passed": true
+    },
+    {
+      "case": "CS-F03",
+      "path": "portfolio.human",
+      "actual": "9000",
+      "expected": "9000",
+      "basis": "고정 후보 공수×적용 비율; 미확인 공수 유지",
+      "passed": true
+    },
+    {
+      "case": "CS-F03",
+      "path": "portfolio.missingDependencies",
+      "actual": [],
+      "expected": [],
+      "basis": "선택 집합의 의존 항목 차집합",
+      "passed": true
+    },
+    {
+      "case": "CS-F03",
+      "path": "portfolio.constraint.cash",
+      "actual": "feasible",
+      "expected": "feasible",
+      "basis": "실제 필요량과 해당 역할·현금 한도의 독립 비교",
+      "passed": true
+    },
+    {
+      "case": "CS-F03",
+      "path": "portfolio.constraint.human_minutes",
+      "actual": "violated",
+      "expected": "violated",
+      "basis": "실제 필요량과 해당 역할·현금 한도의 독립 비교",
+      "passed": true
+    },
+    {
+      "case": "CS-F03",
+      "path": "portfolio.status",
+      "actual": "violated",
+      "expected": "violated",
+      "basis": "한도·의존 위반 우선, 품질 근거는 미확인",
+      "passed": true
+    },
+    {
+      "case": "CS-F03",
+      "path": "portfolio.realizedRoi",
+      "actual": false,
+      "expected": false,
+      "basis": "조합 선택이 실현 ROI를 뜻하지 않음",
+      "passed": true
+    },
+    {
+      "case": "CS-F04",
+      "path": "portfolio.sourceRevision",
+      "actual": "54ee7883-ca92-46c8-a9bd-1497c8ae3b93",
+      "expected": "54ee7883-ca92-46c8-a9bd-1497c8ae3b93",
+      "basis": "원래 조합 입력 개정과 고정 평가 연결",
+      "passed": true
+    },
+    {
+      "case": "CS-F04",
+      "path": "portfolio.cash",
+      "actual": "11000000",
+      "expected": "11000000",
+      "basis": "원시 후보 투자액×비율+같은 원천의 공유 비용; 결과값을 기대값으로 복사하지 않음",
+      "passed": true
+    },
+    {
+      "case": "CS-F04",
+      "path": "portfolio.periodCost",
+      "actual": "2000000",
+      "expected": "2000000",
+      "basis": "현금 입력을 기간 원가로 자동 승격하지 않음",
+      "passed": true
+    },
+    {
+      "case": "CS-F04",
+      "path": "portfolio.human",
+      "actual": "7800",
+      "expected": "7800",
+      "basis": "고정 후보 공수×적용 비율; 미확인 공수 유지",
+      "passed": true
+    },
+    {
+      "case": "CS-F04",
+      "path": "portfolio.missingDependencies",
+      "actual": [
+        "a7026f9a-3289-479f-8d58-60a907a1d13f"
+      ],
+      "expected": [
+        "a7026f9a-3289-479f-8d58-60a907a1d13f"
+      ],
+      "basis": "선택 집합의 의존 항목 차집합",
+      "passed": true
+    },
+    {
+      "case": "CS-F04",
+      "path": "portfolio.constraint.cash",
+      "actual": "feasible",
+      "expected": "feasible",
+      "basis": "실제 필요량과 해당 역할·현금 한도의 독립 비교",
+      "passed": true
+    },
+    {
+      "case": "CS-F04",
+      "path": "portfolio.constraint.human_minutes",
+      "actual": "feasible",
+      "expected": "feasible",
+      "basis": "실제 필요량과 해당 역할·현금 한도의 독립 비교",
+      "passed": true
+    },
+    {
+      "case": "CS-F04",
+      "path": "portfolio.status",
+      "actual": "violated",
+      "expected": "violated",
+      "basis": "한도·의존 위반 우선, 품질 근거는 미확인",
+      "passed": true
+    },
+    {
+      "case": "CS-F04",
+      "path": "portfolio.realizedRoi",
+      "actual": false,
+      "expected": false,
+      "basis": "조합 선택이 실현 ROI를 뜻하지 않음",
+      "passed": true
+    },
+    {
+      "case": "CS-F05",
+      "path": "portfolio.sourceRevision",
+      "actual": "e3659693-4a42-462f-8d58-37367d589156",
+      "expected": "e3659693-4a42-462f-8d58-37367d589156",
+      "basis": "원래 조합 입력 개정과 고정 평가 연결",
+      "passed": true
+    },
+    {
+      "case": "CS-F05",
+      "path": "portfolio.cash",
+      "actual": "8000000",
+      "expected": "8000000",
+      "basis": "원시 후보 투자액×비율+같은 원천의 공유 비용; 결과값을 기대값으로 복사하지 않음",
+      "passed": true
+    },
+    {
+      "case": "CS-F05",
+      "path": "portfolio.periodCost",
+      "actual": null,
+      "expected": null,
+      "basis": "현금 입력을 기간 원가로 자동 승격하지 않음",
+      "passed": true
+    },
+    {
+      "case": "CS-F05",
+      "path": "portfolio.human",
+      "actual": "4800",
+      "expected": "4800",
+      "basis": "고정 후보 공수×적용 비율; 미확인 공수 유지",
+      "passed": true
+    },
+    {
+      "case": "CS-F05",
+      "path": "portfolio.missingDependencies",
+      "actual": [],
+      "expected": [],
+      "basis": "선택 집합의 의존 항목 차집합",
+      "passed": true
+    },
+    {
+      "case": "CS-F05",
+      "path": "portfolio.constraint.cash",
+      "actual": "feasible",
+      "expected": "feasible",
+      "basis": "실제 필요량과 해당 역할·현금 한도의 독립 비교",
+      "passed": true
+    },
+    {
+      "case": "CS-F05",
+      "path": "portfolio.constraint.human_minutes",
+      "actual": "feasible",
+      "expected": "feasible",
+      "basis": "실제 필요량과 해당 역할·현금 한도의 독립 비교",
+      "passed": true
+    },
+    {
+      "case": "CS-F05",
+      "path": "portfolio.status",
+      "actual": "unknown",
+      "expected": "unknown",
+      "basis": "한도·의존 위반 우선, 품질 근거는 미확인",
+      "passed": true
+    },
+    {
+      "case": "CS-F05",
+      "path": "portfolio.realizedRoi",
+      "actual": false,
+      "expected": false,
+      "basis": "조합 선택이 실현 ROI를 뜻하지 않음",
+      "passed": true
+    },
+    {
+      "case": "CS-F06",
+      "path": "portfolio.sourceRevision",
+      "actual": "4fee15d8-62f9-4374-8bd6-026fddf337a7",
+      "expected": "4fee15d8-62f9-4374-8bd6-026fddf337a7",
+      "basis": "원래 조합 입력 개정과 고정 평가 연결",
+      "passed": true
+    },
+    {
+      "case": "CS-F06",
+      "path": "portfolio.cash",
+      "actual": "10000000",
+      "expected": "10000000",
+      "basis": "원시 후보 투자액×비율+같은 원천의 공유 비용; 결과값을 기대값으로 복사하지 않음",
+      "passed": true
+    },
+    {
+      "case": "CS-F06",
+      "path": "portfolio.periodCost",
+      "actual": null,
+      "expected": null,
+      "basis": "현금 입력을 기간 원가로 자동 승격하지 않음",
+      "passed": true
+    },
+    {
+      "case": "CS-F06",
+      "path": "portfolio.human",
+      "actual": null,
+      "expected": null,
+      "basis": "고정 후보 공수×적용 비율; 미확인 공수 유지",
+      "passed": true
+    },
+    {
+      "case": "CS-F06",
+      "path": "portfolio.missingDependencies",
+      "actual": [],
+      "expected": [],
+      "basis": "선택 집합의 의존 항목 차집합",
+      "passed": true
+    },
+    {
+      "case": "CS-F06",
+      "path": "portfolio.constraint.cash",
+      "actual": "feasible",
+      "expected": "feasible",
+      "basis": "실제 필요량과 해당 역할·현금 한도의 독립 비교",
+      "passed": true
+    },
+    {
+      "case": "CS-F06",
+      "path": "portfolio.constraint.human_minutes",
+      "actual": "unknown",
+      "expected": "unknown",
+      "basis": "실제 필요량과 해당 역할·현금 한도의 독립 비교",
+      "passed": true
+    },
+    {
+      "case": "CS-F06",
+      "path": "portfolio.status",
+      "actual": "unknown",
+      "expected": "unknown",
+      "basis": "한도·의존 위반 우선, 품질 근거는 미확인",
+      "passed": true
+    },
+    {
+      "case": "CS-F06",
+      "path": "portfolio.realizedRoi",
+      "actual": false,
+      "expected": false,
+      "basis": "조합 선택이 실현 ROI를 뜻하지 않음",
+      "passed": true
+    },
+    {
+      "case": "CS-F06",
+      "path": "cash-flow-0.cashTotal",
+      "actual": "2000000",
+      "expected": "2000000",
+      "basis": "원래 임대 12개월×2와 신규 구매 현금 차이",
+      "passed": true
+    },
+    {
+      "case": "CS-F06",
+      "path": "cash-flow-0.npv.status",
+      "actual": "unknown",
+      "expected": "unknown",
+      "basis": "할인율 미입력은 0%가 아님",
+      "passed": true
+    },
+    {
+      "case": "CS-F06",
+      "path": "cash-flow-1.cashTotal",
+      "actual": "2000000",
+      "expected": "2000000",
+      "basis": "원래 임대 12개월×2와 신규 구매 현금 차이",
+      "passed": true
+    },
+    {
+      "case": "CS-F06",
+      "path": "cash-flow-1.npv",
+      "actual": "413223.140495867769",
+      "expected": "413223.14049586776859504132231404958677685950413223140495868",
+      "basis": "시점0·1·2 현금의 독립 현재가치 합계",
+      "passed": true
+    },
+    {
+      "case": "CS-G01",
+      "path": "comparison-0.cost.planned",
+      "actual": "1000000",
+      "expected": "1000000",
+      "basis": "고정된 계획·관측 원가 행을 독립 합산해 차이 계산",
+      "passed": true
+    },
+    {
+      "case": "CS-G01",
+      "path": "comparison-0.cost.actual",
+      "actual": "1200000",
+      "expected": "1200000",
+      "basis": "고정된 계획·관측 원가 행을 독립 합산해 차이 계산",
+      "passed": true
+    },
+    {
+      "case": "CS-G01",
+      "path": "comparison-0.cost.delta",
+      "actual": "200000",
+      "expected": "200000",
+      "basis": "고정된 계획·관측 원가 행을 독립 합산해 차이 계산",
+      "passed": true
+    },
+    {
+      "case": "CS-G01",
+      "path": "comparison-0.outcome.actual",
+      "actual": "19200",
+      "expected": "19200",
+      "basis": "같은 모집단의 공동 품질·응답 통과 건수",
+      "passed": true
+    },
+    {
+      "case": "CS-G01",
+      "path": "comparison-0.outcome.planned",
+      "actual": "19000",
+      "expected": "19000",
+      "basis": "같은 모집단의 공동 품질·응답 통과 건수",
+      "passed": true
+    },
+    {
+      "case": "CS-G01",
+      "path": "comparison-0.labor.baseline",
+      "actual": "160000",
+      "expected": "160000",
+      "basis": "원시 역할별 인분 합계와 차이; 현금 절감과 분리",
+      "passed": true
+    },
+    {
+      "case": "CS-G01",
+      "path": "comparison-0.labor.actual",
+      "actual": "140000",
+      "expected": "140000",
+      "basis": "원시 역할별 인분 합계와 차이; 현금 절감과 분리",
+      "passed": true
+    },
+    {
+      "case": "CS-G01",
+      "path": "comparison-0.labor.saved",
+      "actual": "20000",
+      "expected": "20000",
+      "basis": "원시 역할별 인분 합계와 차이; 현금 절감과 분리",
+      "passed": true
+    },
+    {
+      "case": "CS-G01",
+      "path": "comparison-0.realizedSavings",
+      "actual": false,
+      "expected": false,
+      "basis": "차이 관측이 인과 효과·실현 절감을 뜻하지 않음",
+      "passed": true
+    },
+    {
+      "case": "CS-G02",
+      "path": "comparison-0.cost.planned",
+      "actual": "1000000",
+      "expected": "1000000",
+      "basis": "고정된 계획·관측 원가 행을 독립 합산해 차이 계산",
+      "passed": true
+    },
+    {
+      "case": "CS-G02",
+      "path": "comparison-0.cost.actual",
+      "actual": "800000",
+      "expected": "800000",
+      "basis": "고정된 계획·관측 원가 행을 독립 합산해 차이 계산",
+      "passed": true
+    },
+    {
+      "case": "CS-G02",
+      "path": "comparison-0.cost.delta",
+      "actual": "-200000",
+      "expected": "-200000",
+      "basis": "고정된 계획·관측 원가 행을 독립 합산해 차이 계산",
+      "passed": true
+    },
+    {
+      "case": "CS-G02",
+      "path": "comparison-0.outcome.actual",
+      "actual": "170000",
+      "expected": "170000",
+      "basis": "같은 모집단의 공동 품질·응답 통과 건수",
+      "passed": true
+    },
+    {
+      "case": "CS-G02",
+      "path": "comparison-0.outcome.planned",
+      "actual": "190000",
+      "expected": "190000",
+      "basis": "같은 모집단의 공동 품질·응답 통과 건수",
+      "passed": true
+    },
+    {
+      "case": "CS-G02",
+      "path": "comparison-0.labor.baseline",
+      "actual": "1600000",
+      "expected": "1600000",
+      "basis": "원시 역할별 인분 합계와 차이; 현금 절감과 분리",
+      "passed": true
+    },
+    {
+      "case": "CS-G02",
+      "path": "comparison-0.labor.actual",
+      "actual": "1400000",
+      "expected": "1400000",
+      "basis": "원시 역할별 인분 합계와 차이; 현금 절감과 분리",
+      "passed": true
+    },
+    {
+      "case": "CS-G02",
+      "path": "comparison-0.labor.saved",
+      "actual": "200000",
+      "expected": "200000",
+      "basis": "원시 역할별 인분 합계와 차이; 현금 절감과 분리",
+      "passed": true
+    },
+    {
+      "case": "CS-G02",
+      "path": "comparison-0.realizedSavings",
+      "actual": false,
+      "expected": false,
+      "basis": "차이 관측이 인과 효과·실현 절감을 뜻하지 않음",
+      "passed": true
+    },
+    {
+      "case": "CS-G03",
+      "path": "comparison-0.cost.planned",
+      "actual": "1000000",
+      "expected": "1000000",
+      "basis": "고정된 계획·관측 원가 행을 독립 합산해 차이 계산",
+      "passed": true
+    },
+    {
+      "case": "CS-G03",
+      "path": "comparison-0.cost.actual",
+      "actual": "1200000",
+      "expected": "1200000",
+      "basis": "고정된 계획·관측 원가 행을 독립 합산해 차이 계산",
+      "passed": true
+    },
+    {
+      "case": "CS-G03",
+      "path": "comparison-0.cost.delta",
+      "actual": "200000",
+      "expected": "200000",
+      "basis": "고정된 계획·관측 원가 행을 독립 합산해 차이 계산",
+      "passed": true
+    },
+    {
+      "case": "CS-G03",
+      "path": "comparison-0.outcome.actual",
+      "actual": "11520",
+      "expected": "11520",
+      "basis": "같은 모집단의 공동 품질·응답 통과 건수",
+      "passed": true
+    },
+    {
+      "case": "CS-G03",
+      "path": "comparison-0.outcome.planned",
+      "actual": "11400",
+      "expected": "11400",
+      "basis": "같은 모집단의 공동 품질·응답 통과 건수",
+      "passed": true
+    },
+    {
+      "case": "CS-G03",
+      "path": "comparison-0.labor.baseline",
+      "actual": "96000",
+      "expected": "96000",
+      "basis": "원시 역할별 인분 합계와 차이; 현금 절감과 분리",
+      "passed": true
+    },
+    {
+      "case": "CS-G03",
+      "path": "comparison-0.labor.actual",
+      "actual": "84000",
+      "expected": "84000",
+      "basis": "원시 역할별 인분 합계와 차이; 현금 절감과 분리",
+      "passed": true
+    },
+    {
+      "case": "CS-G03",
+      "path": "comparison-0.labor.saved",
+      "actual": "12000",
+      "expected": "12000",
+      "basis": "원시 역할별 인분 합계와 차이; 현금 절감과 분리",
+      "passed": true
+    },
+    {
+      "case": "CS-G03",
+      "path": "comparison-0.realizedSavings",
+      "actual": false,
+      "expected": false,
+      "basis": "차이 관측이 인과 효과·실현 절감을 뜻하지 않음",
+      "passed": true
+    },
+    {
+      "case": "CS-G03",
+      "path": "comparison-1.cost.planned",
+      "actual": "1000000",
+      "expected": "1000000",
+      "basis": "고정된 계획·관측 원가 행을 독립 합산해 차이 계산",
+      "passed": true
+    },
+    {
+      "case": "CS-G03",
+      "path": "comparison-1.cost.actual",
+      "actual": "1100000",
+      "expected": "1100000",
+      "basis": "고정된 계획·관측 원가 행을 독립 합산해 차이 계산",
+      "passed": true
+    },
+    {
+      "case": "CS-G03",
+      "path": "comparison-1.cost.delta",
+      "actual": "100000",
+      "expected": "100000",
+      "basis": "고정된 계획·관측 원가 행을 독립 합산해 차이 계산",
+      "passed": true
+    },
+    {
+      "case": "CS-G03",
+      "path": "comparison-1.outcome.actual",
+      "actual": "11520",
+      "expected": "11520",
+      "basis": "같은 모집단의 공동 품질·응답 통과 건수",
+      "passed": true
+    },
+    {
+      "case": "CS-G03",
+      "path": "comparison-1.outcome.planned",
+      "actual": "11400",
+      "expected": "11400",
+      "basis": "같은 모집단의 공동 품질·응답 통과 건수",
+      "passed": true
+    },
+    {
+      "case": "CS-G03",
+      "path": "comparison-1.labor.baseline",
+      "actual": "96000",
+      "expected": "96000",
+      "basis": "원시 역할별 인분 합계와 차이; 현금 절감과 분리",
+      "passed": true
+    },
+    {
+      "case": "CS-G03",
+      "path": "comparison-1.labor.actual",
+      "actual": "84000",
+      "expected": "84000",
+      "basis": "원시 역할별 인분 합계와 차이; 현금 절감과 분리",
+      "passed": true
+    },
+    {
+      "case": "CS-G03",
+      "path": "comparison-1.labor.saved",
+      "actual": "12000",
+      "expected": "12000",
+      "basis": "원시 역할별 인분 합계와 차이; 현금 절감과 분리",
+      "passed": true
+    },
+    {
+      "case": "CS-G03",
+      "path": "comparison-1.realizedSavings",
+      "actual": false,
+      "expected": false,
+      "basis": "차이 관측이 인과 효과·실현 절감을 뜻하지 않음",
+      "passed": true
+    },
+    {
+      "case": "CS-G04",
+      "path": "comparison-0.missingOutcome",
+      "actual": "unknown",
+      "expected": "unknown",
+      "basis": "관측 없는 완료 건수는 0이 아님",
+      "passed": true
+    },
+    {
+      "case": "CS-G04",
+      "path": "comparison-0.realizedSavings",
+      "actual": false,
+      "expected": false,
+      "basis": "차이 관측이 인과 효과·실현 절감을 뜻하지 않음",
+      "passed": true
+    },
+    {
+      "case": "CS-G05",
+      "path": "comparison-0.missingOutcome",
+      "actual": "unknown",
+      "expected": "unknown",
+      "basis": "관측 없는 완료 건수는 0이 아님",
+      "passed": true
+    },
+    {
+      "case": "CS-G05",
+      "path": "comparison-0.mismatch",
+      "actual": "unknown",
+      "expected": "unknown",
+      "basis": "관측 기간 불일치로 비교를 제한",
+      "passed": true
+    },
+    {
+      "case": "CS-G05",
+      "path": "comparison-0.realizedSavings",
+      "actual": false,
+      "expected": false,
+      "basis": "차이 관측이 인과 효과·실현 절감을 뜻하지 않음",
+      "passed": true
+    },
+    {
+      "case": "CS-G06",
+      "path": "billing.actualLedger",
+      "actual": "110",
+      "expected": "110",
+      "basis": "선택 청구 표현과 정상 원가 원장의 같은 경제 사건",
+      "passed": true
+    },
+    {
+      "case": "CS-G06",
+      "path": "billing.planned",
+      "actual": "100",
+      "expected": "100",
+      "basis": "같은 경제 사건의 확정 청구 표현만 사용; 사용 추정100과 청구110을 더하지 않음",
+      "passed": true
+    },
+    {
+      "case": "CS-G06",
+      "path": "billing.actual",
+      "actual": "110",
+      "expected": "110",
+      "basis": "같은 경제 사건의 확정 청구 표현만 사용; 사용 추정100과 청구110을 더하지 않음",
+      "passed": true
+    },
+    {
+      "case": "CS-G06",
+      "path": "billing.delta",
+      "actual": "10",
+      "expected": "10",
+      "basis": "같은 경제 사건의 확정 청구 표현만 사용; 사용 추정100과 청구110을 더하지 않음",
+      "passed": true
+    },
+    {
+      "case": "CS-G06",
+      "path": "billing.realizedRoi",
+      "actual": "unknown",
+      "expected": "unknown",
+      "basis": "완료 가치 근거가 없으면 ROI 미확인",
+      "passed": true
+    },
+    {
+      "case": "CS-H01",
+      "path": "dataset-0.outcome",
+      "actual": "900",
+      "expected": "900",
+      "basis": "직접 공동 판정의 통과 건수 합계",
+      "passed": true
+    },
+    {
+      "case": "CS-H02",
+      "path": "dataset-0.outcome",
+      "actual": "840",
+      "expected": "840",
+      "basis": "직접 공동 판정의 통과 건수 합계",
+      "passed": true
+    },
+    {
+      "case": "CS-H03",
+      "path": "dataset-0.outcome",
+      "actual": "950",
+      "expected": "950",
+      "basis": "성공 시도의 결과 ID 집합을 한 번씩 집계",
+      "passed": true
+    },
+    {
+      "case": "CS-H04",
+      "path": "dataset-0.outcome",
+      "actual": "990",
+      "expected": "990",
+      "basis": "직접 공동 판정의 통과 건수 합계",
+      "passed": true
+    },
+    {
+      "case": "CS-H04",
+      "path": "dataset-1.outcome.status",
+      "actual": "unknown",
+      "expected": "unknown",
+      "basis": "공수 자료를 완료 건수로 사용하지 않음",
+      "passed": true
+    },
+    {
+      "case": "CS-H04",
+      "path": "dataset-2.outcome.status",
+      "actual": "unknown",
+      "expected": "unknown",
+      "basis": "공수 자료를 완료 건수로 사용하지 않음",
+      "passed": true
+    },
+    {
+      "case": "CS-H05",
+      "path": "dataset-0.outcome.reasonCode",
+      "actual": "SAMPLE_SCOPE_INCOMPLETE",
+      "expected": "SAMPLE_SCOPE_INCOMPLETE",
+      "basis": "표본 400개는 모집단 1,000개의 전수 공동 결과가 아님",
+      "passed": true
+    },
+    {
+      "case": "CS-H05",
+      "path": "dataset-1.outcome",
+      "actual": "570",
+      "expected": "570",
+      "basis": "직접 공동 판정의 통과 건수 합계",
+      "passed": true
+    },
+    {
+      "case": "CS-H06",
+      "path": "dataset-0.outcome",
+      "actual": "960",
+      "expected": "960",
+      "basis": "직접 공동 판정의 통과 건수 합계",
+      "passed": true
+    },
+    {
+      "case": "CS-H06",
+      "path": "dataset-1.outcome.status",
+      "actual": "unknown",
+      "expected": "unknown",
+      "basis": "공수 자료를 완료 건수로 사용하지 않음",
+      "passed": true
+    },
+    {
+      "case": "CS-H06",
+      "path": "dataset-2.outcome.status",
+      "actual": "unknown",
+      "expected": "unknown",
+      "basis": "공수 자료를 완료 건수로 사용하지 않음",
+      "passed": true
+    },
+    {
+      "case": "CS-I01",
+      "path": "plan.result.deliveredUnits",
+      "actual": "1000",
+      "expected": "1000",
+      "basis": "품질 반영 제공량·포함량·누진 구간·할인/환불·지원비 중복 제외",
+      "passed": true
+    },
+    {
+      "case": "CS-I01",
+      "path": "plan.result.effectiveCompletionUnits",
+      "actual": "1000",
+      "expected": "1000",
+      "basis": "품질 반영 제공량·포함량·누진 구간·할인/환불·지원비 중복 제외",
+      "passed": true
+    },
+    {
+      "case": "CS-I01",
+      "path": "plan.result.expectedRevenue",
+      "actual": "280000",
+      "expected": "280000",
+      "basis": "품질 반영 제공량·포함량·누진 구간·할인/환불·지원비 중복 제외",
+      "passed": true
+    },
+    {
+      "case": "CS-I01",
+      "path": "plan.result.scopeMargin",
+      "actual": "130000",
+      "expected": "130000",
+      "basis": "품질 반영 제공량·포함량·누진 구간·할인/환불·지원비 중복 제외",
+      "passed": true
+    },
+    {
+      "case": "CS-I01",
+      "path": "plan.result.unitCost",
+      "actual": "150",
+      "expected": "150",
+      "basis": "품질 반영 제공량·포함량·누진 구간·할인/환불·지원비 중복 제외",
+      "passed": true
+    },
+    {
+      "case": "CS-I01",
+      "path": "plan.result.costPerEffectiveCompletion",
+      "actual": "150",
+      "expected": "150",
+      "basis": "품질 반영 제공량·포함량·누진 구간·할인/환불·지원비 중복 제외",
+      "passed": true
+    },
+    {
+      "case": "CS-I02",
+      "path": "plan.result.deliveredUnits",
+      "actual": "1200",
+      "expected": "1200",
+      "basis": "품질 반영 제공량·포함량·누진 구간·할인/환불·지원비 중복 제외",
+      "passed": true
+    },
+    {
+      "case": "CS-I02",
+      "path": "plan.result.effectiveCompletionUnits",
+      "actual": "1200",
+      "expected": "1200",
+      "basis": "품질 반영 제공량·포함량·누진 구간·할인/환불·지원비 중복 제외",
+      "passed": true
+    },
+    {
+      "case": "CS-I02",
+      "path": "plan.result.expectedRevenue",
+      "actual": "150000",
+      "expected": "150000",
+      "basis": "품질 반영 제공량·포함량·누진 구간·할인/환불·지원비 중복 제외",
+      "passed": true
+    },
+    {
+      "case": "CS-I02",
+      "path": "plan.result.scopeMargin",
+      "actual": "0",
+      "expected": "0",
+      "basis": "품질 반영 제공량·포함량·누진 구간·할인/환불·지원비 중복 제외",
+      "passed": true
+    },
+    {
+      "case": "CS-I02",
+      "path": "plan.result.unitCost",
+      "actual": "125",
+      "expected": "125",
+      "basis": "품질 반영 제공량·포함량·누진 구간·할인/환불·지원비 중복 제외",
+      "passed": true
+    },
+    {
+      "case": "CS-I02",
+      "path": "plan.result.costPerEffectiveCompletion",
+      "actual": "125",
+      "expected": "125",
+      "basis": "품질 반영 제공량·포함량·누진 구간·할인/환불·지원비 중복 제외",
+      "passed": true
+    },
+    {
+      "case": "CS-I03",
+      "path": "plan.result.deliveredUnits",
+      "actual": "1000",
+      "expected": "1000",
+      "basis": "품질 반영 제공량·포함량·누진 구간·할인/환불·지원비 중복 제외",
+      "passed": true
+    },
+    {
+      "case": "CS-I03",
+      "path": "plan.result.effectiveCompletionUnits",
+      "actual": "1000",
+      "expected": "1000",
+      "basis": "품질 반영 제공량·포함량·누진 구간·할인/환불·지원비 중복 제외",
+      "passed": true
+    },
+    {
+      "case": "CS-I03",
+      "path": "plan.result.expectedRevenue",
+      "actual": "250000",
+      "expected": "250000",
+      "basis": "품질 반영 제공량·포함량·누진 구간·할인/환불·지원비 중복 제외",
+      "passed": true
+    },
+    {
+      "case": "CS-I03",
+      "path": "plan.result.scopeMargin",
+      "actual": "100000",
+      "expected": "100000",
+      "basis": "품질 반영 제공량·포함량·누진 구간·할인/환불·지원비 중복 제외",
+      "passed": true
+    },
+    {
+      "case": "CS-I03",
+      "path": "plan.result.unitCost",
+      "actual": "150",
+      "expected": "150",
+      "basis": "품질 반영 제공량·포함량·누진 구간·할인/환불·지원비 중복 제외",
+      "passed": true
+    },
+    {
+      "case": "CS-I03",
+      "path": "plan.result.costPerEffectiveCompletion",
+      "actual": "150",
+      "expected": "150",
+      "basis": "품질 반영 제공량·포함량·누진 구간·할인/환불·지원비 중복 제외",
+      "passed": true
+    },
+    {
+      "case": "CS-I04",
+      "path": "plan.result.deliveredUnits",
+      "actual": "1000",
+      "expected": "1000",
+      "basis": "품질 반영 제공량·포함량·누진 구간·할인/환불·지원비 중복 제외",
+      "passed": true
+    },
+    {
+      "case": "CS-I04",
+      "path": "plan.result.effectiveCompletionUnits",
+      "actual": "1000",
+      "expected": "1000",
+      "basis": "품질 반영 제공량·포함량·누진 구간·할인/환불·지원비 중복 제외",
+      "passed": true
+    },
+    {
+      "case": "CS-I04",
+      "path": "plan.result.expectedRevenue",
+      "actual": "280000",
+      "expected": "280000",
+      "basis": "품질 반영 제공량·포함량·누진 구간·할인/환불·지원비 중복 제외",
+      "passed": true
+    },
+    {
+      "case": "CS-I04",
+      "path": "plan.result.scopeMargin",
+      "actual": "-50000",
+      "expected": "-50000",
+      "basis": "품질 반영 제공량·포함량·누진 구간·할인/환불·지원비 중복 제외",
+      "passed": true
+    },
+    {
+      "case": "CS-I04",
+      "path": "plan.result.unitCost",
+      "actual": "330",
+      "expected": "330",
+      "basis": "품질 반영 제공량·포함량·누진 구간·할인/환불·지원비 중복 제외",
+      "passed": true
+    },
+    {
+      "case": "CS-I04",
+      "path": "plan.result.costPerEffectiveCompletion",
+      "actual": "330",
+      "expected": "330",
+      "basis": "품질 반영 제공량·포함량·누진 구간·할인/환불·지원비 중복 제외",
+      "passed": true
+    },
+    {
+      "case": "CS-I05",
+      "path": "plan.reasonCode",
+      "actual": "UNIT_MAPPING_UNKNOWN",
+      "expected": "UNIT_MAPPING_UNKNOWN",
+      "basis": "단위 대응과 고객 지불 의사의 근거 조건",
+      "passed": true
+    },
+    {
+      "case": "CS-I06",
+      "path": "plan.result.deliveredUnits",
+      "actual": "1000",
+      "expected": "1000",
+      "basis": "품질 반영 제공량·포함량·누진 구간·할인/환불·지원비 중복 제외",
+      "passed": true
+    },
+    {
+      "case": "CS-I06",
+      "path": "plan.result.effectiveCompletionUnits",
+      "actual": "1000",
+      "expected": "1000",
+      "basis": "품질 반영 제공량·포함량·누진 구간·할인/환불·지원비 중복 제외",
+      "passed": true
+    },
+    {
+      "case": "CS-I06",
+      "path": "plan.result.expectedRevenue",
+      "actual": "280000",
+      "expected": "280000",
+      "basis": "품질 반영 제공량·포함량·누진 구간·할인/환불·지원비 중복 제외",
+      "passed": true
+    },
+    {
+      "case": "CS-I06",
+      "path": "plan.result.scopeMargin",
+      "actual": "130000",
+      "expected": "130000",
+      "basis": "품질 반영 제공량·포함량·누진 구간·할인/환불·지원비 중복 제외",
+      "passed": true
+    },
+    {
+      "case": "CS-I06",
+      "path": "plan.result.unitCost",
+      "actual": "150",
+      "expected": "150",
+      "basis": "품질 반영 제공량·포함량·누진 구간·할인/환불·지원비 중복 제외",
+      "passed": true
+    },
+    {
+      "case": "CS-I06",
+      "path": "plan.result.costPerEffectiveCompletion",
+      "actual": "150",
+      "expected": "150",
+      "basis": "품질 반영 제공량·포함량·누진 구간·할인/환불·지원비 중복 제외",
+      "passed": true
+    },
+    {
+      "case": "CS-I06",
+      "path": "revenue-0.recognizedRevenue",
+      "actual": "250000",
+      "expected": "250000",
+      "basis": "고정 거래 행의 지정 인식 기준 금액 합계",
+      "passed": true
+    },
+    {
+      "case": "CS-I06",
+      "path": "revenue-1.recognizedRevenue",
+      "actual": "245000",
+      "expected": "245000",
+      "basis": "고정 거래 행의 지정 인식 기준 금액 합계",
+      "passed": true
+    },
+    {
+      "case": "CS-J01",
+      "path": "originalDraft.state",
+      "actual": "draft",
+      "expected": "draft",
+      "basis": "원래 초안은 미보완 상태",
+      "passed": true
+    },
+    {
+      "case": "CS-J01",
+      "path": "originalDraft.candidates",
+      "actual": 1,
+      "expected": 1,
+      "basis": "원래 대안 부재를 성공 평가로 채우지 않음",
+      "passed": true
+    },
+    {
+      "case": "CS-J02",
+      "path": "outcome.be98c081-4ec5-8872-83b2-5eb35b6e84df",
+      "actual": "unknown",
+      "expected": "unknown",
+      "basis": "검토·선택 뒤에도 실제 완료 관측은 미확인",
+      "passed": true
+    },
+    {
+      "case": "CS-J02",
+      "path": "outcome.fcb2a2ca-333f-868a-8e3b-3498b9baacf5",
+      "actual": "unknown",
+      "expected": "unknown",
+      "basis": "검토·선택 뒤에도 실제 완료 관측은 미확인",
+      "passed": true
+    },
+    {
+      "case": "CS-J02",
+      "path": "fixedCost.be98c081-4ec5-8872-83b2-5eb35b6e84df",
+      "actual": "1000000",
+      "expected": "1000000",
+      "basis": "원래 안건의 같은 인식 기준 원가 행을 독립 합산",
+      "passed": true
+    },
+    {
+      "case": "CS-J02",
+      "path": "fixedCost.fcb2a2ca-333f-868a-8e3b-3498b9baacf5",
+      "actual": "700000",
+      "expected": "700000",
+      "basis": "원래 안건의 같은 인식 기준 원가 행을 독립 합산",
+      "passed": true
+    },
+    {
+      "case": "CS-J02",
+      "path": "selection.type",
+      "actual": "select",
+      "expected": "select",
+      "basis": "기존 선택 기록과 계획·승인을 분리",
+      "passed": true
+    },
+    {
+      "case": "CS-J03",
+      "path": "fixedCost.6d96a9e3-507e-8b15-8c73-7a1d14e685ae",
+      "actual": "8500",
+      "expected": "8500",
+      "basis": "원래 안건의 같은 인식 기준 원가 행을 독립 합산",
+      "passed": true
+    },
+    {
+      "case": "CS-J03",
+      "path": "fixedCost.43118b1e-ff40-85ef-8772-4e43ad642769",
+      "actual": "7500",
+      "expected": "7500",
+      "basis": "원래 안건의 같은 인식 기준 원가 행을 독립 합산",
+      "passed": true
+    },
+    {
+      "case": "CS-J03",
+      "path": "budget.reconcile",
+      "actual": "12163.936",
+      "expected": "12163.936",
+      "basis": "한도=사용 한도+잔여액",
+      "passed": true
+    },
+    {
+      "case": "CS-J03",
+      "path": "budget.cashPaid",
+      "actual": "0",
+      "expected": "0",
+      "basis": "예산 연결은 지급이 아님",
+      "passed": true
+    },
+    {
+      "case": "CS-J04",
+      "path": "outcome.22127b94-b3ff-826a-8332-4fc2ba4e006d",
+      "actual": "unknown",
+      "expected": "unknown",
+      "basis": "검토·선택 뒤에도 실제 완료 관측은 미확인",
+      "passed": true
+    },
+    {
+      "case": "CS-J04",
+      "path": "outcome.df929650-78dd-8295-8757-0065e78d1948",
+      "actual": "unknown",
+      "expected": "unknown",
+      "basis": "검토·선택 뒤에도 실제 완료 관측은 미확인",
+      "passed": true
+    },
+    {
+      "case": "CS-J04",
+      "path": "fixedCost.22127b94-b3ff-826a-8332-4fc2ba4e006d",
+      "actual": "1000000",
+      "expected": "1000000",
+      "basis": "원래 안건의 같은 인식 기준 원가 행을 독립 합산",
+      "passed": true
+    },
+    {
+      "case": "CS-J04",
+      "path": "fixedCost.df929650-78dd-8295-8757-0065e78d1948",
+      "actual": "700000",
+      "expected": "700000",
+      "basis": "원래 안건의 같은 인식 기준 원가 행을 독립 합산",
+      "passed": true
+    },
+    {
+      "case": "CS-J04",
+      "path": "execution.state",
+      "actual": "planned",
+      "expected": "planned",
+      "basis": "선택 뒤 계획만 생성, 적용 관측은 없음",
+      "passed": true
+    },
+    {
+      "case": "CS-J04",
+      "path": "execution.observations",
+      "actual": 0,
+      "expected": 0,
+      "basis": "실제 실행·지급으로 상태를 승격하지 않음",
+      "passed": true
+    },
+    {
+      "case": "CS-J04",
+      "path": "selection.type",
+      "actual": "select",
+      "expected": "select",
+      "basis": "기존 선택 기록과 계획·승인을 분리",
+      "passed": true
+    },
+    {
+      "case": "CS-J05",
+      "path": "outcome.4b558a90-4b2a-83bb-8ef2-4f7f5d47cb97",
+      "actual": "unknown",
+      "expected": "unknown",
+      "basis": "검토·선택 뒤에도 실제 완료 관측은 미확인",
+      "passed": true
+    },
+    {
+      "case": "CS-J05",
+      "path": "outcome.265dc881-4afa-81e4-8024-b26bc510f211",
+      "actual": "unknown",
+      "expected": "unknown",
+      "basis": "검토·선택 뒤에도 실제 완료 관측은 미확인",
+      "passed": true
+    },
+    {
+      "case": "CS-J05",
+      "path": "fixedCost.4b558a90-4b2a-83bb-8ef2-4f7f5d47cb97",
+      "actual": "1000000",
+      "expected": "1000000",
+      "basis": "원래 안건의 같은 인식 기준 원가 행을 독립 합산",
+      "passed": true
+    },
+    {
+      "case": "CS-J05",
+      "path": "fixedCost.265dc881-4afa-81e4-8024-b26bc510f211",
+      "actual": "700000",
+      "expected": "700000",
+      "basis": "원래 안건의 같은 인식 기준 원가 행을 독립 합산",
+      "passed": true
+    },
+    {
+      "case": "CS-J05",
+      "path": "selection.type",
+      "actual": "select",
+      "expected": "select",
+      "basis": "기존 선택 기록과 계획·승인을 분리",
+      "passed": true
+    },
+    {
+      "case": "CS-J06",
+      "path": "restricted.status",
+      "actual": 403,
+      "expected": 403,
+      "basis": "회수한 원문은 차단하고 별도 적법 안건을 유지",
+      "passed": true
+    },
+    {
+      "case": "CS-J06",
+      "path": "outcome.7b3f8506-4ea5-8f74-805c-5a0e4a2c76a2",
+      "actual": "unknown",
+      "expected": "unknown",
+      "basis": "검토·선택 뒤에도 실제 완료 관측은 미확인",
+      "passed": true
+    },
+    {
+      "case": "CS-J06",
+      "path": "outcome.2c26d293-20bd-8268-8c12-1b54e8ec9033",
+      "actual": "unknown",
+      "expected": "unknown",
+      "basis": "검토·선택 뒤에도 실제 완료 관측은 미확인",
+      "passed": true
+    },
+    {
+      "case": "CS-J06",
+      "path": "fixedCost.7b3f8506-4ea5-8f74-805c-5a0e4a2c76a2",
+      "actual": "1000000",
+      "expected": "1000000",
+      "basis": "원래 안건의 같은 인식 기준 원가 행을 독립 합산",
+      "passed": true
+    },
+    {
+      "case": "CS-J06",
+      "path": "fixedCost.2c26d293-20bd-8268-8c12-1b54e8ec9033",
+      "actual": "750000",
+      "expected": "750000",
+      "basis": "원래 안건의 같은 인식 기준 원가 행을 독립 합산",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "caseChecks": {
+    "CS-A01": 6,
+    "CS-A02": 8,
+    "CS-A03": 6,
+    "CS-A04": 6,
+    "CS-A05": 6,
+    "CS-A06": 6,
+    "CS-B01": 15,
+    "CS-B02": 15,
+    "CS-B03": 15,
+    "CS-B04": 15,
+    "CS-B05": 30,
+    "CS-B06": 15,
+    "CS-C01": 3,
+    "CS-C02": 6,
+    "CS-C03": 4,
+    "CS-C04": 2,
+    "CS-C05": 4,
+    "CS-C06": 5,
+    "CS-D01": 4,
+    "CS-D02": 5,
+    "CS-D03": 5,
+    "CS-D04": 4,
+    "CS-D05": 8,
+    "CS-D06": 8,
+    "CS-E01": 14,
+    "CS-E02": 21,
+    "CS-E03": 14,
+    "CS-E04": 21,
+    "CS-E05": 7,
+    "CS-E06": 10,
+    "CS-F01": 9,
+    "CS-F02": 9,
+    "CS-F03": 9,
+    "CS-F04": 9,
+    "CS-F05": 9,
+    "CS-F06": 13,
+    "CS-G01": 9,
+    "CS-G02": 9,
+    "CS-G03": 18,
+    "CS-G04": 2,
+    "CS-G05": 3,
+    "CS-G06": 5,
+    "CS-H01": 1,
+    "CS-H02": 1,
+    "CS-H03": 1,
+    "CS-H04": 3,
+    "CS-H05": 2,
+    "CS-H06": 3,
+    "CS-I01": 6,
+    "CS-I02": 6,
+    "CS-I03": 6,
+    "CS-I04": 6,
+    "CS-I05": 1,
+    "CS-I06": 8,
+    "CS-J01": 2,
+    "CS-J02": 5,
+    "CS-J03": 4,
+    "CS-J04": 7,
+    "CS-J05": 5,
+    "CS-J06": 5
+  },
+  "additionalInputs": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\customer-presentation-scenarios\\verification-20261016\\numeric-inputs-e49c9bf5-3766-4a55-a7c6-b36ff125e128.json",
+  "originalPortfolioInputJournal": ".data\\enterprise-test-runs\\2a37989d-1d87-47c4-bfc6-e010a7e48832\\full-seed-journal\\portfolio.json",
+  "inputHashes": [
+    {
+      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\customer-presentation-scenarios\\verification-20261016\\readbacks-8c6c2c1c-9fca-4d32-b6a8-82402d22c385\\CS-A01.json",
+      "sha256": "a9f2a5370d1dd164d9cba8d108dbc90c89dbcb3a060cdb8d822d1949c8377d0d"
+    },
+    {
+      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\customer-presentation-scenarios\\verification-20261016\\readbacks-8c6c2c1c-9fca-4d32-b6a8-82402d22c385\\CS-A02.json",
+      "sha256": "31e096ccc200b7bf052589cee3fa2d24f9f29df41d765d3f3ec9ec8c6fca3da9"
+    },
+    {
+      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\customer-presentation-scenarios\\verification-20261016\\readbacks-8c6c2c1c-9fca-4d32-b6a8-82402d22c385\\CS-A03.json",
+      "sha256": "288d29947a3e8bb4f018efe10ebb83d38954d02be5c6302c94668612552b1f7a"
+    },
+    {
+      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\customer-presentation-scenarios\\verification-20261016\\readbacks-8c6c2c1c-9fca-4d32-b6a8-82402d22c385\\CS-A04.json",
+      "sha256": "c3aa26d5bce5fa399a687975357359c777bee700e057ca02cb767a23be276057"
+    },
+    {
+      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\customer-presentation-scenarios\\verification-20261016\\readbacks-8c6c2c1c-9fca-4d32-b6a8-82402d22c385\\CS-A05.json",
+      "sha256": "721f10057edcd186f17cdd18e2e1c7157c72efa86dcd8193bd86bcb0451d0296"
+    },
+    {
+      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\customer-presentation-scenarios\\verification-20261016\\readbacks-8c6c2c1c-9fca-4d32-b6a8-82402d22c385\\CS-A06.json",
+      "sha256": "507025ee71b3b9f4f4edea90d6eea63a43d6194f01bdd3a8bf85dd01fb86ff3f"
+    },
+    {
+      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\customer-presentation-scenarios\\verification-20261016\\readbacks-8c6c2c1c-9fca-4d32-b6a8-82402d22c385\\CS-B01.json",
+      "sha256": "ecc9a64d6e3915657eb5a3fae712edf8c75278ec355b37137064d2603ef3eff6"
+    },
+    {
+      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\customer-presentation-scenarios\\verification-20261016\\readbacks-8c6c2c1c-9fca-4d32-b6a8-82402d22c385\\CS-B02.json",
+      "sha256": "addfbb3e45f10a90f57c4d275bcd9c22938f350bdc82032856762dc9bfe903fe"
+    },
+    {
+      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\customer-presentation-scenarios\\verification-20261016\\readbacks-8c6c2c1c-9fca-4d32-b6a8-82402d22c385\\CS-B03.json",
+      "sha256": "e116f8b3c9a6b0857fc2f524f57cc9415e1b28952b0d939ac31bddaa922fce40"
+    },
+    {
+      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\customer-presentation-scenarios\\verification-20261016\\readbacks-8c6c2c1c-9fca-4d32-b6a8-82402d22c385\\CS-B04.json",
+      "sha256": "fead21d8f84c7b0e6dc8293eaa4a86083853a2c2b675127d5a5fd3e6be01b25b"
+    },
+    {
+      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\customer-presentation-scenarios\\verification-20261016\\readbacks-8c6c2c1c-9fca-4d32-b6a8-82402d22c385\\CS-B05.json",
+      "sha256": "9c8e26ea4c75bdaea9c1dc065cf972ed57a4828a73612411b701af81c2a71f94"
+    },
+    {
+      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\customer-presentation-scenarios\\verification-20261016\\readbacks-8c6c2c1c-9fca-4d32-b6a8-82402d22c385\\CS-B06.json",
+      "sha256": "3fb8ccebc8c11223f668abd90b96483b2ccb4b66584bd26cc5c97b310e743cfa"
+    },
+    {
+      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\customer-presentation-scenarios\\verification-20261016\\readbacks-8c6c2c1c-9fca-4d32-b6a8-82402d22c385\\CS-C01.json",
+      "sha256": "21b57e4ad02d028448f0b9be19fccbbe2bad7fc77203d27dd99640ac3f6ad6b0"
+    },
+    {
+      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\customer-presentation-scenarios\\verification-20261016\\readbacks-8c6c2c1c-9fca-4d32-b6a8-82402d22c385\\CS-C02.json",
+      "sha256": "353ab68ceacf71f1553296643a0a744009352551a473ede208137b64927dcb15"
+    },
+    {
+      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\customer-presentation-scenarios\\verification-20261016\\readbacks-8c6c2c1c-9fca-4d32-b6a8-82402d22c385\\CS-C03.json",
+      "sha256": "7bc6cab869f2eb26a7425b9680d7a804ef13eb6ec11a190581fcd4032af7b562"
+    },
+    {
+      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\customer-presentation-scenarios\\verification-20261016\\readbacks-8c6c2c1c-9fca-4d32-b6a8-82402d22c385\\CS-C04.json",
+      "sha256": "8f4e7fca7c59a3400e163d4a1be78b2603188f57a6d0d14421679616aa23c637"
+    },
+    {
+      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\customer-presentation-scenarios\\verification-20261016\\readbacks-8c6c2c1c-9fca-4d32-b6a8-82402d22c385\\CS-C05.json",
+      "sha256": "17ff2908623f7153105b022372e8a39a19e2de78f5221bee9314f7ab4bfdf2fd"
+    },
+    {
+      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\customer-presentation-scenarios\\verification-20261016\\readbacks-8c6c2c1c-9fca-4d32-b6a8-82402d22c385\\CS-C06.json",
+      "sha256": "74e6fc99de575a6c66470178e191ceea406463ff003736cd19b242d9dc45bf3e"
+    },
+    {
+      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\customer-presentation-scenarios\\verification-20261016\\readbacks-8c6c2c1c-9fca-4d32-b6a8-82402d22c385\\CS-D01.json",
+      "sha256": "60639e9a85b3919bff753d7c1e4eeb4025dad15ab54bf2fcb175cf64d1cb7eeb"
+    },
+    {
+      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\customer-presentation-scenarios\\verification-20261016\\readbacks-8c6c2c1c-9fca-4d32-b6a8-82402d22c385\\CS-D02.json",
+      "sha256": "22d6a30241bb99cd7a9d3262080a4cfd95755fa2796b9d8f4856f7c69b59d655"
+    },
+    {
+      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\customer-presentation-scenarios\\verification-20261016\\readbacks-8c6c2c1c-9fca-4d32-b6a8-82402d22c385\\CS-D03.json",
+      "sha256": "de803c926310f531029f7100b7143c76b2228031da1b067b3cfb0b5072e3821e"
+    },
+    {
+      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\customer-presentation-scenarios\\verification-20261016\\readbacks-8c6c2c1c-9fca-4d32-b6a8-82402d22c385\\CS-D04.json",
+      "sha256": "973a1a6315adb59e1e82b109913a67590ff6545b340c4513bb337814a8a45813"
+    },
+    {
+      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\customer-presentation-scenarios\\verification-20261016\\readbacks-8c6c2c1c-9fca-4d32-b6a8-82402d22c385\\CS-D05.json",
+      "sha256": "6a0f91271463f2caf7974cc3a2346f2da54aaf88e9bccca1c30e681f60ffab71"
+    },
+    {
+      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\customer-presentation-scenarios\\verification-20261016\\readbacks-8c6c2c1c-9fca-4d32-b6a8-82402d22c385\\CS-D06.json",
+      "sha256": "35fac19568cb7050633bd99201e27344acb0bcb619e18424b3b81b815d7c9904"
+    },
+    {
+      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\customer-presentation-scenarios\\verification-20261016\\readbacks-8c6c2c1c-9fca-4d32-b6a8-82402d22c385\\CS-E01.json",
+      "sha256": "67fcab908d0b2dd2ccb1c0511fad5a003d4975460687247848ea906fc108f5a3"
+    },
+    {
+      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\customer-presentation-scenarios\\verification-20261016\\readbacks-8c6c2c1c-9fca-4d32-b6a8-82402d22c385\\CS-E02.json",
+      "sha256": "e96028dfae2abccf390844166cea6e59ebe1e8858c753ec0d01d7efa7828fc78"
+    },
+    {
+      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\customer-presentation-scenarios\\verification-20261016\\readbacks-8c6c2c1c-9fca-4d32-b6a8-82402d22c385\\CS-E03.json",
+      "sha256": "373988fe919dbf7b65ba5c1b62d06747fff7e82ef15bf640c30e060cba847d5f"
+    },
+    {
+      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\customer-presentation-scenarios\\verification-20261016\\readbacks-8c6c2c1c-9fca-4d32-b6a8-82402d22c385\\CS-E04.json",
+      "sha256": "484f5f62451b53dd4d3f2fc99f27721b6179c518e998d6c398ecbbba4f6542fd"
+    },
+    {
+      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\customer-presentation-scenarios\\verification-20261016\\readbacks-8c6c2c1c-9fca-4d32-b6a8-82402d22c385\\CS-E05.json",
+      "sha256": "570b0568ba5e5c3001d64b57dd1ea37994ac0dddb939792e0ae2c7b8d4a1a9b5"
+    },
+    {
+      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\customer-presentation-scenarios\\verification-20261016\\readbacks-8c6c2c1c-9fca-4d32-b6a8-82402d22c385\\CS-E06.json",
+      "sha256": "2d5b20d29f5edd2153b45d154173331190b965420a07e7954156a5e524af7f25"
+    },
+    {
+      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\customer-presentation-scenarios\\verification-20261016\\readbacks-8c6c2c1c-9fca-4d32-b6a8-82402d22c385\\CS-F01.json",
+      "sha256": "ee180290f5d930beb9729430e1fa33cb254bfcc113c4241eca70e75dda7bce2b"
+    },
+    {
+      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\customer-presentation-scenarios\\verification-20261016\\readbacks-8c6c2c1c-9fca-4d32-b6a8-82402d22c385\\CS-F02.json",
+      "sha256": "6d748f08d948f8696b1373ccbeed0353888d5d211ce18b2d86012242b7c65d74"
+    },
+    {
+      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\customer-presentation-scenarios\\verification-20261016\\readbacks-8c6c2c1c-9fca-4d32-b6a8-82402d22c385\\CS-F03.json",
+      "sha256": "6b5769de0b61959f00490393319df6b5aca07fdd07f441804766246561d077ad"
+    },
+    {
+      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\customer-presentation-scenarios\\verification-20261016\\readbacks-8c6c2c1c-9fca-4d32-b6a8-82402d22c385\\CS-F04.json",
+      "sha256": "f1c1fa2fc614f8f9fa9e518fba1f33ef23c3b0820d757572dfd2b05f2b6b2be3"
+    },
+    {
+      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\customer-presentation-scenarios\\verification-20261016\\readbacks-8c6c2c1c-9fca-4d32-b6a8-82402d22c385\\CS-F05.json",
+      "sha256": "462fd4b13af13d8ce50b50e0c8153cc923520b8f13060653fb2a7cd36e287171"
+    },
+    {
+      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\customer-presentation-scenarios\\verification-20261016\\readbacks-8c6c2c1c-9fca-4d32-b6a8-82402d22c385\\CS-F06.json",
+      "sha256": "ed3fc717bdacfccbd355dcf80e6145095d63248b6b4ee8e96e988bac6694e00c"
+    },
+    {
+      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\customer-presentation-scenarios\\verification-20261016\\readbacks-8c6c2c1c-9fca-4d32-b6a8-82402d22c385\\CS-G01.json",
+      "sha256": "5808732b511817a4088ce6dc812e70a0ae90e7288502f6ea8050bb06e09ffb27"
+    },
+    {
+      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\customer-presentation-scenarios\\verification-20261016\\readbacks-8c6c2c1c-9fca-4d32-b6a8-82402d22c385\\CS-G02.json",
+      "sha256": "2b0a7f4334bbafab16d045b34546b2a60446c9f34c2c63edb08cf01e277c87fc"
+    },
+    {
+      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\customer-presentation-scenarios\\verification-20261016\\readbacks-8c6c2c1c-9fca-4d32-b6a8-82402d22c385\\CS-G03.json",
+      "sha256": "032a9bc722fd70dc5ba0bb90fb0f912dc6d35b6eb9f289951a5a49634ab7125d"
+    },
+    {
+      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\customer-presentation-scenarios\\verification-20261016\\readbacks-8c6c2c1c-9fca-4d32-b6a8-82402d22c385\\CS-G04.json",
+      "sha256": "a0ad794282301809f9bf362511862fd381d2433a5462d2583fe55735a519c7b7"
+    },
+    {
+      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\customer-presentation-scenarios\\verification-20261016\\readbacks-8c6c2c1c-9fca-4d32-b6a8-82402d22c385\\CS-G05.json",
+      "sha256": "2e51570b9ecb942bbc2dd7e6dce75ab12d59ee4505d0a93d63d9d586bb923ce1"
+    },
+    {
+      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\customer-presentation-scenarios\\verification-20261016\\readbacks-8c6c2c1c-9fca-4d32-b6a8-82402d22c385\\CS-G06.json",
+      "sha256": "95420d224012e4b2a746abf1581bbfbd102475b66395c30c83c8af9be5557ade"
+    },
+    {
+      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\customer-presentation-scenarios\\verification-20261016\\readbacks-8c6c2c1c-9fca-4d32-b6a8-82402d22c385\\CS-H01.json",
+      "sha256": "47ae92e543f3498db8702d337964ccb1547ef046ed2ed39a665c163097982092"
+    },
+    {
+      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\customer-presentation-scenarios\\verification-20261016\\readbacks-8c6c2c1c-9fca-4d32-b6a8-82402d22c385\\CS-H02.json",
+      "sha256": "c0739476c9d33f38aa33d1056a969bb35b7b81411e7fa482aa4ba3b9f9514e51"
+    },
+    {
+      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\customer-presentation-scenarios\\verification-20261016\\readbacks-8c6c2c1c-9fca-4d32-b6a8-82402d22c385\\CS-H03.json",
+      "sha256": "44858ad4ac071e2d8bc198d4c2e81f7052c055420af078d846b959ba9326df92"
+    },
+    {
+      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\customer-presentation-scenarios\\verification-20261016\\readbacks-8c6c2c1c-9fca-4d32-b6a8-82402d22c385\\CS-H04.json",
+      "sha256": "c2a514bbb2ac0d60a2144412d275510eaf0f35eb1ebc8bedafbf8159c2c20b22"
+    },
+    {
+      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\customer-presentation-scenarios\\verification-20261016\\readbacks-8c6c2c1c-9fca-4d32-b6a8-82402d22c385\\CS-H05.json",
+      "sha256": "766106414762da12e3e2a8745a90ebb6eb0c5c5a498af8151fff768d59a79c11"
+    },
+    {
+      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\customer-presentation-scenarios\\verification-20261016\\readbacks-8c6c2c1c-9fca-4d32-b6a8-82402d22c385\\CS-H06.json",
+      "sha256": "c47fe44f0950cb3907c91983f2c573f6f98bcae4a521f98d4abeec7599724a71"
+    },
+    {
+      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\customer-presentation-scenarios\\verification-20261016\\readbacks-8c6c2c1c-9fca-4d32-b6a8-82402d22c385\\CS-I01.json",
+      "sha256": "145c9008e2537a7290139243930c7e541d1c60504642ca4bcdcd208b6607f085"
+    },
+    {
+      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\customer-presentation-scenarios\\verification-20261016\\readbacks-8c6c2c1c-9fca-4d32-b6a8-82402d22c385\\CS-I02.json",
+      "sha256": "def9b41eabab65a519ccce360d8c53ee1194ca66c5b1f53725d1c73b45228511"
+    },
+    {
+      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\customer-presentation-scenarios\\verification-20261016\\readbacks-8c6c2c1c-9fca-4d32-b6a8-82402d22c385\\CS-I03.json",
+      "sha256": "60d37840352def71309d2832f38cd766745f0e21f58f017fbc1a93fc70e12a85"
+    },
+    {
+      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\customer-presentation-scenarios\\verification-20261016\\readbacks-8c6c2c1c-9fca-4d32-b6a8-82402d22c385\\CS-I04.json",
+      "sha256": "084a1b105c88b8f38c4889fad5c5db330c07a3d3b0313dc871a02497ae7aee71"
+    },
+    {
+      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\customer-presentation-scenarios\\verification-20261016\\readbacks-8c6c2c1c-9fca-4d32-b6a8-82402d22c385\\CS-I05.json",
+      "sha256": "2ebdcb01f0da23474041203f8d977e5708fe9b1a2b41035a7064cd17722289a8"
+    },
+    {
+      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\customer-presentation-scenarios\\verification-20261016\\readbacks-8c6c2c1c-9fca-4d32-b6a8-82402d22c385\\CS-I06.json",
+      "sha256": "e315f1c85a2b4fe15b41c482abfe9de2435693749d86460a55449f434d566e17"
+    },
+    {
+      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\customer-presentation-scenarios\\verification-20261016\\readbacks-8c6c2c1c-9fca-4d32-b6a8-82402d22c385\\CS-J01.json",
+      "sha256": "ceee3ad00f2fb1ac0dc48ace6994afd6016b52bc3d62001302b664389ca16d7f"
+    },
+    {
+      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\customer-presentation-scenarios\\verification-20261016\\readbacks-8c6c2c1c-9fca-4d32-b6a8-82402d22c385\\CS-J02.json",
+      "sha256": "166cdae4b00abdfe632ec0c683b42ee1fcb9043c542f152170a3d8be902af169"
+    },
+    {
+      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\customer-presentation-scenarios\\verification-20261016\\readbacks-8c6c2c1c-9fca-4d32-b6a8-82402d22c385\\CS-J03.json",
+      "sha256": "3a42d62780c8a2e53d186da2e6a325186f55208bebf685389e0639f2aaf24775"
+    },
+    {
+      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\customer-presentation-scenarios\\verification-20261016\\readbacks-8c6c2c1c-9fca-4d32-b6a8-82402d22c385\\CS-J04.json",
+      "sha256": "543ba2dc5fd4522ebcea7be2eeab57eff24df5838e708beb4f464a2174961134"
+    },
+    {
+      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\customer-presentation-scenarios\\verification-20261016\\readbacks-8c6c2c1c-9fca-4d32-b6a8-82402d22c385\\CS-J05.json",
+      "sha256": "1baefd44dddce1db61ae0dc6c14f2aec02b346ed97d453139329bb63467c9bce"
+    },
+    {
+      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\customer-presentation-scenarios\\verification-20261016\\readbacks-8c6c2c1c-9fca-4d32-b6a8-82402d22c385\\CS-J06.json",
+      "sha256": "208ce3f8c112f51afc9114c02a218ff77596d7acff70eb955a7481a9ebf4f3a6"
+    },
+    {
+      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\customer-presentation-scenarios\\verification-20261016\\numeric-inputs-e49c9bf5-3766-4a55-a7c6-b36ff125e128.json",
+      "sha256": "6e8fb5211464d7041420c7d63f85f927cc4c21f141813726bb19629533f31c89"
+    },
+    {
+      "path": ".data\\enterprise-test-runs\\2a37989d-1d87-47c4-bfc6-e010a7e48832\\full-seed-journal\\portfolio.json",
+      "sha256": "389c0dcc8345a38e4066ed8cd8707e0e0dd4d9c053124d76847466bd0af48c03"
+    },
+    {
+      "path": "src\\infrastructure\\enterprise\\presentation-portfolio-seed.ts",
+      "sha256": "4e7b7199bc80775296ca7f28807f3a4a5994794145fa39100997f83cb8c48dd5"
+    },
+    {
+      "path": "src\\infrastructure\\reference-data\\public-economic\\claude-api-2026-10-16.json",
+      "sha256": "8e3a777f6e141d200f7b65d90a07371aac54a11432a3b2d9dafb3e76a00727b8"
+    },
+    {
+      "path": "src\\infrastructure\\reference-data\\public-economic\\aws-ec2-tokyo-gpu-2026-10-11.json",
+      "sha256": "e1d020dc8cca302a8b48e624921a44a19d0965f0d69f16a1a5ccc9e8ca464dde"
+    },
+    {
+      "path": "src\\infrastructure\\reference-data\\benchmarks\\2026-09-29-inferencex.json",
+      "sha256": "32af8c845dbe74675024a1a38aa240bdc41a0b610f73919b06d0a194ec49d492"
+    }
+  ],
+  "whole60NumericVerified": true,
+  "whole84Verified": false,
+  "note": "산술·미확인·비교 제한을 검산합니다. 화면 조작·CSV·성능·전체 회귀와 84개 기준의 완료는 별도입니다."
+}

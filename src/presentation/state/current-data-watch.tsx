@@ -21,6 +21,8 @@ const ID_FIELDS = [
   'benchmarkSnapshotId',
   'gpuPriceCatalogId',
   'modelPerformanceSnapshotId',
+  'exchangeRateRevisionId',
+  'referenceDataSnapshotId',
 ] as const
 
 function sameIds(left: CurrentDataBundleDto, right: CurrentDataBundleDto): boolean {

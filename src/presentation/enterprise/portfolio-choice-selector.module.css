@@ -1,0 +1,28 @@
+.selector {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.selector label,
+.selector select,
+.selector p,
+.references,
+.references dd {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.selector select {
+  width: 100%;
+}
+.references dl {
+  display: grid;
+  gap: 8px;
+}
+.references dt {
+  font-weight: 600;
+}
+.references dd {
+  margin: 0 0 8px;
+  font-variant-numeric: tabular-nums;
+}

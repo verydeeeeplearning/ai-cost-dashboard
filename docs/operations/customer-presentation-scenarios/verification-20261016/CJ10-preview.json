@@ -1,0 +1,228 @@
+{
+  "status": 200,
+  "preview": {
+    "caseRevisionId": "979bee21-cf43-85af-8838-396032c5cdc3",
+    "previewFingerprint": "d6684c59eca7001a27dda46bffe0b8c45a4123b4b3f873e42f9d30e44babc07c",
+    "document": {
+      "format": "ai-cost-dashboard/decision-evaluation",
+      "version": 1,
+      "engineVersion": "enterprise-decision-1.0.0",
+      "fingerprint": "d6684c59eca7001a27dda46bffe0b8c45a4123b4b3f873e42f9d30e44babc07c",
+      "inputManifestHash": "fe32882deb83faeb2ce584633233594ba892f3f8a2345164c53cc012dfff6bc6",
+      "resultHash": "695def91d2f77530cb2e7efe6cb2a07e94f2ffb824bfe9cd5baa21355ffeadc9",
+      "result": {
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "dataMode": "demo",
+        "syntheticDependency": true,
+        "inputManifest": {
+          "engineVersion": "enterprise-decision-1.0.0",
+          "caseRevisionId": "979bee21-cf43-85af-8838-396032c5cdc3",
+          "casePayloadHash": "a9e913d737f3f0eb1bf268b6edf7eb2147bb6c855b14849a63c407cb23adcdab",
+          "baselineAlternativeRevisionId": "7f13eb62-e830-8e45-8597-b072b146c90d",
+          "alternativeRevisions": [
+            {
+              "id": "7f13eb62-e830-8e45-8597-b072b146c90d",
+              "payloadHash": "8468b9994ca453b652d4f97ba0c27eb933fcb7a9e88a89ecbc7499b76b011d86",
+              "components": [
+                {
+                  "id": "6d9765ee-0af7-87ec-8fcf-4290ecdce4bc",
+                  "target": {
+                    "organizationId": "00000000-0000-4000-8000-000000000201",
+                    "dataMode": "demo",
+                    "type": "service",
+                    "serviceId": "74a0e68d-e48b-415e-a0b0-078db2bb1d25",
+                    "serviceRevisionId": "09cc83cc-8eeb-444d-8de6-64fa3a08fb72"
+                  },
+                  "execution": null,
+                  "economicEventIds": [
+                    "650aaca7-ae3a-8b82-8be3-86dce9d3084f"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "a23a12ed-53a7-82bd-8491-bae4c2455e33",
+              "payloadHash": "e4caeae70f529843324d5faeb1afe78cce82b607acbcf0b33158fe68514cfc8a",
+              "components": [
+                {
+                  "id": "1b6673b7-4d59-8152-8d6c-619456966775",
+                  "target": {
+                    "organizationId": "00000000-0000-4000-8000-000000000201",
+                    "dataMode": "demo",
+                    "type": "service",
+                    "serviceId": "74a0e68d-e48b-415e-a0b0-078db2bb1d25",
+                    "serviceRevisionId": "09cc83cc-8eeb-444d-8de6-64fa3a08fb72"
+                  },
+                  "execution": null,
+                  "economicEventIds": [
+                    "8d752dc3-4b39-8b83-8b03-f452cbad28a9"
+                  ]
+                }
+              ]
+            }
+          ],
+          "outcomeDefinitionRevisionId": null,
+          "requirementRevisionId": null,
+          "costBoundaryRevisionId": null,
+          "reviewPolicyRevisionId": null
+        },
+        "alternativeResults": [
+          {
+            "alternativeRevisionId": "7f13eb62-e830-8e45-8597-b072b146c90d",
+            "costs": {
+              "cash": {
+                "status": "unknown",
+                "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                "missingFields": [
+                  "cash"
+                ]
+              },
+              "period_cost": {
+                "status": "calculated",
+                "value": {
+                  "amount": "1000000",
+                  "currency": "KRW"
+                }
+              },
+              "commitment": {
+                "status": "unknown",
+                "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                "missingFields": [
+                  "commitment"
+                ]
+              },
+              "incremental": {
+                "status": "unknown",
+                "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                "missingFields": [
+                  "incremental"
+                ]
+              },
+              "avoidable": {
+                "status": "unknown",
+                "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                "missingFields": [
+                  "avoidable"
+                ]
+              }
+            },
+            "totalCost": {
+              "status": "calculated",
+              "value": {
+                "amount": "1000000",
+                "currency": "KRW"
+              }
+            },
+            "totalCostScope": "direct_only",
+            "humanMinutes": "8000",
+            "knownPartialHumanMinutes": "8000",
+            "unitCost": {
+              "status": "unknown",
+              "reasonCode": "OUTCOME_COST_UNCONFIRMED",
+              "missingFields": [
+                "outcome",
+                "costBoundary"
+              ]
+            },
+            "comparability": {
+              "status": "unknown",
+              "differences": [
+                "COMPARISON_SCOPE_UNCONFIRMED"
+              ]
+            },
+            "completeness": {
+              "status": "partial",
+              "missingFields": [
+                "outcome"
+              ]
+            },
+            "constraintResults": [],
+            "claimEligibility": {
+              "directCostComparison": false,
+              "fullTca": false,
+              "realizedRoi": false
+            }
+          },
+          {
+            "alternativeRevisionId": "a23a12ed-53a7-82bd-8491-bae4c2455e33",
+            "costs": {
+              "cash": {
+                "status": "unknown",
+                "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                "missingFields": [
+                  "cash"
+                ]
+              },
+              "period_cost": {
+                "status": "calculated",
+                "value": {
+                  "amount": "700000",
+                  "currency": "KRW"
+                }
+              },
+              "commitment": {
+                "status": "unknown",
+                "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                "missingFields": [
+                  "commitment"
+                ]
+              },
+              "incremental": {
+                "status": "unknown",
+                "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                "missingFields": [
+                  "incremental"
+                ]
+              },
+              "avoidable": {
+                "status": "unknown",
+                "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                "missingFields": [
+                  "avoidable"
+                ]
+              }
+            },
+            "totalCost": {
+              "status": "calculated",
+              "value": {
+                "amount": "700000",
+                "currency": "KRW"
+              }
+            },
+            "totalCostScope": "direct_only",
+            "humanMinutes": "6000",
+            "knownPartialHumanMinutes": "6000",
+            "unitCost": {
+              "status": "unknown",
+              "reasonCode": "OUTCOME_COST_UNCONFIRMED",
+              "missingFields": [
+                "outcome",
+                "costBoundary"
+              ]
+            },
+            "comparability": {
+              "status": "unknown",
+              "differences": [
+                "COMPARISON_SCOPE_UNCONFIRMED"
+              ]
+            },
+            "completeness": {
+              "status": "partial",
+              "missingFields": [
+                "outcome"
+              ]
+            },
+            "constraintResults": [],
+            "claimEligibility": {
+              "directCostComparison": false,
+              "fullTca": false,
+              "realizedRoi": false
+            }
+          }
+        ],
+        "completeness": "partial"
+      }
+    }
+  },
+  "text": "한빛서비스\nAI 도입·운영 검토\n\n업무별 분석\n\nCS-J01 · 자료를 준비 중인 초안\n\n영업 · 영업 제안서 작성\n\n원래 사례 CSV\n인쇄\n전체 사례\n대안 비교·검토 기록\n업무 조건 변경\n같은 유형의 다음 사례\n\n필수 가정 일부 누락; 초안 저장; 담당자 미배정\n\n초안의 비교 입력\n검토 입력의 범위\n같은 업무와 기간의 직접비·공수 계획을 저장합니다. 품질과 완료 건수는 근거가 없으면 미확인으로 남습니다. 이전 초안은 보존됩니다.\n기준 계획 직접비\n변경 계획 직접비\n기준 계획 공수(분)\n변경 계획 공수(분)\n계획 품질 비율(미확인 가능)\n비교 입력을 새 개정으로 저장현재 초안 조회와 입력 변경이 필요합니다.저장한 입력으로 비교이 비교 평가 고정입력 변경 취소취소할 변경이 없습니다.\n대안\t비용 범위\t평가 금액\t제약 판정\n현재 운영 유지\t직접비\t\n₩100만\n\t제약 조건 없음\n업무 지원 적용\t직접비\t\n₩70만\n\t제약 조건 없음\n\n제약 판정은 이 평가의 고정 입력에 대한 결과입니다. 실제 성과나 승인으로 해석하지 않습니다.\n\n미리보기 식별 근거\n원래 사례의 고정 결과"
+}

@@ -1,0 +1,1149 @@
+{
+  "runId": "ca892a8c-a8fc-4de1-8dbc-17188f29a9c4",
+  "pid": 1004,
+  "origin": "http://localhost:3201",
+  "bootstrap": {
+    "runId": "ca892a8c-a8fc-4de1-8dbc-17188f29a9c4",
+    "pid": 1004,
+    "origin": "http://localhost:3201",
+    "requestAt": "2026-10-13T17:30:32.041Z",
+    "scope": {
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "dataMode": "demo"
+    },
+    "syntheticAuth": true,
+    "customerIntegration": false,
+    "publicReference": {
+      "snapshotId": "epoch-2026-09-30",
+      "snapshotHash": "03cb438aec70e172ad284a168494e9d39b39a75fc05b2113b2a7832b580cdf87",
+      "originalCatalogHash": "85b5bf681f1c36840aad58fbefc5384bc8a13f7ebaeb174071c5163841675741",
+      "priceRevisionIds": [
+        "9a681077-0501-4392-9d94-1bd79ebd1476",
+        "a3279d53-151d-43ea-873d-0779db832ea9"
+      ],
+      "priceStatus": "unavailable",
+      "reasonCode": "PRICE_EFFECTIVE_DATE_UNKNOWN",
+      "compilerDetail": "신규 공급 대안의 같은 조건 입력·출력 가격 개정을 확인해야 한다.",
+      "publishedReleaseId": null
+    },
+    "syntheticEdge": {
+      "kind": "synthetic-fixed-evaluation-clones",
+      "customerIntegration": false,
+      "portfolioCandidates": [
+        {
+          "caseId": "ea967a02-c94a-83b0-8dd0-336cb3ede945",
+          "evaluationRunId": "d4e214e5-c203-4b39-b9c1-9ce12c84f9fa",
+          "fingerprint": "741682b080eb6956bc5d276402471932d191505907d701b69644307cd9a115ad"
+        },
+        {
+          "caseId": "eea697b8-a854-884c-801b-3cf3b01f272e",
+          "evaluationRunId": "b276a19f-aa09-8ef6-8669-fa83b9e3454f",
+          "fingerprint": "acefa2a0abbc0a237e0e02587cc83d420d296a29ad91a84e32e8f58a956c77df"
+        },
+        {
+          "caseId": "00efe1c6-de88-82b5-8cf6-1c8d7f7e2326",
+          "evaluationRunId": "ffc53b1a-38bf-8719-8238-6e6a34549321",
+          "fingerprint": "57ffe163f7c5d35f04d1e0d9da474a2b0339a1acc07d632c79677b218cbf5803"
+        },
+        {
+          "caseId": "a497fb26-15b8-8a25-8e6f-e2679a21fbb8",
+          "evaluationRunId": "cfadb845-a713-8f2a-805f-9d09560b6a50",
+          "fingerprint": "001d22ee1bcb20cb03da658c2a469d07373bd247f1cce328bd3ba665d17438b8"
+        }
+      ],
+      "caseId": "ea967a02-c94a-83b0-8dd0-336cb3ede945",
+      "caseRevisionId": "39906a6a-254f-8e14-88d0-13e1e384681d",
+      "sourceEvaluationRunId": "96c523b0-28fe-8ad8-8a1c-323202181a22",
+      "sourceFingerprint": "741682b080eb6956bc5d276402471932d191505907d701b69644307cd9a115ad",
+      "sourceDocumentSha256": "3824c0def8ae0510ec75b33d43d63400a70ac6bb7e5b4107ab809d7dbe0b822b",
+      "sourceRowsSha256Before": "2218bb0189b3a49f076e4e655a877a8b92ec8b0054c5ccf80932d6ac9f4c3d0d",
+      "sourceRowsSha256After": "2218bb0189b3a49f076e4e655a877a8b92ec8b0054c5ccf80932d6ac9f4c3d0d",
+      "cloneEvaluationIds": [
+        "08374f2b-fb93-4093-893c-04329f883292",
+        "40bb4dce-5e95-44d6-9e2a-8fb314987f28",
+        "c9a102d2-5f69-4f55-9684-6f83f0d290a4",
+        "56fe6a1c-e4a6-4ccb-bb5a-e00c8a896cf2",
+        "d4e214e5-c203-4b39-b9c1-9ce12c84f9fa",
+        "a9440697-d891-420a-9fc0-a5d5c20921de",
+        "c40a79c6-503e-43aa-980b-c025a28f5f95",
+        "a60343fb-399e-4011-b217-01447a85578e",
+        "a478296f-cfac-4622-ba96-8277bab3ef3e",
+        "6e7a7fa4-d502-4e88-bd39-cdf0a85407ec",
+        "7a8730b2-570e-4500-84d0-29d6ff3a2e10",
+        "6b0f5fce-db48-48bd-9902-a594b1afd3f5",
+        "3faecce5-26c7-4a21-a51d-7da0e04ccf42",
+        "a7196888-6c7a-48d1-a586-b76b7f46dc85",
+        "1740b579-69dc-4feb-8f0c-d3d0dd558916",
+        "10a71055-72ee-4591-bc2a-fde763c6e4fd",
+        "af8fac5d-c20d-47f0-a661-f09dfe173f72",
+        "74c6c926-560f-42cc-b2dd-dbd6e8210f9d",
+        "8a6b9c7d-dad0-4111-a6c6-3b4cc78d0b83",
+        "0498b97a-a42e-46e4-ac3f-1a59d7067558",
+        "0c067781-8a20-4275-b2eb-2fb46fd28066",
+        "22107555-28ae-4da4-a7c5-c83a63860f9d",
+        "61bd086f-b4ec-439a-a259-b5cf721827be",
+        "2a2b69f5-db8d-45a9-b65a-bed49834674e"
+      ],
+      "exactSqlOrder": [
+        {
+          "evaluationRunId": "d4e214e5-c203-4b39-b9c1-9ce12c84f9fa",
+          "createdAt": "2026-11-01 09:00:00+09",
+          "fingerprint": "741682b080eb6956bc5d276402471932d191505907d701b69644307cd9a115ad"
+        },
+        {
+          "evaluationRunId": "c9a102d2-5f69-4f55-9684-6f83f0d290a4",
+          "createdAt": "2026-11-01 09:00:00+09",
+          "fingerprint": "741682b080eb6956bc5d276402471932d191505907d701b69644307cd9a115ad"
+        },
+        {
+          "evaluationRunId": "c40a79c6-503e-43aa-980b-c025a28f5f95",
+          "createdAt": "2026-11-01 09:00:00+09",
+          "fingerprint": "741682b080eb6956bc5d276402471932d191505907d701b69644307cd9a115ad"
+        },
+        {
+          "evaluationRunId": "af8fac5d-c20d-47f0-a661-f09dfe173f72",
+          "createdAt": "2026-11-01 09:00:00+09",
+          "fingerprint": "741682b080eb6956bc5d276402471932d191505907d701b69644307cd9a115ad"
+        },
+        {
+          "evaluationRunId": "a9440697-d891-420a-9fc0-a5d5c20921de",
+          "createdAt": "2026-11-01 09:00:00+09",
+          "fingerprint": "741682b080eb6956bc5d276402471932d191505907d701b69644307cd9a115ad"
+        },
+        {
+          "evaluationRunId": "a7196888-6c7a-48d1-a586-b76b7f46dc85",
+          "createdAt": "2026-11-01 09:00:00+09",
+          "fingerprint": "741682b080eb6956bc5d276402471932d191505907d701b69644307cd9a115ad"
+        },
+        {
+          "evaluationRunId": "a60343fb-399e-4011-b217-01447a85578e",
+          "createdAt": "2026-11-01 09:00:00+09",
+          "fingerprint": "741682b080eb6956bc5d276402471932d191505907d701b69644307cd9a115ad"
+        },
+        {
+          "evaluationRunId": "a478296f-cfac-4622-ba96-8277bab3ef3e",
+          "createdAt": "2026-11-01 09:00:00+09",
+          "fingerprint": "741682b080eb6956bc5d276402471932d191505907d701b69644307cd9a115ad"
+        },
+        {
+          "evaluationRunId": "96c523b0-28fe-8ad8-8a1c-323202181a22",
+          "createdAt": "2026-11-01 09:00:00+09",
+          "fingerprint": "741682b080eb6956bc5d276402471932d191505907d701b69644307cd9a115ad"
+        },
+        {
+          "evaluationRunId": "8a6b9c7d-dad0-4111-a6c6-3b4cc78d0b83",
+          "createdAt": "2026-11-01 09:00:00+09",
+          "fingerprint": "741682b080eb6956bc5d276402471932d191505907d701b69644307cd9a115ad"
+        },
+        {
+          "evaluationRunId": "7a8730b2-570e-4500-84d0-29d6ff3a2e10",
+          "createdAt": "2026-11-01 09:00:00+09",
+          "fingerprint": "741682b080eb6956bc5d276402471932d191505907d701b69644307cd9a115ad"
+        },
+        {
+          "evaluationRunId": "74c6c926-560f-42cc-b2dd-dbd6e8210f9d",
+          "createdAt": "2026-11-01 09:00:00+09",
+          "fingerprint": "741682b080eb6956bc5d276402471932d191505907d701b69644307cd9a115ad"
+        },
+        {
+          "evaluationRunId": "6e7a7fa4-d502-4e88-bd39-cdf0a85407ec",
+          "createdAt": "2026-11-01 09:00:00+09",
+          "fingerprint": "741682b080eb6956bc5d276402471932d191505907d701b69644307cd9a115ad"
+        },
+        {
+          "evaluationRunId": "6b0f5fce-db48-48bd-9902-a594b1afd3f5",
+          "createdAt": "2026-11-01 09:00:00+09",
+          "fingerprint": "741682b080eb6956bc5d276402471932d191505907d701b69644307cd9a115ad"
+        },
+        {
+          "evaluationRunId": "61bd086f-b4ec-439a-a259-b5cf721827be",
+          "createdAt": "2026-11-01 09:00:00+09",
+          "fingerprint": "741682b080eb6956bc5d276402471932d191505907d701b69644307cd9a115ad"
+        },
+        {
+          "evaluationRunId": "56fe6a1c-e4a6-4ccb-bb5a-e00c8a896cf2",
+          "createdAt": "2026-11-01 09:00:00+09",
+          "fingerprint": "741682b080eb6956bc5d276402471932d191505907d701b69644307cd9a115ad"
+        },
+        {
+          "evaluationRunId": "40bb4dce-5e95-44d6-9e2a-8fb314987f28",
+          "createdAt": "2026-11-01 09:00:00+09",
+          "fingerprint": "741682b080eb6956bc5d276402471932d191505907d701b69644307cd9a115ad"
+        },
+        {
+          "evaluationRunId": "3faecce5-26c7-4a21-a51d-7da0e04ccf42",
+          "createdAt": "2026-11-01 09:00:00+09",
+          "fingerprint": "741682b080eb6956bc5d276402471932d191505907d701b69644307cd9a115ad"
+        },
+        {
+          "evaluationRunId": "2a2b69f5-db8d-45a9-b65a-bed49834674e",
+          "createdAt": "2026-11-01 09:00:00+09",
+          "fingerprint": "741682b080eb6956bc5d276402471932d191505907d701b69644307cd9a115ad"
+        },
+        {
+          "evaluationRunId": "22107555-28ae-4da4-a7c5-c83a63860f9d",
+          "createdAt": "2026-11-01 09:00:00+09",
+          "fingerprint": "741682b080eb6956bc5d276402471932d191505907d701b69644307cd9a115ad"
+        },
+        {
+          "evaluationRunId": "1740b579-69dc-4feb-8f0c-d3d0dd558916",
+          "createdAt": "2026-11-01 09:00:00+09",
+          "fingerprint": "741682b080eb6956bc5d276402471932d191505907d701b69644307cd9a115ad"
+        },
+        {
+          "evaluationRunId": "10a71055-72ee-4591-bc2a-fde763c6e4fd",
+          "createdAt": "2026-11-01 09:00:00+09",
+          "fingerprint": "741682b080eb6956bc5d276402471932d191505907d701b69644307cd9a115ad"
+        },
+        {
+          "evaluationRunId": "0c067781-8a20-4275-b2eb-2fb46fd28066",
+          "createdAt": "2026-11-01 09:00:00+09",
+          "fingerprint": "741682b080eb6956bc5d276402471932d191505907d701b69644307cd9a115ad"
+        },
+        {
+          "evaluationRunId": "08374f2b-fb93-4093-893c-04329f883292",
+          "createdAt": "2026-11-01 09:00:00+09",
+          "fingerprint": "741682b080eb6956bc5d276402471932d191505907d701b69644307cd9a115ad"
+        },
+        {
+          "evaluationRunId": "0498b97a-a42e-46e4-ac3f-1a59d7067558",
+          "createdAt": "2026-11-01 09:00:00+09",
+          "fingerprint": "741682b080eb6956bc5d276402471932d191505907d701b69644307cd9a115ad"
+        }
+      ],
+      "preflightSourceRead": {
+        "method": "ReadDecisionEvaluationOptions.read",
+        "pageCounts": [
+          20,
+          5
+        ],
+        "currentRightsChecked": true,
+        "httpTransportVerified": false
+      },
+      "seedMethod": "EnterpriseUnitOfWork.writeSnapshot/evaluations.insert",
+      "meaning": "같은 정상 원문의 합성 평가 24개를 새 ID로 저장했습니다. 새 계산·고객 성과가 아닙니다."
+    },
+    "s": {
+      "portfolioId": "c3dbf2b2-29d6-4187-b59c-b5db7fbaaa8b",
+      "portfolioRevisionId": "2ade58f7-cda7-4de0-a612-f996d2300b35",
+      "portfolioEvaluationId": "a513fd56-f898-48ab-a707-22673e7f7dfd",
+      "portfolioFingerprint": "466320263291e2edfdee52343ee6e6f1a3e9c507825057b3759dff065fe51733",
+      "comparisonEvaluationId": "dba23290-b493-45a4-8a2c-bcf3851f4355",
+      "comparisonFingerprint": "466320263291e2edfdee52343ee6e6f1a3e9c507825057b3759dff065fe51733",
+      "portfolioDecisionId": "2a61f16f-a6a8-4da7-aaed-d48dcd3bc2db",
+      "legacyEvaluationRunId": "96c523b0-28fe-8ad8-8a1c-323202181a22",
+      "portfolioPath": "/enterprise/synthetic-server/screens/portfolio?portfolio=c3dbf2b2-29d6-4187-b59c-b5db7fbaaa8b&portfolioRun=a513fd56-f898-48ab-a707-22673e7f7dfd&portfolioFingerprint=466320263291e2edfdee52343ee6e6f1a3e9c507825057b3759dff065fe51733",
+      "x01Path": "/enterprise/00000000-0000-4000-8000-000000000201/portfolios/c3dbf2b2-29d6-4187-b59c-b5db7fbaaa8b/decision?dataMode=demo&evaluationId=a513fd56-f898-48ab-a707-22673e7f7dfd&fingerprint=466320263291e2edfdee52343ee6e6f1a3e9c507825057b3759dff065fe51733"
+    },
+    "decisionHomePath": "/enterprise/00000000-0000-4000-8000-000000000201/decision-home",
+    "cases": [
+      {
+        "name": "실시간 고객 지원",
+        "serviceId": "63fafce2-063d-4db2-a943-d2b98d72f4e9",
+        "caseId": "569e565b-c839-837e-8776-a43193190481",
+        "caseRevisionId": "0316df10-5a52-8f43-83aa-ced65332245a",
+        "alternativeRevisionId": "69aa275e-8a2c-8886-8d1e-c57848662964",
+        "scenarioId": "ddcd7c40-1991-4591-add8-c113d9bfcdbf",
+        "jobId": "48071c7a-b69c-45d9-b720-375f865a0c32",
+        "supplyChainEvaluationId": "f522f20e-eb45-8d54-817d-e0849d321902",
+        "supplyChainFingerprint": "7b1c325ab0ef7b785aa1fa952b7ff056f1204239c3e9a469f88757584181b30b",
+        "decisionRecordId": "a530a775-b348-8c33-824b-574038dcb99b",
+        "selectedAt": "2026-10-13T14:30:32.041Z",
+        "executionPlanId": "82ceb27e-2ca6-460a-818d-5f162063e714",
+        "appliedAt": "2026-10-13T14:40:32.041Z",
+        "observationEvidenceRevisionId": "712e9302-efc6-4bd1-a775-87576f7da133",
+        "workspacePath": "/enterprise/00000000-0000-4000-8000-000000000201/decision-cases/569e565b-c839-837e-8776-a43193190481/workspace",
+        "followupPath": "/enterprise/00000000-0000-4000-8000-000000000201/decision-cases/569e565b-c839-837e-8776-a43193190481/follow-up"
+      },
+      {
+        "name": "문서 일괄 검토",
+        "serviceId": "2157ab87-0b9b-48df-b73c-49c19c8ca0e0",
+        "caseId": "c783bf65-7173-8205-8382-abad82a8f335",
+        "caseRevisionId": "5c31029c-1ebb-8b26-8aa0-6830f7d28f91",
+        "alternativeRevisionId": "8a51428d-664d-8e4d-8a59-dd4fcc80942a",
+        "scenarioId": "d82a277d-98e0-41ff-afeb-ceec0db54cba",
+        "jobId": "8ae71e9d-ff98-42fe-8ba6-108e1563de8e",
+        "supplyChainEvaluationId": "417b0f22-444f-8dad-8704-09645094a72b",
+        "supplyChainFingerprint": "eebfeb7091950b7dfdbaa9c7ef3d6ffddcf9e54153fc50e14b96377eb2882c3d",
+        "decisionRecordId": "ae4b02c5-39d5-8f54-854a-2f3505a8a8c3",
+        "selectedAt": "2026-10-13T15:30:32.041Z",
+        "executionPlanId": "2016a3e5-85eb-410b-9dfb-4c2b484deb7d",
+        "appliedAt": "2026-10-13T15:40:32.041Z",
+        "observationEvidenceRevisionId": "997c16f8-f489-4503-a489-8cd50a7284fb",
+        "workspacePath": "/enterprise/00000000-0000-4000-8000-000000000201/decision-cases/c783bf65-7173-8205-8382-abad82a8f335/workspace",
+        "followupPath": "/enterprise/00000000-0000-4000-8000-000000000201/decision-cases/c783bf65-7173-8205-8382-abad82a8f335/follow-up"
+      },
+      {
+        "name": "상품 API 운영",
+        "serviceId": "23aa66d2-e135-4b0e-a39f-55057adfa3a5",
+        "caseId": "29fd9232-af2b-8100-8527-81a1e8e77abc",
+        "caseRevisionId": "64237a1a-c7f9-86ce-873d-20478a294805",
+        "alternativeRevisionId": "3bb74c75-6b1d-8b4c-8e0d-dab821b237d9",
+        "scenarioId": "246a2de8-0084-4505-9eb3-34715f719bd3",
+        "jobId": "2adac37c-943c-4a04-8e2b-eff39725313b",
+        "supplyChainEvaluationId": "9b3be50d-2b39-8c60-8e31-b4ccee740f34",
+        "supplyChainFingerprint": "b17f9a8f68f12ed4601ddc4eeea000d454bdf88892890655ccf2512e363910a5",
+        "decisionRecordId": "5060a38c-4438-8a59-8eab-a772819a3acc",
+        "selectedAt": "2026-10-13T16:30:32.041Z",
+        "executionPlanId": "5fd5529c-23c5-45da-b46f-dff5304e546f",
+        "appliedAt": "2026-10-13T16:40:32.041Z",
+        "observationEvidenceRevisionId": "d250b4e0-73d6-499a-8023-bd86ca5c42eb",
+        "workspacePath": "/enterprise/00000000-0000-4000-8000-000000000201/decision-cases/29fd9232-af2b-8100-8527-81a1e8e77abc/workspace",
+        "followupPath": "/enterprise/00000000-0000-4000-8000-000000000201/decision-cases/29fd9232-af2b-8100-8527-81a1e8e77abc/follow-up"
+      }
+    ]
+  },
+  "before": {
+    "audits": 71,
+    "decisions": 3,
+    "portfolio_evaluations": 2,
+    "evidence": 10,
+    "captures": 10
+  },
+  "sBootstrap": {
+    "ledgerDraft": {
+      "boundary": {
+        "target": {
+          "type": "service",
+          "serviceId": "00000000-0000-4000-8000-000000001001",
+          "serviceRevisionId": "b47af785-62e1-448c-8ced-565fdfe87fd9"
+        },
+        "period": {
+          "start": "2026-10-01T00:00:00.000Z",
+          "end": "2026-11-01T00:00:00.000Z",
+          "timeZone": "UTC"
+        },
+        "reportingCurrency": "KRW",
+        "recognitionBasis": "period_cost",
+        "taxonomyVersion": "tca-taxonomy/1",
+        "taxPolicy": "exclude",
+        "fxPolicyRevisionId": null,
+        "allocationPolicyRevisionId": null,
+        "categoryScope": [
+          {
+            "categoryId": "model_api",
+            "status": "included",
+            "reason": null,
+            "ownerRole": "finance"
+          },
+          {
+            "categoryId": "ai_seats",
+            "status": "included",
+            "reason": null,
+            "ownerRole": "finance"
+          },
+          {
+            "categoryId": "compute",
+            "status": "included",
+            "reason": null,
+            "ownerRole": "finance"
+          },
+          {
+            "categoryId": "facility_energy",
+            "status": "included",
+            "reason": null,
+            "ownerRole": "finance"
+          },
+          {
+            "categoryId": "data_search",
+            "status": "included",
+            "reason": null,
+            "ownerRole": "finance"
+          },
+          {
+            "categoryId": "platform",
+            "status": "included",
+            "reason": null,
+            "ownerRole": "finance"
+          },
+          {
+            "categoryId": "personnel",
+            "status": "included",
+            "reason": null,
+            "ownerRole": "finance"
+          },
+          {
+            "categoryId": "security_controls",
+            "status": "included",
+            "reason": null,
+            "ownerRole": "finance"
+          },
+          {
+            "categoryId": "model_development",
+            "status": "included",
+            "reason": null,
+            "ownerRole": "finance"
+          },
+          {
+            "categoryId": "change_management",
+            "status": "included",
+            "reason": null,
+            "ownerRole": "finance"
+          },
+          {
+            "categoryId": "maintenance_support",
+            "status": "included",
+            "reason": null,
+            "ownerRole": "finance"
+          }
+        ],
+        "expectedInputs": [
+          {
+            "key": "manual-api-assumption",
+            "categoryId": "model_api",
+            "required": true
+          }
+        ]
+      },
+      "lines": [
+        {
+          "sourceLineKey": "manual-api-assumption",
+          "categoryId": "model_api",
+          "legacyComponent": "compute",
+          "tags": [],
+          "chargeType": "charge",
+          "originalAmount": {
+            "status": "calculated",
+            "value": {
+              "amount": "5000000",
+              "currency": "KRW"
+            }
+          },
+          "fx": null,
+          "quantity": null,
+          "rate": null,
+          "rateUnitQuantity": null,
+          "servicePeriod": {
+            "start": "2026-10-01T00:00:00.000Z",
+            "end": "2026-11-01T00:00:00.000Z",
+            "timeZone": "UTC"
+          },
+          "cashDate": null,
+          "recognitionPolicy": "as_reported",
+          "recurrence": "recurring",
+          "inclusion": "separate",
+          "scope": {
+            "kind": "unallocated"
+          },
+          "ownerRole": "finance",
+          "taxRecoverable": null,
+          "evidence": [],
+          "assumptions": [
+            "합성 문의 API 월간 비용 가정"
+          ],
+          "includedInLineKey": null
+        }
+      ]
+    },
+    "operatingService": {
+      "service": {
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "dataMode": "demo",
+        "id": "5aa3e93b-9e12-40b1-b7e0-7a2df50b4a77",
+        "currentRevisionId": "79ee2287-e0fd-4ad3-aeae-eb114a921f08",
+        "generation": 1,
+        "createdAt": "2026-11-01T00:00:00.000Z",
+        "updatedAt": "2026-11-01T00:00:00.000Z",
+        "createdBy": "00000000-0000-4000-8000-000000000101",
+        "archivedAt": null
+      },
+      "revision": {
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "dataMode": "demo",
+        "name": "월간 합성 문의 업무",
+        "purpose": "운영·수요·재투입 가정 검토",
+        "ownerRole": "operator",
+        "consumerScope": "합성 조직",
+        "organizationalUnitId": null,
+        "effectivePeriod": {
+          "start": "2026-09-01T00:00:00Z",
+          "end": "2026-10-01T00:00:00Z",
+          "timeZone": "UTC"
+        },
+        "id": "79ee2287-e0fd-4ad3-aeae-eb114a921f08",
+        "entityId": "5aa3e93b-9e12-40b1-b7e0-7a2df50b4a77",
+        "revisionNo": 1,
+        "parentRevisionId": null,
+        "schemaVersion": 1,
+        "payloadHash": "57f93d80ef6c893bcf902e263e9e195032663b5b12604a17a4afaf6c6718b315",
+        "createdAt": "2026-11-01T00:00:00.000Z",
+        "createdBy": "00000000-0000-4000-8000-000000000101",
+        "lifecycleState": "proposed",
+        "outcomeDefinitionRevisionIds": [],
+        "operatingModelRevisionId": null,
+        "requirementRevisionId": null
+      }
+    },
+    "operatingFields": {
+      "kind": "operating_model",
+      "name": "합성 문의 운영",
+      "serviceId": "5aa3e93b-9e12-40b1-b7e0-7a2df50b4a77",
+      "serviceRevisionId": "79ee2287-e0fd-4ad3-aeae-eb114a921f08",
+      "model": {
+        "period": {
+          "start": "2026-09-01T00:00:00Z",
+          "end": "2026-10-01T00:00:00Z",
+          "timeZone": "UTC"
+        },
+        "populationId": "monthly-inquiries",
+        "steps": [
+          {
+            "id": "review",
+            "executionMode": "assist",
+            "predecessorStepIds": [],
+            "inputUnit": "item",
+            "outputUnit": "item",
+            "humanMinutesPerItem": "3",
+            "processingMinutesPerItem": "0",
+            "waitingMinutesPerItem": "0",
+            "roleId": "operator",
+            "branch": null,
+            "retryPolicyId": "retry"
+          }
+        ],
+        "retryPolicies": [
+          {
+            "id": "retry",
+            "maxAdditionalAttempts": 1,
+            "retryFraction": "0.1"
+          }
+        ],
+        "branchGroups": [],
+        "capacities": [
+          {
+            "id": "operator-capacity",
+            "capacitySourceId": "monthly-operator",
+            "roleId": "operator",
+            "availableMinutes": "160000"
+          }
+        ],
+        "assignments": [
+          {
+            "stepId": "review",
+            "capacityId": "operator-capacity",
+            "minutes": "60000"
+          }
+        ]
+      },
+      "assisted": {
+        "demand": {
+          "value": "20000",
+          "unit": "item",
+          "period": {
+            "start": "2026-09-01T00:00:00Z",
+            "end": "2026-10-01T00:00:00Z",
+            "timeZone": "UTC"
+          },
+          "populationId": "monthly-inquiries"
+        },
+        "baselineMinutesPerItem": "8",
+        "reviewMinutesPerItem": "3",
+        "acceptedAdjustmentMinutesPerItem": "3",
+        "fallbackMinutesPerItem": "8",
+        "acceptedFraction": "0.7",
+        "retryPolicy": {
+          "id": "retry",
+          "maxAdditionalAttempts": 1,
+          "retryFraction": "0.1"
+        },
+        "inputTokensPerCall": "3000",
+        "outputTokensPerCall": "500",
+        "operationsMinutes": "4800",
+        "appliedEffectRefs": []
+      },
+      "pricing": {
+        "inputPricePerMillion": {
+          "amount": "1",
+          "currency": "USD"
+        },
+        "outputPricePerMillion": {
+          "amount": "5",
+          "currency": "USD"
+        },
+        "humanPricePerMinute": {
+          "amount": "0.4",
+          "currency": "USD"
+        },
+        "additionalCost": {
+          "amount": "10",
+          "currency": "USD"
+        }
+      },
+      "laborDatasetRevisionId": null,
+      "evidenceRefs": []
+    },
+    "operatingPriceReference": {
+      "releaseId": "2026-06-workbook",
+      "asOf": "2026-06",
+      "sourceRef": "Infra TCO!D37:E37",
+      "verification": "unverified"
+    },
+    "definitionFields": {
+      "status": "complete",
+      "outcomeKind": "completion",
+      "outcomeUnit": "처리완료",
+      "unit": "item",
+      "period": {
+        "start": "2026-09-01T00:00:00Z",
+        "end": "2026-10-01T00:00:00Z",
+        "timeZone": "UTC"
+      },
+      "populationId": "monthly-inquiries",
+      "deduplicationRule": "outcome_id",
+      "completionRule": "완료 상태의 고유 문의",
+      "qualityRule": null,
+      "sloRule": null,
+      "maxAttempts": 2,
+      "reworkDeadline": "2026-10-01T00:00:00Z",
+      "humanReviewPolicy": "완료 검수",
+      "failurePolicy": "실패 제외"
+    },
+    "projectId": "1c39e88b-fd15-4e22-86aa-a885d743cfcc",
+    "scenarioRevisionId": "ec4a20b8-e4e7-439a-a61c-3a3c1ce006fe",
+    "workloadSource": {
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "dataMode": "demo",
+      "projectId": "1c39e88b-fd15-4e22-86aa-a885d743cfcc",
+      "scenarioId": "3dc1c367-c22f-4956-99d3-390aaaf7fa51",
+      "scenarioRevisionId": "ec4a20b8-e4e7-439a-a61c-3a3c1ce006fe",
+      "scenarioHeadRevisionId": "ec4a20b8-e4e7-439a-a61c-3a3c1ce006fe",
+      "scenarioGeneration": 1,
+      "inputHash": "aaa337b4f8d8d0d1dbb08fcf17a76ef2d1485d2727e2874cfb901eafdf5ef444",
+      "projectStatus": "active",
+      "scenarioStatus": "active",
+      "templateWorkloadIds": [
+        "agentic",
+        "data-analysis",
+        "productivity",
+        "research"
+      ],
+      "registeredWorkloads": []
+    },
+    "mappingEvidence": [
+      {
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "dataMode": "demo",
+        "scope": "organization",
+        "dataType": "telemetry",
+        "revisionId": "00000000-0000-4000-8000-000000002107",
+        "applicabilityRevisionId": "f5eebc10-dad4-40b4-b9ae-ee824f7ebb23"
+      }
+    ],
+    "decisionFields": {
+      "name": "합성 운영 도입 검토",
+      "purpose": "완전 비용과 품질 확인 전 가정 비교",
+      "decisionType": "operating_model",
+      "ownerRole": "운영",
+      "targets": [
+        {
+          "type": "service",
+          "serviceId": "5aa3e93b-9e12-40b1-b7e0-7a2df50b4a77",
+          "serviceRevisionId": "79ee2287-e0fd-4ad3-aeae-eb114a921f08"
+        }
+      ],
+      "period": {
+        "start": "2026-09-01T00:00:00Z",
+        "end": "2026-10-01T00:00:00Z",
+        "timeZone": "UTC"
+      },
+      "currency": "KRW",
+      "costBasis": "period_cost",
+      "outcomeDefinitionRevisionId": null,
+      "requirementRevisionId": null,
+      "costBoundaryRevisionId": null,
+      "deadline": null,
+      "reviewPolicyRevisionId": null,
+      "constraints": [],
+      "baselineKey": "baseline",
+      "candidates": [
+        {
+          "key": "baseline",
+          "name": "기존 운영",
+          "changeType": "api",
+          "period": {
+            "start": "2026-09-01T00:00:00Z",
+            "end": "2026-10-01T00:00:00Z",
+            "timeZone": "UTC"
+          },
+          "costCoverage": "unknown",
+          "missingCostFields": [
+            "boundary"
+          ],
+          "qualityRatio": null,
+          "outcome": {
+            "status": "unknown",
+            "reasonCode": "OUTCOME_UNCONFIRMED"
+          },
+          "components": [
+            {
+              "target": {
+                "type": "service",
+                "serviceId": "5aa3e93b-9e12-40b1-b7e0-7a2df50b4a77",
+                "serviceRevisionId": "79ee2287-e0fd-4ad3-aeae-eb114a921f08"
+              },
+              "execution": null,
+              "period": {
+                "start": "2026-09-01T00:00:00Z",
+                "end": "2026-10-01T00:00:00Z",
+                "timeZone": "UTC"
+              },
+              "humanMinutes": "40",
+              "costLines": []
+            }
+          ],
+          "assumptions": [],
+          "evidence": []
+        },
+        {
+          "key": "api",
+          "name": "보조 API",
+          "changeType": "api",
+          "period": {
+            "start": "2026-09-01T00:00:00Z",
+            "end": "2026-10-01T00:00:00Z",
+            "timeZone": "UTC"
+          },
+          "costCoverage": "unknown",
+          "missingCostFields": [
+            "boundary"
+          ],
+          "qualityRatio": null,
+          "outcome": {
+            "status": "unknown",
+            "reasonCode": "OUTCOME_UNCONFIRMED"
+          },
+          "components": [
+            {
+              "target": {
+                "type": "service",
+                "serviceId": "5aa3e93b-9e12-40b1-b7e0-7a2df50b4a77",
+                "serviceRevisionId": "79ee2287-e0fd-4ad3-aeae-eb114a921f08"
+              },
+              "execution": null,
+              "period": {
+                "start": "2026-09-01T00:00:00Z",
+                "end": "2026-10-01T00:00:00Z",
+                "timeZone": "UTC"
+              },
+              "humanMinutes": "40",
+              "costLines": []
+            }
+          ],
+          "assumptions": [],
+          "evidence": []
+        }
+      ]
+    },
+    "decision": {
+      "decisionCase": {
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "dataMode": "demo",
+        "id": "ea967a02-c94a-83b0-8dd0-336cb3ede945",
+        "currentRevisionId": "39906a6a-254f-8e14-88d0-13e1e384681d",
+        "generation": 1,
+        "createdAt": "2026-11-01T00:00:00.000Z",
+        "updatedAt": "2026-11-01T00:00:00.000Z",
+        "createdBy": "00000000-0000-4000-8000-000000000101",
+        "archivedAt": null
+      },
+      "revision": {
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "dataMode": "demo",
+        "name": "합성 운영 도입 검토",
+        "purpose": "완전 비용과 품질 확인 전 가정 비교",
+        "decisionType": "operating_model",
+        "ownerRole": "운영",
+        "targets": [
+          {
+            "organizationId": "00000000-0000-4000-8000-000000000201",
+            "dataMode": "demo",
+            "type": "service",
+            "serviceId": "5aa3e93b-9e12-40b1-b7e0-7a2df50b4a77",
+            "serviceRevisionId": "79ee2287-e0fd-4ad3-aeae-eb114a921f08"
+          }
+        ],
+        "period": {
+          "start": "2026-09-01T00:00:00Z",
+          "end": "2026-10-01T00:00:00Z",
+          "timeZone": "UTC"
+        },
+        "currency": "KRW",
+        "costBasis": "period_cost",
+        "outcomeDefinitionRevisionId": null,
+        "requirementRevisionId": null,
+        "costBoundaryRevisionId": null,
+        "deadline": null,
+        "reviewPolicyRevisionId": null,
+        "constraints": [],
+        "id": "39906a6a-254f-8e14-88d0-13e1e384681d",
+        "entityId": "ea967a02-c94a-83b0-8dd0-336cb3ede945",
+        "revisionNo": 1,
+        "parentRevisionId": null,
+        "schemaVersion": 1,
+        "payloadHash": "b266b55fb5f9e2aab99194ea9a730591be06483a4b411cd3803c53af2510581a",
+        "createdAt": "2026-11-01T00:00:00.000Z",
+        "createdBy": "00000000-0000-4000-8000-000000000101",
+        "state": "reviewing",
+        "baselineAlternativeRevisionId": "050fcc93-06fb-864c-8ec3-9a56215337d5",
+        "alternativeRevisionIds": [
+          "050fcc93-06fb-864c-8ec3-9a56215337d5",
+          "a033926c-9003-898b-89f4-d1f990b896af"
+        ]
+      },
+      "alternatives": [
+        {
+          "organizationId": "00000000-0000-4000-8000-000000000201",
+          "dataMode": "demo",
+          "id": "050fcc93-06fb-864c-8ec3-9a56215337d5",
+          "entityId": "3cf7099c-937a-8237-8b95-da0c8ae6347d",
+          "revisionNo": 1,
+          "parentRevisionId": null,
+          "schemaVersion": 1,
+          "payloadHash": "8927e1a3a679b40a09d7639747873ecf4d3285f6e316657b7763220a89439a5e",
+          "createdAt": "2026-11-01T00:00:00.000Z",
+          "createdBy": "00000000-0000-4000-8000-000000000101",
+          "caseRevisionId": "39906a6a-254f-8e14-88d0-13e1e384681d",
+          "name": "기존 운영",
+          "changeType": "api",
+          "period": {
+            "start": "2026-09-01T00:00:00Z",
+            "end": "2026-10-01T00:00:00Z",
+            "timeZone": "UTC"
+          },
+          "currency": "KRW",
+          "outcomeDefinitionRevisionId": null,
+          "requirementRevisionId": null,
+          "costCoverage": "unknown",
+          "missingCostFields": [
+            "boundary"
+          ],
+          "qualityRatio": null,
+          "outcome": {
+            "status": "unknown",
+            "reasonCode": "OUTCOME_UNCONFIRMED"
+          },
+          "components": [
+            {
+              "id": "d754e78a-43b8-8942-89f5-449163cb2a24",
+              "target": {
+                "organizationId": "00000000-0000-4000-8000-000000000201",
+                "dataMode": "demo",
+                "type": "service",
+                "serviceId": "5aa3e93b-9e12-40b1-b7e0-7a2df50b4a77",
+                "serviceRevisionId": "79ee2287-e0fd-4ad3-aeae-eb114a921f08"
+              },
+              "execution": null,
+              "period": {
+                "start": "2026-09-01T00:00:00Z",
+                "end": "2026-10-01T00:00:00Z",
+                "timeZone": "UTC"
+              },
+              "humanMinutes": "40",
+              "appliedEffectRefs": [],
+              "costLines": []
+            }
+          ],
+          "assumptions": [
+            {
+              "field": "manual_inputs",
+              "statement": "사용자가 입력한 비용·공수 가정입니다."
+            }
+          ],
+          "evidence": [],
+          "syntheticDependency": true
+        },
+        {
+          "organizationId": "00000000-0000-4000-8000-000000000201",
+          "dataMode": "demo",
+          "id": "a033926c-9003-898b-89f4-d1f990b896af",
+          "entityId": "e6b33185-8893-835c-83f7-0d9b64663a23",
+          "revisionNo": 1,
+          "parentRevisionId": null,
+          "schemaVersion": 1,
+          "payloadHash": "218a53d9ea43debba10a60f5ae853bd5bed4bd914d029834fde645eb7cf17744",
+          "createdAt": "2026-11-01T00:00:00.000Z",
+          "createdBy": "00000000-0000-4000-8000-000000000101",
+          "caseRevisionId": "39906a6a-254f-8e14-88d0-13e1e384681d",
+          "name": "보조 API",
+          "changeType": "api",
+          "period": {
+            "start": "2026-09-01T00:00:00Z",
+            "end": "2026-10-01T00:00:00Z",
+            "timeZone": "UTC"
+          },
+          "currency": "KRW",
+          "outcomeDefinitionRevisionId": null,
+          "requirementRevisionId": null,
+          "costCoverage": "unknown",
+          "missingCostFields": [
+            "boundary"
+          ],
+          "qualityRatio": null,
+          "outcome": {
+            "status": "unknown",
+            "reasonCode": "OUTCOME_UNCONFIRMED"
+          },
+          "components": [
+            {
+              "id": "b8f4317c-1927-8af0-8353-42fea9ddbc13",
+              "target": {
+                "organizationId": "00000000-0000-4000-8000-000000000201",
+                "dataMode": "demo",
+                "type": "service",
+                "serviceId": "5aa3e93b-9e12-40b1-b7e0-7a2df50b4a77",
+                "serviceRevisionId": "79ee2287-e0fd-4ad3-aeae-eb114a921f08"
+              },
+              "execution": null,
+              "period": {
+                "start": "2026-09-01T00:00:00Z",
+                "end": "2026-10-01T00:00:00Z",
+                "timeZone": "UTC"
+              },
+              "humanMinutes": "40",
+              "appliedEffectRefs": [],
+              "costLines": []
+            }
+          ],
+          "assumptions": [
+            {
+              "field": "manual_inputs",
+              "statement": "사용자가 입력한 비용·공수 가정입니다."
+            }
+          ],
+          "evidence": [],
+          "syntheticDependency": true
+        }
+      ],
+      "currentDecisionRecordId": null,
+      "readiness": {
+        "scope": "baseline_selection",
+        "draftDisposition": "preserve",
+        "status": "ready",
+        "reasonCode": null,
+        "baselineAlternativeRevisionId": "050fcc93-06fb-864c-8ec3-9a56215337d5",
+        "nextInput": null,
+        "fixedEvaluation": {
+          "status": "baseline_ready",
+          "reasonCode": null
+        }
+      }
+    },
+    "resourceFields": {
+      "name": "합성 공유 GPU",
+      "lifecycle": "planned",
+      "kind": "gpu",
+      "period": {
+        "start": "2026-09-01T00:00:00Z",
+        "end": "2026-10-01T00:00:00Z",
+        "timeZone": "UTC"
+      },
+      "unit": "gpu_hour",
+      "populationId": "synthetic-support",
+      "capacity": null,
+      "currency": "KRW",
+      "costLines": []
+    },
+    "contractFields": {
+      "name": "합성 공급 조건",
+      "counterparty": "합성 공급자",
+      "status": "hypothesis",
+      "currency": "KRW",
+      "effectivePeriod": {
+        "start": "2026-09-01T00:00:00Z",
+        "end": "2026-10-01T00:00:00Z",
+        "timeZone": "UTC"
+      },
+      "publicPriceReleaseId": "2026-06-workbook",
+      "executedAt": null,
+      "renewalNoticeAt": null,
+      "renewalNoticeTimeZone": null,
+      "termination": "unknown",
+      "recognitionPolicyRevisionId": null,
+      "paymentEvents": [],
+      "evidence": [
+        {
+          "scope": "public",
+          "dataType": "official_price",
+          "revisionId": "2026-06-workbook",
+          "applicabilityRevisionId": "2026-06-workbook"
+        }
+      ]
+    },
+    "portfolioFields": {
+      "name": "합성 투자 조합",
+      "purpose": "가정 선택과 승인을 구분",
+      "period": {
+        "start": "2026-09-01T00:00:00Z",
+        "end": "2026-10-01T00:00:00Z",
+        "timeZone": "UTC"
+      },
+      "currency": "KRW",
+      "baselineRevisionId": null,
+      "choices": [
+        {
+          "id": "5498aed0-a457-4381-afe3-542ce36d7588",
+          "caseRevisionId": "39906a6a-254f-8e14-88d0-13e1e384681d",
+          "alternativeRevisionId": "a033926c-9003-898b-89f4-d1f990b896af",
+          "evaluationRunId": "96c523b0-28fe-8ad8-8a1c-323202181a22",
+          "evaluationFingerprint": "741682b080eb6956bc5d276402471932d191505907d701b69644307cd9a115ad",
+          "startsAt": "2026-09-01T00:00:00Z",
+          "readyAt": "2026-09-01T00:00:00Z",
+          "scale": "1",
+          "laborRoleId": "operator",
+          "required": false,
+          "dependsOnChoiceIds": [],
+          "exclusiveGroupId": null,
+          "resourceUsageRevisionIds": []
+        },
+        {
+          "id": "66da4cfe-315a-4a8c-a5ba-6e178448bad5",
+          "caseRevisionId": "a999181c-6324-81c1-8573-3983deecf238",
+          "alternativeRevisionId": "156eaa53-621a-8699-8ac4-6dfe356948d0",
+          "evaluationRunId": "b276a19f-aa09-8ef6-8669-fa83b9e3454f",
+          "evaluationFingerprint": "acefa2a0abbc0a237e0e02587cc83d420d296a29ad91a84e32e8f58a956c77df",
+          "startsAt": "2026-09-01T00:00:00Z",
+          "readyAt": "2026-09-01T00:00:00Z",
+          "scale": "1",
+          "laborRoleId": "operator",
+          "required": false,
+          "dependsOnChoiceIds": [],
+          "exclusiveGroupId": null,
+          "resourceUsageRevisionIds": []
+        }
+      ],
+      "selectedChoiceIds": [
+        "5498aed0-a457-4381-afe3-542ce36d7588"
+      ],
+      "resourcePoolRevisionIds": [],
+      "constraints": []
+    },
+    "scenario": {
+      "schemaVersion": 7,
+      "releaseId": "synthetic-release",
+      "pricingCondition": "reserved_1_year",
+      "periods": [
+        {
+          "periodId": "Y1",
+          "employees": "1000"
+        },
+        {
+          "periodId": "Y2",
+          "employees": "2000"
+        }
+      ],
+      "selection": {
+        "chat": "api-basic",
+        "analysis": "gpu-rental",
+        "agent": "api-flagship"
+      },
+      "baselineSelection": {
+        "chat": "api-basic",
+        "analysis": "api-balanced",
+        "agent": "api-flagship"
+      },
+      "workloadSetId": "synthetic-set",
+      "workloads": [
+        {
+          "workloadId": "chat",
+          "requiredTier": "basic",
+          "dataRequirement": "any",
+          "participationRates": {
+            "Y1": "0.5",
+            "Y2": "0.5"
+          }
+        },
+        {
+          "workloadId": "analysis",
+          "requiredTier": "balanced",
+          "dataRequirement": "any",
+          "participationRates": {
+            "Y1": "0.2",
+            "Y2": "0.2"
+          }
+        },
+        {
+          "workloadId": "agent",
+          "requiredTier": "flagship",
+          "dataRequirement": "any",
+          "participationRates": {
+            "Y1": "0.1",
+            "Y2": "0.1"
+          }
+        }
+      ],
+      "tca": {
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "dataMode": "demo",
+        "boundaryRevisionId": "00000000-0000-4000-8000-000000000003",
+        "boundaryHash": "3a52cce139fb8ff3c2e215c9b8f38a9810a52124d65dde12a4ecd0326d4b8303",
+        "ledgerRevisionId": "00000000-0000-4000-8000-000000000004",
+        "ledgerHash": "87d17fa4147dcfda0a07142038f5440c7effeea6df522620dd362e1f03d40a4c",
+        "policyVersion": "tca-recognition/1",
+        "outcomeDefinitionRevisionId": null,
+        "outcome": {
+          "status": "unknown",
+          "reasonCode": "SYNTHETIC_PLANNING"
+        }
+      }
+    },
+    "serviceId": "00000000-0000-4000-8000-000000001001",
+    "costLedgerRevisionId": "00000000-0000-4000-8000-000000000004",
+    "valueRevisionIds": [
+      "9f317fa7-049a-4863-a47a-c66693d0379d"
+    ],
+    "measurement": {
+      "fields": {
+        "serviceId": "00000000-0000-4000-8000-000000001001",
+        "definitionRevisionId": "00000000-0000-4000-8000-000000001002",
+        "measurementKind": "outcome",
+        "sourceRevisionId": "00000000-0000-4000-8000-000000002102",
+        "mappingRevisionId": "c6559ce4-772c-426e-8595-954bc88e1ed3",
+        "parserVersion": "enterprise-measurement-json/1",
+        "period": {
+          "start": "2026-10-01T00:00:00.000Z",
+          "end": "2026-11-01T00:00:00.000Z",
+          "timeZone": "UTC"
+        },
+        "populationId": "cohort-1",
+        "unit": "item",
+        "cohort": {
+          "cohortId": "cohort-1",
+          "basis": "cohort_complete",
+          "closed": true,
+          "observedUntil": "2026-11-01T00:00:00.000Z",
+          "expectedPopulationCount": "1"
+        },
+        "datumBasis": "assumed",
+        "provenance": {
+          "sourceKind": "telemetry",
+          "syntheticDependency": true
+        },
+        "completeness": {
+          "kind": "complete"
+        }
+      },
+      "sourceText": "[{\"kind\":\"outcome\",\"evaluationStage\":\"joint_quality_slo\",\"sourceRecordKey\":\"cross-0\",\"serviceId\":\"00000000-0000-4000-8000-000000001001\",\"definitionRevisionId\":\"00000000-0000-4000-8000-000000001002\",\"populationId\":\"cohort-1\",\"period\":{\"start\":\"2026-10-01T00:00:00.000Z\",\"end\":\"2026-11-01T00:00:00.000Z\",\"timeZone\":\"UTC\"},\"occurredAt\":\"2026-10-31T00:00:00.000Z\",\"outcomeId\":\"cross-0\",\"attemptNo\":1,\"status\":\"accepted\",\"qualityPassed\":true,\"sloPassed\":true,\"jointBasis\":\"direct_joint\",\"acceptedDraft\":false}]",
+      "sourceLocation": "upload:uiux-synthetic"
+    }
+  },
+  "reviewRequests": [
+    {
+      "caseId": "569e565b-c839-837e-8776-a43193190481",
+      "requestId": "dc136988-9788-4354-8bc2-244801234c89",
+      "workItemId": "dfebd9f7-35de-4417-9a3e-b0334627dad4"
+    },
+    {
+      "caseId": "c783bf65-7173-8205-8382-abad82a8f335",
+      "requestId": "2993a941-68af-453c-9812-5eb9bec08180",
+      "workItemId": "fa998819-70df-468b-8373-4a595313ba88"
+    },
+    {
+      "caseId": "29fd9232-af2b-8100-8527-81a1e8e77abc",
+      "requestId": "fa4cd14d-e062-4754-bbd2-07108fe98ca5",
+      "workItemId": "7d668ce6-e649-4499-9e23-f231dc6eaa4d"
+    }
+  ],
+  "syntheticAuth": true,
+  "customerIntegration": false,
+  "sameDatabase": true
+}

@@ -1,0 +1,79 @@
+
+Running 6 tests using 1 worker
+
+(node:89008) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 test\e2e\uiux\integration.spec.ts:3:5 › J01 네 후보를 이름으로 선택해 저장·고정하고 원참조로 다시 읽습니다 (35.9s)
+(node:86196) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 2 test\e2e\uiux\integration.spec.ts:92:5 › J02 같은 시각 평가 25개를 실제 다음 목록으로 중복 없이 탐색합니다 (6.9s)
+  ok 3 test\e2e\uiux\integration.spec.ts:136:5 › J04 실제 Next에서 저장된 S 후보와 X01 이름·고정 참조를 복원합니다 (55.6s)
+  ok 4 test\e2e\uiux\integration.spec.ts:163:5 › J07 실제 Next D02에서 먼저 판단 조건을 읽고 같은 대안의 근거를 엽니다 (21.5s)
+  ok 5 test\e2e\uiux\integration.spec.ts:188:5 › J05 J06 모바일 메뉴와 미저장 취소가 입력·초점과 명령을 보존합니다 (15.6s)
+  x  6 test\e2e\uiux\integration.spec.ts:221:5 › J05 세 그룹의 11개 목적지를 실제 링크와 키보드로 엽니다 (2.7s)
+
+
+  1) test\e2e\uiux\integration.spec.ts:3:5 › J01 네 후보를 이름으로 선택해 저장·고정하고 원참조로 다시 읽습니다 ───────────────
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 201
+    Received: 422
+
+      44 |   await page.getByRole('button', { name: '서버 조합 개정 저장', exact: true }).click()
+      45 |   const saved = await savedResponse
+    > 46 |   expect(saved.status()).toBe(201)
+         |                          ^
+      47 |   const body = await saved.json()
+      48 |   expect(body.revision.name).toBe(name)
+      49 |   expect(body.revision.choices).toHaveLength(4)
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\uiux\integration.spec.ts:46:26
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\playwright\9a146694-df37-43f8-ae72-7e2ccdf425bc\uiux\browser\integration-J01-네-후보를-이름으로-선택해-저장·고정하고-원참조로-다시-읽습니다\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\playwright\9a146694-df37-43f8-ae72-7e2ccdf425bc\uiux\browser\integration-J01-네-후보를-이름으로-선택해-저장·고정하고-원참조로-다시-읽습니다\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\playwright\9a146694-df37-43f8-ae72-7e2ccdf425bc\uiux\browser\integration-J01-네-후보를-이름으로-선택해-저장·고정하고-원참조로-다시-읽습니다\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\playwright\9a146694-df37-43f8-ae72-7e2ccdf425bc\uiux\browser\integration-J01-네-후보를-이름으로-선택해-저장·고정하고-원참조로-다시-읽습니다\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) test\e2e\uiux\integration.spec.ts:221:5 › J05 세 그룹의 11개 목적지를 실제 링크와 키보드로 엽니다 ──────────────────
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "00000000-0000-4000-8000-000000000201"
+    Received: null
+
+      260 |     await expect(page).toHaveURL(new RegExp(`/screens/${id}(?:\\?|$)`))
+      261 |     await expect(page.locator('summary').filter({ hasText: '화면 이동' })).toContainText(name!)
+    > 262 |     expect(new URL(page.url()).searchParams.get('organizationId')).toBe(
+          |                                                                    ^
+      263 |       fixture.scope.organizationId,
+      264 |     )
+      265 |   }
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\uiux\integration.spec.ts:262:68
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\playwright\9a146694-df37-43f8-ae72-7e2ccdf425bc\uiux\browser\integration-J05-세-그룹의-11개-목적지를-실제-링크와-키보드로-엽니다\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\playwright\9a146694-df37-43f8-ae72-7e2ccdf425bc\uiux\browser\integration-J05-세-그룹의-11개-목적지를-실제-링크와-키보드로-엽니다\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\playwright\9a146694-df37-43f8-ae72-7e2ccdf425bc\uiux\browser\integration-J05-세-그룹의-11개-목적지를-실제-링크와-키보드로-엽니다\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\playwright\9a146694-df37-43f8-ae72-7e2ccdf425bc\uiux\browser\integration-J05-세-그룹의-11개-목적지를-실제-링크와-키보드로-엽니다\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    test\e2e\uiux\integration.spec.ts:3:5 › J01 네 후보를 이름으로 선택해 저장·고정하고 원참조로 다시 읽습니다 ────────────────
+    test\e2e\uiux\integration.spec.ts:221:5 › J05 세 그룹의 11개 목적지를 실제 링크와 키보드로 엽니다 ───────────────────
+  4 passed (2.4m)

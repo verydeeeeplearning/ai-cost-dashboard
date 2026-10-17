@@ -1,8 +1,18 @@
+import { enterpriseUiOutputRoot } from '../../support/enterprise-ui-runtime-paths'
 import { test, expect } from '@playwright/test'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { click, laborUnknown } from './repair-flows'
+import * as currentUi from './current-ui-flows'
 const headers = { Authorization: 'Bearer synthetic-session' },
   base = '/api/organizations/00000000-0000-4000-8000-000000000201/enterprise'
+
+test.afterEach(async ({ request }) => {
+  const restored = await request.post('/__ui-fixture/control', {
+    headers,
+    data: { memberStatus: 'active' },
+  })
+  expect(restored.status()).toBe(200)
+})
 test('TC 고정 원장 상세: 동일revision/hash의 담당·가정·수량단가·기간·세금·포함·배부, 정정 후 과거 상세 불변', async ({
   page,
   request,
@@ -16,15 +26,17 @@ test('TC 고정 원장 상세: 동일revision/hash의 담당·가정·수량단�
     ).json(),
     labor = old.revision.lines.find((x: { categoryId: string }) => x.categoryId === 'personnel')
   await click(page, '서버 TC 고정 저장')
-  await click(page, '고정 저장 확인')
-  await expect(page.getByTestId('tca-fingerprint')).toBeVisible()
+  await currentUi.confirmAndReadFixedTca(page, request)
+  await expect(currentUi.fixedTcaReference(page)).toBeVisible()
   const run = new URL(page.url()).searchParams.get('tcaRun')!,
-    fingerprint = await page.getByTestId('tca-fingerprint').innerText(),
-    fixed = page.getByRole('region', { name: '서버 고정 TC 결과' }),
-    button = fixed.getByRole('button', { name: '총비용 근거 상세', exact: true })
+    fingerprint = await currentUi.fixedTcaFingerprint(page),
+    fixed = currentUi.fixedTcaRegion(page),
+    button = fixed.getByRole('button', { name: /^총비용 근거 ·/ })
   await button.click()
-  const drawer = page.getByRole('dialog', { name: '고정 비용 근거 상세' })
-  await expect(drawer).toContainText(`원장 ID ${ledgerId}`)
+  const drawer = page.getByRole('dialog', { name: '총비용 고정 근거', exact: true })
+  expect(old.ledgerId).toBe(ledgerId)
+  await expect(drawer).toContainText(`원장 ${old.revision.id}`)
+  await expect(drawer).toContainText(old.revision.payloadHash)
   await expect(drawer).toContainText(`책임 역할 ${labor.ownerRole}`)
   await expect(drawer).toContainText('수량 6')
   await expect(drawer).toContainText('단가 9000000 KRW')
@@ -39,11 +51,12 @@ test('TC 고정 원장 상세: 동일revision/hash의 담당·가정·수량단�
   await click(page, '비용 가정 원장 개정 저장')
   await expect(page.getByTestId('editable-ledger-revision')).toContainText('세대 2')
   await page.reload()
-  await expect(page.getByTestId('tca-fingerprint')).toHaveText(fingerprint)
+  await currentUi.readFixedTca(page, request, run)
+  expect(await currentUi.fixedTcaFingerprint(page)).toBe(fingerprint)
   await button.click()
   await expect(drawer).toContainText(`책임 역할 ${labor.ownerRole}`)
   await expect(drawer).not.toContainText('정정된 편집 담당')
-  const out = `${process.env.ENTERPRISE_UI_REPAIR_OUTPUT}/tca-lineage`
+  const out = `${enterpriseUiOutputRoot('output/enterprise-ui-v6v7/final')}/tca-lineage`
   await mkdir(out, { recursive: true })
   await page.screenshot({ path: `${out}/fixed-old-after-correction.png`, fullPage: true })
   await writeFile(
@@ -63,24 +76,52 @@ test('TC 고정 원장 상세: 동일revision/hash의 담당·가정·수량단�
   )
   await page.keyboard.press('Escape')
   const mismatches = []
+  const fixedLedgerPattern = `**/tca-ledger-revisions/${old.revision.id}?**`
   for (const binding of ['ledger', 'boundary', 'line'] as const) {
-    await page.route(`**/tca-ledgers/${ledgerId}?**`, async (route) => {
+    let injected = 0
+    await page.route(fixedLedgerPattern, async (route) => {
+      const url = new URL(route.request().url())
+      expect(url.searchParams.get('dataMode')).toBe('demo')
+      expect(url.searchParams.get('expectedLedgerHash')).toBe(old.revision.payloadHash)
       const response = await route.fetch(),
         value = await response.json()
+      expect(response.status()).toBe(200)
       if (binding === 'ledger') value.revision.payloadHash = 'f'.repeat(64)
       else if (binding === 'boundary') value.boundary.payloadHash = 'f'.repeat(64)
       else for (const line of value.revision.lines) line.payloadHash = 'f'.repeat(64)
+      injected++
       await route.fulfill({ response, json: value })
     })
     await page.reload()
-    await expect(page.getByTestId('tca-fingerprint')).toHaveText(fingerprint)
+    await expect.poll(() => injected).toBeGreaterThan(0)
+    await expect(fixed.getByRole('alert')).toHaveText(
+      '같은 고정 TC의 범위·개정·hash 근거를 확인하지 못했습니다.',
+    )
+    await expect(page.getByLabel('근거 조회 TC 실행 ID', { exact: true })).toHaveValue(run)
+    await expect(currentUi.fixedTcaReference(page)).toHaveCount(0)
+    await expect(fixed.getByRole('table', { name: '현재 권한의 고정 TC 금액' })).toHaveCount(0)
+    await expect(fixed).not.toContainText(`책임 역할 ${labor.ownerRole}`)
+    await expect(page.getByTestId(`fixed-line-details-${labor.sourceLineKey}`)).toHaveCount(0)
+    const retainedResponse = await request.get(`${base}/tca-evaluations/${run}?dataMode=demo`, {
+      headers,
+    })
+    expect(retainedResponse.status()).toBe(200)
+    const retained = await retainedResponse.json()
+    expect(retained.fingerprint).toBe(fingerprint)
+    expect(retained.document.inputManifest.ledgerHash).toBe(old.revision.payloadHash)
+    mismatches.push({
+      binding,
+      injected,
+      detailedFieldsHidden: true,
+      fingerprintPreservedOnServer: retained.fingerprint,
+    })
+    await page.unroute(fixedLedgerPattern)
+    await currentUi.readFixedTca(page, request, run)
+    expect(await currentUi.fixedTcaFingerprint(page)).toBe(fingerprint)
     await button.click()
-    await expect(drawer).toContainText('이 결과와 같은 고정 원장 개정의 현재 읽기가 필요합니다.')
-    await expect(drawer).not.toContainText(`책임 역할 ${labor.ownerRole}`)
-    await expect(drawer.getByTestId(`fixed-line-details-${labor.sourceLineKey}`)).toHaveCount(0)
-    mismatches.push({ binding, detailedFieldsHidden: true, fingerprintPreserved: fingerprint })
+    await expect(drawer).toContainText(`책임 역할 ${labor.ownerRole}`)
+    await expect(drawer).not.toContainText('정정된 편집 담당')
     await page.keyboard.press('Escape')
-    await page.unroute(`**/tca-ledgers/${ledgerId}?**`)
   }
   await writeFile(
     `${out}/hash-mismatches.json`,
@@ -95,13 +136,18 @@ test('TC 고정 원장 상세: 동일revision/hash의 담당·가정·수량단�
     data: { memberStatus: 'removed' },
   })
   expect(denied.status()).toBe(200)
-  await fixed.getByRole('button', { name: '현재 권한으로 TC 다시 조회', exact: true }).click()
+  await fixed.getByRole('button', { name: '현재 권한으로 고정 TC 근거 조회', exact: true }).click()
+  expect(
+    (await request.get(`${base}/tca-evaluations/${run}?dataMode=demo`, { headers })).status(),
+  ).toBe(404)
   await expect(page.getByTestId('tca-fingerprint')).toHaveCount(0)
-  await expect(page.getByRole('dialog', { name: '고정 비용 근거 상세' })).toHaveCount(0)
+  await expect(drawer).toHaveCount(0)
   expect(await page.locator('main').innerText()).not.toContain(`책임 역할 ${labor.ownerRole}`)
   const restored = await request.post('/__ui-fixture/control', {
     headers,
     data: { memberStatus: 'active' },
   })
   expect(restored.status()).toBe(200)
+  const recovered = await currentUi.readFixedTca(page, request, run)
+  expect(recovered.fingerprint).toBe(fingerprint)
 })

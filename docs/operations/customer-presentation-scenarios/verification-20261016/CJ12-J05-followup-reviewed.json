@@ -1,0 +1,63 @@
+{
+  "status": 200,
+  "url": "http://localhost:56632/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/624f5dd1-f0bf-81f4-83c2-c1f75612a61c/review-requests/b70038f6-e135-40a6-a02f-97b5de11f1bc/transitions",
+  "request": {
+    "expectedRevisionId": "e878a897-fa06-4394-a645-39152c068cfc",
+    "expectedGeneration": 1,
+    "state": "reviewed",
+    "reason": "9월 공급 원가 816,000원이 재검토 기준 800,000원을 넘었습니다. 8월 고정 평가와 선택은 보존하며 다음 기간의 품질·전체 TCA를 추가 확인합니다.",
+    "supersededRequestExpectedHead": null,
+    "dataMode": "demo"
+  },
+  "body": {
+    "item": {
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "dataMode": "demo",
+      "requestId": "b70038f6-e135-40a6-a02f-97b5de11f1bc",
+      "revisionId": "d8020499-8fd9-44ba-965c-2c71d3f4739b",
+      "generation": 2,
+      "caseId": "624f5dd1-f0bf-81f4-83c2-c1f75612a61c",
+      "caseRevisionId": "67f0abb7-b547-8958-8e5d-e797f72ab01d",
+      "evaluationRunId": "4aba14d1-8b9b-8ff8-86cf-adb2d38df4dc",
+      "evaluationFingerprint": "c125456c5c2375d313b89118a157c2b2597dca2da3323a4b598fb0625a2ebd0d",
+      "state": "reviewed",
+      "ownerRole": "admin",
+      "assigneeUserId": null,
+      "reason": "9월 공급 원가 816,000원이 재검토 기준 800,000원을 넘었습니다. 8월 고정 평가와 선택은 보존하며 다음 기간의 품질·전체 TCA를 추가 확인합니다.",
+      "supersedesRequestId": null,
+      "workItemId": "aa935257-2ca7-4fa3-ac2a-c4e607335781",
+      "syntheticDependency": true,
+      "reviewedMeans": "review_only",
+      "availableTransitions": [],
+      "canAssign": false,
+      "nextActionOwner": {
+        "kind": "none",
+        "userId": null,
+        "role": null
+      },
+      "supersededRequestExpectedHead": null
+    },
+    "assigneeOptions": {
+      "roles": [
+        "editor",
+        "admin"
+      ],
+      "users": [
+        {
+          "userId": "00000000-0000-4000-8000-000000000101",
+          "displayName": "관리자",
+          "roles": [
+            "admin"
+          ]
+        },
+        {
+          "userId": "00000000-0000-4000-8000-000000000102",
+          "displayName": "구성원",
+          "roles": [
+            "editor"
+          ]
+        }
+      ]
+    }
+  }
+}

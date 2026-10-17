@@ -73,7 +73,7 @@ test('편집자가 발급한 링크를 익명으로 열고 프로젝트에 복�
     window.location.hash = `#link=${value}`
   }, token)
   await expect(publicPage.getByRole('heading', { name: '공개 검토안', exact: true })).toBeVisible()
-  const directory = resolve('captures/phase2b-7-3')
+  const directory = resolve(process.env.PLATFORM_TEST_CAPTURE_ROOT ?? 'captures', 'phase2b-7-3')
   await mkdir(directory, { recursive: true })
   for (const [width, height] of [
     [2560, 1440],

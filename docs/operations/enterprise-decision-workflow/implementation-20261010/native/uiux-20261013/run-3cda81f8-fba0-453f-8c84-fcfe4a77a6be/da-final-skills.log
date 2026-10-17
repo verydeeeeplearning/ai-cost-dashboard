@@ -1,0 +1,82 @@
+{
+  "mode": "operate",
+  "ok": true,
+  "available": [
+    {
+      "name": "impeccable",
+      "invocation": "impeccable",
+      "path": "C:\\Users\\aquap\\.agents\\skills\\impeccable\\SKILL.md",
+      "model_invocable": true,
+      "version": "",
+      "phases": [
+        "build",
+        "review"
+      ],
+      "required": true,
+      "purpose": "제품 정보 기록, 디자인 방향 선택, 구현 기준, critique와 audit"
+    },
+    {
+      "name": "emil-design-eng",
+      "invocation": "emil-design-eng",
+      "path": "C:\\Users\\aquap\\.agents\\skills\\emil-design-eng\\SKILL.md",
+      "model_invocable": true,
+      "version": "",
+      "phases": [
+        "build"
+      ],
+      "required": true,
+      "purpose": "세부 완성도, 컴포넌트, 상호작용 기준"
+    },
+    {
+      "name": "break-ui",
+      "invocation": "break-ui",
+      "path": "C:\\Users\\aquap\\.agents\\skills\\break-ui\\SKILL.md",
+      "model_invocable": true,
+      "version": "",
+      "phases": [
+        "review"
+      ],
+      "required": true,
+      "purpose": "현실적인 극단 데이터로 화면 깨짐 확인"
+    },
+    {
+      "name": "review-animations",
+      "invocation": "review-animations",
+      "path": "C:\\Users\\aquap\\.agents\\skills\\review-animations\\SKILL.md",
+      "model_invocable": false,
+      "version": "",
+      "phases": [
+        "review"
+      ],
+      "required": true,
+      "purpose": "움직임 검토"
+    },
+    {
+      "name": "redesign-existing-projects",
+      "invocation": "redesign-existing-projects",
+      "path": "C:\\Users\\aquap\\.agents\\skills\\redesign-existing-projects\\SKILL.md",
+      "model_invocable": true,
+      "version": "",
+      "phases": [
+        "build"
+      ],
+      "required": false,
+      "purpose": "기존 화면의 흔한 AI 디자인 패턴 점검"
+    },
+    {
+      "name": "mobile-native",
+      "invocation": "mobile-native",
+      "path": "C:\\Users\\aquap\\.agents\\skills\\mobile-native\\SKILL.md",
+      "model_invocable": true,
+      "version": "",
+      "phases": [
+        "review"
+      ],
+      "required": false,
+      "purpose": "휴대폰에서의 조작감 점검"
+    }
+  ],
+  "missing_required": [],
+  "missing_optional": [],
+  "platform": "codex"
+}

@@ -1,0 +1,26 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/infrastructure/db/enterprise-revision-fixed-proof-snapshot.test.ts (6 tests | 1 failed) 65ms
+   × observation 고정 검증은 같은 조직·mode의 호출자 부가 필드와 무관하게 재사용하고 다른 범위는 읽지 않습니다 9ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/infrastructure/db/enterprise-revision-fixed-proof-snapshot.test.ts > observation 고정 검증은 같은 조직·mode의 호출자 부가 필드와 무관하게 재사용하고 다른 범위는 읽지 않습니다
+AssertionError: expected "enterpriseMeasurementRevisionHash" to be called 1 times, but got 3 times
+ ❯ test/unit/infrastructure/db/enterprise-revision-fixed-proof-snapshot.test.ts:214:23
+    212|       expect(await f.read(snapshot.database, workItemScope)).toEqual(f…
+    213|       expect(await f.read(snapshot.database, otherWorkItemScope)).toEq…
+    214|       expect(f.proof).toHaveBeenCalledTimes(1)
+       |                       ^
+    215|
+    216|       expect(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Start at  10:32:34
+   Duration  8.94s (transform 72%, import 27%, tests 1%, worker 1%)
+

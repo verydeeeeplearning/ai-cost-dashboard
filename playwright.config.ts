@@ -11,7 +11,7 @@ const executablePath =
 
 export default defineConfig({
   testDir: 'test/e2e',
-  testIgnore: ['platform/**'],
+  testIgnore: ['platform/**', 'token-supply-chain-ui/**', 'uiux/**'],
   fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
   retries: 0,

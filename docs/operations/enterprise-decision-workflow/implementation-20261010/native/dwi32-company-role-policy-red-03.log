@@ -1,0 +1,39 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/infrastructure/synthetic-company-role-policy.test.ts (2 tests | 1 failed) 8ms
+   ❯ 합성 회사의 명시 역할 정책 (2)
+     × 기존 단일역할도 명시 정책으로 제공하되 이름이 비슷한 미등록역할을 추론하지 않습니다 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/infrastructure/synthetic-company-role-policy.test.ts > 합성 회사의 명시 역할 정책 > 기존 단일역할도 명시 정책으로 제공하되 이름이 비슷한 미등록역할을 추론하지 않습니다
+AssertionError: expected undefined to deeply equal [ 'operator', 'operator', …(2) ]
+
+- Expected:
+[
+  "operator",
+  "operator",
+  "operator",
+  "operator",
+]
+
++ Received:
+undefined
+
+ ❯ test/unit/infrastructure/synthetic-company-role-policy.test.ts:16:84
+     14|       Array(4).fill('support-operator'),
+     15|     )
+     16|     expect(syntheticCompanyDeclaredRolePolicy(['operator'])?.map((v) =…
+       |                                                                                    ^
+     17|     expect(syntheticCompanyDeclaredRolePolicy(['reviewer-name', 'opera…
+     18|     expect(syntheticCompanyDeclaredRolePolicy(['operator', 'reviewer',…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  05:57:08
+   Duration  211ms (transform 58%, import 24%, tests 11%, worker 6%)
+

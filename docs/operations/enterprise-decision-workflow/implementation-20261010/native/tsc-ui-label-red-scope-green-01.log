@@ -1,0 +1,50 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |dom| test/unit/presentation/enterprise/supply-chain-decision-review-consumer.test.tsx (5 tests | 1 failed) 592ms
+   × D03 후보의 비용 범위·기준·필수 조건과 누락 근거를 한국어로 설명합니다 79ms
+ ❯ |dom| test/unit/presentation/enterprise/supply-chain-followup-comparison.test.tsx (4 tests | 1 failed) 337ms
+   × D04의 적용 범위·청구 종료·직접 공동 결과 미확인을 다음 확인 조건으로 설명합니다 51ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/supply-chain-decision-review-consumer.test.tsx > D03 후보의 비용 범위·기준·필수 조건과 누락 근거를 한국어로 설명합니다
+Error: expect(element).toHaveTextContent()
+
+Expected element to have text content:
+  직접비 범위 · 기간 원가
+Received:
+  대안 6₩1000만direct_only · period_cost전체 TCA 근거 미확인 · TCA_SOURCE_UNCONFIRMEDpending_validationquality: unknownbudget: undeterminedRESULT_BINDING_UNFIXED평가 미확인 · 직접 joint 미확인 · 누락 미확인단위 미확인
+ ❯ test/unit/presentation/enterprise/supply-chain-decision-review-consumer.test.tsx:222:15
+    220|   const table = screen.getByRole('table', { name: '공급망 고정 대안과 원가 근거' })
+    221|   const row = within(table).getAllByRole('row')[1]!
+    222|   expect(row).toHaveTextContent('직접비 범위 · 기간 원가')
+       |               ^
+    223|   expect(row).toHaveTextContent('조건 확인 필요')
+    224|   expect(row).toHaveTextContent('품질: 미확인')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/supply-chain-followup-comparison.test.tsx > D04의 적용 범위·청구 종료·직접 공동 결과 미확인을 다음 확인 조건으로 설명합니다
+Error: expect(element).toHaveTextContent()
+
+Expected element to have text content:
+  실제 적용 범위가 아직 고정되지 않았습니다.
+Received:
+  기간 제공 원가미확인미확인미확인APPLICATION_COVERAGE_UNFIXED
+ ❯ test/unit/presentation/enterprise/supply-chain-followup-comparison.test.tsx:102:64
+    100|   } }} />)
+    101|   const table = screen.getByRole('table', { name: '고정 예상과 실제 관측' })
+    102|   expect(within(table).getByRole('row', { name: /기간 제공 원가/ })).toHaveT…
+       |                                                                ^
+    103|   expect(within(table).getByRole('row', { name: /joint당 원가/ })).toHave…
+    104|   expect(within(table).getByRole('row', { name: /직접 joint/ })).toHaveT…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 1 passed (3)
+      Tests  2 failed | 13 passed (15)
+   Start at  10:35:16
+   Duration  34.72s (environment 54%, setup 18%, transform 18%, import 7%, tests 3%)
+

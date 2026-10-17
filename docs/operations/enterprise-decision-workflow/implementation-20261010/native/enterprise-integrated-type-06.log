@@ -1,0 +1,21 @@
+
+> ai-cost-dashboard@0.1.0 typecheck C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> tsc --noEmit
+
+src/application/enterprise/use-cases/read-synthetic-company-usage-plan-basis.ts(38,30): error TS2345: Argument of type 'string | null' is not assignable to parameter of type 'string'.
+  Type 'null' is not assignable to type 'string'.
+src/infrastructure/enterprise/prepare-synthetic-company-observation-feed.ts(65,7): error TS2322: Type 'string' is not assignable to type '"commerce-decision-facts/1" | "commerce-decision-facts/2" | undefined'.
+src/infrastructure/enterprise/synthetic-company-template-profile.ts(265,13): error TS2345: Argument of type '(string | null)[]' is not assignable to parameter of type 'readonly string[]'.
+  Type 'string | null' is not assignable to type 'string'.
+    Type 'null' is not assignable to type 'string'.
+test/integration/http/enterprise/synthetic-company-settings.test.ts(13,3): error TS2724: '"@/infrastructure/enterprise/synthetic-company-template-profile"' has no exported member named 'LEGACY_SYNTHETIC_COMPANY_PROFILE_KEY'. Did you mean 'SYNTHETIC_COMPANY_PROFILE_KEY'?
+test/unit/application/enterprise/project-fixed-macro-investment.test.ts(2,45): error TS2307: Cannot find module '@/application/enterprise/project-fixed-macro-investment' or its corresponding type declarations.
+test/unit/presentation/enterprise/decision-workspace-electricity.test.tsx(158,7): error TS2322: Type '{ table: ({ pointId: string; evaluationRunId: string; alternativeRevisionId: string; modelCostOrigin: DecisionModelCostOrigin | null; cost: EnterpriseCostValueDto; ... 8 more ...; tcaInputs: { ...; }[]; } | { ...; })[]; ... 14 more ...; actions: readonly { readonly actionId: "read_graph_details" | "evaluate_automati...' is not assignable to type 'DecisionWorkspaceDto'.
+  Types of property 'table' are incompatible.
+    Type '({ pointId: string; evaluationRunId: string; alternativeRevisionId: string; modelCostOrigin: DecisionModelCostOrigin | null; cost: EnterpriseCostValueDto; ... 8 more ...; tcaInputs: { ...; }[]; } | { ...; })[]' is not assignable to type '{ pointId: string; evaluationRunId: string; alternativeRevisionId: string; modelCostOrigin: DecisionModelCostOrigin | null; cost: EnterpriseCostValueDto; ... 8 more ...; tcaInputs: { ...; }[]; }[]'.
+      Type '{ pointId: string; evaluationRunId: string; alternativeRevisionId: string; modelCostOrigin: DecisionModelCostOrigin | null; cost: EnterpriseCostValueDto; ... 8 more ...; tcaInputs: { ...; }[]; } | { ...; }' is not assignable to type '{ pointId: string; evaluationRunId: string; alternativeRevisionId: string; modelCostOrigin: DecisionModelCostOrigin | null; cost: EnterpriseCostValueDto; ... 8 more ...; tcaInputs: { ...; }[]; }'.
+        Type '{ tcaInputs: { alternativeRevisionId: string; runId: string; fingerprint: string; }[]; pointId: string; evaluationRunId: string; alternativeRevisionId: string; modelCostOrigin: DecisionModelCostOrigin | null; ... 8 more ...; quality: { ...; }; }' is not assignable to type '{ pointId: string; evaluationRunId: string; alternativeRevisionId: string; modelCostOrigin: DecisionModelCostOrigin | null; cost: EnterpriseCostValueDto; ... 8 more ...; tcaInputs: { ...; }[]; }'.
+          Types of property 'tcaInputs' are incompatible.
+            Type '{ alternativeRevisionId: string; runId: string; fingerprint: string; }[]' is not assignable to type '{ readonly alternativeRevisionId: string; readonly runId: string; readonly fingerprint: string; readonly inputHash: string; readonly resultHash: string; readonly engineVersion: string; readonly engineArtifactHash: string | null; readonly policyVersion: string; readonly boundaryRevisionId: string; readonly boundaryHa...'.
+              Type '{ alternativeRevisionId: string; runId: string; fingerprint: string; }' is missing the following properties from type '{ readonly alternativeRevisionId: string; readonly runId: string; readonly fingerprint: string; readonly inputHash: string; readonly resultHash: string; readonly engineVersion: string; readonly engineArtifactHash: string | null; readonly policyVersion: string; readonly boundaryRevisionId: string; readonly boundaryHa...': inputHash, resultHash, engineVersion, engineArtifactHash, and 3 more.
+ ELIFECYCLE  Command failed with exit code 2.

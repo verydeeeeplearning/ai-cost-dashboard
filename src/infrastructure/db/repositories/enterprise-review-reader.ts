@@ -41,6 +41,9 @@ import { tcaDecisionInputReferences } from '@/application/tca/decision-input-acc
 import { readTcaSupportBindings } from '@/application/tca/fixed-support-charges'
 import type { RequestContext } from '@/application/platform/request-context'
 import { EnterpriseDecisions } from '@/application/enterprise/use-cases/decisions'
+import { RegisteredSupplyChainComparisonHydrator } from '@/application/enterprise/registered-supply-chain-hydrator'
+import type { SupplyChainComparisonHydrator } from '@/application/enterprise/ports/supply-chain-comparison-hydrator'
+import { decisionFactDataReferences } from '@/application/enterprise/decision-fact-access'
 import { enterpriseCapabilities } from '@/application/enterprise/capabilities'
 import { createEnterpriseReadPorts, DrizzleEnterpriseUnitOfWork } from '../enterprise-unit-of-work'
 import { NodeSha256Hasher } from '@/infrastructure/hashing/node-sha256-hasher'
@@ -70,6 +73,9 @@ export class DrizzleEnterpriseReviewReader implements EnterpriseReviewReader {
     private readonly database: PlatformDatabase,
     private readonly common: EnterpriseReviewSources,
     private readonly observations: EnterpriseReviewObservationSources | null = null,
+    private readonly supplyChainHydrator: SupplyChainComparisonHydrator = new RegisteredSupplyChainComparisonHydrator(
+      { hasher: new NodeSha256Hasher() },
+    ),
   ) {}
   async listCandidates(
     scope: EnterpriseScope,
@@ -271,7 +277,8 @@ export class DrizzleEnterpriseReviewReader implements EnterpriseReviewReader {
     if (kind === 'decision') {
       const row =
         (await this.common.evaluations.getById(scope, runId)) ??
-        (await this.common.evaluations.getWorkflowById(scope, runId))
+        (await this.common.evaluations.getWorkflowById(scope, runId)) ??
+        (await this.common.evaluations.getSupplyChainById?.(scope, runId))
       if (!row) return null
       const revision = present(await this.common.cases.getRevision(scope, row.caseRevisionId)),
         identity = present(await this.common.cases.getById(scope, revision.entityId))
@@ -284,10 +291,14 @@ export class DrizzleEnterpriseReviewReader implements EnterpriseReviewReader {
               ? t.contractRevisionId
               : t.portfolioRevisionId,
       )
-      const manifest = row.document.result.inputManifest
-      const caseInput = 'caseInput' in manifest ? manifest.caseInput : manifest
-      if ('tcaInputs' in manifest)
-        for (const ref of manifest.tcaInputs) {
+      const caseInput =
+        row.document.format === 'ai-cost-dashboard/token-supply-chain-evaluation'
+          ? { alternativeRevisions: row.document.inputManifest.input.canonicalInput.alternatives }
+          : 'caseInput' in row.document.result.inputManifest
+            ? row.document.result.inputManifest.caseInput
+            : row.document.result.inputManifest
+      if (row.document.format === 'ai-cost-dashboard/decision-workflow-evaluation')
+        for (const ref of row.document.result.inputManifest.tcaInputs) {
           const packet = present(await this.getFixed(scope, 'tca', ref.runId))
           if (
             packet.fixed?.fingerprint !== ref.fingerprint ||
@@ -328,6 +339,48 @@ export class DrizzleEnterpriseReviewReader implements EnterpriseReviewReader {
               a.sources.push(...packet.sources)
               a.engineRefs.push(...packet.engineRefs)
             }
+          }
+      }
+      if (row.document.format === 'ai-cost-dashboard/token-supply-chain-evaluation') {
+        const input = row.document.inputManifest.input
+        if (
+          input.caseRevisionId !== revision.id ||
+          input.caseId !== revision.entityId ||
+          input.organizationId !== scope.organizationId ||
+          input.dataMode !== scope.dataMode ||
+          canonicalJson(input.canonicalInput.caseRevision) !== canonicalJson(revision)
+        )
+          throw new PlatformError('INTEGRITY_VIOLATION')
+        await this.inspect(
+          scope,
+          [input.canonicalInput.capacity],
+          [revision.id, ...caseInput.alternativeRevisions.map((ref) => ref.id), ...targets],
+          a,
+        )
+        for (const { packet } of input.canonicalInput.registeredResults)
+          if (packet.binding) {
+            const binding = packet.binding
+            const source = present(
+              await this.common.evidence.getSourceRevision(
+                binding.sourceContext,
+                binding.sourceRevisionId,
+              ),
+            )
+            if (canonicalJson(source.context) !== canonicalJson(binding.sourceContext))
+              throw new PlatformError('INTEGRITY_VIOLATION')
+            a.sources.push({ context: source.context, sourceRevisionId: source.id })
+            a.references.push(enterpriseEvidenceDataReference(source.context, source.sourceKind))
+          }
+        for (const row of input.canonicalInput.observationCosts)
+          for (const ref of row.value.sourceRefs) {
+            const captured = present(await this.common.facts?.getFact(scope, ref.sourceId, ref))
+            if (
+              captured.fact.payloadHash !== ref.payloadHash ||
+              captured.fact.organizationId !== scope.organizationId ||
+              captured.fact.dataMode !== scope.dataMode
+            )
+              throw new PlatformError('INTEGRITY_VIOLATION')
+            a.references.push(...decisionFactDataReferences(scope, [captured.fact.kind]))
           }
       }
       const fixed = this.fixed(kind, row.id, revision.id, row.document),
@@ -618,6 +671,15 @@ export class DrizzleEnterpriseReviewReader implements EnterpriseReviewReader {
       a.references.push(
         ...(await tcaDecisionInputReferences(this.common, sourceBoundary, source.lines)),
       )
+      if (
+        source.lines.some((line) =>
+          line.tags.some((tag) => tag.startsWith('synthetic-cost-scope:')),
+        )
+      ) {
+        if (!this.common.costScopeBindings) throw new PlatformError('INTEGRITY_VIOLATION')
+        const proof = await this.common.costScopeBindings.inspect(sourceBoundary, source.lines)
+        a.sources.push(proof.source, ...(proof.additionalSources ?? []))
+      }
     }
     await validateFacts(boundary, ledger)
     if (!ledger.lines.some((line) => supportChargeSourceId(line.tags) !== null)) return
@@ -750,7 +812,10 @@ export class DrizzleEnterpriseReviewReader implements EnterpriseReviewReader {
     const workflows = packet.engineRefs.filter(
       (ref) => ref.format === 'ai-cost-dashboard/decision-workflow-evaluation',
     )
-    if (workflows.length) {
+    const supplyChains = packet.engineRefs.filter(
+      (ref) => ref.format === 'ai-cost-dashboard/token-supply-chain-evaluation',
+    )
+    if (workflows.length || supplyChains.length) {
       if (!context || !packet.scope) throw new PlatformError('FORBIDDEN')
       const scope = packet.scope
       const now = new Date(at)
@@ -761,6 +826,7 @@ export class DrizzleEnterpriseReviewReader implements EnterpriseReviewReader {
         ids: new CryptoIdGenerator(),
         capabilities: enterpriseCapabilities(),
         publicObservations: new FixedEnterprisePublicObservationReader(),
+        supplyChainHydrator: this.supplyChainHydrator,
       })
       for (const ref of workflows) {
         const revision = present(await this.common.cases.getRevision(scope, ref.revisionId))
@@ -779,11 +845,56 @@ export class DrizzleEnterpriseReviewReader implements EnterpriseReviewReader {
         )
           throw new PlatformError('FINGERPRINT_CHANGED')
       }
+      for (const ref of supplyChains) {
+        const revision = present(await this.common.cases.getRevision(scope, ref.revisionId))
+        const checked = await decisions.readSupplyChainEvaluationInSnapshot(
+          { ...context, now },
+          { scope, caseId: revision.entityId, evaluationRunId: ref.runId },
+          current,
+          uses.includes('process') ? 'process' : 'read',
+        )
+        if (
+          checked.caseRevisionId !== ref.revisionId ||
+          checked.document.fingerprint !== ref.fingerprint ||
+          checked.document.inputManifestHash !== ref.inputHash ||
+          checked.document.resultHash !== ref.resultHash
+        )
+          throw new PlatformError('FINGERPRINT_CHANGED')
+        if (uses.includes('internal_report'))
+          await this.supplyChainHydrator.requireAccess(
+            { ...context, now },
+            checked.document.inputManifest.input,
+            current,
+            'internal_report',
+          )
+        if (
+          uses.some((use) => use !== 'read' && use !== 'process') &&
+          checked.document.result.publicEvidence.some((value) =>
+            uses.some(
+              (use) => use !== 'read' && use !== 'process' && !value.permittedUses.includes(use),
+            ),
+          )
+        )
+          throw new PlatformError('EVIDENCE_ACCESS_REVOKED')
+      }
     }
     const sources = [
       ...new Map(packet.sources.map((s) => [canonicalJson(s), s])).values(),
     ].toSorted((a, b) => canonicalJson(a).localeCompare(canonicalJson(b)))
     for (const source of sources) {
+      if (source.captureRevisionId) {
+        const capture = await this.common.evidence.getCapture(
+          source.context,
+          source.captureRevisionId,
+        )
+        const bytes = await this.common.evidence.readCaptureBytes(
+          source.context,
+          source.captureRevisionId,
+          at,
+        )
+        if (!capture || capture.sourceRevisionId !== source.sourceRevisionId || !bytes)
+          throw new PlatformError('EVIDENCE_ACCESS_REVOKED')
+      }
       const control = await this.common.evidence.getSourceControl(
         source.context,
         source.sourceRevisionId,

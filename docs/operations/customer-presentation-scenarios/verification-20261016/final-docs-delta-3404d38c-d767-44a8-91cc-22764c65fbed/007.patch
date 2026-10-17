@@ -1,0 +1,9 @@
+--- before/docs/HANDOFF_decision-workflow.md
++++ after/docs/HANDOFF_decision-workflow.md
+@@ -1,4 +1,6 @@
+ # 최신 모델 기반 의사결정 흐름 구현 인수인계
++
++**2026-10-17 고객 시연 검증 확정:** 60개 사례의 화면·정상 API·CSV와 독립 수치 대사, 12개 대표 조작을 확인했습니다. 전체 84개 기준은 로컬 확인 완료 79개·미완료 5개이며 28개 작업은 25개 확인 완료·3개 미완료입니다. 미완료는 CDA-064·065·074·075·076(간헐 CSV 통신, GET 감사 쓰기, 성능, 최종 버전 5세션 부하, 공통 품질)입니다. 실제 고객·Clerk/운영 PG·외부 배포·실모델은 미검증이고 push·태그·운영 DB 이행은 하지 않았습니다. [검증 보고서](operations/customer-presentation-scenarios/verification-20261016/verification-report.md), [84개 기준표](operations/customer-presentation-scenarios/verification-20261016/acceptance-review.md), [남은 문제](operations/customer-presentation-scenarios/verification-20261016/remaining-issues.md), [실행 안내](operations/customer-presentation-scenarios/verification-20261016/execution-guide.md)를 먼저 확인합니다. 실제 구현은 통합 worktree이며 source-checkpoint-26과 최종 생산 build12를 사용합니다. 아래 기록은 각 시점의 이력입니다.
+ 
+ **2026-10-12 Enterprise 분석 센터 추가:** 모델 성능·InferenceX GPU·공급 가격의 Main 모듈을 Enterprise 탐색에 연결하고 반복 시연 문구를 근거 상세로 정리했습니다. ECI와 AA 지표의 출처·사용 범위를 구분하며 공개 센터에서 조직 내부 AA 자료를 조회하지 않습니다. 실제 Next와 전체 Webpack 빌드를 확인했습니다. [최신 기록](operations/acp-analysis-20261012/README.md)을 따릅니다. 제한 있는 로컬 전달이며 기존 Enterprise 전체 작업·고객 연결·운영 검증의 완료 판정을 바꾸지 않습니다.
+ 

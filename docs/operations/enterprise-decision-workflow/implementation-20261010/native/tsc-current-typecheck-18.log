@@ -1,0 +1,18 @@
+
+> ai-cost-dashboard@0.1.0 typecheck C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> tsc --noEmit
+
+test/integration/http/enterprise/supply-chain-request-limits.test.ts(46,11): error TS2322: Type '"request" | "item" | "token" | "gpu_hour" | "person_minute" | "person_hour"' is not assignable to type '"request" | "item" | undefined'.
+  Type '"token"' is not assignable to type '"request" | "item" | undefined'.
+test/integration/http/enterprise/supply-chain-request-limits.test.ts(100,19): error TS2339: Property 'format' does not exist on type 'DecisionAnalysisFixedInput'.
+  Property 'format' does not exist on type 'LegacyDecisionAnalysisFixedInput'.
+test/integration/http/enterprise/supply-chain-request-limits.test.ts(101,26): error TS2339: Property 'scenarioIds' does not exist on type 'DecisionAnalysisFixedInput'.
+  Property 'scenarioIds' does not exist on type 'LegacyDecisionAnalysisFixedInput'.
+test/unit/application/enterprise/supply-chain-analysis-job.test.ts(255,17): error TS2540: Cannot assign to 'now' because it is a read-only property.
+test/unit/application/enterprise/supply-chain-analysis-job.test.ts(273,19): error TS2540: Cannot assign to 'now' because it is a read-only property.
+test/unit/application/enterprise/supply-chain-analysis-job.test.ts(294,15): error TS2540: Cannot assign to 'now' because it is a read-only property.
+test/unit/application/enterprise/supply-chain-analysis-job.test.ts(297,15): error TS2540: Cannot assign to 'now' because it is a read-only property.
+test/unit/application/enterprise/supply-chain-analysis-job.test.ts(322,17): error TS2540: Cannot assign to 'now' because it is a read-only property.
+test/unit/application/enterprise/supply-chain-analysis-job.test.ts(353,17): error TS2540: Cannot assign to 'now' because it is a read-only property.
+test/unit/application/enterprise/supply-chain-analysis-job.test.ts(398,15): error TS2540: Cannot assign to 'now' because it is a read-only property.
+ ELIFECYCLE  Command failed with exit code 2.

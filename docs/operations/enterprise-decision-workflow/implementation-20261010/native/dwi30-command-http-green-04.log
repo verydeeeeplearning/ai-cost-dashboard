@@ -1,0 +1,29 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+{"syntheticStepTimings":[{"name":"command-options GET","durationMs":26704,"queries":0,"reads":0},{"name":"decisions","durationMs":3868,"queries":2,"reads":0},{"name":"command-options GET","durationMs":32736,"queries":0,"reads":0},{"name":"authorizations","durationMs":4339,"queries":2,"reads":0},{"name":"command-options GET","durationMs":43485,"queries":0,"reads":0},{"name":"budget-links","durationMs":10285,"queries":2,"reads":0},{"name":"command-options GET","durationMs":41010,"queries":0,"reads":0},{"name":"budget-links","durationMs":12097,"queries":2,"reads":0},{"name":"command-options GET","durationMs":44509,"queries":0,"reads":0},{"name":"revisions","durationMs":2005,"queries":2,"reads":0},{"name":"command-options GET","durationMs":48608,"queries":0,"reads":0},{"name":"budget-links","durationMs":11937,"queries":2,"reads":0},{"name":"command-options GET","durationMs":38451,"queries":0,"reads":0},{"name":"command-options GET","durationMs":974,"queries":0,"reads":0}]}
+ ❯ |db| test/integration/http/enterprise/investment-command-options.test.ts (2 tests | 1 failed) 339038ms
+   ❯ 서버 승인·예산 옵션으로 연결하는 실제 합성 SQL/HTTP (2)
+     × ID·기간 매핑·배정 금액은 조회한 옵션을 쓰며 선택·승인·예약·연결 뒤 GET도 복원합니다 321028ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/investment-command-options.test.ts > 서버 승인·예산 옵션으로 연결하는 실제 합성 SQL/HTTP > ID·기간 매핑·배정 금액은 조회한 옵션을 쓰며 선택·승인·예약·연결 뒤 GET도 복원합니다
+Error: Test timed out in 180000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ test/integration/http/enterprise/investment-command-options.test.ts:18:3
+     16|   })
+     17|
+     18|   it('ID·기간 매핑·배정 금액은 조회한 옵션을 쓰며 선택·승인·예약·연결 뒤 GET도 복원합니다', async () =…
+       |   ^
+     19|     const { f, post, routes, fixed, readOptions } = fixture
+     20|     const counts = async () =>
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  23:12:59
+   Duration  346.32s (tests 98%, transform 2%, import 1%)
+

@@ -1,0 +1,60 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |dom| test/unit/presentation/enterprise/canonical-tca-lineage-mount.test.tsx (3 tests | 1 failed) 440ms
+   ❯ 정식 TC 근거 패널 조립 (3)
+     × view가 없어져도 고정 슬롯은 유지하고 기존 금액·CSV 표시는 사용하지 않는다 87ms
+ ❯ |dom| test/unit/presentation/enterprise/server-tca-panel.test.tsx (6 tests | 1 failed) 335ms
+   ❯ 서버 TC 현재 접근 projection (6)
+     × 다른 실행·지문·권한·처리 상태의 이전 CSV는 고정 근거 표시에서 숨긴다 16ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/canonical-tca-lineage-mount.test.tsx > 정식 TC 근거 패널 조립 > view가 없어져도 고정 슬롯은 유지하고 기존 금액·CSV 표시는 사용하지 않는다
+Error: expect(element).not.toBeInTheDocument()
+
+expected document not to contain element, found <textarea
+  aria-label="서버 CSV 본문"
+  class="_form_ab6d17"
+  readonly=""
+  rows="8"
+>
+  OLD_PRIVATE_AMOUNT
+</textarea> instead
+ ❯ test/unit/presentation/enterprise/canonical-tca-lineage-mount.test.tsx:39:66
+     37|     expect(screen.getByText('현재 권한 근거 조회 슬롯')).toBeInTheDocument()
+     38|     expect(screen.queryByText('old.csv')).not.toBeInTheDocument()
+     39|     expect(screen.queryByDisplayValue('OLD_PRIVATE_AMOUNT')).not.toBeI…
+       |                                                                  ^
+     40|     expect(screen.queryByTestId('tc-fixed-total')).not.toBeInTheDocume…
+     41|     rerender(<ServerTcaPanel {...common} view={null} file={null} />)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/server-tca-panel.test.tsx > 서버 TC 현재 접근 projection > 다른 실행·지문·권한·처리 상태의 이전 CSV는 고정 근거 표시에서 숨긴다
+Error: expect(element).not.toBeInTheDocument()
+
+expected document not to contain element, found <textarea
+  aria-label="서버 CSV 본문"
+  class="_form_ab6d17"
+  readonly=""
+  rows="8"
+>
+  aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+</textarea> instead
+ ❯ test/unit/presentation/enterprise/server-tca-panel.test.tsx:130:56
+    128|     ]) {
+    129|       rerender(<ServerTcaPanel {...props} {...changed} />)
+    130|       expect(screen.queryByLabelText('서버 CSV 본문')).not.toBeInTheDocume…
+       |                                                        ^
+    131|       expect(screen.queryByText(/fixed.csv/)).not.toBeInTheDocument()
+    132|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  2 failed | 7 passed (9)
+   Start at  06:00:10
+   Duration  7.92s (environment 42%, transform 19%, setup 18%, import 11%, tests 10%)
+

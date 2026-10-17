@@ -15,7 +15,7 @@ const PRICE_CSV = [
 
 test.setTimeout(300_000)
 test('가격 관리 목록·후보·변경 세트 상세를 해상도 5개에서 확인한다', async ({ page }) => {
-  const directory = resolve('captures/phase2c-2-8')
+  const directory = resolve(process.env.PLATFORM_TEST_CAPTURE_ROOT ?? 'captures', 'phase2c-2-8')
   await mkdir(directory, { recursive: true })
   const capture = async (target: Page, name: string) => {
     for (const [width, height] of [

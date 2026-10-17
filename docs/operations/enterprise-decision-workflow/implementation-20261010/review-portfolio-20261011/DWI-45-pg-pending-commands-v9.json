@@ -1,0 +1,43 @@
+{
+  "status": "prepared_not_executed",
+  "sourceCheckpoint": "DWI-45-performance-checkpoint-v9-result.json",
+  "sourceHashesVerified": true,
+  "sourceDriftDetected": false,
+  "sourceFilesVerifiedCount": 36,
+  "sequence": [
+    {
+      "run": "dwi45-seed-one-ledger-billing-pg-78",
+      "fixtureCount": 1,
+      "database": "actual PostgreSQL; preserved unique database",
+      "environment": {
+        "ENTERPRISE_DECISION_SEED_PROFILE": "1",
+        "ENTERPRISE_TEST_POSTGRES_PORT": "55445"
+      },
+      "runnerArguments": [
+        "exec",
+        "vitest",
+        "run",
+        "test/integration/performance/enterprise-decision-seed-profile.test.ts"
+      ],
+      "purpose": "결합 batch의 정상 1업무·365일·730fact 준비 비용을 측정합니다. GET p95는 측정하지 않습니다."
+    },
+    {
+      "run": "dwi45-billing-line-batch-http-green-84",
+      "fixtureCount": 1,
+      "database": "existing normal SQL HTTP fixture",
+      "runnerArguments": [
+        "exec",
+        "vitest",
+        "run",
+        "test/integration/http/billing-ledger-materialization.test.ts",
+        "-t",
+        "30USD 원천을 저장하고 Input7/Result3 고정 실행과 서버 CSV에 연결한다"
+      ],
+      "purpose": "기존 실제 고정 청구 proof의 정상 생성·실행·CSV 조회를 확인합니다."
+    }
+  ],
+  "requiresCoordination": "C DB0 및 root 순서 조율 뒤 순차 실행하며 Next/build와 겹치지 않습니다.",
+  "full50BusinessGoalSatisfied": false,
+  "readP95Measured": false,
+  "preserveExistingEvidence": true
+}

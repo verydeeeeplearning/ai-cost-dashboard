@@ -1,4 +1,9 @@
+import {
+  enterpriseUiOrigin,
+  enterpriseUiOutputRoot,
+} from '../../support/enterprise-ui-runtime-paths'
 import { test, expect, type APIRequestContext } from '@playwright/test'
+import { expectServerErrorDetails } from './server-error-details'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import type { EnterpriseCustomerReview } from '@/domain/enterprise/customer-review'
@@ -6,7 +11,7 @@ const headers = { Authorization: 'Bearer synthetic-session', 'x-ui-next-http': '
   base = '/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews'
 const disabled = process.env.ENTERPRISE_UI_CUSTOMER_REVIEW_TEST === 'disabled'
 const output = resolve(
-  process.env.ENTERPRISE_UI_REPAIR_OUTPUT ?? 'output/enterprise-ui-v6v7/j08-followup/browser',
+  enterpriseUiOutputRoot('output/enterprise-ui-v6v7/j08-followup/browser'),
   'customer-review-server',
 )
 async function stats(request: APIRequestContext) {
@@ -26,7 +31,7 @@ test('J08 초기 입력서 writer 비활성은 actual Next 422이며 서버·브
   ).toBeEnabled()
   await panel.getByRole('button', { name: '새 서버 초기 입력서 저장 확인', exact: true }).click()
   await page.getByRole('button', { name: '서버 초기 입력서 생성', exact: true }).click()
-  await expect(panel.getByRole('alert')).toContainText('HTTP 422')
+  await expectServerErrorDetails(panel, 'HTTP 422')
   expect((await stats(request)).counts).toEqual(before.counts)
   await writeFile(
     resolve(output, 'disabled-proof.json'),
@@ -83,7 +88,7 @@ test('J08 초기 입력서만 실제 서버 저장·응답유실 같은UUID재�
       el.click()
       el.click()
     })
-  await expect(panel.getByRole('alert')).toContainText('HTTP 503')
+  await expectServerErrorDetails(panel, 'HTTP 503')
   expect(network).toHaveLength(1)
   const afterLostAck = await stats(request)
   expect(afterLostAck.counts.customer_reviews).toBe(before.counts.customer_reviews + 1)
@@ -120,7 +125,11 @@ test('J08 초기 입력서만 실제 서버 저장·응답유실 같은UUID재�
   expect(view.id).not.toBe(view.revisionId)
   expect(view.requirements.every((n) => n.fixed === null && n.status === 'missing')).toBe(true)
   const conflict = await request.post(base, {
-    headers: { ...headers, Origin: 'http://localhost:3192', 'Idempotency-Key': network[0]!.key! },
+    headers: {
+      ...headers,
+      Origin: enterpriseUiOrigin(3192, 'localhost'),
+      'Idempotency-Key': network[0]!.key!,
+    },
     data: { fixtureId: 'PF-Q4' },
   })
   expect(conflict.status()).toBe(409)
@@ -142,7 +151,7 @@ test('J08 초기 입력서만 실제 서버 저장·응답유실 같은UUID재�
   await panel
     .getByRole('button', { name: '현재 권한으로 서버 입력서 다시 조회', exact: true })
     .click()
-  await expect(panel.getByRole('alert')).toContainText('HTTP 404')
+  await expectServerErrorDetails(panel, 'HTTP 404')
   await expect(panel.getByTestId('server-customer-review-initial')).toHaveCount(0)
   expect((await request.get(`${base}/${id}?dataMode=customer`, { headers })).status()).toBe(404)
   await request.post('/__ui-fixture/control', { headers, data: { memberStatus: 'active' } })

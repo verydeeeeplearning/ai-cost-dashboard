@@ -1,0 +1,118 @@
+
+Running 6 tests using 1 worker
+
+(node:3712) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 test\e2e\uiux\hostile.spec.ts:12:7 › J09 320px 원래 그래프의 겹침·표 touch·키보드·큰 원값을 표시 stub으로 확인합니다 (7.6s)
+  ok 2 test\e2e\uiux\hostile.spec.ts:12:7 › J09 390px 원래 그래프의 겹침·표 touch·키보드·큰 원값을 표시 stub으로 확인합니다 (5.1s)
+  ok 3 test\e2e\uiux\mobile-target.spec.ts:3:5 › 모바일 전사 메뉴의 실제 누름 영역과 axe 상세를 대사합니다 (5.4s)
+  ok 4 test\e2e\uiux\native-zoom.spec.ts:13:5 › J10 실제 Chrome 200%에서 S·D02·X01의 줄바꿈과 표 접근을 확인합니다 (1.1m)
+  x  5 test\e2e\uiux\visual.spec.ts:3:5 › J09 J10 실제 크기·테마·근거 접근·움직임 감소를 확인합니다 (26.9s)
+(node:7984) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 6 test\e2e\uiux\visual.spec.ts:136:5 › J10 D03·D04·공개 분석·Main의 설명과 공통 셸을 유지합니다 (42.0s)
+
+
+  1) test\e2e\uiux\visual.spec.ts:3:5 › J09 J10 실제 크기·테마·근거 접근·움직임 감소를 확인합니다 ───────────────────────
+
+    Error: d02/320/dark axe 위반
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 66
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+    +     "help": "Elements must meet minimum color contrast ratio thresholds",
+    +     "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/color-contrast?application=axeAPI",
+    +     "id": "color-contrast",
+    +     "impact": "serious",
+    +     "nodes": Array [
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [
+    +           Object {
+    +             "data": Object {
+    +               "bgColor": "#606762",
+    +               "colorParse": undefined,
+    +               "contrastRatio": 3.18,
+    +               "expectedContrastRatio": "4.5:1",
+    +               "fgColor": "#b7c3b6",
+    +               "fontSize": "12.0pt (16px)",
+    +               "fontWeight": "normal",
+    +               "messageKey": null,
+    +               "shadowColor": undefined,
+    +             },
+    +             "id": "color-contrast",
+    +             "impact": "serious",
+    +             "message": "Element has insufficient color contrast of 3.18 (foreground color: #b7c3b6, background color: #606762, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +             "relatedNodes": Array [
+    +               Object {
+    +                 "html": "<button type=\"button\" aria-describedby=\"_r_0_-theme\"><svg aria-hidden=\"true\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 15a8 8 0 0 1-11-11 8 8 0 1 0 11 11\"></path></svg>라이트 모드</button>",
+    +                 "target": Array [
+    +                   "button[aria-describedby=\"_r_0_-theme\"]",
+    +                 ],
+    +               },
+    +               Object {
+    +                 "html": "<header class=\"enterprise-shell_header__FTWpP\">",
+    +                 "target": Array [
+    +                   "header",
+    +                 ],
+    +               },
+    +             ],
+    +           },
+    +         ],
+    +         "failureSummary": "Fix any of the following:
+    +   Element has insufficient color contrast of 3.18 (foreground color: #b7c3b6, background color: #606762, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1",
+    +         "html": "<button type=\"button\" aria-describedby=\"_r_0_-theme\"><svg aria-hidden=\"true\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 15a8 8 0 0 1-11-11 8 8 0 1 0 11 11\"></path></svg>라이트 모드</button>",
+    +         "impact": "serious",
+    +         "none": Array [],
+    +         "target": Array [
+    +           "button[aria-describedby=\"_r_0_-theme\"]",
+    +         ],
+    +       },
+    +     ],
+    +     "tags": Array [
+    +       "cat.color",
+    +       "wcag2aa",
+    +       "wcag143",
+    +       "TTv5",
+    +       "TT13.c",
+    +       "EN-301-549",
+    +       "EN-9.1.4.3",
+    +       "ACT",
+    +       "RGAAv4",
+    +       "RGAA-3.2.1",
+    +     ],
+    +   },
+    + ]
+
+      71 |           body: JSON.stringify(accessibility), contentType: 'application/json',
+      72 |         })
+    > 73 |         expect(accessibility.violations, `${route.name}/${width}/${theme} axe 위반`).toEqual([])
+         |                                                                                    ^
+      74 |         await page.screenshot({ path: testInfo.outputPath(`${route.name}-${theme}-${width}.png`) })
+      75 |       }
+      76 |     }
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\uiux\visual.spec.ts:73:84
+
+    attachment #17: screenshot (image/png) ─────────────────────────────────────────────────────────
+    output\playwright\ea9c7c8b-3932-4c99-b51b-73f69e470a57\uiux\browser\visual-J09-J10-실제-크기·테마·근거-접근·움직임-감소를-확인합니다\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\playwright\ea9c7c8b-3932-4c99-b51b-73f69e470a57\uiux\browser\visual-J09-J10-실제-크기·테마·근거-접근·움직임-감소를-확인합니다\error-context.md
+
+    attachment #19: trace (application/zip) ────────────────────────────────────────────────────────
+    output\playwright\ea9c7c8b-3932-4c99-b51b-73f69e470a57\uiux\browser\visual-J09-J10-실제-크기·테마·근거-접근·움직임-감소를-확인합니다\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\playwright\ea9c7c8b-3932-4c99-b51b-73f69e470a57\uiux\browser\visual-J09-J10-실제-크기·테마·근거-접근·움직임-감소를-확인합니다\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    test\e2e\uiux\visual.spec.ts:3:5 › J09 J10 실제 크기·테마·근거 접근·움직임 감소를 확인합니다 ────────────────────────
+  5 passed (2.6m)

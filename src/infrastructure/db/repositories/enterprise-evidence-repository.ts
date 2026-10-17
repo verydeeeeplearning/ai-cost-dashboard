@@ -38,6 +38,8 @@ import {
 import type { PlatformDatabase } from './platform-database'
 import { DbEvidenceStore } from './db-evidence-store'
 import { readEvidenceRawExpiry } from './evidence-retention-repository'
+import { readReadonlyEvidenceSourceRow } from '../readonly-evidence-source-batch'
+import { memoReadonlyFixedProof } from '../readonly-query-snapshot'
 type Row = Record<string, unknown>
 type Parser<T> = { safeParse(input: unknown): { success: true; data: T } | { success: false } }
 const same = (a: unknown, b: unknown) => String(a).toLowerCase() === String(b).toLowerCase()
@@ -98,15 +100,26 @@ export class DrizzleEnterpriseEvidenceRepository implements EnterpriseEvidenceRe
     id: string,
     schema: Parser<T>,
   ): Promise<{ value: T; row: Row } | null> {
-    const result = await this.database.execute(
-        sql`select * from ${sql.identifier(table)} where id=${id} and scope_key=${enterpriseEvidenceScopeKey(context)}`,
-      ),
-      row = result.rows[0]
-    if (row === undefined) return null
-    const parsed = schema.safeParse(row.payload)
-    if (!parsed.success) throw new PlatformError('INTEGRITY_VIOLATION')
-    this.verify(row, parsed.data, context)
-    return { value: parsed.data, row }
+    const scopeKey = enterpriseEvidenceScopeKey(context)
+    const prepared = readReadonlyEvidenceSourceRow(this.database, table, scopeKey, id)
+    const row =
+      prepared === undefined
+        ? (
+            await this.database.execute(
+              sql`select * from ${sql.identifier(table)} where id=${id} and scope_key=${scopeKey}`,
+            )
+          ).rows[0]
+        : prepared
+    if (row == null) return null
+    const decode = async () => {
+      const parsed = schema.safeParse(row.payload)
+      if (!parsed.success) throw new PlatformError('INTEGRITY_VIOLATION')
+      this.verify(row, parsed.data, context)
+      return { value: parsed.data, row }
+    }
+    return prepared === undefined
+      ? decode()
+      : memoReadonlyFixedProof(this.database, 'evidence', { table, scopeKey, row }, decode)
   }
   private checkHash(value: EnterpriseRevision) {
     if (enterpriseEvidenceRevisionHash(value) !== value.payloadHash)
@@ -324,11 +337,24 @@ export class DrizzleEnterpriseEvidenceRepository implements EnterpriseEvidenceRe
     sourceRevisionId: string,
     lock = false,
   ): Promise<EnterpriseSourceControl | null> {
-    const result = await this.database.execute(
-        sql`select * from enterprise_evidence_source_controls where scope_key=${enterpriseEvidenceScopeKey(context)} and source_revision_id=${sourceRevisionId} ${lock ? sql`for update` : sql``}`,
-      ),
-      row = result.rows[0]
-    if (row === undefined) return null
+    const scopeKey = enterpriseEvidenceScopeKey(context)
+    const prepared = lock
+      ? undefined
+      : readReadonlyEvidenceSourceRow(
+          this.database,
+          'enterprise_evidence_source_controls',
+          scopeKey,
+          sourceRevisionId,
+        )
+    const row =
+      prepared === undefined
+        ? (
+            await this.database.execute(
+              sql`select * from enterprise_evidence_source_controls where scope_key=${scopeKey} and source_revision_id=${sourceRevisionId} ${lock ? sql`for update` : sql``}`,
+            )
+          ).rows[0]
+        : prepared
+    if (row == null) return null
     const rights =
       row.current_rights_revision_id === null
         ? null

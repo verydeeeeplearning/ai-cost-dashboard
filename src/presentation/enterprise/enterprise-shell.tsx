@@ -13,11 +13,14 @@ import {
 import type { EnterpriseShellWorkspaceContext } from '@/application/enterprise/dtos/ui-editing'
 import Link from 'next/link'
 import { AppShell } from '@/presentation/components/app-shell'
-import type {
-  EnterpriseScreenContextDto,
-  EnterpriseNavigationArea,
+import { AcpHeaderTools } from '@/presentation/components/acp-header-tools'
+import {
+  DEMO_NAVIGATION_PATHS,
+  type EnterpriseScreenContextDto,
+  type EnterpriseNavigationArea,
 } from '@/application/enterprise/dtos/screen-context'
 import styles from './enterprise-shell.module.css'
+import { usePresentationNavigation } from './presentation-navigation-context'
 
 export type EnterpriseShellBasisController = {
   readonly busy: boolean
@@ -67,6 +70,7 @@ export function enterpriseContextHref(href: string, context?: EnterpriseShellWor
 type IconName =
   | 'home'
   | 'case'
+  | 'analysis'
   | 'cost'
   | 'resource'
   | 'investment'
@@ -93,6 +97,13 @@ export function EnterpriseIcon({
       <>
         <rect x="5" y="5" width="15" height="17" rx="2" />
         <path d="M9 5V2m7 3V2M8 12l2 2 4-5m-3 8h5" />
+      </>
+    ),
+    analysis: (
+      <>
+        <path d="M3 3v18h18M7 16l4-6 4 3 5-8" />
+        <circle cx="7" cy="16" r="1" />
+        <circle cx="15" cy="13" r="1" />
       </>
     ),
     cost: (
@@ -159,12 +170,13 @@ export function EnterpriseIcon({
   )
 }
 const navigation = [
-  ['home', '전사 현황'],
+  ['home', '결정 현황'],
   ['case', '업무·안건'],
+  ['analysis', '분석 센터'],
   ['cost', '대안·비용'],
   ['resource', '자원·계약'],
   ['investment', '투자·승인'],
-  ['evidence', '실적·근거'],
+  ['evidence', '실행·성과'],
 ] as const
 
 export function EnterpriseShell({
@@ -177,10 +189,14 @@ export function EnterpriseShell({
   navHrefs,
   context,
   readOnlyComparison,
+  headerTools,
+  organizationLabel,
 }: {
+  readonly organizationLabel?: string
+  readonly headerTools?: ReactNode
   readonly readOnlyComparison?: {
     readonly currency: string
-    readonly costBasis: 'cash' | 'period_cost' | 'multiple'
+    readonly costBasis: 'cash' | 'period_cost' | 'multiple' | 'commercial'
   } | null
   readonly context?: EnterpriseShellWorkspaceContext
   readonly dto: EnterpriseScreenContextDto
@@ -200,6 +216,8 @@ export function EnterpriseShell({
   }
   readonly navHrefs?: Partial<Readonly<Record<EnterpriseNavigationArea, string>>>
 }) {
+  const presentationNavigation = usePresentationNavigation()
+  const NavigationLink = presentationNavigation ? 'a' : Link
   const [published, setPublished] = useState<PublishedContext | null>(null)
   const publisher = useMemo(
     () => ({
@@ -216,14 +234,6 @@ export function EnterpriseShell({
   }
   const [collapsed, setCollapsed] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
-  const paths = {
-    home: '/enterprise/demo',
-    case: '/enterprise/demo/services/support',
-    cost: '/enterprise/demo/decision-cases/assist',
-    resource: '/enterprise/demo/resources/shared-eval',
-    investment: '/enterprise/demo/portfolios/q4-review',
-    evidence: '/enterprise/demo/services/support/actuals',
-  }
   const activeTabs =
     tabs ??
     (dto.dataMode === 'customer'
@@ -246,6 +256,7 @@ export function EnterpriseShell({
         }}
       >
         <AppShell
+          showHeaderTools={false}
           nav={
             <nav className={styles.rail} aria-label="전사 의사결정 메뉴">
               <button
@@ -269,20 +280,44 @@ export function EnterpriseShell({
                   <path d="M3 5h18M3 12h18M3 19h18" />
                 </svg>
               </button>
-              <span className={styles.mobileTitle}>{dto.title}</span>
-              <div className={styles.brand}>AI 비용 의사결정 대시보드</div>
+              <span className={styles.mobileTitle} aria-label="ACP Token Supply Chain Optimizer">
+                <strong>ACP</strong>
+                <span className={styles.mobileBrandName}>Token Supply Chain Optimizer</span>
+              </span>
+              <div className={styles.brand} aria-label="ACP Token Supply Chain Optimizer">
+                <strong className={styles.brandMark}>ACP</strong>
+                <span>
+                  Token Supply Chain
+                  <br />
+                  Optimizer
+                </span>
+              </div>
               <div
                 id="enterprise-navigation"
                 className={`${styles.navigation} ${mobileOpen ? styles.mobileOpen : ''}`}
               >
                 {navigation.map(([icon, label]) => {
                   const href =
+                    (presentationNavigation
+                      ? icon === 'case' || icon === 'cost'
+                        ? presentationNavigation.caseHref
+                        : presentationNavigation.homeHref +
+                          (icon === 'resource'
+                            ? '&family=D'
+                            : icon === 'investment'
+                              ? '&family=F'
+                              : icon === 'evidence'
+                                ? '&family=G'
+                                : icon === 'analysis'
+                                  ? '&family=A'
+                                  : '')
+                      : undefined) ??
                     navHrefs?.[icon] ??
                     (dto.dataMode === 'demo' && readOnlyComparison === undefined
-                      ? paths[icon]
+                      ? DEMO_NAVIGATION_PATHS[icon]
                       : undefined)
                   return href ? (
-                    <Link
+                    <NavigationLink
                       key={icon}
                       className={icon === activeArea ? styles.active : undefined}
                       href={enterpriseContextHref(href, current)}
@@ -293,7 +328,7 @@ export function EnterpriseShell({
                     >
                       <EnterpriseIcon name={icon} />
                       <span>{label}</span>
-                    </Link>
+                    </NavigationLink>
                   ) : (
                     <button
                       key={icon}
@@ -307,6 +342,17 @@ export function EnterpriseShell({
                   )
                 })}
               </div>
+              {dto.dataMode === 'demo' && !presentationNavigation && (
+                <a
+                  className={styles.productLink}
+                  href="https://acp-cost-intelligence.vercel.app/"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  ACP Cost Intelligence
+                  <small>사용·비용 관측 제품의 시연 화면</small>
+                </a>
+              )}
               <button
                 className={styles.collapse}
                 type="button"
@@ -322,135 +368,200 @@ export function EnterpriseShell({
           bar={
             <>
               <header className={styles.header}>
-                <div className={styles.titleBlock}>
-                  <div className={styles.titleLine}>
-                    <h1>{dto.title}</h1>
-                    <span
-                      className={styles.demo}
-                      data-confirm={dto.dataMode === 'demo' ? 'synthetic' : 'customer'}
+                <div className={styles.headingRow}>
+                  <div className={styles.titleBlock}>
+                    <div className={styles.titleLine}>
+                      <h1>{dto.title}</h1>
+                    </div>
+                    <p>
+                      <span aria-label="조직 문맥">
+                        {organizationLabel ?? (dto.dataMode === 'demo' ? '검토 공간' : '현재 조직')}
+                      </span>{' '}
+                      · {dto.periodLabel}
+                    </p>
+                    {activeArea === 'case' && statusLabel === '결정 검토' && (
+                      <p className={styles.decisionStage}>
+                        업무·안건의 개별 결정 검토입니다. 전사 투자·승인은 별도 메뉴에서 확인합니다.
+                      </p>
+                    )}
+                    <details
+                      className={styles.contextDetails}
+                      data-confirm={
+                        activeArea === 'analysis'
+                          ? 'public-reference'
+                          : dto.dataMode === 'demo'
+                            ? 'reference-input'
+                            : 'source-records'
+                      }
                     >
-                      {dto.dataMode === 'demo' ? '합성 시연 데이터' : '고객 검토 자료'}
-                    </span>
+                      <summary>자료 근거</summary>
+                      <p>
+                        {activeArea === 'analysis'
+                          ? '공개 가격·벤치마크와 참고 비교 가정을 사용합니다. 원천별 기준일·단위·적용 범위는 각 분석의 근거에서 확인합니다.'
+                          : dto.dataMode === 'demo'
+                            ? '예시 입력이며 실제 고객 계약·승인·지급·실현 성과를 뜻하지 않습니다.'
+                            : '자료마다 원천과 확인 범위를 확인합니다. 고정 평가·선택·승인·지급은 각각 별도 근거입니다.'}
+                      </p>
+                      {current && (
+                        <dl className={styles.workspaceContext} aria-label="현재 검토 문맥">
+                          <div>
+                            <dt>조직</dt>
+                            <dd>{current.scope.organizationId}</dd>
+                          </div>
+                          <div>
+                            <dt>업무</dt>
+                            <dd>
+                              {current.service.name} · {current.service.entityId}
+                            </dd>
+                          </div>
+                          <div>
+                            <dt>기간</dt>
+                            <dd>
+                              {current.period.start} ~ {current.period.end} ·{' '}
+                              {current.period.timeZone}
+                            </dd>
+                          </div>
+                          <div>
+                            <dt>기준 대안</dt>
+                            <dd>
+                              {current.baseline.baselineAlternativeRevisionId ??
+                                '미선택 · 비교 보류'}
+                            </dd>
+                          </div>
+                        </dl>
+                      )}
+                    </details>
                   </div>
-                  <p>{dto.periodLabel}</p>
-                  {current && (
-                    <dl className={styles.workspaceContext} aria-label="현재 검토 문맥">
-                      <div>
-                        <dt>조직</dt>
-                        <dd>{current.scope.organizationId}</dd>
-                      </div>
-                      <div>
-                        <dt>업무</dt>
-                        <dd>
-                          {current.service.name} · {current.service.entityId}
-                        </dd>
-                      </div>
-                      <div>
-                        <dt>기간</dt>
-                        <dd>
-                          {current.period.start} ~ {current.period.end} · {current.period.timeZone}
-                        </dd>
-                      </div>
-                      <div>
-                        <dt>기준 대안</dt>
-                        <dd>
-                          {current.baseline.baselineAlternativeRevisionId ?? '미선택 · 비교 보류'}
-                        </dd>
-                      </div>
-                    </dl>
+                  {headerTools ?? (
+                    <AcpHeaderTools
+                      mode="enterprise"
+                      screen={
+                        activeArea === 'analysis'
+                          ? 'ANALYSIS'
+                          : readOnlyComparison?.costBasis === 'commercial'
+                            ? 'X02'
+                            : activeArea === 'home'
+                              ? 'D01'
+                              : activeArea === 'investment'
+                                ? 'X01'
+                                : activeArea === 'evidence'
+                                  ? 'D04'
+                                  : 'D02'
+                      }
+                      scopeKey={
+                        current
+                          ? `${current.scope.organizationId}:${current.scope.dataMode}`
+                          : `${dto.dataMode}:${dto.scopeKey ?? dto.title}`
+                      }
+                      notifications={{
+                        scopeKey: current
+                          ? `${current.scope.organizationId}:${current.scope.dataMode}`
+                          : `${dto.dataMode}:${dto.scopeKey ?? dto.title}`,
+                        status: 'unavailable',
+                        message:
+                          '이 화면에는 연결된 작업 알림 목록이 없습니다. 저장형 결정 현황에서 확인합니다.',
+                      }}
+                    />
                   )}
                 </div>
-                {readOnlyComparison !== undefined ? (
-                  <div className={styles.context} aria-label="고정 비교 기준">
-                    {readOnlyComparison ? (
-                      <>
-                        <span>
-                          {readOnlyComparison.costBasis === 'multiple'
-                            ? '비용 기준별 비교 · 합산하지 않음'
-                            : readOnlyComparison.costBasis === 'cash'
-                              ? '현금 지출'
-                              : '기간 원가'}
-                        </span>
-                        <strong>{readOnlyComparison.currency}</strong>
-                      </>
+                {activeArea !== 'analysis' && (
+                  <div className={styles.headerActions}>
+                    {readOnlyComparison !== undefined ? (
+                      <div className={styles.context} aria-label="고정 비교 기준">
+                        {readOnlyComparison ? (
+                          <>
+                            <span>
+                              {readOnlyComparison.costBasis === 'commercial'
+                                ? '상품 가정 · 매출 인식 기준 별도'
+                                : readOnlyComparison.costBasis === 'multiple'
+                                  ? '비용 기준별 비교 · 합산하지 않음'
+                                  : readOnlyComparison.costBasis === 'cash'
+                                    ? '현금 지출'
+                                    : '기간 원가'}
+                            </span>
+                            <strong>{readOnlyComparison.currency}</strong>
+                          </>
+                        ) : (
+                          <span>비교 기준 확인 중</span>
+                        )}
+                      </div>
                     ) : (
-                      <span>비교 기준 확인 중</span>
+                      <div className={styles.context}>
+                        <label>
+                          금액 기준
+                          <select
+                            aria-label="금액 기준"
+                            value={current?.boundary.recognitionBasis ?? 'unknown'}
+                            disabled={!published?.basis || published.basis.busy}
+                            aria-describedby="enterprise-basis-state"
+                            onChange={(event) => {
+                              event.currentTarget.focus()
+                              published?.basis?.onRequest(
+                                event.target
+                                  .value as EnterpriseShellWorkspaceContext['boundary']['recognitionBasis'],
+                              )
+                            }}
+                          >
+                            {!current && <option value="unknown">기준 미확인</option>}
+                            <option value="nominal_cash">현금 기준</option>
+                            <option value="period_cost">기간 비용 기준</option>
+                          </select>
+                          <small id="enterprise-basis-state">
+                            {published?.basis
+                              ? '새 경계 저장·재계산 후 적용'
+                              : '비용 화면에서 경계 개정 후 전환'}
+                          </small>
+                        </label>
+                        <label>
+                          표시 통화
+                          <select
+                            aria-label="표시 통화"
+                            value={current?.boundary.reportingCurrency ?? 'unknown'}
+                            disabled
+                          >
+                            <option value={current?.boundary.reportingCurrency ?? 'unknown'}>
+                              {current?.boundary.reportingCurrency ?? '통화 미확인'}
+                            </option>
+                          </select>
+                        </label>
+                      </div>
                     )}
-                  </div>
-                ) : (
-                  <div className={styles.context}>
-                    <label>
-                      금액 기준
-                      <select
-                        aria-label="금액 기준"
-                        value={current?.boundary.recognitionBasis ?? 'unknown'}
-                        disabled={!published?.basis || published.basis.busy}
-                        aria-describedby="enterprise-basis-state"
-                        onChange={(event) => {
-                          event.currentTarget.focus()
-                          published?.basis?.onRequest(
-                            event.target
-                              .value as EnterpriseShellWorkspaceContext['boundary']['recognitionBasis'],
-                          )
-                        }}
+                    <span className={styles.editing}>
+                      <EnterpriseIcon name="info" />
+                      {statusLabel}
+                    </span>
+                    {readOnlyComparison !== undefined &&
+                    action === undefined ? null : action?.href ? (
+                      <NavigationLink href={action.href} className={styles.freeze}>
+                        {action.label}
+                      </NavigationLink>
+                    ) : (
+                      <button
+                        className={styles.freeze}
+                        type="button"
+                        disabled={action === undefined || action.disabled}
+                        onClick={action?.onClick}
+                        aria-describedby="enterprise-connection-state"
                       >
-                        {!current && <option value="unknown">기준 미확인</option>}
-                        <option value="nominal_cash">현금 기준</option>
-                        <option value="period_cost">기간 비용 기준</option>
-                      </select>
-                      <small id="enterprise-basis-state">
-                        {published?.basis
-                          ? '새 경계 저장·재계산 후 적용'
-                          : '비용 화면에서 경계 개정 후 전환'}
-                      </small>
-                    </label>
-                    <label>
-                      표시 통화
-                      <select
-                        aria-label="표시 통화"
-                        value={current?.boundary.reportingCurrency ?? 'unknown'}
-                        disabled
-                      >
-                        <option value={current?.boundary.reportingCurrency ?? 'unknown'}>
-                          {current?.boundary.reportingCurrency ?? '통화 미확인'}
-                        </option>
-                      </select>
-                    </label>
+                        {action?.label ?? '검토안 고정'}
+                      </button>
+                    )}
+                    <small className={styles.connection} id="enterprise-connection-state">
+                      {dto.actions.freeze.reason}
+                    </small>
                   </div>
                 )}
-                <span className={styles.editing}>
-                  <EnterpriseIcon name="info" />
-                  {statusLabel}
-                </span>
-                {readOnlyComparison !== undefined && action === undefined ? null : action?.href ? (
-                  <Link href={action.href} className={styles.freeze}>
-                    {action.label}
-                  </Link>
-                ) : (
-                  <button
-                    className={styles.freeze}
-                    type="button"
-                    disabled={action === undefined || action.disabled}
-                    onClick={action?.onClick}
-                    aria-describedby="enterprise-connection-state"
-                  >
-                    {action?.label ?? '검토안 고정'}
-                  </button>
-                )}
-                <small className={styles.connection} id="enterprise-connection-state">
-                  {dto.actions.freeze.reason}
-                </small>
               </header>
               {activeTabs.length > 0 && (
                 <nav className={styles.tabs} aria-label={`${dto.title} 메뉴`}>
                   {activeTabs.map((tab) => (
-                    <Link
+                    <NavigationLink
                       key={tab.label}
                       href={tab.href}
                       aria-current={tab.current ? 'page' : undefined}
                     >
                       {tab.label}
-                    </Link>
+                    </NavigationLink>
                   ))}
                 </nav>
               )}

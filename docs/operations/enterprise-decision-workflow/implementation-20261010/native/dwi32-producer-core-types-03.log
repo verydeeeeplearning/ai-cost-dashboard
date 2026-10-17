@@ -1,0 +1,11 @@
+
+> ai-cost-dashboard@0.1.0 typecheck C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> tsc --noEmit
+
+src/infrastructure/enterprise/synthetic-company-comparison-sources.ts(40,19): error TS2551: Property 'import' does not exist on type '{ importId: string; generation: number; validationHash: string; }'. Did you mean 'importId'?
+src/infrastructure/enterprise/synthetic-company-comparison-sources.ts(41,86): error TS2551: Property 'import' does not exist on type '{ importId: string; generation: number; validationHash: string; }'. Did you mean 'importId'?
+src/infrastructure/enterprise/synthetic-company-comparison-sources.ts(41,139): error TS2551: Property 'import' does not exist on type '{ importId: string; generation: number; validationHash: string; }'. Did you mean 'importId'?
+src/infrastructure/enterprise/synthetic-company-comparison-sources.ts(41,180): error TS2551: Property 'import' does not exist on type '{ importId: string; generation: number; validationHash: string; }'. Did you mean 'importId'?
+src/infrastructure/enterprise/synthetic-company-comparison-sources.ts(42,25): error TS2339: Property 'dataset' does not exist on type '{ revision: { payloadHash: string; serviceId: string; definitionRevisionId: string; sourceImportId: string; sourceHash: string; mappingRevisionId: string; measurementKind: MeasurementKind; ... 17 more ...; createdBy: string; }; generation: number; syntheticDependency: boolean; }'.
+src/infrastructure/enterprise/synthetic-company-comparison-sources.ts(44,174): error TS18047: 'planned' is possibly 'null'.
+ ELIFECYCLE  Command failed with exit code 2.

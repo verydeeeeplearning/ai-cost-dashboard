@@ -1,0 +1,38 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/domain/enterprise/token-supply-chain-cost.test.ts (15 tests | 1 failed) 36ms
+   ❯ 전체 청구와 같은 집단의 직접 공동 결과 원가 (9)
+     × 서로 다른 원천의 같은 사건 키는 명시 대사 전 합산하지 않습니다 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/domain/enterprise/token-supply-chain-cost.test.ts > 전체 청구와 같은 집단의 직접 공동 결과 원가 > 서로 다른 원천의 같은 사건 키는 명시 대사 전 합산하지 않습니다
+AssertionError: expected { …(17) } to match object { valueStatus: 'partial', …(1) }
+(15 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "totalCost": null,
+-   "valueStatus": "partial",
++   "valueStatus": "unknown",
+  }
+
+ ❯ test/unit/domain/enterprise/token-supply-chain-cost.test.ts:79:55
+     77|     const estimate = billing('estimate', '5.7', { sourceId: 'gateway',
+     78|       data: { ...invoice.data, amount: '5.7', estimated: true } } as P…
+     79|     expect(calculate([invoice, estimate, outcome()])).toMatchObject({
+       |                                                       ^
+     80|       valueStatus: 'partial', totalCost: null,
+     81|     })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 14 passed (15)
+   Start at  03:34:26
+   Duration  404ms (transform 65%, import 19%, tests 14%, worker 2%)
+

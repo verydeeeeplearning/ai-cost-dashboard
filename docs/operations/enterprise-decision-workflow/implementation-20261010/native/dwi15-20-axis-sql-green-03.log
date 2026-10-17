@@ -1,0 +1,33 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/decision-multi-axis-jobs.test.ts (1 test | 1 failed) 22716ms
+   × 정상 E02 고정 범위 준비부터 새 축 job·receipt·GET까지 저장하고 과거 평가·모델을 보존합니다 22715ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-multi-axis-jobs.test.ts > 정상 E02 고정 범위 준비부터 새 축 job·receipt·GET까지 저장하고 과거 평가·모델을 보존합니다
+AssertionError: gpu_utilization: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/integration/http/enterprise/decision-multi-axis-jobs.test.ts:113:40
+    111|     for (const axis of ['wage_multiplier', 'fx_rate', 'gpu_utilization…
+    112|       const descriptor = policy.document.axes.find((a) => a.axis === a…
+    113|       expect(descriptor.allowed, axis).toBe(true)
+       |                                        ^
+    114|       const parameters =
+    115|         axis === 'assumption_scenarios'
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  07:29:09
+   Duration  30.39s (tests 75%, transform 19%, import 6%)
+

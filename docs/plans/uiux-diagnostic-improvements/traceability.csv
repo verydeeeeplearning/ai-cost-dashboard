@@ -1,0 +1,79 @@
+﻿문제,작업,단계,수용기준,제목,검증방법,상태
+ALL,UXP-01,P0,UXA-001,기준선 보존,문서와 해시를 대사합니다.,verified_local
+ALL,UXP-01,P0,UXA-002,화면 구분,route/source를 대사합니다.,verified_local
+ALL,UXP-01,P0,UXA-003,기존 실패 보존,검증 원장을 대사합니다.,verified_local
+ALL,UXP-02,P0,UXA-004,상한 준수,guard receipt와 미실행 기록을 확인합니다.,in_progress
+ALL,UXP-02,P0,UXA-005,소유 실행,실행 manifest를 확인합니다.,planned
+ALL,UXP-02,P0,UXA-006,고정 검사 범위,검사 계획 해시를 확인합니다.,verified_local
+U01;U03,UXP-03,P1,UXA-007,세 형식 계약,계약 예제와 타입을 검토합니다.,verified_local
+U01;U03,UXP-03,P1,UXA-008,scope cursor,HTTP 계약의 반례를 확인합니다.,verified_local
+U01;U03,UXP-03,P1,UXA-009,읽기만 확장,source와 저장 계약을 대사합니다.,verified_local
+U01,UXP-04,P1,UXA-010,페이지 완전성,실제 격리 SQL에서 확인합니다.,verified_local
+U01,UXP-04,P1,UXA-011,과거 이름,SQL/use-case 회귀를 확인합니다.,verified_local
+U01,UXP-04,P1,UXA-012,파생 권리,권리 회수 통합 시험으로 확인합니다.,verified_local
+U01,UXP-05,P1,UXA-013,HTTP 입력과 자료 모드,실제 HTTP factory와 합성 fixture로 확인합니다.,verified_local
+U01,UXP-05,P1,UXA-014,GET 무쓰기,SQL 전후 상태와 HTTP 증거를 확인합니다.,verified_local
+U01,UXP-05,P1,UXA-015,client 취소와 Next 연결,client 시험과 실제 Next GET으로 확인합니다.,verified_local
+U01,UXP-06,P1,UXA-016,종속 선택,상태 UI 시험으로 확인합니다.,verified_local
+U01,UXP-06,P1,UXA-017,늦은 응답,race UI 시험으로 확인합니다.,verified_local
+U01,UXP-06,P1,UXA-018,목록 상태,UI/client 시험으로 확인합니다.,verified_local
+U01,UXP-07,P1,UXA-019,복사 없는 구성,실제 Next+SQL 여정으로 확인합니다.,verified_local
+U01,UXP-07,P1,UXA-020,불완전 후보,UI/HTTP 반례로 확인합니다.,verified_local
+U01,UXP-07,P1,UXA-021,현재와 과거 분리,각 변경의 DOM/race/저장 반례로 확인합니다.,verified_local
+U03,UXP-08,P1,UXA-022,고정 이름 표시,view/DOM 시험으로 확인합니다.,verified_local
+U03,UXP-08,P1,UXA-023,선택 보존,client/Next 여정으로 확인합니다.,verified_local
+U03,UXP-08,P1,UXA-024,문서 불변,SQL/hash 회귀를 확인합니다.,verified_local
+U02,UXP-09,P2,UXA-025,두 번 이동,모바일 브라우저에서 확인합니다.,verified_local
+U02,UXP-09,P2,UXA-026,키보드 확정,키보드로 브라우저에서 확인합니다.,verified_local
+U02,UXP-09,P2,UXA-027,문맥 유지,route 단위 검사와 Next에서 확인합니다.,verified_local
+U02;U01,UXP-10,P2,UXA-028,이동 취소,UI/브라우저에서 확인합니다.,verified_local
+U02;U01,UXP-10,P2,UXA-029,명시적 폐기,네트워크와 Next에서 확인합니다.,verified_local
+U02;U01,UXP-10,P2,UXA-030,보존 범위 명시,브라우저와 인수인계에서 확인합니다.,verified_local
+U03,UXP-11,P3,UXA-031,분모 설명,의미를 확인하는 fixture와 문구 검토로 확인합니다.,verified_local
+U03,UXP-11,P3,UXA-032,원값 보존,DOM 값의 회귀를 확인합니다.,verified_local
+U03,UXP-11,P3,UXA-033,내부 용어 위치,화면을 검토합니다.,verified_local
+U03,UXP-12,P3,UXA-034,기술 원문 보존,DOM과 원문을 대사합니다.,verified_local
+U03,UXP-12,P3,UXA-035,정확한 대상,UI 상태 시험으로 확인합니다.,verified_local
+U03,UXP-12,P3,UXA-036,권리 변경,client 회귀를 확인합니다.,verified_local
+U04,UXP-13,P3,UXA-037,판정 무변경,표시 함수 시험으로 확인합니다.,verified_local
+U04,UXP-13,P3,UXA-038,필수 차이,혼합 상태 fixture로 확인합니다.,verified_local
+U04,UXP-13,P3,UXA-039,빈 상태와 0 구분,경계 fixture로 확인합니다.,verified_local
+U04,UXP-14,P3,UXA-040,요약 우선,실제 화면을 관찰합니다.,verified_local
+U04,UXP-14,P3,UXA-041,근거 연결,UI와 Next 여정으로 확인합니다.,verified_local
+U04,UXP-14,P3,UXA-042,이전 결과,workspace 회귀를 확인합니다.,verified_local
+U05;U04,UXP-15,P3,UXA-043,사실 보존,의미 보존을 검토합니다.,verified_local
+U05;U04,UXP-15,P3,UXA-044,경고 발견,상태 화면을 검토합니다.,verified_local
+U05;U04,UXP-15,P3,UXA-045,정보 대안,기본 상태 캡처로 확인합니다.,verified_local
+U05,UXP-16,P4,UXA-046,날짜 사유,DOM과 브라우저에서 확인합니다.,verified_local
+U05,UXP-16,P4,UXA-047,사유 분류,caller 행렬 시험으로 확인합니다.,verified_local
+U05,UXP-16,P4,UXA-048,접근 가능한 이유,키보드·터치 사용을 관찰합니다.,verified_local
+U05,UXP-17,P4,UXA-049,원인과 복구,오류 fixture와 화면에서 확인합니다.,verified_local
+U05,UXP-17,P4,UXA-050,충돌,명령 회귀를 확인합니다.,verified_local
+U05,UXP-17,P4,UXA-051,권리 회수,권리 회수 UI에서 확인합니다.,verified_local
+U01;U04;U05,UXP-18,P4,UXA-052,사건 분리,SQL/HTTP/DOM에서 확인합니다.,verified_local
+U01;U04;U05,UXP-18,P4,UXA-053,미확정 재전송,통합 반례로 확인합니다.,verified_local
+U01;U04;U05,UXP-18,P4,UXA-054,오래된 표시 차단,race/권리 시험으로 확인합니다.,verified_local
+A11Y-01,UXP-19,P5,UXA-055,누름 영역,기하 실측과 터치로 확인합니다.,verified_local
+A11Y-01,UXP-19,P5,UXA-056,겹침 정확성,브라우저 반례로 확인합니다.,verified_local
+A11Y-01,UXP-19,P5,UXA-057,키보드·표 유지,키보드와 DOM에서 확인합니다.,verified_local
+A11Y-02,UXP-20,P5,UXA-058,이름 구분,모바일과 긴 값의 캡처로 확인합니다.,verified_local
+A11Y-02,UXP-20,P5,UXA-059,수치 보존,DOM과 시각 대사로 확인합니다.,verified_local
+A11Y-02,UXP-20,P5,UXA-060,확대 읽기,실제 확대 상태에서 검증합니다.,verified_local
+MOTION-01,UXP-21,P5,UXA-061,움직임 감소,computed style과 관찰로 확인합니다.,verified_local
+MOTION-01,UXP-21,P5,UXA-062,키보드 초점,키보드로 브라우저에서 확인합니다.,verified_local
+MOTION-01,UXP-21,P5,UXA-063,공통 회귀,대표 화면 캡처로 확인합니다.,verified_local
+ALL,UXP-22,P6,UXA-064,세 형식 회귀,통합 회귀를 확인합니다.,verified_local
+ALL,UXP-22,P6,UXA-065,조직 격리,SQL/HTTP 회귀를 확인합니다.,verified_local
+ALL,UXP-22,P6,UXA-066,시험 증거,evidence index를 확인합니다.,verified_local
+ALL,UXP-23,P6,UXA-067,핵심 여정,Next 여정으로 확인합니다.,verified_local
+ALL,UXP-23,P6,UXA-068,화면 행렬,브라우저에서 측정합니다.,verified_local
+ALL,UXP-23,P6,UXA-069,안전 종료,종료/복원 증거를 확인합니다.,in_progress
+ALL,UXP-24,P6,UXA-070,디자인 기준,critique와 문제 대사로 확인합니다.,in_progress
+ALL,UXP-24,P6,UXA-071,과업 관찰,관찰 기록을 확인합니다.,verified_local
+ALL,UXP-24,P6,UXA-072,기계와 판단 분리,gate와 보고서를 확인합니다.,planned
+ALL,UXP-25,P6,UXA-073,품질 명령,quality matrix를 확인합니다.,planned
+ALL,UXP-25,P6,UXA-074,기존 실패,failure delta를 확인합니다.,verified_local
+ALL,UXP-25,P6,UXA-075,보류 준수,미실행/guard 증거를 확인합니다.,verified_local
+ALL,UXP-26,P6,UXA-076,추적 완결,문서와 ID를 검증합니다.,planned
+ALL,UXP-26,P6,UXA-077,보존과 복원,diff와 복원 기록을 확인합니다.,in_progress
+ALL,UXP-26,P6,UXA-078,반영 경계,최종 인수인계를 확인합니다.,planned

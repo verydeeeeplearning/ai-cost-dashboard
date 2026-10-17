@@ -44,6 +44,7 @@ export function DecisionPortfolioPageClient({
     >
       {organization?.permissions.includes('enterprise.read') ? (
         <DecisionPortfolioClient
+          organizationName={organization.name}
           api={api}
           scope={{ organizationId, dataMode: 'demo' }}
           identityKey={identityKey}

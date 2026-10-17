@@ -8,7 +8,12 @@ import { decisionQualityChartPoint } from '@/application/enterprise/mappers/deci
 import { ScreenTable, formatScreenAmount } from './screen-primitives'
 
 const states = { satisfied: '충족', violated: '미충족', undetermined: '미확인' } as const
-const names = { quality: '품질', budget: '예산', human_minutes: '공수' } as const
+const names = {
+  quality: '품질',
+  budget: '예산',
+  human_minutes: '공수',
+  response_time_ms: '응답시간',
+} as const
 const scopes = {
   full_tca: '전체 비용 검토',
   direct_only: '직접비',

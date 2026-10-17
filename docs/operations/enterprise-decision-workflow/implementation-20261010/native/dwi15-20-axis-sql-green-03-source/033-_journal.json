@@ -1,0 +1,559 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1790510954907,
+      "tag": "0000_foundation",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1790521268337,
+      "tag": "0001_reference_data",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1790529134917,
+      "tag": "0002_identity_and_audit",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1790539028411,
+      "tag": "0003_clerk_webhooks",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1790545214185,
+      "tag": "0004_projects_and_revisions",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1790578039532,
+      "tag": "0005_budget_baselines",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1790582973334,
+      "tag": "0006_public_links",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1790621568282,
+      "tag": "0007_catalog_foundation",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1790739500412,
+      "tag": "0008_ingestion_and_publication",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1790751084832,
+      "tag": "0009_vendor_price_dimensions",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1790752721847,
+      "tag": "0010_auto_publish_policy",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1790760407833,
+      "tag": "0011_comparisons",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1790768456562,
+      "tag": "0012_catalog_cron_actor",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1790773310798,
+      "tag": "0013_throughput_revision_check",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1790784195032,
+      "tag": "0014_scheduled_checks",
+      "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "7",
+      "when": 1790787629261,
+      "tag": "0015_organization_fx_policies",
+      "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1790791322753,
+      "tag": "0016_billing_and_actuals",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1790844887581,
+      "tag": "0017_model_identity_contract",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1790849004347,
+      "tag": "0018_model_performance_publication",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1790857461414,
+      "tag": "0019_model_discovery_evidence",
+      "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1790869185267,
+      "tag": "0020_performance_model_mappings",
+      "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1791351481278,
+      "tag": "0021_enterprise_service_foundation",
+      "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "7",
+      "when": 1791352111258,
+      "tag": "0022_enterprise_workload_bindings",
+      "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1791352421933,
+      "tag": "0023_enterprise_decision_evaluations",
+      "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1791353883681,
+      "tag": "0024_enterprise_outcomes_measurements",
+      "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1791356365340,
+      "tag": "0025_enterprise_run_classification",
+      "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "7",
+      "when": 1791358590500,
+      "tag": "0026_tca_ledger",
+      "breakpoints": true
+    },
+    {
+      "idx": 27,
+      "version": "7",
+      "when": 1791360838857,
+      "tag": "0027_enterprise_investments",
+      "breakpoints": true
+    },
+    {
+      "idx": 28,
+      "version": "7",
+      "when": 1791361048073,
+      "tag": "0028_enterprise_evidence",
+      "breakpoints": true
+    },
+    {
+      "idx": 29,
+      "version": "7",
+      "when": 1791368339452,
+      "tag": "0029_enterprise_investment_plans",
+      "breakpoints": true
+    },
+    {
+      "idx": 30,
+      "version": "7",
+      "when": 1791371517740,
+      "tag": "0030_enterprise_tca_evaluations",
+      "breakpoints": true
+    },
+    {
+      "idx": 31,
+      "version": "7",
+      "when": 1791373174426,
+      "tag": "0031_enterprise_observations",
+      "breakpoints": true
+    },
+    {
+      "idx": 32,
+      "version": "7",
+      "when": 1791373174427,
+      "tag": "0032_tca_fixed_evidence",
+      "breakpoints": true
+    },
+    {
+      "idx": 33,
+      "version": "7",
+      "when": 1791376979454,
+      "tag": "0033_enterprise_operations",
+      "breakpoints": true
+    },
+    {
+      "idx": 34,
+      "version": "7",
+      "when": 1791383269573,
+      "tag": "0034_enterprise_workload_mapping",
+      "breakpoints": true
+    },
+    {
+      "idx": 35,
+      "version": "7",
+      "when": 1791387023641,
+      "tag": "0035_enterprise_decision_targets",
+      "breakpoints": true
+    },
+    {
+      "idx": 36,
+      "version": "7",
+      "when": 1791387783438,
+      "tag": "0036_tca_fixed_fx",
+      "breakpoints": true
+    },
+    {
+      "idx": 37,
+      "version": "7",
+      "when": 1791411204978,
+      "tag": "0037_enterprise_review_exports",
+      "breakpoints": true
+    },
+    {
+      "idx": 38,
+      "version": "7",
+      "when": 1791413900088,
+      "tag": "0038_enterprise_review_shares",
+      "breakpoints": true
+    },
+    {
+      "idx": 39,
+      "version": "7",
+      "when": 1791426138108,
+      "tag": "0039_tca_legacy_plan_projections",
+      "breakpoints": true
+    },
+    {
+      "idx": 40,
+      "version": "7",
+      "when": 1791426888569,
+      "tag": "0040_tca_plan_projection_bindings",
+      "breakpoints": true
+    },
+    {
+      "idx": 41,
+      "version": "7",
+      "when": 1791438389021,
+      "tag": "0041_tca_support_charges",
+      "breakpoints": true
+    },
+    {
+      "idx": 42,
+      "version": "7",
+      "when": 1791468099043,
+      "tag": "0042_enterprise_evidence_retention",
+      "breakpoints": true
+    },
+    {
+      "idx": 43,
+      "version": "7",
+      "when": 1791475636246,
+      "tag": "0043_tca_unit_charge_lines",
+      "breakpoints": true
+    },
+    {
+      "idx": 44,
+      "version": "7",
+      "when": 1791477763952,
+      "tag": "0044_enterprise_customer_reviews",
+      "breakpoints": true
+    },
+    {
+      "idx": 45,
+      "version": "7",
+      "when": 1791487310080,
+      "tag": "0045_enterprise_billing_scope",
+      "breakpoints": true
+    },
+    {
+      "idx": 46,
+      "version": "7",
+      "when": 1791490181894,
+      "tag": "0046_customer_review_materials",
+      "breakpoints": true
+    },
+    {
+      "idx": 47,
+      "version": "7",
+      "when": 1791506392694,
+      "tag": "0047_billing_ledger_materializations",
+      "breakpoints": true
+    },
+    {
+      "idx": 48,
+      "version": "7",
+      "when": 1791513066471,
+      "tag": "0048_billing_counterfactual_binding",
+      "breakpoints": true
+    },
+    {
+      "idx": 49,
+      "version": "7",
+      "when": 1791515485924,
+      "tag": "0049_shared_resource_native_tca",
+      "breakpoints": true
+    },
+    {
+      "idx": 50,
+      "version": "7",
+      "when": 1791528099501,
+      "tag": "0050_billing_economic_event_identity",
+      "breakpoints": true
+    },
+    {
+      "idx": 51,
+      "version": "7",
+      "when": 1791530987044,
+      "tag": "0051_contract_recognition_policies",
+      "breakpoints": true
+    },
+    {
+      "idx": 52,
+      "version": "7",
+      "when": 1791536003796,
+      "tag": "0052_provider_offerings",
+      "breakpoints": true
+    },
+    {
+      "idx": 53,
+      "version": "7",
+      "when": 1791541556023,
+      "tag": "0053_legacy_service_mappings",
+      "breakpoints": true
+    },
+    {
+      "idx": 54,
+      "version": "7",
+      "when": 1791545757907,
+      "tag": "0054_provider_input_consumers",
+      "breakpoints": true
+    },
+    {
+      "idx": 55,
+      "version": "7",
+      "when": 1791607144429,
+      "tag": "0055_enterprise_decision_workflow",
+      "breakpoints": true
+    },
+    {
+      "idx": 56,
+      "version": "7",
+      "when": 1791613631996,
+      "tag": "0056_enterprise_decision_facts",
+      "breakpoints": true
+    },
+    {
+      "idx": 57,
+      "version": "7",
+      "when": 1791617338708,
+      "tag": "0057_decision_fact_lineage_lookup",
+      "breakpoints": true
+    },
+    {
+      "idx": 58,
+      "version": "7",
+      "when": 1791619381510,
+      "tag": "0058_decision_feed_mappings",
+      "breakpoints": true
+    },
+    {
+      "idx": 59,
+      "version": "7",
+      "when": 1791624468125,
+      "tag": "0059_decision_feed_checks",
+      "breakpoints": true
+    },
+    {
+      "idx": 60,
+      "version": "7",
+      "when": 1791626118180,
+      "tag": "0060_decision_feed_sync_runs",
+      "breakpoints": true
+    },
+    {
+      "idx": 61,
+      "version": "7",
+      "when": 1791639854459,
+      "tag": "0061_decision_workflow_evaluations",
+      "breakpoints": true
+    },
+    {
+      "idx": 62,
+      "version": "7",
+      "when": 1791646344244,
+      "tag": "0062_decision_fact_cost_sources",
+      "breakpoints": true
+    },
+    {
+      "idx": 63,
+      "version": "7",
+      "when": 1791651482998,
+      "tag": "0063_decision_input_snapshots",
+      "breakpoints": true
+    },
+    {
+      "idx": 64,
+      "version": "7",
+      "when": 1791744000000,
+      "tag": "0064_decision_reconciled_costs",
+      "breakpoints": true
+    },
+    {
+      "idx": 65,
+      "version": "7",
+      "when": 1791770400000,
+      "tag": "0065_decision_analysis_jobs",
+      "breakpoints": true
+    },
+    {
+      "idx": 66,
+      "version": "7",
+      "when": 1791770400001,
+      "tag": "0066_decision_analysis_models",
+      "breakpoints": true
+    },
+    {
+      "idx": 67,
+      "version": "7",
+      "when": 1791770400002,
+      "tag": "0067_decision_service_quality_bindings",
+      "breakpoints": true
+    },
+    {
+      "idx": 68,
+      "version": "7",
+      "when": 1791770400003,
+      "tag": "0068_decision_model_cost_sources",
+      "breakpoints": true
+    },
+    {
+      "idx": 69,
+      "version": "7",
+      "when": 1791770400004,
+      "tag": "0069_decision_model_public_labor",
+      "breakpoints": true
+    },
+    {
+      "idx": 70,
+      "version": "7",
+      "when": 1791770400005,
+      "tag": "0070_decision_work_signal_occurrences",
+      "breakpoints": true
+    },
+    {
+      "idx": 71,
+      "version": "7",
+      "when": 1791770400006,
+      "tag": "0071_decision_work_item_management",
+      "breakpoints": true
+    },
+    {
+      "idx": 72,
+      "version": "7",
+      "when": 1791770400007,
+      "tag": "0072_portfolio_workflow_costs",
+      "breakpoints": true
+    },
+    {
+      "idx": 73,
+      "version": "7",
+      "when": 1791770400008,
+      "tag": "0073_decision_execution_observations",
+      "breakpoints": true
+    },
+    {
+      "idx": 74,
+      "version": "7",
+      "when": 1791770400009,
+      "tag": "0074_payment_classifications",
+      "breakpoints": true
+    },
+    {
+      "idx": 75,
+      "version": "7",
+      "when": 1791770400010,
+      "tag": "0075_decision_followup_comparisons",
+      "breakpoints": true
+    },
+    {
+      "idx": 76,
+      "version": "7",
+      "when": 1791770400011,
+      "tag": "0076_decision_monitor_samples",
+      "breakpoints": true
+    },
+    {
+      "idx": 77,
+      "version": "7",
+      "when": 1791770400012,
+      "tag": "0077_decision_role_labor",
+      "breakpoints": true
+    },
+    {
+      "idx": 78,
+      "version": "7",
+      "when": 1791770400013,
+      "tag": "0078_decision_multi_axis_sensitivity",
+      "breakpoints": true
+    }
+  ]
+}

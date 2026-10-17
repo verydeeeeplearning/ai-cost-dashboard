@@ -7,6 +7,7 @@ import {
 } from '../../../support/decision-analysis-graphs'
 import { createDecisionCostGraphs } from '@/application/enterprise/decision-cost-graphs'
 import { sensitivityHasher } from '../../../support/decision-sensitivity'
+import { multiAxisSensitivityDocumentFixture } from '../../../support/decision-multi-axis-sensitivity'
 
 const actions = () => ({
   job: null,
@@ -16,6 +17,75 @@ const actions = () => ({
   alternativeName: (id: string) => (id === 'baseline' ? 'API 구성 개선' : '자체 GPU'),
 })
 describe('D02 고정 분석 그래프와 작업 상태', () => {
+  it('실제 새 임금 문서는 고정한 축과 시나리오 범위를 그래프·표에서 표시합니다', async () => {
+    const document = await multiAxisSensitivityDocumentFixture('wage_multiplier')
+    render(<DecisionAnalysisGraphs {...actions()} costGraphs={null} sensitivity={document} />)
+    const panel = screen.getByRole('region', { name: `${document.result.axisLabel}별 전환 조건` })
+    expect(within(panel).getByText(/가로축은 임금 배율/)).toHaveTextContent(
+      document.result.axisUnit,
+    )
+    expect(within(panel).getByText(/확률이나 신뢰구간이 아닙니다/)).toBeInTheDocument()
+    fireEvent.click(within(panel).getByRole('button', { name: '표로 보기' }))
+    expect(within(panel).getByRole('columnheader', { name: '임금 배율' })).toBeInTheDocument()
+    fireEvent.click(within(panel).getAllByRole('button', { name: '근거 보기' })[0]!)
+    const details = await screen.findByRole('dialog')
+    expect(
+      within(details).getByText(
+        `임금 배율 원값: ${document.result.points[0]!.inputManifest.values.wageMultiplier}`,
+      ),
+    ).toBeInTheDocument()
+    expect(
+      within(details).getByText(
+        `수요 원값: ${document.result.points[0]!.inputManifest.values.demand}`,
+      ),
+    ).toBeInTheDocument()
+  })
+  it('실제 단일 조합 receipt는 빈 연속 구간에서도 라벨과 독립점으로 표시합니다', async () => {
+    const document = await multiAxisSensitivityDocumentFixture('assumption_scenarios', [
+      'company-axes-base/1',
+    ])
+    expect(document.inputManifest.breakpointPolicy.segments).toHaveLength(0)
+    render(<DecisionAnalysisGraphs {...actions()} costGraphs={null} sensitivity={document} />)
+    const panel = screen.getByRole('region', { name: `${document.result.axisLabel}별 전환 조건` })
+    expect(panel.querySelectorAll('polyline')).toHaveLength(0)
+    expect(
+      within(panel).getAllByRole('button', { name: /기준 가정 비용 근거/ }).length,
+    ).toBeGreaterThan(0)
+    expect(panel.innerHTML).not.toMatch(/NaN|Infinity/)
+  })
+  it('고정 모델의 조건부 대입을 그래프·표·현재 접근 상세에서 실제 원인과 구분합니다', async () => {
+    const docs = await decisionAnalysisGraphsFixture()
+    const raw = costGraphsInput()
+    const costGraphs = await createDecisionCostGraphs(
+      {
+        ...raw,
+        waterfall: {
+          ...raw.waterfall,
+          groups: raw.waterfall.groups.map((group) => ({
+            ...group,
+            key: 'fixed-model-api',
+            factorSources: { ...group.factorSources, cache: [] },
+          })),
+        },
+      },
+      sensitivityHasher,
+    )
+    const props = actions()
+    render(<DecisionAnalysisGraphs {...props} {...docs} costGraphs={costGraphs} />)
+    const panel = screen.getByRole('region', { name: '비용 변화 요인' })
+    expect(within(panel).getByText(/고정 모델과 공개 단가/)).toHaveTextContent(
+      '시작·종료 비용은 원래 TCA를 유지',
+    )
+    fireEvent.click(within(panel).getByRole('button', { name: '표로 보기' }))
+    expect(within(panel).getAllByText('고정 모델의 조건부 대입').length).toBeGreaterThan(0)
+    fireEvent.click(within(panel).getAllByRole('button', { name: '근거 보기' })[1]!)
+    const detail = await screen.findByRole('dialog')
+    expect(props.onCheckAccess).toHaveBeenCalled()
+    expect(within(detail).getByText(/고정 모델과 공개 단가/)).toHaveTextContent(
+      '관측된 실제 원인을 뜻하지 않습니다',
+    )
+  })
+
   it('실제 문서의 관측 부분합·전망 미확인·예산 0과 변화 기여·잔차를 표에도 그대로 표시합니다', async () => {
     const docs = await decisionAnalysisGraphsFixture()
     render(<DecisionAnalysisGraphs {...actions()} {...docs} />)

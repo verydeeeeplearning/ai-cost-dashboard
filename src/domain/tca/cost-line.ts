@@ -129,12 +129,17 @@ export function assertCostLineRevision(line: CostLineRevision): void {
       line.chargeType !== 'charge' ||
       !(
         line.originalAmount.status === 'calculated' ||
-        (source.version === 2 &&
+        ((source.version === 2 || source.version === 3) &&
           source.rowKind === 'personnel' &&
           line.originalAmount.status === 'unknown' &&
-          line.originalAmount.reasonCode === 'EMPLOYER_BURDEN_UNCONFIRMED' &&
-          line.originalAmount.missingFields.length === 1 &&
-          line.originalAmount.missingFields[0] === 'employerBurden' &&
+          ((line.originalAmount.reasonCode === 'EMPLOYER_BURDEN_UNCONFIRMED' &&
+            line.originalAmount.missingFields.length === 1 &&
+            line.originalAmount.missingFields[0] === 'employerBurden') ||
+            (source.version === 3 &&
+              line.originalAmount.reasonCode === 'LABOR_ROLE_PHASE_UNCONFIRMED' &&
+              line.originalAmount.missingFields.every(
+                (field) => field === 'employerBurden' || field.startsWith('rolePhase.'),
+              ))) &&
           line.originalAmount.knownPartial !== undefined)
       ) ||
       line.evidence.length !== 0 ||

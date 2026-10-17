@@ -1,0 +1,677 @@
+{
+  "checked_at": "2026-10-12",
+  "source_url": "https://artificialanalysis.ai/api/v2/openapi",
+  "openapi": "3.1.0",
+  "api_version": "2.0",
+  "sha256": "b5d8fa4adcf0265afe05d9c4cc3144d0bafaffe863e8b496884d71b891eea9af",
+  "operation_count": 31,
+  "path_count": 31,
+  "methods": {
+    "GET": 30,
+    "POST": 1
+  },
+  "docs_path_check": {
+    "url": "https://artificialanalysis.ai/data-api/docs",
+    "all_spec_paths_present": true
+  },
+  "operations": [
+    {
+      "method": "GET",
+      "path": "/api/v2/language/models/free",
+      "operationId": "getLanguageModelsFree",
+      "tier": "Free/Pro/Commercial",
+      "parameters": [
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000,
+            "default": 1
+          }
+        }
+      ],
+      "response_schema": {
+        "$ref": "#/components/schemas/LLMModelsFreeResponse"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/language/models",
+      "operationId": "getLanguageModels",
+      "tier": "Pro/Commercial",
+      "parameters": [
+        {
+          "name": "prompt_type",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "medium",
+              "long",
+              "100k",
+              "vision_single_image",
+              "medium_coding",
+              "medium_parallel"
+            ],
+            "default": "long"
+          }
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000,
+            "default": 1
+          }
+        }
+      ],
+      "response_schema": {
+        "$ref": "#/components/schemas/LLMModelsResponse"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/language/models/{slug}",
+      "operationId": "getLanguageModelBySlug",
+      "tier": "Pro/Commercial",
+      "parameters": [
+        {
+          "name": "slug",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "prompt_type",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "medium",
+              "long",
+              "100k",
+              "vision_single_image",
+              "medium_coding",
+              "medium_parallel"
+            ],
+            "default": "long"
+          }
+        }
+      ],
+      "response_schema": {
+        "$ref": "#/components/schemas/LLMModelItemResponse"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/language/models/{slug}/performance",
+      "operationId": "getLanguageModelPerformanceOverTime",
+      "tier": "Commercial",
+      "parameters": [
+        {
+          "name": "slug",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "window",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "enum": ["7d", "30d", "90d"],
+            "default": "90d"
+          }
+        },
+        {
+          "name": "interval",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "enum": ["daily", "weekly", "monthly"]
+          }
+        },
+        {
+          "name": "prompt_type",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "medium",
+              "long",
+              "100k",
+              "vision_single_image",
+              "medium_coding",
+              "medium_parallel"
+            ],
+            "default": "long"
+          }
+        }
+      ],
+      "response_schema": {
+        "$ref": "#/components/schemas/ModelPerformanceOverTimeResponse"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/language/providers",
+      "operationId": "getLanguageProviders",
+      "tier": "Commercial",
+      "parameters": [
+        {
+          "name": "page",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000,
+            "default": 1
+          }
+        }
+      ],
+      "response_schema": {
+        "$ref": "#/components/schemas/LLMProvidersResponse"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/language/providers/{slug}",
+      "operationId": "getLanguageProviderBySlug",
+      "tier": "Commercial",
+      "parameters": [
+        {
+          "name": "slug",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "prompt_type",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "medium",
+              "long",
+              "100k",
+              "vision_single_image",
+              "medium_coding",
+              "medium_parallel"
+            ],
+            "default": "long"
+          }
+        }
+      ],
+      "response_schema": {
+        "$ref": "#/components/schemas/LLMProviderItemResponse"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/language/providers/{slug}/performance",
+      "operationId": "getLanguageProviderPerformanceOverTime",
+      "tier": "Commercial",
+      "parameters": [
+        {
+          "name": "slug",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "window",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "enum": ["7d", "30d", "90d"],
+            "default": "90d"
+          }
+        },
+        {
+          "name": "interval",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "enum": ["daily", "weekly", "monthly"]
+          }
+        },
+        {
+          "name": "prompt_type",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "medium",
+              "long",
+              "100k",
+              "vision_single_image",
+              "medium_coding",
+              "medium_parallel"
+            ],
+            "default": "long"
+          }
+        }
+      ],
+      "response_schema": {
+        "$ref": "#/components/schemas/ProviderPerformanceOverTimeResponse"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/language/providers/{slug}/measurements",
+      "operationId": "getLanguageProviderMeasurements",
+      "tier": "Commercial + provider grant",
+      "parameters": [
+        {
+          "name": "slug",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "prompt_type",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "enum": [
+              "medium",
+              "long",
+              "100k",
+              "vision_single_image",
+              "medium_coding",
+              "medium_parallel"
+            ],
+            "default": "long"
+          }
+        },
+        {
+          "name": "start_date",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "string",
+            "format": "date",
+            "example": "2025-01-01"
+          }
+        }
+      ],
+      "response_schema": {
+        "$ref": "#/components/schemas/MeasurementsResponse"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/media/text-to-image/models/free",
+      "operationId": "getTextToImageArenaFree",
+      "tier": "Free/Pro/Commercial",
+      "parameters": [],
+      "response_schema": {
+        "$ref": "#/components/schemas/ImageArenaFreeResponse"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/media/text-to-image/models",
+      "operationId": "getTextToImageArena",
+      "tier": "Pro/Commercial",
+      "parameters": [
+        {
+          "name": "include_categories",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "boolean",
+            "default": false
+          }
+        }
+      ],
+      "response_schema": {
+        "$ref": "#/components/schemas/ImageArenaResponse"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/media/image-editing/models/free",
+      "operationId": "getImageEditingArenaFree",
+      "tier": "Free/Pro/Commercial",
+      "parameters": [],
+      "response_schema": {
+        "$ref": "#/components/schemas/ImageArenaFreeResponse"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/media/image-editing/models",
+      "operationId": "getImageEditingArena",
+      "tier": "Pro/Commercial",
+      "parameters": [
+        {
+          "name": "include_categories",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "boolean",
+            "default": false
+          }
+        }
+      ],
+      "response_schema": {
+        "$ref": "#/components/schemas/ImageArenaResponse"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/media/text-to-video/models/free",
+      "operationId": "getTextToVideoArenaFree",
+      "tier": "Free/Pro/Commercial",
+      "parameters": [],
+      "response_schema": {
+        "$ref": "#/components/schemas/VideoArenaFreeResponse"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/media/text-to-video/models",
+      "operationId": "getTextToVideoArena",
+      "tier": "Pro/Commercial",
+      "parameters": [
+        {
+          "name": "include_categories",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "boolean",
+            "default": false
+          }
+        }
+      ],
+      "response_schema": {
+        "$ref": "#/components/schemas/VideoArenaResponse"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/media/image-to-video/models/free",
+      "operationId": "getImageToVideoArenaFree",
+      "tier": "Free/Pro/Commercial",
+      "parameters": [],
+      "response_schema": {
+        "$ref": "#/components/schemas/VideoArenaFreeResponse"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/media/image-to-video/models",
+      "operationId": "getImageToVideoArena",
+      "tier": "Pro/Commercial",
+      "parameters": [
+        {
+          "name": "include_categories",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "boolean",
+            "default": false
+          }
+        }
+      ],
+      "response_schema": {
+        "$ref": "#/components/schemas/VideoArenaResponse"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/media/text-to-video-audio/models/free",
+      "operationId": "getTextToVideoAudioArenaFree",
+      "tier": "Free/Pro/Commercial",
+      "parameters": [],
+      "response_schema": {
+        "$ref": "#/components/schemas/VideoArenaFreeResponse"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/media/text-to-video-audio/models",
+      "operationId": "getTextToVideoAudioArena",
+      "tier": "Pro/Commercial",
+      "parameters": [
+        {
+          "name": "include_categories",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "boolean",
+            "default": false
+          }
+        }
+      ],
+      "response_schema": {
+        "$ref": "#/components/schemas/VideoArenaResponse"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/media/image-to-video-audio/models/free",
+      "operationId": "getImageToVideoAudioArenaFree",
+      "tier": "Free/Pro/Commercial",
+      "parameters": [],
+      "response_schema": {
+        "$ref": "#/components/schemas/VideoArenaFreeResponse"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/media/image-to-video-audio/models",
+      "operationId": "getImageToVideoAudioArena",
+      "tier": "Pro/Commercial",
+      "parameters": [
+        {
+          "name": "include_categories",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "boolean",
+            "default": false
+          }
+        }
+      ],
+      "response_schema": {
+        "$ref": "#/components/schemas/VideoArenaResponse"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/media/text-to-speech/models/free",
+      "operationId": "getTextToSpeechArenaFree",
+      "tier": "Free/Pro/Commercial",
+      "parameters": [],
+      "response_schema": {
+        "$ref": "#/components/schemas/TextToSpeechFreeResponse"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/media/text-to-speech/models",
+      "operationId": "getTextToSpeechArena",
+      "tier": "Pro/Commercial",
+      "parameters": [],
+      "response_schema": {
+        "$ref": "#/components/schemas/TextToSpeechResponse"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/media/speech-to-speech/models/free",
+      "operationId": "getSpeechToSpeechFree",
+      "tier": "Free/Pro/Commercial",
+      "parameters": [],
+      "response_schema": {
+        "$ref": "#/components/schemas/SpeechToSpeechFreeResponse"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/media/speech-to-speech/models",
+      "operationId": "getSpeechToSpeech",
+      "tier": "Pro/Commercial",
+      "parameters": [],
+      "response_schema": {
+        "$ref": "#/components/schemas/SpeechToSpeechResponse"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/media/speech-to-text/models/free",
+      "operationId": "getSpeechToTextModelsFree",
+      "tier": "Free/Pro/Commercial",
+      "parameters": [],
+      "response_schema": {
+        "$ref": "#/components/schemas/SpeechToTextModelsFreeResponse"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/media/speech-to-text/models",
+      "operationId": "getSpeechToTextModels",
+      "tier": "Pro/Commercial",
+      "parameters": [],
+      "response_schema": {
+        "$ref": "#/components/schemas/SpeechToTextModelsResponse"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/media/music/instrumental/models/free",
+      "operationId": "getMusicInstrumentalArenaFree",
+      "tier": "Free/Pro/Commercial",
+      "parameters": [],
+      "response_schema": {
+        "$ref": "#/components/schemas/MusicArenaFreeResponse"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/media/music/instrumental/models",
+      "operationId": "getMusicInstrumentalArena",
+      "tier": "Pro/Commercial",
+      "parameters": [
+        {
+          "name": "include_genres",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "boolean",
+            "default": false
+          }
+        }
+      ],
+      "response_schema": {
+        "$ref": "#/components/schemas/MusicArenaResponse"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/media/music/with-vocals/models/free",
+      "operationId": "getMusicWithVocalsArenaFree",
+      "tier": "Free/Pro/Commercial",
+      "parameters": [],
+      "response_schema": {
+        "$ref": "#/components/schemas/MusicArenaFreeResponse"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/media/music/with-vocals/models",
+      "operationId": "getMusicWithVocalsArena",
+      "tier": "Pro/Commercial",
+      "parameters": [
+        {
+          "name": "include_genres",
+          "in": "query",
+          "required": false,
+          "schema": {
+            "type": "boolean",
+            "default": false
+          }
+        }
+      ],
+      "response_schema": {
+        "$ref": "#/components/schemas/MusicArenaResponse"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/v2/critpt/evaluate",
+      "operationId": "evaluateCritPt",
+      "tier": "승인된 계정, 무료",
+      "parameters": [],
+      "response_schema": {
+        "description": "Grading results returned by the CritPt evaluation server. The response shape is determined by the upstream grader.",
+        "type": "object",
+        "additionalProperties": true
+      }
+    }
+  ],
+  "evaluation_fields": [
+    "artificial_analysis_intelligence_index",
+    "artificial_analysis_coding_index",
+    "artificial_analysis_agentic_index",
+    "artificial_analysis_finance_and_accounting_index",
+    "artificial_analysis_strategy_and_ops_index",
+    "artificial_analysis_legal_index",
+    "artificial_analysis_healthcare_and_medical_index",
+    "artificial_analysis_engineering_index",
+    "artificial_analysis_economics_index",
+    "tau2_telecom",
+    "tau_banking",
+    "terminalbench_hard",
+    "terminalbench_v2_1",
+    "terminalbench_v4_0",
+    "terminalbench_science",
+    "aa_briefcase_elo",
+    "automationbench_aa",
+    "gdp_pdf",
+    "scicode",
+    "aa_lcr",
+    "aa_omniscience_index",
+    "aa_omniscience_accuracy",
+    "aa_omniscience_non_hallucination_rate",
+    "ifbench",
+    "hle",
+    "gpqa_diamond",
+    "critpt",
+    "gdpval_aa_elo",
+    "gdpval_aa_normalized",
+    "mmmu_pro",
+    "artificial_analysis_openness_index",
+    "artificial_analysis_multilingual_index",
+    "mlcr_overall"
+  ]
+}

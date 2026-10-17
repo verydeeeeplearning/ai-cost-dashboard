@@ -25,7 +25,7 @@ export interface ChangeSetRecord {
   readonly currentRevisionId: string | null
   readonly status: ChangeSetStatus
   readonly note: string | null
-  readonly createdBy: string
+  readonly createdBy: string | null
   readonly createdAt: Date
   readonly updatedAt: Date
 }
@@ -81,7 +81,7 @@ export interface ChangeSetRevisionRecord {
   readonly validation: StoredValidation | null
   readonly validationHash: string | null
   readonly impactSummary: ImpactSummary | null
-  readonly createdBy: string
+  readonly createdBy: string | null
   readonly createdAt: Date
 }
 

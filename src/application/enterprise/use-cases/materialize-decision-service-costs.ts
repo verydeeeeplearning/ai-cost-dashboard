@@ -1,3 +1,4 @@
+import { readDecisionInputWithReferences } from '../ports/decision-service-input-snapshots'
 import { createDecisionServiceInputSnapshot } from '../decision-service-input-snapshot'
 import type { DecisionServiceInputSnapshot } from '../ports/decision-service-input-snapshots'
 import type { Hasher } from '@/application/ports/hasher'
@@ -69,13 +70,16 @@ export class MaterializeDecisionServiceCosts {
         throw new PlatformError('INTEGRITY_VIOLATION')
       await requireTcaLedgerReadAccess(tx, context, boundary, ledger, this.deps.hasher)
       if (tx.inputSnapshots) {
-        const snapshot = await tx.inputSnapshots.getByLedger(input.scope, ledger.id)
+        const fixed = await readDecisionInputWithReferences(tx.inputSnapshots, input.scope, {
+          ledgerRevisionId: ledger.id,
+        })
+        const snapshot = fixed?.snapshot
         if (snapshot)
           await tx.currentAccess.requireReadAccess({
             actor: context.actor,
             organizationId: input.scope.organizationId,
             action: 'enterprise.read',
-            references: await tx.inputSnapshots.requiredReferences(snapshot),
+            references: fixed!.references,
           })
       }
     }
@@ -156,7 +160,10 @@ export class MaterializeDecisionServiceCosts {
       if (!previous || !previousBoundary) throw new PlatformError('INTEGRITY_VIOLATION')
       await requireTcaLedgerReadAccess(tx, context, previousBoundary, previous, this.deps.hasher)
       try {
-        let snapshot = await tx.inputSnapshots.getByLedger(input.scope, previous.id)
+        const fixed = await readDecisionInputWithReferences(tx.inputSnapshots, input.scope, {
+          ledgerRevisionId: previous.id,
+        })
+        let snapshot = fixed?.snapshot
         if (!snapshot) {
           snapshot = await capture()
           await recordAuditEvent(
@@ -180,7 +187,7 @@ export class MaterializeDecisionServiceCosts {
           actor: context.actor,
           organizationId: input.scope.organizationId,
           action: 'enterprise.read',
-          references: await tx.inputSnapshots.requiredReferences(snapshot),
+          references: fixed?.references ?? (await tx.inputSnapshots.requiredReferences(snapshot)),
         })
         return response(previousBoundary, previous, snapshot)
       } catch {

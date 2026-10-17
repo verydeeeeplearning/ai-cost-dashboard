@@ -1,0 +1,34 @@
+
+> ai-cost-dashboard@0.1.0 build C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> next build "--webpack"
+
+▲ Next.js 16.3.8 (webpack)
+✓ Running next.config.ts took 193ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 3.2min
+  Running TypeScript ...
+
+  We detected TypeScript in your project and reconfigured your tsconfig.json file for you.
+  The following suggested values were added to your tsconfig.json. These values can be changed to fit your project's needs:
+
+  	- include was updated to add '.data/enterprise-test-runs/aa4b5b3e-3d04-4c84-9586-bdc3627aa1de/build/types/**/*.ts'
+  	- include was updated to add '.data/enterprise-test-runs/aa4b5b3e-3d04-4c84-9586-bdc3627aa1de/build/dev/types/**/*.ts'
+
+  Finished TypeScript in 2.8min ...
+  Collecting page data using 21 workers ...
+  Generating static pages using 21 workers (0/36) ...
+Error occurred prerendering page "/settings/data/pipeline". Read more: https://nextjs.org/docs/messages/prerender-error
+Error: @clerk/react: useAuth can only be used within the <ClerkProvider /> component. Learn more: https://clerk.com/docs/components/clerk-provider
+    at Object.throwMissingClerkProviderError (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\.data\enterprise-test-runs\aa4b5b3e-3d04-4c84-9586-bdc3627aa1de\build\server\chunks\1459.js:226:924)
+    at <unknown> (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\.data\enterprise-test-runs\aa4b5b3e-3d04-4c84-9586-bdc3627aa1de\build\server\chunks\1459.js:139:15121)
+    at aj (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\.data\enterprise-test-runs\aa4b5b3e-3d04-4c84-9586-bdc3627aa1de\build\server\chunks\1459.js:14:14050)
+    at j (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\.data\enterprise-test-runs\aa4b5b3e-3d04-4c84-9586-bdc3627aa1de\build\server\chunks\1459.js:139:15113)
+    at aw (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\.data\enterprise-test-runs\aa4b5b3e-3d04-4c84-9586-bdc3627aa1de\build\server\chunks\1459.js:216:39304)
+    at i (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\.data\enterprise-test-runs\aa4b5b3e-3d04-4c84-9586-bdc3627aa1de\build\server\app\settings\data\pipeline\page.js:1:414)
+    at n (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\.data\enterprise-test-runs\aa4b5b3e-3d04-4c84-9586-bdc3627aa1de\build\server\app\settings\data\pipeline\page.js:1:7556) {
+  digest: '1599515502'
+}
+Export encountered an error on /settings/data/pipeline/page: /settings/data/pipeline, exiting the build.
+⨯ Next.js build worker exited with code: 1 and signal: null
+ ELIFECYCLE  Command failed with exit code 1.

@@ -1,0 +1,107 @@
+{
+  "schema_version": "0.2",
+  "patterns": [
+    "데이터 대시보드",
+    "검토와 승인",
+    "문서와 도움말 탐색",
+    "빈 상태와 오류 복구"
+  ],
+  "task_flows": [
+    {
+      "task": "대안의 근거를 확인하고 같은 평가로 검토한다",
+      "steps": [
+        {
+          "step": "비용과 품질 범위 확인",
+          "screen": "D02",
+          "shows": [
+            "확인된 부분 비용",
+            "품질 분모",
+            "미확인 조건"
+          ],
+          "action": "근거 확인",
+          "success": "같은 평가의 범위가 보입니다.",
+          "failure": "미확인과 제한을 표시합니다."
+        },
+        {
+          "step": "결정 검토 열기",
+          "screen": "D03",
+          "shows": [
+            "현재 선택",
+            "선택 이유",
+            "승인과 지급의 구분"
+          ],
+          "action": "이 고정 평가로 결정 검토",
+          "success": "같은 평가의 검토가 열립니다.",
+          "failure": "권한·조회 실패 안내"
+        }
+      ]
+    }
+  ],
+  "screens": [
+    {
+      "id": "D02",
+      "purpose": "조건과 비용·품질 근거를 비교합니다.",
+      "primary_action": "이 고정 평가로 결정 검토",
+      "content_priority": [
+        "안건·조직·합성·기간",
+        "비용·품질·필수 조건",
+        "미확인·범위",
+        "가정과 원천 상세",
+        "선택·검토 상세"
+      ],
+      "states": [
+        "loading",
+        "empty",
+        "error",
+        "no-permission",
+        "default",
+        "partial"
+      ],
+      "testids": [],
+      "mobile_rule": "비용·품질·조건을 순서대로 쌓고 상세는 필요한 경우 엽니다."
+    },
+    {
+      "id": "D03",
+      "purpose": "고정 평가의 선택·승인 조건을 확인합니다.",
+      "primary_action": "검토 기록 저장",
+      "content_priority": [
+        "대상·현재 선택·이유",
+        "고정 대안과 미확인",
+        "현금·기간 원가",
+        "승인·예산·지급의 구분"
+      ],
+      "states": [
+        "loading",
+        "empty",
+        "error",
+        "no-permission",
+        "processing",
+        "default"
+      ],
+      "testids": [],
+      "mobile_rule": "숫자·날짜는 생략하지 않고 넓은 표만 영역 안에서 이동합니다."
+    }
+  ],
+  "copy": {
+    "speech_level": "합니다체",
+    "key_labels": {
+      "notifications": "알림",
+      "setup": "시작 안내",
+      "guide": "사용 가이드",
+      "review": "이 고정 평가로 결정 검토"
+    }
+  },
+  "data": {
+    "fixtures": "../../test/support/decision-workspace-browser-fixture.ts",
+    "extreme_cases": [
+      "긴 조직명",
+      "긴 이유·식별자",
+      "큰 금액·0·음수",
+      "빈 목록",
+      "미확인·부분 값"
+    ]
+  },
+  "mocked": [
+    "고객 자료와 actor/Clerk hook은 합성입니다. 실제 Next API와 기존 DB adapter를 사용합니다."
+  ]
+}

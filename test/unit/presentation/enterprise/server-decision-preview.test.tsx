@@ -115,6 +115,30 @@ beforeEach(() => {
   window.history.replaceState({}, '', '/')
 })
 describe('DWI-27 사용자가 본 미리보기의 고정 검토', () => {
+  it('응답 통계·ms와 범위 미확인을 후보의 고정 값으로 표시합니다', async () => {
+    const f = await fixture()
+    const view = {
+      ...f.view,
+      alternatives: f.view.alternatives.map((a, index) => ({
+        ...a,
+        ...(index === 0
+          ? {
+              responseTime: {
+                valueMs: '4000',
+                statistic: 'p95' as const,
+                coverage: 'complete_lifecycle' as const,
+              },
+            }
+          : {}),
+      })),
+    }
+    calls.read.mockResolvedValue(view)
+    render(<ServerDecisionPanel bootstrap={{ ...f.bootstrap, decision: view }} review />)
+    const table = await screen.findByRole('table', { name: '고정 서버 후보' })
+    expect(within(table).getByRole('columnheader', { name: '응답시간' })).toBeInTheDocument()
+    expect(within(table).getByText('p95 · 4000ms')).toBeInTheDocument()
+    expect(within(table).getByText('미확인')).toBeInTheDocument()
+  })
   it('실제 평가 금액과 제약을 표시하고 고정 후 같은 결과를 현재 권한으로 재조회합니다', async () => {
     const f = await fixture()
     render(<ServerDecisionPanel bootstrap={f.bootstrap} review />)
@@ -192,7 +216,7 @@ describe('DWI-27 사용자가 본 미리보기의 고정 검토', () => {
     render(<ServerDecisionPanel bootstrap={f.bootstrap} review />)
     await preview()
     freeze()
-    const retry = await screen.findByRole('button', { name: '같은 요청 재시도 · 입력 유지' })
+    const retry = await screen.findByRole('button', { name: '같은 요청 재시도 · 같은 입력' })
     expect(screen.getByRole('table', { name: '미리보기 평가 금액과 제약' })).toBeInTheDocument()
     fireEvent.click(retry)
     expect(

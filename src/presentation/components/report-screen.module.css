@@ -175,6 +175,24 @@ a.secondary {
 
 /* 휴대폰 너비에서는 손가락으로 누르는 링크의 높이를 44px 이상으로 둔다. */
 @media (max-width: 720px) {
+  .layout {
+    gap: 8px;
+  }
+
+  .actions {
+    padding: 8px 12px;
+    gap: 8px;
+  }
+
+  .buttons {
+    order: -1;
+  }
+
+  .hints {
+    font-size: var(--text-xs);
+    line-height: 1.4;
+  }
+
   a.secondary,
   .contents a {
     min-width: 44px;

@@ -1,0 +1,232 @@
+{
+  "status": 201,
+  "fixed": {
+    "organizationId": "00000000-0000-4000-8000-000000000201",
+    "dataMode": "demo",
+    "id": "50da2d14-3637-8814-83f2-286b3845bc11",
+    "caseRevisionId": "979bee21-cf43-85af-8838-396032c5cdc3",
+    "document": {
+      "format": "ai-cost-dashboard/decision-evaluation",
+      "version": 1,
+      "engineVersion": "enterprise-decision-1.0.0",
+      "fingerprint": "d6684c59eca7001a27dda46bffe0b8c45a4123b4b3f873e42f9d30e44babc07c",
+      "inputManifestHash": "fe32882deb83faeb2ce584633233594ba892f3f8a2345164c53cc012dfff6bc6",
+      "resultHash": "695def91d2f77530cb2e7efe6cb2a07e94f2ffb824bfe9cd5baa21355ffeadc9",
+      "result": {
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "dataMode": "demo",
+        "syntheticDependency": true,
+        "inputManifest": {
+          "engineVersion": "enterprise-decision-1.0.0",
+          "caseRevisionId": "979bee21-cf43-85af-8838-396032c5cdc3",
+          "casePayloadHash": "a9e913d737f3f0eb1bf268b6edf7eb2147bb6c855b14849a63c407cb23adcdab",
+          "baselineAlternativeRevisionId": "7f13eb62-e830-8e45-8597-b072b146c90d",
+          "alternativeRevisions": [
+            {
+              "id": "7f13eb62-e830-8e45-8597-b072b146c90d",
+              "payloadHash": "8468b9994ca453b652d4f97ba0c27eb933fcb7a9e88a89ecbc7499b76b011d86",
+              "components": [
+                {
+                  "id": "6d9765ee-0af7-87ec-8fcf-4290ecdce4bc",
+                  "target": {
+                    "organizationId": "00000000-0000-4000-8000-000000000201",
+                    "dataMode": "demo",
+                    "type": "service",
+                    "serviceId": "74a0e68d-e48b-415e-a0b0-078db2bb1d25",
+                    "serviceRevisionId": "09cc83cc-8eeb-444d-8de6-64fa3a08fb72"
+                  },
+                  "execution": null,
+                  "economicEventIds": [
+                    "650aaca7-ae3a-8b82-8be3-86dce9d3084f"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "a23a12ed-53a7-82bd-8491-bae4c2455e33",
+              "payloadHash": "e4caeae70f529843324d5faeb1afe78cce82b607acbcf0b33158fe68514cfc8a",
+              "components": [
+                {
+                  "id": "1b6673b7-4d59-8152-8d6c-619456966775",
+                  "target": {
+                    "organizationId": "00000000-0000-4000-8000-000000000201",
+                    "dataMode": "demo",
+                    "type": "service",
+                    "serviceId": "74a0e68d-e48b-415e-a0b0-078db2bb1d25",
+                    "serviceRevisionId": "09cc83cc-8eeb-444d-8de6-64fa3a08fb72"
+                  },
+                  "execution": null,
+                  "economicEventIds": [
+                    "8d752dc3-4b39-8b83-8b03-f452cbad28a9"
+                  ]
+                }
+              ]
+            }
+          ],
+          "outcomeDefinitionRevisionId": null,
+          "requirementRevisionId": null,
+          "costBoundaryRevisionId": null,
+          "reviewPolicyRevisionId": null
+        },
+        "alternativeResults": [
+          {
+            "alternativeRevisionId": "7f13eb62-e830-8e45-8597-b072b146c90d",
+            "costs": {
+              "cash": {
+                "status": "unknown",
+                "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                "missingFields": [
+                  "cash"
+                ]
+              },
+              "period_cost": {
+                "status": "calculated",
+                "value": {
+                  "amount": "1000000",
+                  "currency": "KRW"
+                }
+              },
+              "commitment": {
+                "status": "unknown",
+                "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                "missingFields": [
+                  "commitment"
+                ]
+              },
+              "incremental": {
+                "status": "unknown",
+                "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                "missingFields": [
+                  "incremental"
+                ]
+              },
+              "avoidable": {
+                "status": "unknown",
+                "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                "missingFields": [
+                  "avoidable"
+                ]
+              }
+            },
+            "totalCost": {
+              "status": "calculated",
+              "value": {
+                "amount": "1000000",
+                "currency": "KRW"
+              }
+            },
+            "totalCostScope": "direct_only",
+            "humanMinutes": "8000",
+            "knownPartialHumanMinutes": "8000",
+            "unitCost": {
+              "status": "unknown",
+              "reasonCode": "OUTCOME_COST_UNCONFIRMED",
+              "missingFields": [
+                "outcome",
+                "costBoundary"
+              ]
+            },
+            "comparability": {
+              "status": "unknown",
+              "differences": [
+                "COMPARISON_SCOPE_UNCONFIRMED"
+              ]
+            },
+            "completeness": {
+              "status": "partial",
+              "missingFields": [
+                "outcome"
+              ]
+            },
+            "constraintResults": [],
+            "claimEligibility": {
+              "directCostComparison": false,
+              "fullTca": false,
+              "realizedRoi": false
+            }
+          },
+          {
+            "alternativeRevisionId": "a23a12ed-53a7-82bd-8491-bae4c2455e33",
+            "costs": {
+              "cash": {
+                "status": "unknown",
+                "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                "missingFields": [
+                  "cash"
+                ]
+              },
+              "period_cost": {
+                "status": "calculated",
+                "value": {
+                  "amount": "700000",
+                  "currency": "KRW"
+                }
+              },
+              "commitment": {
+                "status": "unknown",
+                "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                "missingFields": [
+                  "commitment"
+                ]
+              },
+              "incremental": {
+                "status": "unknown",
+                "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                "missingFields": [
+                  "incremental"
+                ]
+              },
+              "avoidable": {
+                "status": "unknown",
+                "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                "missingFields": [
+                  "avoidable"
+                ]
+              }
+            },
+            "totalCost": {
+              "status": "calculated",
+              "value": {
+                "amount": "700000",
+                "currency": "KRW"
+              }
+            },
+            "totalCostScope": "direct_only",
+            "humanMinutes": "6000",
+            "knownPartialHumanMinutes": "6000",
+            "unitCost": {
+              "status": "unknown",
+              "reasonCode": "OUTCOME_COST_UNCONFIRMED",
+              "missingFields": [
+                "outcome",
+                "costBoundary"
+              ]
+            },
+            "comparability": {
+              "status": "unknown",
+              "differences": [
+                "COMPARISON_SCOPE_UNCONFIRMED"
+              ]
+            },
+            "completeness": {
+              "status": "partial",
+              "missingFields": [
+                "outcome"
+              ]
+            },
+            "constraintResults": [],
+            "claimEligibility": {
+              "directCostComparison": false,
+              "fullTca": false,
+              "realizedRoi": false
+            }
+          }
+        ],
+        "completeness": "partial"
+      }
+    },
+    "createdAt": "2026-10-16T14:04:55.641Z",
+    "createdBy": "00000000-0000-4000-8000-000000000101"
+  },
+  "href": "/enterprise/presentation?organizationId=00000000-0000-4000-8000-000000000201&dataMode=demo&presentationSession=828ed404-1d8e-46c2-ae1e-8bdd94d52d64&dataset=enterprise-presentation%2F2026-10-v1&presentationCase=CS-J01&workspace=1&evaluationRunId=50da2d14-3637-8814-83f2-286b3845bc11"
+}

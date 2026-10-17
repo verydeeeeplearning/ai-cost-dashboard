@@ -46,6 +46,30 @@ async function currentSources(
       ref.scope === 'public'
         ? { scope: 'public' as const }
         : { ...contract, scope: 'organization' as const }
+    // 저장 reader가 업무 적용과 native 원문을 대사한 계획 가정은 계약 개정에 재귀 적용하지 않습니다.
+    // 계약 생성 전 업무에 고정한 가정을 새 정책 개정에서도 사용하되 현재 처리 권리는 다시 확인합니다.
+    if (
+      contract.status === 'hypothesis' &&
+      contract.dataMode === 'demo' &&
+      ref.scope === 'organization' &&
+      ref.dataType === 'user_assumption'
+    ) {
+      const evidence = await tx.evidence.getEvidence(context, ref.revisionId)
+      if (
+        !evidence ||
+        evidence.provenance.sourceKind !== 'user_assumption' ||
+        !evidence.provenance.syntheticDependency ||
+        evidence.obtainedBy !== 'estimated'
+      )
+        throw new PlatformError('VALIDATION_BLOCKED', 'CONTRACT_SOURCE_UNCONFIRMED')
+      await tx.evidence.requireCurrentRights(
+        context,
+        evidence.sourceRevisionId,
+        purpose === 'read' ? ['read'] : ['read', 'process', 'internal_report'],
+        c.now.toISOString(),
+      )
+      continue
+    }
     const binding = await tx.evidence.readFixedEvidenceBinding(
       context,
       ref.revisionId,

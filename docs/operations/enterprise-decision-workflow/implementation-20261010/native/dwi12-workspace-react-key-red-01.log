@@ -1,0 +1,37 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+stderr | test/unit/presentation/enterprise/decision-workspace-client.test.tsx > 안건 화면의 요청·권한·재시도 > 검토 요청 GET 409에서도 열린 그래프와 근거를 지웁니다
+Encountered two children with the same key, `11111111-1111-4111-8111-000000000090`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version.
+
+ ❯ |dom| test/unit/presentation/enterprise/decision-workspace-client.test.tsx (6 tests | 1 failed | 5 skipped) 281ms
+   ❯ 안건 화면의 요청·권한·재시도 (6)
+     × 검토 요청 GET 409에서도 열린 그래프와 근거를 지웁니다 279ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/decision-workspace-client.test.tsx > 안건 화면의 요청·권한·재시도 > 검토 요청 GET 409에서도 열린 그래프와 근거를 지웁니다
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ test/unit/presentation/enterprise/decision-workspace-client.test.tsx:74:90
+     72|     await screen.findByText('아직 검토 요청이 없습니다.')
+     73|     expect(screen.getByRole('region', { name: '클라우드 GPU 임대 검토' })).toB…
+     74|     expect(consoleError.mock.calls.some((call) => String(call[0]).incl…
+       |                                                                                          ^
+     75|     const reviewHref = screen
+     76|       .getByRole('link', { name: '이 고정 평가로 결정 검토' })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 skipped (6)
+   Start at  11:15:27
+   Duration  24.44s (environment 72%, setup 22%, transform 4%, tests 1%, import 1%)
+

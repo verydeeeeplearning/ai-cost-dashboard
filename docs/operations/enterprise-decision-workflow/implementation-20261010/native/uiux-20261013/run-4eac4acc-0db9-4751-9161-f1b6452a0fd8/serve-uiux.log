@@ -1,0 +1,63 @@
+UI_NEXT_CONFIG_INJECTED
+✓ Running next.config took 44ms
+
+  We detected TypeScript in your project and reconfigured your tsconfig.json file for you.
+  The following suggested values were added to your tsconfig.json. These values can be changed to fit your project's needs:
+
+  	- include was updated to add '.data/enterprise-test-runs/4eac4acc-0db9-4751-9161-f1b6452a0fd8/uiux-next/types/**/*.ts'
+  	- include was updated to add '.data/enterprise-test-runs/4eac4acc-0db9-4751-9161-f1b6452a0fd8/uiux-next/dev/types/**/*.ts'
+
+UI_NEXT_CONFIG_INJECTED
+READY http://localhost:3201 PID 86148 RUN 4eac4acc-0db9-4751-9161-f1b6452a0fd8
+○ Compiling /enterprise/synthetic-server/screens/[screenId] ...
+ GET /enterprise/synthetic-server/screens/portfolio 200 in 18.3s (next.js: 17.8s, application-code: 499ms)
+○ Compiling /api/organizations/[organizationId]/enterprise/decision-cases ...
+ GET /enterprise/synthetic-server/screens/portfolio 200 in 335ms (next.js: 220ms, application-code: 115ms)
+ GET /api/projects/49676dcb-9bc1-4e69-a217-9a9851e7a352/budget-baselines 200 in 27.4s (next.js: 26.0s, proxy.ts: 302ms, application-code: 1079ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases?dataMode=demo&limit=20 200 in 28.6s (next.js: 27.1s, proxy.ts: 302ms, application-code: 1200ms)
+ GET /enterprise/synthetic-server/screens/portfolio 200 in 684ms (next.js: 21ms, application-code: 662ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases?dataMode=demo&limit=20 200 in 539ms (next.js: 27ms, proxy.ts: 16ms, application-code: 496ms)
+ GET /api/projects/49676dcb-9bc1-4e69-a217-9a9851e7a352/budget-baselines 200 in 579ms (next.js: 539ms, proxy.ts: 16ms, application-code: 23ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/2c2b8b2e-dcfc-8b8a-80ea-52045ee6eb04/evaluation-options?dataMode=demo&limit=20 200 in 6.4s (next.js: 4.8s, proxy.ts: 11ms, application-code: 1587ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/2c2b8b2e-dcfc-8b8a-80ea-52045ee6eb04/evaluation-options?dataMode=demo&limit=20&cursor=eyJ2ZXJzaW9uIjoxLCJvcmdhbml6YXRpb25JZCI6IjAwMDAwMDAwLTAwMDAtNDAwMC04MDAwLTAwMDAwMDAwMDIwMSIsImRhdGFNb2RlIjoiZGVtbyIsImNhc2VJZCI6IjJjMmI4YjJlLWRjZmMtOGI4YS04MGVhLTUyMDQ1ZWU2ZWIwNCIsImNhc2VSZXZpc2lvbklkIjpudWxsLCJzb3J0IjoiY3JlYXRlZEF0X2Rlc2NfaWRfZGVzYyIsImNyZWF0ZWRBdCI6IjIwMjYtMTEtMDFUMDA6MDA6MDAuMDAwWiIsImNyZWF0ZWRBdEtleSI6IjIwMjYtMTEtMDFUMDA6MDA6MDAuMDAwMDAwWiIsImlkIjoiNThmOWU4ZWItMTljYy00NDZiLTk1ODEtNWIwOWU3NTFkZjM3In0 200 in 143ms (next.js: 16ms, proxy.ts: 12ms, application-code: 115ms)
+ GET /enterprise/synthetic-server/screens/portfolio?portfolio=a312c069-ea11-4c83-a64c-941427eea50e&portfolioRun=4110475c-7be2-4350-aafc-b3295d0212b5&portfolioFingerprint=f59ffe379c13772cd9568507a5763ddb2587b9d837744278d998935b4c21d374 200 in 717ms (next.js: 196ms, application-code: 521ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases?dataMode=demo&limit=20 200 in 1139ms (next.js: 487ms, proxy.ts: 21ms, application-code: 631ms)
+ GET /api/projects/49676dcb-9bc1-4e69-a217-9a9851e7a352/budget-baselines 200 in 1808ms (next.js: 1523ms, proxy.ts: 21ms, application-code: 264ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/a312c069-ea11-4c83-a64c-941427eea50e?dataMode=demo 200 in 7.5s (next.js: 6.4s, proxy.ts: 21ms, application-code: 1066ms)
+ GET /api/projects/49676dcb-9bc1-4e69-a217-9a9851e7a352/budget-baselines 200 in 2.7s (next.js: 617ms, proxy.ts: 710ms, application-code: 1366ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/a312c069-ea11-4c83-a64c-941427eea50e/evaluations/4110475c-7be2-4350-aafc-b3295d0212b5?dataMode=demo&fingerprint=f59ffe379c13772cd9568507a5763ddb2587b9d837744278d998935b4c21d374 200 in 6.6s (next.js: 6.3s, proxy.ts: 6ms, application-code: 358ms)
+[browser] Encountered two children with the same key, `.$cebe3eb1-8eb1-4b6e-97bb-853488612528`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version. 
+○ Compiling /api/organizations/[organizationId]/enterprise/portfolios/[portfolioId]/budget-links ...
+ GET /enterprise/synthetic-server/screens/portfolio?portfolio=a312c069-ea11-4c83-a64c-941427eea50e&portfolioRun=4110475c-7be2-4350-aafc-b3295d0212b5&portfolioFingerprint=f59ffe379c13772cd9568507a5763ddb2587b9d837744278d998935b4c21d374 200 in 2.8s (next.js: 2.4s, application-code: 426ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/a312c069-ea11-4c83-a64c-941427eea50e/authorizations?dataMode=demo 200 in 7.7s (proxy.ts: 710ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/a312c069-ea11-4c83-a64c-941427eea50e/budget-links?dataMode=demo 200 in 7.7s (proxy.ts: 710ms)
+ GET /api/projects/49676dcb-9bc1-4e69-a217-9a9851e7a352/budget-baselines 200 in 1850ms (next.js: 1737ms, proxy.ts: 14ms, application-code: 99ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/a312c069-ea11-4c83-a64c-941427eea50e?dataMode=demo 200 in 2.7s (next.js: 2.1s, proxy.ts: 14ms, application-code: 527ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases?dataMode=demo&limit=20 200 in 2.7s (next.js: 366ms, proxy.ts: 14ms, application-code: 2.3s)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/a312c069-ea11-4c83-a64c-941427eea50e/evaluations/4110475c-7be2-4350-aafc-b3295d0212b5?dataMode=demo&fingerprint=f59ffe379c13772cd9568507a5763ddb2587b9d837744278d998935b4c21d374 200 in 469ms (next.js: 321ms, proxy.ts: 12ms, application-code: 137ms)
+ GET /api/projects/49676dcb-9bc1-4e69-a217-9a9851e7a352/budget-baselines 200 in 487ms (next.js: 463ms, proxy.ts: 12ms, application-code: 12ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/a312c069-ea11-4c83-a64c-941427eea50e/authorizations?dataMode=demo 200 in 989ms (next.js: 950ms, proxy.ts: 12ms, application-code: 27ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/a312c069-ea11-4c83-a64c-941427eea50e/budget-links?dataMode=demo 200 in 1499ms (next.js: 1459ms, proxy.ts: 12ms, application-code: 28ms)
+[browser] Encountered two children with the same key, `.$cebe3eb1-8eb1-4b6e-97bb-853488612528`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version. 
+○ Compiling /enterprise/[organizationId]/portfolios/[portfolioId] ...
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/a312c069-ea11-4c83-a64c-941427eea50e/current-decision?dataMode=demo 200 in 7.2s (next.js: 5.8s, proxy.ts: 18ms, application-code: 1409ms)
+[browser] Encountered two children with the same key, `.$cebe3eb1-8eb1-4b6e-97bb-853488612528`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version. 
+ GET /enterprise/00000000-0000-4000-8000-000000000201/portfolios/a312c069-ea11-4c83-a64c-941427eea50e?evaluationId=4110475c-7be2-4350-aafc-b3295d0212b5&fingerprint=f59ffe379c13772cd9568507a5763ddb2587b9d837744278d998935b4c21d374 200 in 7.7s (next.js: 7.2s, application-code: 492ms)
+○ Compiling /enterprise/[organizationId]/decision-cases/[caseId]/workspace ...
+ GET /enterprise/00000000-0000-4000-8000-000000000201/decision-cases/ab21c5d2-5555-8139-84b4-38e31a72da14/workspace?dataMode=demo&contractVersion=token-supply-chain%2F1&evaluationRunId=2758213a-6894-88a0-8c5d-4a69965a2a2e&fingerprint=b64fb86fb892dd2a72a294a654ffe4f71412dea6ef7df82a486176b1723c57cb 200 in 13.5s (next.js: 13.2s, application-code: 360ms)
+ GET /api/me 200 in 4.4s (next.js: 2.9s, proxy.ts: 6ms, application-code: 1463ms)
+ GET /api/me 200 in 30ms (next.js: 6ms, proxy.ts: 7ms, application-code: 17ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/ab21c5d2-5555-8139-84b4-38e31a72da14?dataMode=demo 200 in 9.5s (next.js: 8.7s, proxy.ts: 15ms, application-code: 818ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/decision-cases/ab21c5d2-5555-8139-84b4-38e31a72da14?dataMode=demo&evaluationRunId=2758213a-6894-88a0-8c5d-4a69965a2a2e&contractVersion=token-supply-chain%2F1 200 in 9.5s (next.js: 6.9s, proxy.ts: 15ms, application-code: 2.6s)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/ab21c5d2-5555-8139-84b4-38e31a72da14?dataMode=demo 200 in 201ms (next.js: 17ms, proxy.ts: 11ms, application-code: 174ms)
+ GET /enterprise/synthetic-server/screens/portfolio?portfolio=a312c069-ea11-4c83-a64c-941427eea50e&portfolioRun=4110475c-7be2-4350-aafc-b3295d0212b5&portfolioFingerprint=f59ffe379c13772cd9568507a5763ddb2587b9d837744278d998935b4c21d374 200 in 2.6s (next.js: 2.2s, application-code: 394ms)
+○ Compiling /api/organizations/[organizationId]/enterprise/portfolios/[portfolioId] ...
+ GET /api/projects/49676dcb-9bc1-4e69-a217-9a9851e7a352/budget-baselines 200 in 8.4s (next.js: 6.9s, proxy.ts: 13ms, application-code: 1450ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/a312c069-ea11-4c83-a64c-941427eea50e?dataMode=demo 200 in 9.1s (next.js: 6.9s, proxy.ts: 13ms, application-code: 2.1s)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases?dataMode=demo&limit=20 200 in 9.1s (next.js: 6.9s, proxy.ts: 13ms, application-code: 2.1s)
+○ Compiling /api/organizations/[organizationId]/enterprise/portfolios/[portfolioId]/budget-links ...
+ GET /api/projects/49676dcb-9bc1-4e69-a217-9a9851e7a352/budget-baselines 200 in 8.8s (next.js: 6.8s, proxy.ts: 17ms, application-code: 2.1s)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/a312c069-ea11-4c83-a64c-941427eea50e/authorizations?dataMode=demo 200 in 9.0s (next.js: 6.8s, proxy.ts: 17ms, application-code: 2.3s)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/a312c069-ea11-4c83-a64c-941427eea50e/budget-links?dataMode=demo 200 in 9.0s (next.js: 6.8s, proxy.ts: 17ms, application-code: 2.3s)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/a312c069-ea11-4c83-a64c-941427eea50e/evaluations/4110475c-7be2-4350-aafc-b3295d0212b5?dataMode=demo&fingerprint=f59ffe379c13772cd9568507a5763ddb2587b9d837744278d998935b4c21d374 200 in 9.0s (next.js: 6.8s, proxy.ts: 17ms, application-code: 2.3s)
+ GET /enterprise/synthetic-server/screens/contracts?organizationId=00000000-0000-4000-8000-000000000201&dataMode=demo&serviceRevisionId=04c547ec-1e54-4be4-a00a-b96de00aa16c&periodStart=2026-09-01T00%3A00%3A00Z&periodEnd=2026-10-01T00%3A00%3A00Z&timeZone=UTC&recognitionBasis=period_cost&baselineAlternativeRevisionId=53e1791a-30ea-876e-84ad-d2350c680ec7 200 in 8.4s (next.js: 8.3s, application-code: 76ms)

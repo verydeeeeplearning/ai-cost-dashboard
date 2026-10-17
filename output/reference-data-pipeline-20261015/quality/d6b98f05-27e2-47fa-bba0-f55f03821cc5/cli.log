@@ -1,0 +1,35 @@
+{"runId":"9ec247ab-3b1a-4b60-a17c-8a003974a991","status":"failed","evidence":"C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\reference-data-pipeline-20261015\\cli\\9ec247ab-3b1a-4b60-a17c-8a003974a991\\result.json"}
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: 
+> ai-cost-dashboard@0.1.0 data:sync C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\.data\enterprise-test-runs\9ec247ab-3b1a-4b60-a17c-8a003974a991\reference-sync-cli
+> node --import tsx scripts/data-sync.mts "--url" "http://127.0.0.1:61159"
+
+ ELIFECYCLE  Command failed with exit code 1.
+C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\scripts\data-sync.mts:8
+  publishedDataAssetSchema,
+  ^
+
+SyntaxError: The requested module '../src/infrastructure/persistence/published-data-manifest-schema' does not provide an export named 'publishedDataAssetSchema'
+    at ModuleJob._instantiate (node:internal/modules/esm/module_job:228:21)
+    at async ModuleJob.run (node:internal/modules/esm/module_job:337:5)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:665:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.20.0
+
+    at cli (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\output\reference-data-pipeline-20261015\verify-sync-cli.mts:45:52)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\output\reference-data-pipeline-20261015\verify-sync-cli.mts:49:16) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: undefined,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.20.0
+ERROR: The process "315964" not found.

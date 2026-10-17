@@ -1,0 +1,37 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/db/enterprise/decision-commercial-concurrency.test.ts (1 test | 1 failed) 74989ms
+   ❯ 상품 변경과 합성 매출의 실제 PostgreSQL 경합 (1)
+     × 상품 수정 commit 전에 시작한 feed는 잠금 뒤 오래된 고정을 거부하고 매출을 남기지 않습니다 74987ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/db/enterprise/decision-commercial-concurrency.test.ts > 상품 변경과 합성 매출의 실제 PostgreSQL 경합 > 상품 수정 commit 전에 시작한 feed는 잠금 뒤 오래된 고정을 거부하고 매출을 남기지 않습니다
+error: relation "enterprise_observation_revisions" does not exist
+ ❯ node_modules/.pnpm/pg-pool@3.14.0_pg@8.23.0/node_modules/pg-pool/index.js:45:11
+ ❯ counts test/integration/db/enterprise/decision-commercial-concurrency.test.ts:29:29
+
+ ❯ test/integration/db/enterprise/decision-commercial-concurrency.test.ts:30:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |db| test/integration/db/enterprise/decision-commercial-concurrency.test.ts > 상품 변경과 합성 매출의 실제 PostgreSQL 경합 > 상품 수정 commit 전에 시작한 feed는 잠금 뒤 오래된 고정을 거부하고 매출을 남기지 않습니다
+Error: Hook timed out in 60000ms.
+If this is a long-running hook, pass a timeout value as the last argument or configure it globally with "hookTimeout".
+ ❯ test/integration/db/enterprise/decision-commercial-concurrency.test.ts:17:1
+     15|   const database=await createDecisionWorkflowPostgres(onQuery);owned.d…
+     16| }}))
+     17| afterEach(async()=>{for(const database of owned.databases.splice(0))aw…
+       | ^
+     18| describe.skipIf(!process.env.ENTERPRISE_TEST_POSTGRES_PORT)('상품 변경과 합성…
+     19|   it('상품 수정 commit 전에 시작한 feed는 잠금 뒤 오래된 고정을 거부하고 매출을 남기지 않습니다',async(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  01:23:46
+   Duration  84.20s (tests 89%, transform 8%, import 3%)
+

@@ -269,3 +269,100 @@ it('72a3의 원래 저장 자격과 금액을 현재 엔진으로 바꾸지 않�
     ),
   ).rejects.toMatchObject({ code: 'ENGINE_VERSION_UNAVAILABLE' })
 })
+
+it('다중 역할 모델3은 각 공수 구성과 임금 근거를 보존하고 이전 엔진에 주입하지 않습니다', async () => {
+  const m = model(),
+    reader = new MoelPublishedLaborReference({
+      bindings: { findSourceRevision: async () => uid(640) },
+    })
+  const input = await reader.readInput({
+    kind: 'labor_statistics',
+    revisionId: 'moel-labor-2025-2026-02-26',
+    itemId: 'all-occupations-covered-industries-national',
+  })
+  if (!input) throw new Error('공식 임금 입력 없음')
+  const alternative = m.model.segments[0]!.alternatives[0]!
+  const role = (
+    roleId: string,
+    phases: readonly ('review' | 'accepted_adjustment' | 'fallback' | 'operations')[],
+  ): DecisionAnalysisLaborBasis => ({
+    selection: {
+      alternativeRevisionId: alternative.id,
+      roleId,
+      phases,
+      reference: {
+        revisionId: input.fixed.revisionId,
+        itemId: input.fixed.itemId,
+        normalizedHash: input.fixed.normalizedHash,
+      },
+      population: input.reference.population,
+      timeBasis: 'worked',
+      reason: '고정 운영 역할의 명시 임금 참조입니다.',
+    },
+    reference: input.reference,
+    sourceRevisionId: uid(640),
+    source: {} as DecisionAnalysisLaborBasis['source'],
+    pinHash: input.sourcePinHash,
+  })
+  const roles = [
+    role('reviewer', ['review']),
+    role('operator', ['accepted_adjustment', 'fallback', 'operations']),
+  ]
+  const binding = {
+    organizationId: m.organizationId,
+    dataMode: m.dataMode,
+    serviceId: uid(641),
+    period: m.policy.period,
+    operatingRevisionId: uid(642),
+    operatingHash: 'a'.repeat(64),
+    phases: roles.flatMap((b) =>
+      b.selection.phases!.map((phase) => ({ phase, roleId: b.selection.roleId })),
+    ),
+    syntheticDependency: true as const,
+    sourcePin: { id: uid(643), payloadHash: 'b'.repeat(64) },
+  }
+  const changed: DecisionAnalysisModel = {
+    ...m,
+    version: 3,
+    modelPolicy: 'decision-analysis-model/3',
+    selection: {
+      ...m.selection,
+      laborSelections: roles.map((b) => b.selection),
+      rolePhaseBindings: [binding],
+    },
+    model: {
+      ...m.model,
+      segments: [
+        {
+          ...m.model.segments[0]!,
+          alternatives: m.model.segments[0]!.alternatives.map((a) =>
+            a.id === alternative.id
+              ? { ...a, roleLaborBases: roles, rolePhaseBinding: binding }
+              : a,
+          ),
+        },
+      ],
+    },
+  }
+  const result = await projectDecisionModelCandidateCosts(
+    changed,
+    { recognitionBasis: 'period_cost', fixedCostClassifications: [] },
+    sensitivityHasher,
+  )
+  const projected = result.alternatives[0]!
+  expect(projected.roleLaborRows?.map((row) => row.roleId)).toEqual(['reviewer', 'operator'])
+  expect(projected.total.status).toBe('unknown')
+  expect(projected.missingFields).toContain('employerBurden')
+  expect(
+    projected.rows.find((row) => row.sourceDecisionModel.rowKind === 'personnel')
+      ?.sourceDecisionModel,
+  ).toMatchObject({ version: 3, projectionPolicyVersion: 'decision-model-costs/3' })
+  await expect(
+    projectDecisionModelCostsAtArtifact(
+      'f999b2b86fae790ee6816cb1c06d5a212f4b433277effc0c01038d9c4a3d0d99',
+      changed,
+      { recognitionBasis: 'period_cost', fixedCostClassifications: [] },
+      sensitivityHasher,
+    ),
+  ).rejects.toMatchObject({ code: 'COMPARISON_SCOPE_MISMATCH' })
+})

@@ -38,7 +38,14 @@ function fixture() {
       deferUntil: null,
     },
   }
-  const evaluation = { id: id(5), caseRevisionId: id(4) }
+  const evaluation = {
+    id: id(5),
+    caseRevisionId: id(4),
+    document: {
+      format: 'ai-cost-dashboard/decision-workflow-evaluation' as const,
+      version: 1 as const,
+    },
+  }
   const requireReference = vi.fn(async () => undefined)
   const appendRevision = vi.fn()
   const saveCommand = vi.fn()
@@ -85,6 +92,28 @@ function fixture() {
   return { service, tx, evaluation, requireReference, appendRevision, saveCommand }
 }
 describe('검토 요청과 일반 담당 작업의 변경 경계', () => {
+  it('전체 목록의 참조 준비 뒤 기존 투영을 실행하며 결과를 유지합니다', async () => {
+    const f = fixture()
+    const expected = await f.service.list(context, { scope })
+    const prepare = vi.fn(async () => {
+      expect(f.tx.workItems!.scan).toHaveBeenCalled()
+    })
+    f.tx.workItems!.prepareListReferences = prepare
+    expect(await f.service.list(context, { scope })).toEqual(expected)
+    expect(prepare).toHaveBeenCalledWith(scope, [
+      expect.objectContaining({ id: id(3), caseRevisionId: id(4) }),
+    ])
+  })
+  it('준비 기능이 있는 저장소의 실패를 개별 조회 성공으로 숨기지 않습니다', async () => {
+    const f = fixture()
+    f.tx.workItems!.prepareListReferences = vi.fn(async () => {
+      throw new PlatformError('INTEGRITY_VIOLATION')
+    })
+    await expect(f.service.list(context, { scope })).rejects.toMatchObject({
+      code: 'INTEGRITY_VIOLATION',
+    })
+    expect(f.requireReference).not.toHaveBeenCalled()
+  })
   it('검토 작업은 고정 평가에 연결하고 일반 관리 권한을 제공하지 않습니다', async () => {
     const f = fixture()
     const list = await f.service.list(context, { scope })

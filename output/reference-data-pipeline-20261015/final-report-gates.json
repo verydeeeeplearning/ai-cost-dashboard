@@ -1,0 +1,94 @@
+{
+  "type": {
+    "runId": "88a8f62d-3f4e-4eb7-982b-8cf71afb41a6",
+    "exitCode": 0,
+    "commandRecord": "output/reference-data-pipeline-20261015/final-code-commands-5241f639-2a56-4e61-9b6b-4d2788ea37bd/results.json",
+    "previousFailedRun": "ff2c977e-c65f-45b3-b2be-c6ca79f5f197"
+  },
+  "ownedLint": {
+    "runId": "88a8f62d-3f4e-4eb7-982b-8cf71afb41a6",
+    "exitCode": 0,
+    "warnings": 0,
+    "ownedInventoryCountAtRun": 136,
+    "commandRecord": "output/reference-data-pipeline-20261015/final-code-commands-5241f639-2a56-4e61-9b6b-4d2788ea37bd/results.json"
+  },
+  "graft": {
+    "runId": "88a8f62d-3f4e-4eb7-982b-8cf71afb41a6",
+    "exitCode": 0,
+    "files": 4146,
+    "nodes": 30670,
+    "edges": 97109,
+    "commandRecord": "output/reference-data-pipeline-20261015/final-code-commands-5241f639-2a56-4e61-9b6b-4d2788ea37bd/results.json"
+  },
+  "globalFormat": {
+    "runId": "ff2c977e-c65f-45b3-b2be-c6ca79f5f197",
+    "exitCode": 1,
+    "failedFileCount": 21,
+    "failedFiles": [
+      "docs/maintenance/repository-cleanup/uiux-cache-20261014-37a824ee/move-plan.json",
+      "docs/maintenance/repository-cleanup/uiux-cache-20261014-37a824ee/move-result.json",
+      "docs/maintenance/repository-cleanup/uiux-cache-20261014-37a824ee/postflight.json",
+      "docs/operations/customer-presentation-scenarios/implementation-20261016/baseline.json",
+      "docs/operations/customer-presentation-scenarios/implementation-20261016/before-actuals/journal.json",
+      "docs/operations/customer-presentation-scenarios/implementation-20261016/before-api-prices/manifest.json",
+      "docs/operations/customer-presentation-scenarios/implementation-20261016/before-capital-assumptions/manifest.json",
+      "docs/operations/customer-presentation-scenarios/implementation-20261016/before-commercial-account/manifest.json",
+      "docs/operations/customer-presentation-scenarios/implementation-20261016/before-contract-assumptions/manifest.json",
+      "docs/operations/customer-presentation-scenarios/implementation-20261016/before-monthly-observations/manifest.json",
+      "docs/operations/customer-presentation-scenarios/implementation-20261016/before-organizational-units/manifest.json",
+      "docs/operations/customer-presentation-scenarios/implementation-20261016/before-processing-rights/manifest.json",
+      "docs/operations/customer-presentation-scenarios/implementation-20261016/before-renewal/manifest.json",
+      "docs/operations/customer-presentation-scenarios/implementation-20261016/before-response-time/manifest.json",
+      "docs/operations/customer-presentation-scenarios/implementation-20261016/before-tca-cases/manifest.json",
+      "docs/operations/customer-presentation-scenarios/implementation-20261016/commercial-legacy-profile-preservation.json",
+      "docs/operations/customer-presentation-scenarios/implementation-20261016/source-checkpoint-01.json",
+      "docs/operations/customer-presentation-scenarios/implementation-20261016/source-checkpoint-02.json",
+      "docs/operations/customer-presentation-scenarios/implementation-20261016/storage-baseline.json",
+      "docs/plans/customer-presentation-scenarios/plan-validation.json",
+      "tsconfig.json"
+    ],
+    "ownedFilesPassedAtRun": true,
+    "boundary": "preserved cleanup records, concurrent delivery records, tsconfig; unchanged by this task"
+  },
+  "ownedFormat": {
+    "runId": "9433ecb7-1cc0-476b-943b-287ad4388fbc",
+    "status": "passed",
+    "exitCode": 0,
+    "ownedInventoryCount": 136,
+    "boundary": "supported formats; SQL covered by DB check",
+    "commandRecord": "output/reference-data-pipeline-20261015/final-finish-commands-d2e9d55b-3f0e-4d33-a1cb-badd5d1f9bd7/results.json",
+    "previousFailedRun": "fa3790fa-2166-49e8-b2d1-56d4e480c2e4",
+    "previousFailureReason": "Windows command-line length before formatter execution",
+    "batchSize": 32,
+    "batchCount": 5
+  },
+  "fullLint": {
+    "runId": "fa3790fa-2166-49e8-b2d1-56d4e480c2e4",
+    "status": "passed",
+    "exitCode": 0,
+    "commandRecord": "output/reference-data-pipeline-20261015/final-finish-commands-91959143-71ba-4040-9635-8f86c17c5cc7/results.json",
+    "warnings": 52
+  },
+  "selectedFileSuiteIds": [
+    "9398d09b-602f-4646-a9bb-f5ccb816d24d",
+    "8b3948ea-f2b9-45d9-9f97-4b97137d9e95",
+    "abfb5a29-039c-4f5c-b6a5-d6d84b89c2b9"
+  ],
+  "fixtureCleanupRecovery": {
+    "redQualityRunId": "030640f6-d782-4f71-b71b-f6bc86d07c30",
+    "redSuiteId": "bc5f21e4-45fc-43ad-9045-77f04b126b22",
+    "greenQualityRunId": "93c9c68f-686e-4dd7-845b-3ee7d076dc1c",
+    "greenSuiteId": "8b3948ea-f2b9-45d9-9f97-4b97137d9e95",
+    "passed": 1,
+    "productionWithdrawalGuardChanged": false,
+    "withdrawalPreservedAfterPermissionRecovery": true,
+    "before": "output/reference-data-pipeline-20261015/fixture-cleanup-before-68f5ef8f-20da-4fca-b95b-b8d948698e0b/manifest.json"
+  },
+  "responseTimeTypeCompatibility": {
+    "file": "test/e2e/uiux/integration.spec.ts",
+    "change": "add existing response_time_ms display label; no assertion or production change",
+    "before": "output/reference-data-pipeline-20261015/type-compatibility-before-ef34411c-50c1-440b-9e86-69490acc2282/manifest.json",
+    "redQualityRunId": "ff2c977e-c65f-45b3-b2be-c6ca79f5f197",
+    "greenQualityRunId": "88a8f62d-3f4e-4eb7-982b-8cf71afb41a6"
+  }
+}

@@ -36,12 +36,8 @@ export const modelPerformancePublications = pgTable(
     /** 검토한 후보 ID·내용 해시와 제외 이유를 재검증할 근거다. */
     review: jsonb('review').notNull().default({}),
     validationHash: text('validation_hash').notNull(),
-    reviewedBy: uuid('reviewed_by')
-      .notNull()
-      .references(() => users.id, { onDelete: 'restrict' }),
-    publishedBy: uuid('published_by')
-      .notNull()
-      .references(() => users.id, { onDelete: 'restrict' }),
+    reviewedBy: uuid('reviewed_by').references(() => users.id, { onDelete: 'restrict' }),
+    publishedBy: uuid('published_by').references(() => users.id, { onDelete: 'restrict' }),
     publishedAt: timestamp('published_at', { withTimezone: true }).notNull().defaultNow(),
   },
   (table) => [
@@ -79,6 +75,10 @@ export const modelPerformancePublications = pgTable(
     check(
       'ck_model_performance_publication_scope',
       sql`(${table.organizationId} is null and ${table.scopeKey}='public') or (${table.organizationId} is not null and ${table.scopeKey}='org:' || ${table.organizationId}::text)`,
+    ),
+    check(
+      'ck_model_performance_publisher',
+      sql`(${table.reviewedBy} is not null and ${table.publishedBy} is not null) or (${table.scopeKey}='public' and ${table.reviewedBy} is null and ${table.publishedBy} is null and coalesce(${table.review}->>'actorSource'='auto_publish_policy',false))`,
     ),
     check(
       'ck_model_performance_publication_documents',

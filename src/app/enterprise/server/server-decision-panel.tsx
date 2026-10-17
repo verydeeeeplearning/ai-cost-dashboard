@@ -1,4 +1,6 @@
 'use client'
+import { ServerReadableState } from '@/presentation/enterprise/server-readable-state'
+import { ServerCommandErrorView } from '@/presentation/enterprise/server-command-error-view'
 import { useWorkspaceShellContext } from './server-workspace-shell-context'
 import { useRef, useState } from 'react'
 import { canonicalJson } from '@/application/mappers/canonical-json'
@@ -111,9 +113,10 @@ export function ServerDecisionPanel({
         비용 경계와 품질은 미확인입니다. 현재 선택·보류 기록을 별도로 저장하고 승인으로 해석하지
         않습니다.
       </ScreenNotice>
-      {command.error && <p role="alert">{command.error}</p>}
+      <ServerCommandErrorView error={command.error} details={command.errorDetails} />
       <ServerCommandRecovery
         error={command.error}
+        errorDetails={command.errorDetails}
         busy={command.busy}
         onRead={() => void command.run(load)}
         onRetry={needsPreview ? undefined : command.retry}
@@ -129,12 +132,22 @@ export function ServerDecisionPanel({
           >
             의사결정 그래프 열기
           </ScreenLink>
-          <ScreenTable label="고정 서버 후보" headings={['후보', '비용 범위', '품질', '금액 근거']}>
+          <ScreenTable
+            label="고정 서버 후보"
+            headings={['후보', '비용 범위', '품질', '응답시간', '금액 근거']}
+          >
             {view.alternatives.map((a) => (
               <tr key={a.id}>
                 <th scope="row">{a.name}</th>
-                <td>{a.costCoverage}</td>
+                <td>
+                  <ServerReadableState kind="costCoverage" value={a.costCoverage} />
+                </td>
                 <td>{a.qualityRatio ?? '미확인'}</td>
+                <td>
+                  {a.responseTime
+                    ? `${a.responseTime.statistic} · ${a.responseTime.valueMs}ms${a.responseTime.coverage === 'complete_lifecycle' ? '' : ' · 범위 확인 필요'}`
+                    : '미확인'}
+                </td>
                 <td>
                   <ScreenAction onClick={() => setDetail(a.id)}>금액 근거 · {a.name}</ScreenAction>
                 </td>
@@ -202,7 +215,9 @@ export function ServerDecisionPanel({
         <ScreenAction onClick={() => setDetail(null)}>금액 원천 상세 닫기</ScreenAction>
       </ScreenDialog>
       <ScreenAction
-        unavailableReason="입력·선행 저장과 현재 처리 상태를 확인해 주세요."
+        unavailableReason={
+          command.busy ? '요청을 처리하고 있습니다.' : '필요한 입력과 선행 저장을 확인해 주세요.'
+        }
         unavailable={command.busy || !view || view.revision.baselineAlternativeRevisionId === null}
         onClick={() =>
           void command.run(async (signal) => {
@@ -237,7 +252,9 @@ export function ServerDecisionPanel({
         서버 대안 평가 미리보기
       </ScreenAction>
       <ScreenAction
-        unavailableReason="입력·선행 저장과 현재 처리 상태를 확인해 주세요."
+        unavailableReason={
+          command.busy ? '요청을 처리하고 있습니다.' : '필요한 입력과 선행 저장을 확인해 주세요.'
+        }
         unavailable={
           command.busy ||
           !preview ||
@@ -274,7 +291,9 @@ export function ServerDecisionPanel({
         <input value={reason} onChange={(e) => setReason(e.target.value)} />
       </label>
       <ScreenAction
-        unavailableReason="입력·선행 저장과 현재 처리 상태를 확인해 주세요."
+        unavailableReason={
+          command.busy ? '요청을 처리하고 있습니다.' : '필요한 입력과 선행 저장을 확인해 주세요.'
+        }
         unavailable={
           command.busy ||
           !evaluation ||
@@ -317,7 +336,9 @@ export function ServerDecisionPanel({
         </p>
       )}
       <ScreenAction
-        unavailableReason="입력·선행 저장과 현재 처리 상태를 확인해 주세요."
+        unavailableReason={
+          command.busy ? '요청을 처리하고 있습니다.' : '필요한 입력과 선행 저장을 확인해 주세요.'
+        }
         unavailable={command.busy}
         onClick={() => void command.run(load)}
       >
@@ -329,13 +350,17 @@ export function ServerDecisionPanel({
         onCancel={() => setConfirm(false)}
       >
         <ScreenAction
-          unavailableReason="입력·선행 저장과 현재 처리 상태를 확인해 주세요."
+          unavailableReason={
+            command.busy ? '요청을 처리하고 있습니다.' : '필요한 입력과 선행 저장을 확인해 주세요.'
+          }
           onClick={() => setConfirm(false)}
         >
           평가 고정 취소
         </ScreenAction>
         <ScreenAction
-          unavailableReason="입력·선행 저장과 현재 처리 상태를 확인해 주세요."
+          unavailableReason={
+            command.busy ? '요청을 처리하고 있습니다.' : '필요한 입력과 선행 저장을 확인해 주세요.'
+          }
           unavailable={command.busy || needsPreview}
           onClick={() => {
             setConfirm(false)

@@ -1,0 +1,1923 @@
+{
+  "verificationId": "bde7a69e-7f28-4738-8182-0fc8f88867bf",
+  "boundary": "real-public-ecb-fetch-local-memory-pglite-synthetic-catalog-and-identity-no-production-writes",
+  "startedAt": "2026-10-15T14:13:08.679Z",
+  "stage": "calculation",
+  "syntheticCatalogReleaseId": "pub-20261015-ae2d68f55010",
+  "runId": "7154ccba-7de1-4bbf-bc8e-989fdadf5903",
+  "collected": {
+    "runId": "7154ccba-7de1-4bbf-bc8e-989fdadf5903",
+    "sourceId": "8ffd190e-aa9d-4f6a-b461-6344d0ba0f0d",
+    "status": "completed",
+    "pageCount": 1,
+    "recordCount": 11,
+    "lastErrorCode": null
+  },
+  "evidence": [
+    {
+      "safeResponseMetadata": {
+        "etag": "W/\"cffcdc3bdf8cd1e1de338f6ce91ecd7c\"",
+        "status": 200,
+        "contentType": "application/json; charset=utf-8"
+      },
+      "id": "4b7b6841-b626-4b0a-97dd-b7ef00cf3ab8",
+      "sourceId": "8ffd190e-aa9d-4f6a-b461-6344d0ba0f0d",
+      "runId": "7154ccba-7de1-4bbf-bc8e-989fdadf5903",
+      "scope": {
+        "kind": "public"
+      },
+      "sourceUrl": "https://api.frankfurter.dev/v2/rates",
+      "pageIndex": 0,
+      "rawHash": "83e4f600be64b8ddf0959e84327184fc0e971ec989f97ba16717ba66edf0acd3",
+      "byteLength": 704,
+      "contentType": "application/json",
+      "observedAt": "2026-10-15T14:13:10.514Z",
+      "parserVersion": "frankfurter-ecb/1"
+    }
+  ],
+  "beforeReview": {
+    "runId": "7154ccba-7de1-4bbf-bc8e-989fdadf5903",
+    "stage": "collection",
+    "reason": "INITIAL_FX_REVIEW_REQUIRED",
+    "status": "held",
+    "sourceId": "8ffd190e-aa9d-4f6a-b461-6344d0ba0f0d",
+    "releaseId": null,
+    "updatedAt": "2026-10-15T14:13:10.609Z",
+    "snapshotId": null,
+    "verifiedAt": null,
+    "changeSetId": null,
+    "publishedAt": null,
+    "changeSetRevisionId": null,
+    "consecutiveFailures": 0
+  },
+  "execution": {
+    "runId": "7154ccba-7de1-4bbf-bc8e-989fdadf5903",
+    "stage": "complete",
+    "reason": null,
+    "status": "completed",
+    "sourceId": "8ffd190e-aa9d-4f6a-b461-6344d0ba0f0d",
+    "releaseId": null,
+    "updatedAt": "2026-10-15T14:13:10.888Z",
+    "snapshotId": "dd5f9129-9498-4097-8e9e-22777bc3f913",
+    "verifiedAt": "2026-10-15T14:13:08.679Z",
+    "changeSetId": null,
+    "publishedAt": "2026-10-15T14:13:08.679Z",
+    "changeSetRevisionId": null,
+    "consecutiveFailures": 0
+  },
+  "input": {
+    "schemaVersion": 5,
+    "releaseId": "pub-20261015-ae2d68f55010",
+    "workloadSetId": "enterprise",
+    "pricingCondition": "reserved_1_year",
+    "periods": [
+      {
+        "periodId": "Y1",
+        "employees": "6000"
+      },
+      {
+        "periodId": "Y2",
+        "employees": "30000"
+      },
+      {
+        "periodId": "Y3",
+        "employees": "90000"
+      }
+    ],
+    "workloads": [
+      {
+        "workloadId": "productivity",
+        "requiredTier": "basic",
+        "dataRequirement": "any",
+        "participationRates": {
+          "Y1": "0.8",
+          "Y2": "0.8",
+          "Y3": "0.8"
+        }
+      },
+      {
+        "workloadId": "data-analysis",
+        "requiredTier": "balanced",
+        "dataRequirement": "any",
+        "participationRates": {
+          "Y1": "0.5",
+          "Y2": "0.5",
+          "Y3": "0.5"
+        }
+      },
+      {
+        "workloadId": "research",
+        "requiredTier": "balanced",
+        "dataRequirement": "any",
+        "participationRates": {
+          "Y1": "0.3",
+          "Y2": "0.3",
+          "Y3": "0.3"
+        }
+      },
+      {
+        "workloadId": "agentic",
+        "requiredTier": "flagship",
+        "dataRequirement": "any",
+        "participationRates": {
+          "Y1": "0.02",
+          "Y2": "0.03",
+          "Y3": "0.03"
+        }
+      }
+    ],
+    "selection": {
+      "agentic": "open-api-flagship",
+      "research": "neocloud-a100",
+      "productivity": "open-api-basic",
+      "data-analysis": "open-api-balanced"
+    },
+    "baselineSelection": {
+      "agentic": "closed-api-flagship",
+      "research": "closed-api-balanced",
+      "productivity": "closed-api-basic",
+      "data-analysis": "closed-api-balanced"
+    },
+    "references": {
+      "publicReleaseId": "pub-20261015-ae2d68f55010",
+      "contractReleaseId": null,
+      "contractPolicy": "public_only",
+      "valuationDate": "2026-10-15",
+      "exchangeRateRevisionId": "d55afdde-d4cc-477c-92f8-0ad90f302cd6",
+      "throughputSelections": [],
+      "exchangeRate": {
+        "rate": "1345.9",
+        "asOf": "2026-10-15",
+        "provider": "ECB"
+      }
+    },
+    "displayCurrency": "KRW"
+  },
+  "status": "passed",
+  "fx": {
+    "key": "fx:USD:KRW",
+    "kind": "fx",
+    "revisionId": "d55afdde-d4cc-477c-92f8-0ad90f302cd6",
+    "contentHash": "1ff620e69a8bb0b323a28f643c2489b3ca9fbd3ed306105e6b788be1aaa9d527",
+    "sourceKey": "frankfurter-ecb-rates",
+    "runId": "7154ccba-7de1-4bbf-bc8e-989fdadf5903",
+    "validationPolicy": "reference-pipeline/1",
+    "evidenceHashes": [
+      "83e4f600be64b8ddf0959e84327184fc0e971ec989f97ba16717ba66edf0acd3"
+    ],
+    "times": {
+      "announcedAt": null,
+      "observationStart": "2026-10-15",
+      "observationEnd": "2026-10-15",
+      "effectiveFrom": null,
+      "effectiveUntil": null,
+      "collectedAt": "2026-10-15T14:13:10.514Z",
+      "verifiedAt": "2026-10-15T14:13:10.529Z",
+      "publishedAt": "2026-10-15T14:13:10.529Z"
+    },
+    "rights": {
+      "store": true,
+      "publish": true,
+      "redistribute": true,
+      "offline": true,
+      "requiresCurrentCheck": false,
+      "evidence": "https://www.ecb.europa.eu/services/using-our-site/disclaimer/html/index.en.html",
+      "checkedAt": "2026-10-15T14:13:08.679Z",
+      "validUntil": null
+    },
+    "content": {
+      "to": "KRW",
+      "asOf": "2026-10-15",
+      "from": "USD",
+      "rate": "1345.9",
+      "provider": "ECB"
+    }
+  },
+  "calculation": {
+    "record": {
+      "runId": "run-dc658487088b634a",
+      "releaseId": "pub-20261015-ae2d68f55010",
+      "releaseTitle": "가격 발행 2026-10-15",
+      "priceAsOf": "2026-10-15",
+      "verification": "unverified",
+      "engineVersion": "1.3.0",
+      "inputHash": "dc658487088b634a8c3b971d03c4f3a6af4a1ff856ba8f8f378c4e99b140a716",
+      "conversion": {
+        "formulaId": "currency.conversion",
+        "inputs": [
+          {
+            "name": "exchangeRate",
+            "value": "1345.9",
+            "unit": "KRW/USD",
+            "sourceRef": "fx-revision:d55afdde-d4cc-477c-92f8-0ad90f302cd6"
+          }
+        ],
+        "assumptions": [
+          {
+            "code": "EXCHANGE_RATE_AS_OF",
+            "value": "2026-10-15"
+          }
+        ]
+      }
+    },
+    "currency": "USD",
+    "sourceNote": "원본 워크북 'AI Tokenomics and AI Source Model Cost Analysis Research.xlsx'의 추출본(source-cells.json)에서 값을 옮겼다. 다만 워크북에 없는 환율과 Closed API 대안의 캐시 단가, 배치 할인율은 외부 공식 자료에서 옮겼으며, 항목마다 원본 위치와 확인일을 기록했다. 가격의 최신성과 워크북 계산식은 검증하지 않았으므로 모든 값은 '검증 전' 상태다.",
+    "workloadSet": {
+      "id": "enterprise",
+      "name": "전사 도입 계획",
+      "description": "직원 수와 업무별 참여율로 3년 동안의 도입 비용을 산정한다. 워크북 Tokenomics Summary 시트의 조건이다."
+    },
+    "workloadSets": [
+      {
+        "id": "enterprise",
+        "name": "전사 도입 계획",
+        "description": "직원 수와 업무별 참여율로 3년 동안의 도입 비용을 산정한다. 워크북 Tokenomics Summary 시트의 조건이다."
+      },
+      {
+        "id": "tasks",
+        "name": "업무 단위 견적",
+        "description": "세부 업무 8개의 연간 비용을 업무별 사용자 수로 산정한다. 워크북 Cost Analysis 시트의 조건이다."
+      }
+    ],
+    "pricingCondition": "reserved_1_year",
+    "periods": [
+      {
+        "periodId": "Y1",
+        "label": "1년차",
+        "months": "12",
+        "employees": "6000"
+      },
+      {
+        "periodId": "Y2",
+        "label": "2년차",
+        "months": "12",
+        "employees": "30000"
+      },
+      {
+        "periodId": "Y3",
+        "label": "3년차",
+        "months": "12",
+        "employees": "90000"
+      }
+    ],
+    "workloads": [
+      {
+        "workloadId": "productivity",
+        "name": "생산성·운영",
+        "description": "이메일, 문서, 뉴스레터, 소셜 미디어 글 요약과 사내 헬프데스크 지원",
+        "userBasis": "participation",
+        "requiredTier": "basic",
+        "defaultRequiredTier": "basic",
+        "dataRequirement": "any",
+        "usageMode": {
+          "value": "interactive",
+          "note": "이메일, 문서, 뉴스레터 작성은 사람이 채팅 화면에서 직접 요청한다. 사내 헬프데스크 지원이 포함되지만 업무 대부분이 사람의 직접 사용이므로 사람 사용으로 분류했다."
+        },
+        "demandProfile": {
+          "requestsPerUserPerDay": {
+            "value": "10",
+            "defaultValue": "10",
+            "sourceRef": "Calculation - AI Tokenomics Sum!C12",
+            "userInput": false
+          },
+          "inputTokensPerRequest": {
+            "value": "800",
+            "defaultValue": "800",
+            "sourceRef": "Calculation - AI Tokenomics Sum!D6",
+            "userInput": false
+          },
+          "outputTokensPerRequest": {
+            "value": "1200",
+            "defaultValue": "1200",
+            "sourceRef": "Calculation - AI Tokenomics Sum!E6",
+            "userInput": false
+          },
+          "multiplier": {
+            "value": "1.1",
+            "defaultValue": "1.1",
+            "sourceRef": "Calculation - AI Tokenomics Sum!C18",
+            "userInput": false
+          },
+          "workingDaysPerMonth": {
+            "value": "22",
+            "defaultValue": "22",
+            "sourceRef": "Calculation - AI Tokenomics Sum!C25",
+            "userInput": false
+          }
+        },
+        "demand": [
+          {
+            "periodId": "Y1",
+            "employees": "6000",
+            "participationRate": "0.8",
+            "users": "4800",
+            "monthlyInputTokens": "929280000",
+            "monthlyOutputTokens": "1393920000",
+            "monthlyTotalTokens": "2323200000",
+            "evidence": {
+              "formulaId": "demand.period_tokens",
+              "inputs": [
+                {
+                  "name": "employees",
+                  "value": "6000",
+                  "unit": "persons",
+                  "sourceRef": "Tokenomics Summary!C6"
+                },
+                {
+                  "name": "participationRate",
+                  "value": "0.8",
+                  "unit": "ratio",
+                  "sourceRef": "Calculation - AI Tokenomics Sum!H47"
+                },
+                {
+                  "name": "requestsPerUserPerDay",
+                  "value": "10",
+                  "unit": "requests/user/day",
+                  "sourceRef": "Calculation - AI Tokenomics Sum!C12"
+                },
+                {
+                  "name": "inputTokensPerRequest",
+                  "value": "800",
+                  "unit": "tokens/request",
+                  "sourceRef": "Calculation - AI Tokenomics Sum!D6"
+                },
+                {
+                  "name": "outputTokensPerRequest",
+                  "value": "1200",
+                  "unit": "tokens/request",
+                  "sourceRef": "Calculation - AI Tokenomics Sum!E6"
+                },
+                {
+                  "name": "multiplier",
+                  "value": "1.1",
+                  "unit": "factor",
+                  "sourceRef": "Calculation - AI Tokenomics Sum!C18"
+                },
+                {
+                  "name": "workingDaysPerMonth",
+                  "value": "22",
+                  "unit": "days/month",
+                  "sourceRef": "Calculation - AI Tokenomics Sum!C25"
+                },
+                {
+                  "name": "months",
+                  "value": "12",
+                  "unit": "months",
+                  "sourceRef": "Calculation - AI Tokenomics Sum!C31"
+                }
+              ],
+              "assumptions": []
+            }
+          },
+          {
+            "periodId": "Y2",
+            "employees": "30000",
+            "participationRate": "0.8",
+            "users": "24000",
+            "monthlyInputTokens": "4646400000",
+            "monthlyOutputTokens": "6969600000",
+            "monthlyTotalTokens": "11616000000",
+            "evidence": {
+              "formulaId": "demand.period_tokens",
+              "inputs": [
+                {
+                  "name": "employees",
+                  "value": "30000",
+                  "unit": "persons",
+                  "sourceRef": "Tokenomics Summary!C7"
+                },
+                {
+                  "name": "participationRate",
+                  "value": "0.8",
+                  "unit": "ratio",
+                  "sourceRef": "Calculation - AI Tokenomics Sum!H55"
+                },
+                {
+                  "name": "requestsPerUserPerDay",
+                  "value": "10",
+                  "unit": "requests/user/day",
+                  "sourceRef": "Calculation - AI Tokenomics Sum!C12"
+                },
+                {
+                  "name": "inputTokensPerRequest",
+                  "value": "800",
+                  "unit": "tokens/request",
+                  "sourceRef": "Calculation - AI Tokenomics Sum!D6"
+                },
+                {
+                  "name": "outputTokensPerRequest",
+                  "value": "1200",
+                  "unit": "tokens/request",
+                  "sourceRef": "Calculation - AI Tokenomics Sum!E6"
+                },
+                {
+                  "name": "multiplier",
+                  "value": "1.1",
+                  "unit": "factor",
+                  "sourceRef": "Calculation - AI Tokenomics Sum!C18"
+                },
+                {
+                  "name": "workingDaysPerMonth",
+                  "value": "22",
+                  "unit": "days/month",
+                  "sourceRef": "Calculation - AI Tokenomics Sum!C25"
+                },
+                {
+                  "name": "months",
+                  "value": "12",
+                  "unit": "months",
+                  "sourceRef": "Calculation - AI Tokenomics Sum!C31"
+                }
+              ],
+              "assumptions": []
+            }
+          },
+          {
+            "periodId": "Y3",
+            "employees": "90000",
+            "participationRate": "0.8",
+            "users": "72000",
+            "monthlyInputTokens": "13939200000",
+            "monthlyOutputTokens": "20908800000",
+            "monthlyTotalTokens": "34848000000",
+            "evidence": {
+              "formulaId": "demand.period_tokens",
+              "inputs": [
+                {
+                  "name": "employees",
+                  "value": "90000",
+                  "unit": "persons",
+                  "sourceRef": "Tokenomics Summary!C8"
+                },
+                {
+                  "name": "participationRate",
+                  "value": "0.8",
+                  "unit": "ratio",
+                  "sourceRef": "Calculation - AI Tokenomics Sum!H63"
+                },
+                {
+                  "name": "requestsPerUserPerDay",
+                  "value": "10",
+                  "unit": "requests/user/day",
+                  "sourceRef": "Calculation - AI Tokenomics Sum!C12"
+                },
+                {
+                  "name": "inputTokensPerRequest",
+                  "value": "800",
+                  "unit": "tokens/request",
+                  "sourceRef": "Calculation - AI Tokenomics Sum!D6"
+                },
+                {
+                  "name": "outputTokensPerRequest",
+                  "value": "1200",
+                  "unit": "tokens/request",
+                  "sourceRef": "Calculation - AI Tokenomics Sum!E6"
+                },
+                {
+                  "name": "multiplier",
+                  "value": "1.1",
+                  "unit": "factor",
+                  "sourceRef": "Calculation - AI Tokenomics Sum!C18"
+                },
+                {
+                  "name": "workingDaysPerMonth",
+                  "value": "22",
+                  "unit": "days/month",
+                  "sourceRef": "Calculation - AI Tokenomics Sum!C25"
+                },
+                {
+                  "name": "months",
+                  "value": "12",
+                  "unit": "months",
+                  "sourceRef": "Calculation - AI Tokenomics Sum!C31"
+                }
+              ],
+              "assumptions": []
+            }
+          }
+        ]
+      },
+      {
+        "workloadId": "data-analysis",
+        "name": "데이터 분석",
+        "description": "데이터 요약, 표 분석, 문서 추출·스캔, 이미지 분석",
+        "userBasis": "participation",
+        "requiredTier": "balanced",
+        "defaultRequiredTier": "balanced",
+        "dataRequirement": "any",
+        "usageMode": {
+          "value": "interactive",
+          "note": "데이터 요약과 표 분석은 사람이 직접 요청한다. 문서 추출·스캔을 일괄 처리하는 경우는 자동 실행에 가깝지만 업무 대부분이 사람의 직접 사용이므로 사람 사용으로 분류했다."
+        },
+        "demandProfile": {
+          "requestsPerUserPerDay": {
+            "value": "7",
+            "defaultValue": "7",
+            "sourceRef": "Calculation - AI Tokenomics Sum!C13",
+            "userInput": false
+          },
+          "inputTokensPerRequest": {
+            "value": "4000",
+            "defaultValue": "4000",
+            "sourceRef": "Calculation - AI Tokenomics Sum!D7",
+            "userInput": false
+          },
+          "outputTokensPerRequest": {
+            "value": "800",
+            "defaultValue": "800",
+            "sourceRef": "Calculation - AI Tokenomics Sum!E7",
+            "userInput": false
+          },
+          "multiplier": {
+            "value": "1.1",
+            "defaultValue": "1.1",
+            "sourceRef": "Calculation - AI Tokenomics Sum!C19",
+            "userInput": false
+          },
+          "workingDaysPerMonth": {
+            "value": "22",
+            "defaultValue": "22",
+            "sourceRef": "Calculation - AI Tokenomics Sum!C26",
+            "userInput": false
+          }
+        },
+        "demand": [
+          {
+            "periodId": "Y1",
+            "employees": "6000",
+            "participationRate": "0.5",
+            "users": "3000",
+            "monthlyInputTokens": "2032800000",
+            "monthlyOutputTokens": "406560000",
+            "monthlyTotalTokens": "2439360000",
+            "evidence": {
+              "formulaId": "demand.period_tokens",
+              "inputs": [
+                {
+                  "name": "employees",
+                  "value": "6000",
+                  "unit": "persons",
+                  "sourceRef": "Tokenomics Summary!C6"
+                },
+                {
+                  "name": "participationRate",
+                  "value": "0.5",
+                  "unit": "ratio",
+                  "sourceRef": "Calculation - AI Tokenomics Sum!H48"
+                },
+                {
+                  "name": "requestsPerUserPerDay",
+                  "value": "7",
+                  "unit": "requests/user/day",
+                  "sourceRef": "Calculation - AI Tokenomics Sum!C13"
+                },
+                {
+                  "name": "inputTokensPerRequest",
+                  "value": "4000",
+                  "unit": "tokens/request",
+                  "sourceRef": "Calculation - AI Tokenomics Sum!D7"
+                },
+                {
+                  "name": "outputTokensPerRequest",
+                  "value": "800",
+                  "unit": "tokens/request",
+                  "sourceRef": "Calculation - AI Tokenomics Sum!E7"
+                },
+                {
+                  "name": "multiplier",
+                  "value": "1.1",
+                  "unit": "factor",
+                  "sourceRef": "Calculation - AI Tokenomics Sum!C19"
+                },
+                {
+                  "name": "workingDaysPerMonth",
+                  "value": "22",
+                  "unit": "days/month",
+                  "sourceRef": "Calculation - AI Tokenomics Sum!C26"
+                },
+                {
+                  "name": "months",
+                  "value": "12",
+                  "unit": "months",
+                  "sourceRef": "Calculation - AI Tokenomics Sum!C31"
+                }
+              ],
+              "assumptions": []
+            }
+          },
+          {
+            "periodId": "Y2",
+            "employees": "30000",
+            "participationRate": "0.5",
+            "users": "15000",
+            "monthlyInputTokens": "10164000000",
+            "monthlyOutputTokens": "2032800000",
+            "monthlyTotalTokens": "12196800000",
+            "evidence": {
+              "formulaId": "demand.period_tokens",
+              "inputs": [
+                {
+                  "name": "employees",
+                  "value": "30000",
+                  "unit": "persons",
+                  "sourceRef": "Tokenomics Summary!C7"
+                },
+                {
+                  "name": "participationRate",
+                  "value": "0.5",
+                  "unit": "ratio",
+                  "sourceRef": "Calculation - AI Tokenomics Sum!H56"
+                },
+                {
+                  "name": "requestsPerUserPerDay",
+                  "value": "7",
+                  "unit": "requests/user/day",
+                  "sourceRef": "Calculation - AI Tokenomics Sum!C13"
+                },
+                {
+                  "name": "inputTokensPerRequest",
+                  "value": "4000",
+                  "unit": "tokens/request",
+                  "sourceRef": "Calculation - AI Tokenomics Sum!D7"
+                },
+                {
+                  "name": "outputTokensPerRequest",
+                  "value": "800",
+                  "unit": "tokens/request",
+                  "sourceRef": "Calculation - AI Tokenomics Sum!E7"
+                },
+                {
+                  "name": "multiplier",
+                  "value": "1.1",
+                  "unit": "factor",
+                  "sourceRef": "Calculation - AI Tokenomics Sum!C19"
+                },
+                {
+                  "name": "workingDaysPerMonth",
+                  "value": "22",
+                  "unit": "days/month",
+                  "sourceRef": "Calculation - AI Tokenomics Sum!C26"
+                },
+                {
+                  "name": "months",
+                  "value": "12",
+                  "unit": "months",
+                  "sourceRef": "Calculation - AI Tokenomics Sum!C31"
+                }
+              ],
+              "assumptions": []
+            }
+          },
+          {
+            "periodId": "Y3",
+            "employees": "90000",
+            "participationRate": "0.5",
+            "users": "45000",
+            "monthlyInputTokens": "30492000000",
+            "monthlyOutputTokens": "6098400000",
+            "monthlyTotalTokens": "36590400000",
+            "evidence": {
+              "formulaId": "demand.period_tokens",
+              "inputs": [
+                {
+                  "name": "employees",
+                  "value": "90000",
+                  "unit": "persons",
+                  "sourceRef": "Tokenomics Summary!C8"
+                },
+                {
+                  "name": "participationRate",
+                  "value": "0.5",
+                  "unit": "ratio",
+                  "sourceRef": "Calculation - AI Tokenomics Sum!H64"
+                },
+                {
+                  "name": "requestsPerUserPerDay",
+                  "value": "7",
+                  "unit": "requests/user/day",
+                  "sourceRef": "Calculation - AI Tokenomics Sum!C13"
+                },
+                {
+                  "name": "inputTokensPerRequest",
+                  "value": "4000",
+                  "unit": "tokens/request",
+                  "sourceRef": "Calculation - AI Tokenomics Sum!D7"
+                },
+                {
+                  "name": "outputTokensPerRequest",
+                  "value": "800",
+                  "unit": "tokens/request",
+                  "sourceRef": "Calculation - AI Tokenomics Sum!E7"
+                },
+                {
+                  "name": "multiplier",
+                  "value": "1.1",
+                  "unit": "factor",
+                  "sourceRef": "Calculation - AI Tokenomics Sum!C19"
+                },
+                {
+                  "name": "workingDaysPerMonth",
+                  "value": "22",
+                  "unit": "days/month",
+                  "sourceRef": "Calculation - AI Tokenomics Sum!C26"
+                },
+                {
+                  "name": "months",
+                  "value": "12",
+                  "unit": "months",
+                  "sourceRef": "Calculation - AI Tokenomics Sum!C31"
+                }
+              ],
+              "assumptions": []
+            }
+          }
+        ]
+      },
+      {
+        "workloadId": "research",
+        "name": "리서치·의사결정",
+        "description": "보고서 작성, 시장 조사, 브레인스토밍, 긴 추론, 여러 출처 종합",
+        "userBasis": "participation",
+        "requiredTier": "balanced",
+        "defaultRequiredTier": "balanced",
+        "dataRequirement": "any",
+        "usageMode": {
+          "value": "interactive",
+          "note": "보고서 작성, 시장 조사, 브레인스토밍은 사람이 채팅 화면에서 직접 수행한다."
+        },
+        "demandProfile": {
+          "requestsPerUserPerDay": {
+            "value": "4",
+            "defaultValue": "4",
+            "sourceRef": "Calculation - AI Tokenomics Sum!C14",
+            "userInput": false
+          },
+          "inputTokensPerRequest": {
+            "value": "20000",
+            "defaultValue": "20000",
+            "sourceRef": "Calculation - AI Tokenomics Sum!D8",
+            "userInput": false
+          },
+          "outputTokensPerRequest": {
+            "value": "5000",
+            "defaultValue": "5000",
+            "sourceRef": "Calculation - AI Tokenomics Sum!E8",
+            "userInput": false
+          },
+          "multiplier": {
+            "value": "1.2",
+            "defaultValue": "1.2",
+            "sourceRef": "Calculation - AI Tokenomics Sum!C20",
+            "userInput": false
+          },
+          "workingDaysPerMonth": {
+            "value": "22",
+            "defaultValue": "22",
+            "sourceRef": "Calculation - AI Tokenomics Sum!C27",
+            "userInput": false
+          }
+        },
+        "demand": [
+          {
+            "periodId": "Y1",
+            "employees": "6000",
+            "participationRate": "0.3",
+            "users": "1800",
+            "monthlyInputTokens": "3801600000",
+            "monthlyOutputTokens": "950400000",
+            "monthlyTotalTokens": "4752000000",
+            "evidence": {
+              "formulaId": "demand.period_tokens",
+              "inputs": [
+                {
+                  "name": "employees",
+                  "value": "6000",
+                  "unit": "persons",
+                  "sourceRef": "Tokenomics Summary!C6"
+                },
+                {
+                  "name": "participationRate",
+                  "value": "0.3",
+                  "unit": "ratio",
+                  "sourceRef": "Calculation - AI Tokenomics Sum!H49"
+                },
+                {
+                  "name": "requestsPerUserPerDay",
+                  "value": "4",
+                  "unit": "requests/user/day",
+                  "sourceRef": "Calculation - AI Tokenomics Sum!C14"
+                },
+                {
+                  "name": "inputTokensPerRequest",
+                  "value": "20000",
+                  "unit": "tokens/request",
+                  "sourceRef": "Calculation - AI Tokenomics Sum!D8"
+                },
+                {
+                  "name": "outputTokensPerRequest",
+                  "value": "5000",
+                  "unit": "tokens/request",
+                  "sourceRef": "Calculation - AI Tokenomics Sum!E8"
+                },
+                {
+                  "name": "multiplier",
+                  "value": "1.2",
+                  "unit": "factor",
+                  "sourceRef": "Calculation - AI Tokenomics Sum!C20"
+                },
+                {
+                  "name": "workingDaysPerMonth",
+                  "value": "22",
+                  "unit": "days/month",
+                  "sourceRef": "Calculation - AI Tokenomics Sum!C27"
+                },
+                {
+                  "name": "months",
+                  "value": "12",
+                  "unit": "months",
+                  "sourceRef": "Calculation - AI Tokenomics Sum!C31"
+                }
+              ],
+              "assumptions": []
+            }
+          },
+          {
+            "periodId": "Y2",
+            "employees": "30000",
+            "participationRate": "0.3",
+            "users": "9000",
+            "monthlyInputTokens": "19008000000",
+            "monthlyOutputTokens": "4752000000",
+            "monthlyTotalTokens": "23760000000",
+            "evidence": {
+              "formulaId": "demand.period_tokens",
+              "inputs": [
+                {
+                  "name": "employees",
+                  "value": "30000",
+                  "unit": "persons",
+                  "sourceRef": "Tokenomics Summary!C7"
+                },
+                {
+                  "name": "participationRate",
+                  "value": "0.3",
+                  "unit": "ratio",
+                  "sourceRef": "Calculation - AI Tokenomics Sum!H57"
+                },
+                {
+                  "name": "requestsPerUserPerDay",
+                  "value": "4",
+                  "unit": "requests/user/day",
+                  "sourceRef": "Calculation - AI Tokenomics Sum!C14"
+                },
+                {
+                  "name": "inputTokensPerRequest",
+                  "value": "20000",
+                  "unit": "tokens/request",
+                  "sourceRef": "Calculation - AI Tokenomics Sum!D8"
+                },
+                {
+                  "name": "outputTokensPerRequest",
+                  "value": "5000",
+                  "unit": "tokens/request",
+                  "sourceRef": "Calculation - AI Tokenomics Sum!E8"
+                },
+                {
+                  "name": "multiplier",
+                  "value": "1.2",
+                  "unit": "factor",
+                  "sourceRef": "Calculation - AI Tokenomics Sum!C20"
+                },
+                {
+                  "name": "workingDaysPerMonth",
+                  "value": "22",
+                  "unit": "days/month",
+                  "sourceRef": "Calculation - AI Tokenomics Sum!C27"
+                },
+                {
+                  "name": "months",
+                  "value": "12",
+                  "unit": "months",
+                  "sourceRef": "Calculation - AI Tokenomics Sum!C31"
+                }
+              ],
+              "assumptions": []
+            }
+          },
+          {
+            "periodId": "Y3",
+            "employees": "90000",
+            "participationRate": "0.3",
+            "users": "27000",
+            "monthlyInputTokens": "57024000000",
+            "monthlyOutputTokens": "14256000000",
+            "monthlyTotalTokens": "71280000000",
+            "evidence": {
+              "formulaId": "demand.period_tokens",
+              "inputs": [
+                {
+                  "name": "employees",
+                  "value": "90000",
+                  "unit": "persons",
+                  "sourceRef": "Tokenomics Summary!C8"
+                },
+                {
+                  "name": "participationRate",
+                  "value": "0.3",
+                  "unit": "ratio",
+                  "sourceRef": "Calculation - AI Tokenomics Sum!H65"
+                },
+                {
+                  "name": "requestsPerUserPerDay",
+                  "value": "4",
+                  "unit": "requests/user/day",
+                  "sourceRef": "Calculation - AI Tokenomics Sum!C14"
+                },
+                {
+                  "name": "inputTokensPerRequest",
+                  "value": "20000",
+                  "unit": "tokens/request",
+                  "sourceRef": "Calculation - AI Tokenomics Sum!D8"
+                },
+                {
+                  "name": "outputTokensPerRequest",
+                  "value": "5000",
+                  "unit": "tokens/request",
+                  "sourceRef": "Calculation - AI Tokenomics Sum!E8"
+                },
+                {
+                  "name": "multiplier",
+                  "value": "1.2",
+                  "unit": "factor",
+                  "sourceRef": "Calculation - AI Tokenomics Sum!C20"
+                },
+                {
+                  "name": "workingDaysPerMonth",
+                  "value": "22",
+                  "unit": "days/month",
+                  "sourceRef": "Calculation - AI Tokenomics Sum!C27"
+                },
+                {
+                  "name": "months",
+                  "value": "12",
+                  "unit": "months",
+                  "sourceRef": "Calculation - AI Tokenomics Sum!C31"
+                }
+              ],
+              "assumptions": []
+            }
+          }
+        ]
+      },
+      {
+        "workloadId": "agentic",
+        "name": "에이전트 자동화",
+        "description": "코드 생성·리뷰, 디버깅, 테스트 작성, 자율 워크플로, 다단계 에이전트 실행",
+        "userBasis": "participation",
+        "requiredTier": "flagship",
+        "defaultRequiredTier": "flagship",
+        "dataRequirement": "any",
+        "usageMode": {
+          "value": "automated",
+          "note": "자율 워크플로와 다단계 에이전트 실행은 시스템이 API로 반복 실행하므로 자동 실행으로 분류했다."
+        },
+        "demandProfile": {
+          "requestsPerUserPerDay": {
+            "value": "2",
+            "defaultValue": "2",
+            "sourceRef": "Calculation - AI Tokenomics Sum!C15",
+            "userInput": false
+          },
+          "inputTokensPerRequest": {
+            "value": "75000",
+            "defaultValue": "75000",
+            "sourceRef": "Calculation - AI Tokenomics Sum!D9",
+            "userInput": false
+          },
+          "outputTokensPerRequest": {
+            "value": "25000",
+            "defaultValue": "25000",
+            "sourceRef": "Calculation - AI Tokenomics Sum!E9",
+            "userInput": false
+          },
+          "multiplier": {
+            "value": "1.2",
+            "defaultValue": "1.2",
+            "sourceRef": "Calculation - AI Tokenomics Sum!C21",
+            "userInput": false
+          },
+          "workingDaysPerMonth": {
+            "value": "22",
+            "defaultValue": "22",
+            "sourceRef": "Calculation - AI Tokenomics Sum!C28",
+            "userInput": false
+          }
+        },
+        "demand": [
+          {
+            "periodId": "Y1",
+            "employees": "6000",
+            "participationRate": "0.02",
+            "users": "120",
+            "monthlyInputTokens": "475200000",
+            "monthlyOutputTokens": "158400000",
+            "monthlyTotalTokens": "633600000",
+            "evidence": {
+              "formulaId": "demand.period_tokens",
+              "inputs": [
+                {
+                  "name": "employees",
+                  "value": "6000",
+                  "unit": "persons",
+                  "sourceRef": "Tokenomics Summary!C6"
+                },
+                {
+                  "name": "participationRate",
+                  "value": "0.02",
+                  "unit": "ratio",
+                  "sourceRef": "Calculation - AI Tokenomics Sum!H50"
+                },
+                {
+                  "name": "requestsPerUserPerDay",
+                  "value": "2",
+                  "unit": "requests/user/day",
+                  "sourceRef": "Calculation - AI Tokenomics Sum!C15"
+                },
+                {
+                  "name": "inputTokensPerRequest",
+                  "value": "75000",
+                  "unit": "tokens/request",
+                  "sourceRef": "Calculation - AI Tokenomics Sum!D9"
+                },
+                {
+                  "name": "outputTokensPerRequest",
+                  "value": "25000",
+                  "unit": "tokens/request",
+                  "sourceRef": "Calculation - AI Tokenomics Sum!E9"
+                },
+                {
+                  "name": "multiplier",
+                  "value": "1.2",
+                  "unit": "factor",
+                  "sourceRef": "Calculation - AI Tokenomics Sum!C21"
+                },
+                {
+                  "name": "workingDaysPerMonth",
+                  "value": "22",
+                  "unit": "days/month",
+                  "sourceRef": "Calculation - AI Tokenomics Sum!C28"
+                },
+                {
+                  "name": "months",
+                  "value": "12",
+                  "unit": "months",
+                  "sourceRef": "Calculation - AI Tokenomics Sum!C31"
+                }
+              ],
+              "assumptions": []
+            }
+          },
+          {
+            "periodId": "Y2",
+            "employees": "30000",
+            "participationRate": "0.03",
+            "users": "900",
+            "monthlyInputTokens": "3564000000",
+            "monthlyOutputTokens": "1188000000",
+            "monthlyTotalTokens": "4752000000",
+            "evidence": {
+              "formulaId": "demand.period_tokens",
+              "inputs": [
+                {
+                  "name": "employees",
+                  "value": "30000",
+                  "unit": "persons",
+                  "sourceRef": "Tokenomics Summary!C7"
+                },
+                {
+                  "name": "participationRate",
+                  "value": "0.03",
+                  "unit": "ratio",
+                  "sourceRef": "Calculation - AI Tokenomics Sum!H58"
+                },
+                {
+                  "name": "requestsPerUserPerDay",
+                  "value": "2",
+                  "unit": "requests/user/day",
+                  "sourceRef": "Calculation - AI Tokenomics Sum!C15"
+                },
+                {
+                  "name": "inputTokensPerRequest",
+                  "value": "75000",
+                  "unit": "tokens/request",
+                  "sourceRef": "Calculation - AI Tokenomics Sum!D9"
+                },
+                {
+                  "name": "outputTokensPerRequest",
+                  "value": "25000",
+                  "unit": "tokens/request",
+                  "sourceRef": "Calculation - AI Tokenomics Sum!E9"
+                },
+                {
+                  "name": "multiplier",
+                  "value": "1.2",
+                  "unit": "factor",
+                  "sourceRef": "Calculation - AI Tokenomics Sum!C21"
+                },
+                {
+                  "name": "workingDaysPerMonth",
+                  "value": "22",
+                  "unit": "days/month",
+                  "sourceRef": "Calculation - AI Tokenomics Sum!C28"
+                },
+                {
+                  "name": "months",
+                  "value": "12",
+                  "unit": "months",
+                  "sourceRef": "Calculation - AI Tokenomics Sum!C31"
+                }
+              ],
+              "assumptions": []
+            }
+          },
+          {
+            "periodId": "Y3",
+            "employees": "90000",
+            "participationRate": "0.03",
+            "users": "2700",
+            "monthlyInputTokens": "10692000000",
+            "monthlyOutputTokens": "3564000000",
+            "monthlyTotalTokens": "14256000000",
+            "evidence": {
+              "formulaId": "demand.period_tokens",
+              "inputs": [
+                {
+                  "name": "employees",
+                  "value": "90000",
+                  "unit": "persons",
+                  "sourceRef": "Tokenomics Summary!C8"
+                },
+                {
+                  "name": "participationRate",
+                  "value": "0.03",
+                  "unit": "ratio",
+                  "sourceRef": "Calculation - AI Tokenomics Sum!H66"
+                },
+                {
+                  "name": "requestsPerUserPerDay",
+                  "value": "2",
+                  "unit": "requests/user/day",
+                  "sourceRef": "Calculation - AI Tokenomics Sum!C15"
+                },
+                {
+                  "name": "inputTokensPerRequest",
+                  "value": "75000",
+                  "unit": "tokens/request",
+                  "sourceRef": "Calculation - AI Tokenomics Sum!D9"
+                },
+                {
+                  "name": "outputTokensPerRequest",
+                  "value": "25000",
+                  "unit": "tokens/request",
+                  "sourceRef": "Calculation - AI Tokenomics Sum!E9"
+                },
+                {
+                  "name": "multiplier",
+                  "value": "1.2",
+                  "unit": "factor",
+                  "sourceRef": "Calculation - AI Tokenomics Sum!C21"
+                },
+                {
+                  "name": "workingDaysPerMonth",
+                  "value": "22",
+                  "unit": "days/month",
+                  "sourceRef": "Calculation - AI Tokenomics Sum!C28"
+                },
+                {
+                  "name": "months",
+                  "value": "12",
+                  "unit": "months",
+                  "sourceRef": "Calculation - AI Tokenomics Sum!C31"
+                }
+              ],
+              "assumptions": []
+            }
+          }
+        ]
+      }
+    ],
+    "options": [
+      {
+        "optionId": "closed-api-basic",
+        "name": "Closed API · Basic",
+        "model": "Claude Haiku 4.5",
+        "qualityTier": "basic",
+        "dataEnvironment": "provider_managed",
+        "priced": true,
+        "boundary": {
+          "compute": "calculated",
+          "personnel": "excluded",
+          "software": "excluded",
+          "facility": "bundled",
+          "maintenance": "bundled"
+        },
+        "readiness": {
+          "staffFte": {
+            "status": "unknown",
+            "note": "워크북에 운영 인력 자료가 없다. API 대안은 공급업체가 모델을 운영한다"
+          },
+          "leadTimeWeeks": {
+            "status": "unknown",
+            "note": "워크북에 도입 기간 자료가 없다"
+          },
+          "commitmentMonths": {
+            "status": "known",
+            "value": "0",
+            "sourceRef": "Infra TCO!D37:E37",
+            "note": "토큰 사용량 기준 단가이므로 약정이 없다"
+          }
+        },
+        "responseSpeed": {
+          "status": "unknown",
+          "note": "워크북에 API 응답 속도 자료가 없다"
+        },
+        "kind": "api",
+        "channel": "closed",
+        "fixedCostAllocation": false
+      },
+      {
+        "optionId": "closed-api-balanced",
+        "name": "Closed API · Balanced",
+        "model": "Claude Sonnet 4.6",
+        "qualityTier": "balanced",
+        "dataEnvironment": "provider_managed",
+        "priced": true,
+        "boundary": {
+          "compute": "calculated",
+          "personnel": "excluded",
+          "software": "excluded",
+          "facility": "bundled",
+          "maintenance": "bundled"
+        },
+        "readiness": {
+          "staffFte": {
+            "status": "unknown",
+            "note": "워크북에 운영 인력 자료가 없다. API 대안은 공급업체가 모델을 운영한다"
+          },
+          "leadTimeWeeks": {
+            "status": "unknown",
+            "note": "워크북에 도입 기간 자료가 없다"
+          },
+          "commitmentMonths": {
+            "status": "known",
+            "value": "0",
+            "sourceRef": "Infra TCO!D38:E38",
+            "note": "토큰 사용량 기준 단가이므로 약정이 없다"
+          }
+        },
+        "responseSpeed": {
+          "status": "unknown",
+          "note": "워크북에 API 응답 속도 자료가 없다"
+        },
+        "kind": "api",
+        "channel": "closed",
+        "fixedCostAllocation": false
+      },
+      {
+        "optionId": "closed-api-flagship",
+        "name": "Closed API · Flagship",
+        "model": "Claude Opus 4.8",
+        "qualityTier": "flagship",
+        "dataEnvironment": "provider_managed",
+        "priced": true,
+        "boundary": {
+          "compute": "calculated",
+          "personnel": "excluded",
+          "software": "excluded",
+          "facility": "bundled",
+          "maintenance": "bundled"
+        },
+        "readiness": {
+          "staffFte": {
+            "status": "unknown",
+            "note": "워크북에 운영 인력 자료가 없다. API 대안은 공급업체가 모델을 운영한다"
+          },
+          "leadTimeWeeks": {
+            "status": "unknown",
+            "note": "워크북에 도입 기간 자료가 없다"
+          },
+          "commitmentMonths": {
+            "status": "known",
+            "value": "0",
+            "sourceRef": "Infra TCO!D39:E39",
+            "note": "토큰 사용량 기준 단가이므로 약정이 없다"
+          }
+        },
+        "responseSpeed": {
+          "status": "unknown",
+          "note": "워크북에 API 응답 속도 자료가 없다"
+        },
+        "kind": "api",
+        "channel": "closed",
+        "fixedCostAllocation": false
+      },
+      {
+        "optionId": "open-api-basic",
+        "name": "Open API · Basic",
+        "model": "Llama 3.1 8B, Nemotron 3 Nano, Mistral Small 4",
+        "qualityTier": "basic",
+        "dataEnvironment": "provider_managed",
+        "priced": true,
+        "boundary": {
+          "compute": "calculated",
+          "personnel": "excluded",
+          "software": "excluded",
+          "facility": "bundled",
+          "maintenance": "bundled"
+        },
+        "readiness": {
+          "staffFte": {
+            "status": "unknown",
+            "note": "워크북에 운영 인력 자료가 없다. API 대안은 공급업체가 모델을 운영한다"
+          },
+          "leadTimeWeeks": {
+            "status": "unknown",
+            "note": "워크북에 도입 기간 자료가 없다"
+          },
+          "commitmentMonths": {
+            "status": "known",
+            "value": "0",
+            "sourceRef": "Infra TCO!H37:I37",
+            "note": "토큰 사용량 기준 단가이므로 약정이 없다"
+          }
+        },
+        "responseSpeed": {
+          "status": "unknown",
+          "note": "워크북에 API 응답 속도 자료가 없다"
+        },
+        "kind": "api",
+        "channel": "open",
+        "fixedCostAllocation": false
+      },
+      {
+        "optionId": "open-api-balanced",
+        "name": "Open API · Balanced",
+        "model": "Llama 4 Scout, Nemotron 3 Super, Mistral Large 3",
+        "qualityTier": "balanced",
+        "dataEnvironment": "provider_managed",
+        "priced": true,
+        "boundary": {
+          "compute": "calculated",
+          "personnel": "excluded",
+          "software": "excluded",
+          "facility": "bundled",
+          "maintenance": "bundled"
+        },
+        "readiness": {
+          "staffFte": {
+            "status": "unknown",
+            "note": "워크북에 운영 인력 자료가 없다. API 대안은 공급업체가 모델을 운영한다"
+          },
+          "leadTimeWeeks": {
+            "status": "unknown",
+            "note": "워크북에 도입 기간 자료가 없다"
+          },
+          "commitmentMonths": {
+            "status": "known",
+            "value": "0",
+            "sourceRef": "Infra TCO!H38:I38",
+            "note": "토큰 사용량 기준 단가이므로 약정이 없다"
+          }
+        },
+        "responseSpeed": {
+          "status": "unknown",
+          "note": "워크북에 API 응답 속도 자료가 없다"
+        },
+        "kind": "api",
+        "channel": "open",
+        "fixedCostAllocation": false
+      },
+      {
+        "optionId": "open-api-flagship",
+        "name": "Open API · Flagship",
+        "model": "Llama 4 Maverick, Nemotron 3 Ultra, Mistral Medium 3.5",
+        "qualityTier": "flagship",
+        "dataEnvironment": "provider_managed",
+        "priced": true,
+        "boundary": {
+          "compute": "calculated",
+          "personnel": "excluded",
+          "software": "excluded",
+          "facility": "bundled",
+          "maintenance": "bundled"
+        },
+        "readiness": {
+          "staffFte": {
+            "status": "unknown",
+            "note": "워크북에 운영 인력 자료가 없다. API 대안은 공급업체가 모델을 운영한다"
+          },
+          "leadTimeWeeks": {
+            "status": "unknown",
+            "note": "워크북에 도입 기간 자료가 없다"
+          },
+          "commitmentMonths": {
+            "status": "known",
+            "value": "0",
+            "sourceRef": "Infra TCO!H39:I39",
+            "note": "토큰 사용량 기준 단가이므로 약정이 없다"
+          }
+        },
+        "responseSpeed": {
+          "status": "unknown",
+          "note": "워크북에 API 응답 속도 자료가 없다"
+        },
+        "kind": "api",
+        "channel": "open",
+        "fixedCostAllocation": false
+      },
+      {
+        "optionId": "hyperscaler-a100",
+        "name": "Hyperscaler GPU · A100",
+        "model": "Nemotron 3 Super, Llama 4 Scout, Qwen3.6",
+        "qualityTier": "balanced",
+        "dataEnvironment": "self_managed",
+        "priced": false,
+        "boundary": {
+          "compute": "calculated",
+          "personnel": "excluded",
+          "software": "excluded",
+          "facility": "bundled",
+          "maintenance": "bundled"
+        },
+        "readiness": {
+          "staffFte": {
+            "status": "unknown",
+            "sourceRef": "Infra TCO!U72:X72",
+            "note": "워크북에 인원 수 자료가 없다. 관련 자료는 자체 구축 대안의 인력비다"
+          },
+          "leadTimeWeeks": {
+            "status": "unknown",
+            "note": "워크북에 도입 기간 자료가 없다"
+          },
+          "commitmentMonths": {
+            "status": "known",
+            "value": "12"
+          }
+        },
+        "responseSpeed": {
+          "status": "unknown"
+        },
+        "kind": "gpu",
+        "hosting": "hyperscaler",
+        "hardware": "AWS p4de.24xlarge(A100 80GB 8개)",
+        "pricingCondition": "reserved_1_year"
+      },
+      {
+        "optionId": "neocloud-a100",
+        "name": "NeoCloud GPU · A100",
+        "model": "Nemotron 3 Super, Llama 4 Scout, Qwen3.6",
+        "qualityTier": "balanced",
+        "dataEnvironment": "self_managed",
+        "priced": true,
+        "boundary": {
+          "compute": "calculated",
+          "personnel": "excluded",
+          "software": "excluded",
+          "facility": "bundled",
+          "maintenance": "bundled"
+        },
+        "readiness": {
+          "staffFte": {
+            "status": "unknown",
+            "sourceRef": "Infra TCO!U72:X72",
+            "note": "워크북에 인원 수 자료가 없다. 관련 자료는 자체 구축 대안의 인력비다"
+          },
+          "leadTimeWeeks": {
+            "status": "unknown",
+            "note": "워크북에 도입 기간 자료가 없다"
+          },
+          "commitmentMonths": {
+            "status": "known",
+            "value": "12",
+            "sourceRef": "Infra TCO!AA51"
+          }
+        },
+        "responseSpeed": {
+          "status": "unknown"
+        },
+        "kind": "gpu",
+        "hosting": "neocloud",
+        "hardware": "CoreWeave A100 80GB SXM4",
+        "pricingCondition": "reserved_1_year"
+      },
+      {
+        "optionId": "on-premise-a100",
+        "name": "On-premise GPU · A100",
+        "model": "Nemotron 3 Super, Llama 4 Scout, Qwen3.6",
+        "qualityTier": "balanced",
+        "dataEnvironment": "self_managed",
+        "priced": true,
+        "boundary": {
+          "compute": "calculated",
+          "personnel": "calculated",
+          "software": "calculated",
+          "facility": "calculated",
+          "maintenance": "calculated"
+        },
+        "readiness": {
+          "staffFte": {
+            "status": "unknown",
+            "sourceRef": "Infra TCO!U72:X72",
+            "note": "워크북에 인원 수 자료가 없고 연간 인력비만 있다"
+          },
+          "leadTimeWeeks": {
+            "status": "unknown",
+            "note": "워크북에 도입 기간 자료가 없다"
+          },
+          "commitmentMonths": {
+            "status": "unknown",
+            "sourceRef": "Infra TCO!P76",
+            "note": "워크북은 3년 TCO로 비교하지만 최소 사용 기간 자료는 없다"
+          }
+        },
+        "responseSpeed": {
+          "status": "unknown"
+        },
+        "kind": "gpu",
+        "hosting": "on_premise",
+        "hardware": "NVIDIA A100 서버 4대(GPU 16개) 클러스터",
+        "pricingCondition": "purchase"
+      },
+      {
+        "optionId": "claude-team-standard",
+        "name": "Claude Team Standard",
+        "model": "Claude Opus 4.8",
+        "qualityTier": "flagship",
+        "dataEnvironment": "provider_managed",
+        "priced": true,
+        "boundary": {
+          "compute": "calculated",
+          "personnel": "excluded",
+          "software": "excluded",
+          "facility": "bundled",
+          "maintenance": "bundled"
+        },
+        "readiness": {
+          "staffFte": {
+            "status": "unknown",
+            "note": "워크북에 운영 인력 자료가 없다. 좌석형 구독은 공급업체가 모델을 운영한다"
+          },
+          "leadTimeWeeks": {
+            "status": "unknown",
+            "note": "워크북에 도입 기간 자료가 없다"
+          },
+          "commitmentMonths": {
+            "status": "known",
+            "value": "12",
+            "sourceRef": "AI Models Competitive Research!N7"
+          }
+        },
+        "responseSpeed": {
+          "status": "unknown"
+        },
+        "kind": "seat",
+        "subscription": {
+          "billing": "annual",
+          "pricingCondition": "reserved_1_year",
+          "prices": [
+            {
+              "billing": "monthly",
+              "pricePerSeatPerMonth": {
+                "amount": "25",
+                "currency": "USD"
+              },
+              "sourceRef": "AI Models Competitive Research!N7",
+              "note": "워크북 표기 'Team Standard, $25/seat/mo'"
+            },
+            {
+              "billing": "annual",
+              "pricePerSeatPerMonth": {
+                "amount": "20",
+                "currency": "USD"
+              },
+              "sourceRef": "AI Models Competitive Research!N7",
+              "note": "워크북 표기 '($20 annual)'. 연 결제의 좌석당 월 단가로 해석했다"
+            }
+          ],
+          "minimumSeats": {
+            "value": "5",
+            "sourceRef": "AI Models Competitive Research!N7",
+            "note": "워크북 표기 'Min. 5 seats'"
+          }
+        }
+      },
+      {
+        "optionId": "claude-team-premium",
+        "name": "Claude Team Premium",
+        "model": "Claude Opus 4.8",
+        "qualityTier": "flagship",
+        "dataEnvironment": "provider_managed",
+        "priced": true,
+        "boundary": {
+          "compute": "calculated",
+          "personnel": "excluded",
+          "software": "excluded",
+          "facility": "bundled",
+          "maintenance": "bundled"
+        },
+        "readiness": {
+          "staffFte": {
+            "status": "unknown",
+            "note": "워크북에 운영 인력 자료가 없다. 좌석형 구독은 공급업체가 모델을 운영한다"
+          },
+          "leadTimeWeeks": {
+            "status": "unknown",
+            "note": "워크북에 도입 기간 자료가 없다"
+          },
+          "commitmentMonths": {
+            "status": "known",
+            "value": "12",
+            "sourceRef": "AI Models Competitive Research!N7"
+          }
+        },
+        "responseSpeed": {
+          "status": "unknown"
+        },
+        "kind": "seat",
+        "subscription": {
+          "billing": "annual",
+          "pricingCondition": "reserved_1_year",
+          "prices": [
+            {
+              "billing": "monthly",
+              "pricePerSeatPerMonth": {
+                "amount": "125",
+                "currency": "USD"
+              },
+              "sourceRef": "AI Models Competitive Research!N7",
+              "note": "워크북 표기 'Team Premium, $125/seat/mo'. Claude Code를 포함한다"
+            },
+            {
+              "billing": "annual",
+              "pricePerSeatPerMonth": {
+                "amount": "100",
+                "currency": "USD"
+              },
+              "sourceRef": "AI Models Competitive Research!N7",
+              "note": "워크북 표기 '($100 annual)'. 연 결제의 좌석당 월 단가로 해석했다"
+            }
+          ],
+          "minimumSeats": {
+            "value": "5",
+            "sourceRef": "AI Models Competitive Research!N7",
+            "note": "워크북 표기 'Min. 5 seats'"
+          }
+        }
+      },
+      {
+        "optionId": "chatgpt-business",
+        "name": "ChatGPT Business",
+        "model": "GPT-5.5",
+        "qualityTier": "flagship",
+        "dataEnvironment": "provider_managed",
+        "priced": true,
+        "boundary": {
+          "compute": "calculated",
+          "personnel": "excluded",
+          "software": "excluded",
+          "facility": "bundled",
+          "maintenance": "bundled"
+        },
+        "readiness": {
+          "staffFte": {
+            "status": "unknown",
+            "note": "워크북에 운영 인력 자료가 없다. 좌석형 구독은 공급업체가 모델을 운영한다"
+          },
+          "leadTimeWeeks": {
+            "status": "unknown",
+            "note": "워크북에 도입 기간 자료가 없다"
+          },
+          "commitmentMonths": {
+            "status": "known",
+            "value": "12",
+            "sourceRef": "AI Models Competitive Research!N9"
+          }
+        },
+        "responseSpeed": {
+          "status": "unknown"
+        },
+        "kind": "seat",
+        "subscription": {
+          "billing": "annual",
+          "pricingCondition": "reserved_1_year",
+          "prices": [
+            {
+              "billing": "monthly",
+              "pricePerSeatPerMonth": {
+                "amount": "25",
+                "currency": "USD"
+              },
+              "sourceRef": "AI Models Competitive Research!N9",
+              "note": "워크북 표기 'Business at $20–$25 per seat'. 월 결제 단가는 범위의 상한으로 기록했다"
+            },
+            {
+              "billing": "annual",
+              "pricePerSeatPerMonth": {
+                "amount": "20",
+                "currency": "USD"
+              },
+              "sourceRef": "AI Models Competitive Research!N9",
+              "note": "워크북 표기 'starts at $20/seat on annual billing'"
+            }
+          ],
+          "minimumSeats": {
+            "value": "2",
+            "sourceRef": "AI Models Competitive Research!N9",
+            "note": "워크북 표기 'requires a 2-seat minimum'"
+          }
+        }
+      },
+      {
+        "optionId": "grok-business",
+        "name": "Grok Business",
+        "model": "Grok 4.3",
+        "qualityTier": "flagship",
+        "dataEnvironment": "provider_managed",
+        "priced": false,
+        "boundary": {
+          "compute": "calculated",
+          "personnel": "excluded",
+          "software": "excluded",
+          "facility": "bundled",
+          "maintenance": "bundled"
+        },
+        "readiness": {
+          "staffFte": {
+            "status": "unknown",
+            "note": "워크북에 운영 인력 자료가 없다. 좌석형 구독은 공급업체가 모델을 운영한다"
+          },
+          "leadTimeWeeks": {
+            "status": "unknown",
+            "note": "워크북에 도입 기간 자료가 없다"
+          },
+          "commitmentMonths": {
+            "status": "known",
+            "value": "12"
+          }
+        },
+        "responseSpeed": {
+          "status": "unknown"
+        },
+        "kind": "seat",
+        "subscription": {
+          "billing": "annual",
+          "pricingCondition": "reserved_1_year",
+          "prices": [
+            {
+              "billing": "monthly",
+              "pricePerSeatPerMonth": {
+                "amount": "30",
+                "currency": "USD"
+              },
+              "sourceRef": "AI Models Competitive Research!N12",
+              "note": "워크북 표기 'B business Plan – $30/seat per month'. 워크북에 연 결제 단가와 최소 좌석 수가 없다"
+            }
+          ]
+        }
+      }
+    ],
+    "throughput": {
+      "tokensPerGpuPerMonth": "2000000000",
+      "source": "estimated",
+      "sourceRef": "Infra TCO!AD49"
+    },
+    "exchangeRates": [
+      {
+        "currency": "KRW",
+        "rate": "1355.05",
+        "asOf": "2026-09-25",
+        "sourceRef": "https://api.frankfurter.dev/v1/2026-09-25?base=USD&symbols=KRW",
+        "note": "Frankfurter API가 유럽중앙은행(ECB)의 2026-09-25 유로 기준 환율(1유로당 원화, 1유로당 달러)로 계산한 교차 환율이다. 워크북에는 환율이 없으므로 외부 기준 환율을 기록했다. 2C 단계에서 환율 자동 수집으로 바꾼다."
+      }
+    ],
+    "knownIssues": [
+      {
+        "id": "open-api-price-conflict",
+        "title": "Open API 단가가 시트마다 다르다",
+        "detail": "Infra TCO 시트는 백만 토큰당 입력·출력 단가를 0.1/0.2, 0.3/0.75, 2.5/5로 기록하고 Calculation - AI Tokenomics Sum 시트는 0.07/0.2, 0.25/0.75, 2.25/4로 기록한다. 이 릴리스는 Infra TCO 시트의 값을 사용한다.",
+        "refs": [
+          "Infra TCO!H37:I39",
+          "Calculation - AI Tokenomics Sum!L34:M36"
+        ]
+      },
+      {
+        "id": "agentic-tokens-conflict",
+        "title": "에이전트 업무의 요청당 토큰이 시트마다 다르다",
+        "detail": "Calculation - AI Tokenomics Sum 시트는 100,000 토큰, Calculation - AI Source Model 시트는 1,000,000 토큰을 사용한다. 전사 도입 계획은 100,000을, 업무 단위 견적은 워크북 Cost Analysis 시트와 같은 1,000,000을 기본값으로 사용하고, 각각 민감도 분석에서 다른 값을 확인한다.",
+        "refs": [
+          "Calculation - AI Tokenomics Sum!F9",
+          "Calculation - AI Source Model!F13"
+        ]
+      },
+      {
+        "id": "hyperscaler-reserved-price-missing",
+        "title": "하이퍼스케일러의 예약 단가가 없다",
+        "detail": "워크북에는 AWS p4de.24xlarge의 온디맨드 단가만 있다. 예약 단가 조건을 선택하면 하이퍼스케일러 GPU 비용은 미산정이다.",
+        "refs": [
+          "Infra TCO!Y36"
+        ]
+      },
+      {
+        "id": "rental-other-costs-excluded",
+        "title": "GPU 임대의 기타 비용을 제외했다",
+        "detail": "Infra TCO 시트의 'Other Cost Per Month'(AWS 인스턴스당 $80, CoreWeave $1)는 항목 구성이 없고, NeoCloud 계산식이 월 단가에 연간 시간 수를 곱한다. 이 릴리스는 기타 비용을 포함하지 않는다.",
+        "refs": [
+          "Infra TCO!Z36",
+          "Infra TCO!AB51",
+          "Infra TCO!R54"
+        ]
+      },
+      {
+        "id": "on-premise-yearly-costs-simplified",
+        "title": "On-premise 반복 비용을 연간 고정값으로 단순화했다",
+        "detail": "워크북의 인력비는 연 240,000·250,000·260,000, 공간·전력비는 79,000·64,000·64,000, 유지보수비는 1년차 없음·15,000·20,000이다. 계산 엔진은 기간마다 같은 금액을 적용하므로 이 릴리스는 인력비·소프트웨어비·공간·전력비에 1년차 값을, 유지보수비에 2년차 값을 사용한다.",
+        "refs": [
+          "Infra TCO!V70:X73"
+        ]
+      },
+      {
+        "id": "workload-tier-mapping",
+        "title": "업무별 필요 등급 표기를 품질 등급으로 옮겼다",
+        "detail": "워크북 표기 'All'은 Basic, 'Balance and Agentic'은 Balanced, 'Agentic'은 Flagship으로 옮겼다.",
+        "refs": [
+          "Calculation - AI Tokenomics Sum!C6:C9",
+          "Calculation - AI Source Model!B6:B13"
+        ]
+      },
+      {
+        "id": "task-multiplier-excluded",
+        "title": "업무 단위 견적은 배수를 반영하지 않는다",
+        "detail": "워크북 Cost Analysis 시트의 연간 비용은 사용량 변동과 증가 여유 배수를 반영하지 않는다. 업무 단위 견적의 배수는 1이며, 조합 화면의 계산 조건에서 바꿀 수 있다.",
+        "refs": [
+          "Cost Analysis!B18"
+        ]
+      },
+      {
+        "id": "seat-subscription-scope",
+        "title": "좌석형 구독 단가는 서술형 요금제 설명에서 옮겼다",
+        "detail": "AI Models Competitive Research 시트 N열의 요금제 설명에서 좌석당 월 단가와 최소 좌석 수를 옮겼다. ChatGPT Business의 월 결제 단가는 '$20–$25 per seat' 범위의 상한이고, Grok Business는 연 결제 단가와 최소 좌석 수가 없다. 좌석형 요금은 요금제의 사용량 한도 안에서만 사용할 수 있으므로, 한도를 넘는 사용량의 추가 비용은 산정하지 않는다. 또한 워크북에는 업무의 사용 방식 구분이 없으므로 업무 설명으로 사람 사용과 자동 실행을 분류했고, 좌석형 대안은 사람 사용 업무에만 적용한다.",
+        "refs": [
+          "AI Models Competitive Research!N7",
+          "AI Models Competitive Research!N9",
+          "AI Models Competitive Research!N12"
+        ]
+      },
+      {
+        "id": "open-api-cache-batch-missing",
+        "title": "Open API 대안의 캐시 단가와 배치 할인율 없음",
+        "detail": "Open API 대안 3개는 공개 모델 여러 개의 평균 단가이고, 공급업체마다 캐시와 배치 처리 조건이 다르다. 따라서 캐시 단가와 배치 할인율을 기록하지 않았으며, 비용 절감 실험의 캐시 사용과 배치 처리는 이 대안을 선택한 업무에 적용하지 않는다.",
+        "refs": [
+          "Infra TCO!H37:I39"
+        ]
+      }
+    ]
+  },
+  "events": [
+    {
+      "code": "initial_fx_reviewed",
+      "details": {
+        "reason": "격리 시험용 게시자가 ECB 방향·제공자·영업일·원문을 확인한 초기 표본입니다. 운영 승인이 아닙니다.",
+        "actorUserId": "00000000-0000-4000-8000-000000000101",
+        "expectedDigest": "c011118e2072e6466361c9b451c06ac2acd547ea897cac7a6c48fc9b1d0b1519"
+      },
+      "created_at": "2026-10-15T14:13:08.679Z"
+    },
+    {
+      "code": "pipeline_held",
+      "details": {
+        "stage": "collection",
+        "reason": "INITIAL_FX_REVIEW_REQUIRED",
+        "status": "held",
+        "releaseId": null,
+        "snapshotId": null,
+        "changeSetId": null
+      },
+      "created_at": "2026-10-15T14:13:10.609Z"
+    },
+    {
+      "code": "manifest_ready",
+      "details": {
+        "stage": "complete",
+        "reason": null,
+        "status": "completed",
+        "releaseId": null,
+        "snapshotId": "dd5f9129-9498-4097-8e9e-22777bc3f913",
+        "changeSetId": null
+      },
+      "created_at": "2026-10-15T14:13:10.888Z"
+    }
+  ],
+  "attribution": "ECB reference data via Frankfurter; USD/KRW cross rates; ECB is the source. ECB data are freely available from its website. This is a local pipeline verification, not a payment or customer rate.",
+  "finishedAt": "2026-10-15T14:13:11.002Z",
+  "databaseClosed": true
+}

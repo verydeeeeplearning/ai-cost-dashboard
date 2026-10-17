@@ -1,0 +1,43 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/infrastructure/persistence/tca-63f660-archive.test.ts (9 tests | 2 failed) 415ms
+   ❯ 63f66 TC 원문 보존과 독립 재현 (9)
+     × 최신 엔진을 차단한 상태에서 등록된 old63 원문·금액·지문 전체를 재현한다 106ms
+     × old63 공개 p99 원문·권리 미확인·공동분모 비승격을 그대로 읽는다 265ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/infrastructure/persistence/tca-63f660-archive.test.ts > 63f66 TC 원문 보존과 독립 재현 > 최신 엔진을 차단한 상태에서 등록된 old63 원문·금액·지문 전체를 재현한다
+PlatformError: ENGINE_VERSION_UNAVAILABLE
+ ❯ engine src/infrastructure/tca/engine-artifact-registry.ts:106:9
+    104|   if (artifactHash === ARCHIVED_11A_TCA_ARTIFACT_HASH)
+    105|     return { evaluate: evaluate11aTca, normalize: normalize11aTca }
+    106|   throw new PlatformError('ENGINE_VERSION_UNAVAILABLE')
+       |         ^
+    107| }
+    108|
+ ❯ Module.reproduceTcaForArtifact src/infrastructure/tca/engine-artifact-registry.ts:132:20
+ ❯ test/unit/infrastructure/persistence/tca-63f660-archive.test.ts:111:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |node| test/unit/infrastructure/persistence/tca-63f660-archive.test.ts > 63f66 TC 원문 보존과 독립 재현 > old63 공개 p99 원문·권리 미확인·공동분모 비승격을 그대로 읽는다
+PlatformError: INTEGRITY_VIOLATION
+ ❯ Module.parseTcaResultDocument src/infrastructure/persistence/tca-result-schema.ts:156:30
+    154| export function parseTcaResultDocument(raw: unknown): ResultDocument3 {
+    155|   const parsed = tcaResultDocumentSchema.safeParse(raw)
+    156|   if (!parsed.success) throw new PlatformError('INTEGRITY_VIOLATION')
+       |                              ^
+    157|   const document = parsed.data
+    158|   const refs = document.inputManifest.costLineRevisions
+ ❯ test/unit/infrastructure/persistence/tca-63f660-archive.test.ts:134:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 7 passed (9)
+   Start at  17:03:03
+   Duration  3.47s (import 57%, transform 28%, tests 14%, worker 1%)
+

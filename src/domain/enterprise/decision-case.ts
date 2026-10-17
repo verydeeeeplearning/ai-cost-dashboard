@@ -5,6 +5,7 @@ import {
   assertEnterpriseTimestamp,
   assertEnterpriseUuid,
   assertSameEnterpriseScope,
+  parseEnterpriseDecimal,
   type EnterprisePeriod,
   type EnterpriseScope,
 } from './context'
@@ -45,6 +46,14 @@ export type DecisionTarget = EnterpriseScope &
   )
 
 export type DecisionConstraint =
+  | {
+      readonly id: string
+      readonly kind: 'response_time_ms'
+      readonly statistic: 'p95' | 'p99' | 'maximum'
+      readonly threshold: string
+      readonly operator: 'lte'
+      readonly required: boolean
+    }
   | {
       readonly id: string
       readonly kind: 'budget'
@@ -104,6 +113,7 @@ export interface DecisionRecord extends EnterpriseScope {
   readonly id: string
   readonly caseRevisionId: string
   readonly evaluationRunId: string
+  readonly evaluationContractVersion?: 'token-supply-chain/1'
   readonly selectionType: 'select' | 'defer' | 'reject'
   readonly selectedAlternativeRevisionId: string | null
   readonly reason: string
@@ -117,6 +127,8 @@ export interface DecisionRecordEvaluationRef extends EnterpriseScope {
   readonly evaluationRunId: string
   readonly caseRevisionId: string
   readonly alternativeRevisionIds: readonly string[]
+  readonly evaluationContractVersion?: 'token-supply-chain/1'
+  readonly executionEligibleAlternativeRevisionIds?: readonly string[]
 }
 
 export function assertDecisionRecord(
@@ -127,7 +139,21 @@ export function assertDecisionRecord(
   assertEnterpriseUuid(record.id, 'record.id')
   assertEnterpriseUuid(record.caseRevisionId, 'caseRevisionId')
   assertEnterpriseUuid(record.evaluationRunId, 'evaluationRunId')
+  if (
+    record.evaluationContractVersion !== evaluation.evaluationContractVersion ||
+    (record.evaluationContractVersion !== undefined &&
+      record.evaluationContractVersion !== 'token-supply-chain/1')
+  )
+    throw new InvalidInputError(
+      'evaluationContractVersion',
+      '선택 사건과 고정 평가의 명시 형식이 같아야 합니다.',
+    )
   assertUniqueEnterpriseUuids(evaluation.alternativeRevisionIds, 'alternativeRevisionIds')
+  if (evaluation.executionEligibleAlternativeRevisionIds !== undefined)
+    assertUniqueEnterpriseUuids(
+      evaluation.executionEligibleAlternativeRevisionIds,
+      'executionEligibleAlternativeRevisionIds',
+    )
   if (
     record.caseRevisionId.toLowerCase() !== evaluation.caseRevisionId.toLowerCase() ||
     record.evaluationRunId.toLowerCase() !== evaluation.evaluationRunId.toLowerCase()
@@ -141,6 +167,16 @@ export function assertDecisionRecord(
     'selectedAlternativeRevisionId',
   )
   if (record.selectionType === 'select') {
+    if (
+      record.evaluationContractVersion === 'token-supply-chain/1' &&
+      !evaluation.executionEligibleAlternativeRevisionIds?.some(
+        (id) => id.toLowerCase() === record.selectedAlternativeRevisionId?.toLowerCase(),
+      )
+    )
+      throw new InvalidInputError(
+        'selectedAlternativeRevisionId',
+        '현재 확인한 실행 적격 대안만 선택할 수 있습니다.',
+      )
     if (
       record.selectedAlternativeRevisionId === null ||
       !evaluation.alternativeRevisionIds.some(
@@ -267,12 +303,24 @@ export function assertDecisionCaseRevision(revision: DecisionCaseRevision): void
     assertEnterpriseUuid(constraint.id, 'constraint.id')
     if (
       constraintIds.has(constraint.id.toLowerCase()) ||
-      !['budget', 'human_minutes', 'quality'].includes(constraint.kind) ||
+      !['budget', 'human_minutes', 'quality', 'response_time_ms'].includes(constraint.kind) ||
       !['lte', 'gte'].includes(constraint.operator) ||
       typeof constraint.required !== 'boolean'
     )
       throw new InvalidInputError('constraints', '제약 유형·연산과 중복 없는 식별자가 필요하다.')
     constraintIds.add(constraint.id.toLowerCase())
+    if (constraint.kind === 'response_time_ms') {
+      if (
+        !['p95', 'p99', 'maximum'].includes(constraint.statistic) ||
+        constraint.operator !== 'lte' ||
+        !parseEnterpriseDecimal(constraint.threshold).isPositive()
+      )
+        throw new InvalidInputError(
+          'constraint.responseTime',
+          '응답시간은 명시 통계와 양수 ms 상한이 필요하다.',
+        )
+    } else if (Object.hasOwn(constraint, 'statistic'))
+      throw new InvalidInputError('constraint.statistic', '응답시간 제약에만 통계를 지정한다.')
     if (constraint.kind === 'quality')
       operatingFraction(constraint.threshold, 'constraint.threshold')
     else nonnegativeOperatingDecimal(constraint.threshold, 'constraint.threshold')

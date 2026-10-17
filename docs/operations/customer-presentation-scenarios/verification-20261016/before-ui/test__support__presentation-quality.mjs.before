@@ -1,0 +1,107 @@
+import { cp, mkdir, writeFile, readFile, lstat } from 'node:fs/promises'
+import { resolve } from 'node:path'
+import { createRequire } from 'node:module'
+import { randomUUID, createHash } from 'node:crypto'
+import { spawn } from 'node:child_process'
+import { statfs } from 'node:fs/promises'
+import {
+  assertEnterpriseTestStorageBudget,
+  enterpriseTestStorageBytes,
+} from './enterprise-test-storage-budget.mjs'
+
+const root = resolve('.'),
+  require = createRequire(import.meta.url),
+  runId = randomUUID(),
+  run = resolve('.data/enterprise-test-runs', runId),
+  workspace = resolve(run, 'build-workspace')
+await assertEnterpriseTestStorageBudget(undefined, 2 * 1024 ** 3)
+const disk = await statfs(root)
+if (disk.bavail * disk.bsize < 18 * 1024 ** 3)
+  throw new Error('빌드에 필요한 저장 여유가 없습니다.')
+await mkdir(workspace, { recursive: true })
+for (const name of [
+  'src',
+  'public',
+  'test',
+  'scripts',
+  'drizzle',
+  'package.json',
+  'pnpm-lock.yaml',
+  'next.config.ts',
+  'tsconfig.json',
+  'next-env.d.ts',
+  'docs/design/tca-clustermax/evidence/benchmark-sample-observed.json',
+  'docs/design/tca-clustermax/evidence/public-probes.json',
+]) {
+  const from = resolve(root, name)
+  if (name === 'public') {
+    try {
+      await lstat(from)
+    } catch (error) {
+      if (error.code === 'ENOENT') continue
+      throw error
+    }
+  }
+  await cp(from, resolve(workspace, name), {
+    recursive: true,
+    errorOnExist: true,
+    force: false,
+    filter: async (path) =>
+      !(await lstat(path)).isSymbolicLink() && !/(?:^|[/\\])\.env(?:[./\\]|$)/i.test(path),
+  })
+}
+const hashes = []
+for (const name of ['package.json', 'pnpm-lock.yaml', 'next.config.ts', 'tsconfig.json'])
+  hashes.push({
+    path: name,
+    sha256: createHash('sha256')
+      .update(await readFile(resolve(workspace, name)))
+      .digest('hex'),
+  })
+await writeFile(
+  resolve(run, 'build-owner.json'),
+  JSON.stringify(
+    {
+      runId,
+      root,
+      workspace,
+      hashes,
+      createdAt: new Date().toISOString(),
+      environment: 'isolated-no-env-files',
+      bundler: 'webpack',
+    },
+    null,
+    2,
+  ) + '\n',
+  { flag: 'wx' },
+)
+const env = {}
+for (const [key, value] of Object.entries(process.env))
+  if (
+    value !== undefined &&
+    /^(PATH|PATHEXT|SYSTEMROOT|WINDIR|COMSPEC|TEMP|TMP|USERPROFILE|HOME|APPDATA|LOCALAPPDATA|HOMEDRIVE|HOMEPATH|NUMBER_OF_PROCESSORS)$/i.test(
+      key,
+    )
+  )
+    env[key] = value
+Object.assign(env, { NODE_ENV: 'production', NEXT_TELEMETRY_DISABLED: '1' })
+console.log('PRESENTATION_BUILD', JSON.stringify({ runId, workspace }))
+const child = spawn(
+  process.execPath,
+  ['--max-old-space-size=8192', require.resolve('next/dist/bin/next'), 'build', '--webpack'],
+  { cwd: workspace, env, windowsHide: true, stdio: 'inherit' },
+)
+const code = await new Promise((ready, reject) => {
+  child.once('error', reject)
+  child.once('exit', (code) => ready(code ?? 1))
+})
+const bytes = await enterpriseTestStorageBytes(run)
+await assertEnterpriseTestStorageBudget()
+await writeFile(
+  resolve(run, 'build-result.json'),
+  JSON.stringify({ runId, workspace, code, bytes, finishedAt: new Date().toISOString() }, null, 2) +
+    '\n',
+  { flag: 'wx' },
+)
+console.log('PRESENTATION_BUILD_RESULT', JSON.stringify({ runId, workspace, code, bytes }))
+process.exitCode = code

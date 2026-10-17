@@ -1,5 +1,6 @@
 import type { EnterpriseReviewReport } from '@/application/enterprise/dtos/enterprise-reviews'
 import type { EnterpriseReviewExportReceipt } from '@/application/enterprise/ports/enterprise-review-export'
+import { supplyChainReviewSummary } from '@/application/enterprise/mappers/supply-chain-review-summary'
 import { formatScreenAmount } from './screen-primitives'
 import styles from './review-output.module.css'
 export function FrozenServerReviewReport({
@@ -22,10 +23,14 @@ export function FrozenServerReviewReport({
       <p>
         기간 {r.period.start} ~ {r.period.end} · {r.period.timeZone} · 통화 {r.currency ?? '미확인'}
       </p>
-      <p>
-        자료 {r.scope.dataMode} · {r.syntheticDependency ? '합성 의존' : '고정 자료'} · 출력{' '}
-        {r.outputPolicy.projection}
-      </p>
+      <details open>
+        <summary>보고서 자료 근거</summary>
+        <p>
+          자료 {r.scope.dataMode} · {r.syntheticDependency ? '예시 입력 포함' : '고정 자료'} · 출력{' '}
+          {r.outputPolicy.projection}
+        </p>
+        {r.syntheticDependency && <p>실제 고객 계약·승인·지급·실현 성과를 뜻하지 않습니다.</p>}
+      </details>
       {doc?.format === 'ai-cost-dashboard/portfolio-evaluation' && (
         <dl data-testid="portfolio-report-values">
           <dt>현금</dt>
@@ -48,9 +53,19 @@ export function FrozenServerReviewReport({
           <dd>실측 미확인 · 제약 {doc.result.status}</dd>
         </dl>
       )}
+      {doc?.format === 'ai-cost-dashboard/token-supply-chain-evaluation' && (
+        <dl data-testid="supply-chain-report-values">
+          {supplyChainReviewSummary(doc).map(([label, value]) => (
+            <div key={label}>
+              <dt>{label}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
       <p>
-        고정 검토와 선택·투자 승인·지급·실행은 각각 별도 기록입니다. 합성 고정 검토로 승인을
-        생성하지 않습니다.
+        고정 검토와 선택·투자 승인·지급·실행은 각각 별도 기록입니다. 고정 검토만으로 승인을 생성하지
+        않습니다.
       </p>
       {!doc && (
         <p data-testid="restricted-report">
@@ -87,7 +102,7 @@ export function FrozenServerReviewReport({
           <dd>{receipt.storageReference}</dd>
         </dl>
       )}
-      <details>
+      <details open>
         <summary>고정 문서·연결 입력·검토 위치</summary>
         <pre>
           {JSON.stringify(

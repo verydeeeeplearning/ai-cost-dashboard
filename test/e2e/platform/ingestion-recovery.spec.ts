@@ -15,7 +15,7 @@ const RESOLUTIONS = [
 ] as const
 
 async function capture(page: Page, name: string): Promise<void> {
-  const directory = resolve('captures/phase2c-4-7')
+  const directory = resolve(process.env.PLATFORM_TEST_CAPTURE_ROOT ?? 'captures', 'phase2c-4-7')
   await mkdir(directory, { recursive: true })
   for (const [width, height] of RESOLUTIONS) {
     await page.setViewportSize({ width, height })

@@ -7,6 +7,75 @@ import {
 import { decisionWorkspaceScreenFixture } from '../../../support/decision-workspace-screen'
 
 describe('안건 검토의 고정 그래프 화면', () => {
+  it('표시 순서의 첫 비교 제한을 정확한 대안의 읽기 근거로 연결합니다', async () => {
+    const view = await decisionWorkspaceScreenFixture()
+    const first = view.table[0]!
+    const second = view.table[1]!
+    const details = vi.fn()
+    render(
+      <DecisionWorkspaceScreen
+        view={{
+          ...view,
+          table: [
+            {
+              ...first,
+              claimEligibility: { ...first.claimEligibility, directCostComparison: true },
+            },
+            {
+              ...second,
+              claimEligibility: { ...second.claimEligibility, directCostComparison: false },
+              comparability: { ...second.comparability, differences: ['CURRENCY_DIFFERENT'] },
+            },
+          ],
+        }}
+        busy={false}
+        onEvaluate={vi.fn()}
+        onDetails={details}
+      />,
+    )
+    const action = screen.getByRole('button', { name: 'API 구성 개선 비교 제한의 비용 근거 보기' })
+    expect(action.parentElement?.textContent).toContain('통화가 안건과 다릅니다.')
+    fireEvent.click(action)
+    expect(details).toHaveBeenCalledWith('G03', second.pointId)
+    const costRow = screen.getByRole('button', { name: '현행 상담 지원 비용 근거' })
+    expect(within(costRow).getByText('비용 근거 보기')).toBeTruthy()
+    fireEvent.click(costRow)
+    expect(details).toHaveBeenLastCalledWith('G03', first.pointId)
+  })
+  it('전체 비용 순위가 있으면 비교 불가 경고의 읽기 행동을 추가하지 않습니다', async () => {
+    const view = await decisionWorkspaceScreenFixture()
+    render(
+      <DecisionWorkspaceScreen
+        view={{
+          ...view,
+          summary: { ...view.summary, fullTcaRanking: [[view.table[0]!.alternativeRevisionId]] },
+        }}
+        busy={false}
+        onEvaluate={vi.fn()}
+        onDetails={vi.fn()}
+      />,
+    )
+    expect(screen.queryByRole('button', { name: /비교 제한의 비용 근거 보기/ })).toBeNull()
+  })
+  it('비용·품질 비교 뒤에 공개 자료와 모델 설정을 접힌 상세로 둡니다', async () => {
+    const view = await decisionWorkspaceScreenFixture()
+    const { container } = render(
+      <DecisionWorkspaceScreen
+        view={view}
+        busy={false}
+        onEvaluate={vi.fn()}
+        onDetails={vi.fn()}
+        modelCosts={<p>공개 설정 근거</p>}
+      />,
+    )
+    const disclosure = screen.getByText('공개 자료·임금·GPU·전력 설정').closest('details')!
+    expect(disclosure).not.toBeNull()
+    expect(disclosure.hasAttribute('open')).toBe(false)
+    const comparison = container.querySelector('#decision-comparison')!
+    expect(
+      comparison.compareDocumentPosition(disclosure) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy()
+  })
   it('모델 부분 비용을 전체 비용 경계가 확인된 것으로 표시하지 않습니다', async () => {
     const view = await decisionWorkspaceScreenFixture()
     const point = {
@@ -106,6 +175,11 @@ describe('안건 검토의 고정 그래프 화면', () => {
     expect(within(panel).getByText('품질 수치 미확인')).toBeTruthy()
     fireEvent.click(within(panel).getByRole('button', { name: '현행 상담 지원 품질 근거' }))
     expect(details).toHaveBeenCalledWith('G04', point.pointId)
+    expect(
+      within(within(panel).getByRole('button', { name: '현행 상담 지원 품질 근거' })).getByText(
+        '품질 근거 보기',
+      ),
+    ).toBeTruthy()
     fireEvent.click(within(panel).getByRole('button', { name: '표로 보기' }))
     expect(within(panel).getByRole('table', { name: '대안별 공동 품질·SLO 통과율' })).toBeTruthy()
     expect(within(panel).getByText('93%')).toBeTruthy()

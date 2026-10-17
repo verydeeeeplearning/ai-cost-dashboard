@@ -1,9 +1,11 @@
+import type { DecisionAnalysisRolePhaseBinding } from './decision-labor-phase'
 import type { EnterpriseScope } from './context'
 import type { DecisionDemandModel } from './decision-sensitivity-economics'
 import type { DecisionEstimationPolicy } from './decision-estimation-policy'
 import type { DecisionAnalysisLaborSelection } from './decision-analysis-labor'
 
 export const DECISION_ANALYSIS_MODEL_POLICY = 'decision-analysis-model/1' as const
+export const DECISION_ANALYSIS_ROLE_LABOR_MODEL_POLICY = 'decision-analysis-model/3' as const
 export const DECISION_ANALYSIS_LABOR_MODEL_POLICY = 'decision-analysis-model/2' as const
 export interface DecisionAnalysisModelBinding {
   readonly alternativeRevisionId: string
@@ -23,6 +25,7 @@ export interface FixDecisionAnalysisModelInput {
   readonly demandDomain: { readonly min: string; readonly max: string }
   readonly demandMultiplier: string
   readonly laborSelections?: readonly DecisionAnalysisLaborSelection[]
+  readonly rolePhaseBindings?: readonly DecisionAnalysisRolePhaseBinding[]
 }
 export interface DecisionAnalysisPublicSource {
   readonly revisionId: string
@@ -41,14 +44,20 @@ export interface DecisionAnalysisPublicSource {
 }
 export interface DecisionAnalysisModel extends EnterpriseScope {
   readonly format: 'ai-cost-dashboard/decision-analysis-model'
-  readonly version: 1 | 2
+  readonly version: 1 | 2 | 3
   readonly id: string
   readonly createdAt: string
   readonly createdBy: string
   readonly selection: FixDecisionAnalysisModelInput
   readonly evaluationFingerprint: string
   readonly sourcePins: readonly {
-    readonly kind: 'operating' | 'alternative' | 'public_price' | 'public_fx' | 'public_labor'
+    readonly kind:
+      | 'operating'
+      | 'alternative'
+      | 'public_price'
+      | 'public_fx'
+      | 'public_labor'
+      | 'role_phase_binding'
     readonly id: string
     readonly hash: string
   }[]
@@ -70,7 +79,9 @@ export interface DecisionAnalysisModel extends EnterpriseScope {
   readonly publicSnapshotHash: string
   readonly publicSources: readonly DecisionAnalysisPublicSource[]
   readonly modelPolicy:
-    typeof DECISION_ANALYSIS_MODEL_POLICY | typeof DECISION_ANALYSIS_LABOR_MODEL_POLICY
+    | typeof DECISION_ANALYSIS_MODEL_POLICY
+    | typeof DECISION_ANALYSIS_LABOR_MODEL_POLICY
+    | typeof DECISION_ANALYSIS_ROLE_LABOR_MODEL_POLICY
   readonly model: DecisionDemandModel
   readonly policy: DecisionEstimationPolicy
   readonly sourceManifestHash: string

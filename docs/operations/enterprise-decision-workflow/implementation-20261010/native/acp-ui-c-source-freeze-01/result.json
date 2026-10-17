@@ -1,0 +1,17 @@
+{
+  "status": "담당 소스 동결",
+  "tests": {
+    "command": "acp-ui-c-header-green-01",
+    "files": 7,
+    "passed": 39
+  },
+  "format": "acp-ui-c-header-format-01",
+  "scopeIdentityCheck": "D01/D03/D04 실제 scope+identityKey 전달 확인",
+  "redNote": "red01은 CSS import 실패로 assertion RED가 아닙니다. green01/02의 중복 링크 반례를 고친 뒤 green04 35건 통과, 최종 헤더 결합39건 통과했습니다.",
+  "notVerified": [
+    "전체 타입·빌드",
+    "브라우저 실제 배치",
+    "SQL·E2E"
+  ],
+  "productApiDbEngineChanges": false
+}

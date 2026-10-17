@@ -1,0 +1,3489 @@
+{
+  "objective": "계획 기반으로 complete하게 구현하자",
+  "sourceRoot": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration",
+  "head": "ca176a641ec14bd0edee45ea78e32f881e7f7d38",
+  "branch": "codex/windows-enterprise-integration",
+  "includesUncommitted": true,
+  "reviewFilesChecked": 333,
+  "changesSinceDiagnosis": [],
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "a1f9e73bc7806cdfe2428927e51eaa59684cc31f37140d27a956f38607cbb391",
+      "bytes": 12297,
+      "copy": "a1f9e73bc7806cdfe2428927e51eaa59684cc31f37140d27a956f38607cbb391.bin"
+    },
+    {
+      "path": "HANDOFF.md",
+      "sha256": "0bf6922add37568e9b5f1bac02efc465ca952f912c79d75cb43010d952c1c06f",
+      "bytes": 21089,
+      "copy": "0bf6922add37568e9b5f1bac02efc465ca952f912c79d75cb43010d952c1c06f.bin"
+    },
+    {
+      "path": "docs/plans/PLAN_uiux-diagnostic-improvements.md",
+      "sha256": "0748f2658dbc90983bfcea0caf52858cab29997477d07b9a7d2b9b89d764981a",
+      "bytes": 9053,
+      "copy": "0748f2658dbc90983bfcea0caf52858cab29997477d07b9a7d2b9b89d764981a.bin"
+    },
+    {
+      "path": "docs/plans/token-supply-chain-optimization/11-known-limitations.md",
+      "sha256": "29a4f7e6e0e73af960593fa7625415999caf132d61d5b9b8b8a2735bfe84d0ff",
+      "bytes": 8335,
+      "copy": "29a4f7e6e0e73af960593fa7625415999caf132d61d5b9b8b8a2735bfe84d0ff.bin"
+    },
+    {
+      "path": "docs/plans/uiux-diagnostic-improvements/02-screen-and-interaction-spec.md",
+      "sha256": "9f3694f584bc39624bea03f6608c9ebd00191e68d9e66d04622e79c619ed15a6",
+      "bytes": 17211,
+      "copy": "9f3694f584bc39624bea03f6608c9ebd00191e68d9e66d04622e79c619ed15a6.bin"
+    },
+    {
+      "path": "docs/plans/uiux-diagnostic-improvements/task-ledger.json",
+      "sha256": "89d83d0c433d47d8bd4cafcf9ce70245408b76314560a2367343d73a6893e748",
+      "bytes": 50495,
+      "copy": "89d83d0c433d47d8bd4cafcf9ce70245408b76314560a2367343d73a6893e748.bin"
+    },
+    {
+      "path": "next-env.d.ts",
+      "sha256": "fb51337aa1a56bc98b7080983953bfe1179c819f170f1324532c3b1844556f11",
+      "bytes": 467,
+      "copy": "fb51337aa1a56bc98b7080983953bfe1179c819f170f1324532c3b1844556f11.bin"
+    },
+    {
+      "path": "next.config.ts",
+      "sha256": "16a229fa79c98fa10baa48d4ee3f2d8c5ea0c0d05afacfcbfa22e6026b33f66f",
+      "bytes": 1187,
+      "copy": "16a229fa79c98fa10baa48d4ee3f2d8c5ea0c0d05afacfcbfa22e6026b33f66f.bin"
+    },
+    {
+      "path": "package.json",
+      "sha256": "413362987550ef652174488794367d8a6295e153522a937015fd94b2cca58de7",
+      "bytes": 7401,
+      "copy": "413362987550ef652174488794367d8a6295e153522a937015fd94b2cca58de7.bin"
+    },
+    {
+      "path": "pnpm-lock.yaml",
+      "sha256": "e5f0598580dbc10adcdc65a4ddf68ba41649a90705f3c039d42af478a63e6c0f",
+      "bytes": 245335,
+      "copy": "e5f0598580dbc10adcdc65a4ddf68ba41649a90705f3c039d42af478a63e6c0f.bin"
+    },
+    {
+      "path": "src/app/enterprise/[organizationId]/analysis/page.tsx",
+      "sha256": "5183b5d31c4f067e2898063db25d67a00018cdff3a8dc8b4b6905ab3fe078365",
+      "bytes": 1012,
+      "copy": "5183b5d31c4f067e2898063db25d67a00018cdff3a8dc8b4b6905ab3fe078365.bin"
+    },
+    {
+      "path": "src/app/enterprise/[organizationId]/commercial-contracts/[contractId]/page.tsx",
+      "sha256": "75106bc9a6b3fa045d0ee89f6a98f71dc90eedfb27e26eb9264684a44a838118",
+      "bytes": 643,
+      "copy": "75106bc9a6b3fa045d0ee89f6a98f71dc90eedfb27e26eb9264684a44a838118.bin"
+    },
+    {
+      "path": "src/app/enterprise/[organizationId]/commercial-plans/[planRevisionId]/page.tsx",
+      "sha256": "4b189f118139285d32ce90235d96f8fa18271c6c826bda8388d29c4886788702",
+      "bytes": 2854,
+      "copy": "4b189f118139285d32ce90235d96f8fa18271c6c826bda8388d29c4886788702.bin"
+    },
+    {
+      "path": "src/app/enterprise/[organizationId]/decision-cases/[caseId]/economics/page.tsx",
+      "sha256": "a78fabfd71c76302e9f6530e9c325ddd855046a1b7b33dd3f09a26d09ea8392e",
+      "bytes": 1409,
+      "copy": "a78fabfd71c76302e9f6530e9c325ddd855046a1b7b33dd3f09a26d09ea8392e.bin"
+    },
+    {
+      "path": "src/app/enterprise/[organizationId]/decision-cases/[caseId]/follow-up/page.tsx",
+      "sha256": "e6b955c934806ddd510a490d6505a59dabfa51d3dcbb3a8e91ca2281126f21f4",
+      "bytes": 4151,
+      "copy": "e6b955c934806ddd510a490d6505a59dabfa51d3dcbb3a8e91ca2281126f21f4.bin"
+    },
+    {
+      "path": "src/app/enterprise/[organizationId]/decision-cases/[caseId]/page.tsx",
+      "sha256": "77b807930127d995a4876961bfc8eebe08bd04d50f639cee9d5cbec6ca0fd14b",
+      "bytes": 1360,
+      "copy": "77b807930127d995a4876961bfc8eebe08bd04d50f639cee9d5cbec6ca0fd14b.bin"
+    },
+    {
+      "path": "src/app/enterprise/[organizationId]/decision-cases/[caseId]/review/page.tsx",
+      "sha256": "1032e5533b31b72e5f30a2c6c641fc473bd7773ef36f695018191f1a34a0e054",
+      "bytes": 3826,
+      "copy": "1032e5533b31b72e5f30a2c6c641fc473bd7773ef36f695018191f1a34a0e054.bin"
+    },
+    {
+      "path": "src/app/enterprise/[organizationId]/decision-cases/[caseId]/workspace/page.tsx",
+      "sha256": "d3435f70750a4c4e88e9a6088985eda7279899f57ab51d779b04c2217d69561f",
+      "bytes": 4379,
+      "copy": "d3435f70750a4c4e88e9a6088985eda7279899f57ab51d779b04c2217d69561f.bin"
+    },
+    {
+      "path": "src/app/enterprise/[organizationId]/decision-home/page.tsx",
+      "sha256": "f57099f3a3f39f811d2baa56a803c21e5201d8945af7e9f27a44af514e7d0676",
+      "bytes": 2075,
+      "copy": "f57099f3a3f39f811d2baa56a803c21e5201d8945af7e9f27a44af514e7d0676.bin"
+    },
+    {
+      "path": "src/app/enterprise/[organizationId]/layout.tsx",
+      "sha256": "1ccee86834c4696cf05359fe84074d9ea701064e476d26431e7b0069477eaaf8",
+      "bytes": 461,
+      "copy": "1ccee86834c4696cf05359fe84074d9ea701064e476d26431e7b0069477eaaf8.bin"
+    },
+    {
+      "path": "src/app/enterprise/[organizationId]/page.tsx",
+      "sha256": "4ef1840edaf6527c698a8c929853b59be916e3a4843d3c43047d0a91f0927f03",
+      "bytes": 1206,
+      "copy": "4ef1840edaf6527c698a8c929853b59be916e3a4843d3c43047d0a91f0927f03.bin"
+    },
+    {
+      "path": "src/app/enterprise/[organizationId]/portfolios/[portfolioId]/decision/page.tsx",
+      "sha256": "1ef3769a40fda62d452a6c1e1aa89da1988091e5daa2cec723503f6ad0112476",
+      "bytes": 2855,
+      "copy": "1ef3769a40fda62d452a6c1e1aa89da1988091e5daa2cec723503f6ad0112476.bin"
+    },
+    {
+      "path": "src/app/enterprise/[organizationId]/portfolios/[portfolioId]/page.tsx",
+      "sha256": "324b527f0d3e247863598ce4e4a81e6687bb3ab874d2fa3550fe00408cd198cc",
+      "bytes": 1377,
+      "copy": "324b527f0d3e247863598ce4e4a81e6687bb3ab874d2fa3550fe00408cd198cc.bin"
+    },
+    {
+      "path": "src/app/enterprise/[organizationId]/portfolios/[portfolioId]/portfolio-client.tsx",
+      "sha256": "3a439c7c7a4040478d76d640d630f4c3c6b8d4a5542e626bac4a18fcb3c571c0",
+      "bytes": 3121,
+      "copy": "3a439c7c7a4040478d76d640d630f4c3c6b8d4a5542e626bac4a18fcb3c571c0.bin"
+    },
+    {
+      "path": "src/app/enterprise/[organizationId]/portfolios/[portfolioId]/review/page.tsx",
+      "sha256": "1f600a3620551c502beef4e41bfee86c2b4c1185b8b673c138fa328bb968f217",
+      "bytes": 839,
+      "copy": "1f600a3620551c502beef4e41bfee86c2b4c1185b8b673c138fa328bb968f217.bin"
+    },
+    {
+      "path": "src/app/enterprise/[organizationId]/resources/[resourceId]/page.tsx",
+      "sha256": "10c81b3c7a00e0b10ac646fec65edf4b5d922a8f97bd0d06386a70265577db87",
+      "bytes": 644,
+      "copy": "10c81b3c7a00e0b10ac646fec65edf4b5d922a8f97bd0d06386a70265577db87.bin"
+    },
+    {
+      "path": "src/app/enterprise/[organizationId]/services/[serviceId]/actuals/page.tsx",
+      "sha256": "ade22c4b58bf34f88ff219c4ea05961c07115edfc9a41634f017b05efee4779b",
+      "bytes": 633,
+      "copy": "ade22c4b58bf34f88ff219c4ea05961c07115edfc9a41634f017b05efee4779b.bin"
+    },
+    {
+      "path": "src/app/enterprise/[organizationId]/services/[serviceId]/commercial/page.tsx",
+      "sha256": "9453279e1289f1e2a01a19fc381f26323c08ec6dff9c8f36384fb655a05815fc",
+      "bytes": 639,
+      "copy": "9453279e1289f1e2a01a19fc381f26323c08ec6dff9c8f36384fb655a05815fc.bin"
+    },
+    {
+      "path": "src/app/enterprise/[organizationId]/services/[serviceId]/operations/page.tsx",
+      "sha256": "9afafad5cd9257f77d0e74ae08b00434c4269a2ea190a0dba9439b7f299afc69",
+      "bytes": 642,
+      "copy": "9afafad5cd9257f77d0e74ae08b00434c4269a2ea190a0dba9439b7f299afc69.bin"
+    },
+    {
+      "path": "src/app/enterprise/[organizationId]/services/[serviceId]/page.tsx",
+      "sha256": "42bd83c96725004e88392469e2ab7239661093e07c718166628080ebd74832b9",
+      "bytes": 633,
+      "copy": "42bd83c96725004e88392469e2ab7239661093e07c718166628080ebd74832b9.bin"
+    },
+    {
+      "path": "src/app/enterprise/decision-commercial-client.tsx",
+      "sha256": "b0ecdcf22e4a849dfd3c988e0637f872154b09a4861a0d887803435109df29a7",
+      "bytes": 9655,
+      "copy": "b0ecdcf22e4a849dfd3c988e0637f872154b09a4861a0d887803435109df29a7.bin"
+    },
+    {
+      "path": "src/app/enterprise/decision-commercial-page-client.tsx",
+      "sha256": "1ed9b00d60086f7fa9cd69acbc18a29f75cec2d6c024f9f6b0fe41a2c2cc6395",
+      "bytes": 2413,
+      "copy": "1ed9b00d60086f7fa9cd69acbc18a29f75cec2d6c024f9f6b0fe41a2c2cc6395.bin"
+    },
+    {
+      "path": "src/app/enterprise/decision-csv-download.tsx",
+      "sha256": "2e6478a6e8f63de1f1b2984a524beed4320c81231d784f80fcdc4c18107184ca",
+      "bytes": 2155,
+      "copy": "2e6478a6e8f63de1f1b2984a524beed4320c81231d784f80fcdc4c18107184ca.bin"
+    },
+    {
+      "path": "src/app/enterprise/decision-followup-client.tsx",
+      "sha256": "64c0885b77531544119570acac90501268c06e970c82b960f6bb7f794491f274",
+      "bytes": 12821,
+      "copy": "64c0885b77531544119570acac90501268c06e970c82b960f6bb7f794491f274.bin"
+    },
+    {
+      "path": "src/app/enterprise/decision-followup-page-client.tsx",
+      "sha256": "b24499a30c9f5ab86816b22c600af57ad4796a222040152b71bb16424d4a44c5",
+      "bytes": 2528,
+      "copy": "b24499a30c9f5ab86816b22c600af57ad4796a222040152b71bb16424d4a44c5.bin"
+    },
+    {
+      "path": "src/app/enterprise/decision-header-tools.tsx",
+      "sha256": "088cda2e0524225d6d6c8f75a5057fa48683985179ae656bc05fb13d667a6853",
+      "bytes": 3271,
+      "copy": "088cda2e0524225d6d6c8f75a5057fa48683985179ae656bc05fb13d667a6853.bin"
+    },
+    {
+      "path": "src/app/enterprise/decision-home-client.tsx",
+      "sha256": "f210ed148bc5bd6aa32572047ab43f3f7bf9d1207220131d2bbde3d939f956e7",
+      "bytes": 14420,
+      "copy": "f210ed148bc5bd6aa32572047ab43f3f7bf9d1207220131d2bbde3d939f956e7.bin"
+    },
+    {
+      "path": "src/app/enterprise/decision-home-page-client.tsx",
+      "sha256": "64349bbd073f6572d17ab59e5da91b557cb7bc519dcb0727ba561243bbd0004a",
+      "bytes": 1632,
+      "copy": "64349bbd073f6572d17ab59e5da91b557cb7bc519dcb0727ba561243bbd0004a.bin"
+    },
+    {
+      "path": "src/app/enterprise/decision-investment-commands.tsx",
+      "sha256": "7684e39d44459ef4bd14ff800cfc66527543b84d03b1169f339a2283a68c79a2",
+      "bytes": 27689,
+      "copy": "7684e39d44459ef4bd14ff800cfc66527543b84d03b1169f339a2283a68c79a2.bin"
+    },
+    {
+      "path": "src/app/enterprise/decision-macro-investment.tsx",
+      "sha256": "1f84af9b9a388311d77d6054611c185a74fa41c144b6314c2ca38a3e15d872ae",
+      "bytes": 12330,
+      "copy": "1f84af9b9a388311d77d6054611c185a74fa41c144b6314c2ca38a3e15d872ae.bin"
+    },
+    {
+      "path": "src/app/enterprise/decision-portfolio-client.tsx",
+      "sha256": "5594add9bd8a58f764773fd96664599be66058cd0f4547935bec1e27eac84657",
+      "bytes": 7628,
+      "copy": "5594add9bd8a58f764773fd96664599be66058cd0f4547935bec1e27eac84657.bin"
+    },
+    {
+      "path": "src/app/enterprise/decision-portfolio-page-client.tsx",
+      "sha256": "dfdb8eefa6d42270ae3797b3057bac23d146bd07c55f530b76f541cfbd8890d0",
+      "bytes": 2841,
+      "copy": "dfdb8eefa6d42270ae3797b3057bac23d146bd07c55f530b76f541cfbd8890d0.bin"
+    },
+    {
+      "path": "src/app/enterprise/decision-review-client.tsx",
+      "sha256": "55520057456495a3a4da818ec6cf7d4a9043fd182915fae84cc0b19e9c6b6bfa",
+      "bytes": 11498,
+      "copy": "55520057456495a3a4da818ec6cf7d4a9043fd182915fae84cc0b19e9c6b6bfa.bin"
+    },
+    {
+      "path": "src/app/enterprise/decision-review-page-client.tsx",
+      "sha256": "f82b71b45ee795aef66f44c89032d2f80d6593dad73e91c477209ef15565ec6a",
+      "bytes": 2937,
+      "copy": "f82b71b45ee795aef66f44c89032d2f80d6593dad73e91c477209ef15565ec6a.bin"
+    },
+    {
+      "path": "src/app/enterprise/decision-sensitivity-axis-controls.tsx",
+      "sha256": "8caa1a0bde7c71f5b45091138d82217129e2fb0c24f762ecb37846e99f024755",
+      "bytes": 8015,
+      "copy": "8caa1a0bde7c71f5b45091138d82217129e2fb0c24f762ecb37846e99f024755.bin"
+    },
+    {
+      "path": "src/app/enterprise/decision-supply-chain-comparison.tsx",
+      "sha256": "c070c20d5bbd9fc97811e9d38d127dc686f8a790d06358329a59e788275f0487",
+      "bytes": 27151,
+      "copy": "c070c20d5bbd9fc97811e9d38d127dc686f8a790d06358329a59e788275f0487.bin"
+    },
+    {
+      "path": "src/app/enterprise/decision-supply-chain-workspace.tsx",
+      "sha256": "76dd98fc12e1f292bd222da70c6e38e20ea41af6f8d31d342ebb68449dd6a95b",
+      "bytes": 19886,
+      "copy": "76dd98fc12e1f292bd222da70c6e38e20ea41af6f8d31d342ebb68449dd6a95b.bin"
+    },
+    {
+      "path": "src/app/enterprise/decision-synthetic-sync.tsx",
+      "sha256": "33f1bf58793cda20793c6d40355d3c1ccaf6bb4b0725643e2287fe49b2b781cd",
+      "bytes": 2806,
+      "copy": "33f1bf58793cda20793c6d40355d3c1ccaf6bb4b0725643e2287fe49b2b781cd.bin"
+    },
+    {
+      "path": "src/app/enterprise/decision-workspace-analysis.tsx",
+      "sha256": "5120740664eb40d9837a6d5cb8d4fccfda0fcf0b2d2accb4e23bd40e989e71d8",
+      "bytes": 15322,
+      "copy": "5120740664eb40d9837a6d5cb8d4fccfda0fcf0b2d2accb4e23bd40e989e71d8.bin"
+    },
+    {
+      "path": "src/app/enterprise/decision-workspace-client.tsx",
+      "sha256": "9d23a250f5e6a511594f85c911823f6157f7884b6eed2082dd7f2c9c27c794c5",
+      "bytes": 17076,
+      "copy": "9d23a250f5e6a511594f85c911823f6157f7884b6eed2082dd7f2c9c27c794c5.bin"
+    },
+    {
+      "path": "src/app/enterprise/decision-workspace-electricity.tsx",
+      "sha256": "82b6adc1cb1a5d2ea905aa2cd08993f95e040df34788614a5abfa4b460b67c05",
+      "bytes": 7303,
+      "copy": "82b6adc1cb1a5d2ea905aa2cd08993f95e040df34788614a5abfa4b460b67c05.bin"
+    },
+    {
+      "path": "src/app/enterprise/decision-workspace-gpu.tsx",
+      "sha256": "abc3007c8b078faaac811f56668173f3a33f1cebc0c2a91f0758b8bf4bfdf4de",
+      "bytes": 12027,
+      "copy": "abc3007c8b078faaac811f56668173f3a33f1cebc0c2a91f0758b8bf4bfdf4de.bin"
+    },
+    {
+      "path": "src/app/enterprise/decision-workspace-labor.tsx",
+      "sha256": "3c3c4cedcfe283bac7a9e83d6e4b2395c2065182901c6fd1a3a34e15e9c17783",
+      "bytes": 18460,
+      "copy": "3c3c4cedcfe283bac7a9e83d6e4b2395c2065182901c6fd1a3a34e15e9c17783.bin"
+    },
+    {
+      "path": "src/app/enterprise/decision-workspace-model-costs.tsx",
+      "sha256": "a17964525947b4facbee0cce1878509ea859bb8ed0bbbc43801b302e65e246b4",
+      "bytes": 10685,
+      "copy": "a17964525947b4facbee0cce1878509ea859bb8ed0bbbc43801b302e65e246b4.bin"
+    },
+    {
+      "path": "src/app/enterprise/decision-workspace-page-client.tsx",
+      "sha256": "a753d2a1a7772b4ef0ad9f3c5160510b16b7d243ea03b957bfa787d5ce8cf2cf",
+      "bytes": 3071,
+      "copy": "a753d2a1a7772b4ef0ad9f3c5160510b16b7d243ea03b957bfa787d5ce8cf2cf.bin"
+    },
+    {
+      "path": "src/app/enterprise/decision-workspace-record.tsx",
+      "sha256": "5ad9acecd4badedbfdc4949be35cc922bb77418e49df68ec6a2475cea527116b",
+      "bytes": 17926,
+      "copy": "5ad9acecd4badedbfdc4949be35cc922bb77418e49df68ec6a2475cea527116b.bin"
+    },
+    {
+      "path": "src/app/enterprise/decision-workspace-review-requests.tsx",
+      "sha256": "184836175bb0a7f7477f834fbd98845bd86e0f1096f88a4f7b244775bcccd6d9",
+      "bytes": 20398,
+      "copy": "184836175bb0a7f7477f834fbd98845bd86e0f1096f88a4f7b244775bcccd6d9.bin"
+    },
+    {
+      "path": "src/app/enterprise/demo-saved-review-client.tsx",
+      "sha256": "35c9cd78b3207bd0adad58b102c39af3f064839039b8e1382305628be5bc59ab",
+      "bytes": 4860,
+      "copy": "35c9cd78b3207bd0adad58b102c39af3f064839039b8e1382305628be5bc59ab.bin"
+    },
+    {
+      "path": "src/app/enterprise/demo-screen-clients.tsx",
+      "sha256": "3d8f86f35f4da7aab0bd3d01e692b073f3d22e06a0a2d70b96e703518773f3de",
+      "bytes": 8166,
+      "copy": "3d8f86f35f4da7aab0bd3d01e692b073f3d22e06a0a2d70b96e703518773f3de.bin"
+    },
+    {
+      "path": "src/app/enterprise/demo-state.tsx",
+      "sha256": "ad97123875fd36dcd99ac9e6f38c6b54eba564bdb9463125c8de92dac797f095",
+      "bytes": 11131,
+      "copy": "ad97123875fd36dcd99ac9e6f38c6b54eba564bdb9463125c8de92dac797f095.bin"
+    },
+    {
+      "path": "src/app/enterprise/demo-storage-feedback.tsx",
+      "sha256": "e2c03e2a7db79dd3c60a3bf49e4a440f2bd1a1641720508f1eb0167db65c3278",
+      "bytes": 1344,
+      "copy": "e2c03e2a7db79dd3c60a3bf49e4a440f2bd1a1641720508f1eb0167db65c3278.bin"
+    },
+    {
+      "path": "src/app/enterprise/demo-tc-detail-client.tsx",
+      "sha256": "c981d1af248d8bd8790e0a593731114e11c854e3ccd74c9c61f1807ff02931ba",
+      "bytes": 1635,
+      "copy": "c981d1af248d8bd8790e0a593731114e11c854e3ccd74c9c61f1807ff02931ba.bin"
+    },
+    {
+      "path": "src/app/enterprise/demo-workspace-state.tsx",
+      "sha256": "3a0b5473c0c482e22809c2fb415d9d30aa1ca915a69a299d8d1ebf18f36d11a5",
+      "bytes": 3059,
+      "copy": "3a0b5473c0c482e22809c2fb415d9d30aa1ca915a69a299d8d1ebf18f36d11a5.bin"
+    },
+    {
+      "path": "src/app/enterprise/public-analysis-client.tsx",
+      "sha256": "68bb9eb043c013bffc0eb91f761d99a7bc3c919890d77eb84a5c9b52bc514bee",
+      "bytes": 13880,
+      "copy": "68bb9eb043c013bffc0eb91f761d99a7bc3c919890d77eb84a5c9b52bc514bee.bin"
+    },
+    {
+      "path": "src/app/enterprise/public-analysis-services.ts",
+      "sha256": "dec0ac846d6f301339a69b729d651be5d4ad953e1cee4a5016d257643c6feb50",
+      "bytes": 7456,
+      "copy": "dec0ac846d6f301339a69b729d651be5d4ad953e1cee4a5016d257643c6feb50.bin"
+    },
+    {
+      "path": "src/app/enterprise/public-evidence-transfer.tsx",
+      "sha256": "c28525c3923db6910f677a401d1f1c5b9b13c555d6c7f484ae93eca06d0c1e69",
+      "bytes": 15126,
+      "copy": "c28525c3923db6910f677a401d1f1c5b9b13c555d6c7f484ae93eca06d0c1e69.bin"
+    },
+    {
+      "path": "src/app/enterprise/server-demo-client.tsx",
+      "sha256": "91a6ed1efb397da14d8f8e7f97d39ac5bf99330c27777d0ae542db63281341b2",
+      "bytes": 23306,
+      "copy": "91a6ed1efb397da14d8f8e7f97d39ac5bf99330c27777d0ae542db63281341b2.bin"
+    },
+    {
+      "path": "src/app/enterprise/server-workspace-client.tsx",
+      "sha256": "83850e5d1f5c444683dedfe8670debacc9d9f69a4f63b0cbaf86a524ac3371da",
+      "bytes": 7885,
+      "copy": "83850e5d1f5c444683dedfe8670debacc9d9f69a4f63b0cbaf86a524ac3371da.bin"
+    },
+    {
+      "path": "src/app/enterprise/server/billing-counterfactual-selection.ts",
+      "sha256": "4c839a96ac9a45881b3b3886f860eecffe2ebcd7d096fe2402961c760c0b02ae",
+      "bytes": 2864,
+      "copy": "4c839a96ac9a45881b3b3886f860eecffe2ebcd7d096fe2402961c760c0b02ae.bin"
+    },
+    {
+      "path": "src/app/enterprise/server/billing-native-ledger.ts",
+      "sha256": "bbb859422c2116c30601cf4078937d4b2283d4c05fb7401725c7ea85b29c95d5",
+      "bytes": 3336,
+      "copy": "bbb859422c2116c30601cf4078937d4b2283d4c05fb7401725c7ea85b29c95d5.bin"
+    },
+    {
+      "path": "src/app/enterprise/server/billing-observation-links.ts",
+      "sha256": "ff2941f02e0f6a3d41c112f69c06d44ba7fb088d752694122dcf2973f08de331",
+      "bytes": 2626,
+      "copy": "ff2941f02e0f6a3d41c112f69c06d44ba7fb088d752694122dcf2973f08de331.bin"
+    },
+    {
+      "path": "src/app/enterprise/server/customer-review-preparation-client.tsx",
+      "sha256": "80bbacea2f8f806813af428e2c756887d99ee90959ee6293c26904c1e439e2c8",
+      "bytes": 8304,
+      "copy": "80bbacea2f8f806813af428e2c756887d99ee90959ee6293c26904c1e439e2c8.bin"
+    },
+    {
+      "path": "src/app/enterprise/server/customer-review-public-reference-draft.ts",
+      "sha256": "5845a2f5cc8184118b5cf8eee1f72288215243776f1c386a6407fbcbcce7ee12",
+      "bytes": 954,
+      "copy": "5845a2f5cc8184118b5cf8eee1f72288215243776f1c386a6407fbcbcce7ee12.bin"
+    },
+    {
+      "path": "src/app/enterprise/server/server-baseline-mapping-editor.tsx",
+      "sha256": "515e3ad575e15586cfd42aeed3b073aa85f408318b949a096c580d9fa170f423",
+      "bytes": 9601,
+      "copy": "515e3ad575e15586cfd42aeed3b073aa85f408318b949a096c580d9fa170f423.bin"
+    },
+    {
+      "path": "src/app/enterprise/server/server-billing-native-ledger-panel.tsx",
+      "sha256": "de39b70991d07968adc95152b2e2278ff84afcd84b8ece0e39534f74693439aa",
+      "bytes": 14451,
+      "copy": "de39b70991d07968adc95152b2e2278ff84afcd84b8ece0e39534f74693439aa.bin"
+    },
+    {
+      "path": "src/app/enterprise/server/server-billing-observation-panel.tsx",
+      "sha256": "a0264f5ab06faea34c1a0f459d2f15ae8a4ef860c636c804cc1ed5063533cea9",
+      "bytes": 10383,
+      "copy": "a0264f5ab06faea34c1a0f459d2f15ae8a4ef860c636c804cc1ed5063533cea9.bin"
+    },
+    {
+      "path": "src/app/enterprise/server/server-billing-scope-panel.tsx",
+      "sha256": "fcf31ba415a2a119e7998c4edcec29554a5543f7234ec9016f988794b76792d5",
+      "bytes": 28443,
+      "copy": "fcf31ba415a2a119e7998c4edcec29554a5543f7234ec9016f988794b76792d5.bin"
+    },
+    {
+      "path": "src/app/enterprise/server/server-contract-transition-panel.tsx",
+      "sha256": "7425e12800a896c309c3c6a26c3017e30e58844b4459f5bd68bf7fe56d34f832",
+      "bytes": 11647,
+      "copy": "7425e12800a896c309c3c6a26c3017e30e58844b4459f5bd68bf7fe56d34f832.bin"
+    },
+    {
+      "path": "src/app/enterprise/server/server-customer-review-initial-panel.tsx",
+      "sha256": "1c94dde895be014cfcd9d60d9a65a14f02af988286cd7359b90370e83fd744d1",
+      "bytes": 9941,
+      "copy": "1c94dde895be014cfcd9d60d9a65a14f02af988286cd7359b90370e83fd744d1.bin"
+    },
+    {
+      "path": "src/app/enterprise/server/server-customer-review-materials-panel.tsx",
+      "sha256": "2299ea2be8ef6e47c4d36beb96b884ec1ab1d9e8be88da71f5e462105a40ea44",
+      "bytes": 26851,
+      "copy": "2299ea2be8ef6e47c4d36beb96b884ec1ab1d9e8be88da71f5e462105a40ea44.bin"
+    },
+    {
+      "path": "src/app/enterprise/server/server-decision-panel.tsx",
+      "sha256": "7693ef904b1443aeca0c2f24cf6edd07ef02358643c1e474cac7df771c0dd075",
+      "bytes": 16471,
+      "copy": "7693ef904b1443aeca0c2f24cf6edd07ef02358643c1e474cac7df771c0dd075.bin"
+    },
+    {
+      "path": "src/app/enterprise/server/server-economic-evaluation-result.tsx",
+      "sha256": "7388eec7fb38252e9bc90309013410dc7d0a20624b7bf9153de9cf6e9181c5d5",
+      "bytes": 3373,
+      "copy": "7388eec7fb38252e9bc90309013410dc7d0a20624b7bf9153de9cf6e9181c5d5.bin"
+    },
+    {
+      "path": "src/app/enterprise/server/server-investment-panel.tsx",
+      "sha256": "479789df9e345803be276a3dae234b396888e34c118df3ca3178d3810de8b921",
+      "bytes": 13487,
+      "copy": "479789df9e345803be276a3dae234b396888e34c118df3ca3178d3810de8b921.bin"
+    },
+    {
+      "path": "src/app/enterprise/server/server-investment-workflows-panel.tsx",
+      "sha256": "51b8e5945aa5d0a51fe0eaced9f3efcd6ef4de7ab5b3b97e6204150f7c5c40be",
+      "bytes": 39936,
+      "copy": "51b8e5945aa5d0a51fe0eaced9f3efcd6ef4de7ab5b3b97e6204150f7c5c40be.bin"
+    },
+    {
+      "path": "src/app/enterprise/server/server-ledger-tca-panel.tsx",
+      "sha256": "47350709f67e57b2301deb406e50d7621a923f05aa65ccc6db939ac792037210",
+      "bytes": 13833,
+      "copy": "47350709f67e57b2301deb406e50d7621a923f05aa65ccc6db939ac792037210.bin"
+    },
+    {
+      "path": "src/app/enterprise/server/server-legacy-plan-adoption-panel.tsx",
+      "sha256": "a07ac540f89209b4a2ce512a44ad9958f1b47be7403b81215a4cb596e19e9dc4",
+      "bytes": 12573,
+      "copy": "a07ac540f89209b4a2ce512a44ad9958f1b47be7403b81215a4cb596e19e9dc4.bin"
+    },
+    {
+      "path": "src/app/enterprise/server/server-operations-panel.tsx",
+      "sha256": "6d59bf25d0e1dad8788b1139e7acc677e0e9eeeebb39a657c06ee082722baac9",
+      "bytes": 21978,
+      "copy": "6d59bf25d0e1dad8788b1139e7acc677e0e9eeeebb39a657c06ee082722baac9.bin"
+    },
+    {
+      "path": "src/app/enterprise/server/server-persistent-command-key.ts",
+      "sha256": "0d63760765cd5429df6133b91b47929b5a05b8b455d3b93097165a2de3671c3f",
+      "bytes": 695,
+      "copy": "0d63760765cd5429df6133b91b47929b5a05b8b455d3b93097165a2de3671c3f.bin"
+    },
+    {
+      "path": "src/app/enterprise/server/server-product-panel.tsx",
+      "sha256": "b6155673597a5ef19fa0fd80696d03415c34cbb7370a880cc70ea2a0e818bec6",
+      "bytes": 16838,
+      "copy": "b6155673597a5ef19fa0fd80696d03415c34cbb7370a880cc70ea2a0e818bec6.bin"
+    },
+    {
+      "path": "src/app/enterprise/server/server-product-revenue-panel.tsx",
+      "sha256": "cd4cb23e1aab65153a379cdd32f7a58a05e1b82309ec0cb448a7f80240fe9083",
+      "bytes": 14427,
+      "copy": "cd4cb23e1aab65153a379cdd32f7a58a05e1b82309ec0cb448a7f80240fe9083.bin"
+    },
+    {
+      "path": "src/app/enterprise/server/server-project-budget-panel.tsx",
+      "sha256": "c6b84732f0a9c767589408093ece426250169234e11a731ee79347245f2af24b",
+      "bytes": 4751,
+      "copy": "c6b84732f0a9c767589408093ece426250169234e11a731ee79347245f2af24b.bin"
+    },
+    {
+      "path": "src/app/enterprise/server/server-provider-input-panel.tsx",
+      "sha256": "3d8dbb9bc73aa38db333cc647afa0c54871f0fac09a1b8622d05683db573ceb1",
+      "bytes": 36799,
+      "copy": "3d8dbb9bc73aa38db333cc647afa0c54871f0fac09a1b8622d05683db573ceb1.bin"
+    },
+    {
+      "path": "src/app/enterprise/server/server-public-api-candidates-panel.tsx",
+      "sha256": "55a6b85947aa1fe0ad9d15cd1cc124e46e7dd078a68680c78521438b98b734c3",
+      "bytes": 15386,
+      "copy": "55a6b85947aa1fe0ad9d15cd1cc124e46e7dd078a68680c78521438b98b734c3.bin"
+    },
+    {
+      "path": "src/app/enterprise/server/server-review-output-client.tsx",
+      "sha256": "da12967f13b437df284f0d1ff78f76d9f34a7056346b974b00f44ff3d3cf4a0a",
+      "bytes": 12393,
+      "copy": "da12967f13b437df284f0d1ff78f76d9f34a7056346b974b00f44ff3d3cf4a0a.bin"
+    },
+    {
+      "path": "src/app/enterprise/server/server-review-output-navigation.ts",
+      "sha256": "f73fea944e4a02e9c3ec4f747728a7aa5ff2fc610ee6d20c163cfd8237549e76",
+      "bytes": 5044,
+      "copy": "f73fea944e4a02e9c3ec4f747728a7aa5ff2fc610ee6d20c163cfd8237549e76.bin"
+    },
+    {
+      "path": "src/app/enterprise/server/server-review-share-client.tsx",
+      "sha256": "a44a9dfaf850c3d591ca635421b507b91cb9c3fdcac682e9a6dd660e98976e20",
+      "bytes": 9302,
+      "copy": "a44a9dfaf850c3d591ca635421b507b91cb9c3fdcac682e9a6dd660e98976e20.bin"
+    },
+    {
+      "path": "src/app/enterprise/server/server-service-panel.tsx",
+      "sha256": "19a717a6b682044091ef1694d6afbd471d5ac172b3ffb63bb1f385403202af95",
+      "bytes": 10745,
+      "copy": "19a717a6b682044091ef1694d6afbd471d5ac172b3ffb63bb1f385403202af95.bin"
+    },
+    {
+      "path": "src/app/enterprise/server/server-shared-resource-ledger-panel.tsx",
+      "sha256": "adf6941a288ab4503a314989f13bfd3c137dbde3a514993d3b82729086a2cf12",
+      "bytes": 16020,
+      "copy": "adf6941a288ab4503a314989f13bfd3c137dbde3a514993d3b82729086a2cf12.bin"
+    },
+    {
+      "path": "src/app/enterprise/server/server-tca-lineage-mount.tsx",
+      "sha256": "0145b9297ba45c5cb2b366b575fa47c5838372cef79cf5373dbf7c9f8123e785",
+      "bytes": 535,
+      "copy": "0145b9297ba45c5cb2b366b575fa47c5838372cef79cf5373dbf7c9f8123e785.bin"
+    },
+    {
+      "path": "src/app/enterprise/server/server-tca-lineage-panel.tsx",
+      "sha256": "d17f139618aeda5ff378b45eb420f2b1ca0a706ec75f93b93ab4c7c5a960ccfb",
+      "bytes": 11333,
+      "copy": "d17f139618aeda5ff378b45eb420f2b1ca0a706ec75f93b93ab4c7c5a960ccfb.bin"
+    },
+    {
+      "path": "src/app/enterprise/server/server-workload-panel.tsx",
+      "sha256": "20fb34a5f66ba6e826b3ff5445ae760ba1d8c83f8710390a662b92a42136ec5e",
+      "bytes": 8663,
+      "copy": "20fb34a5f66ba6e826b3ff5445ae760ba1d8c83f8710390a662b92a42136ec5e.bin"
+    },
+    {
+      "path": "src/app/enterprise/server/server-workspace-session.ts",
+      "sha256": "26171986166006b3d4a0a44b5ba2886b4f4062a24113b1519e5b46270d623135",
+      "bytes": 3383,
+      "copy": "26171986166006b3d4a0a44b5ba2886b4f4062a24113b1519e5b46270d623135.bin"
+    },
+    {
+      "path": "src/app/enterprise/server/server-workspace-shell-context.ts",
+      "sha256": "30184c951177ad9de8d84de000ff9a53cf271b5717e3f01eb74017d162c92f15",
+      "bytes": 1579,
+      "copy": "30184c951177ad9de8d84de000ff9a53cf271b5717e3f01eb74017d162c92f15.bin"
+    },
+    {
+      "path": "src/app/enterprise/server/server-workspace-types.ts",
+      "sha256": "495a5372c01b61a494c691c95801bb7944a952e98b1ac8cace3defdf59e2a7c2",
+      "bytes": 3783,
+      "copy": "495a5372c01b61a494c691c95801bb7944a952e98b1ac8cace3defdf59e2a7c2.bin"
+    },
+    {
+      "path": "src/app/enterprise/server/shared-resource-native-selection.ts",
+      "sha256": "18f93b04f8a5fde5c4ba6ef57b68c4a3eec9e65b10c93faee295e89a60edcd21",
+      "bytes": 2449,
+      "copy": "18f93b04f8a5fde5c4ba6ef57b68c4a3eec9e65b10c93faee295e89a60edcd21.bin"
+    },
+    {
+      "path": "src/app/enterprise/synthetic-server/page.tsx",
+      "sha256": "8cf561edb4d2d85b44f967744d3f2135dd78e1e07ed5868f308aaa6c8896dfa7",
+      "bytes": 122,
+      "copy": "8cf561edb4d2d85b44f967744d3f2135dd78e1e07ed5868f308aaa6c8896dfa7.bin"
+    },
+    {
+      "path": "src/app/enterprise/synthetic-server/prepare-customer-review/page.tsx",
+      "sha256": "32926ddc07a8e683187de6f4526cf3b7fc683d85a98185b49821a493c7e925a5",
+      "bytes": 178,
+      "copy": "32926ddc07a8e683187de6f4526cf3b7fc683d85a98185b49821a493c7e925a5.bin"
+    },
+    {
+      "path": "src/app/enterprise/synthetic-server/review-output/page.tsx",
+      "sha256": "edf43cac56dc91135044dc3967cafb305b22822dc95ae3ad8c247995b0c88975",
+      "bytes": 320,
+      "copy": "edf43cac56dc91135044dc3967cafb305b22822dc95ae3ad8c247995b0c88975.bin"
+    },
+    {
+      "path": "src/app/enterprise/synthetic-server/review-share/page.tsx",
+      "sha256": "ee287bcdd01667464ea469e40be3f9587c88e26759370fd1b13a717c062ab83b",
+      "bytes": 312,
+      "copy": "ee287bcdd01667464ea469e40be3f9587c88e26759370fd1b13a717c062ab83b.bin"
+    },
+    {
+      "path": "src/app/enterprise/synthetic-server/screens/[screenId]/page.tsx",
+      "sha256": "ef8d323a142328de8102d1fcf7c45107c1f0ee8a1eb432eb86bd795d6f0a59a6",
+      "bytes": 494,
+      "copy": "ef8d323a142328de8102d1fcf7c45107c1f0ee8a1eb432eb86bd795d6f0a59a6.bin"
+    },
+    {
+      "path": "src/application/enterprise/dtos/decision-commands.ts",
+      "sha256": "2966414f8c893e5b40963a41804012c298995ac0392324989da51a6da8a5a40c",
+      "bytes": 939,
+      "copy": "2966414f8c893e5b40963a41804012c298995ac0392324989da51a6da8a5a40c.bin"
+    },
+    {
+      "path": "src/application/enterprise/dtos/decision-portfolio.ts",
+      "sha256": "6e59f80fefe79c7990cb7fd46d98098a8e6fde7e3fdb054691b8498ad01184ab",
+      "bytes": 3602,
+      "copy": "6e59f80fefe79c7990cb7fd46d98098a8e6fde7e3fdb054691b8498ad01184ab.bin"
+    },
+    {
+      "path": "src/application/enterprise/dtos/decisions.ts",
+      "sha256": "87958d92d5f1ea0a94027634360a3d6e9d50cde2d852d0c876f3b257b50eb7c2",
+      "bytes": 5144,
+      "copy": "87958d92d5f1ea0a94027634360a3d6e9d50cde2d852d0c876f3b257b50eb7c2.bin"
+    },
+    {
+      "path": "src/application/enterprise/dtos/supply-chain-comparison.ts",
+      "sha256": "2d9f08de0de910dec7ec07fe250cd65447e4b29b6dea67de1227012ca0ca978a",
+      "bytes": 4707,
+      "copy": "2d9f08de0de910dec7ec07fe250cd65447e4b29b6dea67de1227012ca0ca978a.bin"
+    },
+    {
+      "path": "src/application/enterprise/ports/enterprise-evaluation-repository.ts",
+      "sha256": "b42af735c76fe2c5dc1b13191f4a63f2861540bd7f812442a85fd26726e14ddf",
+      "bytes": 2335,
+      "copy": "b42af735c76fe2c5dc1b13191f4a63f2861540bd7f812442a85fd26726e14ddf.bin"
+    },
+    {
+      "path": "src/application/enterprise/ports/enterprise-unit-of-work.ts",
+      "sha256": "3b237f410f9afe493d6a9247a32a02197cafbd047ede5dcd8efc96a4b70cbda8",
+      "bytes": 9650,
+      "copy": "3b237f410f9afe493d6a9247a32a02197cafbd047ede5dcd8efc96a4b70cbda8.bin"
+    },
+    {
+      "path": "src/application/enterprise/use-cases/read-decision-portfolio.ts",
+      "sha256": "bf47369c8e4d815323dd726bd407cc7bbd468ddfd3c6876a44fbe388892080fd",
+      "bytes": 12402,
+      "copy": "bf47369c8e4d815323dd726bd407cc7bbd468ddfd3c6876a44fbe388892080fd.bin"
+    },
+    {
+      "path": "src/domain/enterprise/portfolio.ts",
+      "sha256": "494d8d6d2f97b4c23b91fed59783493b3f902ec05ca80b32bc3c6e5ea2a8f969",
+      "bytes": 8010,
+      "copy": "494d8d6d2f97b4c23b91fed59783493b3f902ec05ca80b32bc3c6e5ea2a8f969.bin"
+    },
+    {
+      "path": "src/infrastructure/api-client/enterprise-decision-api-client.ts",
+      "sha256": "ca397ee5712909a53adc42e6cca583afea3e8b82b4301200288940a9caaf69ad",
+      "bytes": 7601,
+      "copy": "ca397ee5712909a53adc42e6cca583afea3e8b82b4301200288940a9caaf69ad.bin"
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evaluation-repository.ts",
+      "sha256": "cb1fa7527f6e5fac2a21578e98efde602f6b3cdd59176a69dd00db89ae8df8bb",
+      "bytes": 30303,
+      "copy": "cb1fa7527f6e5fac2a21578e98efde602f6b3cdd59176a69dd00db89ae8df8bb.bin"
+    },
+    {
+      "path": "src/infrastructure/http/routes/enterprise-composition.ts",
+      "sha256": "fb6e75b281defa5dab7bbde7070f7103665d82809b29f3d455bff45e60d5445e",
+      "bytes": 51934,
+      "copy": "fb6e75b281defa5dab7bbde7070f7103665d82809b29f3d455bff45e60d5445e.bin"
+    },
+    {
+      "path": "src/infrastructure/http/routes/enterprise-decisions-api.ts",
+      "sha256": "fd9e2567feb7b6f8ae48e4ecff11786937b47356c2feac5be419df87f88b78fa",
+      "bytes": 21209,
+      "copy": "fd9e2567feb7b6f8ae48e4ecff11786937b47356c2feac5be419df87f88b78fa.bin"
+    },
+    {
+      "path": "src/presentation/components/acp-header-tools.module.css",
+      "sha256": "d4e43b57d3721c1f6caefe42028390a1daa10f4a8c7870f39d37297c24b493a7",
+      "bytes": 2036,
+      "copy": "d4e43b57d3721c1f6caefe42028390a1daa10f4a8c7870f39d37297c24b493a7.bin"
+    },
+    {
+      "path": "src/presentation/components/acp-header-tools.tsx",
+      "sha256": "9e0ef1b810c192349d100fdc49abcc1be304a54bfbc5ae247db6c615d10c6fd0",
+      "bytes": 16057,
+      "copy": "9e0ef1b810c192349d100fdc49abcc1be304a54bfbc5ae247db6c615d10c6fd0.bin"
+    },
+    {
+      "path": "src/presentation/components/acp-theme.ts",
+      "sha256": "9b76c526288b146e498dd2cc891b185151a16e05564799d3b1e2e86e1db13aae",
+      "bytes": 869,
+      "copy": "9b76c526288b146e498dd2cc891b185151a16e05564799d3b1e2e86e1db13aae.bin"
+    },
+    {
+      "path": "src/presentation/components/app-shell.module.css",
+      "sha256": "ac0391c7a2e22be6f4ad6efe0c20f2c160862a430bda3ab5187ba5a05be1a8a5",
+      "bytes": 1738,
+      "copy": "ac0391c7a2e22be6f4ad6efe0c20f2c160862a430bda3ab5187ba5a05be1a8a5.bin"
+    },
+    {
+      "path": "src/presentation/components/app-shell.tsx",
+      "sha256": "54d11922bd7b43757c849b38e917637e4eca2bfef00163af49e7f2b0fc232655",
+      "bytes": 1585,
+      "copy": "54d11922bd7b43757c849b38e917637e4eca2bfef00163af49e7f2b0fc232655.bin"
+    },
+    {
+      "path": "src/presentation/components/assumption-list.module.css",
+      "sha256": "d9e46f82797f01c78696d4b8e1aacf85e73329c7a5175318ada7f374049381b3",
+      "bytes": 1912,
+      "copy": "d9e46f82797f01c78696d4b8e1aacf85e73329c7a5175318ada7f374049381b3.bin"
+    },
+    {
+      "path": "src/presentation/components/assumption-list.tsx",
+      "sha256": "462bf6e46bfb1e6419ffcc19c410ae36d35ae769c426759efe8db2bd9b18a547",
+      "bytes": 3853,
+      "copy": "462bf6e46bfb1e6419ffcc19c410ae36d35ae769c426759efe8db2bd9b18a547.bin"
+    },
+    {
+      "path": "src/presentation/components/budget-editor.module.css",
+      "sha256": "ee3406a88f9ca2bf51da4fa7f571f772b9fed4bc331b3c864b8327eaca2644dd",
+      "bytes": 1491,
+      "copy": "ee3406a88f9ca2bf51da4fa7f571f772b9fed4bc331b3c864b8327eaca2644dd.bin"
+    },
+    {
+      "path": "src/presentation/components/budget-editor.tsx",
+      "sha256": "456839c4a7bb4fdf89445cbcdc021f65ec305f86a40d665bc9dcc963430dbb7a",
+      "bytes": 5413,
+      "copy": "456839c4a7bb4fdf89445cbcdc021f65ec305f86a40d665bc9dcc963430dbb7a.bin"
+    },
+    {
+      "path": "src/presentation/components/catalog-screen.module.css",
+      "sha256": "2379e3074fa7e215abf2f7271810f6d734fcc929abadad0d0d9070cdd8479538",
+      "bytes": 11115,
+      "copy": "2379e3074fa7e215abf2f7271810f6d734fcc929abadad0d0d9070cdd8479538.bin"
+    },
+    {
+      "path": "src/presentation/components/catalog-screen.tsx",
+      "sha256": "b528c6a2c8a8b0a56323a83fcf87962b95a969ee524bc8d6f9b848c95e306f9f",
+      "bytes": 25828,
+      "copy": "b528c6a2c8a8b0a56323a83fcf87962b95a969ee524bc8d6f9b848c95e306f9f.bin"
+    },
+    {
+      "path": "src/presentation/components/comparability-checklist.module.css",
+      "sha256": "79e99d856f4189c056738d0bd80dfbcb94c4c8d460ac2bfa4ace6e63668ba88e",
+      "bytes": 1644,
+      "copy": "79e99d856f4189c056738d0bd80dfbcb94c4c8d460ac2bfa4ace6e63668ba88e.bin"
+    },
+    {
+      "path": "src/presentation/components/comparability-checklist.tsx",
+      "sha256": "63a74099d01de1f233159dd7ce5171553aec45b4032749170661efac30236130",
+      "bytes": 2054,
+      "copy": "63a74099d01de1f233159dd7ce5171553aec45b4032749170661efac30236130.bin"
+    },
+    {
+      "path": "src/presentation/components/condition-table.module.css",
+      "sha256": "6a6a631c222340fffb377ab8a4c51beb30f91181a90549e34cb064ac1ff75d12",
+      "bytes": 9841,
+      "copy": "6a6a631c222340fffb377ab8a4c51beb30f91181a90549e34cb064ac1ff75d12.bin"
+    },
+    {
+      "path": "src/presentation/components/condition-table.tsx",
+      "sha256": "31c78ee42127af6f207868d827a56e5eb7ae669fb5c4b8e6652b18d2b5924635",
+      "bytes": 24827,
+      "copy": "31c78ee42127af6f207868d827a56e5eb7ae669fb5c4b8e6652b18d2b5924635.bin"
+    },
+    {
+      "path": "src/presentation/components/context-bar.module.css",
+      "sha256": "aa900eeaff7fb08d931f069107977c813cb74dc9ae710593198b9cb87a63634a",
+      "bytes": 13335,
+      "copy": "aa900eeaff7fb08d931f069107977c813cb74dc9ae710593198b9cb87a63634a.bin"
+    },
+    {
+      "path": "src/presentation/components/context-bar.tsx",
+      "sha256": "0d4d3f232088a12de5d4ec90a886543e35bbf36a7fc3cdfa55c4e205f672234d",
+      "bytes": 28643,
+      "copy": "0d4d3f232088a12de5d4ec90a886543e35bbf36a7fc3cdfa55c4e205f672234d.bin"
+    },
+    {
+      "path": "src/presentation/components/cost-value-cell.module.css",
+      "sha256": "1182c5fcb29952380bd8590a6020fa47cc125403ad90a7512637b73566e777f9",
+      "bytes": 586,
+      "copy": "1182c5fcb29952380bd8590a6020fa47cc125403ad90a7512637b73566e777f9.bin"
+    },
+    {
+      "path": "src/presentation/components/cost-value-cell.tsx",
+      "sha256": "bb274a128add736d461233742f70f9d703a7a71e8e7b934ce97f9bf2e8619496",
+      "bytes": 2879,
+      "copy": "bb274a128add736d461233742f70f9d703a7a71e8e7b934ce97f9bf2e8619496.bin"
+    },
+    {
+      "path": "src/presentation/components/crossover-chart.module.css",
+      "sha256": "e0d3cd1f09b79117392ba7ae7f8319a48c755970c5223e6bfe04764997d045ea",
+      "bytes": 2526,
+      "copy": "e0d3cd1f09b79117392ba7ae7f8319a48c755970c5223e6bfe04764997d045ea.bin"
+    },
+    {
+      "path": "src/presentation/components/crossover-chart.tsx",
+      "sha256": "46198705dd7cd8a858f1b0c0f3e90cda55cdd5cb147471ca736ac1ee80c94bd7",
+      "bytes": 9574,
+      "copy": "46198705dd7cd8a858f1b0c0f3e90cda55cdd5cb147471ca736ac1ee80c94bd7.bin"
+    },
+    {
+      "path": "src/presentation/components/crossover-controls.module.css",
+      "sha256": "1bc07e55b7f73a82bef2f5903a486f8a5203e425094da26098f373889661ec9a",
+      "bytes": 2562,
+      "copy": "1bc07e55b7f73a82bef2f5903a486f8a5203e425094da26098f373889661ec9a.bin"
+    },
+    {
+      "path": "src/presentation/components/crossover-controls.tsx",
+      "sha256": "9c99f703a579e1b57fd03b05dd44686907b3fcdcbeb648ac9ed39e9e88c140b2",
+      "bytes": 8955,
+      "copy": "9c99f703a579e1b57fd03b05dd44686907b3fcdcbeb648ac9ed39e9e88c140b2.bin"
+    },
+    {
+      "path": "src/presentation/components/crossover-ranking.module.css",
+      "sha256": "3e953be2686b2f8886ed26d4c1d251b5592fd4ec62766fd8b29f6294533469c7",
+      "bytes": 1022,
+      "copy": "3e953be2686b2f8886ed26d4c1d251b5592fd4ec62766fd8b29f6294533469c7.bin"
+    },
+    {
+      "path": "src/presentation/components/crossover-ranking.tsx",
+      "sha256": "d9da08d2fc51c931a4ff39c15661d6b1f720d38539f57c558c02eaee550bede5",
+      "bytes": 2561,
+      "copy": "d9da08d2fc51c931a4ff39c15661d6b1f720d38539f57c558c02eaee550bede5.bin"
+    },
+    {
+      "path": "src/presentation/components/crossover-screen.module.css",
+      "sha256": "c42fbdff582dffb5dd49c08a69f39e1010d1fe0a0e94b417e75e4dfa8ddcca2c",
+      "bytes": 3089,
+      "copy": "c42fbdff582dffb5dd49c08a69f39e1010d1fe0a0e94b417e75e4dfa8ddcca2c.bin"
+    },
+    {
+      "path": "src/presentation/components/crossover-screen.tsx",
+      "sha256": "b5a455f209741ecaff185ee465a79c44741a9f7a7d1de677b56c5f43ef1dbab9",
+      "bytes": 13657,
+      "copy": "b5a455f209741ecaff185ee465a79c44741a9f7a7d1de677b56c5f43ef1dbab9.bin"
+    },
+    {
+      "path": "src/presentation/components/dashboard-grid.module.css",
+      "sha256": "49ad78142755cb427add2b84047893f9650ca258062af4168960e83338d3d880",
+      "bytes": 581,
+      "copy": "49ad78142755cb427add2b84047893f9650ca258062af4168960e83338d3d880.bin"
+    },
+    {
+      "path": "src/presentation/components/dashboard-grid.tsx",
+      "sha256": "672114795023b7785c8ba4c4503cc86f5499c432610aeff801a3a97b86a3f76e",
+      "bytes": 1758,
+      "copy": "672114795023b7785c8ba4c4503cc86f5499c432610aeff801a3a97b86a3f76e.bin"
+    },
+    {
+      "path": "src/presentation/components/decision-card.module.css",
+      "sha256": "baece07f61901698e273d46c44fc850006755fcf113655bf4f3e1be05eb1e7bf",
+      "bytes": 1730,
+      "copy": "baece07f61901698e273d46c44fc850006755fcf113655bf4f3e1be05eb1e7bf.bin"
+    },
+    {
+      "path": "src/presentation/components/decision-card.tsx",
+      "sha256": "ce472f5a0deb9051e3560cd4664d189e1bad8d5964b25459339f22c783a8dd71",
+      "bytes": 2399,
+      "copy": "ce472f5a0deb9051e3560cd4664d189e1bad8d5964b25459339f22c783a8dd71.bin"
+    },
+    {
+      "path": "src/presentation/components/decision-policy-evidence.tsx",
+      "sha256": "17249d9b879c3d66ca4aa01b355ed48355763a1734c3813cffd183eb79948f9c",
+      "bytes": 4235,
+      "copy": "17249d9b879c3d66ca4aa01b355ed48355763a1734c3813cffd183eb79948f9c.bin"
+    },
+    {
+      "path": "src/presentation/components/decision-summary-screen.module.css",
+      "sha256": "b568947dc97231150863352ad6162db4287b467bfb1436a0c9fe5a2aad3cf8bc",
+      "bytes": 6406,
+      "copy": "b568947dc97231150863352ad6162db4287b467bfb1436a0c9fe5a2aad3cf8bc.bin"
+    },
+    {
+      "path": "src/presentation/components/decision-summary-screen.tsx",
+      "sha256": "be273b52ffc1d81fe7d7276b36e69d3be07114791c81c74a12866061683e6b90",
+      "bytes": 23998,
+      "copy": "be273b52ffc1d81fe7d7276b36e69d3be07114791c81c74a12866061683e6b90.bin"
+    },
+    {
+      "path": "src/presentation/components/download-file.ts",
+      "sha256": "8b8cd1fdf5fb5938304a849180e1b864cb82ad51b73bc562c4cb1456daff7b17",
+      "bytes": 472,
+      "copy": "8b8cd1fdf5fb5938304a849180e1b864cb82ad51b73bc562c4cb1456daff7b17.bin"
+    },
+    {
+      "path": "src/presentation/components/evidence-button.module.css",
+      "sha256": "2266b6ee4c6c2c26a630675060081ae5112a31c376c7b382a05eb6792eafe9ed",
+      "bytes": 674,
+      "copy": "2266b6ee4c6c2c26a630675060081ae5112a31c376c7b382a05eb6792eafe9ed.bin"
+    },
+    {
+      "path": "src/presentation/components/evidence-button.tsx",
+      "sha256": "888c0e2e34f9843e2800905a811846efe65a57d061b75b98654a8f79a40bc8e6",
+      "bytes": 1059,
+      "copy": "888c0e2e34f9843e2800905a811846efe65a57d061b75b98654a8f79a40bc8e6.bin"
+    },
+    {
+      "path": "src/presentation/components/evidence-drawer.module.css",
+      "sha256": "41941d2dc3aa4769b98ba68565a2cf5db9a025fd4297c9873b46f5287df06fd2",
+      "bytes": 2004,
+      "copy": "41941d2dc3aa4769b98ba68565a2cf5db9a025fd4297c9873b46f5287df06fd2.bin"
+    },
+    {
+      "path": "src/presentation/components/evidence-drawer.tsx",
+      "sha256": "8fe2f4945bde6f6076d4f3aaab9cf4a395169516575d27cd347f56dd058889b3",
+      "bytes": 8672,
+      "copy": "8fe2f4945bde6f6076d4f3aaab9cf4a395169516575d27cd347f56dd058889b3.bin"
+    },
+    {
+      "path": "src/presentation/components/example-notice.module.css",
+      "sha256": "bb13cb11c3ccca4d8ac9abccbeb5372d0cc34fee0d0de7acf61cd6e35384fbd3",
+      "bytes": 1764,
+      "copy": "bb13cb11c3ccca4d8ac9abccbeb5372d0cc34fee0d0de7acf61cd6e35384fbd3.bin"
+    },
+    {
+      "path": "src/presentation/components/example-notice.tsx",
+      "sha256": "f26c0467ede21f2b04c62565b2a70344f42106f48c97ecce68a3ec4b0bb730a2",
+      "bytes": 1560,
+      "copy": "f26c0467ede21f2b04c62565b2a70344f42106f48c97ecce68a3ec4b0bb730a2.bin"
+    },
+    {
+      "path": "src/presentation/components/experiment-card.module.css",
+      "sha256": "7eee42cbe4017a760b8968808bf84796f2eeefb3309e15a8fd85d5897ea9a6b6",
+      "bytes": 6359,
+      "copy": "7eee42cbe4017a760b8968808bf84796f2eeefb3309e15a8fd85d5897ea9a6b6.bin"
+    },
+    {
+      "path": "src/presentation/components/experiment-card.tsx",
+      "sha256": "2c7436f09b6f0cd9b1612c7c32127db3beeb04441b61fd4535f2591ff08757e1",
+      "bytes": 20808,
+      "copy": "2c7436f09b6f0cd9b1612c7c32127db3beeb04441b61fd4535f2591ff08757e1.bin"
+    },
+    {
+      "path": "src/presentation/components/experiment-effect-chart.module.css",
+      "sha256": "478430ab1c703b22b4b6e63c1f8f948d6bf5218305b56d0fc162b1e51dd1d9d0",
+      "bytes": 3180,
+      "copy": "478430ab1c703b22b4b6e63c1f8f948d6bf5218305b56d0fc162b1e51dd1d9d0.bin"
+    },
+    {
+      "path": "src/presentation/components/experiment-effect-chart.tsx",
+      "sha256": "ba07d962d453e3659e397f819fb1fe990c0bb0be86197e98e2775750b68219d3",
+      "bytes": 9204,
+      "copy": "ba07d962d453e3659e397f819fb1fe990c0bb0be86197e98e2775750b68219d3.bin"
+    },
+    {
+      "path": "src/presentation/components/experiment-totals.module.css",
+      "sha256": "159462ed777895305e10728c409d6f8188d95bbbe8bd2ad33d2b3bbda0e185ed",
+      "bytes": 374,
+      "copy": "159462ed777895305e10728c409d6f8188d95bbbe8bd2ad33d2b3bbda0e185ed.bin"
+    },
+    {
+      "path": "src/presentation/components/experiment-totals.tsx",
+      "sha256": "f875834c227120f5942832448e0ab9e7cfe3a2a06dc0c18787586fc8454dc58e",
+      "bytes": 4579,
+      "copy": "f875834c227120f5942832448e0ab9e7cfe3a2a06dc0c18787586fc8454dc58e.bin"
+    },
+    {
+      "path": "src/presentation/components/experiment-workload-table.module.css",
+      "sha256": "66c71cebe2b9bacff724445f044c464e8815afbadaa670dc6ea5d1d306683235",
+      "bytes": 1885,
+      "copy": "66c71cebe2b9bacff724445f044c464e8815afbadaa670dc6ea5d1d306683235.bin"
+    },
+    {
+      "path": "src/presentation/components/experiment-workload-table.tsx",
+      "sha256": "840b60dfc82c1d332aee77aedcbc9fe2be0e0bfa203e8e2eac9f3971e303b194",
+      "bytes": 5295,
+      "copy": "840b60dfc82c1d332aee77aedcbc9fe2be0e0bfa203e8e2eac9f3971e303b194.bin"
+    },
+    {
+      "path": "src/presentation/components/experiments-screen.module.css",
+      "sha256": "156bcf65c165717ccf6e9c44e8b63a05d623de8ed169fbee0281438a0548c6ef",
+      "bytes": 4752,
+      "copy": "156bcf65c165717ccf6e9c44e8b63a05d623de8ed169fbee0281438a0548c6ef.bin"
+    },
+    {
+      "path": "src/presentation/components/experiments-screen.tsx",
+      "sha256": "154cb99828a04150a4b856ccdeb2bc6801d769c42d1c1be3b0eef3fe19b21bf2",
+      "bytes": 15436,
+      "copy": "154cb99828a04150a4b856ccdeb2bc6801d769c42d1c1be3b0eef3fe19b21bf2.bin"
+    },
+    {
+      "path": "src/presentation/components/fx-selector.tsx",
+      "sha256": "4eb1eb17fbd57c6c21cf18b4bfefde6f9d0a01b996b66a7c1a5dbfc7c637e7ce",
+      "bytes": 7097,
+      "copy": "4eb1eb17fbd57c6c21cf18b4bfefde6f9d0a01b996b66a7c1a5dbfc7c637e7ce.bin"
+    },
+    {
+      "path": "src/presentation/components/hardware-comparison-screen.module.css",
+      "sha256": "dc6cbe94413eed4f9fc2be1219bbde11bbcd5aead43239a4e398b2e5b6162506",
+      "bytes": 10108,
+      "copy": "dc6cbe94413eed4f9fc2be1219bbde11bbcd5aead43239a4e398b2e5b6162506.bin"
+    },
+    {
+      "path": "src/presentation/components/hardware-comparison-screen.tsx",
+      "sha256": "9a95c48aa06e948c54324fc1f425391bef93b47afc2bcd09694dd5ed8d1a02e4",
+      "bytes": 44336,
+      "copy": "9a95c48aa06e948c54324fc1f425391bef93b47afc2bcd09694dd5ed8d1a02e4.bin"
+    },
+    {
+      "path": "src/presentation/components/hardware-curve-chart-echarts.ts",
+      "sha256": "7a799aade8746e708c84621e2482289453fd48df80e2722baa73dbfad64048ba",
+      "bytes": 2609,
+      "copy": "7a799aade8746e708c84621e2482289453fd48df80e2722baa73dbfad64048ba.bin"
+    },
+    {
+      "path": "src/presentation/components/hardware-curve-chart-option.ts",
+      "sha256": "6d6cade9ca1cefef89c52cdc079028fb3fd940ebcbfb63e587ad0ad2093310d0",
+      "bytes": 7215,
+      "copy": "6d6cade9ca1cefef89c52cdc079028fb3fd940ebcbfb63e587ad0ad2093310d0.bin"
+    },
+    {
+      "path": "src/presentation/components/hardware-curve-chart-runtime.ts",
+      "sha256": "82ab3b531a773f9b116151d21b0d1b24aec1362ab7b0222a16b90d2085586816",
+      "bytes": 1040,
+      "copy": "82ab3b531a773f9b116151d21b0d1b24aec1362ab7b0222a16b90d2085586816.bin"
+    },
+    {
+      "path": "src/presentation/components/hardware-curve-chart.module.css",
+      "sha256": "cdd2926c74fdbea61582605b01a3198c4cc8cd0b287b2408d16c02e0b483e158",
+      "bytes": 2068,
+      "copy": "cdd2926c74fdbea61582605b01a3198c4cc8cd0b287b2408d16c02e0b483e158.bin"
+    },
+    {
+      "path": "src/presentation/components/hardware-curve-chart.tsx",
+      "sha256": "0698325a9fdc5bcd42aa92b76b88958ad4f0ad29ff810e506662ad443d5c0126",
+      "bytes": 4940,
+      "copy": "0698325a9fdc5bcd42aa92b76b88958ad4f0ad29ff810e506662ad443d5c0126.bin"
+    },
+    {
+      "path": "src/presentation/components/kpi-strip.module.css",
+      "sha256": "72f15d390ff95befb6f9a94089150d640259e24f46b51e9cf4dd1981e96d0b2b",
+      "bytes": 4449,
+      "copy": "72f15d390ff95befb6f9a94089150d640259e24f46b51e9cf4dd1981e96d0b2b.bin"
+    },
+    {
+      "path": "src/presentation/components/kpi-strip.tsx",
+      "sha256": "52867ed20dc5d3709e4072bf2435e563bb854bd0ca45dd41560705524172f8c2",
+      "bytes": 10300,
+      "copy": "52867ed20dc5d3709e4072bf2435e563bb854bd0ca45dd41560705524172f8c2.bin"
+    },
+    {
+      "path": "src/presentation/components/metr-time-horizon-reference.module.css",
+      "sha256": "76e5abe96a92b81aa4be41ace15ecf5c7011a5cce7313efb9f98603a32cc0893",
+      "bytes": 273,
+      "copy": "76e5abe96a92b81aa4be41ace15ecf5c7011a5cce7313efb9f98603a32cc0893.bin"
+    },
+    {
+      "path": "src/presentation/components/metr-time-horizon-reference.tsx",
+      "sha256": "29946b50bea22c9d0a5242417544497039b4938ac29b2f83a38b8b2dd872b3cb",
+      "bytes": 6972,
+      "copy": "29946b50bea22c9d0a5242417544497039b4938ac29b2f83a38b8b2dd872b3cb.bin"
+    },
+    {
+      "path": "src/presentation/components/mix-builder.module.css",
+      "sha256": "865710de6e85e3627f8bd7c34559bd9ef1b326b7d004cfb0bf3e8b92c9e9e4c9",
+      "bytes": 1439,
+      "copy": "865710de6e85e3627f8bd7c34559bd9ef1b326b7d004cfb0bf3e8b92c9e9e4c9.bin"
+    },
+    {
+      "path": "src/presentation/components/mix-builder.tsx",
+      "sha256": "320d739382108738127b0cd7523bc95b41e96a5af53a4020401c27972e7c1976",
+      "bytes": 8809,
+      "copy": "320d739382108738127b0cd7523bc95b41e96a5af53a4020401c27972e7c1976.bin"
+    },
+    {
+      "path": "src/presentation/components/mix-matrix.module.css",
+      "sha256": "134d31bbc5e00e95192638a4c4699aa03f910283f8a60cae49ea96837d776a71",
+      "bytes": 8402,
+      "copy": "134d31bbc5e00e95192638a4c4699aa03f910283f8a60cae49ea96837d776a71.bin"
+    },
+    {
+      "path": "src/presentation/components/mix-matrix.tsx",
+      "sha256": "baebb4be2dc69e3d2bd1ca3ec7561d22dd30329e8869d537cce6cfd43827875f",
+      "bytes": 18815,
+      "copy": "baebb4be2dc69e3d2bd1ca3ec7561d22dd30329e8869d537cce6cfd43827875f.bin"
+    },
+    {
+      "path": "src/presentation/components/mix-summary.module.css",
+      "sha256": "103bf1a4be9b72faf1e640f13e722e5cfe614e193cc1e3b854dea7424ce1e838",
+      "bytes": 3084,
+      "copy": "103bf1a4be9b72faf1e640f13e722e5cfe614e193cc1e3b854dea7424ce1e838.bin"
+    },
+    {
+      "path": "src/presentation/components/mix-summary.tsx",
+      "sha256": "3fea12967111d044b1bca41b89752474a1fa6756677f5af8cf2cbb0d4f85ae1d",
+      "bytes": 6496,
+      "copy": "3fea12967111d044b1bca41b89752474a1fa6756677f5af8cf2cbb0d4f85ae1d.bin"
+    },
+    {
+      "path": "src/presentation/components/model-performance-metr-reference-slot.tsx",
+      "sha256": "f4028eb8245b594aca819d8ab02ee5c2db7382d1b6486b7aed10782a4a5fd820",
+      "bytes": 2670,
+      "copy": "f4028eb8245b594aca819d8ab02ee5c2db7382d1b6486b7aed10782a4a5fd820.bin"
+    },
+    {
+      "path": "src/presentation/components/model-performance-screen.module.css",
+      "sha256": "abc2061f12895f113fef9b69d8fa43cdebfa69391c75f432de90e2ca2846702f",
+      "bytes": 6863,
+      "copy": "abc2061f12895f113fef9b69d8fa43cdebfa69391c75f432de90e2ca2846702f.bin"
+    },
+    {
+      "path": "src/presentation/components/model-performance-screen.tsx",
+      "sha256": "f5c90183b9f5fcdfece2b582ac4f4775fe43b3fd5f69c3030a02dfbfb995f9b4",
+      "bytes": 46458,
+      "copy": "f5c90183b9f5fcdfece2b582ac4f4775fe43b3fd5f69c3030a02dfbfb995f9b4.bin"
+    },
+    {
+      "path": "src/presentation/components/model-scatter-chart-echarts.ts",
+      "sha256": "2fec7f756d2d7373ac4016727fe49284adbfff8c5c65f0ddac532fb49fb23a64",
+      "bytes": 1703,
+      "copy": "2fec7f756d2d7373ac4016727fe49284adbfff8c5c65f0ddac532fb49fb23a64.bin"
+    },
+    {
+      "path": "src/presentation/components/model-scatter-chart-option.ts",
+      "sha256": "bae3025739067ac8a12dab46b3b091adcd0168d53f7446bcc7c44c0f9eeb4a1d",
+      "bytes": 3847,
+      "copy": "bae3025739067ac8a12dab46b3b091adcd0168d53f7446bcc7c44c0f9eeb4a1d.bin"
+    },
+    {
+      "path": "src/presentation/components/model-scatter-chart-runtime.ts",
+      "sha256": "a33b2b254f403a6ad83279c33dc668c7e716cdeca3c302f1ecee0cb9be876fca",
+      "bytes": 757,
+      "copy": "a33b2b254f403a6ad83279c33dc668c7e716cdeca3c302f1ecee0cb9be876fca.bin"
+    },
+    {
+      "path": "src/presentation/components/model-scatter-chart.module.css",
+      "sha256": "059ae6de9121baea503a2be3c4343f4eb238c041d0fd8c490d46ba08fe9f66a6",
+      "bytes": 1342,
+      "copy": "059ae6de9121baea503a2be3c4343f4eb238c041d0fd8c490d46ba08fe9f66a6.bin"
+    },
+    {
+      "path": "src/presentation/components/model-scatter-chart.tsx",
+      "sha256": "8b75f4df323ede05b5a8d81980d73769d6f3881fa11c0ec94411a9fd72c0f867",
+      "bytes": 4348,
+      "copy": "8b75f4df323ede05b5a8d81980d73769d6f3881fa11c0ec94411a9fd72c0f867.bin"
+    },
+    {
+      "path": "src/presentation/components/nav-rail.module.css",
+      "sha256": "bec7ef2c2ada9fae4299d29b76717a405b8f828dfcc495540cd89b91ad5e3bdf",
+      "bytes": 8906,
+      "copy": "bec7ef2c2ada9fae4299d29b76717a405b8f828dfcc495540cd89b91ad5e3bdf.bin"
+    },
+    {
+      "path": "src/presentation/components/nav-rail.tsx",
+      "sha256": "c2a5a48122cf2cde208c5f1f7098473afeb3f2566a4a65786a09a0437e4fcb6d",
+      "bytes": 14904,
+      "copy": "c2a5a48122cf2cde208c5f1f7098473afeb3f2566a4a65786a09a0437e4fcb6d.bin"
+    },
+    {
+      "path": "src/presentation/components/not-found-screen.module.css",
+      "sha256": "ee33debc0e5826d9bce035d22f2a4a7eee8b688e645aabed33773640420355b7",
+      "bytes": 366,
+      "copy": "ee33debc0e5826d9bce035d22f2a4a7eee8b688e645aabed33773640420355b7.bin"
+    },
+    {
+      "path": "src/presentation/components/not-found-screen.tsx",
+      "sha256": "2d8eb498358edc94aaca2c5aec5603531643d393816341159bb52461518ff831",
+      "bytes": 635,
+      "copy": "2d8eb498358edc94aaca2c5aec5603531643d393816341159bb52461518ff831.bin"
+    },
+    {
+      "path": "src/presentation/components/option-conditions-drawer.module.css",
+      "sha256": "3c1d16c23d4d2b2404f7887825ff00447d722f20f4f3009eeb520fa33ba0ebea",
+      "bytes": 1667,
+      "copy": "3c1d16c23d4d2b2404f7887825ff00447d722f20f4f3009eeb520fa33ba0ebea.bin"
+    },
+    {
+      "path": "src/presentation/components/option-conditions-drawer.tsx",
+      "sha256": "ed16db0598d20c03b8e964870e25edd54a6870908924efed4b07aa43821988ff",
+      "bytes": 14763,
+      "copy": "ed16db0598d20c03b8e964870e25edd54a6870908924efed4b07aa43821988ff.bin"
+    },
+    {
+      "path": "src/presentation/components/page-header.module.css",
+      "sha256": "10d678ff3fb9bf7d78d9c3209c0ada29a8423b3d65a2e92ff489a1a91674dd4a",
+      "bytes": 1148,
+      "copy": "10d678ff3fb9bf7d78d9c3209c0ada29a8423b3d65a2e92ff489a1a91674dd4a.bin"
+    },
+    {
+      "path": "src/presentation/components/page-header.tsx",
+      "sha256": "7495bf5488af49d28b6305c4afbfe085942bd9b581d95798e454d7954cee102c",
+      "bytes": 953,
+      "copy": "7495bf5488af49d28b6305c4afbfe085942bd9b581d95798e454d7954cee102c.bin"
+    },
+    {
+      "path": "src/presentation/components/period-cost-chart.module.css",
+      "sha256": "1299fc94bef13f3f4b26da5300fedfe07167c416f652f3279dc2abb949833701",
+      "bytes": 2923,
+      "copy": "1299fc94bef13f3f4b26da5300fedfe07167c416f652f3279dc2abb949833701.bin"
+    },
+    {
+      "path": "src/presentation/components/period-cost-chart.tsx",
+      "sha256": "895a743031499f1297fbb7ea37f6cea34bd76d9ad58373bd3c42bf8ac7441ef1",
+      "bytes": 11115,
+      "copy": "895a743031499f1297fbb7ea37f6cea34bd76d9ad58373bd3c42bf8ac7441ef1.bin"
+    },
+    {
+      "path": "src/presentation/components/platform/account-screen.module.css",
+      "sha256": "fc65f581215cbc75f9dfeeca07dc16e2b2c613af3263f75841720640e4f4eebc",
+      "bytes": 1936,
+      "copy": "fc65f581215cbc75f9dfeeca07dc16e2b2c613af3263f75841720640e4f4eebc.bin"
+    },
+    {
+      "path": "src/presentation/components/platform/account-screen.tsx",
+      "sha256": "13c0f6b31eba0f8c82438a6b74e98ebfd903749922509f0fe4492af2608dba74",
+      "bytes": 9865,
+      "copy": "13c0f6b31eba0f8c82438a6b74e98ebfd903749922509f0fe4492af2608dba74.bin"
+    },
+    {
+      "path": "src/presentation/components/platform/audit-log.module.css",
+      "sha256": "16e5c17221dd090480615b13d9ef3c925e602f62286d551fe45e6c6b46914407",
+      "bytes": 1386,
+      "copy": "16e5c17221dd090480615b13d9ef3c925e602f62286d551fe45e6c6b46914407.bin"
+    },
+    {
+      "path": "src/presentation/components/platform/audit-log.tsx",
+      "sha256": "7a5fc6c7b1ccd77737eb127e1594b87396a63cd9b5be6cc8b8bd01f1e11c99be",
+      "bytes": 6917,
+      "copy": "7a5fc6c7b1ccd77737eb127e1594b87396a63cd9b5be6cc8b8bd01f1e11c99be.bin"
+    },
+    {
+      "path": "src/presentation/components/platform/baseline-reason-dialog.tsx",
+      "sha256": "be006520609a97bdbe69ada9ed71c5c7d054b134064e412fe6f100027bb0d365",
+      "bytes": 2964,
+      "copy": "be006520609a97bdbe69ada9ed71c5c7d054b134064e412fe6f100027bb0d365.bin"
+    },
+    {
+      "path": "src/presentation/components/platform/budget-actuals.module.css",
+      "sha256": "de57c2eb1b3ade44db38e2074da75ae219d245dcb1aaf6d41ef707e3bc2de42a",
+      "bytes": 2355,
+      "copy": "de57c2eb1b3ade44db38e2074da75ae219d245dcb1aaf6d41ef707e3bc2de42a.bin"
+    },
+    {
+      "path": "src/presentation/components/platform/budget-actuals.tsx",
+      "sha256": "23c6ab29665be3f2a0e154687f544fcb09b44f34727e18944eb8ea4c17d4e2a8",
+      "bytes": 24355,
+      "copy": "23c6ab29665be3f2a0e154687f544fcb09b44f34727e18944eb8ea4c17d4e2a8.bin"
+    },
+    {
+      "path": "src/presentation/components/platform/budget-screen.tsx",
+      "sha256": "4717bd9e6d07b2a8a9decb4c7cb8700c763d2d6061ff1016953c8372d8aaa074",
+      "bytes": 14896,
+      "copy": "4717bd9e6d07b2a8a9decb4c7cb8700c763d2d6061ff1016953c8372d8aaa074.bin"
+    },
+    {
+      "path": "src/presentation/components/platform/calculation-failures.tsx",
+      "sha256": "3cf44bbeb7c9a59ecf189ee024d8a10a3c5ade9230ff9621ac6ed59348c396c1",
+      "bytes": 1835,
+      "copy": "3cf44bbeb7c9a59ecf189ee024d8a10a3c5ade9230ff9621ac6ed59348c396c1.bin"
+    },
+    {
+      "path": "src/presentation/components/platform/catalog-management.module.css",
+      "sha256": "121025723997164ae8dae4bbc4bb6697090ecaffc20b6bb73d8a930d3da33d9b",
+      "bytes": 2672,
+      "copy": "121025723997164ae8dae4bbc4bb6697090ecaffc20b6bb73d8a930d3da33d9b.bin"
+    },
+    {
+      "path": "src/presentation/components/platform/catalog-management.tsx",
+      "sha256": "55a30d59c907c034434f6f526201231cd338a5377a8194059f240fda86c933c6",
+      "bytes": 37440,
+      "copy": "55a30d59c907c034434f6f526201231cd338a5377a8194059f240fda86c933c6.bin"
+    },
+    {
+      "path": "src/presentation/components/platform/change-set-detail.tsx",
+      "sha256": "3d148dc0434a3efbae46df77ad7b24d8c80eccf7933c436f3c10f79254feb507",
+      "bytes": 27832,
+      "copy": "3d148dc0434a3efbae46df77ad7b24d8c80eccf7933c436f3c10f79254feb507.bin"
+    },
+    {
+      "path": "src/presentation/components/platform/comparison-amount-table.tsx",
+      "sha256": "022230901ca078a537e5dce5a2bba4a9a49820c0dd84c5096d05295d90bd0442",
+      "bytes": 2061,
+      "copy": "022230901ca078a537e5dce5a2bba4a9a49820c0dd84c5096d05295d90bd0442.bin"
+    },
+    {
+      "path": "src/presentation/components/platform/comparisons.tsx",
+      "sha256": "06b41bd6f4472355491b2f389a0a9ede7eae4960d4beb686b670bac6d5d21418",
+      "bytes": 18054,
+      "copy": "06b41bd6f4472355491b2f389a0a9ede7eae4960d4beb686b670bac6d5d21418.bin"
+    },
+    {
+      "path": "src/presentation/components/platform/confirm-dialog.module.css",
+      "sha256": "9c761414fe0d2e26939ec0815940af652f43221ec47b13a3cc28f4ae514af068",
+      "bytes": 925,
+      "copy": "9c761414fe0d2e26939ec0815940af652f43221ec47b13a3cc28f4ae514af068.bin"
+    },
+    {
+      "path": "src/presentation/components/platform/confirm-dialog.tsx",
+      "sha256": "c36e0c4131b3e3b03b16e0dd343436becea882434d695184868fd580a199c839",
+      "bytes": 2385,
+      "copy": "c36e0c4131b3e3b03b16e0dd343436becea882434d695184868fd580a199c839.bin"
+    },
+    {
+      "path": "src/presentation/components/platform/fork-dialog.tsx",
+      "sha256": "d7b9988ba84bef47547359b6627d227cec171357eb9e3e03921496fd1f31d4c6",
+      "bytes": 3558,
+      "copy": "d7b9988ba84bef47547359b6627d227cec171357eb9e3e03921496fd1f31d4c6.bin"
+    },
+    {
+      "path": "src/presentation/components/platform/import-dialog.tsx",
+      "sha256": "2e86a131283ebb7fff49e5fc95bd86180df3ff785c2a602594baa042af3ef515",
+      "bytes": 6225,
+      "copy": "2e86a131283ebb7fff49e5fc95bd86180df3ff785c2a602594baa042af3ef515.bin"
+    },
+    {
+      "path": "src/presentation/components/platform/model-data-review.tsx",
+      "sha256": "3964336d5a8fb276df6b8ccb1c37b845cc7d699a93e22dddde1bfc8406159e59",
+      "bytes": 17934,
+      "copy": "3964336d5a8fb276df6b8ccb1c37b845cc7d699a93e22dddde1bfc8406159e59.bin"
+    },
+    {
+      "path": "src/presentation/components/platform/organization-billing.tsx",
+      "sha256": "e1737ec29df1eb849ff13212720f1e8e221e66a8d55b0980e7e885d30db6ad1b",
+      "bytes": 25886,
+      "copy": "e1737ec29df1eb849ff13212720f1e8e221e66a8d55b0980e7e885d30db6ad1b.bin"
+    },
+    {
+      "path": "src/presentation/components/platform/organization-exchange-rates.tsx",
+      "sha256": "956e8b7990bf0b12c04749ed271ab94a3cde55fcac40f31bcc2b061d893ac256",
+      "bytes": 6785,
+      "copy": "956e8b7990bf0b12c04749ed271ab94a3cde55fcac40f31bcc2b061d893ac256.bin"
+    },
+    {
+      "path": "src/presentation/components/platform/organization-settings.module.css",
+      "sha256": "b2dce05606746d0f044bbad917fb563fe7d9569c69fec62354f8657f81dae9b6",
+      "bytes": 2560,
+      "copy": "b2dce05606746d0f044bbad917fb563fe7d9569c69fec62354f8657f81dae9b6.bin"
+    },
+    {
+      "path": "src/presentation/components/platform/organization-settings.tsx",
+      "sha256": "b91f75b60c4f0f056218b135ec6a5747f79a323b4e14389e1f87760a1c7f6441",
+      "bytes": 18207,
+      "copy": "b91f75b60c4f0f056218b135ec6a5747f79a323b4e14389e1f87760a1c7f6441.bin"
+    },
+    {
+      "path": "src/presentation/components/platform/platform-projects.module.css",
+      "sha256": "9712816851c68d436e4d0652086e9eb0ff09302857cb9a2e013b013fd69b7f39",
+      "bytes": 3561,
+      "copy": "9712816851c68d436e4d0652086e9eb0ff09302857cb9a2e013b013fd69b7f39.bin"
+    },
+    {
+      "path": "src/presentation/components/platform/platform-roles.tsx",
+      "sha256": "ecb189f74d5060adabbb081b1512291da976eee63ad742d633e5784da735ab79",
+      "bytes": 7451,
+      "copy": "ecb189f74d5060adabbb081b1512291da976eee63ad742d633e5784da735ab79.bin"
+    },
+    {
+      "path": "src/presentation/components/platform/platform-table.module.css",
+      "sha256": "2f7443f21171b1ce880c24628814c6a7faeb2dc71bd52244220f2556c08bdbcb",
+      "bytes": 430,
+      "copy": "2f7443f21171b1ce880c24628814c6a7faeb2dc71bd52244220f2556c08bdbcb.bin"
+    },
+    {
+      "path": "src/presentation/components/platform/platform-table.tsx",
+      "sha256": "926dc0604b801183ef6f308c03e7d039af0b987d1b91a93ccefedb61552cfa5d",
+      "bytes": 626,
+      "copy": "926dc0604b801183ef6f308c03e7d039af0b987d1b91a93ccefedb61552cfa5d.bin"
+    },
+    {
+      "path": "src/presentation/components/platform/platform-tabs.tsx",
+      "sha256": "801acc1980fc4dddae037e7aab375c0314606480e19167dbaee5e0c07387432a",
+      "bytes": 1748,
+      "copy": "801acc1980fc4dddae037e7aab375c0314606480e19167dbaee5e0c07387432a.bin"
+    },
+    {
+      "path": "src/presentation/components/platform/privacy-notice.module.css",
+      "sha256": "edc2e9b0d11ca8559e6742d6025d8e5a07f98825937e5e8f959ce37a0e918064",
+      "bytes": 564,
+      "copy": "edc2e9b0d11ca8559e6742d6025d8e5a07f98825937e5e8f959ce37a0e918064.bin"
+    },
+    {
+      "path": "src/presentation/components/platform/privacy-notice.tsx",
+      "sha256": "01ff5547efebb19066a92065b59e4ed982277d0ec4cd3c107ca82d70357eb41c",
+      "bytes": 10524,
+      "copy": "01ff5547efebb19066a92065b59e4ed982277d0ec4cd3c107ca82d70357eb41c.bin"
+    },
+    {
+      "path": "src/presentation/components/platform/project-detail.tsx",
+      "sha256": "061a8dc438a8a489e03be88ea1b07efe6a1d727565b19add1f86f895a13074e3",
+      "bytes": 12677,
+      "copy": "061a8dc438a8a489e03be88ea1b07efe6a1d727565b19add1f86f895a13074e3.bin"
+    },
+    {
+      "path": "src/presentation/components/platform/project-form.tsx",
+      "sha256": "ff479125ef51d5471c06f3a73c310fdb78bb9736a0d91eb7bfa8d80193eb7e0d",
+      "bytes": 2446,
+      "copy": "ff479125ef51d5471c06f3a73c310fdb78bb9736a0d91eb7bfa8d80193eb7e0d.bin"
+    },
+    {
+      "path": "src/presentation/components/platform/project-list.tsx",
+      "sha256": "1563e5070d6fe2d64a8b255ee82fa14d06571aab4f4dcefc60a0967e17900bd1",
+      "bytes": 5257,
+      "copy": "1563e5070d6fe2d64a8b255ee82fa14d06571aab4f4dcefc60a0967e17900bd1.bin"
+    },
+    {
+      "path": "src/presentation/components/platform/public-links-panel.tsx",
+      "sha256": "ff553c4f5cf207c5c1cc49d3a0c253b35e98c60f9d208bf97f148f5881e2e503",
+      "bytes": 7549,
+      "copy": "ff553c4f5cf207c5c1cc49d3a0c253b35e98c60f9d208bf97f148f5881e2e503.bin"
+    },
+    {
+      "path": "src/presentation/components/platform/run-status.tsx",
+      "sha256": "807949e45cec22212a820022eb81ee0da46556172f76fdfefb8793fe31912925",
+      "bytes": 578,
+      "copy": "807949e45cec22212a820022eb81ee0da46556172f76fdfefb8793fe31912925.bin"
+    },
+    {
+      "path": "src/presentation/components/platform/save-dialogs.tsx",
+      "sha256": "48078c0dab203b22d6f130c4ee0bb08208804b8530e37996083bc9dd0cb4d4a1",
+      "bytes": 6989,
+      "copy": "48078c0dab203b22d6f130c4ee0bb08208804b8530e37996083bc9dd0cb4d4a1.bin"
+    },
+    {
+      "path": "src/presentation/components/platform/scenario-context.module.css",
+      "sha256": "39d9248171a6fe25be83df016260f2e711eca5b2bc3bc7b6fff7597e88fc78e4",
+      "bytes": 704,
+      "copy": "39d9248171a6fe25be83df016260f2e711eca5b2bc3bc7b6fff7597e88fc78e4.bin"
+    },
+    {
+      "path": "src/presentation/components/platform/scenario-context.tsx",
+      "sha256": "eca7ee3aa70952a4f22cad3306761103ce8f9df194b847fda24fda4869f4da93",
+      "bytes": 2385,
+      "copy": "eca7ee3aa70952a4f22cad3306761103ce8f9df194b847fda24fda4869f4da93.bin"
+    },
+    {
+      "path": "src/presentation/components/platform/scenario-page.tsx",
+      "sha256": "223e3a44fa0dc70887597f72c63f1ca01e5e98ce56d9b8212f9563eaf7490eb8",
+      "bytes": 17750,
+      "copy": "223e3a44fa0dc70887597f72c63f1ca01e5e98ce56d9b8212f9563eaf7490eb8.bin"
+    },
+    {
+      "path": "src/presentation/components/platform/shared-revision.tsx",
+      "sha256": "40fb9c16d69393f4a56b1a6909c37645494ec60a9771e6c35787c5919ce8dca2",
+      "bytes": 4599,
+      "copy": "40fb9c16d69393f4a56b1a6909c37645494ec60a9771e6c35787c5919ce8dca2.bin"
+    },
+    {
+      "path": "src/presentation/components/platform/stored-report.tsx",
+      "sha256": "a0feebdaf6cc25406f36429595cf89f339c02146a818d91ae684147886285ec5",
+      "bytes": 14102,
+      "copy": "a0feebdaf6cc25406f36429595cf89f339c02146a818d91ae684147886285ec5.bin"
+    },
+    {
+      "path": "src/presentation/components/presentation-summary.module.css",
+      "sha256": "60f22aa904fe189387a7e0162a892a226fd5d6450d5c6964cd8927892e85f5be",
+      "bytes": 4064,
+      "copy": "60f22aa904fe189387a7e0162a892a226fd5d6450d5c6964cd8927892e85f5be.bin"
+    },
+    {
+      "path": "src/presentation/components/presentation-summary.tsx",
+      "sha256": "ee4b6cd893ee41db7aeaa13b8a102b7434ea604480653a53e8d978628714f5f4",
+      "bytes": 6029,
+      "copy": "ee4b6cd893ee41db7aeaa13b8a102b7434ea604480653a53e8d978628714f5f4.bin"
+    },
+    {
+      "path": "src/presentation/components/recommended-mix-panel.module.css",
+      "sha256": "50052f733305889272d3e974bc940e3d4b1fcb9a6d1018fa7a5696766f048f73",
+      "bytes": 1579,
+      "copy": "50052f733305889272d3e974bc940e3d4b1fcb9a6d1018fa7a5696766f048f73.bin"
+    },
+    {
+      "path": "src/presentation/components/recommended-mix-panel.tsx",
+      "sha256": "13414925b7fb77f7c4fe72c34d2fe1e8b57b394d5d588b87174e6c39e6e11550",
+      "bytes": 8415,
+      "copy": "13414925b7fb77f7c4fe72c34d2fe1e8b57b394d5d588b87174e6c39e6e11550.bin"
+    },
+    {
+      "path": "src/presentation/components/record-line.module.css",
+      "sha256": "c8643dc93ab6985fe8c8234fa2b268fa39720717d349e1713b63d95da3f692e9",
+      "bytes": 137,
+      "copy": "c8643dc93ab6985fe8c8234fa2b268fa39720717d349e1713b63d95da3f692e9.bin"
+    },
+    {
+      "path": "src/presentation/components/record-line.tsx",
+      "sha256": "452695d5cef0741a958be4fd90bb194f2ded238b71bbd63218f6514b3791b432",
+      "bytes": 615,
+      "copy": "452695d5cef0741a958be4fd90bb194f2ded238b71bbd63218f6514b3791b432.bin"
+    },
+    {
+      "path": "src/presentation/components/reference-version-field.tsx",
+      "sha256": "35e1b3aedc4b60e0be2592ec931ff74dcf8c3b094dc853d260b4d9c8923fe29a",
+      "bytes": 11995,
+      "copy": "35e1b3aedc4b60e0be2592ec931ff74dcf8c3b094dc853d260b4d9c8923fe29a.bin"
+    },
+    {
+      "path": "src/presentation/components/report-brief.module.css",
+      "sha256": "24afa59ef66f7e32d3656ebaf5687dd530ae1f93510ae148d9cb1a8573e1a5e3",
+      "bytes": 2797,
+      "copy": "24afa59ef66f7e32d3656ebaf5687dd530ae1f93510ae148d9cb1a8573e1a5e3.bin"
+    },
+    {
+      "path": "src/presentation/components/report-brief.tsx",
+      "sha256": "cb273c6c94790138b5ffcda3a2cbb18e9c6dee9856b0e65ff5f577526086d8ba",
+      "bytes": 3785,
+      "copy": "cb273c6c94790138b5ffcda3a2cbb18e9c6dee9856b0e65ff5f577526086d8ba.bin"
+    },
+    {
+      "path": "src/presentation/components/report-screen.module.css",
+      "sha256": "d4d2e388c654974069fd64993ddc34eefc3b74cc1037ec33fe71e472e2ae3f89",
+      "bytes": 3977,
+      "copy": "d4d2e388c654974069fd64993ddc34eefc3b74cc1037ec33fe71e472e2ae3f89.bin"
+    },
+    {
+      "path": "src/presentation/components/report-screen.tsx",
+      "sha256": "50a9de5b71b7371f253a8cbc6f1e5d9ae727aef259d305c8ae1d60b400c4090d",
+      "bytes": 10176,
+      "copy": "50a9de5b71b7371f253a8cbc6f1e5d9ae727aef259d305c8ae1d60b400c4090d.bin"
+    },
+    {
+      "path": "src/presentation/components/report-view.module.css",
+      "sha256": "f13dcc6bf3604f2c6ab6383f7178065e0726403f1e787f028777261832a768df",
+      "bytes": 9045,
+      "copy": "f13dcc6bf3604f2c6ab6383f7178065e0726403f1e787f028777261832a768df.bin"
+    },
+    {
+      "path": "src/presentation/components/report-view.tsx",
+      "sha256": "5b72b6dad90c87d525ff6dd8e3edc84d145f2f6fea89cac3b41066e5eea98481",
+      "bytes": 22469,
+      "copy": "5b72b6dad90c87d525ff6dd8e3edc84d145f2f6fea89cac3b41066e5eea98481.bin"
+    },
+    {
+      "path": "src/presentation/components/review-home.module.css",
+      "sha256": "c34622ad56a118b2edfc3b7a24852aa8ceafe254537864effddf7df7ead37f04",
+      "bytes": 4008,
+      "copy": "c34622ad56a118b2edfc3b7a24852aa8ceafe254537864effddf7df7ead37f04.bin"
+    },
+    {
+      "path": "src/presentation/components/review-home.tsx",
+      "sha256": "5ac3966412520195b9a460debc162cd2241e56832e38045fa60b0991b58f1075",
+      "bytes": 4679,
+      "copy": "5ac3966412520195b9a460debc162cd2241e56832e38045fa60b0991b58f1075.bin"
+    },
+    {
+      "path": "src/presentation/components/scenario-gate.module.css",
+      "sha256": "2a503b57a70c755e19cc772221734a48bad1da58501fad31b4c140d89ecf86ff",
+      "bytes": 572,
+      "copy": "2a503b57a70c755e19cc772221734a48bad1da58501fad31b4c140d89ecf86ff.bin"
+    },
+    {
+      "path": "src/presentation/components/scenario-gate.tsx",
+      "sha256": "1e83ac9aa11acf958e6756dacb8e6655c986f1564cda41c3bfc7cdfc91fd7cca",
+      "bytes": 3428,
+      "copy": "1e83ac9aa11acf958e6756dacb8e6655c986f1564cda41c3bfc7cdfc91fd7cca.bin"
+    },
+    {
+      "path": "src/presentation/components/scenario-library.module.css",
+      "sha256": "d156fec1fc86307d045275822503c73c4721689b2a11ec5ff1984f3e4b8c17d7",
+      "bytes": 3476,
+      "copy": "d156fec1fc86307d045275822503c73c4721689b2a11ec5ff1984f3e4b8c17d7.bin"
+    },
+    {
+      "path": "src/presentation/components/scenario-library.tsx",
+      "sha256": "57524b1960babb6b00ad24939f527ab9c388cd1e33a1503f8da0c97dd416cf86",
+      "bytes": 18987,
+      "copy": "57524b1960babb6b00ad24939f527ab9c388cd1e33a1503f8da0c97dd416cf86.bin"
+    },
+    {
+      "path": "src/presentation/components/scroll-region.tsx",
+      "sha256": "2e5f79e09ee49594e3da011a65f3e7b0749d0ef61653870c8547079faff3c43a",
+      "bytes": 6632,
+      "copy": "2e5f79e09ee49594e3da011a65f3e7b0749d0ef61653870c8547079faff3c43a.bin"
+    },
+    {
+      "path": "src/presentation/components/sensitivity-chart.module.css",
+      "sha256": "7910b7d170dc5374973ba497f7b1c72221fdcb0f77e0f9a7c864f32bf55d5bc2",
+      "bytes": 2730,
+      "copy": "7910b7d170dc5374973ba497f7b1c72221fdcb0f77e0f9a7c864f32bf55d5bc2.bin"
+    },
+    {
+      "path": "src/presentation/components/sensitivity-chart.tsx",
+      "sha256": "2d26010e4eb16f3ba6522ac9197f89098aaa1159400a8b9893de9cd16ed8c40c",
+      "bytes": 5380,
+      "copy": "2d26010e4eb16f3ba6522ac9197f89098aaa1159400a8b9893de9cd16ed8c40c.bin"
+    },
+    {
+      "path": "src/presentation/components/side-drawer.module.css",
+      "sha256": "6b69fe92ef398fdcdc0c75cde3ccf57072f0b57b5bd3f766207e003e53eb24d0",
+      "bytes": 1060,
+      "copy": "6b69fe92ef398fdcdc0c75cde3ccf57072f0b57b5bd3f766207e003e53eb24d0.bin"
+    },
+    {
+      "path": "src/presentation/components/side-drawer.tsx",
+      "sha256": "0ab329777ed3aadea9de1cd429798068d5b869f791a90c7d3625604e51b4556f",
+      "bytes": 5303,
+      "copy": "0ab329777ed3aadea9de1cd429798068d5b869f791a90c7d3625604e51b4556f.bin"
+    },
+    {
+      "path": "src/presentation/components/status-icon.module.css",
+      "sha256": "109f69a1e2fbe18e0b8f1bb927db4d432a79cbdd9a26febce5d0a98cf0f9997b",
+      "bytes": 296,
+      "copy": "109f69a1e2fbe18e0b8f1bb927db4d432a79cbdd9a26febce5d0a98cf0f9997b.bin"
+    },
+    {
+      "path": "src/presentation/components/status-icon.tsx",
+      "sha256": "823a84a8607cd37dc26d0cbcf60b661ca14675e151aa5dd5205680bf6d25b9d1",
+      "bytes": 1318,
+      "copy": "823a84a8607cd37dc26d0cbcf60b661ca14675e151aa5dd5205680bf6d25b9d1.bin"
+    },
+    {
+      "path": "src/presentation/components/summary-card.module.css",
+      "sha256": "5302ff63c71762c932ad94785c358fab82dc1757ef6f7f508d787b11e58f8ce6",
+      "bytes": 2527,
+      "copy": "5302ff63c71762c932ad94785c358fab82dc1757ef6f7f508d787b11e58f8ce6.bin"
+    },
+    {
+      "path": "src/presentation/components/term-tooltip.module.css",
+      "sha256": "6e30c28b8b031b51dfb4d794d99ef9fa0972aea03b7661e9688777f624dbd4db",
+      "bytes": 735,
+      "copy": "6e30c28b8b031b51dfb4d794d99ef9fa0972aea03b7661e9688777f624dbd4db.bin"
+    },
+    {
+      "path": "src/presentation/components/term-tooltip.tsx",
+      "sha256": "1e734de832b0caf25f7b31a29b874f9e35e62770b8258a691967ac3ed06ffd05",
+      "bytes": 1323,
+      "copy": "1e734de832b0caf25f7b31a29b874f9e35e62770b8258a691967ac3ed06ffd05.bin"
+    },
+    {
+      "path": "src/presentation/components/throughput-import.module.css",
+      "sha256": "3c63e6f6a786566ddac8ab3d2e9220178e0b59d18c1fff3dca82b9df2714669b",
+      "bytes": 3175,
+      "copy": "3c63e6f6a786566ddac8ab3d2e9220178e0b59d18c1fff3dca82b9df2714669b.bin"
+    },
+    {
+      "path": "src/presentation/components/throughput-import.tsx",
+      "sha256": "875ebfbcc3eabca2c6a975db748cf2807d0ae10adca649b1af5d21afe9f2f366",
+      "bytes": 13250,
+      "copy": "875ebfbcc3eabca2c6a975db748cf2807d0ae10adca649b1af5d21afe9f2f366.bin"
+    },
+    {
+      "path": "src/presentation/components/throughput-source-banner.module.css",
+      "sha256": "d3a427c3d21b4eecb68ee4d2434822ab781bf355facd4412f6f2904c64136665",
+      "bytes": 911,
+      "copy": "d3a427c3d21b4eecb68ee4d2434822ab781bf355facd4412f6f2904c64136665.bin"
+    },
+    {
+      "path": "src/presentation/components/throughput-source-banner.tsx",
+      "sha256": "d0e9eb8732db12046e38ae311f998a9105092f52561b05e5cbc3f8de644b40ab",
+      "bytes": 3379,
+      "copy": "d0e9eb8732db12046e38ae311f998a9105092f52561b05e5cbc3f8de644b40ab.bin"
+    },
+    {
+      "path": "src/presentation/components/tipping-point-card.tsx",
+      "sha256": "cfa063d197b8c33c6e487e09762ba2d11f5d226326fbeb4a791e9a4e00edc2f8",
+      "bytes": 2631,
+      "copy": "cfa063d197b8c33c6e487e09762ba2d11f5d226326fbeb4a791e9a4e00edc2f8.bin"
+    },
+    {
+      "path": "src/presentation/components/use-bar-offset.ts",
+      "sha256": "dcf7af3a64b517562e374cddbc58441d83e5ca172e30bc6c7f6c00b83308f8b8",
+      "bytes": 1334,
+      "copy": "dcf7af3a64b517562e374cddbc58441d83e5ca172e30bc6c7f6c00b83308f8b8.bin"
+    },
+    {
+      "path": "src/presentation/components/use-element-width.ts",
+      "sha256": "bdf6817a2d5fb1616119b3d0e4262f6056a87c33bf99b2c6321b6b59d052ba8c",
+      "bytes": 1446,
+      "copy": "bdf6817a2d5fb1616119b3d0e4262f6056a87c33bf99b2c6321b6b59d052ba8c.bin"
+    },
+    {
+      "path": "src/presentation/components/vendor-price-table.tsx",
+      "sha256": "2b3773baef9bf9a43b75bacff5fdf3a8053eb1e9c5e2cdd55ffbccfbdb5f5d19",
+      "bytes": 7110,
+      "copy": "2b3773baef9bf9a43b75bacff5fdf3a8053eb1e9c5e2cdd55ffbccfbdb5f5d19.bin"
+    },
+    {
+      "path": "src/presentation/components/view-mode-toggle.module.css",
+      "sha256": "92afa5c5edd664de770140fd14493eab193968e0f5932cc09ec06dfabca992c8",
+      "bytes": 536,
+      "copy": "92afa5c5edd664de770140fd14493eab193968e0f5932cc09ec06dfabca992c8.bin"
+    },
+    {
+      "path": "src/presentation/components/view-mode-toggle.tsx",
+      "sha256": "dab77cd93ff13493c3936d61c344f8399d684c382c50981fc4bbf3fe0b9904c7",
+      "bytes": 962,
+      "copy": "dab77cd93ff13493c3936d61c344f8399d684c382c50981fc4bbf3fe0b9904c7.bin"
+    },
+    {
+      "path": "src/presentation/components/workloads-screen.module.css",
+      "sha256": "f2b05ff733876bb7ff0a85302db07e9a2e0b75cbdc13ef407bac794c08cbbfdd",
+      "bytes": 3368,
+      "copy": "f2b05ff733876bb7ff0a85302db07e9a2e0b75cbdc13ef407bac794c08cbbfdd.bin"
+    },
+    {
+      "path": "src/presentation/components/workloads-screen.tsx",
+      "sha256": "93fa9d3e6ee2bbcfb10f73629286475f99038a005c18a6e0642359017873eea5",
+      "bytes": 12875,
+      "copy": "93fa9d3e6ee2bbcfb10f73629286475f99038a005c18a6e0642359017873eea5.bin"
+    },
+    {
+      "path": "src/presentation/enterprise/acp-decision-review.module.css",
+      "sha256": "a8fd79362c3d7240f6884eaa6a474dda3bef2e757589eeb56955b125e5a865fb",
+      "bytes": 1149,
+      "copy": "a8fd79362c3d7240f6884eaa6a474dda3bef2e757589eeb56955b125e5a865fb.bin"
+    },
+    {
+      "path": "src/presentation/enterprise/actuals-screen.tsx",
+      "sha256": "e4e7a31f1c9e01ffa1b2482451aea89d95822a05c22669b3428ab759ecba25d8",
+      "bytes": 15351,
+      "copy": "e4e7a31f1c9e01ffa1b2482451aea89d95822a05c22669b3428ab759ecba25d8.bin"
+    },
+    {
+      "path": "src/presentation/enterprise/billing-counterfactual-editor.tsx",
+      "sha256": "ef05eba05f1483a12f5f283fafceb455dc48e61d21f8211f9f8a9bbd5dc9a1d8",
+      "bytes": 2962,
+      "copy": "ef05eba05f1483a12f5f283fafceb455dc48e61d21f8211f9f8a9bbd5dc9a1d8.bin"
+    },
+    {
+      "path": "src/presentation/enterprise/billing-variance-detail.tsx",
+      "sha256": "be36f4fdfec051fef3e553df2c00b7fe7bed2f85fc23c71ed42ce3563135edb8",
+      "bytes": 2200,
+      "copy": "be36f4fdfec051fef3e553df2c00b7fe7bed2f85fc23c71ed42ce3563135edb8.bin"
+    },
+    {
+      "path": "src/presentation/enterprise/comparison-screen.tsx",
+      "sha256": "fec4b85a92549a11b202e89711b2cf1b28a7601199137db771c23097162ab530",
+      "bytes": 5091,
+      "copy": "fec4b85a92549a11b202e89711b2cf1b28a7601199137db771c23097162ab530.bin"
+    },
+    {
+      "path": "src/presentation/enterprise/contract-screen.tsx",
+      "sha256": "fc4809beba29cf36cff7128dcdecca82c522810e08ddbb53131cdf97fecf4288",
+      "bytes": 6505,
+      "copy": "fc4809beba29cf36cff7128dcdecca82c522810e08ddbb53131cdf97fecf4288.bin"
+    },
+    {
+      "path": "src/presentation/enterprise/contract-transition-panel.tsx",
+      "sha256": "13ed75b91e2daac610eb906ae611b30819bb021bf1638d2b5e3e7f00d3e5d144",
+      "bytes": 7183,
+      "copy": "13ed75b91e2daac610eb906ae611b30819bb021bf1638d2b5e3e7f00d3e5d144.bin"
+    },
+    {
+      "path": "src/presentation/enterprise/decision-analysis-graphs.module.css",
+      "sha256": "49f1ddc77a77b83cd025e498188b8f2d4906941f3e4444710da439ef76147911",
+      "bytes": 1098,
+      "copy": "49f1ddc77a77b83cd025e498188b8f2d4906941f3e4444710da439ef76147911.bin"
+    },
+    {
+      "path": "src/presentation/enterprise/decision-analysis-graphs.tsx",
+      "sha256": "7010c8e89fa43247264e8b39814b0907bb404ce2df324da4da2cb9f318c5cef4",
+      "bytes": 32897,
+      "copy": "7010c8e89fa43247264e8b39814b0907bb404ce2df324da4da2cb9f318c5cef4.bin"
+    },
+    {
+      "path": "src/presentation/enterprise/decision-baseline-notice.tsx",
+      "sha256": "fca37c5f09e0dfa59bae2bdab81e882a9007eec934d6f1523f78f15969d622e7",
+      "bytes": 1298,
+      "copy": "fca37c5f09e0dfa59bae2bdab81e882a9007eec934d6f1523f78f15969d622e7.bin"
+    },
+    {
+      "path": "src/presentation/enterprise/decision-commercial-screen.tsx",
+      "sha256": "5a51a80375c8274522c3294e62fa1491cfd37fda7a0e0c1946c4722be28392ff",
+      "bytes": 14916,
+      "copy": "5a51a80375c8274522c3294e62fa1491cfd37fda7a0e0c1946c4722be28392ff.bin"
+    },
+    {
+      "path": "src/presentation/enterprise/decision-followup-reasons.ts",
+      "sha256": "dac727ebf2dc963ead45945f0b5765c28f4ab8aa98eebedbf080a5493788ffec",
+      "bytes": 9259,
+      "copy": "dac727ebf2dc963ead45945f0b5765c28f4ab8aa98eebedbf080a5493788ffec.bin"
+    },
+    {
+      "path": "src/presentation/enterprise/decision-followup-screen.tsx",
+      "sha256": "44e1069025a206f5a9b058e6941763e6e2030d4c1952583736c1b80377d2f82d",
+      "bytes": 24007,
+      "copy": "44e1069025a206f5a9b058e6941763e6e2030d4c1952583736c1b80377d2f82d.bin"
+    },
+    {
+      "path": "src/presentation/enterprise/decision-hierarchy.module.css",
+      "sha256": "a0dc980af55a577844016490cc0921f61e306f80d1ed81b0ea0866996d18760b",
+      "bytes": 1019,
+      "copy": "a0dc980af55a577844016490cc0921f61e306f80d1ed81b0ea0866996d18760b.bin"
+    },
+    {
+      "path": "src/presentation/enterprise/decision-home-date-time.ts",
+      "sha256": "b44b080a6900b3139aa0f05a3a9aea980e1c48713e3712c5e28b0f37ac34ad3a",
+      "bytes": 1088,
+      "copy": "b44b080a6900b3139aa0f05a3a9aea980e1c48713e3712c5e28b0f37ac34ad3a.bin"
+    },
+    {
+      "path": "src/presentation/enterprise/decision-home-screen.tsx",
+      "sha256": "efa0b7ab86af9c08d9215db627e806970883e71824de7f2d76391ae598be6712",
+      "bytes": 17518,
+      "copy": "efa0b7ab86af9c08d9215db627e806970883e71824de7f2d76391ae598be6712.bin"
+    },
+    {
+      "path": "src/presentation/enterprise/decision-period-label.ts",
+      "sha256": "ed3e85386dfaada673f2c248adf398fc79532956b833f038d2b821cd890fd084",
+      "bytes": 1190,
+      "copy": "ed3e85386dfaada673f2c248adf398fc79532956b833f038d2b821cd890fd084.bin"
+    },
+    {
+      "path": "src/presentation/enterprise/decision-portfolio-screen.module.css",
+      "sha256": "1878eaa918d3ee21239aca193f4b6eec0dc46dd523389fa02bcde4d90482f81e",
+      "bytes": 1128,
+      "copy": "1878eaa918d3ee21239aca193f4b6eec0dc46dd523389fa02bcde4d90482f81e.bin"
+    },
+    {
+      "path": "src/presentation/enterprise/decision-portfolio-screen.tsx",
+      "sha256": "89b5c7f8ea4988d3024fa5ba456e14fb321f9ca7096142a41c59eff57198b923",
+      "bytes": 23912,
+      "copy": "89b5c7f8ea4988d3024fa5ba456e14fb321f9ca7096142a41c59eff57198b923.bin"
+    },
+    {
+      "path": "src/presentation/enterprise/decision-preview-summary.tsx",
+      "sha256": "9ed90327e7d0e4b5249cf8ad921741b1da3ac78c970ebf4fbb66750aaf1030e5",
+      "bytes": 3927,
+      "copy": "9ed90327e7d0e4b5249cf8ad921741b1da3ac78c970ebf4fbb66750aaf1030e5.bin"
+    },
+    {
+      "path": "src/presentation/enterprise/decision-review-screen.tsx",
+      "sha256": "fb76875641c7bab2991b3b6ce4f4c8fb0cba8d2785bc2373ff0a7bee9a70e8f9",
+      "bytes": 25741,
+      "copy": "fb76875641c7bab2991b3b6ce4f4c8fb0cba8d2785bc2373ff0a7bee9a70e8f9.bin"
+    },
+    {
+      "path": "src/presentation/enterprise/decision-workspace-screen.tsx",
+      "sha256": "e3798942c5c4d758cdf783de9462079070d441ee5a86356c79e1de6dbb2544fb",
+      "bytes": 27281,
+      "copy": "e3798942c5c4d758cdf783de9462079070d441ee5a86356c79e1de6dbb2544fb.bin"
+    },
+    {
+      "path": "src/presentation/enterprise/decision-workspace.module.css",
+      "sha256": "d57144721ae45675ae4426108664a7dc0b72407f47c6a01cc9dd3aff5f85f281",
+      "bytes": 2744,
+      "copy": "d57144721ae45675ae4426108664a7dc0b72407f47c6a01cc9dd3aff5f85f281.bin"
+    },
+    {
+      "path": "src/presentation/enterprise/demand-policy-editor.tsx",
+      "sha256": "24dd26635b4895e4306064bbe8055684e52fbb79b3abb6e66769060787c278a2",
+      "bytes": 6314,
+      "copy": "24dd26635b4895e4306064bbe8055684e52fbb79b3abb6e66769060787c278a2.bin"
+    },
+    {
+      "path": "src/presentation/enterprise/economics-screen.tsx",
+      "sha256": "d3d83396beb335bd1904a3ebad66dda569db076d5624e8fe1a08740525a3eaa0",
+      "bytes": 6719,
+      "copy": "d3d83396beb335bd1904a3ebad66dda569db076d5624e8fe1a08740525a3eaa0.bin"
+    },
+    {
+      "path": "src/presentation/enterprise/enterprise-editor.module.css",
+      "sha256": "ed5dc1ee0445d222f31c161b3fd5adf684629e8b47f63fda0580ab617e7c7bbc",
+      "bytes": 426,
+      "copy": "ed5dc1ee0445d222f31c161b3fd5adf684629e8b47f63fda0580ab617e7c7bbc.bin"
+    },
+    {
+      "path": "src/presentation/enterprise/enterprise-shell.module.css",
+      "sha256": "bcf779ada386c1f845853f4d6b80f2ebe94e1d531a84b7581e63193dfeafcab3",
+      "bytes": 10845,
+      "copy": "bcf779ada386c1f845853f4d6b80f2ebe94e1d531a84b7581e63193dfeafcab3.bin"
+    },
+    {
+      "path": "src/presentation/enterprise/enterprise-shell.tsx",
+      "sha256": "5ac018053408795f24623dfcac06b6eb525f7e910eda36a957069a101ba9c3c0",
+      "bytes": 21350,
+      "copy": "5ac018053408795f24623dfcac06b6eb525f7e910eda36a957069a101ba9c3c0.bin"
+    },
+    {
+      "path": "src/presentation/enterprise/enterprise-state.tsx",
+      "sha256": "de34ec5e4514967d73115667510653330df10e8e5b6a5c44e924084da5251a53",
+      "bytes": 1683,
+      "copy": "de34ec5e4514967d73115667510653330df10e8e5b6a5c44e924084da5251a53.bin"
+    },
+    {
+      "path": "src/presentation/enterprise/frozen-review-report.tsx",
+      "sha256": "f863b561f012d2a8db6fb90771e9b62475ef3a1b6d5bee0d29070f011d9b6a9d",
+      "bytes": 2658,
+      "copy": "f863b561f012d2a8db6fb90771e9b62475ef3a1b6d5bee0d29070f011d9b6a9d.bin"
+    },
+    {
+      "path": "src/presentation/enterprise/frozen-server-review-report.tsx",
+      "sha256": "3365b171e884449ddcfc56da01a860a5998e1dd6e2d6c0f23606fb6706c75eff",
+      "bytes": 4449,
+      "copy": "3365b171e884449ddcfc56da01a860a5998e1dd6e2d6c0f23606fb6706c75eff.bin"
+    },
+    {
+      "path": "src/presentation/enterprise/investment-comparison-result.tsx",
+      "sha256": "867da124fb51b8f490ee8f2e2293fde286b424b516356679fdea1e201e51222e",
+      "bytes": 3748,
+      "copy": "867da124fb51b8f490ee8f2e2293fde286b424b516356679fdea1e201e51222e.bin"
+    },
+    {
+      "path": "src/presentation/enterprise/investment-examples.tsx",
+      "sha256": "a72da41fa55b27416fa23ffc07f52a21183cfe23f92474ad754309280236e897",
+      "bytes": 3290,
+      "copy": "a72da41fa55b27416fa23ffc07f52a21183cfe23f92474ad754309280236e897.bin"
+    },
+    {
+      "path": "src/presentation/enterprise/investment-fields-editor.tsx",
+      "sha256": "0bb115f617f39665385c511e4a325def66c14a6466a32efe7b515522c8571aba",
+      "bytes": 15717,
+      "copy": "0bb115f617f39665385c511e4a325def66c14a6466a32efe7b515522c8571aba.bin"
+    },
+    {
+      "path": "src/presentation/enterprise/operations-screen.tsx",
+      "sha256": "112b76c85ccdfddc0c7ce53bbdf146a6db6315b91a44883d001b974ca9525c9b",
+      "bytes": 7437,
+      "copy": "112b76c85ccdfddc0c7ce53bbdf146a6db6315b91a44883d001b974ca9525c9b.bin"
+    },
+    {
+      "path": "src/presentation/enterprise/overview-screen.tsx",
+      "sha256": "9cf45902d89887ce0a94d2b9c61b7e7f13786783e95386dbb135c640179e7da8",
+      "bytes": 10404,
+      "copy": "9cf45902d89887ce0a94d2b9c61b7e7f13786783e95386dbb135c640179e7da8.bin"
+    },
+    {
+      "path": "src/presentation/enterprise/portfolio-result-detail.tsx",
+      "sha256": "295614fb7df91910a1c0cff139337afafaf22671441b1a5813cffaae2790b1a8",
+      "bytes": 3094,
+      "copy": "295614fb7df91910a1c0cff139337afafaf22671441b1a5813cffaae2790b1a8.bin"
+    },
+    {
+      "path": "src/presentation/enterprise/portfolio-screen.module.css",
+      "sha256": "4611ab0b9724666ac4e4504474ee2b625349291461c5098f2be2116f3600800d",
+      "bytes": 17765,
+      "copy": "4611ab0b9724666ac4e4504474ee2b625349291461c5098f2be2116f3600800d.bin"
+    },
+    {
+      "path": "src/presentation/enterprise/portfolio-screen.tsx",
+      "sha256": "f88e1f37ed12b206653d9e6b1b70093e96ba6ed27db0f1186d5f272206fc1681",
+      "bytes": 19946,
+      "copy": "f88e1f37ed12b206653d9e6b1b70093e96ba6ed27db0f1186d5f272206fc1681.bin"
+    },
+    {
+      "path": "src/presentation/enterprise/product-revenue-panel.tsx",
+      "sha256": "acf27330dcb718093f21cdebc14ee24c263babe00c3f8043c5062401b5d819e1",
+      "bytes": 5539,
+      "copy": "acf27330dcb718093f21cdebc14ee24c263babe00c3f8043c5062401b5d819e1.bin"
+    },
+    {
+      "path": "src/presentation/enterprise/product-screen.tsx",
+      "sha256": "273af932b43e2c4eb800a1c2bfa06025e481b1f354c6789931ed55002c213fc7",
+      "bytes": 9668,
+      "copy": "273af932b43e2c4eb800a1c2bfa06025e481b1f354c6789931ed55002c213fc7.bin"
+    },
+    {
+      "path": "src/presentation/enterprise/public-analysis.module.css",
+      "sha256": "dead739c6023164a47350247178b7f90c3a5f1487398229c34d04b6749988313",
+      "bytes": 1312,
+      "copy": "dead739c6023164a47350247178b7f90c3a5f1487398229c34d04b6749988313.bin"
+    },
+    {
+      "path": "src/presentation/enterprise/redeployment-plan-editor.tsx",
+      "sha256": "2d1fca73a69db4dbac4b5e054c3a5ed2bbe86f98e2022d4b4d418c6e872727af",
+      "bytes": 9597,
+      "copy": "2d1fca73a69db4dbac4b5e054c3a5ed2bbe86f98e2022d4b4d418c6e872727af.bin"
+    },
+    {
+      "path": "src/presentation/enterprise/resource-screen.tsx",
+      "sha256": "f24a8e2d1f6caa26a38fadf6e7a39c6e2ab297318c52a530e90a6ca8953e2766",
+      "bytes": 6233,
+      "copy": "f24a8e2d1f6caa26a38fadf6e7a39c6e2ab297318c52a530e90a6ca8953e2766.bin"
+    },
+    {
+      "path": "src/presentation/enterprise/review-output.module.css",
+      "sha256": "2c37be2dd0bffd960ff383d7d78af47dfb1c65f5f33f373e18f92bfac347e68d",
+      "bytes": 872,
+      "copy": "2c37be2dd0bffd960ff383d7d78af47dfb1c65f5f33f373e18f92bfac347e68d.bin"
+    },
+    {
+      "path": "src/presentation/enterprise/review-screen.tsx",
+      "sha256": "6d7edf251c90d0d9fd79d22df14aef7b1fa15cf70c447ab5c3a9750716676ae3",
+      "bytes": 9293,
+      "copy": "6d7edf251c90d0d9fd79d22df14aef7b1fa15cf70c447ab5c3a9750716676ae3.bin"
+    },
+    {
+      "path": "src/presentation/enterprise/screen-dialog.tsx",
+      "sha256": "30418f378efbb2f85fc2d21abc6c14384a0c8367272c39ac1d14ff6f6287db39",
+      "bytes": 1287,
+      "copy": "30418f378efbb2f85fc2d21abc6c14384a0c8367272c39ac1d14ff6f6287db39.bin"
+    },
+    {
+      "path": "src/presentation/enterprise/screen-primitives.tsx",
+      "sha256": "7fb01f5033e0868f31d8c89885ca636ba0523d4f505fd0bd866e4129cf5fdcde",
+      "bytes": 3266,
+      "copy": "7fb01f5033e0868f31d8c89885ca636ba0523d4f505fd0bd866e4129cf5fdcde.bin"
+    },
+    {
+      "path": "src/presentation/enterprise/screens.module.css",
+      "sha256": "f3defc2519fb93b30b86c7065f9b3e5427ed84662f9728cd923b08a975bd1bd0",
+      "bytes": 10922,
+      "copy": "f3defc2519fb93b30b86c7065f9b3e5427ed84662f9728cd923b08a975bd1bd0.bin"
+    },
+    {
+      "path": "src/presentation/enterprise/server-command-recovery.tsx",
+      "sha256": "bcb7e917cc9153af18404351db13d2eebf2c4e61edbd07fb9a4fe5c8556772e6",
+      "bytes": 4775,
+      "copy": "bcb7e917cc9153af18404351db13d2eebf2c4e61edbd07fb9a4fe5c8556772e6.bin"
+    },
+    {
+      "path": "src/presentation/enterprise/server-measurement-panel.tsx",
+      "sha256": "a77faa1b9bdd01487a560c73800978d8e3d1f667b6eb0f12ac85f314b67fddb6",
+      "bytes": 11039,
+      "copy": "a77faa1b9bdd01487a560c73800978d8e3d1f667b6eb0f12ac85f314b67fddb6.bin"
+    },
+    {
+      "path": "src/presentation/enterprise/server-tca-panel.tsx",
+      "sha256": "0d6aa7c9c1f3cb8c0badac8d3bacdfd3e6ecbdc90922f31f75a379afd49dcc6d",
+      "bytes": 11558,
+      "copy": "0d6aa7c9c1f3cb8c0badac8d3bacdfd3e6ecbdc90922f31f75a379afd49dcc6d.bin"
+    },
+    {
+      "path": "src/presentation/enterprise/server-workspace.module.css",
+      "sha256": "53c0c3e4a33f15ae71c30d30506ab6d02dae9496c9ec8378124dcca57d8b3c23",
+      "bytes": 592,
+      "copy": "53c0c3e4a33f15ae71c30d30506ab6d02dae9496c9ec8378124dcca57d8b3c23.bin"
+    },
+    {
+      "path": "src/presentation/enterprise/service-screen.tsx",
+      "sha256": "17e377b68f650a2f698496d8a0ff774375b1519753f73753172e8f0bae4973d5",
+      "bytes": 9086,
+      "copy": "17e377b68f650a2f698496d8a0ff774375b1519753f73753172e8f0bae4973d5.bin"
+    },
+    {
+      "path": "src/presentation/enterprise/shared-resource-allocation-detail.tsx",
+      "sha256": "f9ac60d21119efddae3f56fd81e3d6efa3703ef6a3cb0c87962adcf3bb2c48c0",
+      "bytes": 2025,
+      "copy": "f9ac60d21119efddae3f56fd81e3d6efa3703ef6a3cb0c87962adcf3bb2c48c0.bin"
+    },
+    {
+      "path": "src/presentation/enterprise/supply-chain-display-labels.ts",
+      "sha256": "92f7f1b3379be6b2909e332a9d5570dda286afafc0c9ebde53ccab069d0f987d",
+      "bytes": 1272,
+      "copy": "92f7f1b3379be6b2909e332a9d5570dda286afafc0c9ebde53ccab069d0f987d.bin"
+    },
+    {
+      "path": "src/presentation/enterprise/supply-chain-followup-comparison.tsx",
+      "sha256": "54f7fe4cf51ca5f32c2d69c4da5e724383b4964344723d61bb683a89694affb3",
+      "bytes": 3925,
+      "copy": "54f7fe4cf51ca5f32c2d69c4da5e724383b4964344723d61bb683a89694affb3.bin"
+    },
+    {
+      "path": "src/presentation/enterprise/synthetic-measurement-plan.tsx",
+      "sha256": "ea9deb3af748e57db716ab507d41b161af200e1cd159e162999b9394ed772cd8",
+      "bytes": 5052,
+      "copy": "ea9deb3af748e57db716ab507d41b161af200e1cd159e162999b9394ed772cd8.bin"
+    },
+    {
+      "path": "src/presentation/enterprise/tc-detail-panel.tsx",
+      "sha256": "82aa94ec9d31926975489dcc6025d7543884dacee0f4802546546d04655a0760",
+      "bytes": 17845,
+      "copy": "82aa94ec9d31926975489dcc6025d7543884dacee0f4802546546d04655a0760.bin"
+    },
+    {
+      "path": "src/presentation/enterprise/tca-ledger-editor.tsx",
+      "sha256": "bc9a1931dfd633ce57627598cc1dfc3a0d2faa00e9360b1401dac1abc7f27963",
+      "bytes": 25673,
+      "copy": "bc9a1931dfd633ce57627598cc1dfc3a0d2faa00e9360b1401dac1abc7f27963.bin"
+    },
+    {
+      "path": "src/presentation/enterprise/tca-lineage-drawer.tsx",
+      "sha256": "4fde03be9a3979d6e06c27d7e13dd8987236d3b19110164dcdc0d7b9df034d69",
+      "bytes": 14755,
+      "copy": "4fde03be9a3979d6e06c27d7e13dd8987236d3b19110164dcdc0d7b9df034d69.bin"
+    },
+    {
+      "path": "src/presentation/enterprise/tca-result-detail.tsx",
+      "sha256": "c04d14b197c8453d853c977c47f5472d02e461447b5ddad0f961ef7e036bb1ea",
+      "bytes": 10485,
+      "copy": "c04d14b197c8453d853c977c47f5472d02e461447b5ddad0f961ef7e036bb1ea.bin"
+    },
+    {
+      "path": "src/presentation/enterprise/workspace-feedback.tsx",
+      "sha256": "08cfc2c500d340c9253d7f3be72de5b32a3dc57863c4dd025d9917acac46410c",
+      "bytes": 1145,
+      "copy": "08cfc2c500d340c9253d7f3be72de5b32a3dc57863c4dd025d9917acac46410c.bin"
+    },
+    {
+      "path": "src/presentation/platform/platform-error.ts",
+      "sha256": "a5713828f2af42bd0d7d636c93bbd9a605ab8b83e243e9ccae32925bb4e3b280",
+      "bytes": 2749,
+      "copy": "a5713828f2af42bd0d7d636c93bbd9a605ab8b83e243e9ccae32925bb4e3b280.bin"
+    },
+    {
+      "path": "src/presentation/styles/tokens.css",
+      "sha256": "772492c48d9fab33c266682c0c873e661b7ce6cbc3599c5dafc7751d42d38dec",
+      "bytes": 14029,
+      "copy": "772492c48d9fab33c266682c0c873e661b7ce6cbc3599c5dafc7751d42d38dec.bin"
+    },
+    {
+      "path": "test/e2e/enterprise-ui-final/screens.spec.ts",
+      "sha256": "5c9961fa040ad1a055735e7178a9d24372e62d6226b3605442d26d3524dc30ae",
+      "bytes": 15311,
+      "copy": "5c9961fa040ad1a055735e7178a9d24372e62d6226b3605442d26d3524dc30ae.bin"
+    },
+    {
+      "path": "test/e2e/enterprise-ui-v6v7/journeys.spec.ts",
+      "sha256": "7f794abf69f8b3088ada9433715eceba648c43d5d957617b7e06a3e226ed12f7",
+      "bytes": 15605,
+      "copy": "7f794abf69f8b3088ada9433715eceba648c43d5d957617b7e06a3e226ed12f7.bin"
+    },
+    {
+      "path": "test/e2e/enterprise-ui-v6v7/native-zoom.spec.ts",
+      "sha256": "f349ea1addb71a38174c5c7edd897e04c56c406d802e49a51d74e6453cfc2f49",
+      "bytes": 4102,
+      "copy": "f349ea1addb71a38174c5c7edd897e04c56c406d802e49a51d74e6453cfc2f49.bin"
+    },
+    {
+      "path": "test/e2e/enterprise-ui-v6v7/shell-context.spec.ts",
+      "sha256": "f2bf601310b576558a15c5936491c067fa973a40fc792801a6cf2baaa517f2ea",
+      "bytes": 7840,
+      "copy": "f2bf601310b576558a15c5936491c067fa973a40fc792801a6cf2baaa517f2ea.bin"
+    },
+    {
+      "path": "test/e2e/token-supply-chain-ui/flows.spec.ts",
+      "sha256": "093c7fe7552d53512ada0a0b13bd77fb8724402831280f41a8a60a1e827a4479",
+      "bytes": 21244,
+      "copy": "093c7fe7552d53512ada0a0b13bd77fb8724402831280f41a8a60a1e827a4479.bin"
+    },
+    {
+      "path": "test/integration/application/enterprise/decision-portfolio-view.test.ts",
+      "sha256": "66c5e21b87dce03626899fcc4f61b7e22396b1064bd9a6b3fe206d975ec6a489",
+      "bytes": 9466,
+      "copy": "66c5e21b87dce03626899fcc4f61b7e22396b1064bd9a6b3fe206d975ec6a489.bin"
+    },
+    {
+      "path": "test/integration/application/enterprise/decision-portfolio-workflow-view.test.ts",
+      "sha256": "105c6eaaee7a94c4919a4e281d957106ffff0787877da143cf843be05a4335ba",
+      "bytes": 5528,
+      "copy": "105c6eaaee7a94c4919a4e281d957106ffff0787877da143cf843be05a4335ba.bin"
+    },
+    {
+      "path": "test/integration/db/enterprise/supply-chain-portfolio-artifact-storage.test.ts",
+      "sha256": "8c331db7b49801a9d26cce86664ed4fc2fa7c25ba0d13dbeff67f2c82936c275",
+      "bytes": 7168,
+      "copy": "8c331db7b49801a9d26cce86664ed4fc2fa7c25ba0d13dbeff67f2c82936c275.bin"
+    },
+    {
+      "path": "test/integration/http/enterprise/decisions-api.test.ts",
+      "sha256": "043240cff08895b11e416dd4e3abd0c66e95da5137aa7dc36eedfbddc05a72e3",
+      "bytes": 20511,
+      "copy": "043240cff08895b11e416dd4e3abd0c66e95da5137aa7dc36eedfbddc05a72e3.bin"
+    },
+    {
+      "path": "test/integration/http/enterprise/investment-portfolios-api.test.ts",
+      "sha256": "2d4edaf5bd30183e9075c1bff0ed3b1f94771de371a574a42b9bcc3f0e1296f0",
+      "bytes": 12436,
+      "copy": "2d4edaf5bd30183e9075c1bff0ed3b1f94771de371a574a42b9bcc3f0e1296f0.bin"
+    },
+    {
+      "path": "test/integration/http/enterprise/portfolio-current-decision.test.ts",
+      "sha256": "9336f3d673c5040245d57aa88c4096d052fd3b4b2f4b29fbd3c4710479e33056",
+      "bytes": 7724,
+      "copy": "9336f3d673c5040245d57aa88c4096d052fd3b4b2f4b29fbd3c4710479e33056.bin"
+    },
+    {
+      "path": "test/integration/http/enterprise/portfolio-state-read.test.ts",
+      "sha256": "015119131c09dae19757805154db565889b8810a9b5996fc58a35034bb25d60a",
+      "bytes": 21957,
+      "copy": "015119131c09dae19757805154db565889b8810a9b5996fc58a35034bb25d60a.bin"
+    },
+    {
+      "path": "test/support/enterprise-test-storage-budget.mjs",
+      "sha256": "0a6371589f4b9492621d1fe717f8d0ec1a5cd2d96a8412a71d28d731449a7213",
+      "bytes": 1694,
+      "copy": "0a6371589f4b9492621d1fe717f8d0ec1a5cd2d96a8412a71d28d731449a7213.bin"
+    },
+    {
+      "path": "test/support/enterprise-ui-next-http-entry.ts",
+      "sha256": "c6e7d18ce742d532eca11e4b4de46bfd166a42e7316b86e527eccb6f7604827b",
+      "bytes": 3064,
+      "copy": "c6e7d18ce742d532eca11e4b4de46bfd166a42e7316b86e527eccb6f7604827b.bin"
+    },
+    {
+      "path": "test/support/token-supply-chain-ui-playwright.config.ts",
+      "sha256": "6f7599e36e741f3b128a5830be7494fd2ba1f68e13cdbed19f34220d2bb6b055",
+      "bytes": 1051,
+      "copy": "6f7599e36e741f3b128a5830be7494fd2ba1f68e13cdbed19f34220d2bb6b055.bin"
+    },
+    {
+      "path": "test/unit/application/enterprise/supply-chain-portfolio-reference.test.ts",
+      "sha256": "f4a721702e7075c6afaf9413cfe5affdb96b31e47143a1f4be3b56470db33280",
+      "bytes": 5335,
+      "copy": "f4a721702e7075c6afaf9413cfe5affdb96b31e47143a1f4be3b56470db33280.bin"
+    },
+    {
+      "path": "test/unit/infrastructure/api-client/decision-portfolio-api-client.test.ts",
+      "sha256": "ce42695adfac5a1dee71b5d223c7dacf4707829cfc848fa7b6f2cf79754cee9f",
+      "bytes": 2102,
+      "copy": "ce42695adfac5a1dee71b5d223c7dacf4707829cfc848fa7b6f2cf79754cee9f.bin"
+    },
+    {
+      "path": "test/unit/presentation/components/app-shell.test.tsx",
+      "sha256": "3b85cdc14887c4463f5b79456802ba9a1b7dd872aa9c909cd36c5c311d9d962f",
+      "bytes": 1571,
+      "copy": "3b85cdc14887c4463f5b79456802ba9a1b7dd872aa9c909cd36c5c311d9d962f.bin"
+    },
+    {
+      "path": "test/unit/presentation/enterprise/decision-analysis-graphs.test.tsx",
+      "sha256": "21eb07cb26a7162d39578fe6e5e83795ad1fd21e0ffa67d3a76060c879794578",
+      "bytes": 16123,
+      "copy": "21eb07cb26a7162d39578fe6e5e83795ad1fd21e0ffa67d3a76060c879794578.bin"
+    },
+    {
+      "path": "test/unit/presentation/enterprise/decision-home-review.test.tsx",
+      "sha256": "14a65e51ce72db86ccdeca37cee190baf3597a4650d926bf95db95edbf511d55",
+      "bytes": 1922,
+      "copy": "14a65e51ce72db86ccdeca37cee190baf3597a4650d926bf95db95edbf511d55.bin"
+    },
+    {
+      "path": "test/unit/presentation/enterprise/decision-portfolio-client.test.tsx",
+      "sha256": "26f199c0dbe2894a5dc85ad070dd362df93367104db6715a089683ac6e186d4a",
+      "bytes": 6181,
+      "copy": "26f199c0dbe2894a5dc85ad070dd362df93367104db6715a089683ac6e186d4a.bin"
+    },
+    {
+      "path": "test/unit/presentation/enterprise/decision-portfolio-screen.test.tsx",
+      "sha256": "e8b5387c0984f5afa5c66b275db55cafe7a6cff757dc40927a1e6e27b534a608",
+      "bytes": 9402,
+      "copy": "e8b5387c0984f5afa5c66b275db55cafe7a6cff757dc40927a1e6e27b534a608.bin"
+    },
+    {
+      "path": "test/unit/presentation/enterprise/decision-review-screen.test.tsx",
+      "sha256": "e6c5eeb8ea1738ab65cfeac57679e9b86d749ca3adbe8817b59b80daeb3a1bda",
+      "bytes": 4802,
+      "copy": "e6c5eeb8ea1738ab65cfeac57679e9b86d749ca3adbe8817b59b80daeb3a1bda.bin"
+    },
+    {
+      "path": "test/unit/presentation/enterprise/decision-supply-chain-comparison.test.tsx",
+      "sha256": "dfb6c9a95e5e22946426f9291dcfe12a0ef05681c2d3693ae3d46176449cc6b2",
+      "bytes": 14789,
+      "copy": "dfb6c9a95e5e22946426f9291dcfe12a0ef05681c2d3693ae3d46176449cc6b2.bin"
+    },
+    {
+      "path": "test/unit/presentation/enterprise/decision-supply-chain-workspace.test.tsx",
+      "sha256": "5abb40a71880ba55526288fa0317f786b910147ddd85f0a97981cafeee0d67b8",
+      "bytes": 22549,
+      "copy": "5abb40a71880ba55526288fa0317f786b910147ddd85f0a97981cafeee0d67b8.bin"
+    },
+    {
+      "path": "test/unit/presentation/enterprise/decision-workspace-review-requests.test.tsx",
+      "sha256": "761aef864aa82389318293411b316cf2640d494f9b5f540516cea8f8f2d7aaf0",
+      "bytes": 10140,
+      "copy": "761aef864aa82389318293411b316cf2640d494f9b5f540516cea8f8f2d7aaf0.bin"
+    },
+    {
+      "path": "test/unit/presentation/enterprise/portfolio-screen.test.tsx",
+      "sha256": "63e2804c7102bd913c91e1ad6be152be8fea86d0466aeba6edc706a1744edb5a",
+      "bytes": 3360,
+      "copy": "63e2804c7102bd913c91e1ad6be152be8fea86d0466aeba6edc706a1744edb5a.bin"
+    },
+    {
+      "path": "test/unit/presentation/enterprise/route-shell.test.tsx",
+      "sha256": "521e339826cda81e122e377df50298441375d6215c18256e40bea56e3496067e",
+      "bytes": 1564,
+      "copy": "521e339826cda81e122e377df50298441375d6215c18256e40bea56e3496067e.bin"
+    },
+    {
+      "path": "test/unit/presentation/enterprise/screen-primitives.test.tsx",
+      "sha256": "c990f691b7f6d9f4e720d400ad2a5e466be3bd63532081f09620d7030d335d9b",
+      "bytes": 837,
+      "copy": "c990f691b7f6d9f4e720d400ad2a5e466be3bd63532081f09620d7030d335d9b.bin"
+    },
+    {
+      "path": "test/unit/presentation/enterprise/supply-chain-decision-review-consumer.test.tsx",
+      "sha256": "c7ed9e093ab57e557affe4338627b48923ebbf1b8463aa3647331c3e8aa326e1",
+      "bytes": 9820,
+      "copy": "c7ed9e093ab57e557affe4338627b48923ebbf1b8463aa3647331c3e8aa326e1.bin"
+    },
+    {
+      "path": "test/unit/presentation/enterprise/supply-chain-followup-comparison.test.tsx",
+      "sha256": "7be1c20a39d1be8389aff003f9bae44aa1e225d71a19f87d49c99a1e8084d264",
+      "bytes": 6030,
+      "copy": "7be1c20a39d1be8389aff003f9bae44aa1e225d71a19f87d49c99a1e8084d264.bin"
+    },
+    {
+      "path": "test/unit/presentation/enterprise/ui-workspace.test.tsx",
+      "sha256": "b38cbd755d4d88a22088fa2bdcc146b9de46f7bdba73d60fb41b1d2108b07f59",
+      "bytes": 3799,
+      "copy": "b38cbd755d4d88a22088fa2bdcc146b9de46f7bdba73d60fb41b1d2108b07f59.bin"
+    },
+    {
+      "path": "tsconfig.json",
+      "sha256": "977df5357c62b7824d83cec4fc8cf767fcbafa816d6442deaa27ad5f6c1fd418",
+      "bytes": 1009,
+      "copy": "977df5357c62b7824d83cec4fc8cf767fcbafa816d6442deaa27ad5f6c1fd418.bin"
+    },
+    {
+      "path": "vitest.config.mts",
+      "sha256": "779fadbce63c10fea65c6fa6d4b9f566f7d955bb35e1aac125c9e7963bd98ec6",
+      "bytes": 3481,
+      "copy": "779fadbce63c10fea65c6fa6d4b9f566f7d955bb35e1aac125c9e7963bd98ec6.bin"
+    }
+  ],
+  "gitStatus": [
+    " M drizzle/meta/_journal.json",
+    " M package.json",
+    " M scripts/check-client-bundle.mjs",
+    " M scripts/model-cross-check.ts",
+    " M src/PRODUCT.md",
+    " M src/app/enterprise/[organizationId]/decision-cases/[caseId]/economics/page.tsx",
+    " M src/app/enterprise/[organizationId]/decision-cases/[caseId]/page.tsx",
+    " M src/app/enterprise/[organizationId]/decision-cases/[caseId]/review/page.tsx",
+    " M src/app/enterprise/[organizationId]/decision-cases/[caseId]/workspace/page.tsx",
+    " M src/app/enterprise/[organizationId]/decision-home/page.tsx",
+    " M src/app/enterprise/[organizationId]/page.tsx",
+    " M src/app/enterprise/[organizationId]/portfolios/[portfolioId]/decision/page.tsx",
+    " M src/app/enterprise/[organizationId]/portfolios/[portfolioId]/portfolio-client.tsx",
+    " M src/app/enterprise/decision-home-client.tsx",
+    " M src/app/enterprise/decision-home-page-client.tsx",
+    " M src/app/enterprise/decision-portfolio-client.tsx",
+    " M src/app/enterprise/decision-portfolio-page-client.tsx",
+    " M src/app/enterprise/decision-review-client.tsx",
+    " M src/app/enterprise/decision-review-page-client.tsx",
+    " M src/app/enterprise/decision-workspace-analysis.tsx",
+    " M src/app/enterprise/decision-workspace-client.tsx",
+    " M src/app/enterprise/decision-workspace-labor.tsx",
+    " M src/app/enterprise/decision-workspace-model-costs.tsx",
+    " M src/app/enterprise/decision-workspace-page-client.tsx",
+    " M src/app/enterprise/decision-workspace-record.tsx",
+    " M src/app/enterprise/decision-workspace-review-requests.tsx",
+    " M src/app/enterprise/demo-saved-review-client.tsx",
+    " M src/app/enterprise/demo-screen-clients.tsx",
+    " M src/app/enterprise/demo-state.tsx",
+    " M src/app/enterprise/demo-storage-feedback.tsx",
+    " M src/app/enterprise/demo-workspace-state.tsx",
+    " M src/app/enterprise/server-workspace-client.tsx",
+    " M src/app/layout.tsx",
+    " M src/app/models/models-page.tsx",
+    " M src/app/settings/data/catalog-management-client.tsx",
+    " M src/application/dtos/model-performance-view.ts",
+    " M src/application/enterprise/decision-analysis-engine-artifact.json",
+    " M src/application/enterprise/decision-analysis-engine-artifact.ts",
+    " M src/application/enterprise/decision-workflow-engine-artifact.json",
+    " M src/application/enterprise/decision-workflow-engine-artifact.ts",
+    " M src/application/enterprise/dtos/decision-analysis-jobs.ts",
+    " M src/application/enterprise/dtos/decision-home.ts",
+    " M src/application/enterprise/dtos/decision-labor-options.ts",
+    " M src/application/enterprise/dtos/decision-model-cost-preview.ts",
+    " M src/application/enterprise/dtos/decision-model-cost-projection.ts",
+    " M src/application/enterprise/dtos/decision-review-request.ts",
+    " M src/application/enterprise/dtos/decision-review.ts",
+    " M src/application/enterprise/dtos/decisions.ts",
+    " M src/application/enterprise/dtos/enterprise-reviews.ts",
+    " M src/application/enterprise/dtos/portfolio-evaluation.ts",
+    " M src/application/enterprise/dtos/screen-context.ts",
+    " M src/application/enterprise/evidence-reference-access.ts",
+    " M src/application/enterprise/mappers/decision-analysis-chart.ts",
+    " M src/application/enterprise/mappers/decision-comparison-graphs.ts",
+    " M src/application/enterprise/mappers/portfolio-workflow-costs.ts",
+    " M src/application/enterprise/portfolio-engine-artifact.json",
+    " M src/application/enterprise/portfolio-engine-artifact.ts",
+    " M src/application/enterprise/ports/decision-analysis-executor.ts",
+    " M src/application/enterprise/ports/decision-analysis-jobs.ts",
+    " M src/application/enterprise/ports/decision-analysis-labor-inputs.ts",
+    " M src/application/enterprise/ports/decision-analysis-public-inputs.ts",
+    " M src/application/enterprise/ports/decision-service-input-snapshots.ts",
+    " M src/application/enterprise/ports/decision-work-signal-store.ts",
+    " M src/application/enterprise/ports/enterprise-evaluation-repository.ts",
+    " M src/application/enterprise/ports/enterprise-review-reader.ts",
+    " M src/application/enterprise/ports/enterprise-unit-of-work.ts",
+    " M src/application/enterprise/ports/investment-unit-of-work.ts",
+    " M src/application/enterprise/ports/observation-repository.ts",
+    " M src/application/enterprise/ports/observation-unit-of-work.ts",
+    " M src/application/enterprise/ports/portfolio-budget-link-repository.ts",
+    " M src/application/enterprise/ports/project-baseline-mapping-repository.ts",
+    " M src/application/enterprise/project-decision-model-candidate-costs.ts",
+    " M src/application/enterprise/use-cases/decisions.ts",
+    " M src/application/enterprise/use-cases/evaluate-portfolio.ts",
+    " M src/application/enterprise/use-cases/export-portfolio-review.ts",
+    " M src/application/enterprise/use-cases/hydrate-decision-cost-graphs.ts",
+    " M src/application/enterprise/use-cases/hydrate-decision-sensitivity.ts",
+    " M src/application/enterprise/use-cases/hydrate-decision-service-quality.ts",
+    " M src/application/enterprise/use-cases/investments.ts",
+    " M src/application/enterprise/use-cases/manage-decision-execution.ts",
+    " M src/application/enterprise/use-cases/manage-decision-review.ts",
+    " M src/application/enterprise/use-cases/manage-decision-work-items.ts",
+    " M src/application/enterprise/use-cases/manage-decision-work-signals.ts",
+    " M src/application/enterprise/use-cases/materialize-decision-service-costs.ts",
+    " M src/application/enterprise/use-cases/observations.ts",
+    " M src/application/enterprise/use-cases/read-decision-comparison-graphs.ts",
+    " M src/application/enterprise/use-cases/read-decision-home.ts",
+    " M src/application/enterprise/use-cases/read-decision-labor-options.ts",
+    " M src/application/enterprise/use-cases/read-decision-model-cost-preview.ts",
+    " M src/application/enterprise/use-cases/read-decision-portfolio.ts",
+    " M src/application/enterprise/use-cases/read-decision-review.ts",
+    " M src/application/enterprise/use-cases/read-decision-service-inputs.ts",
+    " M src/application/enterprise/use-cases/read-decision-workspace.ts",
+    " M src/application/enterprise/use-cases/resolve-decision-analysis-job.ts",
+    " M src/application/enterprise/use-cases/run-decision-analysis-job.ts",
+    " M src/application/enterprise/use-cases/service-outcomes.ts",
+    " M src/application/platform/use-cases/ingestion/ingestion-runs.ts",
+    " M src/application/ports/model-performance-repository.ts",
+    " M src/application/providers/provider-input-consumers.ts",
+    " M src/application/reference-data/model-performance-snapshot.ts",
+    " M src/application/tca/decision-input-access.ts",
+    " M src/application/tca/engine-artifact.json",
+    " M src/application/tca/engine-artifact.ts",
+    " M src/application/tca/evidence-access.ts",
+    " M src/application/tca/ledger-read-access.ts",
+    " M src/application/tca/legacy-plan-projection-artifact.json",
+    " M src/application/tca/legacy-plan-projection-artifact.ts",
+    " M src/application/tca/ports/decision-model-cost-access.ts",
+    " M src/application/tca/ports/legacy-plan-projection-repository.ts",
+    " M src/application/tca/shared-resource-allocation-source.ts",
+    " M src/application/tca/support-charge-access.ts",
+    " M src/application/use-cases/compare-model-performance.ts",
+    " M src/domain/enterprise/alternative.ts",
+    " M src/domain/enterprise/analysis-job.ts",
+    " M src/domain/enterprise/decision-analysis-labor-cost.ts",
+    " M src/domain/enterprise/decision-analysis-labor.ts",
+    " M src/domain/enterprise/decision-analysis-model.ts",
+    " M src/domain/enterprise/decision-case.ts",
+    " M src/domain/enterprise/decision-sensitivity-economics.ts",
+    " M src/domain/enterprise/measurement-dataset.ts",
+    " M src/domain/enterprise/workload-requirement.ts",
+    " M src/domain/platform/audit/audit-action.ts",
+    " M src/domain/tca/cost-line.ts",
+    " M src/domain/tca/decision-model-cost-source.ts",
+    " M src/infrastructure/api-client/decision-analysis-api-client.ts",
+    " M src/infrastructure/api-client/decision-review-api-client.ts",
+    " M src/infrastructure/api-client/decision-review-view-api-client.ts",
+    " M src/infrastructure/api-client/decision-workspace-api-client.ts",
+    " M src/infrastructure/api-client/enterprise-decision-api-client.ts",
+    " M src/infrastructure/db/backup.ts",
+    " M src/infrastructure/db/enterprise-observation-unit-of-work.ts",
+    " M src/infrastructure/db/enterprise-unit-of-work.ts",
+    " M src/infrastructure/db/repositories/billing-ledger-materialization-repository.ts",
+    " M src/infrastructure/db/repositories/decision-analysis-job-repository.ts",
+    " M src/infrastructure/db/repositories/decision-case-repository.ts",
+    " M src/infrastructure/db/repositories/decision-fact-repository.ts",
+    " M src/infrastructure/db/repositories/decision-service-input-snapshots.ts",
+    " M src/infrastructure/db/repositories/decision-work-item-reader.ts",
+    " M src/infrastructure/db/repositories/decision-workflow-repository.ts",
+    " M src/infrastructure/db/repositories/enterprise-budget-link-repository.ts",
+    " M src/infrastructure/db/repositories/enterprise-evaluation-repository.ts",
+    " M src/infrastructure/db/repositories/enterprise-measurement-repository.ts",
+    " M src/infrastructure/db/repositories/enterprise-observation-repository.ts",
+    " M src/infrastructure/db/repositories/enterprise-portfolio-repository.ts",
+    " M src/infrastructure/db/repositories/enterprise-review-reader.ts",
+    " M src/infrastructure/db/repositories/legacy-plan-projection-repository.ts",
+    " M src/infrastructure/db/repositories/legacy-plan-replay-dependencies.ts",
+    " M src/infrastructure/db/repositories/provider-offering-repository.ts",
+    " M src/infrastructure/db/repositories/tca-decision-fact-input-reader.ts",
+    " M src/infrastructure/db/repositories/tca-evaluation-repository.ts",
+    " M src/infrastructure/db/repositories/tca-ledger-repository.ts",
+    " M src/infrastructure/db/repositories/tca-ledger-store.ts",
+    " M src/infrastructure/db/schema/enterprise-decisions.ts",
+    " M src/infrastructure/db/schema/index.ts",
+    " M src/infrastructure/enterprise/aws-public-gpu-economic-registry.ts",
+    " M src/infrastructure/enterprise/decision-analysis-engine-registry.ts",
+    " M src/infrastructure/enterprise/decision-model-cost-access.ts",
+    " M src/infrastructure/enterprise/decision-workflow-engine-registry.ts",
+    " M src/infrastructure/enterprise/enterprise-review-pdf.ts",
+    " M src/infrastructure/enterprise/published-decision-analysis-labor-inputs.ts",
+    " M src/infrastructure/enterprise/published-decision-analysis-public-inputs.ts",
+    " M src/infrastructure/enterprise/published-public-economic-registry.ts",
+    " M src/infrastructure/enterprise/synthetic-decision-feed-sync-runner.ts",
+    " M src/infrastructure/http/routes/enterprise-composition.ts",
+    " M src/infrastructure/http/routes/enterprise-decision-analysis-jobs-api.ts",
+    " M src/infrastructure/http/routes/enterprise-decision-comparison-graphs-api.ts",
+    " M src/infrastructure/http/routes/enterprise-decision-review-api.ts",
+    " M src/infrastructure/http/routes/enterprise-decision-review-view-api.ts",
+    " M src/infrastructure/http/routes/enterprise-decision-views-api.ts",
+    " M src/infrastructure/http/routes/enterprise-decisions-api.ts",
+    " M src/infrastructure/http/routes/enterprise-observations-api.ts",
+    " M src/infrastructure/http/routes/enterprise-service-outcomes-api.ts",
+    " M src/infrastructure/http/routes/model-performance-api.ts",
+    " M src/infrastructure/ingestion/registered-source-connectors.ts",
+    " M src/infrastructure/persistence/decision-analysis-job-schema.ts",
+    " M src/infrastructure/persistence/decision-analysis-labor-schema.ts",
+    " M src/infrastructure/persistence/decision-analysis-model-schema.ts",
+    " M src/infrastructure/persistence/decision-case-schema.ts",
+    " M src/infrastructure/persistence/decision-work-signal-schema.ts",
+    " M src/infrastructure/persistence/enterprise-measurement-schema.ts",
+    " M src/infrastructure/persistence/enterprise-review-schema.ts",
+    " M src/infrastructure/persistence/tca-ledger-schema.ts",
+    " M src/infrastructure/persistence/tca-result-schema.ts",
+    " M src/infrastructure/reference-data/bundled-benchmarks.ts",
+    " M src/infrastructure/reference-data/http-model-performance-repository.ts",
+    " M src/infrastructure/reference-data/json-model-performance-repository.ts",
+    " M src/infrastructure/reference-data/model-performance-snapshot-schema.ts",
+    " M src/infrastructure/reference-data/published-model-performance-repository.ts",
+    " M src/infrastructure/tca/engine-artifact-registry.ts",
+    " M src/infrastructure/tca/legacy-projection-artifact-registry.ts",
+    " M src/presentation/components/app-shell.module.css",
+    " M src/presentation/components/app-shell.tsx",
+    " M src/presentation/components/condition-table.module.css",
+    " M src/presentation/components/context-bar.module.css",
+    " M src/presentation/components/crossover-screen.module.css",
+    " M src/presentation/components/evidence-drawer.module.css",
+    " M src/presentation/components/experiment-workload-table.module.css",
+    " M src/presentation/components/hardware-comparison-screen.tsx",
+    " M src/presentation/components/hardware-curve-chart-echarts.ts",
+    " M src/presentation/components/hardware-curve-chart-runtime.ts",
+    " M src/presentation/components/hardware-curve-chart.tsx",
+    " M src/presentation/components/model-performance-screen.module.css",
+    " M src/presentation/components/model-performance-screen.tsx",
+    " M src/presentation/components/model-scatter-chart-echarts.ts",
+    " M src/presentation/components/model-scatter-chart-option.ts",
+    " M src/presentation/components/model-scatter-chart.tsx",
+    " M src/presentation/components/nav-rail.module.css",
+    " M src/presentation/components/report-brief.module.css",
+    " M src/presentation/components/report-screen.module.css",
+    " M src/presentation/components/report-view.module.css",
+    " M src/presentation/components/side-drawer.module.css",
+    " M src/presentation/copy.ts",
+    " M src/presentation/enterprise/actuals-screen.tsx",
+    " M src/presentation/enterprise/billing-counterfactual-editor.tsx",
+    " M src/presentation/enterprise/comparison-screen.tsx",
+    " M src/presentation/enterprise/contract-transition-panel.tsx",
+    " M src/presentation/enterprise/decision-analysis-graphs.tsx",
+    " M src/presentation/enterprise/decision-home-screen.tsx",
+    " M src/presentation/enterprise/decision-portfolio-screen.tsx",
+    " M src/presentation/enterprise/decision-review-screen.tsx",
+    " M src/presentation/enterprise/decision-workspace-screen.tsx",
+    " M src/presentation/enterprise/decision-workspace.module.css",
+    " M src/presentation/enterprise/demand-policy-editor.tsx",
+    " M src/presentation/enterprise/economics-screen.tsx",
+    " M src/presentation/enterprise/enterprise-shell.module.css",
+    " M src/presentation/enterprise/enterprise-shell.tsx",
+    " M src/presentation/enterprise/enterprise-state.tsx",
+    " M src/presentation/enterprise/frozen-review-report.tsx",
+    " M src/presentation/enterprise/frozen-server-review-report.tsx",
+    " M src/presentation/enterprise/investment-comparison-result.tsx",
+    " M src/presentation/enterprise/investment-examples.tsx",
+    " M src/presentation/enterprise/investment-fields-editor.tsx",
+    " M src/presentation/enterprise/overview-screen.tsx",
+    " M src/presentation/enterprise/portfolio-result-detail.tsx",
+    " M src/presentation/enterprise/portfolio-screen.tsx",
+    " M src/presentation/enterprise/product-revenue-panel.tsx",
+    " M src/presentation/enterprise/product-screen.tsx",
+    " M src/presentation/enterprise/redeployment-plan-editor.tsx",
+    " M src/presentation/enterprise/review-screen.tsx",
+    " M src/presentation/enterprise/screen-primitives.tsx",
+    " M src/presentation/enterprise/screens.module.css",
+    " M src/presentation/enterprise/server-measurement-panel.tsx",
+    " M src/presentation/enterprise/server-tca-panel.tsx",
+    " M src/presentation/enterprise/service-screen.tsx",
+    " M src/presentation/enterprise/synthetic-measurement-plan.tsx",
+    " M src/presentation/enterprise/tc-detail-panel.tsx",
+    " M src/presentation/enterprise/tca-ledger-editor.tsx",
+    " M src/presentation/enterprise/tca-lineage-drawer.tsx",
+    " M src/presentation/enterprise/tca-result-detail.tsx",
+    " M src/presentation/enterprise/workspace-feedback.tsx",
+    " M src/presentation/platform/platform-error.ts",
+    " M src/presentation/styles/tokens.css",
+    " M test/e2e/crossover.spec.ts",
+    " M test/e2e/enterprise-evidence-acceptance/v1.spec.ts",
+    " M test/e2e/enterprise-evidence-followup/security.spec.ts",
+    " M test/e2e/enterprise-local-shares/shares.spec.ts",
+    " M test/e2e/enterprise-ui-exports/exports.spec.ts",
+    " M test/e2e/enterprise-ui-final/screens.spec.ts",
+    " M test/e2e/enterprise-ui-server-demo/followup.spec.ts",
+    " M test/e2e/enterprise-ui-server-demo/screens.spec.ts",
+    " M test/e2e/enterprise-ui-server/server.spec.ts",
+    " M test/e2e/enterprise-ui-v6v7/baseline-mapping.spec.ts",
+    " M test/e2e/enterprise-ui-v6v7/billing-measurement-regression.spec.ts",
+    " M test/e2e/enterprise-ui-v6v7/billing-native-full.spec.ts",
+    " M test/e2e/enterprise-ui-v6v7/billing-scope.spec.ts",
+    " M test/e2e/enterprise-ui-v6v7/boundaries.spec.ts",
+    " M test/e2e/enterprise-ui-v6v7/budget-link-journey.spec.ts",
+    " M test/e2e/enterprise-ui-v6v7/canonical-approval-amount.spec.ts",
+    " M test/e2e/enterprise-ui-v6v7/canonical-contract-tca.spec.ts",
+    " M test/e2e/enterprise-ui-v6v7/canonical-provider-input.spec.ts",
+    " M test/e2e/enterprise-ui-v6v7/canonical-service-bridge.spec.ts",
+    " M test/e2e/enterprise-ui-v6v7/counter-shared-native.spec.ts",
+    " M test/e2e/enterprise-ui-v6v7/customer-materials-full-followup.spec.ts",
+    " M test/e2e/enterprise-ui-v6v7/customer-materials.spec.ts",
+    " M test/e2e/enterprise-ui-v6v7/customer-preparation.spec.ts",
+    " M test/e2e/enterprise-ui-v6v7/customer-review-server.spec.ts",
+    " M test/e2e/enterprise-ui-v6v7/fixed-tca-lineage.spec.ts",
+    " M test/e2e/enterprise-ui-v6v7/journeys.spec.ts",
+    " M test/e2e/enterprise-ui-v6v7/keyboard-fields.spec.ts",
+    " M test/e2e/enterprise-ui-v6v7/native-zoom.spec.ts",
+    " M test/e2e/enterprise-ui-v6v7/next-http.spec.ts",
+    " M test/e2e/enterprise-ui-v6v7/operations-policy.spec.ts",
+    " M test/e2e/enterprise-ui-v6v7/product-conditions.spec.ts",
+    " M test/e2e/enterprise-ui-v6v7/product-revenue.spec.ts",
+    " M test/e2e/enterprise-ui-v6v7/project-budget.spec.ts",
+    " M test/e2e/enterprise-ui-v6v7/public-api-candidates.spec.ts",
+    " M test/e2e/enterprise-ui-v6v7/repair.spec.ts",
+    " M test/e2e/enterprise-ui-v6v7/shell-context.spec.ts",
+    " M test/e2e/enterprise-ui-v6v7/source-adoption.spec.ts",
+    " M test/e2e/enterprise-ui-v6v7/states.spec.ts",
+    " M test/e2e/enterprise-ui-v6v7/tca-lineage.spec.ts",
+    " M test/e2e/enterprise-ui-v6v7/zz-current-rights.spec.ts",
+    " M test/e2e/enterprise-ui/followup.spec.ts",
+    " M test/e2e/enterprise-ui/screens.spec.ts",
+    " M test/e2e/layout.spec.ts",
+    " M test/e2e/platform/benchmark-selection.spec.ts",
+    " M test/e2e/platform/budget-actuals.spec.ts",
+    " M test/e2e/platform/budget.spec.ts",
+    " M test/e2e/platform/catalog-management-captures.spec.ts",
+    " M test/e2e/platform/catalog-publication.spec.ts",
+    " M test/e2e/platform/experiments.spec.ts",
+    " M test/e2e/platform/fx-selection.spec.ts",
+    " M test/e2e/platform/ingestion-recovery.spec.ts",
+    " M test/e2e/platform/price-refresh.spec.ts",
+    " M test/e2e/platform/projects.spec.ts",
+    " M test/e2e/platform/public-links.spec.ts",
+    " M test/e2e/platform/publication-refresh.spec.ts",
+    " M test/e2e/platform/save-flow.spec.ts",
+    " M test/e2e/platform/verification-captures.spec.ts",
+    " M test/e2e/privacy.spec.ts",
+    " M test/e2e/report.spec.ts",
+    " M test/integration/application/enterprise/hydrate-decision-cost-graphs.test.ts",
+    " M test/integration/application/enterprise/hydrate-decision-service-quality.test.ts",
+    " M test/integration/application/platform/model-performance-review.test.ts",
+    " M test/integration/db/enterprise/billing-production-boundaries.test.ts",
+    " M test/integration/db/enterprise/decision-analysis-jobs.test.ts",
+    " M test/integration/db/enterprise/decision-model-cost-access.test.ts",
+    " M test/integration/db/enterprise/decision-target-repository.test.ts",
+    " M test/integration/db/enterprise/observation-commercial-coverage.test.ts",
+    " M test/integration/http/enterprise-legacy-plan-ledgers.test.ts",
+    " M test/integration/http/enterprise/acceptance-decision-lifecycle.test.ts",
+    " M test/integration/http/enterprise/investment-authorization-api.test.ts",
+    " M test/integration/http/enterprise/provider-to-authorization.test.ts",
+    " M test/integration/http/enterprise/service-outcomes-api.test.ts",
+    " M test/integration/infrastructure/json-model-performance-repository.test.ts",
+    " M test/support/decision-model-workflow-fixture.ts",
+    " M test/support/decision-review-ui.ts",
+    " M test/support/decision-workspace-browser-fixture.ts",
+    " M test/support/enterprise-acceptance/authorization-fixture.ts",
+    " M test/support/enterprise-acceptance/payment-followup-fixture.ts",
+    " M test/support/enterprise-evidence-acceptance-playwright.config.ts",
+    " M test/support/enterprise-evidence-security-playwright.config.ts",
+    " M test/support/enterprise-investments.ts",
+    " M test/support/enterprise-local-share-playwright.config.ts",
+    " M test/support/enterprise-test-storage-budget.mjs",
+    " M test/support/enterprise-ui-canonical-playwright.config.ts",
+    " M test/support/enterprise-ui-export-fixture.ts",
+    " M test/support/enterprise-ui-export-playwright.config.ts",
+    " M test/support/enterprise-ui-export-server.ts",
+    " M test/support/enterprise-ui-final-playwright.config.ts",
+    " M test/support/enterprise-ui-j01-playwright.config.ts",
+    " M test/support/enterprise-ui-playwright.config.ts",
+    " M test/support/enterprise-ui-server-demo-playwright.config.ts",
+    " M test/support/enterprise-ui-server-fixture.ts",
+    " M test/support/enterprise-ui-server-playwright.config.ts",
+    " M test/support/enterprise-ui-server.ts",
+    " M test/support/enterprise-ui-v6v7-fixture.ts",
+    " M test/support/enterprise-ui-v6v7-playwright.config.ts",
+    " M test/support/enterprise-ui-v6v7-server.ts",
+    " M test/support/provider-to-authorization.ts",
+    " M test/unit/application/enterprise/decision-model-cost-projection.test.ts",
+    " M test/unit/application/enterprise/decision-review-view.test.ts",
+    " M test/unit/application/enterprise/evidence-reference-access.test.ts",
+    " M test/unit/application/enterprise/read-decision-home.test.ts",
+    " M test/unit/application/shared-resource-ledgers.test.ts",
+    " M test/unit/application/tca/decision-fact-access.test.ts",
+    " M test/unit/domain/platform/audit/audit-action.test.ts",
+    " M test/unit/infrastructure/enterprise/decision-model-cost-access.test.ts",
+    " M test/unit/infrastructure/enterprise/published-decision-analysis-labor-inputs.test.ts",
+    " M test/unit/infrastructure/enterprise/published-labor-inputs.test.ts",
+    " M test/unit/infrastructure/ingestion/artificial-analysis-free.test.ts",
+    " M test/unit/infrastructure/persistence/tca-engine-artifact-registry.test.ts",
+    " M test/unit/infrastructure/reference-data/model-performance-snapshot-schema.test.ts",
+    " M test/unit/presentation/components/hardware-comparison-screen.test.tsx",
+    " M test/unit/presentation/components/model-performance-screen.test.tsx",
+    " M test/unit/presentation/components/model-scatter-chart-option.test.ts",
+    " M test/unit/presentation/components/nav-rail.test.tsx",
+    " M test/unit/presentation/enterprise/decision-analysis-graphs.test.tsx",
+    " M test/unit/presentation/enterprise/decision-portfolio-screen.test.tsx",
+    " M test/unit/presentation/enterprise/decision-review-client.test.tsx",
+    " M test/unit/presentation/enterprise/decision-review-page.test.tsx",
+    " M test/unit/presentation/enterprise/decision-review-screen.test.tsx",
+    " M test/unit/presentation/enterprise/decision-workspace-analysis.test.tsx",
+    " M test/unit/presentation/enterprise/decision-workspace-client.test.tsx",
+    " M test/unit/presentation/enterprise/decision-workspace-labor.test.tsx",
+    " M test/unit/presentation/enterprise/decision-workspace-page.test.tsx",
+    " M test/unit/presentation/enterprise/decision-workspace-record.test.tsx",
+    " M test/unit/presentation/enterprise/decision-workspace-screen.test.tsx",
+    " M test/unit/presentation/enterprise/demo-flow.test.tsx",
+    " M test/unit/presentation/enterprise/demo-review-storage.test.tsx",
+    " M test/unit/presentation/enterprise/enterprise-shell-comparison.test.tsx",
+    " M test/unit/presentation/enterprise/main-ui-reuse.test.tsx",
+    " M test/unit/presentation/enterprise/planning-panels.test.tsx",
+    " M test/unit/presentation/enterprise/ui-workspace.test.tsx",
+    " M test/unit/presentation/platform/platform-error.test.ts",
+    "?? docs/plans/uiux-diagnostic-improvements/01-scope-and-decisions.md",
+    "?? docs/plans/uiux-diagnostic-improvements/02-screen-and-interaction-spec.md",
+    "?? docs/plans/uiux-diagnostic-improvements/03-data-api-and-compatibility.md",
+    "?? docs/plans/uiux-diagnostic-improvements/04-task-cards.md",
+    "?? docs/plans/uiux-diagnostic-improvements/05-verification-and-acceptance.md",
+    "?? docs/plans/uiux-diagnostic-improvements/06-execution-and-handoff.md",
+    "?? docs/plans/uiux-diagnostic-improvements/07-plan-review.md",
+    "?? docs/plans/uiux-diagnostic-improvements/acceptance.json",
+    "?? docs/plans/uiux-diagnostic-improvements/build-plan-data.py",
+    "?? docs/plans/uiux-diagnostic-improvements/copy-edited-prose.json",
+    "?? docs/plans/uiux-diagnostic-improvements/plan-validation.json",
+    "?? docs/plans/uiux-diagnostic-improvements/task-ledger.json",
+    "?? docs/plans/uiux-diagnostic-improvements/traceability.csv",
+    "?? drizzle/0074_payment_classifications.sql",
+    "?? drizzle/0075_decision_followup_comparisons.sql",
+    "?? drizzle/0076_decision_monitor_samples.sql",
+    "?? drizzle/0077_decision_role_labor.sql",
+    "?? drizzle/0078_decision_multi_axis_sensitivity.sql",
+    "?? drizzle/0079_token_supply_chain.sql",
+    "?? drizzle/0080_supported_calculation_artifacts.sql",
+    "?? drizzle/meta/0074_snapshot.json",
+    "?? drizzle/meta/0075_snapshot.json",
+    "?? drizzle/meta/0076_snapshot.json",
+    "?? drizzle/meta/0077_snapshot.json",
+    "?? drizzle/meta/0078_snapshot.json",
+    "?? drizzle/meta/0079_snapshot.json",
+    "?? scripts/archive-decision-analysis-e6ea-engine.d.mts",
+    "?? scripts/archive-decision-analysis-e6ea-engine.mjs",
+    "?? scripts/archive-decision-analysis-f999-engine.mjs",
+    "?? scripts/archive-decision-multi-axis-26e4-engine.d.mts",
+    "?? scripts/archive-decision-multi-axis-26e4-engine.mjs",
+    "?? scripts/archive-decision-workflow-f22c-engine.d.mts",
+    "?? scripts/archive-decision-workflow-f22c-engine.mjs",
+    "?? scripts/archive-enterprise-portfolio-e5787-engine.d.mts",
+    "?? scripts/archive-enterprise-portfolio-e5787-engine.mjs",
+    "?? scripts/archive-legacy-projection-475de5.mjs",
+    "?? scripts/archive-legacy-projection-78258.d.mts",
+    "?? scripts/archive-legacy-projection-78258.mjs",
+    "?? scripts/archive-tca-44ec57-engine.mjs",
+    "?? scripts/archive-tca-63f660-engine.d.mts",
+    "?? scripts/archive-tca-63f660-engine.mjs",
+    "?? scripts/archive-token-supply-chain-format-pins.d.mts",
+    "?? scripts/archive-token-supply-chain-format-pins.mjs",
+    "?? scripts/capture-aws-gpu-price-list-20261009.py",
+    "?? scripts/capture-ecos-base-rate-20241128.py",
+    "?? scripts/decision-multi-axis-artifact.mjs",
+    "?? scripts/normalize-aws-price-list-gpu-20261009.py",
+    "?? scripts/supply-chain-artifact.mjs",
+    "?? src/app/api/organizations/[organizationId]/enterprise/decision-cases/[caseId]/application-coverages/from-feed/route.ts",
+    "?? src/app/api/organizations/[organizationId]/enterprise/decision-cases/[caseId]/evaluations/[evaluationRunId]/labor-role-bindings/from-profile/route.ts",
+    "?? src/app/api/organizations/[organizationId]/enterprise/decision-cases/[caseId]/evaluations/[evaluationRunId]/macro-investment/from-company-profile/route.ts",
+    "?? src/app/api/organizations/[organizationId]/enterprise/decision-cases/[caseId]/evaluations/[evaluationRunId]/public-electricity/from-profile/route.ts",
+    "?? src/app/api/organizations/[organizationId]/enterprise/decision-cases/[caseId]/evaluations/[evaluationRunId]/public-gpu/from-profile/route.ts",
+    "?? src/app/api/organizations/[organizationId]/enterprise/decision-cases/[caseId]/evaluations/[evaluationRunId]/public-gpu/prepare-cloud-alternative/route.ts",
+    "?? src/app/api/organizations/[organizationId]/enterprise/decision-cases/[caseId]/evaluations/workflow/supply-chain/route.ts",
+    "?? src/app/api/organizations/[organizationId]/enterprise/decision-cases/[caseId]/evidence-transfers/preview/route.ts",
+    "?? src/app/api/organizations/[organizationId]/enterprise/decision-cases/[caseId]/evidence-transfers/route.ts",
+    "?? src/app/api/organizations/[organizationId]/enterprise/decision-cases/[caseId]/followup-comparisons/[comparisonId]/route.ts",
+    "?? src/app/api/organizations/[organizationId]/enterprise/decision-cases/[caseId]/followup-comparisons/route.ts",
+    "?? src/app/api/organizations/[organizationId]/enterprise/decision-cases/[caseId]/payment-classifications/[classificationId]/route.ts",
+    "?? src/app/api/organizations/[organizationId]/enterprise/decision-cases/[caseId]/payment-classifications/route.ts",
+    "?? src/app/api/organizations/[organizationId]/enterprise/decision-cases/[caseId]/sensitivity-axes/route.ts",
+    "?? src/app/api/organizations/[organizationId]/enterprise/decision-cases/[caseId]/supply-chain-analyses/route.ts",
+    "?? src/app/api/organizations/[organizationId]/enterprise/decision-cases/[caseId]/value-attributions/[attributionId]/route.ts",
+    "?? src/app/api/organizations/[organizationId]/enterprise/decision-cases/[caseId]/value-attributions/route.ts",
+    "?? src/app/api/organizations/[organizationId]/enterprise/public-economic-references/prepare/route.ts",
+    "?? src/app/api/organizations/[organizationId]/enterprise/public-electricity-reference/from-capture/route.ts",
+    "?? src/app/api/organizations/[organizationId]/enterprise/public-fx-reference/from-fixed-capture/route.ts",
+    "?? src/app/api/organizations/[organizationId]/enterprise/public-gpu-reference/from-capture/route.ts",
+    "?? src/app/api/organizations/[organizationId]/enterprise/public-macro-reference/from-capture/route.ts",
+    "?? src/app/api/organizations/[organizationId]/enterprise/synthetic-company-settings/prepare/route.ts",
+    "?? src/app/api/organizations/[organizationId]/enterprise/synthetic-company-settings/route.ts",
+    "?? src/app/api/organizations/[organizationId]/enterprise/synthetic-company-settings/sync/route.ts",
+    "?? src/app/api/organizations/[organizationId]/enterprise/views/commercial-plans/[planRevisionId]/csv/route.ts",
+    "?? src/app/api/organizations/[organizationId]/enterprise/views/commercial-plans/[planRevisionId]/route.ts",
+    "?? src/app/api/organizations/[organizationId]/enterprise/views/commercial-plans/[planRevisionId]/synthetic-revenue/route.ts",
+    "?? src/app/api/organizations/[organizationId]/enterprise/views/decision-cases/[caseId]/follow-up/route.ts",
+    "?? src/app/api/organizations/[organizationId]/enterprise/views/decision-cases/[caseId]/followup-comparisons/[comparisonId]/csv/route.ts",
+    "?? src/app/api/organizations/[organizationId]/enterprise/views/decision-cases/[caseId]/macro-investment/route.ts",
+    "?? src/app/api/organizations/[organizationId]/enterprise/views/decision-cases/[caseId]/public-electricity/route.ts",
+    "?? src/app/api/organizations/[organizationId]/enterprise/views/decision-cases/[caseId]/public-gpu/route.ts",
+    "?? src/app/api/organizations/[organizationId]/enterprise/views/portfolios/[portfolioId]/command-options/route.ts",
+    "?? src/app/enterprise/[organizationId]/analysis/page.tsx",
+    "?? src/app/enterprise/[organizationId]/commercial-plans/[planRevisionId]/page.tsx",
+    "?? src/app/enterprise/[organizationId]/decision-cases/[caseId]/follow-up/page.tsx",
+    "?? src/app/enterprise/decision-commercial-client.tsx",
+    "?? src/app/enterprise/decision-commercial-page-client.tsx",
+    "?? src/app/enterprise/decision-csv-download.tsx",
+    "?? src/app/enterprise/decision-followup-client.tsx",
+    "?? src/app/enterprise/decision-followup-page-client.tsx",
+    "?? src/app/enterprise/decision-header-tools.tsx",
+    "?? src/app/enterprise/decision-investment-commands.tsx",
+    "?? src/app/enterprise/decision-macro-investment.tsx",
+    "?? src/app/enterprise/decision-sensitivity-axis-controls.tsx",
+    "?? src/app/enterprise/decision-supply-chain-comparison.tsx",
+    "?? src/app/enterprise/decision-supply-chain-workspace.tsx",
+    "?? src/app/enterprise/decision-synthetic-sync.tsx",
+    "?? src/app/enterprise/decision-workspace-electricity.tsx",
+    "?? src/app/enterprise/decision-workspace-gpu.tsx",
+    "?? src/app/enterprise/public-analysis-client.tsx",
+    "?? src/app/enterprise/public-analysis-services.ts",
+    "?? src/app/enterprise/public-evidence-transfer.tsx",
+    "?? src/app/settings/data/public-economic-preparation.tsx",
+    "?? src/application/enterprise/decision-fact-observation.ts",
+    "?? src/application/enterprise/decision-model-api-drivers.ts",
+    "?? src/application/enterprise/decision-multi-axis-engine-artifact.json",
+    "?? src/application/enterprise/decision-multi-axis-engine-artifact.ts",
+    "?? src/application/enterprise/decision-value-effect-origin.ts",
+    "?? src/application/enterprise/dtos/decision-application-coverage.ts",
+    "?? src/application/enterprise/dtos/decision-commercial-plan.ts",
+    "?? src/application/enterprise/dtos/decision-cost-scope-binding.ts",
+    "?? src/application/enterprise/dtos/decision-followup-comparison.ts",
+    "?? src/application/enterprise/dtos/decision-followup-sample.ts",
+    "?? src/application/enterprise/dtos/decision-followup.ts",
+    "?? src/application/enterprise/dtos/decision-macro-investment.ts",
+    "?? src/application/enterprise/dtos/decision-monitor-samples.ts",
+    "?? src/application/enterprise/dtos/decision-role-phase-binding.ts",
+    "?? src/application/enterprise/dtos/decision-sensitivity-axes.ts",
+    "?? src/application/enterprise/dtos/decision-value-attribution.ts",
+    "?? src/application/enterprise/dtos/evidence-transfers.ts",
+    "?? src/application/enterprise/dtos/investment-command-options.ts",
+    "?? src/application/enterprise/dtos/payment-classification.ts",
+    "?? src/application/enterprise/dtos/public-electricity-profile.ts",
+    "?? src/application/enterprise/dtos/public-gpu-profile.ts",
+    "?? src/application/enterprise/dtos/supply-chain-commands.ts",
+    "?? src/application/enterprise/dtos/supply-chain-comparison.ts",
+    "?? src/application/enterprise/dtos/supply-chain-evaluation.ts",
+    "?? src/application/enterprise/dtos/supply-chain-evidence-selection.ts",
+    "?? src/application/enterprise/dtos/supply-chain-followup.ts",
+    "?? src/application/enterprise/dtos/synthetic-company-settings.ts",
+    "?? src/application/enterprise/dtos/synthetic-company-sync.ts",
+    "?? src/application/enterprise/dtos/synthetic-company-usage-plan-basis.ts",
+    "?? src/application/enterprise/enterprise-derived-csv.ts",
+    "?? src/application/enterprise/fixed-macro-cash-source.ts",
+    "?? src/application/enterprise/mappers/supply-chain-review-summary.ts",
+    "?? src/application/enterprise/ports/decision-application-coverages.ts",
+    "?? src/application/enterprise/ports/decision-axis-policy.ts",
+    "?? src/application/enterprise/ports/decision-cost-scope-bindings.ts",
+    "?? src/application/enterprise/ports/decision-followup-comparisons.ts",
+    "?? src/application/enterprise/ports/decision-monitor-registration.ts",
+    "?? src/application/enterprise/ports/decision-monitor-samples.ts",
+    "?? src/application/enterprise/ports/decision-monitor-selector.ts",
+    "?? src/application/enterprise/ports/decision-role-phase-bindings.ts",
+    "?? src/application/enterprise/ports/decision-value-attributions.ts",
+    "?? src/application/enterprise/ports/payment-classification-repository.ts",
+    "?? src/application/enterprise/ports/public-electricity-cost-access.ts",
+    "?? src/application/enterprise/ports/public-fixed-fx.ts",
+    "?? src/application/enterprise/ports/public-gpu-cost-access.ts",
+    "?? src/application/enterprise/ports/public-source-profiles.ts",
+    "?? src/application/enterprise/ports/registered-public-selection-reader.ts",
+    "?? src/application/enterprise/ports/supply-chain-comparison-hydrator.ts",
+    "?? src/application/enterprise/ports/synthetic-company-profiles.ts",
+    "?? src/application/enterprise/ports/synthetic-company-registry.ts",
+    "?? src/application/enterprise/prepare-electricity-evidence.ts",
+    "?? src/application/enterprise/prepared-commercial-feed.ts",
+    "?? src/application/enterprise/project-fixed-macro-investment.ts",
+    "?? src/application/enterprise/project-public-electricity-cost.ts",
+    "?? src/application/enterprise/project-public-gpu-profile.ts",
+    "?? src/application/enterprise/public-electricity-fixed-inputs.ts",
+    "?? src/application/enterprise/public-electricity-proof.ts",
+    "?? src/application/enterprise/public-gpu-proof.ts",
+    "?? src/application/enterprise/public-macro-reference.ts",
+    "?? src/application/enterprise/public-source-profile-context.ts",
+    "?? src/application/enterprise/read-decision-model-api-drivers.ts",
+    "?? src/application/enterprise/read-fixed-decision-axis-components.ts",
+    "?? src/application/enterprise/read-registered-supply-chain-observation.ts",
+    "?? src/application/enterprise/registered-supply-chain-endpoint-policy.ts",
+    "?? src/application/enterprise/registered-supply-chain-hydrator.ts",
+    "?? src/application/enterprise/registered-supply-chain-scenario-capture.ts",
+    "?? src/application/enterprise/registered-supply-chain-scenario-contract.ts",
+    "?? src/application/enterprise/registered-supply-chain-scenario-money.ts",
+    "?? src/application/enterprise/registered-supply-chain-scenarios.ts",
+    "?? src/application/enterprise/registered-workload-result.ts",
+    "?? src/application/enterprise/require-fixed-alternative-lineage.ts",
+    "?? src/application/enterprise/supply-chain-comparison.ts",
+    "?? src/application/enterprise/supply-chain-domestic-costs.ts",
+    "?? src/application/enterprise/supply-chain-draft.ts",
+    "?? src/application/enterprise/supply-chain-engine-artifact.json",
+    "?? src/application/enterprise/supply-chain-engine-artifact.ts",
+    "?? src/application/enterprise/supply-chain-engine-entry.ts",
+    "?? src/application/enterprise/supply-chain-followup.ts",
+    "?? src/application/enterprise/supply-chain-selection.ts",
+    "?? src/application/enterprise/use-cases/assess-decision-monitor-source-continuity.ts",
+    "?? src/application/enterprise/use-cases/capture-synthetic-company-measurements.ts",
+    "?? src/application/enterprise/use-cases/consume-decision-monitor-samples.ts",
+    "?? src/application/enterprise/use-cases/evaluate-decision-multi-axis-sensitivity.ts",
+    "?? src/application/enterprise/use-cases/evidence-transfers.ts",
+    "?? src/application/enterprise/use-cases/freeze-supply-chain-evaluation.ts",
+    "?? src/application/enterprise/use-cases/hydrate-decision-multi-axis-sensitivity.ts",
+    "?? src/application/enterprise/use-cases/manage-decision-followup-comparison.ts",
+    "?? src/application/enterprise/use-cases/manage-decision-sensitivity-axes.ts",
+    "?? src/application/enterprise/use-cases/manage-decision-value-attribution.ts",
+    "?? src/application/enterprise/use-cases/manage-payment-classification.ts",
+    "?? src/application/enterprise/use-cases/manage-synthetic-commercial-binding.ts",
+    "?? src/application/enterprise/use-cases/materialize-synthetic-company-usage-comparison.ts",
+    "?? src/application/enterprise/use-cases/prepare-public-economic-sources.ts",
+    "?? src/application/enterprise/use-cases/prepare-public-fx-reference.ts",
+    "?? src/application/enterprise/use-cases/prepare-public-gpu-provider-input.ts",
+    "?? src/application/enterprise/use-cases/prepare-public-gpu-reference.ts",
+    "?? src/application/enterprise/use-cases/prepare-public-macro-reference.ts",
+    "?? src/application/enterprise/use-cases/prepare-synthetic-cloud-gpu-alternative.ts",
+    "?? src/application/enterprise/use-cases/prepare-synthetic-cloud-gpu-profile.ts",
+    "?? src/application/enterprise/use-cases/prepare-synthetic-commercial-feed.ts",
+    "?? src/application/enterprise/use-cases/prepare-synthetic-company-settings.ts",
+    "?? src/application/enterprise/use-cases/prepare-synthetic-electricity-profile.ts",
+    "?? src/application/enterprise/use-cases/prepare-synthetic-macro-discount-policy.ts",
+    "?? src/application/enterprise/use-cases/prepare-synthetic-role-phase-binding.ts",
+    "?? src/application/enterprise/use-cases/public-electricity-costs.ts",
+    "?? src/application/enterprise/use-cases/public-gpu-costs.ts",
+    "?? src/application/enterprise/use-cases/read-commercial-csv.ts",
+    "?? src/application/enterprise/use-cases/read-decision-commercial-plan.ts",
+    "?? src/application/enterprise/use-cases/read-decision-cost-scope-binding.ts",
+    "?? src/application/enterprise/use-cases/read-decision-followup.ts",
+    "?? src/application/enterprise/use-cases/read-decision-macro-investment.ts",
+    "?? src/application/enterprise/use-cases/read-followup-csv.ts",
+    "?? src/application/enterprise/use-cases/read-investment-command-options.ts",
+    "?? src/application/enterprise/use-cases/read-public-gpu-profiles.ts",
+    "?? src/application/enterprise/use-cases/read-supply-chain-evaluation.ts",
+    "?? src/application/enterprise/use-cases/read-synthetic-company-usage-plan-basis.ts",
+    "?? src/application/enterprise/use-cases/record-decision-application-coverage.ts",
+    "?? src/application/enterprise/use-cases/refresh-synthetic-commercial-revenue.ts",
+    "?? src/application/enterprise/use-cases/register-synthetic-decision-monitors.ts",
+    "?? src/application/enterprise/use-cases/resolve-supply-chain-analysis-job.ts",
+    "?? src/application/enterprise/use-cases/sync-synthetic-company-execution.ts",
+    "?? src/application/enterprise/verify-fixed-workload-result-packets.ts",
+    "?? src/application/enterprise/workload-result-binding-access.ts",
+    "?? src/application/mappers/model-performance-v3.ts",
+    "?? src/application/platform/fixed-public-fx-policy.ts",
+    "?? src/application/platform/ports/fixed-public-fx-source.ts",
+    "?? src/application/platform/use-cases/fx/prepare-fixed-public-fx.ts",
+    "?? src/application/reference-data/model-performance-v3.ts",
+    "?? src/domain/enterprise/decision-application-coverage.ts",
+    "?? src/domain/enterprise/decision-axis-estimation-policy.ts",
+    "?? src/domain/enterprise/decision-axis-sensitivity-search.ts",
+    "?? src/domain/enterprise/decision-fact-observation.ts",
+    "?? src/domain/enterprise/decision-followup-comparison.ts",
+    "?? src/domain/enterprise/decision-followup-redeployment.ts",
+    "?? src/domain/enterprise/decision-labor-phase.ts",
+    "?? src/domain/enterprise/decision-monitor-continuity.ts",
+    "?? src/domain/enterprise/decision-multi-axis-sensitivity.ts",
+    "?? src/domain/enterprise/decision-role-labor.ts",
+    "?? src/domain/enterprise/decision-synthetic-measurement-eligibility.ts",
+    "?? src/domain/enterprise/decision-value-attribution.ts",
+    "?? src/domain/enterprise/historical-electricity-reference.ts",
+    "?? src/domain/enterprise/payment-classification.ts",
+    "?? src/domain/enterprise/public-evidence-selection.ts",
+    "?? src/domain/enterprise/registered-supply-chain-observation.ts",
+    "?? src/domain/enterprise/supply-chain-capacity.ts",
+    "?? src/domain/enterprise/supply-chain-contract-cash.ts",
+    "?? src/domain/enterprise/supply-chain-draft.ts",
+    "?? src/domain/enterprise/supply-chain-followup.ts",
+    "?? src/domain/enterprise/token-supply-chain-cost.ts",
+    "?? src/domain/enterprise/workload-result-binding.ts",
+    "?? src/infrastructure/api-client/decision-commercial-api-client.ts",
+    "?? src/infrastructure/api-client/decision-followup-view-api-client.ts",
+    "?? src/infrastructure/api-client/decision-macro-api-client.ts",
+    "?? src/infrastructure/api-client/enterprise-derived-csv-api-client.ts",
+    "?? src/infrastructure/api-client/investment-command-options-api-client.ts",
+    "?? src/infrastructure/api-client/public-electricity-api-client.ts",
+    "?? src/infrastructure/api-client/public-gpu-api-client.ts",
+    "?? src/infrastructure/api-client/synthetic-company-api-client.ts",
+    "?? src/infrastructure/db/decision-application-coverage-source-reader.ts",
+    "?? src/infrastructure/db/decision-followup-ports.ts",
+    "?? src/infrastructure/db/decision-followup-source-reader.ts",
+    "?? src/infrastructure/db/decision-monitor-ports.ts",
+    "?? src/infrastructure/db/decision-value-attribution-source-reader.ts",
+    "?? src/infrastructure/db/fixed-public-fx-unit-of-work.ts",
+    "?? src/infrastructure/db/public-fixed-fx-read-ports.ts",
+    "?? src/infrastructure/db/public-fixed-fx-services.ts",
+    "?? src/infrastructure/db/public-source-profile-read-ports.ts",
+    "?? src/infrastructure/db/readonly-query-snapshot.ts",
+    "?? src/infrastructure/db/registered-public-selection-read-ports.ts",
+    "?? src/infrastructure/db/repositories/decision-application-coverage-repository.ts",
+    "?? src/infrastructure/db/repositories/decision-followup-comparison-repository.ts",
+    "?? src/infrastructure/db/repositories/decision-monitor-store.ts",
+    "?? src/infrastructure/db/repositories/decision-value-attribution-repository.ts",
+    "?? src/infrastructure/db/repositories/payment-classification-repository.ts",
+    "?? src/infrastructure/db/repositories/tca-public-electricity-input-reader.ts",
+    "?? src/infrastructure/db/schema/decision-followup.ts",
+    "?? src/infrastructure/db/schema/decision-monitors.ts",
+    "?? src/infrastructure/db/schema/payment-classifications.ts",
+    "?? src/infrastructure/db/synthetic-company-registry-ports.ts",
+    "?? src/infrastructure/enterprise/archives/decision-analysis-b7b562.d.mts",
+    "?? src/infrastructure/enterprise/archives/decision-analysis-b7b562.json",
+    "?? src/infrastructure/enterprise/archives/decision-analysis-b7b562.mjs",
+    "?? src/infrastructure/enterprise/archives/decision-analysis-e6ea.d.mts",
+    "?? src/infrastructure/enterprise/archives/decision-analysis-e6ea.json",
+    "?? src/infrastructure/enterprise/archives/decision-analysis-e6ea.mjs",
+    "?? src/infrastructure/enterprise/archives/decision-analysis-f999.d.mts",
+    "?? src/infrastructure/enterprise/archives/decision-analysis-f999.json",
+    "?? src/infrastructure/enterprise/archives/decision-analysis-f999.mjs",
+    "?? src/infrastructure/enterprise/archives/decision-multi-axis-26e4.d.mts",
+    "?? src/infrastructure/enterprise/archives/decision-multi-axis-26e4.json",
+    "?? src/infrastructure/enterprise/archives/decision-multi-axis-26e4.mjs",
+    "?? src/infrastructure/enterprise/archives/decision-multi-axis-a64160.d.mts",
+    "?? src/infrastructure/enterprise/archives/decision-multi-axis-a64160.json",
+    "?? src/infrastructure/enterprise/archives/decision-multi-axis-a64160.mjs",
+    "?? src/infrastructure/enterprise/archives/decision-workflow-5c73a4.d.mts",
+    "?? src/infrastructure/enterprise/archives/decision-workflow-5c73a4.json",
+    "?? src/infrastructure/enterprise/archives/decision-workflow-5c73a4.mjs",
+    "?? src/infrastructure/enterprise/archives/decision-workflow-f22c.d.mts",
+    "?? src/infrastructure/enterprise/archives/decision-workflow-f22c.json",
+    "?? src/infrastructure/enterprise/archives/decision-workflow-f22c.mjs",
+    "?? src/infrastructure/enterprise/archives/enterprise-portfolio-bc4e16.d.mts",
+    "?? src/infrastructure/enterprise/archives/enterprise-portfolio-bc4e16.json",
+    "?? src/infrastructure/enterprise/archives/enterprise-portfolio-bc4e16.mjs",
+    "?? src/infrastructure/enterprise/archives/enterprise-portfolio-e5787.d.mts",
+    "?? src/infrastructure/enterprise/archives/enterprise-portfolio-e5787.json",
+    "?? src/infrastructure/enterprise/archives/enterprise-portfolio-e5787.mjs",
+    "?? src/infrastructure/enterprise/archives/supply-chain-6e7e61.d.mts",
+    "?? src/infrastructure/enterprise/archives/supply-chain-6e7e61.json",
+    "?? src/infrastructure/enterprise/archives/supply-chain-6e7e61.mjs",
+    "?? src/infrastructure/enterprise/archives/supply-chain-f0536f.d.mts",
+    "?? src/infrastructure/enterprise/archives/supply-chain-f0536f.json",
+    "?? src/infrastructure/enterprise/archives/supply-chain-f0536f.mjs",
+    "?? src/infrastructure/enterprise/aws-price-list-gpu-registry.ts",
+    "?? src/infrastructure/enterprise/decision-cost-scope-read-ports.ts",
+    "?? src/infrastructure/enterprise/decision-followup-monitor-consumer.ts",
+    "?? src/infrastructure/enterprise/decision-followup-services.ts",
+    "?? src/infrastructure/enterprise/decision-multi-axis-engine-registry.ts",
+    "?? src/infrastructure/enterprise/ecos-base-rate-reference.ts",
+    "?? src/infrastructure/enterprise/fixed-synthetic-company-profiles.ts",
+    "?? src/infrastructure/enterprise/historical-kepco-public-reference.ts",
+    "?? src/infrastructure/enterprise/portfolio-engine-registry.ts",
+    "?? src/infrastructure/enterprise/prepare-synthetic-company-observation-feed.ts",
+    "?? src/infrastructure/enterprise/project-registered-public-evidence.ts",
+    "?? src/infrastructure/enterprise/public-electricity-cost-access.ts",
+    "?? src/infrastructure/enterprise/public-electricity-services.ts",
+    "?? src/infrastructure/enterprise/public-gpu-cost-access.ts",
+    "?? src/infrastructure/enterprise/public-gpu-services.ts",
+    "?? src/infrastructure/enterprise/public-macro-services.ts",
+    "?? src/infrastructure/enterprise/registered-public-selection-reader.ts",
+    "?? src/infrastructure/enterprise/supply-chain-engine-registry.ts",
+    "?? src/infrastructure/enterprise/synthetic-company-cloud-gpu-policy.ts",
+    "?? src/infrastructure/enterprise/synthetic-company-commercial-resolver.ts",
+    "?? src/infrastructure/enterprise/synthetic-company-comparison-sources.ts",
+    "?? src/infrastructure/enterprise/synthetic-company-declared-role-policy.ts",
+    "?? src/infrastructure/enterprise/synthetic-company-electricity-policy.ts",
+    "?? src/infrastructure/enterprise/synthetic-company-execution-producer.ts",
+    "?? src/infrastructure/enterprise/synthetic-company-macro-policy.ts",
+    "?? src/infrastructure/enterprise/synthetic-company-observation-feed.ts",
+    "?? src/infrastructure/enterprise/synthetic-company-role-phase-read-ports.ts",
+    "?? src/infrastructure/enterprise/synthetic-company-role-phase-source.ts",
+    "?? src/infrastructure/enterprise/synthetic-company-template-profile.ts",
+    "?? src/infrastructure/enterprise/synthetic-decision-axis-profile-v1.ts",
+    "?? src/infrastructure/enterprise/synthetic-decision-monitor-feed.ts",
+    "?? src/infrastructure/http/routes/enterprise-decision-commercial-api.ts",
+    "?? src/infrastructure/http/routes/enterprise-decision-followup-api.ts",
+    "?? src/infrastructure/http/routes/enterprise-decision-followup-view-api.ts",
+    "?? src/infrastructure/http/routes/enterprise-decision-monitors-api.ts",
+    "?? src/infrastructure/http/routes/enterprise-decision-role-phases-api.ts",
+    "?? src/infrastructure/http/routes/enterprise-decision-sensitivity-axes-api.ts",
+    "?? src/infrastructure/http/routes/enterprise-derived-csv-api.ts",
+    "?? src/infrastructure/http/routes/enterprise-evidence-transfers-api.ts",
+    "?? src/infrastructure/http/routes/enterprise-investment-command-options-api.ts",
+    "?? src/infrastructure/http/routes/enterprise-payment-classification-api.ts",
+    "?? src/infrastructure/http/routes/enterprise-public-economic-bootstrap-api.ts",
+    "?? src/infrastructure/http/routes/enterprise-public-electricity-api.ts",
+    "?? src/infrastructure/http/routes/enterprise-public-fixed-fx-api.ts",
+    "?? src/infrastructure/http/routes/enterprise-public-gpu-api.ts",
+    "?? src/infrastructure/http/routes/enterprise-public-gpu-cloud-prepare-api.ts",
+    "?? src/infrastructure/http/routes/enterprise-public-macro-api.ts",
+    "?? src/infrastructure/http/routes/enterprise-supply-chain-analysis-api.ts",
+    "?? src/infrastructure/http/routes/enterprise-synthetic-company-settings-api.ts",
+    "?? src/infrastructure/ingestion/fx/fixed-public-ecb-connector.ts",
+    "?? src/infrastructure/ingestion/metr/normalize.ts",
+    "?? src/infrastructure/persistence/aws-price-list-gpu-schema.ts",
+    "?? src/infrastructure/persistence/decision-application-coverage-schema.ts",
+    "?? src/infrastructure/persistence/decision-axis-policy-schema.ts",
+    "?? src/infrastructure/persistence/decision-cost-scope-binding-schema.ts",
+    "?? src/infrastructure/persistence/decision-followup-schema.ts",
+    "?? src/infrastructure/persistence/decision-monitor-schema.ts",
+    "?? src/infrastructure/persistence/decision-multi-axis-sensitivity-document-schema.ts",
+    "?? src/infrastructure/persistence/decision-role-phase-binding-schema.ts",
+    "?? src/infrastructure/persistence/decision-value-attribution-schema.ts",
+    "?? src/infrastructure/persistence/fixed-macro-discount-policy-schema.ts",
+    "?? src/infrastructure/persistence/payment-classification-schema.ts",
+    "?? src/infrastructure/persistence/public-electricity-profile-schema.ts",
+    "?? src/infrastructure/persistence/public-evidence-selection-schema.ts",
+    "?? src/infrastructure/persistence/public-gpu-profile-schema.ts",
+    "?? src/infrastructure/persistence/supply-chain-evaluation-schema.ts",
+    "?? src/infrastructure/persistence/synthetic-company-settings-schema.ts",
+    "?? src/infrastructure/persistence/synthetic-role-phase-binding-schema.ts",
+    "?? src/infrastructure/persistence/token-supply-chain-schema.ts",
+    "?? src/infrastructure/persistence/workload-result-binding-schema.ts",
+    "?? src/infrastructure/reference-data/bundled-model-performance-documents.ts",
+    "?? src/infrastructure/reference-data/bundled-model-performance-projection.ts",
+    "?? src/infrastructure/reference-data/model-benchmarks/metr/2026-10-13-pinned.json",
+    "?? src/infrastructure/reference-data/pinned-metr-time-horizon-reader.ts",
+    "?? src/infrastructure/reference-data/public-economic/aws-ec2-price-list-tokyo-20261009203134.json",
+    "?? src/infrastructure/reference-data/public-economic/ecos-base-rate-20241128-20261012.json",
+    "?? src/infrastructure/reference-data/public-economic/kepco-tariff-2024-07-01.json",
+    "?? src/infrastructure/reference-data/public-economic/raw/ecos-base-rate-20241128.json",
+    "?? src/infrastructure/reference-data/public-economic/raw/kepco-tariff-20240701.hwpx",
+    "?? src/infrastructure/tca/archives/legacy-projection-475de5.d.mts",
+    "?? src/infrastructure/tca/archives/legacy-projection-475de5.json",
+    "?? src/infrastructure/tca/archives/legacy-projection-475de5.mjs",
+    "?? src/infrastructure/tca/archives/legacy-projection-78258.d.mts",
+    "?? src/infrastructure/tca/archives/legacy-projection-78258.json",
+    "?? src/infrastructure/tca/archives/legacy-projection-78258.mjs",
+    "?? src/infrastructure/tca/archives/tca-44ec57.d.mts",
+    "?? src/infrastructure/tca/archives/tca-44ec57.json",
+    "?? src/infrastructure/tca/archives/tca-44ec57.mjs",
+    "?? src/infrastructure/tca/archives/tca-63f660.d.mts",
+    "?? src/infrastructure/tca/archives/tca-63f660.json",
+    "?? src/infrastructure/tca/archives/tca-63f660.mjs",
+    "?? src/presentation/.design-autopilot/project/acceptance.json",
+    "?? src/presentation/.design-autopilot/project/brief.json",
+    "?? src/presentation/.design-autopilot/project/reviews/review-01.md",
+    "?? src/presentation/.design-autopilot/project/reviews/review-01.prompt.txt",
+    "?? src/presentation/.design-autopilot/project/reviews/review-analysis-fallback.md",
+    "?? src/presentation/.design-autopilot/project/ux-spec.json",
+    "?? src/presentation/.impeccable/critique/2026-10-12T08-46-25Z__enterprise-decision-workspace-screen-tsx.md",
+    "?? src/presentation/.impeccable/critique/2026-10-12T09-23-02Z__enterprise-decision-workspace-screen-tsx.md",
+    "?? src/presentation/.impeccable/critique/2026-10-12T11-26-40Z__public-analysis-client-tsx.md",
+    "?? src/presentation/.impeccable/critique/2026-10-12T11-29-47Z__components-model-performance-screen-tsx.md",
+    "?? src/presentation/.impeccable/review/acp-a-d02-1440-dom.md",
+    "?? src/presentation/.impeccable/review/acp-a-d02-1440.png",
+    "?? src/presentation/.impeccable/review/acp-a-d02-390-dom.md",
+    "?? src/presentation/.impeccable/review/acp-a-d02-390.png",
+    "?? src/presentation/.impeccable/review/acp-a-d03-1440-dom.md",
+    "?? src/presentation/.impeccable/review/acp-a-d03-1440.png",
+    "?? src/presentation/.impeccable/review/acp-a-d03-390-dom.md",
+    "?? src/presentation/.impeccable/review/acp-a-d03-390.png",
+    "?? src/presentation/.impeccable/review/acp-analysis-final/before-finish/desktop.png",
+    "?? src/presentation/.impeccable/review/acp-analysis-final/before-finish/mobile-page.png",
+    "?? src/presentation/.impeccable/review/acp-analysis-final/before-finish/mobile.png",
+    "?? src/presentation/.impeccable/review/acp-analysis-final/catalog-desktop-invalid-first.png",
+    "?? src/presentation/.impeccable/review/acp-analysis-final/catalog-desktop.png",
+    "?? src/presentation/.impeccable/review/acp-analysis-final/catalog-mobile.png",
+    "?? src/presentation/.impeccable/review/acp-analysis-final/desktop.png",
+    "?? src/presentation/.impeccable/review/acp-analysis-final/gpu-desktop.png",
+    "?? src/presentation/.impeccable/review/acp-analysis-final/gpu-mobile.png",
+    "?? src/presentation/.impeccable/review/acp-analysis-final/mobile-invalid-finish-first.png",
+    "?? src/presentation/.impeccable/review/acp-analysis-final/mobile-invalid-first.png",
+    "?? src/presentation/.impeccable/review/acp-analysis-final/mobile-page.png",
+    "?? src/presentation/.impeccable/review/acp-analysis-final/mobile.png",
+    "?? src/presentation/.impeccable/review/acp-analysis-final/table-scroll-mobile.png",
+    "?? src/presentation/.impeccable/review/acp-assessment-a.md",
+    "?? src/presentation/.impeccable/review/acp-assessment-b.md",
+    "?? src/presentation/.impeccable/review/acp-b-detector-exit.txt",
+    "?? src/presentation/.impeccable/review/acp-b-detector-summary.json",
+    "?? src/presentation/.impeccable/review/acp-b-detector.json",
+    "?? src/presentation/.impeccable/review/acp-b-detector.stderr.txt",
+    "?? src/presentation/.impeccable/review/acp-critique-body-01.md",
+    "?? src/presentation/.impeccable/review/acp-critique-body-final.md",
+    "?? src/presentation/.impeccable/review/acp-design-inheritance.md",
+    "?? src/presentation/.impeccable/review/acp-final-a-confirmation.md",
+    "?? src/presentation/.impeccable/review/acp-final-assessment-a.md",
+    "?? src/presentation/.impeccable/review/acp-final-b-assessment.txt",
+    "?? src/presentation/.impeccable/review/acp-final-b-counts.json",
+    "?? src/presentation/.impeccable/review/acp-final-b-detector-exit.txt",
+    "?? src/presentation/.impeccable/review/acp-final-b-detector.json",
+    "?? src/presentation/.impeccable/review/acp-final-b-detector.stderr.txt",
+    "?? src/presentation/.impeccable/review/acp-finish-review-before-heading.md",
+    "?? src/presentation/.impeccable/review/acp-finish-review-initial-recapture.md",
+    "?? src/presentation/.impeccable/review/acp-finish-review.md",
+    "?? src/presentation/.impeccable/review/acp-finish-verdict.md",
+    "?? src/presentation/.impeccable/review/after-d02-dom.txt",
+    "?? src/presentation/.impeccable/review/after-d03-desktop.full.png",
+    "?? src/presentation/.impeccable/review/after-d03-desktop.png",
+    "?? src/presentation/.impeccable/review/after-d03-desktop.settled.png",
+    "?? src/presentation/.impeccable/review/after-d03-dom.txt",
+    "?? src/presentation/.impeccable/review/after-d03-mobile.first-capture.png",
+    "?? src/presentation/.impeccable/review/after-d03-mobile.full.png",
+    "?? src/presentation/.impeccable/review/after-d03-mobile.png",
+    "?? src/presentation/.impeccable/review/break-boundary-metrics.json",
+    "?? src/presentation/.impeccable/review/break-text-rtl.png",
+    "?? src/presentation/.impeccable/review/break-worst-320-confirm.png",
+    "?? src/presentation/.impeccable/review/break-worst-320.png",
+    "?? src/presentation/.impeccable/review/cash-heading-desktop.png",
+    "?? src/presentation/.impeccable/review/cash-heading-mobile.png",
+    "?? src/presentation/.impeccable/review/desktop.png",
+    "?? src/presentation/.impeccable/review/desktop.settled.png",
+    "?? src/presentation/.impeccable/review/desktop.viewport-first.png",
+    "?? src/presentation/.impeccable/review/drawer-320.png",
+    "?? src/presentation/.impeccable/review/mobile.png",
+    "?? src/presentation/.impeccable/review/mobile.settled.png",
+    "?? src/presentation/.impeccable/review/mobile.settled.viewport.png",
+    "?? src/presentation/.impeccable/review/mobile.settled.wrong-viewport.png",
+    "?? src/presentation/.impeccable/review/mobile.viewport-first.png",
+    "?? src/presentation/.impeccable/surfaces/decision-workspace-screen.md",
+    "?? src/presentation/.impeccable/surfaces/public-analysis-screen.md",
+    "?? src/presentation/DESIGN.md",
+    "?? src/presentation/PRODUCT.md",
+    "?? src/presentation/components/acp-header-tools.module.css",
+    "?? src/presentation/components/acp-header-tools.tsx",
+    "?? src/presentation/components/acp-theme.ts",
+    "?? src/presentation/components/metr-time-horizon-reference.module.css",
+    "?? src/presentation/components/metr-time-horizon-reference.tsx",
+    "?? src/presentation/components/model-performance-metr-reference-slot.tsx",
+    "?? src/presentation/enterprise/acp-decision-review.module.css",
+    "?? src/presentation/enterprise/decision-commercial-screen.tsx",
+    "?? src/presentation/enterprise/decision-followup-reasons.ts",
+    "?? src/presentation/enterprise/decision-followup-screen.tsx",
+    "?? src/presentation/enterprise/decision-hierarchy.module.css",
+    "?? src/presentation/enterprise/decision-period-label.ts",
+    "?? src/presentation/enterprise/public-analysis.module.css",
+    "?? src/presentation/enterprise/supply-chain-display-labels.ts",
+    "?? src/presentation/enterprise/supply-chain-followup-comparison.tsx",
+    "?? src/presentation/view-models/decision-notifications.ts",
+    "?? test/e2e/token-supply-chain-ui/flows.spec.ts",
+    "?? test/fixtures/model-performance/metr-20261013/benchmark_results_1_0.json",
+    "?? test/fixtures/model-performance/metr-20261013/benchmark_results_1_0.scalars.json",
+    "?? test/fixtures/model-performance/metr-20261013/benchmark_results_1_0.yaml",
+    "?? test/fixtures/model-performance/metr-20261013/benchmark_results_1_1.json",
+    "?? test/fixtures/model-performance/metr-20261013/benchmark_results_1_1.scalars.json",
+    "?? test/fixtures/model-performance/metr-20261013/benchmark_results_1_1.yaml",
+    "?? test/fixtures/model-performance/metr-20261013/project-yaml.cjs.source.txt",
+    "?? test/fixtures/model-performance/metr-20261013/project-yaml.mjs",
+    "?? test/fixtures/model-performance/metr-20261013/projection-manifest.json",
+    "?? test/fixtures/model-performance/metr-20261013/requests.json",
+    "?? test/integration/application/enterprise/decision-followup-monitor-consumer.test.ts",
+    "?? test/integration/application/enterprise/decision-model-api-driver-flow.test.ts",
+    "?? test/integration/application/enterprise/decision-role-labor-workflow.test.ts",
+    "?? test/integration/db/enterprise/analysis-artifact-storage.test.ts",
+    "?? test/integration/db/enterprise/decision-analysis-job-concurrency.test.ts",
+    "?? test/integration/db/enterprise/decision-commercial-concurrency.test.ts",
+    "?? test/integration/db/enterprise/decision-investment-budget-commands.test.ts",
+    "?? test/integration/db/enterprise/decision-investment-concurrency.test.ts",
+    "?? test/integration/db/enterprise/decision-workflow-restore.test.ts",
+    "?? test/integration/db/enterprise/portfolio-artifact-storage.test.ts",
+    "?? test/integration/db/enterprise/supply-chain-backup-restore.test.ts",
+    "?? test/integration/db/enterprise/supply-chain-portfolio-artifact-storage.test.ts",
+    "?? test/integration/http/enterprise/decision-commercial-plan.test.ts",
+    "?? test/integration/http/enterprise/decision-derived-csv.test.ts",
+    "?? test/integration/http/enterprise/decision-followup-comparison.test.ts",
+    "?? test/integration/http/enterprise/decision-followup-view.test.ts",
+    "?? test/integration/http/enterprise/decision-monitor-samples.test.ts",
+    "?? test/integration/http/enterprise/decision-multi-axis-jobs.test.ts",
+    "?? test/integration/http/enterprise/decision-native-gpu-axis-jobs.test.ts",
+    "?? test/integration/http/enterprise/decision-selection-acceptance-boundaries.test.ts",
+    "?? test/integration/http/enterprise/investment-command-options-profile.test.ts",
+    "?? test/integration/http/enterprise/investment-command-options.test.ts",
+    "?? test/integration/http/enterprise/payment-classifications.test.ts",
+    "?? test/integration/http/enterprise/public-electricity.test.ts",
+    "?? test/integration/http/enterprise/public-gpu.test.ts",
+    "?? test/integration/http/enterprise/public-macro.test.ts",
+    "?? test/integration/http/enterprise/supply-chain-decision-review.test.ts",
+    "?? test/integration/http/enterprise/supply-chain-persistence.test.ts",
+    "?? test/integration/http/enterprise/supply-chain-request-limits.test.ts",
+    "?? test/integration/http/enterprise/supply-chain-stored-artifact-read.test.ts",
+    "?? test/integration/http/enterprise/synthetic-company-execution-producer.test.ts",
+    "?? test/integration/http/enterprise/synthetic-company-settings.test.ts",
+    "?? test/integration/http/enterprise/token-supply-chain-demo-journey.test.ts",
+    "?? test/integration/performance/enterprise-billing-batch-postgres.test.ts",
+    "?? test/integration/performance/enterprise-decision-seed-profile.test.ts",
+    "?? test/integration/performance/enterprise-decision-views.test.ts",
+    "?? test/integration/performance/enterprise-rich-decision-views.test.ts",
+    "?? test/performance/token-supply-chain-benchmarks.ts",
+    "?? test/support/capture-supply-chain-6e7e61-replay.ts",
+    "?? test/support/decision-commercial-plan.ts",
+    "?? test/support/decision-followup-cost-fixture.ts",
+    "?? test/support/decision-followup-execution-fixture.ts",
+    "?? test/support/decision-followup-fixture.ts",
+    "?? test/support/decision-followup-measurement-fixture.ts",
+    "?? test/support/decision-followup-redeployment-fixture.ts",
+    "?? test/support/decision-followup-sql.ts",
+    "?? test/support/decision-followup-ui.ts",
+    "?? test/support/decision-followup-value-fixture.ts",
+    "?? test/support/decision-multi-axis-restore.ts",
+    "?? test/support/decision-multi-axis-sensitivity.ts",
+    "?? test/support/decision-rich-fixed-core.ts",
+    "?? test/support/decision-views-load.ts",
+    "?? test/support/decision-workflow-postgres.ts",
+    "?? test/support/enterprise-baseline-mapping-proof.ts",
+    "?? test/support/enterprise-ui-runtime-paths.ts",
+    "?? test/support/fixtures/supply-chain-6e7e61-replay.json",
+    "?? test/support/investment-command-options.ts",
+    "?? test/support/payment-classification-feed.ts",
+    "?? test/support/performance-query-counter.ts",
+    "?? test/support/public-electricity-fixture.ts",
+    "?? test/support/public-gpu-fixture.ts",
+    "?? test/support/public-macro-fixture.ts",
+    "?? test/support/registered-supply-chain-scenario-fixture.ts",
+    "?? test/support/supply-chain-followup-fixture.ts",
+    "?? test/support/supply-chain-persistence-fixture.ts",
+    "?? test/support/supply-chain-review.ts",
+    "?? test/support/token-supply-chain-demo-journey.ts",
+    "?? test/support/token-supply-chain-performance.ts",
+    "?? test/support/token-supply-chain-ui-playwright.config.ts",
+    "?? test/unit/application/enterprise/consume-decision-monitor-samples.test.ts",
+    "?? test/unit/application/enterprise/decision-application-coverage.test.ts",
+    "?? test/unit/application/enterprise/decision-commercial-view.test.ts",
+    "?? test/unit/application/enterprise/decision-comparison-qualities.test.ts",
+    "?? test/unit/application/enterprise/decision-derived-clock.test.ts",
+    "?? test/unit/application/enterprise/decision-fact-observation.test.ts",
+    "?? test/unit/application/enterprise/decision-followup-comparison.test.ts",
+    "?? test/unit/application/enterprise/decision-model-api-drivers.test.ts",
+    "?? test/unit/application/enterprise/decision-monitor-current-access.test.ts",
+    "?? test/unit/application/enterprise/decision-monitor-source-continuity.test.ts",
+    "?? test/unit/application/enterprise/decision-origin-provenance.test.ts",
+    "?? test/unit/application/enterprise/decision-rich-fixed-core.test.ts",
+    "?? test/unit/application/enterprise/decision-value-attribution.test.ts",
+    "?? test/unit/application/enterprise/decision-value-effect-origin.test.ts",
+    "?? test/unit/application/enterprise/evidence-transfers.test.ts",
+    "?? test/unit/application/enterprise/freeze-supply-chain-evaluation.test.ts",
+    "?? test/unit/application/enterprise/hydrate-decision-multi-axis-artifact.test.ts",
+    "?? test/unit/application/enterprise/investment-command-options.test.ts",
+    "?? test/unit/application/enterprise/manage-decision-sensitivity-axes.test.ts",
+    "?? test/unit/application/enterprise/prepare-public-economic-sources.test.ts",
+    "?? test/unit/application/enterprise/prepare-synthetic-cloud-gpu-alternative.test.ts",
+    "?? test/unit/application/enterprise/prepared-commercial-feed.test.ts",
+    "?? test/unit/application/enterprise/project-fixed-macro-investment.test.ts",
+    "?? test/unit/application/enterprise/project-public-gpu-profile.test.ts",
+    "?? test/unit/application/enterprise/read-decision-followup.test.ts",
+    "?? test/unit/application/enterprise/read-decision-macro-investment-history.test.ts",
+    "?? test/unit/application/enterprise/read-decision-model-api-drivers.test.ts",
+    "?? test/unit/application/enterprise/read-decision-service-inputs.test.ts",
+    "?? test/unit/application/enterprise/read-followup-csv.test.ts",
+    "?? test/unit/application/enterprise/read-registered-supply-chain-observation.test.ts",
+    "?? test/unit/application/enterprise/read-supply-chain-evaluation.test.ts",
+    "?? test/unit/application/enterprise/read-supply-chain-followup.test.ts",
+    "?? test/unit/application/enterprise/read-supply-chain-home.test.ts",
+    "?? test/unit/application/enterprise/register-synthetic-decision-monitors.test.ts",
+    "?? test/unit/application/enterprise/registered-supply-chain-endpoint-policy.test.ts",
+    "?? test/unit/application/enterprise/registered-supply-chain-hydrator.test.ts",
+    "?? test/unit/application/enterprise/registered-supply-chain-money-access.test.ts",
+    "?? test/unit/application/enterprise/registered-supply-chain-scenario-money.test.ts",
+    "?? test/unit/application/enterprise/registered-supply-chain-scenario-read.test.ts",
+    "?? test/unit/application/enterprise/registered-supply-chain-scenarios.test.ts",
+    "?? test/unit/application/enterprise/registered-workload-result.test.ts",
+    "?? test/unit/application/enterprise/require-fixed-alternative-lineage.test.ts",
+    "?? test/unit/application/enterprise/resolve-decision-cost-model-access.test.ts",
+    "?? test/unit/application/enterprise/resolve-supply-chain-analysis-job.test.ts",
+    "?? test/unit/application/enterprise/supply-chain-analysis-job.test.ts",
+    "?? test/unit/application/enterprise/supply-chain-comparison.test.ts",
+    "?? test/unit/application/enterprise/supply-chain-decision-review.test.ts",
+    "?? test/unit/application/enterprise/supply-chain-domestic-costs.test.ts",
+    "?? test/unit/application/enterprise/supply-chain-fixed-result-integrity.test.ts",
+    "?? test/unit/application/enterprise/supply-chain-followup.test.ts",
+    "?? test/unit/application/enterprise/supply-chain-portfolio-reference.test.ts",
+    "?? test/unit/application/enterprise/supply-chain-review-output.test.ts",
+    "?? test/unit/application/enterprise/supply-chain-selection.test.ts",
+    "?? test/unit/application/enterprise/synthetic-company-settings-compatibility.test.ts",
+    "?? test/unit/application/enterprise/workload-result-binding-access.test.ts",
+    "?? test/unit/application/tca/decision-cost-scope-access.test.ts",
+    "?? test/unit/application/tca/ledger-report-access.test.ts",
+    "?? test/unit/domain/enterprise/decision-application-coverage.test.ts",
+    "?? test/unit/domain/enterprise/decision-axis-estimation-policy.test.ts",
+    "?? test/unit/domain/enterprise/decision-fact-observation.test.ts",
+    "?? test/unit/domain/enterprise/decision-followup-cohort.test.ts",
+    "?? test/unit/domain/enterprise/decision-followup-redeployment.test.ts",
+    "?? test/unit/domain/enterprise/decision-monitor-continuity.test.ts",
+    "?? test/unit/domain/enterprise/decision-multi-axis-sensitivity.test.ts",
+    "?? test/unit/domain/enterprise/decision-role-labor.test.ts",
+    "?? test/unit/domain/enterprise/decision-synthetic-measurement-eligibility.test.ts",
+    "?? test/unit/domain/enterprise/decision-value-followup.test.ts",
+    "?? test/unit/domain/enterprise/historical-electricity-reference.test.ts",
+    "?? test/unit/domain/enterprise/payment-classification.test.ts",
+    "?? test/unit/domain/enterprise/registered-supply-chain-observation.test.ts",
+    "?? test/unit/domain/enterprise/supply-chain-capacity.test.ts",
+    "?? test/unit/domain/enterprise/supply-chain-contract-cash.test.ts",
+    "?? test/unit/domain/enterprise/supply-chain-decision-record.test.ts",
+    "?? test/unit/domain/enterprise/supply-chain-followup.test.ts",
+    "?? test/unit/domain/enterprise/token-supply-chain-cost.test.ts",
+    "?? test/unit/domain/enterprise/workload-supply-chain-requirement.test.ts",
+    "?? test/unit/infrastructure/api-client/decision-commercial-api-client.test.ts",
+    "?? test/unit/infrastructure/api-client/decision-followup-view-api-client.test.ts",
+    "?? test/unit/infrastructure/api-client/decision-macro-api-client.test.ts",
+    "?? test/unit/infrastructure/api-client/decision-sensitivity-axes-api-client.test.ts",
+    "?? test/unit/infrastructure/api-client/enterprise-derived-csv-api-client.test.ts",
+    "?? test/unit/infrastructure/api-client/investment-command-options-api-client.test.ts",
+    "?? test/unit/infrastructure/api-client/public-gpu-api-client.test.ts",
+    "?? test/unit/infrastructure/api-client/supply-chain-workspace-api-client.test.ts",
+    "?? test/unit/infrastructure/db/billing-line-batch.test.ts",
+    "?? test/unit/infrastructure/db/decision-case-child-batch.test.ts",
+    "?? test/unit/infrastructure/db/decision-fact-batch.test.ts",
+    "?? test/unit/infrastructure/db/enterprise-revision-fixed-proof-snapshot.test.ts",
+    "?? test/unit/infrastructure/db/readonly-fact-hydration.test.ts",
+    "?? test/unit/infrastructure/db/readonly-fixed-proof-snapshot.test.ts",
+    "?? test/unit/infrastructure/db/readonly-query-snapshot.test.ts",
+    "?? test/unit/infrastructure/db/readonly-repository-hydration.test.ts",
+    "?? test/unit/infrastructure/db/repositories/supply-chain-evaluation-repository.test.ts",
+    "?? test/unit/infrastructure/db/supply-chain-fixed-proof-snapshot.test.ts",
+    "?? test/unit/infrastructure/db/supply-chain-monitor-reference.test.ts",
+    "?? test/unit/infrastructure/db/supply-chain-review-reader.test.ts",
+    "?? test/unit/infrastructure/db/tca-decision-fact-validation-dedup.test.ts",
+    "?? test/unit/infrastructure/db/tca-ledger-fact-batch.test.ts",
+    "?? test/unit/infrastructure/db/work-item-joined-scan.test.ts",
+    "?? test/unit/infrastructure/decision-multi-axis-document.test.ts",
+    "?? test/unit/infrastructure/decision-work-signal-v3.test.ts",
+    "?? test/unit/infrastructure/enterprise-ui-runtime-paths.test.ts",
+    "?? test/unit/infrastructure/enterprise/aws-price-list-gpu.test.ts",
+    "?? test/unit/infrastructure/enterprise/decision-e6ea-replay.test.ts",
+    "?? test/unit/infrastructure/enterprise/decision-f22c-replay.test.ts",
+    "?? test/unit/infrastructure/enterprise/ecos-base-rate-reference.test.ts",
+    "?? test/unit/infrastructure/enterprise/format-pins-replay.test.ts",
+    "?? test/unit/infrastructure/enterprise/historical-kepco-public-reference.test.ts",
+    "?? test/unit/infrastructure/enterprise/portfolio-e5787-replay.test.ts",
+    "?? test/unit/infrastructure/enterprise/public-evidence-transfer-persistence.test.ts",
+    "?? test/unit/infrastructure/enterprise/registered-public-selection-reader.test.ts",
+    "?? test/unit/infrastructure/enterprise/service-outcomes-supply-chain-schema.test.ts",
+    "?? test/unit/infrastructure/enterprise/supply-chain-6e7e61-archive.test.ts",
+    "?? test/unit/infrastructure/enterprise/synthetic-company-macro-policy.test.ts",
+    "?? test/unit/infrastructure/enterprise/synthetic-company-observation-feed.test.ts",
+    "?? test/unit/infrastructure/enterprise/workload-result-binding-schema.test.ts",
+    "?? test/unit/infrastructure/fixed-public-ecb-connector.test.ts",
+    "?? test/unit/infrastructure/http/enterprise-evidence-transfers-api.test.ts",
+    "?? test/unit/infrastructure/http/enterprise-supply-chain-workspace-api.test.ts",
+    "?? test/unit/infrastructure/ingestion/metr/normalize.test.ts",
+    "?? test/unit/infrastructure/performance-query-counter.test.ts",
+    "?? test/unit/infrastructure/persistence/legacy-projection-78258-preservation.test.ts",
+    "?? test/unit/infrastructure/persistence/supply-chain-goodput-schema.test.ts",
+    "?? test/unit/infrastructure/persistence/tca-63f660-archive.test.ts",
+    "?? test/unit/infrastructure/persistence/token-supply-chain-job-schema.test.ts",
+    "?? test/unit/infrastructure/reference-data/bundled-model-performance-projection.test.ts",
+    "?? test/unit/infrastructure/reference-data/pinned-metr-time-horizon-reader.test.ts",
+    "?? test/unit/infrastructure/synthetic-company-role-policy.test.ts",
+    "?? test/unit/presentation/acp-header-tools.test.tsx",
+    "?? test/unit/presentation/components/chart-theme-adapters.test.tsx",
+    "?? test/unit/presentation/components/chart-theme.test.tsx",
+    "?? test/unit/presentation/components/metr-time-horizon-reference.test.tsx",
+    "?? test/unit/presentation/components/model-performance-metr-reference-slot.test.tsx",
+    "?? test/unit/presentation/enterprise/acp-decision-hierarchy.test.tsx",
+    "?? test/unit/presentation/enterprise/decision-commercial-page.test.tsx",
+    "?? test/unit/presentation/enterprise/decision-commercial-screen.test.tsx",
+    "?? test/unit/presentation/enterprise/decision-csv-download.test.tsx",
+    "?? test/unit/presentation/enterprise/decision-followup-client.test.tsx",
+    "?? test/unit/presentation/enterprise/decision-followup-page.test.tsx",
+    "?? test/unit/presentation/enterprise/decision-followup-screen.test.tsx",
+    "?? test/unit/presentation/enterprise/decision-header-tools.test.tsx",
+    "?? test/unit/presentation/enterprise/decision-investment-commands.test.tsx",
+    "?? test/unit/presentation/enterprise/decision-macro-investment.test.tsx",
+    "?? test/unit/presentation/enterprise/decision-notifications.test.ts",
+    "?? test/unit/presentation/enterprise/decision-organization-context.test.tsx",
+    "?? test/unit/presentation/enterprise/decision-period-label.test.ts",
+    "?? test/unit/presentation/enterprise/decision-sensitivity-axis-controls.test.tsx",
+    "?? test/unit/presentation/enterprise/decision-supply-chain-comparison.test.tsx",
+    "?? test/unit/presentation/enterprise/decision-supply-chain-expired-lease.test.tsx",
+    "?? test/unit/presentation/enterprise/decision-supply-chain-workspace.test.tsx",
+    "?? test/unit/presentation/enterprise/decision-synthetic-sync.test.tsx",
+    "?? test/unit/presentation/enterprise/decision-workflow-routing.test.tsx",
+    "?? test/unit/presentation/enterprise/decision-workspace-electricity.test.tsx",
+    "?? test/unit/presentation/enterprise/decision-workspace-gpu.test.tsx",
+    "?? test/unit/presentation/enterprise/enterprise-analysis-navigation.test.tsx",
+    "?? test/unit/presentation/enterprise/public-analysis-client.test.tsx",
+    "?? test/unit/presentation/enterprise/public-analysis-links.test.tsx",
+    "?? test/unit/presentation/enterprise/public-analysis-services.test.ts",
+    "?? test/unit/presentation/enterprise/public-evidence-transfer.test.tsx",
+    "?? test/unit/presentation/enterprise/screen-primitives.test.tsx",
+    "?? test/unit/presentation/enterprise/supply-chain-decision-review-consumer.test.tsx",
+    "?? test/unit/presentation/enterprise/supply-chain-decision-review-page.test.tsx",
+    "?? test/unit/presentation/enterprise/supply-chain-followup-comparison.test.tsx",
+    "?? test/unit/presentation/enterprise/supply-chain-followup-value-boundary.test.tsx",
+    "?? test/unit/presentation/enterprise/supply-chain-review-output.test.tsx",
+    "?? test/unit/presentation/platform/public-economic-preparation.test.tsx",
+    "?? test/unit/scripts/check-client-bundle.test.mjs",
+    "?? test/unit/support/enterprise-test-storage-byte-count.test.ts"
+  ],
+  "customerIntegrationActivated": false,
+  "productTestsRun": false
+}

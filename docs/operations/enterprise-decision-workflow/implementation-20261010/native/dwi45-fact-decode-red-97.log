@@ -1,0 +1,26 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/infrastructure/db/readonly-fact-hydration.test.ts (3 tests | 1 failed) 39ms
+   × 동일 RO snapshot의 정확한 fact 본문 decode만 공유하고 반환 본문 변조는 분리합니다 31ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/infrastructure/db/readonly-fact-hydration.test.ts > 동일 RO snapshot의 정확한 fact 본문 decode만 공유하고 반환 본문 변조는 분리합니다
+AssertionError: expected "_parse" to be called 2 times, but got 4 times
+ ❯ test/unit/infrastructure/db/readonly-fact-hydration.test.ts:29:19
+     27|  expect(next!.fact.missingFields).toEqual([])
+     28|  expect(next!.fact.payloadHash).toBe(f.fact.payloadHash)
+     29|  expect(f.decode).toHaveBeenCalledTimes(2)
+       |                   ^
+     30|  f.snapshot.close()
+     31|  const another = createReadonlyQuerySnapshot(f.db)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  12:11:41
+   Duration  798ms (import 71%, transform 22%, tests 6%, worker 1%)
+

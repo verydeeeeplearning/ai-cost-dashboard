@@ -1,0 +1,41 @@
+{
+  "kind": "static_read_only_not_execution",
+  "criteria": 90,
+  "uniqueIds": 90,
+  "originalExpectedPreserved": true,
+  "sourceAcceptanceCsvSha256": "79a84c65a4340a3008f877eed60c92e1a799919573f771fecf9152228cfe1636",
+  "auditCsvSha256": "05ad8bb61e508ad5a0bf5431d81c8787b545ad55f622889e6c6b45fc0c1d1db8",
+  "explicitCriterionAssociatedTests": 45,
+  "anyAssertionLocationIdentified": 70,
+  "noSpecificAssertionMappingIdentified": [
+    "EE-MODEL-12",
+    "EE-CALC-01",
+    "EE-CALC-13",
+    "EE-UX-02",
+    "EE-UX-03",
+    "EE-UX-05",
+    "EE-UX-09",
+    "EE-UX-10",
+    "EE-UX-11",
+    "EE-UX-12",
+    "EE-DATA-02",
+    "EE-SYS-01",
+    "EE-SYS-04",
+    "EE-SYS-06",
+    "EE-SYS-07",
+    "EE-VERIFY-01",
+    "EE-VERIFY-02",
+    "EE-VERIFY-03",
+    "EE-VERIFY-06",
+    "EE-VERIFY-08"
+  ],
+  "fullCurrentCandidateExecuted": 0,
+  "criteriaPromotedToPass": 0,
+  "commonAcceptanceLedgerChanged": false,
+  "limitations": [
+    "AST title/describe association and supplemental semantic source reading are not full acceptance execution.",
+    "Dynamic title and parameterized cases need concrete row expansion and semantic review.",
+    "Missing mapping is not proof of missing implementation.",
+    "Current EE-VERIFY-07 rich n=3/concurrency1 measurements are not required warm30+/full50 completion."
+  ]
+}

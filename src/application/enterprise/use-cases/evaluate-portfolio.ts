@@ -59,6 +59,42 @@ export async function evaluatePortfolioReview(
     if (matches.length !== 1)
       throw new InvalidInputError('decisionDocuments', '선택한 안건의 고정 평가가 없거나 중복됐다.')
     const { document } = matches[0]!
+    if (document.format === 'ai-cost-dashboard/token-supply-chain-evaluation') {
+      const fixed = document.inputManifest.input
+      assertSameEnterpriseScope(input.portfolio, document.result.context)
+      assertSameEnterpriseScope(input.portfolio, fixed)
+      const manifestHash = await hasher.sha256Hex(canonicalJson(document.inputManifest))
+      const resultHash = await hasher.sha256Hex(canonicalJson(document.result))
+      const fingerprint = await hasher.sha256Hex(
+        canonicalJson({
+          engineVersion: document.engineVersion,
+          inputManifestHash: manifestHash,
+          resultHash,
+        }),
+      )
+      const alternative = input.alternatives.find(
+        (row) => row.id.toLowerCase() === choice.alternativeRevisionId.toLowerCase(),
+      )
+      if (
+        document.version !== 1 ||
+        document.engineVersion !== 'token-supply-chain/1' ||
+        document.inputManifestHash !== manifestHash ||
+        document.resultHash !== resultHash ||
+        document.fingerprint !== fingerprint ||
+        choice.evaluationFingerprint !== fingerprint ||
+        fixed.caseRevisionId.toLowerCase() !== choice.caseRevisionId.toLowerCase() ||
+        !fixed.canonicalInput.alternatives.some(
+          (row) =>
+            row.id.toLowerCase() === choice.alternativeRevisionId.toLowerCase() &&
+            row.payloadHash === alternative?.payloadHash,
+        )
+      )
+        throw new InvalidInputError(
+          'decisionDocuments',
+          '공급망 고정 평가의 범위·대안 개정·해시가 선택과 다르다.',
+        )
+      continue
+    }
     const manifest = document.result.inputManifest
     const caseInput = 'caseInput' in manifest ? manifest.caseInput : manifest
     assertSameEnterpriseScope(input.portfolio, document.result)

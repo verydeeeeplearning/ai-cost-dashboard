@@ -1,0 +1,288 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/domain/enterprise/supply-chain-followup.test.ts (17 tests | 16 failed) 18ms
+   ❯ 공급망 고정 예상과 실제 적용의 동등 관측 (17)
+     × trace attribution이 partial이어도 확인된 전체 유료 시도와 direct joint는 원가를 계산합니다 6ms
+     × closed=false를 실제 비용 0으로 채우지 않고 공수·joint는 별도로 남깁니다 1ms
+     × closed=null를 실제 비용 0으로 채우지 않고 공수·joint는 별도로 남깁니다 1ms
+     × allPaidAttemptsConfirmed=false를 실제 비용 0으로 채우지 않고 공수·joint는 별도로 남깁니다 1ms
+     × allPaidAttemptsConfirmed=null를 실제 비용 0으로 채우지 않고 공수·joint는 별도로 남깁니다 1ms
+     × 기간 종료 전 관측 청구와 관측 시각 누락을 분리합니다 1ms
+     × 승인이나 일반 observed 기록은 적용 증거를 대신하지 않습니다 1ms
+     × 등록 구성 적용 pin이 없거나 다른 관측 개정이면 비교를 막습니다 1ms
+     × 다른 configurationHash의 direct 결과는 같은 관측이 아닙니다 1ms
+     × 다른 cohortId의 direct 결과는 같은 관측이 아닙니다 1ms
+     × 부분 적용은 고정 전체 예상에 확대하지 않고 명시 관측 공수만 남깁니다 1ms
+     × sampled·누락 집계는 전체 joint 단위원가가 아니지만 확인된 총비용은 보존합니다 0ms
+     × 실제 joint 0은 보존하고 분모만 미확인으로 둡니다 0ms
+     × 비용 packet의 다른 구성과 다른 직접 joint 분모를 채택하지 않습니다 0ms
+     × 기간 원가를 현금 입력으로 전달해도 현금 절감으로 표시하지 않습니다 0ms
+     × 정정 입력과 원값을 분리하고 원본 expected를 참조로 유지하지 않습니다 0ms
+ ❯ |node| test/unit/application/enterprise/supply-chain-followup.test.ts (6 tests | 6 failed) 25ms
+   ❯ 고정 공급망 예상 문서의 관측 투영 (6)
+     × 고정 canonical 등록 packet을 그대로 domain에 전달하며 UI 비용·품질을 다시 계산하지 않습니다 21ms
+     × 원래 receipt·고정 입력·결과·source manifest를 보존하며 후속 정정은 예상값을 바꾸지 않습니다 1ms
+     × 다른 고정 평가·안건·선택 대안의 연결을 거부합니다 1ms
+     × 선택 대안이 고정 비교표에 없으면 임의 기본행으로 바꾸지 않습니다 0ms
+     × 조직·자료 모드가 다른 관측을 거부하고 현재 권리를 확인했다는 표시를 만들지 않습니다 0ms
+     × 등록 metadata 없는 예상 품질과 관측 없는 비용을 0으로 보완하지 않습니다 0ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 22 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/domain/enterprise/supply-chain-followup.test.ts > 공급망 고정 예상과 실제 적용의 동등 관측 > trace attribution이 partial이어도 확인된 전체 유료 시도와 direct joint는 원가를 계산합니다
+Error: I19 RED: 공급망 적용·동등 관측 projection을 연결해야 합니다.
+ ❯ evaluateSupplyChainFollowup src/domain/enterprise/supply-chain-followup.ts:54:9
+     52|
+     53| export function evaluateSupplyChainFollowup(_input: SupplyChainFollowu…
+     54|   throw new Error('I19 RED: 공급망 적용·동등 관측 projection을 연결해야 합니다.')
+       |         ^
+     55| }
+     56|
+ ❯ test/unit/domain/enterprise/supply-chain-followup.test.ts:48:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/22]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/supply-chain-followup.test.ts > 공급망 고정 예상과 실제 적용의 동등 관측 > closed=false를 실제 비용 0으로 채우지 않고 공수·joint는 별도로 남깁니다
+ FAIL  |node| test/unit/domain/enterprise/supply-chain-followup.test.ts > 공급망 고정 예상과 실제 적용의 동등 관측 > closed=null를 실제 비용 0으로 채우지 않고 공수·joint는 별도로 남깁니다
+ FAIL  |node| test/unit/domain/enterprise/supply-chain-followup.test.ts > 공급망 고정 예상과 실제 적용의 동등 관측 > allPaidAttemptsConfirmed=false를 실제 비용 0으로 채우지 않고 공수·joint는 별도로 남깁니다
+ FAIL  |node| test/unit/domain/enterprise/supply-chain-followup.test.ts > 공급망 고정 예상과 실제 적용의 동등 관측 > allPaidAttemptsConfirmed=null를 실제 비용 0으로 채우지 않고 공수·joint는 별도로 남깁니다
+Error: I19 RED: 공급망 적용·동등 관측 projection을 연결해야 합니다.
+ ❯ evaluateSupplyChainFollowup src/domain/enterprise/supply-chain-followup.ts:54:9
+     52|
+     53| export function evaluateSupplyChainFollowup(_input: SupplyChainFollowu…
+     54|   throw new Error('I19 RED: 공급망 적용·동등 관측 projection을 연결해야 합니다.')
+       |         ^
+     55| }
+     56|
+ ❯ test/unit/domain/enterprise/supply-chain-followup.test.ts:60:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/22]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/supply-chain-followup.test.ts > 공급망 고정 예상과 실제 적용의 동등 관측 > 기간 종료 전 관측 청구와 관측 시각 누락을 분리합니다
+Error: I19 RED: 공급망 적용·동등 관측 projection을 연결해야 합니다.
+ ❯ evaluateSupplyChainFollowup src/domain/enterprise/supply-chain-followup.ts:54:9
+     52|
+     53| export function evaluateSupplyChainFollowup(_input: SupplyChainFollowu…
+     54|   throw new Error('I19 RED: 공급망 적용·동등 관측 projection을 연결해야 합니다.')
+       |         ^
+     55| }
+     56|
+ ❯ test/unit/domain/enterprise/supply-chain-followup.test.ts:64:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/22]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/supply-chain-followup.test.ts > 공급망 고정 예상과 실제 적용의 동등 관측 > 승인이나 일반 observed 기록은 적용 증거를 대신하지 않습니다
+Error: I19 RED: 공급망 적용·동등 관측 projection을 연결해야 합니다.
+ ❯ evaluateSupplyChainFollowup src/domain/enterprise/supply-chain-followup.ts:54:9
+     52|
+     53| export function evaluateSupplyChainFollowup(_input: SupplyChainFollowu…
+     54|   throw new Error('I19 RED: 공급망 적용·동등 관측 projection을 연결해야 합니다.')
+       |         ^
+     55| }
+     56|
+ ❯ test/unit/domain/enterprise/supply-chain-followup.test.ts:70:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/22]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/supply-chain-followup.test.ts > 공급망 고정 예상과 실제 적용의 동등 관측 > 등록 구성 적용 pin이 없거나 다른 관측 개정이면 비교를 막습니다
+Error: I19 RED: 공급망 적용·동등 관측 projection을 연결해야 합니다.
+ ❯ evaluateSupplyChainFollowup src/domain/enterprise/supply-chain-followup.ts:54:9
+     52|
+     53| export function evaluateSupplyChainFollowup(_input: SupplyChainFollowu…
+     54|   throw new Error('I19 RED: 공급망 적용·동등 관측 projection을 연결해야 합니다.')
+       |         ^
+     55| }
+     56|
+ ❯ test/unit/domain/enterprise/supply-chain-followup.test.ts:74:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/22]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/supply-chain-followup.test.ts > 공급망 고정 예상과 실제 적용의 동등 관측 > 다른 configurationHash의 direct 결과는 같은 관측이 아닙니다
+ FAIL  |node| test/unit/domain/enterprise/supply-chain-followup.test.ts > 공급망 고정 예상과 실제 적용의 동등 관측 > 다른 cohortId의 direct 결과는 같은 관측이 아닙니다
+Error: I19 RED: 공급망 적용·동등 관측 projection을 연결해야 합니다.
+ ❯ evaluateSupplyChainFollowup src/domain/enterprise/supply-chain-followup.ts:54:9
+     52|
+     53| export function evaluateSupplyChainFollowup(_input: SupplyChainFollowu…
+     54|   throw new Error('I19 RED: 공급망 적용·동등 관측 projection을 연결해야 합니다.')
+       |         ^
+     55| }
+     56|
+ ❯ test/unit/domain/enterprise/supply-chain-followup.test.ts:80:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/22]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/supply-chain-followup.test.ts > 공급망 고정 예상과 실제 적용의 동등 관측 > 부분 적용은 고정 전체 예상에 확대하지 않고 명시 관측 공수만 남깁니다
+Error: I19 RED: 공급망 적용·동등 관측 projection을 연결해야 합니다.
+ ❯ evaluateSupplyChainFollowup src/domain/enterprise/supply-chain-followup.ts:54:9
+     52|
+     53| export function evaluateSupplyChainFollowup(_input: SupplyChainFollowu…
+     54|   throw new Error('I19 RED: 공급망 적용·동등 관측 projection을 연결해야 합니다.')
+       |         ^
+     55| }
+     56|
+ ❯ test/unit/domain/enterprise/supply-chain-followup.test.ts:88:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/22]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/supply-chain-followup.test.ts > 공급망 고정 예상과 실제 적용의 동등 관측 > sampled·누락 집계는 전체 joint 단위원가가 아니지만 확인된 총비용은 보존합니다
+Error: I19 RED: 공급망 적용·동등 관측 projection을 연결해야 합니다.
+ ❯ evaluateSupplyChainFollowup src/domain/enterprise/supply-chain-followup.ts:54:9
+     52|
+     53| export function evaluateSupplyChainFollowup(_input: SupplyChainFollowu…
+     54|   throw new Error('I19 RED: 공급망 적용·동등 관측 projection을 연결해야 합니다.')
+       |         ^
+     55| }
+     56|
+ ❯ test/unit/domain/enterprise/supply-chain-followup.test.ts:92:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/22]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/supply-chain-followup.test.ts > 공급망 고정 예상과 실제 적용의 동등 관측 > 실제 joint 0은 보존하고 분모만 미확인으로 둡니다
+Error: I19 RED: 공급망 적용·동등 관측 projection을 연결해야 합니다.
+ ❯ evaluateSupplyChainFollowup src/domain/enterprise/supply-chain-followup.ts:54:9
+     52|
+     53| export function evaluateSupplyChainFollowup(_input: SupplyChainFollowu…
+     54|   throw new Error('I19 RED: 공급망 적용·동등 관측 projection을 연결해야 합니다.')
+       |         ^
+     55| }
+     56|
+ ❯ test/unit/domain/enterprise/supply-chain-followup.test.ts:96:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/22]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/supply-chain-followup.test.ts > 공급망 고정 예상과 실제 적용의 동등 관측 > 비용 packet의 다른 구성과 다른 직접 joint 분모를 채택하지 않습니다
+Error: I19 RED: 공급망 적용·동등 관측 projection을 연결해야 합니다.
+ ❯ evaluateSupplyChainFollowup src/domain/enterprise/supply-chain-followup.ts:54:9
+     52|
+     53| export function evaluateSupplyChainFollowup(_input: SupplyChainFollowu…
+     54|   throw new Error('I19 RED: 공급망 적용·동등 관측 projection을 연결해야 합니다.')
+       |         ^
+     55| }
+     56|
+ ❯ test/unit/domain/enterprise/supply-chain-followup.test.ts:100:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/22]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/supply-chain-followup.test.ts > 공급망 고정 예상과 실제 적용의 동등 관측 > 기간 원가를 현금 입력으로 전달해도 현금 절감으로 표시하지 않습니다
+Error: I19 RED: 공급망 적용·동등 관측 projection을 연결해야 합니다.
+ ❯ evaluateSupplyChainFollowup src/domain/enterprise/supply-chain-followup.ts:54:9
+     52|
+     53| export function evaluateSupplyChainFollowup(_input: SupplyChainFollowu…
+     54|   throw new Error('I19 RED: 공급망 적용·동등 관측 projection을 연결해야 합니다.')
+       |         ^
+     55| }
+     56|
+ ❯ test/unit/domain/enterprise/supply-chain-followup.test.ts:106:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/22]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/supply-chain-followup.test.ts > 공급망 고정 예상과 실제 적용의 동등 관측 > 정정 입력과 원값을 분리하고 원본 expected를 참조로 유지하지 않습니다
+Error: I19 RED: 공급망 적용·동등 관측 projection을 연결해야 합니다.
+ ❯ evaluateSupplyChainFollowup src/domain/enterprise/supply-chain-followup.ts:54:9
+     52|
+     53| export function evaluateSupplyChainFollowup(_input: SupplyChainFollowu…
+     54|   throw new Error('I19 RED: 공급망 적용·동등 관측 projection을 연결해야 합니다.')
+       |         ^
+     55| }
+     56|
+ ❯ test/unit/domain/enterprise/supply-chain-followup.test.ts:109:41
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/22]⎯
+
+ FAIL  |node| test/unit/application/enterprise/supply-chain-followup.test.ts > 고정 공급망 예상 문서의 관측 투영 > 고정 canonical 등록 packet을 그대로 domain에 전달하며 UI 비용·품질을 다시 계산하지 않습니다
+InvalidInputError: 고정 기준안과 대안 목록 전체가 필요하다.
+ ❯ evaluateDecisionCase src/domain/enterprise/decision-evaluation.ts:242:11
+    240|     alternatives.length !== caseRevision.alternativeRevisionIds.length
+    241|   )
+    242|     throw new InvalidInputError('alternatives', '고정 기준안과 대안 목록 전체가 필요하…
+       |           ^
+    243|   const alternativeIds = new Set<string>()
+    244|   for (const alternative of alternatives) {
+ ❯ Module.createSupplyChainComparison src/application/enterprise/supply-chain-comparison.ts:58:18
+ ❯ fixture test/unit/application/enterprise/supply-chain-followup.test.ts:21:28
+ ❯ test/unit/application/enterprise/supply-chain-followup.test.ts:43:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/22]⎯
+
+ FAIL  |node| test/unit/application/enterprise/supply-chain-followup.test.ts > 고정 공급망 예상 문서의 관측 투영 > 원래 receipt·고정 입력·결과·source manifest를 보존하며 후속 정정은 예상값을 바꾸지 않습니다
+InvalidInputError: 고정 기준안과 대안 목록 전체가 필요하다.
+ ❯ evaluateDecisionCase src/domain/enterprise/decision-evaluation.ts:242:11
+    240|     alternatives.length !== caseRevision.alternativeRevisionIds.length
+    241|   )
+    242|     throw new InvalidInputError('alternatives', '고정 기준안과 대안 목록 전체가 필요하…
+       |           ^
+    243|   const alternativeIds = new Set<string>()
+    244|   for (const alternative of alternatives) {
+ ❯ Module.createSupplyChainComparison src/application/enterprise/supply-chain-comparison.ts:58:18
+ ❯ fixture test/unit/application/enterprise/supply-chain-followup.test.ts:21:28
+ ❯ test/unit/application/enterprise/supply-chain-followup.test.ts:49:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/22]⎯
+
+ FAIL  |node| test/unit/application/enterprise/supply-chain-followup.test.ts > 고정 공급망 예상 문서의 관측 투영 > 다른 고정 평가·안건·선택 대안의 연결을 거부합니다
+InvalidInputError: 고정 기준안과 대안 목록 전체가 필요하다.
+ ❯ evaluateDecisionCase src/domain/enterprise/decision-evaluation.ts:242:11
+    240|     alternatives.length !== caseRevision.alternativeRevisionIds.length
+    241|   )
+    242|     throw new InvalidInputError('alternatives', '고정 기준안과 대안 목록 전체가 필요하…
+       |           ^
+    243|   const alternativeIds = new Set<string>()
+    244|   for (const alternative of alternatives) {
+ ❯ Module.createSupplyChainComparison src/application/enterprise/supply-chain-comparison.ts:58:18
+ ❯ fixture test/unit/application/enterprise/supply-chain-followup.test.ts:21:28
+ ❯ test/unit/application/enterprise/supply-chain-followup.test.ts:56:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/22]⎯
+
+ FAIL  |node| test/unit/application/enterprise/supply-chain-followup.test.ts > 고정 공급망 예상 문서의 관측 투영 > 선택 대안이 고정 비교표에 없으면 임의 기본행으로 바꾸지 않습니다
+InvalidInputError: 고정 기준안과 대안 목록 전체가 필요하다.
+ ❯ evaluateDecisionCase src/domain/enterprise/decision-evaluation.ts:242:11
+    240|     alternatives.length !== caseRevision.alternativeRevisionIds.length
+    241|   )
+    242|     throw new InvalidInputError('alternatives', '고정 기준안과 대안 목록 전체가 필요하…
+       |           ^
+    243|   const alternativeIds = new Set<string>()
+    244|   for (const alternative of alternatives) {
+ ❯ Module.createSupplyChainComparison src/application/enterprise/supply-chain-comparison.ts:58:18
+ ❯ fixture test/unit/application/enterprise/supply-chain-followup.test.ts:21:28
+ ❯ test/unit/application/enterprise/supply-chain-followup.test.ts:61:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/22]⎯
+
+ FAIL  |node| test/unit/application/enterprise/supply-chain-followup.test.ts > 고정 공급망 예상 문서의 관측 투영 > 조직·자료 모드가 다른 관측을 거부하고 현재 권리를 확인했다는 표시를 만들지 않습니다
+InvalidInputError: 고정 기준안과 대안 목록 전체가 필요하다.
+ ❯ evaluateDecisionCase src/domain/enterprise/decision-evaluation.ts:242:11
+    240|     alternatives.length !== caseRevision.alternativeRevisionIds.length
+    241|   )
+    242|     throw new InvalidInputError('alternatives', '고정 기준안과 대안 목록 전체가 필요하…
+       |           ^
+    243|   const alternativeIds = new Set<string>()
+    244|   for (const alternative of alternatives) {
+ ❯ Module.createSupplyChainComparison src/application/enterprise/supply-chain-comparison.ts:58:18
+ ❯ fixture test/unit/application/enterprise/supply-chain-followup.test.ts:21:28
+ ❯ test/unit/application/enterprise/supply-chain-followup.test.ts:65:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/22]⎯
+
+ FAIL  |node| test/unit/application/enterprise/supply-chain-followup.test.ts > 고정 공급망 예상 문서의 관측 투영 > 등록 metadata 없는 예상 품질과 관측 없는 비용을 0으로 보완하지 않습니다
+InvalidInputError: 고정 기준안과 대안 목록 전체가 필요하다.
+ ❯ evaluateDecisionCase src/domain/enterprise/decision-evaluation.ts:242:11
+    240|     alternatives.length !== caseRevision.alternativeRevisionIds.length
+    241|   )
+    242|     throw new InvalidInputError('alternatives', '고정 기준안과 대안 목록 전체가 필요하…
+       |           ^
+    243|   const alternativeIds = new Set<string>()
+    244|   for (const alternative of alternatives) {
+ ❯ Module.createSupplyChainComparison src/application/enterprise/supply-chain-comparison.ts:58:18
+ ❯ fixture test/unit/application/enterprise/supply-chain-followup.test.ts:21:28
+ ❯ test/unit/application/enterprise/supply-chain-followup.test.ts:72:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/22]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  22 failed | 1 passed (23)
+   Start at  05:46:47
+   Duration  756ms (transform 66%, import 21%, tests 11%, worker 2%)
+

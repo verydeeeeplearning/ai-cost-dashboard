@@ -1,5 +1,7 @@
 'use client'
 
+import hierarchy from './decision-hierarchy.module.css'
+
 import { useState } from 'react'
 import type { DecisionHomeDto } from '@/application/enterprise/dtos/decision-home'
 import type {
@@ -89,8 +91,20 @@ const ownerLabel = (item: DecisionWorkItemDto, options: DecisionWorkAssigneeOpti
 export function DecisionHomeScreen(props: DecisionHomeScreenProps) {
   const { dto, filter, busy, locked, detail } = props,
     summary = dto.workItems.summary
+  const unavailableReason = busy
+    ? '현재 권한과 작업 자료를 확인하고 있습니다.'
+    : props.uncertain
+      ? '처리 결과를 확인하지 못했습니다. 같은 변경 요청을 다시 확인하세요.'
+      : '다른 변경이 있습니다. 현재 작업을 다시 조회하세요.'
   return (
-    <div className={styles.stack}>
+    <div className={`${styles.stack} ${hierarchy.workspace}`}>
+      <section className={hierarchy.summary} aria-label="지금 검토할 작업">
+        <h2>어떤 안건을 왜 먼저 검토해야 하나요?</h2>
+        <p>
+          발생 이유·기한·담당을 확인하고 연결된 안건을 엽니다. 작업 상태 변경은 선택·승인과
+          별개입니다.
+        </p>
+      </section>
       <ScreenNotice title="조회 가능한 결정할 일">
         이번 조회에서 접근 가능한 작업을 서버 우선순위 순서로 보여줍니다.{' '}
         {dto.workItems.coverage.complete
@@ -99,40 +113,12 @@ export function DecisionHomeScreen(props: DecisionHomeScreenProps) {
         금액 영향은 미확인입니다.
       </ScreenNotice>
       <p>확인 시각: {dateLabel(dto.context.checkedAt)} · 서울 시간</p>
-      {dto.trend.status === 'available' ? (
-        <>
-          <ScreenNotice title="연결 안건의 고정 비용 추이">
-            현재 페이지에서 처음으로 조회 가능한 연결 안건 한 개의 저장 추이입니다. 해당 안건의 고정
-            평가와 기간을 기준으로 확인하세요.
-          </ScreenNotice>
-          <h3>{dto.trend.link.name}</h3>
-          <p>{dto.trend.link.purpose}</p>
-          <ScreenLink href={dto.trend.link.href}>추이의 고정 안건 열기</ScreenLink>
-          <p>
-            안건 기간: {dateLabel(dto.trend.link.period.start)} ~{' '}
-            {dateLabel(dto.trend.link.period.end)} (종료 시각 미포함)
-          </p>
-          <DecisionAnalysisGraphs
-            display="trend_only"
-            costGraphs={dto.trend.document}
-            sensitivity={null}
-            job={null}
-            startAvailable={{ cost_graphs: false, sensitivity: false }}
-            onStart={() => {}}
-            onCheckAccess={props.onCheckGraphAccess}
-            alternativeName={() => '대안'}
-          />
-        </>
-      ) : (
-        <ScreenPanel title="비용 추이 미확인">
-          <p>현재 목록의 연결 안건에서 조회 가능한 저장 비용 추이가 없습니다.</p>
-        </ScreenPanel>
-      )}
       <div className={styles.actions} role="group" aria-label="작업 목록 범위">
         {filters.map((option) => (
           <ScreenAction
             key={option.id}
             unavailable={busy || locked}
+            unavailableReason={unavailableReason}
             onClick={() => props.onFilter(option.id)}
           >
             {option.label}
@@ -140,7 +126,11 @@ export function DecisionHomeScreen(props: DecisionHomeScreenProps) {
             {filter === option.id ? ' · 현재' : ''}
           </ScreenAction>
         ))}
-        <ScreenAction unavailable={busy || locked} onClick={props.onRefresh}>
+        <ScreenAction
+          unavailable={busy || locked}
+          unavailableReason={unavailableReason}
+          onClick={props.onRefresh}
+        >
           목록 다시 조회
         </ScreenAction>
       </div>
@@ -168,11 +158,12 @@ export function DecisionHomeScreen(props: DecisionHomeScreenProps) {
                   <th scope="row">
                     <ScreenAction
                       unavailable={busy || locked}
+                      unavailableReason={unavailableReason}
                       onClick={() => props.onOpen(item.workItemId)}
                     >
                       {item.title}
                     </ScreenAction>
-                    {item.syntheticDependency && <p>합성 시연 자료</p>}
+                    <p>{item.reason}</p>
                   </th>
                   <td>
                     {item.priority.reasonCodes
@@ -213,7 +204,11 @@ export function DecisionHomeScreen(props: DecisionHomeScreenProps) {
             </ScreenTable>
           )}
           {dto.workItems.nextCursor && (
-            <ScreenAction unavailable={busy || locked} onClick={props.onNext}>
+            <ScreenAction
+              unavailable={busy || locked}
+              unavailableReason={unavailableReason}
+              onClick={props.onNext}
+            >
               다음 목록
             </ScreenAction>
           )}
@@ -241,6 +236,35 @@ export function DecisionHomeScreen(props: DecisionHomeScreenProps) {
           </ScreenPanel>
         )}
       </div>
+      {dto.trend.status === 'available' ? (
+        <>
+          <ScreenNotice title="표시 안건의 고정 비용 추이">
+            이번 목록에서 서버가 제공한 연결 안건 한 개의 저장 추이입니다. 전사 전체 집계가
+            아닙니다. 해당 안건의 고정 평가와 기간을 기준으로 확인하세요.
+          </ScreenNotice>
+          <h3>{dto.trend.link.name}</h3>
+          <p>{dto.trend.link.purpose}</p>
+          <ScreenLink href={dto.trend.link.href}>추이의 고정 안건 열기</ScreenLink>
+          <p>
+            안건 기간: {dateLabel(dto.trend.link.period.start)} ~{' '}
+            {dateLabel(dto.trend.link.period.end)} (종료 시각 미포함)
+          </p>
+          <DecisionAnalysisGraphs
+            display="trend_only"
+            costGraphs={dto.trend.document}
+            sensitivity={null}
+            job={null}
+            startAvailable={{ cost_graphs: false, sensitivity: false }}
+            onStart={() => {}}
+            onCheckAccess={props.onCheckGraphAccess}
+            alternativeName={() => '대안'}
+          />
+        </>
+      ) : (
+        <ScreenPanel title="비용 추이 미확인">
+          <p>현재 목록의 연결 안건에서 조회 가능한 저장 비용 추이가 없습니다.</p>
+        </ScreenPanel>
+      )}
     </div>
   )
 }
@@ -299,7 +323,15 @@ function WorkEditor(props: DecisionHomeScreenProps & { readonly detail: Detail }
           현재 작업을 다시 확인한 뒤 변경 내용을 검토하세요.
         </ScreenNotice>
       )}
-      <ScreenAction unavailable={props.busy || props.uncertain} onClick={props.onReadCurrent}>
+      <ScreenAction
+        unavailable={props.busy || props.uncertain}
+        unavailableReason={
+          props.busy
+            ? '현재 권한과 작업 자료를 확인하고 있습니다.'
+            : '처리 결과를 먼저 확인하세요. 같은 변경 요청을 다시 확인할 수 있습니다.'
+        }
+        onClick={props.onReadCurrent}
+      >
         현재 작업 다시 조회
       </ScreenAction>
       {(!props.canManage || !item.canManage) && (
@@ -423,13 +455,33 @@ function WorkEditor(props: DecisionHomeScreenProps & { readonly detail: Detail }
           unavailable={
             disabled || props.conflict || !reason.trim() || (kind === 'assign' && !activePerson)
           }
-          unavailableReason="현재 작업과 변경 이유·권한을 확인하세요."
+          unavailableReason={
+            props.busy
+              ? '변경을 저장하고 있습니다.'
+              : props.uncertain
+                ? '처리 결과를 확인하지 못했습니다. 같은 변경 요청을 다시 확인하세요.'
+                : !props.canManage || !item.canManage
+                  ? '현재 작업을 변경할 권한 또는 전체 근거가 필요합니다.'
+                  : props.conflict
+                    ? '다른 변경이 있습니다. 현재 작업을 다시 조회하세요.'
+                    : !reason.trim()
+                      ? '변경 이유를 입력하세요.'
+                      : '현재 선택 가능한 담당과 역할을 확인하세요.'
+          }
           onClick={submit}
         >
           변경 저장
         </ScreenAction>
         {props.uncertain && (
-          <ScreenAction unavailable={props.busy || !props.canManage} onClick={props.onRetry}>
+          <ScreenAction
+            unavailable={props.busy || !props.canManage}
+            unavailableReason={
+              props.busy
+                ? '처리 결과를 확인하고 있습니다.'
+                : '현재 작업을 변경할 권한이 필요합니다.'
+            }
+            onClick={props.onRetry}
+          >
             같은 변경 요청 다시 확인
           </ScreenAction>
         )}

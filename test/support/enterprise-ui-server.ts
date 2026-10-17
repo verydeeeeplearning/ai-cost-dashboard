@@ -1,3 +1,4 @@
+import { enterpriseUiPort, enterpriseUiOutputRoot } from './enterprise-ui-runtime-paths'
 import { createEnterpriseTcaLedgerRoutes } from '@/infrastructure/http/routes/enterprise-tca-ledgers-api'
 import { seedUiFinal } from './enterprise-ui-final-seed'
 import { createEnterpriseOperationsRoutes } from '@/infrastructure/http/routes/enterprise-operations-api'
@@ -31,7 +32,7 @@ import type { RouteHandler } from '@/infrastructure/http/route'
 import type { SyntheticServerBootstrap } from '@/application/enterprise/dtos/synthetic-server'
 import { USER_ID, ORG_ID } from './platform-db'
 async function main() {
-  const port = Number(process.env.ENTERPRISE_UI_SERVER_PORT ?? '3188')
+  const port = enterpriseUiPort(3188)
   if (!Number.isInteger(port) || port < 1024 || port > 65535)
     throw new Error('합성 서버 포트 범위가 유효하지 않습니다.')
   process.env.NEXT_PUBLIC_ENTERPRISE_SYNTHETIC_PORT = String(port)
@@ -393,9 +394,13 @@ async function main() {
     console.log(`UI synthetic HTTP/DB server http://127.0.0.1:${port}`),
   )
   const close = async () => {
-    await mkdir('output/enterprise-ui-server', { recursive: true })
+    const output = enterpriseUiOutputRoot(
+      'output/enterprise-ui-server',
+      'ENTERPRISE_UI_OUTPUT_DIRECTORY',
+    )
+    await mkdir(output, { recursive: true })
     await writeFile(
-      'output/enterprise-ui-server/server-journal.json',
+      `${output}/server-journal.json`,
       JSON.stringify(
         { journal, counts: await stats(), dataDirectory: fixture.dataDirectory },
         null,

@@ -1,0 +1,28 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/application/enterprise/decision-role-labor-workflow.test.ts (1 test | 1 skipped) 6620ms
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/application/enterprise/decision-role-labor-workflow.test.ts [ test/integration/application/enterprise/decision-role-labor-workflow.test.ts ]
+InvalidInputError: 같은 사람의 원천 용량을 복제할 수 없다.
+ ❯ validateOperatingModel src/domain/enterprise/operating-model.ts:224:13
+    222|     nonnegativeOperatingDecimal(capacity.availableMinutes, 'availableM…
+    223|     if (sources.has(capacity.capacitySourceId))
+    224|       throw new InvalidInputError('capacitySourceId', '같은 사람의 원천 용량을 복…
+       |             ^
+    225|     sources.add(capacity.capacitySourceId)
+    226|   }
+ ❯ assertOperatingRecord src/domain/enterprise/operating-revisions.ts:106:5
+ ❯ src/application/enterprise/use-cases/enterprise-operations.ts:256:7
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/base.ts:514:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 skipped (1)
+   Start at  02:54:16
+   Duration  14.67s (tests 46%, transform 41%, import 14%)
+

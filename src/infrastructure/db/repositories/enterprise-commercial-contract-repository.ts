@@ -20,6 +20,7 @@ import {
 } from '@/infrastructure/persistence/enterprise-investment-schema'
 import type { PlatformDatabase } from './platform-database'
 import { DrizzleEnterpriseEvidenceRepository } from './enterprise-evidence-repository'
+import { readOwnedPlanningEvidence } from './owned-planning-evidence'
 import {
   assertInvestmentRows,
   insertInvestmentIdentity,
@@ -85,6 +86,26 @@ export class DrizzleEnterpriseCommercialContractRepository implements Commercial
         release.rows[0].organization_id !== null
       )
         throw new PlatformError('VALIDATION_FAILED')
+    }
+    // 자체 작성한 계획은 견적·체결 근거로 승격하지 않고 보존 원문과 업무 적용을 확인합니다.
+    if (
+      value.status === 'hypothesis' &&
+      value.dataMode === 'demo' &&
+      value.evidence.every(
+        (ref) => ref.scope === 'organization' && ref.dataType === 'user_assumption',
+      )
+    ) {
+      const reader =
+        this.executedEvidence ??
+        new DrizzleEnterpriseEvidenceRepository(this.database, this.writable)
+      return readOwnedPlanningEvidence(
+        this.database,
+        reader,
+        value,
+        value.evidence,
+        writing ? ['read', 'store', 'process'] : [],
+        this.now(),
+      )
     }
     if (
       value.status === 'executed' ||

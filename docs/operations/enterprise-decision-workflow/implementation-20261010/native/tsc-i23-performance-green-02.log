@@ -1,0 +1,13 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+No test files found, exiting with code 1
+
+filter: test/integration/http/enterprise/supply-chain-performance.test.ts
+projects: db
+
+|db| 
+
+include: test/integration/db/**/*.test.ts, test/integration/http/**/*.test.ts, test/integration/auth/**/*.test.ts, test/integration/application/platform/**/*.test.ts, test/integration/application/enterprise/**/*.test.ts, test/integration/performance/**/*.test.ts
+exclude:  **/node_modules/**, **/.git/**
+

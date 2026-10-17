@@ -61,7 +61,7 @@ export function ProductScreen({
     <div className={styles.stack}>
       {store && <WorkspaceFeedback store={store} />}
       <ScreenNotice title="초기 실증 투자와 별도의 상품 경제성 예시입니다">
-        고객 AI 상품 예시 · 별도 서비스 기간 · 합성 가정입니다. B 계약과 자동 결합하지 않습니다.
+        상품 제공 조건은 별도 서비스 기간의 가정입니다. B 계약과 자동 결합하지 않습니다.
       </ScreenNotice>
       <ScreenPanel title="상품 제공 조건 (예시 입력)">
         <div className={styles.threeColumns}>
@@ -108,6 +108,13 @@ export function ProductScreen({
             ))}
             <ScreenAction
               unavailable={!store?.state || store.loading || store.saving}
+              unavailableReason={
+                store?.saving
+                  ? '브라우저 자료를 저장하고 있습니다.'
+                  : store?.loading
+                    ? '브라우저 저장 자료를 조회하고 있습니다.'
+                    : '브라우저 저장 자료를 먼저 조회하세요.'
+              }
               onClick={() =>
                 void store?.save({
                   kind: 'product',
@@ -115,11 +122,11 @@ export function ProductScreen({
                 })
               }
             >
-              시연 상품 조건 저장
+              상품 조건 저장
             </ScreenAction>
             {saved?.command.kind === 'product' && (
               <>
-                <p>저장된 시연 조건 · {saved.savedAt} · 실제 고객 과금 아님</p>
+                <p>저장된 상품 조건 · {saved.savedAt} · 실제 고객 과금 아님</p>
                 <ScreenAction
                   onClick={() => {
                     if (saved.command.kind !== 'product') return
@@ -150,8 +157,8 @@ export function ProductScreen({
               </p>
             )}
           </div>
-          <section aria-label="예상 비용 및 수익 (합성 예시)">
-            <h3>예상 비용 및 수익 (합성 예시)</h3>
+          <section aria-label="예상 비용 및 수익">
+            <h3>예상 비용 및 수익</h3>
             <dl className={styles.definition}>
               <div>
                 <dt>전체 서비스 비용</dt>
@@ -179,7 +186,7 @@ export function ProductScreen({
               </div>
             </dl>
           </section>
-          <ScreenNotice title="수요·가격 모두 합성 가정 · 실매출 없음" warning>
+          <ScreenNotice title="수요·가격 가정 · 실매출 없음" warning>
             예상 수익과 범위 내 차액은 영업이익·실현 ROI가 아닙니다. 공개 경쟁 가격을 지불 의향으로
             사용하지 않습니다.
           </ScreenNotice>
@@ -200,27 +207,24 @@ export function ProductScreen({
           className={styles.stack}
         >
           {tab === '요금·한도' ? (
-            <ScreenTable
-              label="고객 AI 상품의 합성 산술"
-              headings={['항목', '기준 값', '단위', '설명']}
-            >
+            <ScreenTable label="상품 비용·수익 계산" headings={['항목', '기준 값', '단위', '설명']}>
               <tr>
                 <th scope="row">가상 가격</th>
                 <td className={styles.number}>{amount(dto.price)}</td>
                 <td>원/건</td>
-                <td>시연에 입력한 가격 · 공식 가격 아님</td>
+                <td>사용자가 입력한 가격 · 공식 가격 아님</td>
               </tr>
               <tr>
                 <th scope="row">예상 유효 완료</th>
                 <td className={styles.number}>{amount(dto.quantity)}</td>
                 <td>건</td>
-                <td>같은 서비스 기간의 합성 분모</td>
+                <td>같은 서비스 기간의 완료 수량</td>
               </tr>
               <tr>
                 <th scope="row">전체 서비스 비용</th>
                 <td className={styles.number}>{amount(dto.totalCost.amount)}</td>
                 <td>원</td>
-                <td>합성 범위의 비용 원천</td>
+                <td>현재 범위의 비용 원천</td>
               </tr>
               <tr>
                 <th scope="row">결과당 비용</th>

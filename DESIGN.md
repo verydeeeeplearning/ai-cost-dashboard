@@ -1,41 +1,41 @@
 ---
-name: AI 비용 의사결정 대시보드
+name: ACP Token Supply Chain Optimizer
 description: 6단계 검토 흐름의 현재 단계와 결론, 필요 예산, 근거를 함께 보여 주는 내부 비용 검토 도구
 colors:
-  bg: "#f2f4f7"
+  bg: "#f5f6f4"
   surface: "#ffffff"
-  surface-2: "#f5f7fa"
-  surface-3: "#e9edf2"
-  ink: "#14181d"
-  ink-2: "#3a424d"
-  muted: "#535b66"
-  line: "#d9dee5"
-  line-strong: "#b9c1cc"
-  accent: "#0052a4"
-  accent-weak: "#e6eef8"
-  accent-ink: "#003f80"
+  surface-2: "#f7f9f6"
+  surface-3: "#edf2eb"
+  ink: "#111713"
+  ink-2: "#36463b"
+  muted: "#59615b"
+  line: "#dce1dc"
+  line-strong: "#7d8e81"
+  accent: "#046a38"
+  accent-weak: "#eaf2e9"
+  accent-ink: "#046a38"
   on-accent: "#ffffff"
-  good: "#00a84d"
-  good-ink: "#00703a"
-  good-weak: "#e3f5eb"
-  warn: "#ef7c1c"
-  warn-ink: "#9a4a00"
-  warn-weak: "#fdf0e3"
-  crit: "#d4003b"
-  crit-ink: "#b8002f"
-  crit-weak: "#fbe6ec"
-  rail: "#0b2a4f"
-  rail-2: "#123761"
-  on-rail: "#ffffff"
-  rail-muted: "#a9bbd3"
-  rail-line: "#2f527c"
-  rail-route: "#5aa9ff"
-  rail-warn: "#ffb35c"
+  good: "#2f603e"
+  good-ink: "#046a38"
+  good-weak: "#eaf2e9"
+  warn: "#a36500"
+  warn-ink: "#7a4c00"
+  warn-weak: "#fff3d6"
+  crit: "#aa2825"
+  crit-ink: "#aa2825"
+  crit-weak: "#fff0ee"
+  rail: "#ffffff"
+  rail-2: "#edf2eb"
+  on-rail: "#111713"
+  rail-muted: "#59615b"
+  rail-line: "#dce1dc"
+  rail-route: "#046a38"
+  rail-warn: "#7a4c00"
   hatch-ink: "rgb(83 91 102 / 22%)"
-  series-1: "#0052a4"
-  series-2: "#00a84d"
-  series-3: "#d96a0e"
-  series-4: "#0094c8"
+  series-1: "#046a38"
+  series-2: "#0076a8"
+  series-3: "#b75a0b"
+  series-4: "#00807a"
   series-5: "#996cac"
   series-6: "#e6186c"
   series-7: "#747f00"
@@ -51,7 +51,7 @@ typography:
     letterSpacing: "-0.015em"
   kpi-figure:
     fontFamily: "Pretendard Variable, Pretendard, Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, system-ui, sans-serif"
-    fontSize: "36px"
+    fontSize: "32px"
     fontWeight: 800
     lineHeight: 1.2
     letterSpacing: "-0.01em"
@@ -99,8 +99,8 @@ typography:
     fontSize: "13px"
     fontWeight: 500
 rounded:
-  sm: "6px"
-  card: "10px"
+  sm: "5px"
+  card: "8px"
   pill: "999px"
   circle: "50%"
 spacing:
@@ -111,7 +111,7 @@ spacing:
   grid-gap: "20px"
   grid-gap-md: "16px"
   card-padding: "18px 20px"
-  nav-width: "232px"
+  nav-width: "240px"
   bar-height: "60px"
 components:
   nav-rail:
@@ -203,6 +203,42 @@ components:
     height: "30px"
     padding: "3px 12px"
 ---
+
+# ACP Token Supply Chain Optimizer 현재 시각 계약
+
+2026-10-12 사용자가 [ACP 설계안](docs/design/acp-token-supply-chain-optimizer/README.md)의 구현을 지시했습니다. 현재 변경은 실제 통합 worktree의 로컬 구현이며 배포·실제 고객 연결·제품 간 자동 연동의 완료를 뜻하지 않습니다.
+
+## 현재 적용 기준
+
+- ACP Cost Intelligence와 같은 제품군의 밝은 메뉴·흰 분석 영역·녹색 강조·로컬 Pretendard를 사용합니다. 현재 값의 원본은 `src/presentation/styles/tokens.css`입니다.
+- 브랜드 이름은 **ACP Token Supply Chain Optimizer**입니다. 좁은 화면은 ACP 표지와 전체 이름을 함께 읽을 수 있게 표시합니다. 새로운 고객·Deloitte 로고나 제휴 표현을 만들지 않습니다.
+- Enterprise를 우선 고도화하고 Main에는 공통 브랜드·색·상단 도구·명시적 Light/Dark를 연결합니다. Main의 기존 계산 화면 구성과 직접 URL을 유지합니다.
+- 오른쪽에는 알림·시작 안내·사용 가이드·테마 전환을 제공합니다. 알림은 현재 권한의 작업 조회이며 읽음·승인·실행 완료를 구분합니다. 고객 연결 준비나 실제 알림이 없는 상태를 완료·0으로 연출하지 않습니다.
+- D02는 같은 평가의 비용·품질·필수 조건을 먼저, 공개 자료·가정·기록은 펼치는 상세로 제공합니다. X01은 같은 서버 기간·기준의 조합 비용·시간·의존성을 비교하고 기간별 자료가 없는 결과를 기간별 예산으로 만들어 그리지 않습니다.
+- D01은 작업과 발생 이유, D03은 고정 대상·선택 이유·승인 유형, D04는 실제 적용 근거·관측·막힌 조건을 먼저 보여줍니다. S01~S11의 책임과 기존 링크는 보존합니다.
+- 테마는 시스템 기본과 개인 브라우저 선택을 구분합니다. 명시적 다크 모드는 OS 설정과 관계없이 적용하고, 기존 ECharts는 현재 줌·선택·계산값을 보존해 색을 갱신합니다. 인쇄는 밝은 출력 기준을 사용합니다.
+- 기본 본문은 16px, 설명·표는 의미에 맞는 크기를 사용합니다. 키보드·Escape·초점 복원과 320px·390px 배치를 확인합니다. 현재 접근성·운영 검증의 실제 범위는 [구현 기록](docs/operations/acp-ui-20261012/README.md)을 따릅니다.
+
+흐름·헤더·색과 상태의 상세 계약은 [화면별 설계](docs/design/acp-token-supply-chain-optimizer/02-screen-design.md)와 [시각 체계](docs/design/acp-token-supply-chain-optimizer/03-visual-system-and-delivery.md)를 따릅니다. 과거 계산·저장·권한·합성·고정 근거를 보존합니다.
+
+## 현재 기능 확장 계약과 상세 설계
+
+**Status: Draft / 개정 2, 2026-10-13.** [Enterprise 범위 축소](docs/design/token-supply-chain-optimization/09-enterprise-scope-reduction.md)에 따라 이번 추가 설계의 minor 책임을 덜어냈습니다. [현재 전체 안내](docs/design/token-supply-chain-optimization/README.md)가 현재 범위입니다. 기존 ACP 시각·브랜드 계약과 Main/Enterprise 코드·URL·완료 기록은 유지합니다. 신규 구현·고객 연결·운영 적용 완료를 뜻하지 않습니다.
+
+- **제품·정보 구조:** 공개 후보→회사 조건 preview/초안→D02 같은 조건의 적격성·총원가/필요 공급·현금→D03 고정 검토/선택/승인→적용 증거/D04 관측이 중심입니다. 핵심 책임은 9개이고, 연구 24Q/16F의 현재 지원 범위는 [제품 계약](docs/design/token-supply-chain-optimization/01-product-and-decision-contracts.md)에 구분합니다.
+- **덜어낸 신규 책임:** 범용 DAG·H/A/M 개선곡선 solver·RAG 세부 튜닝·공급 scheduler·신규 minimax/정보가치/직종 최적화와 독립 검증 계획 플랫폼을 제외합니다. 검증 결과/정책은 후보 적격성, 구성 비용은 공통 원가, 선언 공급안은 관련 용량 비교로 통합합니다. 기존 X01의 조합·공유 root·한도·자원/필수 인력·명시적 승인 책임은 보존합니다.
+- **표현·접근성:** 기존 셸·dialog·feedback·ECharts/SVG·정확한 표를 재사용합니다. G01/G02/G07/G09/G11/G12/G15는 7개 분석 목적이며 신규 차트 7개나 기능당 차트가 의무는 아닙니다. 전달은 요약, 변경은 영향 안건 목록입니다. [화면 계약](docs/design/token-supply-chain-optimization/02-screen-and-interaction-design.md)을 따릅니다. 핵심 원값·단위·분모·근거는 hover 없이 읽을 수 있어야 합니다.
+- **자료·계산·권리:** 기존 WorkloadRequirementRevision/outcomes 명령·등록 결과·CI/gateway/FinOps 집계를 재사용합니다. 계약/자원/공수와 GPU·국내 비용은 해당 결정에만 추가합니다. trace가 없어도 같은 집단 비용/직접 joint를 확인할 수 있으면 계산하고 원인분해만 partial입니다. unknown/0·모든 시도·토큰 부분집합·credit·물리 칩/전력·FX·기간 원가/현금·scope/현재 권리·이력을 보호합니다. [데이터](docs/design/token-supply-chain-optimization/03-data-and-evidence-contracts.md)와 [계산](docs/design/token-supply-chain-optimization/04-decision-calculation-spec.md)이 상세 원본입니다.
+- **서버·구현 이관:** 신규 HTTP 제안은 N01/N02/N06/N07 네 개이며 기존 strict model-costs와 job의 별도 version 축을 보존합니다. [API/저장](docs/design/token-supply-chain-optimization/05-api-storage-state-security.md)을 따릅니다. [추가 수용 기준](docs/design/token-supply-chain-optimization/07-delivery-traceability-acceptance.md)은 현재64planned/16retired이며 원80ID와 기존55/180/DWI 상태는 보존합니다. 실제 고객·유료 실행·DB·push/운영 변경은 활성화하지 않습니다.
+
+## Responsive behavior — 현재 확장 설계
+
+데스크톱은 조건·주 비교·다음 행동을 함께 제공하고, 좁은 화면은 문맥→판단 정보→명령 순으로 쌓습니다. 표는 명시적인 가로 탐색/열 선택 또는 동등한 항목 상세를 제공하고 정확한 값·상태·근거를 숨기지 않습니다. 복잡한 검토를 모바일에 맞춘다는 이유로 구성·분모·검증 범위를 삭제하지 않습니다. 키보드·320px/390px·테마·인쇄의 상세 검증은 [화면 12절](docs/design/token-supply-chain-optimization/02-screen-and-interaction-design.md#12-모바일키보드국제화인쇄)과 추가 수용 기준에 따릅니다. 이는 설계 목표이며 현재 브라우저 검증 통과를 선언하지 않습니다.
+
+## 이전 Main 구성 기록
+
+아래 본문은 ACP 고도화 전 Main의 구성·컴포넌트·기능 변경 기록입니다. 기존 동작의 참고 자료로 보존하며 남색·파랑·이전 간격 등 과거 시각 문구를 현재 구현의 색 계약으로 사용하지 않습니다. 변경 전 파일의 정확한 바이트는 `docs/operations/acp-ui-20261012/before-common/DESIGN.md`에 보존했습니다.
+
 
 # AI Cost Dashboard Design
 

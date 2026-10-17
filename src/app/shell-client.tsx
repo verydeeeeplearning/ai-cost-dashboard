@@ -34,8 +34,10 @@ const baseServices: Omit<ContextBarServices, 'exchangeRates'> = {
  * 기준정보를 HTTP로 읽는 배포만 환율 개정을 선택지로 제공한다(2C 6-4). 로그인 기능이 있으면 현재 조직의 수동 기준과 기본
  * 환율도 합친다(2C 6-5).
  */
-function barServicesFor(authEnabled: boolean): ContextBarServices {
-  const reader = container.exchangeRates
+function barServicesFor(
+  authEnabled: boolean,
+  reader: typeof container.exchangeRates,
+): ContextBarServices {
   if (reader === null) return baseServices
   const api = authEnabled ? new PlatformApiClient({ getToken: browserSessionToken }) : null
   const list = fxOptionsLoader({
@@ -138,7 +140,11 @@ export function NextStepClient() {
 export function ContextBarClient({ authEnabled = false }: { readonly authEnabled?: boolean }) {
   const { state, setScenario, replaceScenario, dirty, comparisonSource, restoreComparison } =
     useScenarioStore()
-  const barServices = useMemo(() => barServicesFor(authEnabled), [authEnabled])
+  const publicRateReader = container.exchangeRates
+  const barServices = useMemo(
+    () => barServicesFor(authEnabled, publicRateReader),
+    [authEnabled, publicRateReader],
+  )
   const library = useMemo(
     () => ({ services: libraryServices, onLoad: replaceScenario }),
     [replaceScenario],

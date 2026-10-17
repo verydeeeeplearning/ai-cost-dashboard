@@ -20,13 +20,14 @@ import {
 import { Sha256Hasher } from '@/infrastructure/hashing/sha256-hasher'
 import { ExportPortfolioReview } from '@/application/enterprise/use-cases/export-portfolio-review'
 import { createV5FixedFixture, v5Hash } from '../../../support/v5-fixed-format-fixture'
+import { evaluateArchivedPortfolioReview } from '@/infrastructure/enterprise/archives/enterprise-portfolio-v1.mjs'
 
 const kinds = ['tca', 'economic', 'decision', 'portfolio'] as const
 const headers = {
   tca: ['ai-cost-dashboard/result', 3, 'tca-1.0.0'],
   economic: ['ai-cost-dashboard/economic-evaluation', 1, 'enterprise-economic-1.0.0'],
   decision: ['ai-cost-dashboard/decision-evaluation', 1, 'enterprise-decision-1.0.0'],
-  portfolio: ['ai-cost-dashboard/portfolio-evaluation', 1, 'enterprise-portfolio-1.0.0'],
+  portfolio: ['ai-cost-dashboard/portfolio-evaluation', 2, 'enterprise-portfolio-2.0.0'],
 } as const
 const readers = {
   legacy: parseResultDocument,
@@ -42,6 +43,45 @@ describe('V5 C01/EE-SYS-02: 실제 고정 문서의 parser/hash/engine/export �
   }, 180000)
   afterAll(async () => {
     await f?.database.close()
+  })
+  it('원본 v1 조합도 정확한 header와 공통·전용 reader를 유지한다', async () => {
+    const alternatives = await f.writeUnitOfWork.readSnapshot((tx) =>
+      tx.cases.listAlternativeRevisions(f.scope, f.decision.revision.id),
+    )
+    const document = await evaluateArchivedPortfolioReview(
+      {
+        portfolio: f.portfolio.revision,
+        alternatives,
+        resources: [],
+        usages: [],
+        decisionDocuments: [{ evaluationRunId: f.evaluation.id, document: f.evaluation.document }],
+      },
+      new Sha256Hasher(),
+    )
+    expect([document.format, document.version, document.engineVersion]).toEqual([
+      'ai-cost-dashboard/portfolio-evaluation',
+      1,
+      'enterprise-portfolio-1.0.0',
+    ])
+    expect(parseEnterpriseStoredDocument(structuredClone(document))).toEqual(document)
+    expect(readers.portfolio(structuredClone(document))).toEqual(document)
+    expect(
+      ENTERPRISE_DOCUMENT_CONTRACTS.some(
+        (row) =>
+          row.format === document.format &&
+          row.version === document.version &&
+          row.engineVersion === document.engineVersion,
+      ),
+    ).toBe(true)
+    for (const wrong of ['legacy', 'tca', 'economic', 'decision'] as const)
+      expect(() => readers[wrong](structuredClone(document))).toThrow()
+    expect(() => parseEnterpriseStoredDocument({ ...document, version: 99 })).toThrow()
+    expect(() =>
+      parseEnterpriseStoredDocument({ ...document, engineVersion: 'unregistered-engine-99' }),
+    ).toThrow()
+    expect(() =>
+      parseEnterpriseStoredDocument({ ...document, engineVersion: 'enterprise-portfolio-2.0.0' }),
+    ).toThrow()
   })
   for (const kind of kinds) {
     it(`${kind}의 형식·버전·정확 engine과 자기 reader를 보존한다`, () => {

@@ -48,7 +48,7 @@ const names: Record<string, string> = {
   status: '상태',
   organizationId: '조직',
   dataMode: '자료 모드',
-  syntheticDependency: '합성 의존',
+  syntheticDependency: '예시 입력 의존',
   allocationAmountIsAvoidedCost: '배부액을 회피액으로 사용',
   removalConfidence: '제거 가능성 근거',
   increased: '증가',

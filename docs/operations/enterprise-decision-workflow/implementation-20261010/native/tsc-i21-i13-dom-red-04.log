@@ -1,0 +1,1350 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |dom| test/unit/presentation/enterprise/supply-chain-followup-comparison.test.tsx (3 tests | 1 failed) 223ms
+   × 고정 fingerprint·모드·부분 적용 제한과 평가·joint·누락 수를 읽을 수 있습니다 18ms
+ ❯ |dom| test/unit/presentation/enterprise/decision-supply-chain-comparison.test.tsx (4 tests | 1 failed) 388ms
+   ❯ 서버 공급망 비교표·근거·다음 행동 (4)
+     × 공급 조건·향후 지급·공개 지표를 고정 원값과 범위로 보여주고 지급 부분집합을 더하지 않습니다 91ms
+ ❯ |dom| test/unit/presentation/enterprise/supply-chain-review-output.test.tsx (2 tests | 1 failed) 80ms
+   ❯ 기존 고정 검토 화면의 공급망 문서 (2)
+     × 새 문서 요약에서 원가기준·제공범위·joint 미확인과 원값을 표시한다 64ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/decision-supply-chain-comparison.test.tsx > 서버 공급망 비교표·근거·다음 행동 > 공급 조건·향후 지급·공개 지표를 고정 원값과 범위로 보여주고 지급 부분집합을 더하지 않습니다
+TestingLibraryElementError: Unable to find an accessible element with the role "table" and name "등록 공급 조건과 물리자원"
+
+Here are the accessible roles:
+
+  region:
+
+  Name "같은 업무의 공급망 대안 비교":
+  [36m<section[39m
+    [33maria-label[39m=[32m"같은 업무의 공급망 대안 비교"[39m
+    [33mclass[39m=[32m"_panel_ab6d17 "[39m
+  [36m/>[39m
+
+  Name "같은 업무의 공급망 대안 비교 가로 스크롤":
+  [36m<div[39m
+    [33maria-label[39m=[32m"같은 업무의 공급망 대안 비교 가로 스크롤"[39m
+    [33mclass[39m=[32m"_tableScroll_ab6d17"[39m
+    [33mrole[39m=[32m"region"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "등록 평가의 공동 합격률 가로 스크롤":
+  [36m<div[39m
+    [33maria-label[39m=[32m"등록 평가의 공동 합격률 가로 스크롤"[39m
+    [33mclass[39m=[32m"_tableScroll_ab6d17"[39m
+    [33mrole[39m=[32m"region"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  heading:
+
+  Name "같은 업무의 공급망 대안 비교":
+  [36m<h2 />[39m
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  --------------------------------------------------
+  strong:
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  --------------------------------------------------
+  table:
+
+  Name "같은 업무의 공급망 대안 비교":
+  [36m<table[39m
+    [33maria-label[39m=[32m"같은 업무의 공급망 대안 비교"[39m
+    [33mclass[39m=[32m"_table_ab6d17"[39m
+  [36m/>[39m
+
+  Name "등록 평가의 공동 합격률":
+  [36m<table[39m
+    [33maria-label[39m=[32m"등록 평가의 공동 합격률"[39m
+    [33mclass[39m=[32m"_table_ab6d17"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  rowgroup:
+
+  Name "":
+  [36m<thead />[39m
+
+  Name "":
+  [36m<tbody />[39m
+
+  Name "":
+  [36m<thead />[39m
+
+  Name "":
+  [36m<tbody />[39m
+
+  --------------------------------------------------
+  row:
+
+  Name "대안·판정 원가·포함 범위 공동 결과·단가 품질 SLO 능력·언어 정책 근거":
+  [36m<tr />[39m
+
+  Name "확인된 기준안 필수 조건 미충족 ₩0 전체 TCA 범위 등록 결과 미확인 동등 결과 단가 미확인 미충족 미확인 미확인 미확인 조건과 근거 보기":
+  [36m<tr />[39m
+
+  Name "미확인 후보 조건 확인 필요 미산정COST_FIELDS_MISSING: human_review 전체 TCA 범위 등록 결과 미확인 동등 결과 단가 미확인 미확인 미확인 미확인 미확인 조건과 근거 보기":
+  [36m<tr />[39m
+
+  Name "대안 품질·SLO 공동 합격률 측정 범위":
+  [36m<tr />[39m
+
+  Name "확인된 기준안 품질·SLO 미확인 등록된 측정 범위 · 전모집단 보장과 구분":
+  [36m<tr />[39m
+
+  Name "미확인 후보 품질·SLO 미확인 등록된 측정 범위 · 전모집단 보장과 구분":
+  [36m<tr />[39m
+
+  --------------------------------------------------
+  columnheader:
+
+  Name "대안·판정":
+  [36m<th[39m
+    [33mscope[39m=[32m"col"[39m
+  [36m/>[39m
+
+  Name "원가·포함 범위":
+  [36m<th[39m
+    [33mscope[39m=[32m"col"[39m
+  [36m/>[39m
+
+  Name "공동 결과·단가":
+  [36m<th[39m
+    [33mscope[39m=[32m"col"[39m
+  [36m/>[39m
+
+  Name "품질":
+  [36m<th[39m
+    [33mscope[39m=[32m"col"[39m
+  [36m/>[39m
+
+  Name "SLO":
+  [36m<th[39m
+    [33mscope[39m=[32m"col"[39m
+  [36m/>[39m
+
+  Name "능력·언어":
+  [36m<th[39m
+    [33mscope[39m=[32m"col"[39m
+  [36m/>[39m
+
+  Name "정책":
+  [36m<th[39m
+    [33mscope[39m=[32m"col"[39m
+  [36m/>[39m
+
+  Name "근거":
+  [36m<th[39m
+    [33mscope[39m=[32m"col"[39m
+  [36m/>[39m
+
+  Name "대안":
+  [36m<th[39m
+    [33mscope[39m=[32m"col"[39m
+  [36m/>[39m
+
+  Name "품질·SLO 공동 합격률":
+  [36m<th[39m
+    [33mscope[39m=[32m"col"[39m
+  [36m/>[39m
+
+  Name "측정 범위":
+  [36m<th[39m
+    [33mscope[39m=[32m"col"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  rowheader:
+
+  Name "확인된 기준안 필수 조건 미충족":
+  [36m<th[39m
+    [33mdata-label[39m=[32m"대안·판정"[39m
+    [33mscope[39m=[32m"row"[39m
+  [36m/>[39m
+
+  Name "미확인 후보 조건 확인 필요":
+  [36m<th[39m
+    [33mdata-label[39m=[32m"대안·판정"[39m
+    [33mscope[39m=[32m"row"[39m
+  [36m/>[39m
+
+  Name "확인된 기준안":
+  [36m<th[39m
+    [33mdata-label[39m=[32m"대안"[39m
+    [33mscope[39m=[32m"row"[39m
+  [36m/>[39m
+
+  Name "미확인 후보":
+  [36m<th[39m
+    [33mdata-label[39m=[32m"대안"[39m
+    [33mscope[39m=[32m"row"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  cell:
+
+  Name "₩0 전체 TCA 범위":
+  [36m<td[39m
+    [33mdata-confirm[39m=[32m"대안 원가"[39m
+    [33mdata-label[39m=[32m"원가·포함 범위"[39m
+  [36m/>[39m
+
+  Name "등록 결과 미확인 동등 결과 단가 미확인":
+  [36m<td[39m
+    [33mdata-confirm[39m=[32m"동일 모집단 공동 결과"[39m
+    [33mdata-label[39m=[32m"공동 결과·단가"[39m
+  [36m/>[39m
+
+  Name "미충족":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"품질"[39m
+  [36m/>[39m
+
+  Name "미확인":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"SLO"[39m
+  [36m/>[39m
+
+  Name "미확인":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"능력·언어"[39m
+  [36m/>[39m
+
+  Name "미확인":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"정책"[39m
+  [36m/>[39m
+
+  Name "조건과 근거 보기":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"근거"[39m
+  [36m/>[39m
+
+  Name "미산정COST_FIELDS_MISSING: human_review 전체 TCA 범위":
+  [36m<td[39m
+    [33mdata-confirm[39m=[32m"대안 원가"[39m
+    [33mdata-label[39m=[32m"원가·포함 범위"[39m
+  [36m/>[39m
+
+  Name "등록 결과 미확인 동등 결과 단가 미확인":
+  [36m<td[39m
+    [33mdata-confirm[39m=[32m"동일 모집단 공동 결과"[39m
+    [33mdata-label[39m=[32m"공동 결과·단가"[39m
+  [36m/>[39m
+
+  Name "미확인":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"품질"[39m
+  [36m/>[39m
+
+  Name "미확인":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"SLO"[39m
+  [36m/>[39m
+
+  Name "미확인":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"능력·언어"[39m
+  [36m/>[39m
+
+  Name "미확인":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"정책"[39m
+  [36m/>[39m
+
+  Name "조건과 근거 보기":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"근거"[39m
+  [36m/>[39m
+
+  Name "품질·SLO 미확인":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"품질·SLO 공동 합격률"[39m
+  [36m/>[39m
+
+  Name "등록된 측정 범위 · 전모집단 보장과 구분":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"측정 범위"[39m
+  [36m/>[39m
+
+  Name "품질·SLO 미확인":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"품질·SLO 공동 합격률"[39m
+  [36m/>[39m
+
+  Name "등록된 측정 범위 · 전모집단 보장과 구분":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"측정 범위"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  button:
+
+  Name "조건과 근거 보기":
+  [36m<button[39m
+    [33mclass[39m=[32m"_button_ab6d17"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "조건과 근거 보기":
+  [36m<button[39m
+    [33mclass[39m=[32m"_button_ab6d17"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "검토안 고정":
+  [36m<button[39m
+    [33mclass[39m=[32m"_primary_ab6d17"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "확인된 기준안0 KRW · 전체 TCA 범위":
+  [36m<button[39m
+    [33mclass[39m=[32m"_costRow_6f8a34"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "미확인 후보비용 미확인 · 확인된 부분합 · 전체 비용 미확인":
+  [36m<button[39m
+    [33mclass[39m=[32m"_costRow_6f8a34"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  list:
+
+  Name "":
+  [36m<ul />[39m
+
+  --------------------------------------------------
+  listitem:
+
+  Name "":
+  [36m<li />[39m
+
+  Name "":
+  [36m<li />[39m
+
+  --------------------------------------------------
+  group:
+
+  Name "":
+  [36m<details[39m
+    [33mclass[39m=[32m"_disclosure_34436f"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  figure:
+
+  Name "대안 원가와 포함 범위":
+  [36m<figure[39m
+    [33maria-label[39m=[32m"대안 원가와 포함 범위"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body[39m
+  [33mstyle[39m=[32m""[39m
+[36m>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"_surface_34436f"[39m
+      [33mdata-testid[39m=[32m"supply-chain-comparison"[39m
+    [36m>[39m
+      [36m<section[39m
+        [33maria-label[39m=[32m"같은 업무의 공급망 대안 비교"[39m
+        [33mclass[39m=[32m"_panel_ab6d17 "[39m
+      [36m>[39m
+        [36m<h2>[39m
+          [0m같은 업무의 공급망 대안 비교[0m
+        [36m</h2>[39m
+        [36m<p>[39m
+          [0m2026-09-01[0m
+          [0m ~ [0m
+          [0m2026-10-01[0m
+          [0m · 종료 시점 제외 · [0m
+          [0mUTC[0m
+          [0m · [0m
+          [0mKRW[0m
+          [0m · [0m
+          [0m기간 원가[0m
+        [36m</p>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"_notice_ab6d17"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"24"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-linecap[39m=[32m"round"[39m
+            [33mstroke-linejoin[39m=[32m"round"[39m
+            [33mstroke-width[39m=[32m"1.5"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"24"[39m
+          [36m>[39m
+            [36m<circle[39m
+              [33mcx[39m=[32m"12"[39m
+              [33mcy[39m=[32m"12"[39m
+              [33mr[39m=[32m"10"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M12 11v6m0-10v1"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+          [36m<div>[39m
+            [36m<strong>[39m
+              [0m합성 자료에 의존한 검토[0m
+            [36m</strong>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"_noticeBody_ab6d17"[39m
+            [36m>[39m
+              [0m회사 자료는 개발용 합성 근거입니다. 실제 계약·운영 적격·실현 성과와 구분합니다.[0m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33maria-label[39m=[32m"같은 업무의 공급망 대안 비교 가로 스크롤"[39m
+          [33mclass[39m=[32m"_tableScroll_ab6d17"[39m
+          [33mrole[39m=[32m"region"[39m
+          [33mtabindex[39m=[32m"0"[39m
+        [36m>[39m
+          [36m<table[39m
+            [33maria-label[39m=[32m"같은 업무의 공급망 대안 비교"[39m
+            [33mclass[39m=[32m"_table_ab6d17"[39m
+          [36m>[39m
+            [36m<thead>[39m
+              [36m<tr>[39m
+                [36m<th[39m
+                  [33mscope[39m=[32m"col"[39m
+                [36m>[39m
+                  [0m대안·판정[0m
+                [36m</th>[39m
+                [36m<th[39m
+                  [33mscope[39m=[32m"col"[39m
+                [36m>[39m
+                  [0m원가·포함 범위[0m
+                [36m</th>[39m
+                [36m<th[39m
+                  [33mscope[39m=[32m"col"[39m
+                [36m>[39m
+                  [0m공동 결과·단가[0m
+                [36m</th>[39m
+                [36m<th[39m
+                  [33mscope[39m=[32m"col"[39m
+                [36m>[39m
+                  [0m품질[0m
+                [36m</th>[39m
+                [36m<th[39m
+                  [33mscope[39m=[32m"col"[39m
+                [36m>[39m
+                  [0mSLO[0m
+                [36m</th>[39m
+                [36m<th[39m
+                  [33mscope[39m=[32m"col"[39m
+                [36m>[39m
+                  [0m능력·언어[0m
+                [36m</th>[39m
+                [36m<th[39m
+                  [33mscope[39m=[32m"col"[39m
+                [36m>[39m
+                  [0m정책[0m
+                [36m</th>[39m
+                [36m<th[39m
+                  [33mscope[39m=[32m"col"[39m
+                [36m>[39m
+                  [0m근거[0m
+                [36m</th>[39m
+              [36m</tr>[39m
+            [36m</thead>[39m
+            [36m<tbody>[39m
+              [36m<tr>[39m
+                [36m<th[39m
+                  [33mdata-label[39m=[32m"대안·판정"[39m
+                  [33mscope[39m=[32m"row"[39m
+                [36m>[39m
+                  [0m확인된 기준안[0m
+                  [36m<div>[39m
+                    [0m필수 조건 미충족[0m
+                  [36m</div>[39m
+                [36m</th>[39m
+                [36m<td[39m
+                  [33mdata-confirm[39m=[32m"대안 원가"[39m
+                  [33mdata-label[39m=[32m"원가·포함 범위"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"_value_331e76"[39m
+                    [33mdata-status[39m=[32m"calculated"[39m
+                  [36m>[39m
+                    [36m<span[39m
+                      [33mclass[39m=[32m"_amount_331e76"[39m
+                      [33mtitle[39m=[32m"₩0"[39m
+                    [36m>[39m
+                      [0m₩0[0m
+                    [36m</span>[39m
+                  [36m</span>[39m
+                  [36m<div>[39m
+                    [0m전체 TCA 범위[0m
+                  [36m</div>[39m
+                [36m</td>[39m
+                [36m<td[39m
+                  [33mdata-confirm[39m=[32m"동일 모집단 공동 결과"[39m
+                  [33mdata-label[39m=[32m"공동 결과·단가"[39m
+                [36m>[39m
+                  [36m<div>[39m
+                    [0m등록 결과 미확인[0m
+                  [36m</div>[39m
+                  [36m<div>[39m
+                    [0m동등 결과 단가 미확인[0m
+                  [36m</div>[39m
+                [36m</td>[39m
+                [36m<td[39m
+                  [33mdata-label[39m=[32m"품질"[39m
+                [36m>[39m
+                  [36m<div>[39m
+                    [0m미충족[0m
+                  [36m</div>[39m
+                [36m</td>[39m
+                [36m<td[39m
+                  [33mdata-label[39m=[32m"SLO"[39m
+                [36m>[39m
+                  [0m미확인[0m
+                [36m</td>[39m
+                [36m<td[39m
+                  [33mdata-label[39m=[32m"능력·언어"[39m
+                [36m>[39m
+                  [0m미확인[0m
+                [36m</td>[39m
+                [36m<td[39m
+                  [33mdata-label[39m=[32m"정책"[39m
+                [36m>[39m
+                  [0m미확인[0m
+                [36m</td>[39m
+                [36m<td[39m
+                  [33mdata-label[39m=[32m"근거"[39m
+                [36m>[39m
+                  [36m<button[39m
+                    [33mclass[39m=[32m"_button_ab6d17"[39m
+                    [33mtype[39m=[32m"button"[39m
+                  [36m>[39m
+                    [0m조건과 근거 보기[0m
+                  [36m</button>[39m
+                [36m</td>[39m
+              [36m</tr>[39m
+              [36m<tr>[39m
+                [36m<th[39m
+                  [33mdata-label[39m=[32m"대안·판정"[39m
+                  [33mscope[39m=[32m"row"[39m
+                [36m>[39m
+                  [0m미확인 후보[0m
+                  [36m<div>[39m
+                    [0m조건 확인 필요[0m
+                  [36m</div>[39m
+                [36m</th>[39m
+                [36m<td[39m
+                  [33mdata-confirm[39m=[32m"대안 원가"[39m
+                  [33mdata-label[39m=[32m"원가·포함 범위"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"_value_331e76"[39m
+                    [33mdata-status[39m=[32m"unknown"[39m
+                  [36m>[39m
+                    [36m<span[39m
+                      [33mclass[39m=[32m"_state_331e76"[39m
+                    [36m>[39m
+                      [36m<span[39m
+                        [33maria-hidden[39m=[32m"true"[39m
+                        [33mclass[39m=[32m"_icon_331e76"[39m
+                        [33mdata-icon[39m=[32m"unknown"[39m
+                      [36m>[39m
+                        [36m<svg[39m
+                          [33maria-hidden[39m=[32m"true"[39m
+                          [33mclass[39m=[32m"_icon_a9a990"[39m
+                          [33mfocusable[39m=[32m"false"[39m
+                          [33mviewBox[39m=[32m"0 0 16 16"[39m
+                        [36m>[39m
+                          [36m<path[39m
+                            [33md[39m=[32m"M8 1.9a6.1 6.1 0 1 0 0 12.2A6.1 6.1 0 0 0 8 1.9Z M6.3 6.4a1.8 1.8 0 1 1 2.4 1.7c-.5.2-.7.6-.7 1.1v.3 M8 11.4v.1"[39m
+                          [36m/>[39m
+                        [36m</svg>[39m
+                      [36m</span>[39m
+                      [36m<span>[39m
+                        [0m미산정[0m
+                      [36m</span>[39m
+                    [36m</span>[39m
+                    [36m<span[39m
+                      [33mclass[39m=[32m"_reason_331e76"[39m
+                    [36m>[39m
+                      [0mCOST_FIELDS_MISSING: human_review[0m
+                    [36m</span>[39m
+                  [36m</span>[39m
+                  [36m<div>[39m
+                    [0m전체 TCA 범위[0m
+                  [36m</div>[39m
+                [36m</td>[39m
+                [36m<td[39m
+                  [33mdata-confirm[39m=[32m"동일 모집단 공동 결과"[39m
+                  [33mdata-label[39m=[32m"공동 결과·단가"[39m
+                [36m>[39m
+                  [36m<div>[39m
+                    [0m등록 결과 미확인[0m
+                  [36m</div>[39m
+                  [36m<div>[39m
+                    [0m동등 결과 단가 미확인[0m
+                  [36m</div>[39m
+                [36m</td>[39m
+                [36m<td[39m
+                  [33mdata-label[39m=[32m"품질"[39m
+                [36m>[39m
+                  [36m<div>[39m
+                    [0m미확인[0m
+                  [36m</div>[39m
+                [36m</td>[39m
+                [36m<td[39m
+                  [33mdata-label[39m=[32m"SLO"[39m
+                [36m>[39m
+                  [0m미확인[0m
+                [36m</td>[39m
+                [36m<td[39m
+                  [33mdata-label[39m=[32m"능력·언어"[39m
+                [36m>[39m
+                  [0m미확인[0m
+                [36m</td>[39m
+                [36m<td[39m
+                  [33mdata-label[39m=[32m"정책"[39m
+                [36m>[39m
+                  [0m미확인[0m
+                [36m</td>[39m
+                [36m<td[39m
+                  [33mdata-label[39m=[32m"근거"[39m
+                [36m>[39m
+                  [36m<button[39m
+                    [33mclass[39m=[32m"_button_ab6d17"[39m
+                    [33mtype[39m=[32m"button"[39m
+                  [36m>[39m
+                    [0m조건과 근거 보기[0m
+                  [36m</button>[39m
+                [36m</td>[39m
+              [36m</tr>[39m
+            [36m</tbody>[39m
+          [36m</table>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"_warning_ab6d17"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"24"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-linecap[39m=[32m"round"[39m
+            [33mstroke-linejoin[39m=[32m"round"[39m
+            [33mstroke-width[39m=[32m"1.5"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"24"[39m
+          [36m>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M12 3 2 21h20Z"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M12 9v5m0 3v1"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+          [36m<div>[39m
+            [36m<strong>[39m
+              [0m확인할 조건과 다음 행동[0m
+            [36m</strong>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"_noticeBody_ab6d17"[39m
+            [36m>[39m
+              [0m필수 미확인은 검토안에 그대로 남습니다. 비용이 낮다는 이유로 업무 품질·SLO·능력·정책을 충족한 것으로 판정하지 않습니다.[0m
+              [36m<ul>[39m
+                [36m<li>[39m
+                  [0m확인된 기준안[0m
+                  [0m: [0m
+                  [0m품질 미충족[0m
+                [36m</li>[39m
+                [36m<li>[39m
+                  [0m미확인 후보[0m
+                  [0m: [0m
+                  [0m품질 미확인[0m
+                [36m</li>[39m
+              [36m</ul>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"_primary_ab6d17"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m검토안 고정[0m
+        [36m</button>[39m
+        [36m<p>[39m
+          [0m고정은 검토 자료를 저장합니다. 대안 선택·예산 승인·실제 적용은 별도입니다.[0m
+        [36m</p>[39m
+      [36m</section>[39m
+      [36m<details[39m
+        [33mclass[39m=[32m"_disclosure_34436f"[39m
+      [36m>[39m
+        [36m<summary>[39m
+          [0m원가와 결과를 그래프로 확인[0m
+        [36m</summary>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"_content_34436f"[39m
+        [36m>[39m
+          [36m<figure[39m
+            [33maria-label[39m=[32m"대안 원가와 포함 범위"[39m
+          [36m>[39m
+            [36m<figcaption>[39m
+              [0m같은 금액 축의 원가 · [0m
+              [0mKRW[0m
+            [36m</figcaption>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"_bars_6f8a34"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"_costRow_6f8a34"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<strong>[39m
+                  [0m확인된 기준안[0m
+                [36m</strong>[39m
+                [36m<span[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"_plot_6f8a34"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"_zero_6f8a34"[39m
+                    [33mstyle[39m=[32m"left: 0%;"[39m
+                  [36m/>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"_bar_6f8a34"[39m
+                    [33mdata-partial[39m=[32m"false"[39m
+                    [33mstyle[39m=[32m"left: 0%; width: 2px;"[39m
+                  [36m/>[39m
+                [36m</span>[39m
+                [36m<span>[39m
+                  [0m0 KRW[0m
+                  [0m · [0m
+                  [0m전체 TCA 범위[0m
+                [36m</span>[39m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"_costRow_6f8a34"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<strong>[39m
+                  [0m미확인 후보[0m
+                [36m</strong>[39m
+                [36m<span[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"_plot_6f8a34"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"_zero_6f8a34"[39m
+                    [33mstyle[39m=[32m"left: 0%;"[39m
+                  [36m/>[39m
+                [36m</span>[39m
+                [36m<span>[39m
+                  [0m비용 미확인[0m
+                  [0m · [0m
+                  [0m확인된 부분합 · 전체 비용 미확인[0m
+                [36m</span>[39m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</figure>[39m
+          [36m<div[39m
+            [33maria-label[39m=[32m"등록 평가의 공동 합격률 가로 스크롤"[39m
+            [33mclass[39m=[32m"_tableScroll_ab6d17"[39m
+            [33mrole[39m=[32m"region"[39m
+            [33mtabindex[39m=[32m"0"[39m
+          [36m>[39m
+            [36m<table[39m
+              [33maria-label[39m=[32m"등록 평가의 공동 합격률"[39m
+              [33mclass[39m=[32m"_table_ab6d17"[39m
+            [36m>[39m
+              [36m<thead>[39m
+                [36m<tr>[39m
+                  [36m<th[39m
+                    [33mscope[39m=[32m"col"[39m
+                  [36m>[39m
+                    [0m대안[0m
+                  [36m</th>[39m
+                  [36m<th[39m
+                    [33mscope[39m=[32m"col"[39m
+                  [36m>[39m
+                    [0m품질·SLO 공동 합격률[0m
+                  [36m</th>[39m
+                  [36m<th[39m
+                    [33mscope[39m=[32m"col"[39m
+                  [36m>[39m
+                    [0m측정 범위[0m
+                  [36m</th>[39m
+                [36m</tr>[39m
+              [36m</thead>[39m
+              [36m<tbody>[39m
+                [36m<tr>[39m
+                  [36m<th[39m
+                    [33mdata-label[39m=[32m"대안"[39m
+                    [33mscope[39m=[32m"row"[39m
+                  [36m>[39m
+                    [0m확인된 기준안[0m
+                  [36m</th>[39m
+                  [36m<td[39m
+                    [33mdata-label[39m=[32m"품질·SLO 공동 합격률"[39m
+                  [36m>[39m
+                    [0m품질·SLO 미확인[0m
+                  [36m</td>[39m
+                  [36m<td[39m
+                    [33mdata-label[39m=[32m"측정 범위"[39m
+                  [36m>[39m
+                    [0m등록된 측정 범위 · 전모집단 보장과 구분[0m
+                  [36m</td>[39m
+                [36m</tr>[39m
+                [36m<tr>[39m
+                  [36m<th[39m
+                    [33mdata-label[39m=[32m"대안"[39m
+                    [33mscope[39m=[32m"row"[39m
+                  [36m>[39m
+                    [0m미확인 후보[0m
+                  [36m</th>[39m
+                  [36m<td[39m
+                    [33mdata-label[39m=[32m"품질·SLO 공동 합격률"[39m
+                  [36m>[39m
+                    [0m품질·SLO 미확인[0m
+                  [36m</td>[39m
+                  [36m<td[39m
+                    [33mdata-label[39m=[32m"측정 범위"[39m
+                  [36m>[39m
+                    [0m등록된 측정 범위 · 전모집단 보장과 구분[0m
+                  [36m</td>[39m
+                [36m</tr>[39m
+              [36m</tbody>[39m
+            [36m</table>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</details>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ Object.getElementError node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ test/unit/presentation/enterprise/decision-supply-chain-comparison.test.tsx:74:29
+     72|         conditions: { successProbability: '0.5' }, attribution: '공개 고정…
+     73|     render(<DecisionSupplyChainComparison value={supplied} canFreeze o…
+     74|     const capacity = screen.getByRole('table', { name: '등록 공급 조건과 물리자원…
+       |                             ^
+     75|     expect(within(capacity).getByText('배치')).toBeInTheDocument()
+     76|     expect(within(capacity).queryByText('0개')).not.toBeInTheDocument()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/supply-chain-followup-comparison.test.tsx > 고정 fingerprint·모드·부분 적용 제한과 평가·joint·누락 수를 읽을 수 있습니다
+TestingLibraryElementError: Found multiple elements with the text: PARTIAL_APPLICATION
+
+Here are the matching elements:
+
+Ignored nodes: comments, script, style
+[36m<td[39m
+  [33mdata-label[39m=[32m"확인 조건"[39m
+[36m>[39m
+  [0mPARTIAL_APPLICATION[0m
+[36m</td>[39m
+
+Ignored nodes: comments, script, style
+[36m<li>[39m
+  [0mPARTIAL_APPLICATION[0m
+[36m</li>[39m
+
+(If this is intentional, then use the `*AllBy*` variant of the query (like `queryAllByText`, `getAllByText`, or `findAllByText`)).
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<section[39m
+      [33maria-label[39m=[32m"고정 예상과 실제 관측"[39m
+      [33mclass[39m=[32m"_panel_ab6d17 "[39m
+    [36m>[39m
+      [36m<h2>[39m
+        [0m고정 예상과 실제 관측[0m
+      [36m</h2>[39m
+      [36m<p>[39m
+        [0m승인은 실제 적용이나 인과 효과를 보장하지 않습니다. 고정 예상과 같은 범위의 관측만 비교합니다.[0m
+      [36m</p>[39m
+      [36m<p>[39m
+        [0m합성 시연 자료입니다.[0m
+        [0m 현재 권리와 고정 근거를 확인한 결과입니다.[0m
+      [36m</p>[39m
+      [36m<p>[39m
+        [0m고정 fingerprint: [0m
+        [36m<code>[39m
+          [0mffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff[0m
+        [36m</code>[39m
+      [36m</p>[39m
+      [36m<p>[39m
+        [0m고정 대안 원가 원값: [0m
+        [0m10000000 KRW[0m
+        [0m · 범위 [0m
+        [0mfull_tca[0m
+      [36m</p>[39m
+      [36m<div[39m
+        [33maria-label[39m=[32m"고정 예상과 실제 관측 가로 스크롤"[39m
+        [33mclass[39m=[32m"_tableScroll_ab6d17"[39m
+        [33mrole[39m=[32m"region"[39m
+        [33mtabindex[39m=[32m"0"[39m
+      [36m>[39m
+        [36m<table[39m
+          [33maria-label[39m=[32m"고정 예상과 실제 관측"[39m
+          [33mclass[39m=[32m"_table_ab6d17"[39m
+        [36m>[39m
+          [36m<thead>[39m
+            [36m<tr>[39m
+              [36m<th[39m
+                [33mscope[39m=[32m"col"[39m
+              [36m>[39m
+                [0m항목[0m
+              [36m</th>[39m
+              [36m<th[39m
+                [33mscope[39m=[32m"col"[39m
+              [36m>[39m
+                [0m고정 예상[0m
+              [36m</th>[39m
+              [36m<th[39m
+                [33mscope[39m=[32m"col"[39m
+              [36m>[39m
+                [0m실제 관측[0m
+              [36m</th>[39m
+              [36m<th[39m
+                [33mscope[39m=[32m"col"[39m
+              [36m>[39m
+                [0m차이[0m
+              [36m</th>[39m
+              [36m<th[39m
+                [33mscope[39m=[32m"col"[39m
+              [36m>[39m
+                [0m확인 조건[0m
+              [36m</th>[39m
+            [36m</tr>[39m
+          [36m</thead>[39m
+          [36m<tbody>[39m
+            [36m<tr>[39m
+              [36m<th[39m
+                [33mdata-label[39m=[32m"항목"[39m
+                [33mscope[39m=[32m"row"[39m
+              [36m>[39m
+                [0m기간 제공 원가[0m
+              [36m</th>[39m
+              [36m<td[39m
+                [33mdata-label[39m=[32m"고정 예상"[39m
+              [36m>[39m
+                [0m미확인[0m
+              [36m</td>[39m
+              [36m<td[39m
+                [33mdata-label[39m=[32m"실제 관측"[39m
+              [36m>[39m
+                [0m미확인[0m
+              [36m</td>[39m
+              [36m<td[39m
+                [33mdata-label[39m=[32m"차이"[39m
+              [36m>[39m
+                [0m미확인[0m
+              [36m</td>[39m
+              [36m<td[39m
+                [33mdata-label[39m=[32m"확인 조건"[39m
+              [36m>[39m
+                [0mPARTIAL_APPLICATION[0m
+              [36m</td>[39m
+            [36m</tr>[39m
+            [36m<tr>[39m
+              [36m<th[39m
+                [33mdata-label[39m=[32m"항목"[39m
+                [33mscope[39m=[32m"row"[39m
+              [36m>[39m
+                [0mjoint당 원가[0m
+              [36m</th>[39m
+              [36m<td[39m
+                [33mdata-label[39m=[32m"고정 예상"[39m
+              [36m>[39m
+                [0m미확인[0m
+              [36m</td>[39m
+              [36m<td[39m
+                [33mdata-label[39m=[32m"실제 관측"[39m
+              [36m>[39m
+                [0m미확인[0m
+              [36m</td>[39m
+              [36m<td[39m
+                [33mdata-label[39m=[32m"차이"[39m
+              [36m>[39m
+                [0m미확인[0m
+              [36m</td>[39m
+              [36m<td[39m
+                [33mdata-label[39m=[32m"확인 조건"[39m
+              [36m>[39m
+                [0mZERO_ACCEPTED_DENOMINATOR[0m
+              [36m</td>[39m
+            [36m</tr>[39m
+            [36m<tr>[39m
+              [36m<th[39m
+                [33mdata-label[39m=[32m"항목"[39m
+                [33mscope[39m=[32m"row"[39m
+              [36m>[39m
+                [0m직접 joint 통과 수[0m
+              [36m</th>[39m
+              [36m<td[39m
+                [33mdata-label[39m=[32m"고정 예상"[39m
+              [36m>[39m
+                [0m1 item[0m
+              [36m</td>[39m
+              [36m<td[39m
+                [33mdata-label[39m=[32m"실제 관측"[39m
+              [36m>[39m
+                [0m0 item[0m
+              [36m</td>[39m
+              [36m<td[39m
+                [33mdata-label[39m=[32m"차이"[39m
+              [36m>[39m
+                [0m-1 item[0m
+              [36m</td>[39m
+              [36m<td[39m
+                [33mdata-label[39m=[32m"확인 조건"[39m
+              [36m>[39m
+                [0m동일 범위 · 원값[0m
+              [36m</td>[39m
+            [36m</tr>[39m
+            [36m<tr>[39m
+              [36m<th[39m
+                [33mdata-label[39m=[32m"항목"[39m
+                [33mscope[39m=[32m"row"[39m
+              [36m>[39m
+                [0m공수 · 감소량[0m
+              [36m</th>[39m
+              [36m<td[39m
+                [33mdata-label[39m=[32m"고정 예상"[39m
+              [36m>[39m
+                [0m미확인[0m
+              [36m</td>[39m
+              [36m<td[39m
+                [33mdata-label[39m=[32m"실제 관측"[39m
+              [36m>[39m
+                [0m미확인[0m
+              [36m</td>[39m
+              [36m<td[39m
+                [33mdata-label[39m=[32m"차이"[39m
+              [36m>[39m
+                [0m미확인[0m
+              [36m</td>[39m
+              [36m<td[39m
+                [33mdata-label[39m=[32m"확인 조건"[39m
+              [36m>[39m
+                [0mMEASUREMENT_DATASET_MISSING[0m
+              [36m</td>[39m
+            [36m</tr>[39m
+            [36m<tr>[39m
+              [36m<th[39m
+                [33mdata-label[39m=[32m"항목"[39m
+                [33mscope[39m=[32m"row"[39m
+              [36m>[39m
+                [0m현금 · 차이[0m
+              [36m</th>[39m
+              [36m<td[39m
+                [33mdata-label[39m=[32m"고정 예상"[39m
+              [36m>[39m
+                [0m미확인[0m
+              [36m</td>[39m
+              [36m<td[39m
+                [33mdata-label[39m=[32m"실제 관측"[39m
+              [36m>[39m
+                [0m미확인[0m
+              [36m</td>[39m
+              [36m<td[39m
+                [33mdata-label[39m=[32m"차이"[39m
+              [36m>[39m
+                [0m미확인[0m
+              [36m</td>[39m
+              [36m<td[39m
+                [33mdata-label[39m=[32m"확인 조건"[39m
+              [36m>[39m
+                [0mCASH_OBSERVATION_MISSING[0m
+              [36m</td>[39m
+            [36m</tr>[39m
+          [36m</tbody>[39m
+        [36m</table>[39m
+      [36m</div>[39m
+      [36m<p>[39m
+        [0m평가 [0m
+        [0m2[0m
+        [0m · joint [0m
+        [0m0[0m
+        [0m · 누락 [0m
+        [0m0[0m
+      [36m</p>[39m
+      [36m<ul[39m
+        [33maria-label[39m=[32m"관측 제한"[39m
+      [36m>[39m
+        [36m<li>[39m
+          [0mPARTIAL_APPLICATION[0m
+        [36m</li>[39m
+      [36m</ul>[39m
+      [36m<p>[39m
+        [0m공수 감소는 현금 절감과 별도로 표시합니다. 미래 지급 예상과 기간 배부액은 실제 현금으로 전환하지 않습니다.[0m
+      [36m</p>[39m
+    [36m</section>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ Object.getElementError node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ getElementError node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:20:35
+ ❯ getMultipleElementsFoundError node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:23:10
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:55:13
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ test/unit/presentation/enterprise/supply-chain-followup-comparison.test.tsx:35:17
+     33|   expect(screen.getByText(f.expectedEvaluation.document.fingerprint)).…
+     34|   expect(screen.getByText(/합성 시연/)).toBeInTheDocument()
+     35|   expect(screen.getByText('PARTIAL_APPLICATION')).toBeInTheDocument()
+       |                 ^
+     36|   expect(screen.getByText(/평가 2.*joint 0.*누락 0/)).toBeInTheDocument()
+     37| })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/supply-chain-review-output.test.tsx > 기존 고정 검토 화면의 공급망 문서 > 새 문서 요약에서 원가기준·제공범위·joint 미확인과 원값을 표시한다
+TestingLibraryElementError: Unable to find an element by: [data-testid="supply-chain-report-values"]
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<article[39m
+      [33maria-label[39m=[32m"고정 서버 보고"[39m
+      [33mclass[39m=[32m"_report_30e8e9"[39m
+      [33mdata-testid[39m=[32m"server-review-report"[39m
+    [36m>[39m
+      [36m<h3>[39m
+        [0m합성 공급망 고정 검토[0m
+      [36m</h3>[39m
+      [36m<p>[39m
+        [0m기간 [0m
+        [0m2026-09-01T00:00:00Z[0m
+        [0m ~ [0m
+        [0m2026-10-01T00:00:00Z[0m
+        [0m · [0m
+        [0mUTC[0m
+        [0m · 통화 [0m
+        [0mKRW[0m
+      [36m</p>[39m
+      [36m<details[39m
+        [33mopen[39m=[32m""[39m
+      [36m>[39m
+        [36m<summary>[39m
+          [0m보고서 자료 근거[0m
+        [36m</summary>[39m
+        [36m<p>[39m
+          [0m자료 [0m
+          [0mdemo[0m
+          [0m · [0m
+          [0m예시 입력 포함[0m
+          [0m · 출력[0m
+          [0m [0m
+          [0mfull[0m
+        [36m</p>[39m
+        [36m<p>[39m
+          [0m실제 고객 계약·승인·지급·실현 성과를 뜻하지 않습니다.[0m
+        [36m</p>[39m
+      [36m</details>[39m
+      [36m<p>[39m
+        [0m고정 검토와 선택·투자 승인·지급·실행은 각각 별도 기록입니다. 고정 검토만으로 승인을 생성하지 않습니다.[0m
+      [36m</p>[39m
+      [36m<dl>[39m
+        [36m<dt>[39m
+          [0m고정 실행[0m
+        [36m</dt>[39m
+        [36m<dd>[39m
+          [0m11111111-1111-4111-8111-000000000910[0m
+        [36m</dd>[39m
+        [36m<dt>[39m
+          [0m고정 fingerprint[0m
+        [36m</dt>[39m
+        [36m<dd>[39m
+          [0m88f17ff8e25b514a998788b1ef27b2bfa14b0df2bd6bdb37b638b546b9894762[0m
+        [36m</dd>[39m
+        [36m<dt>[39m
+          [0m입력 hash[0m
+        [36m</dt>[39m
+        [36m<dd>[39m
+          [0ma05ce96dfc00edc4a0094eb99f39de72bc104f3708df5b7e077cf6b3b6431a54[0m
+        [36m</dd>[39m
+        [36m<dt>[39m
+          [0m결과 hash[0m
+        [36m</dt>[39m
+        [36m<dd>[39m
+          [0mf3a39c656051bbadbdc4b942c8896ae5e712a960b13b06e69f49fb3eccdb208a[0m
+        [36m</dd>[39m
+        [36m<dt>[39m
+          [0m엔진[0m
+        [36m</dt>[39m
+        [36m<dd>[39m
+          [0mtoken-supply-chain/1[0m
+        [36m</dd>[39m
+        [36m<dt>[39m
+          [0m출력 projection hash[0m
+        [36m</dt>[39m
+        [36m<dd>[39m
+          [0m1111111111111111111111111111111111111111111111111111111111111111[0m
+        [36m</dd>[39m
+      [36m</dl>[39m
+      [36m<details[39m
+        [33mopen[39m=[32m""[39m
+      [36m>[39m
+        [36m<summary>[39m
+          [0m고정 문서·연결 입력·검토 위치[0m
+        [36m</summary>[39m
+        [36m<pre>[39m
+          [0m{
+  "document": {
+    "format": "ai-cost-dashboard/token-supply-chain-evaluation",
+    "version": 1,
+    "engineVersion": "token-supply-chain/1",
+    "engineArtifactHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "inputManifest": {
+      "input": {
+        "organizationId": "11111111-1111-4111-8111-000000000100",
+        "dataMode": "demo",
+        "format": "token-supply-chain-draft",
+        "version": 1,
+        "caseId": "11111111-1111-4111-8111-000000000003",
+        "caseRevisionId": "11111111-1111-4111-8111-000000000004",
+        "evaluationRunId": null,
+        "evaluationFingerprint": null,
+        "comparisonEvaluationRunId": null,
+        "comparisonEvaluationFingerprint": null,
+        "sourceManifestHash": "be6bed4e11cf6d9e80477892b237c32cde3b8955bd3703c1902bfcb330d7e871",
+        "engineArtifactHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "engineVersion": "token-supply-chain/1",
+        "policyVersion": "token-supply-chain/1",
+        "analysisKind": "supply_chain_comparison",
+        "parameters": {
+          "axis": "none",
+          "values": [],
+          "searchResolution": null
+        },
+        "scenarioIds": [],
+        "scenarioSelection": "explicit",
+        "canonicalInput": {
+          "contractVersion": "token-supply-chain/1",
+          "caseRevision": {
+            "id": "11111111-1111-4111-8111-000000000004",
+            "entityId": "11111111-1111-4111-8111-000000000003",
+            "revisionNo": 1,
+            "parentRevisionId": null,
+            "schemaVersion": 1,
+            "payloadHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "createdAt": "2026-10-07T00:00:00Z",
+            "createdBy": "11111111-1111-4111-8111-000000000101",
+            "organizationId": "11111111-1111-4111-8111-000000000100",
+            "dataMode": "demo",
+            "name": "문의 처리 방식",
+            "purpose": "대안 비교",
+            "decisionType": "operating_model",
+            "ownerRole": "상담 운영 책임자",
+            "state": "reviewing",
+            "targets": [
+              {
+                "type": "service",
+                "organizationId": "11111111-1111-4111-8111-000000000100",
+                "dataMode": "demo",
+                "serviceId": "11111111-1111-4111-8111-000000000001",
+                "serviceRevisionId": "11111111-1111-4111-8111-000000000002"
+              }
+            ],
+            "baselineAlternativeRevisionId": "11111111-1111-4111-8111-000000000006",
+            "alternativeRevisionIds": [
+              "11111111-1111-4111-8111-000000000006",
+              "11111111-1111-4111-8111-000000000008"
+            ],
+            "period": {
+              "start": "2026-09-01T00:00:00Z",
+              "end": "2026-10-01T00:00:00Z",
+              "timeZone": "UTC"
+            },
+            "currency": "KRW",
+            "costBasis": "period_cost",
+            "outcomeDefinitionRevisionId": "11111111-1111-4111-8111-000000000020",
+            "requirementRevisionId": "11111111-1111-4111-8111-000000000021",
+            "costBoundaryRevisionId": "11111111-1111-4111-8111-000000000022",
+            "deadline": null,
+            "reviewPolicyRevisionId": null,
+            "constraints": []
+          },
+          "alternatives": [
+            {
+              "id": "11111111-1111-4111-8111-000000000006",
+              "entityId": "11111111-1111-4111-8111-000000000005",
+              "revisionNo": 1,
+              "parentRevisionId": null,
+              "schemaVersion": 1,
+              "payloadHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "createdAt": "2026-10-07T00:00:00Z",
+              "createdBy": "11111111-1111-4111-8111-000000000101",
+              "organizationId": "11111111-1111-4111-8111-000000000100",
+              "dataMode": "demo",
+              "caseRevisionId": "11111111-1111-4111-8111-000000000004",
+              "name": "대안 6",
+              "changeType": "human",
+              "period": {
+                "start": "2026-09-01T00:00:00Z",
+                "end": "2026-10-01T00:00:00Z",
+                "timeZone": "UTC"
+              },
+              "currency": "KRW",
+              "outcomeDefinitionRevisionId": "11111111-1111-4111-8111-000000000020",
+              "requirementRevisionId": "11111111-1111-4111-8111-000000000021",
+              "costCoverage": "full_tca",
+         ...
+ ❯ Object.getElementError node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ test/unit/presentation/enterprise/supply-chain-review-output.test.tsx:11:34
+      9|     const f = await supplyChainReviewFixture()
+     10|     render(<FrozenServerReviewReport report={f.report} receipt={null} …
+     11|     const values = within(screen.getByTestId('supply-chain-report-valu…
+       |                                  ^
+     12|     expect(values.getByText('10000000 KRW')).toBeInTheDocument()
+     13|     expect(values.getByText('기간 원가')).toBeInTheDocument()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  3 failed | 1 passed (4)
+      Tests  3 failed | 12 passed (15)
+   Start at  07:16:29
+   Duration  12.74s (environment 35%, transform 30%, setup 12%, import 11%, tests 11%)
+

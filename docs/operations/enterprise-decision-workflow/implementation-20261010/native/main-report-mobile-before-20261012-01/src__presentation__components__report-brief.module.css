@@ -1,0 +1,149 @@
+/*
+ * 임원 요약 1쪽 문서다. 보고서와 같은 A4 용지 폭(210mm)과 인쇄 여백(14mm)을 사용하고, 인쇄할 때 1쪽을 넘지 않도록
+ * 절의 간격과 글자 크기를 보고서보다 작게 둔다.
+ */
+.sheet {
+  display: grid;
+  gap: 16px;
+  width: 100%;
+  max-width: 210mm;
+  padding: 16mm 14mm 14mm;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-1);
+  font-size: var(--text-md);
+  line-height: 1.55;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+
+.header {
+  display: grid;
+  gap: 4px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--text-xl);
+  line-height: 1.3;
+  font-weight: 700;
+}
+
+.subtitle {
+  margin: 0;
+  font-size: var(--text-base);
+  color: var(--ink-2);
+}
+
+.meta {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.block {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  min-width: 0;
+}
+
+.blockTitle {
+  margin: 0;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--line-strong);
+  font-size: var(--text-base);
+  line-height: 1.4;
+  font-weight: 700;
+}
+
+.conclusion .headline {
+  margin: 0;
+  font-size: var(--text-lg);
+  line-height: 1.5;
+  font-weight: 600;
+}
+
+.status {
+  justify-self: start;
+  padding: 1px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.figures,
+.columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 24px;
+}
+
+.value {
+  margin: 0;
+  font-size: var(--text-2xl);
+  line-height: 1.25;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.note,
+.empty {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+.list {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding-left: 18px;
+}
+
+@media (max-width: 640px) {
+  .sheet {
+    padding: 20px 16px;
+  }
+
+  .figures,
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* 인쇄할 때는 용지의 테두리와 그림자를 없애고, 여백은 @page 규칙이 정한다. */
+@media print {
+  .sheet {
+    max-width: none;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    break-inside: avoid;
+  }
+
+  .figures,
+  .columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* 예시 조직 조건으로 계산한 요약의 표시다. 인쇄한 용지에서도 실제 조직의 결과와 구분되도록 제목 위에 둔다. */
+.example {
+  justify-self: start;
+  width: fit-content;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: var(--text-sm);
+  font-weight: 800;
+}

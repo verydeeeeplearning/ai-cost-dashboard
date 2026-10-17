@@ -2,6 +2,11 @@ import type { EnterpriseScope } from '@/domain/enterprise/context'
 import type { DecisionRecord } from '@/domain/enterprise/decision-case'
 import type { DecisionEvaluationDocument } from '@/application/enterprise/dtos/decision-evaluation'
 import type { DecisionWorkflowEvaluationDocument } from '../dtos/decision-workflow-evaluation'
+import type { StoredSupplyChainEvaluation } from '../dtos/supply-chain-evaluation'
+import type {
+  DecisionEvaluationOptionCandidate,
+  DecisionEvaluationOptionsQuery,
+} from '../dtos/decision-evaluation-options'
 
 export interface StoredDecisionEvaluation extends EnterpriseScope {
   readonly id: string
@@ -19,6 +24,24 @@ export interface StoredDecisionWorkflowEvaluation extends Omit<
 
 /** 현재 head와 별개인 고정 평가·선택 사건이다. 저장·감사·멱등 완료는 같은 UoW에서 실행한다. */
 export interface EnterpriseEvaluationRepository {
+  listDecisionEvaluationOptions(
+    scope: EnterpriseScope,
+    caseId: string,
+    options: DecisionEvaluationOptionsQuery,
+  ): Promise<{
+    readonly items: readonly DecisionEvaluationOptionCandidate[]
+    readonly nextCursor: string | null
+  }>
+  insertSupplyChain?(evaluation: StoredSupplyChainEvaluation): Promise<void>
+  getSupplyChainById?(
+    scope: EnterpriseScope,
+    evaluationRunId: string,
+  ): Promise<StoredSupplyChainEvaluation | null>
+  listSupplyChainByCase?(
+    scope: EnterpriseScope,
+    caseId: string,
+    limit: number,
+  ): Promise<readonly StoredSupplyChainEvaluation[]>
   listWorkflowByCase(
     scope: EnterpriseScope,
     caseId: string,

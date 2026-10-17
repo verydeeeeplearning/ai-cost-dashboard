@@ -46,8 +46,8 @@ export function ReviewScreen({
       <div className={styles.reviewSteps}>
         <span>1 초안 작성 · 대안 선택 및 검토</span>
         <strong>
-          2 {review ? '시연 저장본' : '고정 검토 예시'} ·{' '}
-          {records.length ? '시연 선택 기록 있음' : '선택 이유 미기록'} · 승인 전
+          2 {review ? '브라우저 저장본' : '고정 검토 예시'} ·{' '}
+          {records.length ? '선택 기록 있음' : '선택 이유 미기록'} · 승인 전
         </strong>
         <span>3 한도 승인 · 승인 대기</span>
         <span>4 실행 준비 · 별도 배정</span>
@@ -69,7 +69,7 @@ export function ReviewScreen({
                 </div>
                 <div>
                   <dt>상태</dt>
-                  <dd>{records.length ? '시연 선택 기록 있음' : '선택 이유 미기록'} · 승인 전</dd>
+                  <dd>{records.length ? '선택 기록 있음' : '선택 이유 미기록'} · 승인 전</dd>
                 </div>
               </dl>
               <div className={styles.statRow}>
@@ -92,8 +92,8 @@ export function ReviewScreen({
               </dl>
             </div>
             <ScreenNotice title="품질 미확인 · 프로젝트 예산 미연결" warning>
-              {name}의 고정 입력·결과를 표시하는 합성 시연입니다. 현재 편집 입력을 바꾸거나 실제
-              승인·실행을 만들지 않습니다.
+              {name}의 고정 입력·결과를 표시합니다. 현재 편집 입력을 바꾸거나 실제 승인·실행을
+              만들지 않습니다.
             </ScreenNotice>
           </ScreenPanel>
           <ScreenPanel title={`선택한 항목 (${name})`}>
@@ -140,8 +140,8 @@ export function ReviewScreen({
               />
             </label>
             {records.length > 0 && (
-              <section aria-label="저장된 시연 선택 기록">
-                <h3>시연 선택 기록 {records.length}건</h3>
+              <section aria-label="저장된 선택 기록">
+                <h3>선택 기록 {records.length}건</h3>
                 {records.map((record) => (
                   <div key={record.id}>
                     <strong>{record.reason}</strong>
@@ -168,9 +168,9 @@ export function ReviewScreen({
               unavailable={!reason.trim() || saving || (requireStoredReview && !review)}
               unavailableReason={
                 saving
-                  ? '시연 기록을 저장하는 중입니다.'
+                  ? '기록을 저장하는 중입니다.'
                   : requireStoredReview && !review
-                    ? 'S08에서 시연 검토안을 먼저 저장해 주세요.'
+                    ? '투자 배분에서 검토안을 먼저 저장해 주세요.'
                     : '선택 이유를 입력해 주세요.'
               }
               onClick={() => {
@@ -185,18 +185,33 @@ export function ReviewScreen({
                 else setReasonPreview(true)
               }}
             >
-              {onRecord ? '시연 선택 기록 저장' : '조합 선택 이유 기록'}
+              {onRecord ? '선택 기록 저장' : '조합 선택 이유 기록'}
             </ScreenAction>
             <p>
               {onRecord
-                ? '이 브라우저에 이유·재검토 조건을 시연 기록으로 보관합니다. 서버 저장·투자 승인이 아닙니다.'
+                ? '이 브라우저에 이유·재검토 조건을 보관합니다. 서버 저장·투자 승인이 아닙니다.'
                 : '현재 화면에서 이유 초안을 확인합니다. 서버 기록은 미연결입니다.'}
             </p>
-            <ScreenAction unavailable>투자 한도 승인 · 조건 확인 필요</ScreenAction>
+            <ScreenAction
+              unavailable
+              unavailableReason={'품질·자료·현재 권한을 확인한 별도 승인이 필요합니다.'}
+            >
+              투자 한도 승인 · 조건 확인 필요
+            </ScreenAction>
             <p>품질·자료·현재 권한을 확인한 별도 승인 사건이 필요합니다.</p>
-            <ScreenAction unavailable>프로젝트 예산 연결 · 미연결</ScreenAction>
+            <ScreenAction
+              unavailable
+              unavailableReason={'프로젝트 예산 연결 기능이 연결되지 않았습니다.'}
+            >
+              프로젝트 예산 연결 · 미연결
+            </ScreenAction>
             <p>선택 사건과 예산 기준안 연결은 다른 행동입니다.</p>
-            <ScreenAction unavailable>가치 확인 · 실행 후</ScreenAction>
+            <ScreenAction
+              unavailable
+              unavailableReason={'실행 뒤 계약 집행·자원 배정·실제 성과 자료가 필요합니다.'}
+            >
+              가치 확인 · 실행 후
+            </ScreenAction>
             <p>계약 집행·자원 배정·실제 성과는 별도 자료가 필요합니다.</p>
           </ScreenPanel>
           <ScreenPanel title="기타">

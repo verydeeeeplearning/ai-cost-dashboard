@@ -1,0 +1,109 @@
+- button "Open Next.js Dev Tools":
+- alert
+- link "본문으로 이동":
+  - /url: "#main-content"
+- navigation "전사 의사결정 메뉴":
+  - button "전사 메뉴":
+  - generic "ACP Token Supply Chain Optimizer":
+    - strong: ACP
+    - generic: Token Supply Chain Optimizer
+- banner:
+  - heading "상담 지원 방식 검토" [level=1]
+  - generic: 합성 시연 데이터
+  - paragraph: 첫 조직 · 자동 원천 · 고정 평가
+  - button "알림":
+    - text: 알림
+  - button "도움말"
+  - button "다크 모드":
+    - text: 다크 모드
+  - generic: 현재 라이트 모드
+  - generic "고정 비교 기준":
+    - generic: 기간 원가
+    - strong: KRW
+  - text: 합성 시연 · 고정 비교
+  - generic: 평가 저장과 선택·승인은 별도입니다.
+- main:
+  - link "이 고정 평가로 결정 검토":
+    - /url: /enterprise/00000000-0000-4000-8000-000000000201/decision-cases/5729fec4-507f-8402-83ff-3d59b9ca7ec2/review?dataMode=demo&evaluationRunId=82a6ce61-029a-81ba-816d-f4dbb531f6e4&fingerprint=aee937e6bff17ee4d4c0126cae891e6a0c863448436b53b1d54cbb27be9bfe77
+  - generic: 2026-09-01 ~ 2026-10-01 · 종료 시점 제외 · Asia/Seoul
+  - generic: KRW · 기간 원가
+  - strong: 합성 시연 자료
+  - paragraph: 상담 지원의 비용과 품질을 비교해 API 구성을 바꿀지 검토합니다.
+  - button "현재 자료로 기준안 평가"
+  - strong: 전체 비용 순위를 정할 수 없습니다.
+  - generic: 비용의 확인된 부분과 빠진 범위를 구분합니다. 품질과 선택 조건을 확인하기 전에는 비용만으로 대안을 선택하지 않습니다.
+  - region "대안별 비용과 확인 범위":
+    - heading "대안별 비용과 확인 범위" [level=2]
+    - figure "막대는 확인된 금액입니다. 점선 막대는 전체 비용의 일부입니다. 대안 비용 표시 방식":
+      - paragraph: 막대는 확인된 금액입니다. 점선 막대는 전체 비용의 일부입니다.
+      - group "대안 비용 표시 방식":
+        - button "그래프로 보기" [pressed]
+        - button "표로 보기"
+      - generic "대안별 비용 그래프":
+        - button "현행 상담 지원 비용 근거":
+          - text: 현행 상담 지원
+          - generic: 현행 운영 기준안
+          - text: 12,320,000 KRW
+          - generic: 확인된 부분 · 전체 비용 미확인
+          - strong: 직접 비용 비교 불가
+          - generic: · 비용 범위·성과·요구 조건의 비교 근거가 부족합니다.
+        - button "API 구성 개선 비용 근거":
+          - generic: API 구성 개선
+          - text: 비용 미확인
+          - generic: 금액 근거 필요
+          - strong: 직접 비용 비교 불가
+          - generic: · 비용 범위·성과·요구 조건의 비교 근거가 부족합니다.
+        - button "GPU 운영 검토 비용 근거":
+          - generic: GPU 운영 검토
+          - text: 비용 미확인
+          - generic: 금액 근거 필요
+          - strong: 직접 비용 비교 불가
+          - generic: · 비용 범위·성과·요구 조건의 비교 근거가 부족합니다.
+        - paragraph: 0에서 시작하는 동일 금액 축 · KRW
+  - region "선택 전에 확인할 품질·제약 조건":
+    - heading "선택 전에 확인할 품질·제약 조건" [level=2]
+    - figure "품질·SLO를 함께 통과한 비율입니다. 측정한 범위를 표시하며 전체 모집단의 성과나 제약 충족을 확정하지 않습니다. 공동 품질 통과율 표시 방식":
+      - generic: 품질·SLO를 함께 통과한 비율입니다. 측정한 범위를 표시하며 전체 모집단의 성과나 제약 충족을 확정하지 않습니다.
+      - group "공동 품질 통과율 표시 방식":
+        - button "그래프로 보기" [pressed]
+        - button "표로 보기"
+      - generic "대안별 공동 품질 통과율 그래프":
+        - button "현행 상담 지원 품질 근거":
+          - generic: 현행 상담 지원
+          - strong: 93%
+          - generic: 평가 99,000건 중 92,070건 통과
+          - generic: 누락 1,000건 · 합성 시연 · 표본
+        - button "API 구성 개선 품질 근거":
+          - generic: API 구성 개선
+          - generic: 품질 수치 미확인
+        - button "GPU 운영 검토 품질 근거":
+          - generic: GPU 운영 검토
+          - generic: 품질 수치 미확인
+        - paragraph: 0~100% 동일 축 · 미확인 값은 0%로 그리지 않습니다.
+    - list:
+      - strong: 현행 상담 지원
+      - generic: 고정 제약 조건 없음
+      - button "품질·조건 근거"
+      - strong: API 구성 개선
+      - generic: 고정 제약 조건 없음
+      - button "품질·조건 근거"
+      - strong: GPU 운영 검토
+      - generic: 고정 제약 조건 없음
+      - button "품질·조건 근거"
+  - region "아직 확인되지 않은 정보":
+    - heading "아직 확인되지 않은 정보" [level=2]
+    - paragraph: 평가에 사용한 1개 원천의 공통 수집 기준 시각은 2026-10-11 10:00 (Asia/Seoul)입니다. 각 원천의 마지막 정상 수집 기록입니다. 수집 실패·지연 상태는 추가 확인이 필요합니다.
+    - paragraph: 이 화면은 2026-10-11에 고정한 평가입니다. 새로 수집한 자료를 비용에 적용하려면 새 평가가 필요합니다.
+    - paragraph: 다른 대안의 자동 계산과 비용 범위·품질 근거를 연결한 뒤 비교 범위를 넓힙니다.
+  - generic "비용 변화·선택이 바뀌는 조건"
+  - generic "공개 자료·임금·GPU·전력 설정"
+  - option "GPU 운영 검토" [selected]
+  - generic "선택 기록·검토 요청"
+  - option "보류" [selected]
+  - option "선택"
+  - option "기각"
+  - option "편집자" [selected]
+  - option "관리자"
+  - option "역할 담당 · 구성원 미배정" [selected]
+  - option "구성원"
+  - option "새 검토 요청" [selected]

@@ -32,6 +32,7 @@ export const sameOriginJsonFetcher: JsonFetcher = async (path) => {
 }
 
 export interface HttpReferenceDataOptions {
+  readonly assertCurrentRights?: (releaseId: string) => Promise<void>
   readonly fetchJson: JsonFetcher
   readonly hasher: Hasher
   /** 조회 장애 때 같은 ID만 대체하는 번들 저장소다. 다른 ID를 묵시적으로 사용하지 않는다. */
@@ -97,6 +98,7 @@ export class HttpReferenceData implements ReferenceDataRepository, ModelCatalogR
   }
 
   async getRelease(releaseId: string): Promise<ReferenceRelease> {
+    await this.options.assertCurrentRights?.(releaseId)
     try {
       return (await this.entry(releaseId)).release
     } catch (error) {
@@ -106,6 +108,7 @@ export class HttpReferenceData implements ReferenceDataRepository, ModelCatalogR
   }
 
   async getCatalog(releaseId: string): Promise<ModelCatalog> {
+    await this.options.assertCurrentRights?.(releaseId)
     try {
       return await (await this.entry(releaseId)).catalog()
     } catch (error) {

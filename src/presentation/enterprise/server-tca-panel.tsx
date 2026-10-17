@@ -13,6 +13,7 @@ import type { ExportedFile } from '@/application/ports/result-exporter'
 import { ScreenAction, ScreenPanel, ScreenNotice } from './screen-primitives'
 import styles from './screens.module.css'
 import { ScreenDialog } from './screen-dialog'
+import { usePresentationNavigation } from './presentation-navigation-context'
 export interface ServerTcaActions {
   readonly preview: (scenario: ScenarioInput7) => Promise<void>
   readonly invalidatePreview: () => void
@@ -20,11 +21,15 @@ export interface ServerTcaActions {
   readonly read: (runId: string) => Promise<void>
   readonly exportCsv: (projection: 'full' | 'restricted') => Promise<void>
 }
+export type ServerTcaFileReference = Pick<TcaEvaluationView, 'runId' | 'fingerprint'> & {
+  readonly projection: 'full' | 'restricted'
+}
 export function ServerTcaPanel({
   initial,
   outcomeContext,
   view,
   file,
+  fileReference,
   busy,
   actions,
   preview,
@@ -44,10 +49,12 @@ export function ServerTcaPanel({
   >
   readonly view: TcaEvaluationView | null
   readonly file: ExportedFile | null
+  readonly fileReference?: ServerTcaFileReference | null
   readonly busy: boolean
   readonly preview: ResultDocument3 | null
   readonly actions: ServerTcaActions
 }) {
+  const presentation = usePresentationNavigation()
   const [label, setLabel] = useState(initial.workloadSetId),
     [confirm, setConfirm] = useState(false),
     [runId, setRunId] = useState(''),
@@ -87,9 +94,19 @@ export function ServerTcaPanel({
     },
     current = preview?.scenario.workloadSetId === label
   const cost = formatTcaCost
+  const currentFile =
+    file &&
+    view &&
+    !busy &&
+    !exportBlockedReason &&
+    (fileReference
+      ? fileReference.runId === view.runId &&
+        fileReference.fingerprint === view.fingerprint &&
+        (fileReference.projection === 'restricted' || view.access === 'available')
+      : fixedResult === undefined && view.access === 'available')
   return (
     <ScreenPanel title="서버 고정 TC 검토">
-      <ScreenNotice title="합성 입력 · 실제 로컬 HTTP·DB 저장">
+      <ScreenNotice title="서버 저장과 확인 범위">
         고정 원장과 근거 개정을 서버에서 확인합니다. 고객 청구·실제 절감액으로 해석하지 않습니다.
       </ScreenNotice>
       <label className={styles.form}>
@@ -142,13 +159,13 @@ export function ServerTcaPanel({
             actions.invalidatePreview()
           }}
         />{' '}
-        같은 합성 코호트의 결과 정의·기간 완료 확인
+        같은 코호트의 결과 정의·기간 완료 확인
       </label>
       {outcomeContext && (
         <p>
           결과 정의 {outcomeContext.definitionRevisionId} · {outcomeContext.period.start} ~{' '}
           {outcomeContext.period.end} · {outcomeContext.populationId} · {outcomeContext.unit} · 공동
-          품질·SLO 합성 가정
+          품질·SLO 가정
         </p>
       )}
       <div className={styles.actions}>
@@ -176,7 +193,12 @@ export function ServerTcaPanel({
             저장 전 미리보기 · 지문 {preview.fingerprint} · {cost(preview.result.total)} · DB 고정
             전
           </p>
-          <TcaResultDetail document={preview} preview ledger={ledger} />
+          <TcaResultDetail
+            document={preview}
+            preview
+            ledger={ledger}
+            discloseInputOrigin={!presentation}
+          />
         </section>
       )}
       <ScreenDialog
@@ -197,6 +219,24 @@ export function ServerTcaPanel({
           고정 저장 확인
         </ScreenAction>
       </ScreenDialog>
+      {view && !busy && (
+        <>
+          <p>
+            서버 실행 {view.runId} · Input7 / Result3 · 고정 지문{' '}
+            <span className={styles.hash} data-testid="tca-fingerprint">
+              {view.fingerprint}
+            </span>
+          </p>
+          {view.access === 'available' && view.document && (
+            <p>
+              엔진 아티팩트{' '}
+              <span className={styles.hash} data-testid="engine-artifact-hash">
+                {view.document.inputManifest?.engineArtifactHash ?? '과거 고정 결과 · 기록 없음'}
+              </span>
+            </p>
+          )}
+        </>
+      )}
       {fixedResult === undefined ? (
         <>
           <label className={styles.form}>
@@ -205,16 +245,15 @@ export function ServerTcaPanel({
           </label>
           <ScreenAction
             unavailable={busy || !runId}
+            unavailableReason={
+              busy ? '요청을 처리하고 있습니다.' : '고정 계산 ID를 먼저 확인하세요.'
+            }
             onClick={() => void actions.read(runId).catch(() => {})}
           >
             서버 TC 실행 조회
           </ScreenAction>
           {view && (
             <section aria-label="서버 고정 TC 결과">
-              <p>
-                서버 실행 {view.runId} · Input7 / Result3 · 고정 지문{' '}
-                <span data-testid="tca-fingerprint">{view.fingerprint}</span>
-              </p>
               {view.access === 'restricted' || view.document === null ? (
                 <ScreenNotice warning title="현재 접근 제한">
                   금액·원문·근거는 반환되지 않았습니다. {view.restrictionCodes.join(', ')}
@@ -222,17 +261,14 @@ export function ServerTcaPanel({
               ) : (
                 <>
                   <p>
-                    엔진 아티팩트{' '}
-                    <span data-testid="engine-artifact-hash">
-                      {view.document.inputManifest?.engineArtifactHash ??
-                        '과거 고정 결과 · 기록 없음'}
-                    </span>
-                  </p>
-                  <p>
                     검토 {view.document.scenario.workloadSetId} · 총비용{' '}
                     {cost(view.document.result.total)}
                   </p>
-                  <TcaResultDetail document={view.document} ledger={fixedLedger} />
+                  <TcaResultDetail
+                    document={view.document}
+                    ledger={fixedLedger}
+                    discloseInputOrigin={!presentation}
+                  />
                   {view.sourceWarnings.map((w) => (
                     <ScreenNotice key={w.sourceRevisionId} warning title={`원천 상태 ${w.state}`}>
                       고정 근거 {w.sourceRevisionId}. 과거 결과의 현재 read 권한을 확인했습니다.
@@ -241,13 +277,6 @@ export function ServerTcaPanel({
                 </>
               )}
               <div className={styles.actions}>
-                <ScreenAction
-                  unavailableReason="입력·이전 단계와 현재 처리 상태를 확인해 주세요."
-                  unavailable={busy || !!exportBlockedReason || view.access !== 'available'}
-                  onClick={() => void actions.exportCsv('full').catch(() => {})}
-                >
-                  서버 전체 CSV 받기
-                </ScreenAction>
                 <ScreenAction
                   unavailableReason="입력·이전 단계와 현재 처리 상태를 확인해 주세요."
                   unavailable={busy || !!exportBlockedReason}
@@ -265,22 +294,33 @@ export function ServerTcaPanel({
               </div>
             </section>
           )}
-          {exportBlockedReason && <p role="status">{exportBlockedReason}</p>}
-          {file && (
-            <section aria-label="서버 CSV 확인">
-              <p>{file.fileName} · 서버가 현재 read·보고 이용 권리를 다시 확인한 파일</p>
-              <textarea
-                aria-label="서버 CSV 본문"
-                readOnly
-                value={file.content}
-                rows={8}
-                className={styles.form}
-              />
-            </section>
-          )}
         </>
       ) : (
         fixedResult
+      )}
+      <div className={styles.actions}>
+        <ScreenAction
+          unavailable={busy || !!exportBlockedReason || view?.access !== 'available'}
+          unavailableReason={
+            exportBlockedReason ?? '현재 권한으로 고정 계산을 확인한 뒤 파일을 받을 수 있습니다.'
+          }
+          onClick={() => void actions.exportCsv('full').catch(() => {})}
+        >
+          서버 전체 CSV 받기
+        </ScreenAction>
+      </div>
+      {exportBlockedReason && <p role="status">{exportBlockedReason}</p>}
+      {currentFile && (
+        <section aria-label="서버 CSV 확인">
+          <p>{file.fileName} · 서버가 현재 read·보고 이용 권리를 다시 확인한 파일</p>
+          <textarea
+            aria-label="서버 CSV 본문"
+            readOnly
+            value={file.content}
+            rows={8}
+            className={styles.form}
+          />
+        </section>
       )}
     </ScreenPanel>
   )

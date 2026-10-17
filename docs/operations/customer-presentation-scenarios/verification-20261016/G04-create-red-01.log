@@ -1,0 +1,166 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |dom| test/unit/presentation/enterprise/presentation-reentry.test.tsx (4 tests | 1 failed) 1177ms
+   × 관측 원가가 없는 비교는 계획 금액을 복사하지 않고 빈 금액에서 새 원가를 저장합니다 1028ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/presentation-reentry.test.tsx > 관측 원가가 없는 비교는 계획 금액을 복사하지 않고 빈 금액에서 새 원가를 저장합니다
+TestingLibraryElementError: Unable to find a label with the text of: 월간 API 비용 가정
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-label="실적 입력·정정"
+      class="_panel_ab6d17 "
+    >
+      <h2>
+        실적 입력·정정
+      </h2>
+      <div
+        class="_notice_ab6d17"
+      >
+        <svg
+          aria-hidden="true"
+          fill="none"
+          height="24"
+          stroke="currentColor"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="1.5"
+          viewBox="0 0 24 24"
+          width="24"
+        >
+          <circle
+            cx="12"
+            cy="12"
+            r="10"
+          />
+          <path
+            d="M12 11v6m0-10v1"
+          />
+        </svg>
+        <div>
+          <strong>
+            과거 관측 보존
+          </strong>
+          <div
+            class="_noticeBody_ab6d17"
+          >
+            원가와 실적을 새 개정으로 저장한 뒤 새 비교를 고정합니다. 원래 관측과 비교 결과는 유지됩니다.
+          </div>
+        </div>
+      </div>
+      <button
+        class="_button_ab6d17"
+        type="button"
+      >
+        현재 비교 다시 조회
+      </button>
+    </section>
+    <p>
+      관측 원가가 없어 비용 비교는 미확인입니다.
+    </p>
+    <p>
+      관측 결과가 없어 완료 기준 비교는 미확인입니다.
+    </p>
+    <button
+      class="_button_ab6d17"
+      type="button"
+    >
+      현재 원가·실적으로 새 비교 고정
+    </button>
+    <p>
+      과거 고정 비교
+    </p>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-label="실적 입력·정정"
+      class="_panel_ab6d17 "
+    >
+      <h2>
+        실적 입력·정정
+      </h2>
+      <div
+        class="_notice_ab6d17"
+      >
+        <svg
+          aria-hidden="true"
+          fill="none"
+          height="24"
+          stroke="currentColor"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="1.5"
+          viewBox="0 0 24 24"
+          width="24"
+        >
+          <circle
+            cx="12"
+            cy="12"
+            r="10"
+          />
+          <path
+            d="M12 11v6m0-10v1"
+          />
+        </svg>
+        <div>
+          <strong>
+            과거 관측 보존
+          </strong>
+          <div
+            class="_noticeBody_ab6d17"
+          >
+            원가와 실적을 새 개정으로 저장한 뒤 새 비교를 고정합니다. 원래 관측과 비교 결과는 유지됩니다.
+          </div>
+        </div>
+      </div>
+      <button
+        class="_button_ab6d17"
+        type="button"
+      >
+        현재 비교 다시 조회
+      </button>
+    </section>
+    <p>
+      관측 원가가 없어 비용 비교는 미확인입니다.
+    </p>
+    <p>
+      관측 결과가 없어 완료 기준 비교는 미확인입니다.
+    </p>
+    <button
+      class="_button_ab6d17"
+      type="button"
+    >
+      현재 원가·실적으로 새 비교 고정
+    </button>
+    <p>
+      과거 고정 비교
+    </p>
+  </div>
+</body>
+ ❯ waitForWrapper node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ test/unit/presentation/enterprise/presentation-reentry.test.tsx:70:31
+     68|   } as never)
+     69|   render(<PresentationFollowupEditor scope={scope} initial={missing} /…
+     70|   const amount = await screen.findByLabelText('월간 API 비용 가정')
+       |                               ^
+     71|   expect(amount).toHaveValue('')
+     72|   expect(save).not.toHaveBeenCalled()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  08:02:49
+   Duration  3.05s (tests 40%, environment 34%, transform 12%, setup 10%, import 4%)
+

@@ -1,0 +1,27 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |dom| test/unit/presentation/enterprise/presentation-server-references.test.tsx (4 tests | 1 failed) 26ms
+   × 기존 업무 화면의 dataMode query와 단일 저장 참조는 호환한다 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/presentation-server-references.test.tsx > 기존 업무 화면의 dataMode query와 단일 저장 참조는 호환한다
+Error: 현재 사례의 저장 문맥이 없습니다.
+ ❯ rememberServerRef src/app/enterprise/server/server-workspace-session.ts:27:19
+     25| export function rememberServerRef(name: string, id: string) {
+     26|   const key = referenceKey(name)
+     27|   if (!key) throw new Error('현재 사례의 저장 문맥이 없습니다.')
+       |                   ^
+     28|   sessionStorage.setItem(key, id)
+     29|   const url = new URL(window.location.href)
+ ❯ test/unit/presentation/enterprise/presentation-server-references.test.tsx:23:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  16:06:14
+   Duration  1.94s (environment 67%, setup 25%, transform 5%, tests 1%, import 1%, worker 1%)
+

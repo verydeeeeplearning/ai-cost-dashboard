@@ -1,0 +1,98 @@
+{
+  "entry": "http://localhost:3201/enterprise/synthetic-server/screens/portfolio",
+  "pages": [
+    "http://localhost:3201/enterprise/synthetic-server/screens/overview",
+    "http://localhost:3201/enterprise/synthetic-server/screens/contracts",
+    "http://localhost:3201/enterprise/synthetic-server/screens/reviews",
+    "http://localhost:3201/enterprise/00000000-0000-4000-8000-000000000201/decision-home?dataMode=demo",
+    "http://localhost:3201/enterprise/demo/analysis?tab=models"
+  ],
+  "viewports": [
+    320,
+    390,
+    768,
+    1440,
+    1920
+  ],
+  "scenarios": [
+    {
+      "name": "S-menu-current-and-destination",
+      "steps": [
+        {
+          "expect_text": "투자 조합"
+        },
+        {
+          "click": "summary:has-text(\"화면 이동\")"
+        },
+        {
+          "click": "a[aria-current=\"page\"]:has-text(\"투자 조합\")"
+        },
+        {
+          "expect_text": "투자 조합"
+        }
+      ]
+    },
+    {
+      "name": "S-menu-contract-navigation",
+      "steps": [
+        {
+          "click": "summary:has-text(\"화면 이동\")"
+        },
+        {
+          "click": "a:has-text(\"계약 조건\")"
+        },
+        {
+          "expect_text": "계약 조건"
+        }
+      ]
+    },
+    {
+      "name": "S-portfolio-name-selection-entry",
+      "steps": [
+        {
+          "expect_text": "안건 선택"
+        },
+        {
+          "expect_text": "고정 평가 선택"
+        }
+      ]
+    },
+    {
+      "name": "modern-case-judgment",
+      "start": "http://localhost:3201/enterprise/00000000-0000-4000-8000-000000000201/decision-home?dataMode=demo",
+      "steps": [
+        {
+          "click": "a:has-text(\"실시간 고객 지원 안건 열기\")"
+        },
+        {
+          "expect_text": "현재 확인된 범위"
+        },
+        {
+          "expect_text": "판단을 막는 조건"
+        },
+        {
+          "expect_text": "다음 확인"
+        }
+      ]
+    },
+    {
+      "name": "public-analysis-retained",
+      "start": "http://localhost:3201/enterprise/demo/analysis?tab=models",
+      "steps": [
+        {
+          "expect_text": "분석 센터"
+        },
+        {
+          "expect_text": "모델 성능 비교"
+        },
+        {
+          "click": "a:has-text(\"GPU 추론\")"
+        },
+        {
+          "expect_text": "하드웨어 비교"
+        }
+      ]
+    }
+  ],
+  "coverage_note": "이는 DA 기계 검사용 사전 고정 범위입니다. J01~J10, 권리·cursor·초안·모든 크기/테마·200%·키보드·터치의 전체 수용은 계획의 별도 검증으로 수행합니다. 동적 ID는 실제 D01 링크로 진입합니다."
+}

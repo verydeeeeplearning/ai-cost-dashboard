@@ -3,6 +3,7 @@ import type {
   DecisionAnalysisFixedInput,
   DecisionAnalysisKind,
   DecisionAnalysisParameters,
+  DecisionAxisPolicyPin,
 } from '@/domain/enterprise/analysis-job'
 import type { RequestContext } from '@/application/platform/request-context'
 import type { EnterpriseReadPorts } from './enterprise-unit-of-work'
@@ -11,7 +12,7 @@ import type {
   DecisionAnalysisOutput,
 } from '../dtos/decision-analysis-jobs'
 
-export interface EnqueueDecisionAnalysisJobInput {
+export interface LegacyEnqueueDecisionAnalysisJobInput {
   readonly scope: EnterpriseScope
   readonly commandId: string
   readonly caseId: string
@@ -19,9 +20,22 @@ export interface EnqueueDecisionAnalysisJobInput {
   readonly evaluationRunId: string
   readonly evaluationFingerprint: string
   readonly comparisonEvaluationRunId?: string
-  readonly analysisKind: DecisionAnalysisKind
+  readonly analysisKind: Exclude<DecisionAnalysisKind, 'supply_chain_comparison'>
   readonly parameters: DecisionAnalysisParameters
+  readonly axisPolicyPin?: DecisionAxisPolicyPin
 }
+export interface EnqueueSupplyChainAnalysisInput {
+  readonly scope: EnterpriseScope
+  readonly commandId: string
+  readonly contractVersion: 'token-supply-chain/1'
+  readonly caseId: string
+  readonly expectedCaseRevisionId: string
+  readonly expectedCostBasis: 'cash' | 'period_cost'
+  readonly analysisKind: 'supply_chain_comparison'
+  readonly scenarioIds?: readonly string[]
+}
+export type EnqueueDecisionAnalysisJobInput =
+  LegacyEnqueueDecisionAnalysisJobInput | EnqueueSupplyChainAnalysisInput
 export interface DecisionAnalysisInputResolver {
   prepare(
     context: RequestContext,

@@ -1,0 +1,345 @@
+{
+  "case": "CS-C06",
+  "status": 200,
+  "preview": {
+    "format": "ai-cost-dashboard/result",
+    "version": 3,
+    "engineVersion": "tca-1.0.0",
+    "engineArtifactHash": "0b237b632bc8876c29f00a04b24ca050aa880f721f4a5c3c54af7191614a7721",
+    "policyVersion": "tca-recognition/1",
+    "scenario": {
+      "schemaVersion": 7,
+      "releaseId": "2026-06-workbook",
+      "pricingCondition": "reserved_1_year",
+      "periods": [],
+      "selection": {},
+      "baselineSelection": {},
+      "workloadSetId": "enterprise",
+      "workloads": [],
+      "tca": {
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "dataMode": "demo",
+        "boundaryRevisionId": "68a70c55-ed1a-4bed-87fd-c3b935d9963c",
+        "boundaryHash": "e9b314414b334b43bfcc508e239d41a4a0b42afa5c6b682f09ed27b51aa78bd0",
+        "ledgerRevisionId": "f1787b7e-09e9-478f-a216-bc994c793232",
+        "ledgerHash": "b02a08b01c824079b4e23926dad94ff0df802b170d68bce1989a65ec46469da7",
+        "policyVersion": "tca-recognition/1",
+        "outcomeDefinitionRevisionId": null,
+        "outcome": {
+          "status": "unknown",
+          "reasonCode": "OUTCOME_NOT_MEASURED"
+        }
+      }
+    },
+    "inputManifest": {
+      "engineArtifactHash": "0b237b632bc8876c29f00a04b24ca050aa880f721f4a5c3c54af7191614a7721",
+      "scenarioHash": "dcf61c387d1f853c62da90538c667643b9acb579bfa57a9910cb24c739cf503e",
+      "boundaryRevisionId": "68a70c55-ed1a-4bed-87fd-c3b935d9963c",
+      "boundaryHash": "e9b314414b334b43bfcc508e239d41a4a0b42afa5c6b682f09ed27b51aa78bd0",
+      "ledgerRevisionId": "f1787b7e-09e9-478f-a216-bc994c793232",
+      "ledgerHash": "b02a08b01c824079b4e23926dad94ff0df802b170d68bce1989a65ec46469da7",
+      "costLineRevisions": [
+        {
+          "id": "2b2f308b-5ad4-4a06-8614-44027040d656",
+          "hash": "60db42f52fe0df382a8987587c0abbce119d02721120b8f9be0e9595fd6396a2"
+        },
+        {
+          "id": "6fb75b29-9fc8-4b3c-ae32-7beb54b51cea",
+          "hash": "d16d1c75f16907159fdc24003b5b9050e6cf2f5ef5fe6f1d5d2906a7b559fba5"
+        },
+        {
+          "id": "68176269-c795-4cd4-a13e-918e4ad78fbb",
+          "hash": "926ba80d2ce6f0bb5a3998a4d544901c6ebdb26d5df11b422697067ad2aa1194"
+        },
+        {
+          "id": "9de62785-6724-45c0-aae2-2646b2312dd6",
+          "hash": "9b59e39fe9ed2c10ea05a4ac1fe4b46a1ab5b59ea54ac866efe67e733695697e"
+        }
+      ],
+      "evidenceBindings": [
+        {
+          "lineRevisionId": "2b2f308b-5ad4-4a06-8614-44027040d656",
+          "ref": {
+            "scope": "organization",
+            "organizationId": "00000000-0000-4000-8000-000000000201",
+            "dataMode": "demo",
+            "dataType": "user_assumption",
+            "revisionId": "72a8682c-a21a-4672-9158-0552a96053bb",
+            "applicabilityRevisionId": "e352ce0d-ad9a-40a5-a138-737dacfefefc"
+          },
+          "source": {
+            "id": "06888f45-8920-46b3-8fba-ac5fb9bf4205",
+            "hash": "1122a5be2db8100a464e8565c102eef82affeaff75c7d4ebd17f2d780810bd7c",
+            "schemaVersion": "enterprise-presentation/2026-10-v1"
+          },
+          "capture": {
+            "id": "3fb80a82-1d24-445a-a167-4d36c28e1a30",
+            "hash": "9f7ab3154c361efd4d909bb3fdeacadc13409381bad85b4973a4a15b788db15b",
+            "mode": "stored",
+            "rawBytesHash": "fd540e582065d176541dc55fd70c7abb67f67a975baf2eb6db028c1f7db9806e",
+            "capturedAt": "2026-10-16T04:51:33.486Z"
+          },
+          "evidence": {
+            "id": "72a8682c-a21a-4672-9158-0552a96053bb",
+            "hash": "18087035e083b6ae507ace4db53d03b2e5a6d6f732a888deb852609fe37252af",
+            "referenceRevisionId": null
+          },
+          "captureRights": {
+            "id": "33443581-f23c-4104-b16b-a70f9c1be77e",
+            "hash": "e24edf13a0d6eebb6347a6e77d649eb38cbeb0f34ee02cfbadccbc2bb54a6884"
+          },
+          "processingRights": {
+            "id": "33443581-f23c-4104-b16b-a70f9c1be77e",
+            "hash": "e24edf13a0d6eebb6347a6e77d649eb38cbeb0f34ee02cfbadccbc2bb54a6884"
+          },
+          "applicability": {
+            "id": "e352ce0d-ad9a-40a5-a138-737dacfefefc",
+            "hash": "e68f0f09ea4a23c35606d947c1b0e57562253b3c38fe8663e284d5301c6d6644"
+          }
+        },
+        {
+          "lineRevisionId": "6fb75b29-9fc8-4b3c-ae32-7beb54b51cea",
+          "ref": {
+            "scope": "organization",
+            "organizationId": "00000000-0000-4000-8000-000000000201",
+            "dataMode": "demo",
+            "dataType": "user_assumption",
+            "revisionId": "72a8682c-a21a-4672-9158-0552a96053bb",
+            "applicabilityRevisionId": "e352ce0d-ad9a-40a5-a138-737dacfefefc"
+          },
+          "source": {
+            "id": "06888f45-8920-46b3-8fba-ac5fb9bf4205",
+            "hash": "1122a5be2db8100a464e8565c102eef82affeaff75c7d4ebd17f2d780810bd7c",
+            "schemaVersion": "enterprise-presentation/2026-10-v1"
+          },
+          "capture": {
+            "id": "3fb80a82-1d24-445a-a167-4d36c28e1a30",
+            "hash": "9f7ab3154c361efd4d909bb3fdeacadc13409381bad85b4973a4a15b788db15b",
+            "mode": "stored",
+            "rawBytesHash": "fd540e582065d176541dc55fd70c7abb67f67a975baf2eb6db028c1f7db9806e",
+            "capturedAt": "2026-10-16T04:51:33.486Z"
+          },
+          "evidence": {
+            "id": "72a8682c-a21a-4672-9158-0552a96053bb",
+            "hash": "18087035e083b6ae507ace4db53d03b2e5a6d6f732a888deb852609fe37252af",
+            "referenceRevisionId": null
+          },
+          "captureRights": {
+            "id": "33443581-f23c-4104-b16b-a70f9c1be77e",
+            "hash": "e24edf13a0d6eebb6347a6e77d649eb38cbeb0f34ee02cfbadccbc2bb54a6884"
+          },
+          "processingRights": {
+            "id": "33443581-f23c-4104-b16b-a70f9c1be77e",
+            "hash": "e24edf13a0d6eebb6347a6e77d649eb38cbeb0f34ee02cfbadccbc2bb54a6884"
+          },
+          "applicability": {
+            "id": "e352ce0d-ad9a-40a5-a138-737dacfefefc",
+            "hash": "e68f0f09ea4a23c35606d947c1b0e57562253b3c38fe8663e284d5301c6d6644"
+          }
+        },
+        {
+          "lineRevisionId": "68176269-c795-4cd4-a13e-918e4ad78fbb",
+          "ref": {
+            "scope": "organization",
+            "organizationId": "00000000-0000-4000-8000-000000000201",
+            "dataMode": "demo",
+            "dataType": "user_assumption",
+            "revisionId": "72a8682c-a21a-4672-9158-0552a96053bb",
+            "applicabilityRevisionId": "e352ce0d-ad9a-40a5-a138-737dacfefefc"
+          },
+          "source": {
+            "id": "06888f45-8920-46b3-8fba-ac5fb9bf4205",
+            "hash": "1122a5be2db8100a464e8565c102eef82affeaff75c7d4ebd17f2d780810bd7c",
+            "schemaVersion": "enterprise-presentation/2026-10-v1"
+          },
+          "capture": {
+            "id": "3fb80a82-1d24-445a-a167-4d36c28e1a30",
+            "hash": "9f7ab3154c361efd4d909bb3fdeacadc13409381bad85b4973a4a15b788db15b",
+            "mode": "stored",
+            "rawBytesHash": "fd540e582065d176541dc55fd70c7abb67f67a975baf2eb6db028c1f7db9806e",
+            "capturedAt": "2026-10-16T04:51:33.486Z"
+          },
+          "evidence": {
+            "id": "72a8682c-a21a-4672-9158-0552a96053bb",
+            "hash": "18087035e083b6ae507ace4db53d03b2e5a6d6f732a888deb852609fe37252af",
+            "referenceRevisionId": null
+          },
+          "captureRights": {
+            "id": "33443581-f23c-4104-b16b-a70f9c1be77e",
+            "hash": "e24edf13a0d6eebb6347a6e77d649eb38cbeb0f34ee02cfbadccbc2bb54a6884"
+          },
+          "processingRights": {
+            "id": "33443581-f23c-4104-b16b-a70f9c1be77e",
+            "hash": "e24edf13a0d6eebb6347a6e77d649eb38cbeb0f34ee02cfbadccbc2bb54a6884"
+          },
+          "applicability": {
+            "id": "e352ce0d-ad9a-40a5-a138-737dacfefefc",
+            "hash": "e68f0f09ea4a23c35606d947c1b0e57562253b3c38fe8663e284d5301c6d6644"
+          }
+        },
+        {
+          "lineRevisionId": "9de62785-6724-45c0-aae2-2646b2312dd6",
+          "ref": {
+            "scope": "organization",
+            "organizationId": "00000000-0000-4000-8000-000000000201",
+            "dataMode": "demo",
+            "dataType": "user_assumption",
+            "revisionId": "72a8682c-a21a-4672-9158-0552a96053bb",
+            "applicabilityRevisionId": "e352ce0d-ad9a-40a5-a138-737dacfefefc"
+          },
+          "source": {
+            "id": "06888f45-8920-46b3-8fba-ac5fb9bf4205",
+            "hash": "1122a5be2db8100a464e8565c102eef82affeaff75c7d4ebd17f2d780810bd7c",
+            "schemaVersion": "enterprise-presentation/2026-10-v1"
+          },
+          "capture": {
+            "id": "3fb80a82-1d24-445a-a167-4d36c28e1a30",
+            "hash": "9f7ab3154c361efd4d909bb3fdeacadc13409381bad85b4973a4a15b788db15b",
+            "mode": "stored",
+            "rawBytesHash": "fd540e582065d176541dc55fd70c7abb67f67a975baf2eb6db028c1f7db9806e",
+            "capturedAt": "2026-10-16T04:51:33.486Z"
+          },
+          "evidence": {
+            "id": "72a8682c-a21a-4672-9158-0552a96053bb",
+            "hash": "18087035e083b6ae507ace4db53d03b2e5a6d6f732a888deb852609fe37252af",
+            "referenceRevisionId": null
+          },
+          "captureRights": {
+            "id": "33443581-f23c-4104-b16b-a70f9c1be77e",
+            "hash": "e24edf13a0d6eebb6347a6e77d649eb38cbeb0f34ee02cfbadccbc2bb54a6884"
+          },
+          "processingRights": {
+            "id": "33443581-f23c-4104-b16b-a70f9c1be77e",
+            "hash": "e24edf13a0d6eebb6347a6e77d649eb38cbeb0f34ee02cfbadccbc2bb54a6884"
+          },
+          "applicability": {
+            "id": "e352ce0d-ad9a-40a5-a138-737dacfefefc",
+            "hash": "e68f0f09ea4a23c35606d947c1b0e57562253b3c38fe8663e284d5301c6d6644"
+          }
+        }
+      ],
+      "outcomeDefinition": null,
+      "policyVersion": "tca-recognition/1"
+    },
+    "inputHash": "658e441f2f964cf98bfc535b3de102262695ba1a644e926903edf9e564c8427a",
+    "resultHash": "b6dc880f41c491b8ec1b8b5a1cc7328ba6cac1dee2839cffdb1f73fcfca91dd1",
+    "fingerprint": "e7ede215d5b2a1e816720de0dea719cc82453e87254895634664f19e116d1db0",
+    "result": {
+      "total": {
+        "status": "unknown",
+        "reasonCode": "AMOUNT_UNCONFIRMED",
+        "missingFields": [
+          "amount"
+        ],
+        "knownPartial": {
+          "amount": "580000",
+          "currency": "KRW"
+        }
+      },
+      "recognitionBasis": "period_cost",
+      "rows": [
+        {
+          "lineRevisionId": "2b2f308b-5ad4-4a06-8614-44027040d656",
+          "sourceLineKey": "CS-C06:api",
+          "economicEventId": "55d0d5ad-3d6c-44ef-b100-53353992bccc",
+          "cost": {
+            "status": "calculated",
+            "value": {
+              "amount": "300000",
+              "currency": "KRW"
+            }
+          },
+          "includedInTotal": true
+        },
+        {
+          "lineRevisionId": "6fb75b29-9fc8-4b3c-ae32-7beb54b51cea",
+          "sourceLineKey": "CS-C06:operations",
+          "economicEventId": "59229e3d-4095-4198-83c9-58d2c77822d5",
+          "cost": {
+            "status": "calculated",
+            "value": {
+              "amount": "200000",
+              "currency": "KRW"
+            }
+          },
+          "includedInTotal": true
+        },
+        {
+          "lineRevisionId": "68176269-c795-4cd4-a13e-918e4ad78fbb",
+          "sourceLineKey": "CS-C06:security",
+          "economicEventId": "79468107-54ee-42dc-8365-21fe8c0c1b54",
+          "cost": {
+            "status": "unknown",
+            "reasonCode": "AMOUNT_UNCONFIRMED",
+            "missingFields": [
+              "amount"
+            ]
+          },
+          "includedInTotal": true
+        },
+        {
+          "lineRevisionId": "9de62785-6724-45c0-aae2-2646b2312dd6",
+          "sourceLineKey": "CS-C06:training",
+          "economicEventId": "5b256532-8110-4002-93d6-8e76a5f68a7f",
+          "cost": {
+            "status": "calculated",
+            "value": {
+              "amount": "80000",
+              "currency": "KRW"
+            }
+          },
+          "includedInTotal": true
+        }
+      ],
+      "completeness": {
+        "status": "partial",
+        "requiredCount": 0,
+        "resolvedCount": 0,
+        "missingFields": [
+          "amount"
+        ]
+      },
+      "syntheticDependency": true,
+      "evidenceLevels": [
+        "assumed"
+      ],
+      "excludedCategories": [
+        "ai_seats",
+        "compute",
+        "facility_energy",
+        "data_search",
+        "platform",
+        "model_development",
+        "maintenance_support"
+      ],
+      "unallocated": {
+        "status": "unknown",
+        "reasonCode": "AMOUNT_UNCONFIRMED",
+        "missingFields": [
+          "amount"
+        ],
+        "knownPartial": {
+          "amount": "580000",
+          "currency": "KRW"
+        }
+      },
+      "claimEligibility": {
+        "boundaryTotal": false,
+        "realizedSavings": false
+      },
+      "unitCost": {
+        "status": "unknown",
+        "reasonCode": "OUTCOME_NOT_MEASURED",
+        "missingFields": [
+          "outcome"
+        ]
+      },
+      "outcome": {
+        "status": "unknown",
+        "reasonCode": "OUTCOME_NOT_MEASURED"
+      }
+    }
+  },
+  "text": "총비용 미산정 · AMOUNT_UNCONFIRMED · 확인 부분 580,000 KRW",
+  "originDisclosure": true
+}

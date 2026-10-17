@@ -40,10 +40,14 @@ import { DrizzleSharedResourceAllocationReader } from './tca-shared-resource-all
 import { NodeSha256Hasher } from '@/infrastructure/hashing/node-sha256-hasher'
 import { DrizzleTcaDecisionFactInputReader } from './tca-decision-fact-input-reader'
 import { DrizzleTcaDecisionModelInputReader } from './tca-decision-model-input-reader'
+import { DrizzleTcaPublicElectricityInputReader } from './tca-public-electricity-input-reader'
 
 type Row = Record<string, unknown>
 const same = (a: unknown, b: unknown) => String(a).toLowerCase() === String(b).toLowerCase()
 const nullable = (a: unknown, b: unknown) => (a === null || b === null ? a === b : same(a, b))
+const fixedFactProofKey = (boundary: CostBoundaryRevision, line: CostLineRevision) =>
+  canonicalJson([toTcaRevisionPayload(boundary), toTcaRevisionPayload(line)])
+
 const time = (a: unknown) => new Date(a as string | Date).getTime()
 
 /** 현재 권한은 서버 유스케이스가 검사한다. 저장소는 고정 자료의 정합성과 트랜잭션을 검사한다. */
@@ -182,9 +186,12 @@ export class DrizzleCostLedgerStore implements CostLedgerRepository {
     boundary: CostBoundaryRevision,
     writing: boolean,
     at = value.createdAt,
+    fixedFactProof?: ReadonlySet<string>,
   ) {
-    await this.validateDecisionFactInputs(boundary, [value])
+    if (writing || !fixedFactProof?.has(fixedFactProofKey(boundary, value)))
+      await this.validateDecisionFactInputs(boundary, [value])
     await new DrizzleTcaDecisionModelInputReader(this.database).validate(boundary, [value])
+    await new DrizzleTcaPublicElectricityInputReader(this.database).validate(boundary, [value])
     await new DrizzleProviderInputReader(this.database).validateLines(
       boundary,
       [value],
@@ -691,8 +698,11 @@ export class DrizzleCostLedgerStore implements CostLedgerRepository {
     }
     const boundary = await this.getBoundaryRevision(scope, value.boundaryRevisionId)
     if (boundary === null) throw new PlatformError('INTEGRITY_VIOLATION')
+    // 이 호출 안의 정확한 고정 본문에만 검증 결과를 연결합니다. 쓰기 경로나 다음 조회에는 공유하지 않습니다.
+    const fixedFactProof = new Set(value.lines.map((line) => fixedFactProofKey(boundary, line)))
+    await this.validateDecisionFactInputs(boundary, value.lines)
     for (const line of value.lines) {
-      await this.evidenceReferences(line, boundary, false)
+      await this.evidenceReferences(line, boundary, false, line.createdAt, fixedFactProof)
       await this.supportReference(line)
     }
     try {

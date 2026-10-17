@@ -1,0 +1,27 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/application/tca/decision-fact-access.test.ts (19 tests | 1 failed) 28ms
+   ❯ 고정 입력 snapshot과 참조의 명시적 단일 조회 (1)
+     × batch 포트가 있으면 이중 재현 없이 참조를 받고 다음 호출은 다시 조회합니다 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/application/tca/decision-fact-access.test.ts > 고정 입력 snapshot과 참조의 명시적 단일 조회 > batch 포트가 있으면 이중 재현 없이 참조를 받고 다음 호출은 다시 조회합니다
+AssertionError: expected "vi.fn()" to be called 2 times, but got 0 times
+ ❯ test/unit/application/tca/decision-fact-access.test.ts:401:19
+    399|     await expect(tcaDecisionInputReferences(f.common, f.boundary, [f.l…
+    400|     await tcaDecisionInputReferences(f.common, f.boundary, [f.line])
+    401|     expect(batch).toHaveBeenCalledTimes(2)
+       |                   ^
+    402|     expect(legacy).not.toHaveBeenCalled()
+    403|     expect(references).not.toHaveBeenCalled()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 18 passed (19)
+   Start at  07:04:58
+   Duration  6.19s (transform 75%, import 25%)
+

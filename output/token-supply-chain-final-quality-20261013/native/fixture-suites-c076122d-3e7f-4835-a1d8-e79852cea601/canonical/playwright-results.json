@@ -1,0 +1,484 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\node_modules\\.pnpm\\@playwright+test@1.63.0\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--config",
+      "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\fixture-stage.config.ts"
+    ],
+    "configFile": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\fixture-stage.config.ts",
+    "rootDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/output/token-supply-chain-final-quality-20261013/native/fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601/canonical/browser",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "enterprise-ui-v6v7/canonical-approval-amount.spec.ts",
+          "enterprise-ui-v6v7/canonical-contract-tca.spec.ts",
+          "enterprise-ui-v6v7/canonical-provider-input.spec.ts",
+          "enterprise-ui-v6v7/canonical-service-bridge.spec.ts"
+        ],
+        "timeout": 300000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\\canonical\\playwright-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "enterprise-ui-v6v7\\canonical-approval-amount.spec.ts",
+      "file": "enterprise-ui-v6v7/canonical-approval-amount.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "완전 비용 합성 안건의 양의 승인 한도를 확인하고 미산정 기준·잘못된 금액은 저장하지 않습니다",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 72009,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeEnabled\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('button', { name: '서버 조합 고정 저장', exact: true })\nExpected: enabled\nReceived: disabled\nTimeout:  30000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeEnabled\" getByRole('button', { name: '서버 조합 고정 저장', exact: true }) with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: '서버 조합 고정 저장', exact: true })\u001b[22m\n\u001b[2m    63 × locator resolved to <button disabled type=\"button\" aria-describedby=\"_r_i_\" class=\"screens_button__HViWj\">서버 조합 고정 저장</button>\u001b[22m\n\u001b[2m       - unexpected value \"disabled\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeEnabled\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('button', { name: '서버 조합 고정 저장', exact: true })\nExpected: enabled\nReceived: disabled\nTimeout:  30000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeEnabled\" getByRole('button', { name: '서버 조합 고정 저장', exact: true }) with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: '서버 조합 고정 저장', exact: true })\u001b[22m\n\u001b[2m    63 × locator resolved to <button disabled type=\"button\" aria-describedby=\"_r_i_\" class=\"screens_button__HViWj\">서버 조합 고정 저장</button>\u001b[22m\n\u001b[2m       - unexpected value \"disabled\"\u001b[22m\n\n    at click (C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\canonical-approval-amount.spec.ts:31:26)\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\canonical-approval-amount.spec.ts:37:9",
+                    "location": {
+                      "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\canonical-approval-amount.spec.ts",
+                      "column": 26,
+                      "line": 31
+                    },
+                    "snippet": "  29 |   const click = async (name: string) => {\n  30 |     const button = page.getByRole('button', { name, exact: true })\n> 31 |     await expect(button).toBeEnabled()\n     |                          ^\n  32 |     await button.click()\n  33 |   }\n  34 |   await page.goto(`/enterprise/synthetic-server/screens/portfolio?portfolio=${portfolioId}`)"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\canonical-approval-amount.spec.ts",
+                        "column": 26,
+                        "line": 31
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeEnabled\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('button', { name: '서버 조합 고정 저장', exact: true })\nExpected: enabled\nReceived: disabled\nTimeout:  30000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeEnabled\" getByRole('button', { name: '서버 조합 고정 저장', exact: true }) with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: '서버 조합 고정 저장', exact: true })\u001b[22m\n\u001b[2m    63 × locator resolved to <button disabled type=\"button\" aria-describedby=\"_r_i_\" class=\"screens_button__HViWj\">서버 조합 고정 저장</button>\u001b[22m\n\u001b[2m       - unexpected value \"disabled\"\u001b[22m\n\n\n  29 |   const click = async (name: string) => {\n  30 |     const button = page.getByRole('button', { name, exact: true })\n> 31 |     await expect(button).toBeEnabled()\n     |                          ^\n  32 |     await button.click()\n  33 |   }\n  34 |   await page.goto(`/enterprise/synthetic-server/screens/portfolio?portfolio=${portfolioId}`)\n    at click (C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\canonical-approval-amount.spec.ts:31:26)\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\canonical-approval-amount.spec.ts:37:9"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-14T02:28:59.365Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\\canonical\\browser\\enterprise-ui-v6v7-canonic-d8776-하고-미산정-기준·잘못된-금액은-저장하지-않습니다-chromium\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\\canonical\\browser\\enterprise-ui-v6v7-canonic-d8776-하고-미산정-기준·잘못된-금액은-저장하지-않습니다-chromium\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\\canonical\\browser\\enterprise-ui-v6v7-canonic-d8776-하고-미산정-기준·잘못된-금액은-저장하지-않습니다-chromium\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\canonical-approval-amount.spec.ts",
+                    "column": 26,
+                    "line": 31
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "df8015a5176daa52d038-b1eb8dc01fde69c78011",
+          "file": "enterprise-ui-v6v7/canonical-approval-amount.spec.ts",
+          "line": 13,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "enterprise-ui-v6v7\\canonical-contract-tca.spec.ts",
+      "file": "enterprise-ui-v6v7/canonical-contract-tca.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "canonical S07: 실제 정책 저장·네 지표·정정·취소·재방문·모바일",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 58603,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('transition-cash')\nExpected substring: \u001b[32m\"6,100,000\"\u001b[39m\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByTestId('transition-cash') with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('transition-cash')\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('transition-cash')\nExpected substring: \u001b[32m\"6,100,000\"\u001b[39m\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByTestId('transition-cash') with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('transition-cash')\u001b[22m\n\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\canonical-contract-tca.spec.ts:143:53",
+                    "location": {
+                      "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\canonical-contract-tca.spec.ts",
+                      "column": 53,
+                      "line": 143
+                    },
+                    "snippet": "  141 |   await page.getByRole('textbox', { name: '전환 계약 고정 개정' }).fill(b.view.revision.id)\n  142 |   await page.getByRole('button', { name: '전환 영향 미리보기' }).click()\n> 143 |   await expect(page.getByTestId('transition-cash')).toContainText('6,100,000')\n      |                                                     ^\n  144 |   await expect(page.getByTestId('transition-period-cost')).toContainText('6,100,000')\n  145 |   await expect(page.getByTestId('transition-overlap')).toContainText('1416')\n  146 |   await page.screenshot({ path: resolve(out, 'contract-fixed.png'), fullPage: true })"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\canonical-contract-tca.spec.ts",
+                        "column": 53,
+                        "line": 143
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('transition-cash')\nExpected substring: \u001b[32m\"6,100,000\"\u001b[39m\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByTestId('transition-cash') with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('transition-cash')\u001b[22m\n\n\n  141 |   await page.getByRole('textbox', { name: '전환 계약 고정 개정' }).fill(b.view.revision.id)\n  142 |   await page.getByRole('button', { name: '전환 영향 미리보기' }).click()\n> 143 |   await expect(page.getByTestId('transition-cash')).toContainText('6,100,000')\n      |                                                     ^\n  144 |   await expect(page.getByTestId('transition-period-cost')).toContainText('6,100,000')\n  145 |   await expect(page.getByTestId('transition-overlap')).toContainText('1416')\n  146 |   await page.screenshot({ path: resolve(out, 'contract-fixed.png'), fullPage: true })\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\canonical-contract-tca.spec.ts:143:53"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-14T02:30:12.346Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\\canonical\\browser\\enterprise-ui-v6v7-canonic-74105-실제-정책-저장·네-지표·정정·취소·재방문·모바일-chromium\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\\canonical\\browser\\enterprise-ui-v6v7-canonic-74105-실제-정책-저장·네-지표·정정·취소·재방문·모바일-chromium\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\\canonical\\browser\\enterprise-ui-v6v7-canonic-74105-실제-정책-저장·네-지표·정정·취소·재방문·모바일-chromium\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\canonical-contract-tca.spec.ts",
+                    "column": 53,
+                    "line": 143
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "162c289be99019247c6a-1a2471891030ee8b6219",
+          "file": "enterprise-ui-v6v7/canonical-contract-tca.spec.ts",
+          "line": 127,
+          "column": 5
+        },
+        {
+          "title": "canonical TC/CSV: 고정 저장·drawer·실제 full/restricted 파일·현재 권한·뒤로·모바일",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 38288,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeEnabled\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('button', { name: '서버 TC 고정 저장' })\nExpected: enabled\nReceived: disabled\nTimeout:  30000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeEnabled\" getByRole('button', { name: '서버 TC 고정 저장' }) with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: '서버 TC 고정 저장' })\u001b[22m\n\u001b[2m    62 × locator resolved to <button disabled type=\"button\" aria-describedby=\"_r_15_\" class=\"screens_button__HViWj\">서버 TC 고정 저장</button>\u001b[22m\n\u001b[2m       - unexpected value \"disabled\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeEnabled\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('button', { name: '서버 TC 고정 저장' })\nExpected: enabled\nReceived: disabled\nTimeout:  30000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeEnabled\" getByRole('button', { name: '서버 TC 고정 저장' }) with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: '서버 TC 고정 저장' })\u001b[22m\n\u001b[2m    62 × locator resolved to <button disabled type=\"button\" aria-describedby=\"_r_15_\" class=\"screens_button__HViWj\">서버 TC 고정 저장</button>\u001b[22m\n\u001b[2m       - unexpected value \"disabled\"\u001b[22m\n\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\canonical-contract-tca.spec.ts:229:67",
+                    "location": {
+                      "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\canonical-contract-tca.spec.ts",
+                      "column": 67,
+                      "line": 229
+                    },
+                    "snippet": "  227 |   await page.getByRole('textbox', { name: 'TC 검토 이름' }).fill(`canonical-${randomUUID()}`)\n  228 |   await page.getByRole('button', { name: '서버 TC 미리보기' }).click()\n> 229 |   await expect(page.getByRole('button', { name: '서버 TC 고정 저장' })).toBeEnabled()\n      |                                                                   ^\n  230 |   await page.getByRole('button', { name: '서버 TC 고정 저장' }).click()\n  231 |   await page\n  232 |     .getByRole('dialog', { name: '서버 TC 고정 저장 확인' })"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\canonical-contract-tca.spec.ts",
+                        "column": 67,
+                        "line": 229
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeEnabled\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator:  getByRole('button', { name: '서버 TC 고정 저장' })\nExpected: enabled\nReceived: disabled\nTimeout:  30000ms\n\nCall log:\n\u001b[2m  - Expect \"toBeEnabled\" getByRole('button', { name: '서버 TC 고정 저장' }) with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: '서버 TC 고정 저장' })\u001b[22m\n\u001b[2m    62 × locator resolved to <button disabled type=\"button\" aria-describedby=\"_r_15_\" class=\"screens_button__HViWj\">서버 TC 고정 저장</button>\u001b[22m\n\u001b[2m       - unexpected value \"disabled\"\u001b[22m\n\n\n  227 |   await page.getByRole('textbox', { name: 'TC 검토 이름' }).fill(`canonical-${randomUUID()}`)\n  228 |   await page.getByRole('button', { name: '서버 TC 미리보기' }).click()\n> 229 |   await expect(page.getByRole('button', { name: '서버 TC 고정 저장' })).toBeEnabled()\n      |                                                                   ^\n  230 |   await page.getByRole('button', { name: '서버 TC 고정 저장' }).click()\n  231 |   await page\n  232 |     .getByRole('dialog', { name: '서버 TC 고정 저장 확인' })\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\canonical-contract-tca.spec.ts:229:67"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-14T02:31:12.142Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\\canonical\\browser\\enterprise-ui-v6v7-canonic-7abbf--restricted-파일·현재-권한·뒤로·모바일-chromium\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\\canonical\\browser\\enterprise-ui-v6v7-canonic-7abbf--restricted-파일·현재-권한·뒤로·모바일-chromium\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\\canonical\\browser\\enterprise-ui-v6v7-canonic-7abbf--restricted-파일·현재-권한·뒤로·모바일-chromium\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\canonical-contract-tca.spec.ts",
+                    "column": 67,
+                    "line": 229
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "162c289be99019247c6a-e2e98bec18d576b781d6",
+          "file": "enterprise-ui-v6v7/canonical-contract-tca.spec.ts",
+          "line": 215,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "enterprise-ui-v6v7\\canonical-provider-input.spec.ts",
+      "file": "enterprise-ui-v6v7/canonical-provider-input.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "공급 가격을 실제 원장·TC·상품 조건에 고정하고 독립 평가 정정 뒤 과거 금액을 보존합니다",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 600000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 14114,
+                  "error": {
+                    "message": "Error: {\"code\":\"ORIGIN_MISMATCH\",\"message\":\"다른 사이트에서 보낸 요청이라 처리하지 않았다.\",\"retryable\":false,\"requestId\":\"38edd38f-6324-4669-a466-b1dea572d7fa\"}\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m403\u001b[39m",
+                    "stack": "Error: {\"code\":\"ORIGIN_MISMATCH\",\"message\":\"다른 사이트에서 보낸 요청이라 처리하지 않았다.\",\"retryable\":false,\"requestId\":\"38edd38f-6324-4669-a466-b1dea572d7fa\"}\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m403\u001b[39m\n    at responseFor (C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\canonical-provider-input.spec.ts:54:52)\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\canonical-provider-input.spec.ts:86:21",
+                    "location": {
+                      "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\canonical-provider-input.spec.ts",
+                      "column": 52,
+                      "line": 54
+                    },
+                    "snippet": "  52 |   await action()\n  53 |   const response = await pending\n> 54 |   expect(response.status(), await response.text()).toBe(status)\n     |                                                    ^\n  55 |   return response.json()\n  56 | }\n  57 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\canonical-provider-input.spec.ts",
+                        "column": 52,
+                        "line": 54
+                      },
+                      "message": "Error: {\"code\":\"ORIGIN_MISMATCH\",\"message\":\"다른 사이트에서 보낸 요청이라 처리하지 않았다.\",\"retryable\":false,\"requestId\":\"38edd38f-6324-4669-a466-b1dea572d7fa\"}\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m403\u001b[39m\n\n  52 |   await action()\n  53 |   const response = await pending\n> 54 |   expect(response.status(), await response.text()).toBe(status)\n     |                                                    ^\n  55 |   return response.json()\n  56 | }\n  57 |\n    at responseFor (C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\canonical-provider-input.spec.ts:54:52)\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\canonical-provider-input.spec.ts:86:21"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-14T02:31:51.598Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\\canonical\\browser\\enterprise-ui-v6v7-canonic-e7301-정하고-독립-평가-정정-뒤-과거-금액을-보존합니다-chromium\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\\canonical\\browser\\enterprise-ui-v6v7-canonic-e7301-정하고-독립-평가-정정-뒤-과거-금액을-보존합니다-chromium\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\\canonical\\browser\\enterprise-ui-v6v7-canonic-e7301-정하고-독립-평가-정정-뒤-과거-금액을-보존합니다-chromium\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\canonical-provider-input.spec.ts",
+                    "column": 52,
+                    "line": 54
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "c430d478fd45cc2a2977-ecb4d03a7b2dbe212989",
+          "file": "enterprise-ui-v6v7/canonical-provider-input.spec.ts",
+          "line": 58,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "enterprise-ui-v6v7\\canonical-service-bridge.spec.ts",
+      "file": "enterprise-ui-v6v7/canonical-service-bridge.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "canonical service bridge: 실제 고정 업무 매핑·별도 채택/TC·원천 drawer·재방문",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 30971,
+                  "error": {
+                    "message": "Error: {\"code\":\"ORIGIN_MISMATCH\",\"message\":\"다른 사이트에서 보낸 요청이라 처리하지 않았다.\",\"retryable\":false,\"requestId\":\"91692e2a-e7f4-4d2f-9f24-1f2a0783e9f5\"}\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m200\u001b[39m\nReceived: \u001b[31m403\u001b[39m",
+                    "stack": "Error: {\"code\":\"ORIGIN_MISMATCH\",\"message\":\"다른 사이트에서 보낸 요청이라 처리하지 않았다.\",\"retryable\":false,\"requestId\":\"91692e2a-e7f4-4d2f-9f24-1f2a0783e9f5\"}\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m200\u001b[39m\nReceived: \u001b[31m403\u001b[39m\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\canonical-service-bridge.spec.ts:155:66",
+                    "location": {
+                      "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\canonical-service-bridge.spec.ts",
+                      "column": 66,
+                      "line": 155
+                    },
+                    "snippet": "  153 |   await panel.getByRole('button', { name: '고정 원천 채택 미리보기', exact: true }).click()\n  154 |   const previewResponse = await response\n> 155 |   expect(previewResponse.status(), await previewResponse.text()).toBe(200)\n      |                                                                  ^\n  156 |   const preview = (await previewResponse.json()) as LegacyPlanLedgerPreview\n  157 |   await expect(panel.getByTestId('legacy-adoption-preview')).toBeVisible()\n  158 |   expect(preview.lines.length).toBeGreaterThan(0)"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\canonical-service-bridge.spec.ts",
+                        "column": 66,
+                        "line": 155
+                      },
+                      "message": "Error: {\"code\":\"ORIGIN_MISMATCH\",\"message\":\"다른 사이트에서 보낸 요청이라 처리하지 않았다.\",\"retryable\":false,\"requestId\":\"91692e2a-e7f4-4d2f-9f24-1f2a0783e9f5\"}\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m200\u001b[39m\nReceived: \u001b[31m403\u001b[39m\n\n  153 |   await panel.getByRole('button', { name: '고정 원천 채택 미리보기', exact: true }).click()\n  154 |   const previewResponse = await response\n> 155 |   expect(previewResponse.status(), await previewResponse.text()).toBe(200)\n      |                                                                  ^\n  156 |   const preview = (await previewResponse.json()) as LegacyPlanLedgerPreview\n  157 |   await expect(panel.getByTestId('legacy-adoption-preview')).toBeVisible()\n  158 |   expect(preview.lines.length).toBeGreaterThan(0)\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\canonical-service-bridge.spec.ts:155:66"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-14T02:32:06.836Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\\canonical\\browser\\enterprise-ui-v6v7-canonic-59702-무-매핑·별도-채택-TC·원천-drawer·재방문-chromium\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\\canonical\\browser\\enterprise-ui-v6v7-canonic-59702-무-매핑·별도-채택-TC·원천-drawer·재방문-chromium\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\\canonical\\browser\\enterprise-ui-v6v7-canonic-59702-무-매핑·별도-채택-TC·원천-drawer·재방문-chromium\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\canonical-service-bridge.spec.ts",
+                    "column": 66,
+                    "line": 155
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "88e55ac5a288928d5dc7-b58ac349f237fd7c6fdb",
+          "file": "enterprise-ui-v6v7/canonical-service-bridge.spec.ts",
+          "line": 49,
+          "column": 5
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-14T02:28:58.759Z",
+    "duration": 219879.679,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 5,
+    "flaky": 0
+  }
+}

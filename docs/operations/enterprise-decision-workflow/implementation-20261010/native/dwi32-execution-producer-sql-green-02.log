@@ -1,0 +1,33 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/synthetic-company-execution-producer.test.ts (1 test | 1 failed) 54073ms
+   × 합성 실행 fact를 정상 plan·관측·coverage·비교로 소비하고 반복 자료는 재사용합니다 54070ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/synthetic-company-execution-producer.test.ts > 합성 실행 fact를 정상 plan·관측·coverage·비교로 소비하고 반복 자료는 재사용합니다
+AssertionError: {"code":"ENGINE_VERSION_UNAVAILABLE","message":"요청한 계산 엔진 버전으로 계산할 수 없다.","retryable":false,"requestId":"project-http-7"}: expected 422 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 422
+
+ ❯ test/integration/http/enterprise/synthetic-company-execution-producer.test.ts:142:56
+    140|       params,
+    141|     )
+    142|     expect(result.status, JSON.stringify(result.body)).toBe(200)
+       |                                                        ^
+    143|     expect(result.body).toMatchObject({
+    144|       status: 'synchronized',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  03:16:16
+   Duration  75.62s (tests 72%, transform 16%, import 12%)
+

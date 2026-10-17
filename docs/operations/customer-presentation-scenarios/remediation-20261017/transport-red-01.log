@@ -1,0 +1,24 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/infrastructure/enterprise/presentation-transport.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/infrastructure/enterprise/presentation-transport.test.ts [ test/unit/infrastructure/enterprise/presentation-transport.test.ts ]
+Error: Cannot find package '@/infrastructure/enterprise/presentation-upstream' imported from C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/unit/infrastructure/enterprise/presentation-transport.test.ts
+ ❯ test/unit/infrastructure/enterprise/presentation-transport.test.ts:2:1
+      1| import { afterEach, expect, it, vi } from 'vitest'
+      2| import { fetchPresentationSource } from '@/infrastructure/enterprise/p…
+       | ^
+      3| import { handlePresentationHub, installPresentationHubRuntime } from '…
+      4| import { PlatformError } from '@/application/platform/platform-errors'
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  09:02:20
+   Duration  921ms (worker 100%)
+

@@ -55,7 +55,7 @@ export class DrizzleBillingAdmissionReader {
     ).rows[0] as Record<string, unknown> | undefined
     if (!row) return null
     const v = parseBillingAdmission(row.payload),
-      fixture = billingDemoFixture(v.fixtureId)
+      fixture = billingDemoFixture(v.fixtureId, scope.organizationId)
     if (
       v.id !== row.id ||
       v.entityId !== row.entity_id ||

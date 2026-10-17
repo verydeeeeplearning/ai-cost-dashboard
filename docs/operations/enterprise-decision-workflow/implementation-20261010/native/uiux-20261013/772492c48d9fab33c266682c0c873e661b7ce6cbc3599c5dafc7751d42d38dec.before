@@ -1,0 +1,439 @@
+/*
+ * 디자인 토큰이다. ACP 제품군의 밝은 메뉴와 흰 분석 영역, 옅은 녹색 바탕을 사용한다. 선택 강조는 짙은 녹색이며,
+ * 그래프 계열은 서로 구분되는 색을 사용한다. 상태는 색과 함께 기호, 문구, 빗금 패턴으로 구분한다.
+ */
+/* 입력 오류로 세로 스크롤 막대가 나타나도 입력 칸의 가로 위치를 유지한다. */
+html {
+  scrollbar-gutter: stable;
+}
+
+@media print {
+  html {
+    scrollbar-gutter: auto;
+  }
+}
+
+:root {
+  color-scheme: light;
+  --brand: #86bc25;
+  --on-brand: #111713;
+  --bg: #f5f6f4;
+  --surface: #ffffff;
+  --surface-2: #f7f9f6;
+  --surface-3: #edf2eb;
+  --ink: #111713;
+  --ink-2: #36463b;
+  /* 보조 문구 색이다. 배경(--bg, --surface, --surface-2, --surface-3) 위에서 명암비 4.5:1 이상이다. */
+  --muted: #59615b;
+  --line: #dce1dc;
+  --line-strong: #7d8e81;
+  --accent: #046a38;
+  --accent-weak: #eaf2e9;
+  --accent-ink: #046a38;
+  --on-accent: #ffffff;
+  --good: #2f603e;
+  --good-ink: #046a38;
+  --good-weak: #eaf2e9;
+  --warn: #a36500;
+  --warn-ink: #7a4c00;
+  --warn-weak: #fff3d6;
+  --crit: #aa2825;
+  --crit-ink: #aa2825;
+  --crit-weak: #fff0ee;
+  /* 그래프 계열 색이다. 흰 바탕 위에서 그래프 표시의 명암비 3:1 이상이다. */
+  --series-1: #046a38;
+  --series-2: #0076a8;
+  --series-3: #b75a0b;
+  --series-4: #00807a;
+  --series-5: #996cac;
+  /* 하드웨어 비교 그래프는 하드웨어 10종을 구분하므로, 계열 색 5개를 더 둔다. */
+  --series-6: #e6186c;
+  --series-7: #747f00;
+  --series-8: #0c8e72;
+  --series-9: #958650;
+  --series-10: #6b7280;
+  /* 검토 노선 메뉴의 색이다. 메뉴 글자는 메뉴 바탕 위에서 명암비 7:1 이상이다. */
+  --rail: #ffffff;
+  /* 결론 판의 바탕과 위쪽 띠다. 어두운 테마에서는 페이지 바탕과 구분되도록 바탕을 밝히고 띠를 표시한다. */
+  --conclusion-bg: var(--rail);
+  --conclusion-edge: transparent;
+  --rail-2: #edf2eb;
+  --on-rail: #111713;
+  --rail-muted: #59615b;
+  --rail-line: #dce1dc;
+  --rail-route: #046a38;
+  /* 남색 안내판 위의 상태 글자 색이다. 안내판 바탕 위에서 명암비 4.5:1 이상이다. */
+  --rail-warn: #7a4c00;
+  --rail-good: #046a38;
+  /* 미산정·조건 충돌처럼 값을 비교할 수 없는 칸은 색에 더해 빗금으로 표시한다. */
+  --hatch-ink: rgb(83 91 102 / 22%);
+  --hatch: repeating-linear-gradient(135deg, var(--hatch-ink) 0 1px, transparent 1px 7px);
+  /* 사용자가 저장한 기준값과 다르게 입력한 값은 강조색 고리로 표시한다. */
+  --changed-ring: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent);
+  /* 선택 상자의 펼침 표시다. 글자 색(--muted)과 같은 색의 1.6px 선으로 그린다. */
+  --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%23535b66' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  /* 색 원 위에 그리는 흰 상태 기호다. 상태 기호 컴포넌트(status-icon)와 같은 모양과 선 굵기를 사용한다. */
+  --icon-ok-on: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.4 8.4 6.6 11.4 12.6 4.8' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --icon-warn-on: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 3.6v5.6 M8 12.2v.1' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E");
+  --icon-fail-on: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.8 4.8 11.2 11.2 M11.2 4.8 4.8 11.2' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E");
+  /* 본문 글꼴은 저장소에 포함한 Pretendard(src/app/fonts, SIL OFL)이며, 불러오지 못하면 설치된 한국어 글꼴을 사용한다. */
+  --font-sans:
+    var(--font-pretendard, 'Pretendard Variable'), 'Pretendard', 'Apple SD Gothic Neo',
+    'Malgun Gothic', 'Noto Sans KR', system-ui, sans-serif;
+  /* 금액·수량은 본문 글꼴의 표 숫자(tabular-nums)로 정렬한다. 고정폭 글꼴은 실행 ID와 출처 식별자에만 사용한다. */
+  --font-num: var(--font-sans);
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  /* 글자 크기 단계다. 본문은 16px, 표와 보조 문구는 14px, 가장 작은 표지는 12px이다. */
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-md: 14px;
+  --text-base: 16px;
+  --text-lg: 18px;
+  --text-xl: 22px;
+  --text-2xl: 28px;
+  --text-3xl: 32px;
+  --text-display: 44px;
+  /* 공통 틀과 격자 크기다. 1920×1080을 기준으로 정하고 좁은 화면에서 줄인다. */
+  --nav-width: 240px;
+  --bar-height: 60px;
+  /*
+   * 문맥 막대의 실제 높이다. 막대는 화면 폭과 표시 항목에 따라 여러 줄이 되므로, 문맥 막대가 측정한 높이로 바꾼다
+   * (use-bar-offset.ts). 막대 아래에 고정하는 영역은 이 값을 사용한다.
+   */
+  --bar-offset: var(--bar-height);
+  --page-gutter: 36px;
+  --grid-gap: 20px;
+  --radius-sm: 5px;
+  --card-radius: 8px;
+  --card-padding: 18px 20px;
+  --summary-width: 340px;
+  --shadow-1: 0 1px 2px rgb(11 42 79 / 6%), 0 1px 3px rgb(11 42 79 / 4%);
+  --shadow-2: 0 4px 16px rgb(11 42 79 / 10%), 0 1px 3px rgb(11 42 79 / 6%);
+  /* 움직임 곡선이다. 나타나는 요소는 빠르게 시작하는 ease-out, 옆에서 나오는 패널은 서랍 곡선을 사용한다. */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --duration-press: 160ms;
+}
+
+@media (max-width: 1439px) {
+  :root {
+    --page-gutter: 24px;
+    --grid-gap: 16px;
+  }
+}
+
+/* 1024px 미만에서는 이동 막대를 본문 위의 가로 메뉴로 옮긴다. */
+@media (max-width: 1023px) {
+  :root {
+    --nav-width: 0px;
+    --page-gutter: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --page-gutter: 16px;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --bg: #101713;
+    --surface: #19221c;
+    --surface-2: #202c24;
+    --surface-3: #27362b;
+    --ink: #f1f5f0;
+    --ink-2: #d3ded1;
+    --muted: #bec8c0;
+    --line: #38433b;
+    --line-strong: #708574;
+    --accent: #b9e579;
+    --accent-weak: #273d28;
+    --accent-ink: #b9e579;
+    --on-accent: #111713;
+    --good: #a2d47a;
+    --good-ink: #b9e579;
+    --good-weak: #27362b;
+    --warn: #eab968;
+    --warn-ink: #f4cf91;
+    --warn-weak: #392b12;
+    --crit: #ff8f89;
+    --crit-ink: #ffb5af;
+    --crit-weak: #402320;
+    --series-1: #a2d47a;
+    --series-2: #60b8e0;
+    --series-3: #ff9a45;
+    --series-4: #63c4bc;
+    --series-5: #b994cc;
+    --series-6: #ff5c96;
+    --series-7: #a7b52a;
+    --series-8: #2fc4a2;
+    --series-9: #cfc08a;
+    --series-10: #9aa1ab;
+    --rail: #19221c;
+    --conclusion-bg: #27362b;
+    --conclusion-edge: var(--rail-route);
+    --rail-2: #27362b;
+    --on-rail: #f1f5f0;
+    --rail-muted: #bec8c0;
+    --rail-line: #38433b;
+    --rail-route: #b9e579;
+    --hatch-ink: rgb(162 171 183 / 22%);
+    --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%23a2abb7' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    --shadow-1: 0 1px 2px rgb(0 0 0 / 30%);
+    --shadow-2: 0 6px 20px rgb(0 0 0 / 40%);
+  }
+}
+
+/* 개인의 명시적 다크 모드는 시스템 테마보다 우선합니다. */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #101713;
+  --surface: #19221c;
+  --surface-2: #202c24;
+  --surface-3: #27362b;
+  --ink: #f1f5f0;
+  --ink-2: #d3ded1;
+  --muted: #bec8c0;
+  --line: #38433b;
+  --line-strong: #708574;
+  --accent: #b9e579;
+  --accent-weak: #273d28;
+  --accent-ink: #b9e579;
+  --on-accent: #111713;
+  --good: #a2d47a;
+  --good-ink: #b9e579;
+  --good-weak: #27362b;
+  --warn: #eab968;
+  --warn-ink: #f4cf91;
+  --warn-weak: #392b12;
+  --crit: #ff8f89;
+  --crit-ink: #ffb5af;
+  --crit-weak: #402320;
+  --series-1: #a2d47a;
+  --series-2: #60b8e0;
+  --series-3: #ff9a45;
+  --series-4: #63c4bc;
+  --series-5: #b994cc;
+  --series-6: #ff5c96;
+  --series-7: #a7b52a;
+  --series-8: #2fc4a2;
+  --series-9: #cfc08a;
+  --series-10: #9aa1ab;
+  --rail: #19221c;
+  --conclusion-bg: #27362b;
+  --conclusion-edge: var(--rail-route);
+  --rail-2: #27362b;
+  --on-rail: #f1f5f0;
+  --rail-muted: #bec8c0;
+  --rail-line: #38433b;
+  --rail-route: #b9e579;
+  --hatch-ink: rgb(162 171 183 / 22%);
+  --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%23a2abb7' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --shadow-1: 0 1px 2px rgb(0 0 0 / 30%);
+  --shadow-2: 0 6px 20px rgb(0 0 0 / 40%);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: 1.6;
+  font-feature-settings: 'tnum' 1;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+  caret-color: var(--accent);
+}
+
+/* 제목은 굵기와 크기로 구분하고, 긴 제목은 줄 길이를 맞춰 나눈다. */
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+::selection {
+  background: var(--accent-weak);
+  color: var(--accent-ink);
+}
+
+html {
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+a {
+  color: var(--accent-ink);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/*
+ * 선택 상자는 브라우저 기본 펼침 표시 대신 팔레트의 펼침 표시를 사용한다. 화면마다 지정한 여백보다 우선해야 하므로
+ * 특이도를 높이고, 오른쪽 여백과 펼침 표시만 지정한다. 바탕색과 테두리는 각 화면의 규칙을 따른다.
+ */
+:root select:not([multiple]):not([size]) {
+  appearance: none;
+  padding-right: 30px;
+  background-image: var(--select-chevron);
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 12px 12px;
+}
+
+input[type='checkbox'],
+input[type='radio'] {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--accent);
+}
+
+/*
+ * 누르는 영역의 최소 크기다. 정밀 포인터 화면에서는 24px, 휴대폰 너비에서는 44px 이상으로 둔다. :where()로 특이도를
+ * 0으로 두므로, 화면마다 더 크게 지정한 규칙이 우선한다. 표 안의 링크(예를 들어 모델 이름)는 줄 안의 글자이지만 단독으로
+ * 누르는 대상이므로 같은 기준을 적용한다.
+ */
+:where(
+  button,
+  select,
+  summary,
+  input:not([type='checkbox'], [type='radio'], [type='hidden'], [type='range'])
+) {
+  min-height: 24px;
+}
+
+:where(button) {
+  min-width: 24px;
+}
+
+:where(input[type='range']) {
+  min-height: 24px;
+}
+
+:where(td, th) :where(a) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+
+@media (max-width: 720px) {
+  /* 화면마다 지정한 작은 최소 높이보다 우선하도록, 휴대폰 너비의 규칙은 특이도를 높인다. */
+  :root:root
+    :is(
+      button,
+      select,
+      summary,
+      input:not([type='checkbox'], [type='radio'], [type='hidden'], [type='range'])
+    ) {
+    min-height: 44px;
+  }
+
+  :root:root :is(button) {
+    min-width: 44px;
+  }
+
+  :root:root :is(input[type='checkbox'], input[type='radio']) {
+    width: 24px;
+    height: 24px;
+  }
+
+  :root:root :is(input[type='range']) {
+    min-height: 44px;
+  }
+
+  :where(td, th) :where(a) {
+    min-height: 44px;
+  }
+}
+
+/*
+ * 누를 수 있는 기본 컨트롤은 누르는 순간 살짝 줄어들어 입력을 받았음을 알린다. 화면 크기 변화가 아니라 눌림 표시이므로,
+ * 움직임 줄이기 설정에서는 아래 규칙이 전환 효과를 끈다.
+ */
+button:not(:disabled) {
+  transition:
+    transform var(--duration-press) var(--ease-out),
+    background-color var(--duration-press) ease,
+    border-color var(--duration-press) ease,
+    color var(--duration-press) ease;
+}
+
+button:not(:disabled):active {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/*
+ * 인쇄는 A4 용지와 14mm 여백을 사용한다. 보고서 화면의 용지 여백(report-view.module.css)과 같은 값이므로, 화면의 본문
+ * 폭은 인쇄 본문 폭과 거의 같다(용지 테두리 때문에 약 2px 좁다). 어두운 화면 설정에서도 흰 용지에 맞는 밝은 색으로 인쇄한다. 어두운 색 규칙과 같은
+ * 선택자를 뒤에 두어 어두운 색 규칙보다 우선한다.
+ */
+@page {
+  size: A4;
+  margin: 14mm;
+}
+
+@media print {
+  :root,
+  :root:not([data-theme='light']) {
+    color-scheme: light;
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --surface-2: #f7f9f6;
+    --surface-3: #edf2eb;
+    --ink: #111713;
+    --ink-2: #36463b;
+    --muted: #59615b;
+    --line: #dce1dc;
+    --line-strong: #7d8e81;
+    --accent: #046a38;
+    --accent-weak: #eaf2e9;
+    --accent-ink: #046a38;
+    --on-accent: #ffffff;
+    --good: #2f603e;
+    --good-ink: #046a38;
+    --good-weak: #eaf2e9;
+    --warn: #a36500;
+    --warn-ink: #7a4c00;
+    --warn-weak: #fff3d6;
+    --crit: #aa2825;
+    --crit-ink: #aa2825;
+    --crit-weak: #fff0ee;
+    --series-1: #046a38;
+    --series-2: #0076a8;
+    --series-3: #b75a0b;
+    --series-4: #00807a;
+    --series-5: #996cac;
+    --series-6: #e6186c;
+    --series-7: #747f00;
+    --series-8: #0c8e72;
+    --series-9: #958650;
+    --series-10: #6b7280;
+    --hatch-ink: rgb(83 91 102 / 22%);
+    --shadow-1: none;
+    --shadow-2: none;
+  }
+}

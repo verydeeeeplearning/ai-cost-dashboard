@@ -1,0 +1,12 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+{"readonlySnapshot":{"hits":9380,"misses":62,"resets":[{"sql":"select payload from enterprise_applicability_revisions where scope_key='public' and id::text=lower($1)","count":1}]}}
+{"readonlySnapshot":{"hits":9380,"misses":62,"resets":[{"sql":"select payload from enterprise_applicability_revisions where scope_key='public' and id::text=lower($1)","count":1}]}}
+{"syntheticStepTimings":[{"name":"command-options GET","durationMs":5304,"queries":2272,"reads":2270,"topQueries":[{"sql":"select * from \"provider_price_revisions\" where organization_id=$1::uuid and data_mode=$2 and id=$3::uuid","count":384},{"sql":"select * from \"provider_application_revisions\" where organization_id=$1::uuid and data_mode=$2 and id=$3::uuid","count":384},{"sql":"select * from workload_requirement_revisions where id=$1 and organization_id=$2 and data_mode=$3","count":276},{"sql":"select * from \"provider_frozen_inputs\" where organization_id=$1::uuid and data_mode=$2 and id=$3::uuid","count":192},{"sql":"select id from billing_ledger_materializations where organization_id=$1 and data_mode=$2 and payload->'lines' @> $3::jsonb","count":180}]}]}
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  23:50:06
+   Duration  28.47s (tests 73%, transform 20%, import 6%)
+

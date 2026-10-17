@@ -1,0 +1,694 @@
+{
+  "format": "enterprise-presentation-dataset/1",
+  "version": "enterprise-presentation/2026-10-v1",
+  "organizationName": "한빛서비스",
+  "referenceAt": "2026-10-16T09:00:00+09:00",
+  "planningPeriod": {
+    "start": "2026-10-01T00:00:00+09:00",
+    "end": "2027-01-01T00:00:00+09:00",
+    "timeZone": "Asia/Seoul"
+  },
+  "observationPeriod": {
+    "start": "2026-07-01T00:00:00+09:00",
+    "end": "2026-10-01T00:00:00+09:00",
+    "timeZone": "Asia/Seoul"
+  },
+  "comparisonPlanPeriod": {
+    "start": "2026-07-01T00:00:00+09:00",
+    "end": "2026-10-01T00:00:00+09:00",
+    "timeZone": "Asia/Seoul"
+  },
+  "observationMonths": ["2026-07", "2026-08", "2026-09"],
+  "provenance": {
+    "dataMode": "demo",
+    "syntheticDependency": true
+  },
+  "departments": [
+    {
+      "key": "support",
+      "name": "고객지원"
+    },
+    {
+      "key": "sales",
+      "name": "영업"
+    },
+    {
+      "key": "engineering",
+      "name": "개발"
+    },
+    {
+      "key": "people",
+      "name": "인사"
+    },
+    {
+      "key": "finance",
+      "name": "재무·구매"
+    },
+    {
+      "key": "platform",
+      "name": "IT플랫폼"
+    },
+    {
+      "key": "quality",
+      "name": "운영·품질"
+    },
+    {
+      "key": "business",
+      "name": "디지털사업"
+    }
+  ],
+  "families": [
+    {
+      "key": "A",
+      "name": "모델·공급 방식"
+    },
+    {
+      "key": "B",
+      "name": "업무 공수·수요"
+    },
+    {
+      "key": "C",
+      "name": "전체 비용·비용 범위"
+    },
+    {
+      "key": "D",
+      "name": "공유 자원·배부"
+    },
+    {
+      "key": "E",
+      "name": "계약·현금·전환"
+    },
+    {
+      "key": "F",
+      "name": "투자 조합·제약"
+    },
+    {
+      "key": "G",
+      "name": "실적·정정·차이"
+    },
+    {
+      "key": "H",
+      "name": "품질·완료 기준"
+    },
+    {
+      "key": "I",
+      "name": "상품 조건·수익"
+    },
+    {
+      "key": "J",
+      "name": "검토·선택·후속 상태"
+    }
+  ],
+  "services": [
+    {
+      "key": "U01",
+      "name": "고객 문의 답변 초안",
+      "departmentKey": "support",
+      "monthlyDemand": "20000",
+      "demandUnit": "request",
+      "purpose": "문의 답변의 검수·수정·재처리와 운영 부담을 검토합니다.",
+      "ownerRole": "고객지원 업무 책임자"
+    },
+    {
+      "key": "U02",
+      "name": "사내 문서 검색",
+      "departmentKey": "platform",
+      "monthlyDemand": "200000",
+      "demandUnit": "request",
+      "purpose": "검색 요청과 공유 기반의 비용·용량을 검토합니다.",
+      "ownerRole": "IT플랫폼 업무 책임자"
+    },
+    {
+      "key": "U03",
+      "name": "영업 제안서 작성",
+      "departmentKey": "sales",
+      "monthlyDemand": "5000",
+      "demandUnit": "item",
+      "purpose": "긴 문맥과 공급자 변경의 부담을 검토합니다.",
+      "ownerRole": "영업 업무 책임자"
+    },
+    {
+      "key": "U04",
+      "name": "개발 코드 지원",
+      "departmentKey": "engineering",
+      "monthlyDemand": "30000",
+      "demandUnit": "request",
+      "purpose": "개발 요청·캐시·가용 인력과 재투입을 검토합니다.",
+      "ownerRole": "개발 업무 책임자"
+    },
+    {
+      "key": "U05",
+      "name": "정산 문서 분류",
+      "departmentKey": "finance",
+      "monthlyDemand": "12000",
+      "demandUnit": "item",
+      "purpose": "기한 내 일괄 처리와 정산 자료 정정을 검토합니다.",
+      "ownerRole": "재무·구매 업무 책임자"
+    },
+    {
+      "key": "U06",
+      "name": "다국어 안내 번역",
+      "departmentKey": "support",
+      "monthlyDemand": "8000",
+      "demandUnit": "item",
+      "purpose": "품질·응답시간 조건에 따른 공급 대안을 검토합니다.",
+      "ownerRole": "고객지원 업무 책임자"
+    },
+    {
+      "key": "U07",
+      "name": "캠페인 콘텐츠 작성",
+      "departmentKey": "sales",
+      "monthlyDemand": "10000",
+      "demandUnit": "item",
+      "purpose": "업무량 증가와 추가 공수·처리 용량을 검토합니다.",
+      "ownerRole": "영업 업무 책임자"
+    },
+    {
+      "key": "U08",
+      "name": "사내 인사 안내",
+      "departmentKey": "people",
+      "monthlyDemand": "6000",
+      "demandUnit": "request",
+      "purpose": "사람 재처리와 보안 조건을 함께 검토합니다.",
+      "ownerRole": "인사 업무 책임자"
+    },
+    {
+      "key": "U09",
+      "name": "품질 이슈 보고서 요약",
+      "departmentKey": "quality",
+      "monthlyDemand": "4000",
+      "demandUnit": "item",
+      "purpose": "여러 원천 비용과 공유 처리 용량을 검토합니다.",
+      "ownerRole": "운영·품질 업무 책임자"
+    },
+    {
+      "key": "U10",
+      "name": "구매 검토 문서 요약",
+      "departmentKey": "finance",
+      "monthlyDemand": "3000",
+      "demandUnit": "item",
+      "purpose": "외화 비용과 비교할 업무 집단을 검토합니다.",
+      "ownerRole": "재무·구매 업무 책임자"
+    },
+    {
+      "key": "U11",
+      "name": "보안 정책 질의",
+      "departmentKey": "platform",
+      "monthlyDemand": "5000",
+      "demandUnit": "request",
+      "purpose": "교육·보안 비용과 근거 접근 조건을 검토합니다.",
+      "ownerRole": "IT플랫폼 업무 책임자"
+    },
+    {
+      "key": "U12",
+      "name": "외부 제공 문서 분석",
+      "departmentKey": "business",
+      "monthlyDemand": "1000",
+      "demandUnit": "item",
+      "purpose": "제공 단위·가격·지원비와 매출을 검토합니다.",
+      "ownerRole": "디지털사업 업무 책임자"
+    }
+  ],
+  "cases": [
+    {
+      "key": "CS-A01",
+      "family": "A",
+      "title": "소량 문의의 API 비교",
+      "serviceKey": "U01",
+      "primaryScreen": "workspace",
+      "conditionSummary": "월 2,000건; 입력 3,000·출력 500토큰; 같은 지역·처리 모드의 공개 고정 후보 2개"
+    },
+    {
+      "key": "CS-A02",
+      "family": "A",
+      "title": "대량 문서 검색의 API·GPU 비교",
+      "serviceKey": "U02",
+      "primaryScreen": "workspace",
+      "conditionSummary": "월 200,000건; 공개 GPU 운영점; API와 관리형 GPU 후보"
+    },
+    {
+      "key": "CS-A03",
+      "family": "A",
+      "title": "영업 제안의 긴 문맥",
+      "serviceKey": "U03",
+      "primaryScreen": "workspace",
+      "conditionSummary": "월 5,000건; 입력 3,000→30,000토큰; 출력 1,000토큰"
+    },
+    {
+      "key": "CS-A04",
+      "family": "A",
+      "title": "개발 지원의 캐시 적용",
+      "serviceKey": "U04",
+      "primaryScreen": "workspace",
+      "conditionSummary": "동일 요청 집단; 캐시 적용 전·후; 지원되는 공개 가격 항목과 적중률 0.6"
+    },
+    {
+      "key": "CS-A05",
+      "family": "A",
+      "title": "정산 문서의 일괄 처리",
+      "serviceKey": "U05",
+      "primaryScreen": "workspace",
+      "conditionSummary": "월 12,000건; 즉시 처리와 기한 내 일괄 처리; 지원 후보의 배치 단가"
+    },
+    {
+      "key": "CS-A06",
+      "family": "A",
+      "title": "번역의 품질·응답시간 제약",
+      "serviceKey": "U06",
+      "primaryScreen": "workspace",
+      "conditionSummary": "월 8,000건; 품질 기준 0.95; 응답 목표 3초; 비용이 낮지만 기준 미달인 후보 포함"
+    },
+    {
+      "key": "CS-B01",
+      "family": "B",
+      "title": "문의 초안 채택률 70%",
+      "serviceKey": "U01",
+      "primaryScreen": "operations",
+      "conditionSummary": "대상 20,000건; 기존 8분; 검토 3분; 채택 수정 3분; 미채택 8분; 운영 80시간; 채택률 0.7"
+    },
+    {
+      "key": "CS-B02",
+      "family": "B",
+      "title": "채택률 하락으로 공수 증가",
+      "serviceKey": "U01",
+      "primaryScreen": "operations",
+      "conditionSummary": "B01에서 채택률만 0.6으로 변경"
+    },
+    {
+      "key": "CS-B03",
+      "family": "B",
+      "title": "공수 손익분기 조건",
+      "serviceKey": "U01",
+      "primaryScreen": "operations",
+      "conditionSummary": "B01에서 채택률만 0.648로 변경"
+    },
+    {
+      "key": "CS-B04",
+      "family": "B",
+      "title": "재시도에 따른 호출 증가",
+      "serviceKey": "U01",
+      "primaryScreen": "operations",
+      "conditionSummary": "20,000건; 추가 시도 최대 1회; 재시도율 0.1→0.25; 입력 3,000·출력 500"
+    },
+    {
+      "key": "CS-B05",
+      "family": "B",
+      "title": "캠페인 업무량 증가",
+      "serviceKey": "U07",
+      "primaryScreen": "operations",
+      "conditionSummary": "월 10,000→20,000건; 기존 역할별 가용 시간 고정"
+    },
+    {
+      "key": "CS-B06",
+      "family": "B",
+      "title": "확보 시간의 재투입",
+      "serviceKey": "U04",
+      "primaryScreen": "operations",
+      "conditionSummary": "확보 가능 시간 60시간; 계획 A 40시간; 계획 B 30시간"
+    },
+    {
+      "key": "CS-C01",
+      "family": "C",
+      "title": "API 비용만 확인된 검토",
+      "serviceKey": "U02",
+      "primaryScreen": "economics",
+      "conditionSummary": "모델 API 비용은 있음; 검수·운영·지원 비용은 미확인"
+    },
+    {
+      "key": "CS-C02",
+      "family": "C",
+      "title": "구축비와 기간 원가",
+      "serviceKey": "U08",
+      "primaryScreen": "economics",
+      "conditionSummary": "구축비 12,000,000원; 적용 가능한 기존 인식 정책; 지급일과 사용 기간 분리"
+    },
+    {
+      "key": "CS-C03",
+      "family": "C",
+      "title": "공급자 변경의 중복 운영",
+      "serviceKey": "U03",
+      "primaryScreen": "economics",
+      "conditionSummary": "전환 기간 1개월; 이전·신규 운영비 및 이관비를 별도 원천으로 등록"
+    },
+    {
+      "key": "CS-C04",
+      "family": "C",
+      "title": "공유 GPU 비용의 중복 방지",
+      "serviceKey": "U09",
+      "primaryScreen": "economics",
+      "conditionSummary": "동일 GPU 원천 비용이 공급 비용과 공유 배부에 연결"
+    },
+    {
+      "key": "CS-C05",
+      "family": "C",
+      "title": "환율 고정과 환산 불가",
+      "serviceKey": "U10",
+      "primaryScreen": "economics",
+      "conditionSummary": "USD 원가·KRW 예산; 고정 환율이 있는 개정과 없는 개정"
+    },
+    {
+      "key": "CS-C06",
+      "family": "C",
+      "title": "교육·보안 비용 누락",
+      "serviceKey": "U11",
+      "primaryScreen": "economics",
+      "conditionSummary": "보안·교육 필수 범주; 비용 미입수; 기타 비용 입력 완료"
+    },
+    {
+      "key": "CS-D01",
+      "family": "D",
+      "title": "고정 비율과 미배분",
+      "serviceKey": "U02",
+      "primaryScreen": "resources",
+      "conditionSummary": "원천 1,000,000원; 업무 A 0.6·B 0.3; 최소 단위 1원"
+    },
+    {
+      "key": "CS-D02",
+      "family": "D",
+      "title": "사용량 가중 배부",
+      "serviceKey": "U04",
+      "primaryScreen": "resources",
+      "conditionSummary": "원천 1,000,000원; 가중치 2:3:5; 최소 단위 1원"
+    },
+    {
+      "key": "CS-D03",
+      "family": "D",
+      "title": "최소 금액 반올림",
+      "serviceKey": "U09",
+      "primaryScreen": "resources",
+      "conditionSummary": "원천 101원; 동일 가중치 3개; 고정 대상 ID 순서"
+    },
+    {
+      "key": "CS-D04",
+      "family": "D",
+      "title": "여러 업무가 같은 기반 사용",
+      "serviceKey": "U02",
+      "primaryScreen": "resources",
+      "conditionSummary": "사내 검색·개발 지원이 공유 기반 S를 동시에 선택"
+    },
+    {
+      "key": "CS-D05",
+      "family": "D",
+      "title": "예약 용량 초과",
+      "serviceKey": "U09",
+      "primaryScreen": "resources",
+      "conditionSummary": "가용 100단위; 두 업무 요청 60·50단위; 같은 기간·단위"
+    },
+    {
+      "key": "CS-D06",
+      "family": "D",
+      "title": "배부 정책 변경",
+      "serviceKey": "U12",
+      "primaryScreen": "resources",
+      "conditionSummary": "총원천 1,000,000원 유지; 부서별 가중치 2:3→3:2"
+    },
+    {
+      "key": "CS-E01",
+      "family": "E",
+      "title": "종량제의 수요 변화",
+      "serviceKey": "U01",
+      "primaryScreen": "contracts",
+      "conditionSummary": "같은 공급 조건; 월 수요 20,000·40,000건"
+    },
+    {
+      "key": "CS-E02",
+      "family": "E",
+      "title": "선납과 미사용 약정",
+      "serviceKey": "U02",
+      "primaryScreen": "contracts",
+      "conditionSummary": "선납 3,000,000원; 다음 지급 1,000,000원; 약정 소비량 부족"
+    },
+    {
+      "key": "CS-E03",
+      "family": "E",
+      "title": "해지 비용이 있는 전환",
+      "serviceKey": "U03",
+      "primaryScreen": "contracts",
+      "conditionSummary": "신규 단가 인하; 해지비 2,000,000원; 중복 운영 1개월"
+    },
+    {
+      "key": "CS-E04",
+      "family": "E",
+      "title": "전환 시점 비교",
+      "serviceKey": "U04",
+      "primaryScreen": "contracts",
+      "conditionSummary": "동일 계약 개정; 10월·11월·12월 전환일"
+    },
+    {
+      "key": "CS-E05",
+      "family": "E",
+      "title": "계약 통화와 예산 통화",
+      "serviceKey": "U10",
+      "primaryScreen": "contracts",
+      "conditionSummary": "USD 계약; KRW 예산; 서로 다른 고정 환율 개정"
+    },
+    {
+      "key": "CS-E06",
+      "family": "E",
+      "title": "갱신 기한과 보류",
+      "serviceKey": "U11",
+      "primaryScreen": "contracts",
+      "conditionSummary": "갱신 검토 기한 전·경과 업무; 확인하지 못한 해지 조건"
+    },
+    {
+      "key": "CS-F01",
+      "family": "F",
+      "title": "예산·인력 이내 조합",
+      "serviceKey": "U02",
+      "primaryScreen": "portfolio",
+      "conditionSummary": "공통 기반을 한 번 포함한 B+C+S=11,000,000원·150시간; 한도 12,000,000원·160시간"
+    },
+    {
+      "key": "CS-F02",
+      "family": "F",
+      "title": "현금 한도 초과",
+      "serviceKey": "U03",
+      "primaryScreen": "portfolio",
+      "conditionSummary": "F01과 같은 조합; 예산만 10,000,000원"
+    },
+    {
+      "key": "CS-F03",
+      "family": "F",
+      "title": "역할별 인력 부족",
+      "serviceKey": "U04",
+      "primaryScreen": "portfolio",
+      "conditionSummary": "현금 여유; 특정 역할 요구 150시간·가용 120시간"
+    },
+    {
+      "key": "CS-F04",
+      "family": "F",
+      "title": "필수 공유 기반 누락",
+      "serviceKey": "U02",
+      "primaryScreen": "portfolio",
+      "conditionSummary": "B·C 선택; 의존 S 미선택"
+    },
+    {
+      "key": "CS-F05",
+      "family": "F",
+      "title": "상호 배제 투자안",
+      "serviceKey": "U08",
+      "primaryScreen": "portfolio",
+      "conditionSummary": "같은 업무의 외부 구매안·자체 구축안 동시 선택"
+    },
+    {
+      "key": "CS-F06",
+      "family": "F",
+      "title": "할인율·현금 근거 부족",
+      "serviceKey": "U12",
+      "primaryScreen": "portfolio",
+      "conditionSummary": "다년 현금 흐름; 할인 정책 미확인 개정과 확인된 개정"
+    },
+    {
+      "key": "CS-G01",
+      "family": "G",
+      "title": "예산 대비 사용 비용 증가",
+      "serviceKey": "U01",
+      "primaryScreen": "actuals",
+      "conditionSummary": "같은 범위 계획 1,000,000원·관측 1,200,000원"
+    },
+    {
+      "key": "CS-G02",
+      "family": "G",
+      "title": "비용 감소와 품질 하락",
+      "serviceKey": "U02",
+      "primaryScreen": "actuals",
+      "conditionSummary": "비용 1,000,000→800,000원; 품질 0.95→0.85"
+    },
+    {
+      "key": "CS-G03",
+      "family": "G",
+      "title": "수입 자료 정정",
+      "serviceKey": "U05",
+      "primaryScreen": "actuals",
+      "conditionSummary": "동일 사건 관측 1,200,000→1,100,000원; 새 정정 개정"
+    },
+    {
+      "key": "CS-G04",
+      "family": "G",
+      "title": "기간 자료 일부 누락",
+      "serviceKey": "U06",
+      "primaryScreen": "actuals",
+      "conditionSummary": "월 계획은 있음; 해당 기간 관측은 없음"
+    },
+    {
+      "key": "CS-G05",
+      "family": "G",
+      "title": "비교 기간 불일치",
+      "serviceKey": "U07",
+      "primaryScreen": "actuals",
+      "conditionSummary": "월간 계획과 서로 다른 기간·시간대의 관측"
+    },
+    {
+      "key": "CS-G06",
+      "family": "G",
+      "title": "같은 비용의 중복 표현",
+      "serviceKey": "U09",
+      "primaryScreen": "actuals",
+      "conditionSummary": "같은 사건의 사용 추정·청구 비용을 수입 미리보기에 함께 제공"
+    },
+    {
+      "key": "CS-H01",
+      "family": "H",
+      "title": "품질 기준 미달",
+      "serviceKey": "U01",
+      "primaryScreen": "followup",
+      "conditionSummary": "같은 모집단 1,000건; 품질 통과 900건; 기준 0.95"
+    },
+    {
+      "key": "CS-H02",
+      "family": "H",
+      "title": "응답시간 기준 미달",
+      "serviceKey": "U06",
+      "primaryScreen": "followup",
+      "conditionSummary": "같은 1,000건; 품질 통과 980건; 응답 목표 충족 850건; 교집합 명시"
+    },
+    {
+      "key": "CS-H03",
+      "family": "H",
+      "title": "재시도를 포함한 완료 분모",
+      "serviceKey": "U07",
+      "primaryScreen": "followup",
+      "conditionSummary": "고유 1,000건·호출 1,250회·최종 완료 950건"
+    },
+    {
+      "key": "CS-H04",
+      "family": "H",
+      "title": "사람 재처리를 포함한 결과",
+      "serviceKey": "U08",
+      "primaryScreen": "followup",
+      "conditionSummary": "자동 초안과 사람 재처리; 완료·검수·운영 시간을 각각 제공"
+    },
+    {
+      "key": "CS-H05",
+      "family": "H",
+      "title": "다른 업무 집단의 평가",
+      "serviceKey": "U10",
+      "primaryScreen": "followup",
+      "conditionSummary": "서로 다른 모집단·완료 정의·표본 범위의 두 자료"
+    },
+    {
+      "key": "CS-H06",
+      "family": "H",
+      "title": "확보 시간과 실현 가치",
+      "serviceKey": "U12",
+      "primaryScreen": "followup",
+      "conditionSummary": "공수 감소 60시간; 초과근무·외주·채용 변동 근거 없음"
+    },
+    {
+      "key": "CS-I01",
+      "family": "I",
+      "title": "기본료와 포함량",
+      "serviceKey": "U12",
+      "primaryScreen": "commercial",
+      "conditionSummary": "수요 1,000·품질 1; 기본료 100,000원; 포함 100단위; 초과 200원; 원가 150,000원"
+    },
+    {
+      "key": "CS-I02",
+      "family": "I",
+      "title": "구간별 요금",
+      "serviceKey": "U12",
+      "primaryScreen": "commercial",
+      "conditionSummary": "제공 1,200단위; 포함 200; 초과 첫 500단위 200원·다음 500단위 100원; 기본료 0"
+    },
+    {
+      "key": "CS-I03",
+      "family": "I",
+      "title": "할인과 환불 반영",
+      "serviceKey": "U12",
+      "primaryScreen": "commercial",
+      "conditionSummary": "I01의 할인 20,000원·환불 10,000원"
+    },
+    {
+      "key": "CS-I04",
+      "family": "I",
+      "title": "지원비로 수익성 변화",
+      "serviceKey": "U12",
+      "primaryScreen": "commercial",
+      "conditionSummary": "I01에서 원가 외 지원비 180,000원 추가; 기존 원가에는 미포함"
+    },
+    {
+      "key": "CS-I05",
+      "family": "I",
+      "title": "청구 단위와 결과 단위 불일치",
+      "serviceKey": "U11",
+      "primaryScreen": "commercial",
+      "conditionSummary": "과금은 계정·성과는 완료 건; 환산 근거 없음"
+    },
+    {
+      "key": "CS-I06",
+      "family": "I",
+      "title": "예상과 매출 기록 비교",
+      "serviceKey": "U12",
+      "primaryScreen": "commercial",
+      "conditionSummary": "예상·청구·환불 기록을 같은 상품·기간·단위에 연결"
+    },
+    {
+      "key": "CS-J01",
+      "family": "J",
+      "title": "자료를 준비 중인 초안",
+      "serviceKey": "U03",
+      "primaryScreen": "review",
+      "conditionSummary": "필수 가정 일부 누락; 초안 저장; 담당자 미배정"
+    },
+    {
+      "key": "CS-J02",
+      "family": "J",
+      "title": "평가 고정 후 대안 선택",
+      "serviceKey": "U01",
+      "primaryScreen": "review",
+      "conditionSummary": "정상 평가 2개 대안; 고정→검토→선택; 승인 미실행"
+    },
+    {
+      "key": "CS-J03",
+      "family": "J",
+      "title": "투자 한도와 예산 연결",
+      "serviceKey": "U02",
+      "primaryScreen": "review",
+      "conditionSummary": "조합 선택·투자 한도 승인·프로젝트 예산 연결을 단계별 실행"
+    },
+    {
+      "key": "CS-J04",
+      "family": "J",
+      "title": "실행 계획만 있는 안건",
+      "serviceKey": "U04",
+      "primaryScreen": "review",
+      "conditionSummary": "선택 완료; 적용 일정은 미래; 완료 증거 없음"
+    },
+    {
+      "key": "CS-J05",
+      "family": "J",
+      "title": "후속 자료로 재검토",
+      "serviceKey": "U07",
+      "primaryScreen": "review",
+      "conditionSummary": "과거 고정 평가·선택은 유지; 다음 기간 비용 증가 신호"
+    },
+    {
+      "key": "CS-J06",
+      "family": "J",
+      "title": "근거 접근 제한과 복구",
+      "serviceKey": "U11",
+      "primaryScreen": "review",
+      "conditionSummary": "특정 근거의 현재 접근 회수; 별도 적법한 근거 개정으로 복구"
+    }
+  ]
+}

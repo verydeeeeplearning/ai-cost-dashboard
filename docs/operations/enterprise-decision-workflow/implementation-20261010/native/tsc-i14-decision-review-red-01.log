@@ -1,0 +1,141 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |dom| test/unit/presentation/enterprise/supply-chain-decision-review-page.test.tsx (2 tests | 1 failed) 28ms
+   ❯ 새 고정 pin의 D03 진입 (2)
+     × 새 형식도 기존 검토·승인·예산 client에 명시 namespace와 같은 pin을 전달한다 23ms
+ ❯ |node| test/unit/application/enterprise/supply-chain-decision-review.test.ts (6 tests | 6 failed) 88ms
+   ❯ 새 고정 문서를 기존 D03 검토 흐름으로 읽기 (6)
+     × 기존 GET에 명시 새 query를 허용하고 실제 새 typed 평가를 반환한다 56ms
+     × 인증 client는 새 namespace를 명시 전달하며 구형 호출에는 주입하지 않는다 8ms
+     × 새 문서 원값·보류·검토 목록을 같은 pin에서 읽고 전체 TCA·지급은 미확인으로 둔다 6ms
+     × 현재 원천 권리 철회는 기존 검토 목록이나 보류 기록으로 우회하지 않는다 8ms
+     × 미확인 QA는 권리 있는 review-only 제출 가능성을 없애지 않는다 5ms
+     × 같은 새 평가의 실제 계약 분류 목록을 읽으며 계약 없는 금액을 만들지 않는다 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/supply-chain-decision-review-page.test.tsx > 새 고정 pin의 D03 진입 > 새 형식도 기존 검토·승인·예산 client에 명시 namespace와 같은 pin을 전달한다
+Error: expect(element).not.toBeInTheDocument()
+
+expected document not to contain element, found <p
+  data-testid="workspace-only"
+>
+  선택만 보이는 우회 화면
+</p> instead
+ ❯ test/unit/presentation/enterprise/supply-chain-decision-review-page.test.tsx:38:56
+     36|       }),
+     37|     )
+     38|     expect(screen.queryByTestId('workspace-only')).not.toBeInTheDocume…
+       |                                                        ^
+     39|     expect(JSON.parse(screen.getByTestId('review-context').textContent…
+     40|       organizationId: uid(100),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  |node| test/unit/application/enterprise/supply-chain-decision-review.test.ts > 새 고정 문서를 기존 D03 검토 흐름으로 읽기 > 기존 GET에 명시 새 query를 허용하고 실제 새 typed 평가를 반환한다
+AssertionError: expected 400 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 400
+
+ ❯ test/unit/application/enterprise/supply-chain-decision-review.test.ts:97:29
+     95|     const response = await callRoute(route, new Request(`https://examp…
+     96|       { organizationId: f.scope.organizationId, caseId: f.input.caseId…
+     97|     expect(response.status).toBe(200)
+       |                             ^
+     98|     expect(response.headers.get('Cache-Control')).toBe('private, no-st…
+     99|     expect(response.body).toHaveProperty('evaluation.document.format',…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  |node| test/unit/application/enterprise/supply-chain-decision-review.test.ts > 새 고정 문서를 기존 D03 검토 흐름으로 읽기 > 인증 client는 새 namespace를 명시 전달하며 구형 호출에는 주입하지 않는다
+AssertionError: expected null to be 'token-supply-chain/1' // Object.is equality
+
+- Expected:
+"token-supply-chain/1"
+
++ Received:
+null
+
+ ❯ test/unit/application/enterprise/supply-chain-decision-review.test.ts:107:131
+    105|     const client = new DecisionReviewViewApiClient(api)
+    106|     await Reflect.apply(client.read, client, [f.scope, f.input.caseId,…
+    107|     expect(new URL(String(vi.mocked(api.request).mock.calls[0]![0]), '…
+       |                                                                                                                                   ^
+    108|     await client.read(f.scope, f.input.caseId, f.stored.id, f.stored.d…
+    109|     expect(new URL(String(vi.mocked(api.request).mock.calls[1]![0]), '…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  |node| test/unit/application/enterprise/supply-chain-decision-review.test.ts > 새 고정 문서를 기존 D03 검토 흐름으로 읽기 > 새 문서 원값·보류·검토 목록을 같은 pin에서 읽고 전체 TCA·지급은 미확인으로 둔다
+PlatformError: NOT_FOUND
+ ❯ setup test/unit/application/enterprise/supply-chain-decision-review.test.ts:69:24
+     67|   const legacy = vi
+     68|     .spyOn(EnterpriseDecisions.prototype, 'readDecisionEvaluationInSna…
+     69|     .mockRejectedValue(new PlatformError('NOT_FOUND'))
+       |                        ^
+     70|   const newReader = vi
+     71|     .spyOn(EnterpriseDecisions.prototype, 'readSupplyChainEvaluationIn…
+ ❯ test/unit/application/enterprise/supply-chain-decision-review.test.ts:112:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  |node| test/unit/application/enterprise/supply-chain-decision-review.test.ts > 새 고정 문서를 기존 D03 검토 흐름으로 읽기 > 현재 원천 권리 철회는 기존 검토 목록이나 보류 기록으로 우회하지 않는다
+AssertionError: expected PlatformError: NOT_FOUND { …(5) } to match object { code: 'EVIDENCE_ACCESS_REVOKED' }
+(5 matching properties omitted from actual)
+
+- Expected
++ Received
+
+- {
+-   "code": "EVIDENCE_ACCESS_REVOKED",
++ PlatformError {
++   "code": "NOT_FOUND",
+  }
+
+ ❯ test/unit/application/enterprise/supply-chain-decision-review.test.ts:140:77
+    138|     const f = await setup()
+    139|     f.newReader.mockRejectedValue(new PlatformError('EVIDENCE_ACCESS_R…
+    140|     await expect(new ReadDecisionReview(f.deps).execute(f.context, f.i…
+       |                                                                             ^
+    141|       code: 'EVIDENCE_ACCESS_REVOKED',
+    142|     })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  |node| test/unit/application/enterprise/supply-chain-decision-review.test.ts > 새 고정 문서를 기존 D03 검토 흐름으로 읽기 > 미확인 QA는 권리 있는 review-only 제출 가능성을 없애지 않는다
+PlatformError: NOT_FOUND
+ ❯ setup test/unit/application/enterprise/supply-chain-decision-review.test.ts:69:24
+     67|   const legacy = vi
+     68|     .spyOn(EnterpriseDecisions.prototype, 'readDecisionEvaluationInSna…
+     69|     .mockRejectedValue(new PlatformError('NOT_FOUND'))
+       |                        ^
+     70|   const newReader = vi
+     71|     .spyOn(EnterpriseDecisions.prototype, 'readSupplyChainEvaluationIn…
+ ❯ test/unit/application/enterprise/supply-chain-decision-review.test.ts:145:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  |node| test/unit/application/enterprise/supply-chain-decision-review.test.ts > 새 고정 문서를 기존 D03 검토 흐름으로 읽기 > 같은 새 평가의 실제 계약 분류 목록을 읽으며 계약 없는 금액을 만들지 않는다
+PlatformError: NOT_FOUND
+ ❯ setup test/unit/application/enterprise/supply-chain-decision-review.test.ts:69:24
+     67|   const legacy = vi
+     68|     .spyOn(EnterpriseDecisions.prototype, 'readDecisionEvaluationInSna…
+     69|     .mockRejectedValue(new PlatformError('NOT_FOUND'))
+       |                        ^
+     70|   const newReader = vi
+     71|     .spyOn(EnterpriseDecisions.prototype, 'readSupplyChainEvaluationIn…
+ ❯ test/unit/application/enterprise/supply-chain-decision-review.test.ts:161:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  7 failed | 1 passed (8)
+   Start at  08:04:40
+   Duration  6.67s (transform 41%, import 31%, environment 20%, setup 6%, tests 2%)
+

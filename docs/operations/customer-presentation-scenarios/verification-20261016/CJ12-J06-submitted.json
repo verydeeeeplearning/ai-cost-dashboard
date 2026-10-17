@@ -1,0 +1,68 @@
+{
+  "case": "CS-J06",
+  "status": 201,
+  "submitted": {
+    "item": {
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "dataMode": "demo",
+      "requestId": "52d0bfbd-a5cd-407b-bc08-1024fe054e54",
+      "revisionId": "e4512245-fc4c-4f3f-b85d-bf4f1937e712",
+      "generation": 1,
+      "caseId": "bf22e5e7-f3a4-87bb-8858-cc516ae0d184",
+      "caseRevisionId": "ed1a868e-6076-8df6-87a2-40d879fbc025",
+      "evaluationRunId": "31a4261d-4322-8be2-8c51-645f672795a3",
+      "evaluationFingerprint": "27006cfe431ddd37050771843f5fe3575d980e0965736753220476be9e4c9e87",
+      "state": "submitted",
+      "ownerRole": "admin",
+      "assigneeUserId": null,
+      "reason": "현재 이용권이 있는 적법한 교체 입력과 새 고정 평가를 검토합니다.",
+      "supersedesRequestId": null,
+      "workItemId": "206f9696-e4f8-4730-b698-ec4799a5d0cd",
+      "syntheticDependency": true,
+      "reviewedMeans": "review_only",
+      "availableTransitions": [
+        "changes_requested",
+        "reviewed",
+        "rejected",
+        "withdrawn"
+      ],
+      "canAssign": true,
+      "nextActionOwner": {
+        "kind": "reviewer",
+        "userId": null,
+        "role": "admin"
+      },
+      "supersededRequestExpectedHead": null
+    },
+    "assigneeOptions": {
+      "roles": [
+        "editor",
+        "admin"
+      ],
+      "users": [
+        {
+          "userId": "00000000-0000-4000-8000-000000000101",
+          "displayName": "관리자",
+          "roles": [
+            "admin"
+          ]
+        },
+        {
+          "userId": "00000000-0000-4000-8000-000000000102",
+          "displayName": "구성원",
+          "roles": [
+            "editor"
+          ]
+        }
+      ]
+    }
+  },
+  "buttons": [
+    "검토 요청 다시 조회",
+    "검토 초안 저장",
+    "검토 요청 제출",
+    "저장 기록 다시 열기",
+    "검토 기록 저장"
+  ],
+  "url": "http://localhost:56632/enterprise/presentation?organizationId=00000000-0000-4000-8000-000000000201&dataMode=demo&presentationSession=828ed404-1d8e-46c2-ae1e-8bdd94d52d64&dataset=enterprise-presentation%2F2026-10-v1&presentationCase=CS-J06&workspace=1&evaluationRunId=31a4261d-4322-8be2-8c51-645f672795a3"
+}

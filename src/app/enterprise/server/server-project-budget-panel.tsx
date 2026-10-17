@@ -1,4 +1,5 @@
 'use client'
+import { ServerCommandErrorView } from '@/presentation/enterprise/server-command-error-view'
 import { useState } from 'react'
 import type { BaselineListDto } from '@/application/platform/dtos/budgets'
 import { EnterpriseProjectBudgetApiClient } from '@/infrastructure/api-client/enterprise-project-budget-api-client'
@@ -35,7 +36,7 @@ export function ServerProjectBudgetPanel({ projectId }: { readonly projectId: st
         승인이나 예약·연결을 대신하지 않습니다. 실제 지급·고객 승인이 아닙니다.
       </ScreenNotice>
       <p>고정 프로젝트 {projectId}</p>
-      {command.error && <p role="alert">{command.error}</p>}
+      <ServerCommandErrorView error={command.error} details={command.errorDetails} />
       <label className={styles.form}>
         예산 승인 원래 계산 run ID
         <input
@@ -59,7 +60,11 @@ export function ServerProjectBudgetPanel({ projectId }: { readonly projectId: st
       >
         독립 예산 승인 확인
       </ScreenAction>
-      <ScreenAction unavailable={command.busy} onClick={() => void command.run(load)}>
+      <ScreenAction
+        unavailable={command.busy}
+        unavailableReason={'요청을 처리하고 있습니다.'}
+        onClick={() => void command.run(load)}
+      >
         현재 권한으로 예산 기준선 다시 조회
       </ScreenAction>
       {list && (
@@ -98,6 +103,9 @@ export function ServerProjectBudgetPanel({ projectId }: { readonly projectId: st
         <ScreenAction onClick={() => setConfirm(false)}>예산 승인 취소</ScreenAction>
         <ScreenAction
           unavailable={command.busy || !list}
+          unavailableReason={
+            command.busy ? '요청을 처리하고 있습니다.' : '현재 목록를 먼저 확인하세요.'
+          }
           onClick={() => {
             setConfirm(false)
             void command.run(async (signal) => {

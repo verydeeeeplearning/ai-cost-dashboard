@@ -30,7 +30,8 @@ export class ReadDecisionHome {
     private readonly deps: {
       readonly unitOfWork: EnterpriseObservationUnitOfWork
       readonly workItems: Pick<ManageDecisionWorkItems, 'listInSnapshot'>
-      readonly decisions: Pick<EnterpriseDecisions, 'readWorkflowEvaluationInSnapshot'>
+      readonly decisions: Pick<EnterpriseDecisions, 'readWorkflowEvaluationInSnapshot'> &
+        Partial<Pick<EnterpriseDecisions, 'readSupplyChainEvaluationInSnapshot'>>
       readonly jobs: Pick<DecisionAnalysisJobs, 'readInSnapshot'>
       readonly requestNow?: () => Date
     },
@@ -51,7 +52,9 @@ export class ReadDecisionHome {
     ]
     const records = []
     for (const id of ids) {
-      const record = await tx.evaluations.getWorkflowById(scope, id)
+      const record =
+        (await tx.evaluations.getWorkflowById(scope, id)) ??
+        (await tx.evaluations.getSupplyChainById?.(scope, id))
       if (record) records.push(record)
     }
     if (records.length !== 1) return null
@@ -65,6 +68,32 @@ export class ReadDecisionHome {
     )
       throw new PlatformError('INTEGRITY_VIOLATION')
     const caseId = caseRevision.entityId
+    if (record.document.format === 'ai-cost-dashboard/token-supply-chain-evaluation') {
+      if (!this.deps.decisions.readSupplyChainEvaluationInSnapshot)
+        throw new PlatformError('UNSUPPORTED_SCHEMA_VERSION')
+      const fixed = await this.deps.decisions.readSupplyChainEvaluationInSnapshot(
+        context,
+        { scope, caseId, evaluationRunId: record.id },
+        tx,
+        'read',
+      )
+      return {
+        name: caseRevision.name,
+        purpose: caseRevision.purpose,
+        caseId,
+        evaluationRunId: fixed.id,
+        contractVersion: 'token-supply-chain/1',
+        period: fixed.document.result.context.period,
+        href: `/enterprise/${scope.organizationId}/decision-cases/${caseId}/workspace?${new URLSearchParams(
+          {
+            dataMode: scope.dataMode,
+            evaluationRunId: fixed.id,
+            fingerprint: fixed.document.fingerprint,
+            contractVersion: 'token-supply-chain/1',
+          },
+        )}`,
+      }
+    }
     const fixed = await this.deps.decisions.readWorkflowEvaluationInSnapshot(
       context,
       { scope, caseId, evaluationRunId: record.id },
@@ -101,6 +130,7 @@ export class ReadDecisionHome {
         const link = await this.link(context, input.scope, item, tx)
         if (!link) continue
         caseLinks[item.workItemId] = link
+        if (link.contractVersion === 'token-supply-chain/1') continue
         if (trend.status === 'available') continue
         const jobId = await tx.analysisJobs?.latest(input.scope, {
           caseId: link.caseId,
@@ -145,15 +175,17 @@ export class ReadDecisionHome {
     context: RequestContext,
     input: DecisionWorkItemListInput,
   ): Promise<DecisionHomeDto> {
-    const first = await this.deps.unitOfWork.readSnapshot((tx) => this.project(context, input, tx))
+    const first = await this.deps.unitOfWork.readSnapshot((tx) =>
+      this.deps.workItems.listInSnapshot(context, input, tx),
+    )
     // 현재 권리·목록·분석을 같은 새 snapshot에서 다시 읽고 그 결과만 반환합니다.
     return this.deps.unitOfWork.readSnapshot(async (tx) => {
       const checked = await this.project(
         { ...context, now: this.deps.requestNow?.() ?? context.now },
-        { ...input, asOf: first.workItems.asOf },
+        { ...input, asOf: first.asOf },
         tx,
       )
-      if (checked.workItems.fingerprint !== first.workItems.fingerprint)
+      if (checked.workItems.fingerprint !== first.fingerprint)
         throw new PlatformError('FINGERPRINT_CHANGED')
       return checked
     })

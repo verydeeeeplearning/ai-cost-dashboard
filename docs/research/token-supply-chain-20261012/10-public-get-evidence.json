@@ -1,0 +1,128 @@
+{
+  "research_date": "2026-10-12",
+  "publisher": "METR",
+  "purpose": "키 없는 작은 공개 GET의 경로·버전·필드 확인. benchmark 실행 또는 상업 이용 허가를 의미하지 않습니다.",
+  "website_status": {
+    "url": "https://metr.org/time-horizons/",
+    "last_updated_display": "2026-09-08",
+    "actively_updated": false,
+    "displayed_success_levels": [0.5, 0.8],
+    "displayed_versions": ["TH1.0", "TH1.1"],
+    "unreliable_above_human_hours": 16
+  },
+  "downloads": [
+    {
+      "url": "https://metr.org/assets/benchmark_results_1_1.yaml",
+      "http_status": 200,
+      "bytes": 16255,
+      "sha256": "aae31902b0519a4da73e16643915e5e8aca13cd3315c3aac893ce3d6dfe92ad9",
+      "benchmark_name": "METR-Horizon-v1.1",
+      "long_tasks_version": "799cc9c4b4483a93fc3445623a49ea1bd74fdeb2",
+      "fields": [
+        "benchmark_name",
+        "doubling_time_in_days",
+        "long_tasks_version",
+        "results",
+        "metrics",
+        "average_score",
+        "p50_horizon_length",
+        "p80_horizon_length",
+        "estimate",
+        "ci_low",
+        "ci_high",
+        "release_date",
+        "scaffolds"
+      ]
+    },
+    {
+      "url": "https://metr.org/assets/benchmark_results_1_0.yaml",
+      "http_status": 200,
+      "bytes": 14328,
+      "benchmark_name": "METR-Horizon-v1.0",
+      "note": "크기와 첫 부분 schema만 확인했습니다. 이 증거 파일에는 본문이나 hash를 저장하지 않았습니다."
+    },
+    {
+      "url": "https://metr.org/assets/task_results_1_1.yaml",
+      "http_status": 200,
+      "bytes": 686419,
+      "sha256": "4f85fbf03cbf8b43af102ff17db6bbb4963b3c98784e90f81fb71a146cf26b07",
+      "long_tasks_version": "799cc9c4b4483a93fc3445623a49ea1bd74fdeb2",
+      "swaa_version": "f6cc84052e2a79dd540766c8a1b15ff399696371",
+      "fields": [
+        "agents",
+        "coefficient",
+        "intercept",
+        "release_date",
+        "tasks",
+        "task_id",
+        "human_minutes",
+        "n_successes",
+        "n_runs",
+        "task_weight"
+      ]
+    }
+  ],
+  "analysis_repository": {
+    "url": "https://github.com/METR/eval-analysis-public",
+    "main_commit_sha": "52cb829c7a2efb2d659285c4b1768d191d97f8d2",
+    "commit_date": "2026-03-06T00:59:28Z",
+    "root_license_get_status": 404,
+    "root_license_found_in_tree": false,
+    "commercial_reuse_status": "unconfirmed",
+    "pipeline_bootstrap_samples": 1000,
+    "raw_run_sample": {
+      "url": "https://raw.githubusercontent.com/METR/eval-analysis-public/52cb829c7a2efb2d659285c4b1768d191d97f8d2/reports/time-horizon-1-1/data/raw/runs.jsonl",
+      "http_status": 206,
+      "requested_range": "bytes=0-16383",
+      "first_line_characters": 634,
+      "full_file_downloaded": false,
+      "fields": [
+        "task_id",
+        "task_family",
+        "run_id",
+        "alias",
+        "model",
+        "score_cont",
+        "score_binarized",
+        "fatal_error_from",
+        "human_minutes",
+        "human_score",
+        "human_source",
+        "task_source",
+        "generation_cost",
+        "human_cost",
+        "time_limit",
+        "started_at",
+        "completed_at",
+        "task_version",
+        "tokens_count",
+        "cloned",
+        "scaffold",
+        "equal_task_weight",
+        "invsqrt_task_weight"
+      ],
+      "observed_zero_cost_meaning": "unconfirmed; 실제 무료로 해석하지 않습니다."
+    }
+  },
+  "latest_time_horizon_paper": {
+    "url": "https://arxiv.org/abs/2503.14499",
+    "version": "v4",
+    "date": "2026-07-10",
+    "paper_license": "CC-BY-4.0",
+    "reported_horizon_ci_level": 0.95,
+    "reported_bootstrap_samples": 10000,
+    "note": "논문 설정과 저장소 pipeline 설정은 일치한다고 단정하지 않습니다. 논문 권리를 사이트 YAML·raw runs·코드에 확대하지 않습니다."
+  },
+  "not_performed": [
+    "모델 호출",
+    "benchmark 실행",
+    "보호 asset 다운로드",
+    "큰 raw runs 전체 다운로드",
+    "고객 API",
+    "계정/자격 증명 설정",
+    "서버",
+    "빌드",
+    "제품 수정",
+    "push"
+  ]
+}

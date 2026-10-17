@@ -1,0 +1,318 @@
+/* 제목 바로 오른쪽에 단가 조건과 기간별 직원 수를 둔다. 양 끝으로 벌리면 제목과 입력 사이가 넓게 비어 연결이 끊긴다. */
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  gap: 12px 48px;
+}
+.workloadSections fieldset {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+  border: 1px solid var(--line);
+  margin: 16px 0;
+  padding: 16px;
+  min-width: 0;
+}
+.workloadSections .input {
+  max-width: 100%;
+}
+
+/* 판 제목이다. 요약 화면의 판 제목과 같은 크기와 파란 점을 사용한다. */
+.heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.heading::before {
+  content: '';
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.globals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  align-items: start;
+}
+
+.employees {
+  width: 132px;
+}
+
+.field {
+  display: grid;
+  align-content: start;
+  gap: 3px;
+  min-width: 0;
+}
+
+.label {
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+}
+
+/* 표의 열 너비가 입력의 최소 너비를 반영하도록 최소 너비를 0으로 줄이지 않는다. */
+.control {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.input {
+  font: inherit;
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  padding: 4px 6px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  width: 100%;
+  min-width: 0;
+}
+
+/*
+ * 입력 칸보다 긴 값은 말줄임표로 잘린 사실을 표시한다. 말줄임표가 없으면, 예를 들어 1366×768의 좁은 입력 칸에서
+ * 100000은 마지막 숫자가 일부 가려진다. 반면 입력 칸에 초점이 있으면, 브라우저는 말줄임표를 표시하지 않는다. 예를
+ * 들어 Tab으로 초점을 옮기면, 브라우저가 값 전체를 선택하고, 값의 앞부분을 표시한다. 또한 End 키나 방향키로 캐럿을
+ * 옮기면, 브라우저가 캐럿 위치까지 스크롤한다.
+ */
+input.input {
+  text-overflow: ellipsis;
+}
+
+.input[data-user-input='true'] {
+  border-color: var(--accent);
+  background: var(--accent-weak);
+}
+
+/* 저장한 기준값과 다른 값을 입력한 칸은 변경 값 고리로 표시한다. 신규 초안의 빈 칸은 고리를 표시하지 않는다. */
+.input[data-user-input='true']:not([data-draft]) {
+  box-shadow: var(--changed-ring);
+}
+
+/* 변경 값 고리와 초점 표시가 겹치지 않도록, 고리가 있는 칸의 초점 표시는 고리 바깥에 둔다. */
+.input[data-user-input='true']:not([data-draft]):focus-visible {
+  outline-offset: 5px;
+}
+
+.input[aria-invalid='true'] {
+  border-color: var(--crit);
+}
+
+.reset {
+  flex: none;
+  font: inherit;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  line-height: 1;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  white-space: nowrap;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink-2);
+  cursor: pointer;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .reset:hover {
+    background: var(--surface-2);
+  }
+}
+
+/*
+ * 입력 아래의 설명 줄에는 입력의 설명(예를 들어 단가 조건, 기준 등급, 기준값의 설명)과 되돌리기 버튼을 배치한다. 설명
+ * 줄은 줄을 바꿀 수 있으므로, 설명 줄의 최소 폭은 버튼 폭과 설명의 가장 긴 단어 폭 중 넓은 쪽이다. 따라서 되돌리기
+ * 버튼과 기준값 설명은 입력의 최소 폭보다 좁아 조건 표의 열 폭을 늘리지 않는다. 반면 최소 폭을 0으로 줄이지 않으므로,
+ * 입력보다 긴 단어는 옆 열로 넘치지 않고 열 폭을 늘린다.
+ */
+.noteRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 4px;
+}
+
+.note {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: 1.4;
+  color: var(--accent-ink);
+}
+
+.error {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: 1.4;
+  color: var(--crit-ink);
+}
+
+.globals .note {
+  color: var(--muted);
+  max-width: 400px;
+}
+
+/* 설명이 선택 칸보다 넓어도 선택 칸은 선택지 길이에 맞는 폭을 유지한다. */
+.globals select.input {
+  width: 220px;
+  max-width: 100%;
+}
+
+.alert {
+  border: 1px solid var(--crit);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  font-size: var(--text-sm);
+  color: var(--crit-ink);
+  overflow-wrap: anywhere;
+}
+
+.alert ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+/*
+ * 기준값 설명 안의 화면 낭독기용 문구(.srOnly)는 절대 위치이므로, 표 영역을 위치 기준으로 지정해 표 영역 안에서 잘리게
+ * 한다. 위치 기준이 없으면 좁은 화면에서 오른쪽 열의 문구가 페이지 전체의 가로 스크롤 범위를 늘린다.
+ */
+.tableWrap {
+  position: relative;
+  overflow-x: auto;
+}
+
+.table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: var(--text-sm);
+}
+
+/*
+ * 조건 표는 표 영역의 폭을 채우므로, 표 영역이 조건 표의 최소 폭보다 넓으면, 브라우저가 남는 폭을 열마다 한 줄
+ * 폭(max-content)에 따라 배분한다. 따라서 셀의 오류 문구와 설명 줄이 열의 한 줄 폭에 반영되면, 문구를 표시할 때 열
+ * 폭이 달라지고, 열을 공유하는 모든 행의 입력 칸이 좌우로 이동한다. 예를 들어 오류 문구와 설명 줄의 너비를 지정하지
+ * 않으면, 2560×1440에서 응답 속도 목표의 오류 문구 2개와 기준 등급 설명을 표시할 때 입력 칸이 최대 약 37px 이동한다.
+ *
+ * 반면 오류 문구와 설명 줄의 너비를 최소 폭(min-content)으로 지정하면, 열 폭 계산에는 최소 폭만 반영된다. 또한
+ * `min-width: 100%`로 셀의 폭을 채우므로, 문구는 셀 폭 안에서 줄을 바꾼다. 따라서 오류 문구와 설명 줄의 최소 폭이
+ * 같은 셀의 입력 칸이나 선택 상자보다 좁으면, 문구를 표시해도, 열 폭은 바뀌지 않는다. 다만 최소 폭이 입력 칸이나
+ * 선택 상자보다 넓은 문구(예를 들어 응답 속도 설명의 '1,000,000,000')를 표시하면, 문구가 셀 밖으로 넘치지 않도록 열이
+ * 넓어진다. 또한 문구가 행 높이를 늘려 페이지에 세로 스크롤 막대가 새로 나타나면, 스크롤 막대가 본문 폭을 차지하는
+ * 환경(예를 들어 Windows 기본 설정)에서는 표 영역이 좁아지므로, 열 폭이 줄고, 입력 칸이 이동한다.
+ */
+.table .error,
+.table .noteRow {
+  width: min-content;
+  min-width: 100%;
+}
+
+/* 선택 상자는 선택지가 잘리지 않는 고정 너비를 쓰고, 숫자 입력은 최소 너비를 두고 열 너비를 채운다. */
+.table select.input {
+  width: 128px;
+  min-width: 128px;
+}
+
+.table .dataColumn select.input {
+  width: 156px;
+  min-width: 156px;
+}
+
+.table input.input {
+  min-width: 58px;
+}
+
+/*
+ * 짧은 값의 입력 칸은 최소 너비를 기본 입력 칸(58px)보다 줄여, 1440px 화면에서도 월 토큰 수요 열까지 표시한다.
+ * 또한 좌우 여백을 1px로 줄여, 내용 폭을 늘린다. 표 숫자 5자리의 글꼴 폭(5ch)에 테두리·여백 4px과 여유 3px을
+ * 더하므로, 0의 기본 폭과 표 숫자 폭이 다른 글꼴이나 반올림에서도 32768을 온전히 표시한다.
+ *
+ * 또한 오류 문구는 본문의 `word-break: keep-all` 규칙에 따라 한글 어절을 나누지 않으므로, 오류 문구의 최소 폭은
+ * 가장 넓은 어절의 폭이다. 조건 표의 오류 문구에서 가장 넓은 어절은 맑은 고딕 11.5px에서 46px('입력한다',
+ * '이상으로')이고, 최소 너비(47px)보다 좁다. Linux의 대체 글꼴에서 어절이 더 넓어져도, 오류 문구는 셀 안에서 줄을
+ * 바꾼다. 따라서 오류 문구를 표시해도, 열 폭이 달라지지 않는다.
+ */
+.table input.input[data-size='compact'] {
+  min-width: max(47px, calc(5ch + 7px));
+  padding-inline: 1px;
+  font-family: var(--font-num);
+}
+
+/* Linux 대체 글꼴에서 오류 문구의 어절이 입력 칸보다 넓어도, 문구를 셀 안에서 줄 바꾼다. */
+.table .error,
+.table .note {
+  overflow-wrap: anywhere;
+}
+
+/*
+ * 셀의 좌우 여백을 2px로 두어, 14px 숫자 입력에 필요한 폭을 확보한다. 1440px 화면의 세로 스크롤 막대와 오류 문구도
+ * 같은 내용 폭 안에서 다룬다. 또한 수요 가정을 바꿔도, 월 토큰 수요가 5자 이하(예를 들어 '51.9B', '7420T')로
+ * 표시되면, 조건 표는 넘치지 않는다. 반면 월 토큰 수요가 약 1경 이상이 되어, '15,800T'처럼 7자 이상으로 표시되면, 월
+ * 토큰 수요 열이 넓어지므로, 조건 표는 표 영역 안에서 가로로 스크롤할 수 있다.
+ */
+.table th,
+.table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 6px 2px;
+  border-bottom: 1px solid var(--line);
+}
+
+.table thead th {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--muted);
+  vertical-align: bottom;
+}
+
+/* 기간이 1개이면 열 묶음이 한 열이므로, 묶음 제목이 줄바꿈되지 않게 한다. */
+.table thead .group {
+  text-align: center;
+  color: var(--ink-2);
+  white-space: nowrap;
+  border-bottom-color: var(--line-strong);
+}
+
+.workload {
+  font-weight: 600;
+  white-space: nowrap;
+  padding-top: 10px;
+}
+
+.tokens,
+.table thead .tokensHeader {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.tokens {
+  font-family: var(--font-num);
+  padding-top: 10px;
+}
+
+.hint {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}

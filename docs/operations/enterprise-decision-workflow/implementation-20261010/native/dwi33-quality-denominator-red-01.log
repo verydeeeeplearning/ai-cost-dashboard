@@ -1,0 +1,39 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/domain/enterprise/decision-followup-cohort.test.ts (4 tests | 1 failed) 29ms
+   ❯ 실제 적용 범위에 고정한 후속 비교 (4)
+     × 지연·부분 적용을 명시하고 별도 조정 기준을 사용하면서 원래 계획을 보존합니다 24ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/domain/enterprise/decision-followup-cohort.test.ts > 실제 적용 범위에 고정한 후속 비교 > 지연·부분 적용을 명시하고 별도 조정 기준을 사용하면서 원래 계획을 보존합니다
+AssertionError: expected { status: 'calculated', …(3) } to match object { status: 'calculated', …(3) }
+(2 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "actual": "0.5",
+-   "denominator": "2",
+-   "denominatorBasis": "expected_population",
+    "status": "calculated",
+  }
+
+ ❯ test/unit/domain/enterprise/decision-followup-cohort.test.ts:25:28
+     23|     })
+     24|     expect(result.labor).toMatchObject({ status: 'calculated', saved: …
+     25|     expect(result.quality).toMatchObject({ status: 'calculated', actua…
+       |                            ^
+     26|     expect(result.claimEligibility).toEqual({
+     27|       causalEffect: false,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  00:35:24
+   Duration  338ms (transform 66%, import 18%, tests 14%, worker 2%)
+

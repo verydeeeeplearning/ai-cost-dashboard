@@ -16,6 +16,12 @@ export interface EnterpriseObservationRepository extends RevenueImportRepository
     kind: ObservationKind,
     entityId: string,
   ): Promise<ObservationHead | null>
+  /** 쓰기 전용이며 기존 revise CAS와 같은 identity row를 잠급니다. */
+  lockCurrent?(
+    scope: EnterpriseScope,
+    kind: ObservationKind,
+    entityId: string,
+  ): Promise<ObservationHead | null>
   save(
     revision: ObservationRevision,
     expected: { readonly revisionId: string | null; readonly generation: number },

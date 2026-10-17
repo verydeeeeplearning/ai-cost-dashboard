@@ -146,7 +146,7 @@ test('새 화면 4개는 해상도 5개에서 문서 가로 넘침 없이 표시
   )
   const source = await platformRequest(page, 'GET', `/api/scenario-revisions/${revisionId}`)
   const runs = record(source.body).runs as { id: string }[]
-  const directory = resolve('captures/phase2b-5-7')
+  const directory = resolve(process.env.PLATFORM_TEST_CAPTURE_ROOT ?? 'captures', 'phase2b-5-7')
   await mkdir(directory, { recursive: true })
   const routes = [
     { name: 'projects', path: '/projects', ready: '프로젝트' },

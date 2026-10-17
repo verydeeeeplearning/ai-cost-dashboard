@@ -1,5 +1,6 @@
 'use client'
 import { useRouter } from 'next/navigation'
+import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import type { BenchmarkGroupPageDto } from '@/application/platform/dtos/benchmarks'
 import type {
@@ -18,6 +19,7 @@ import {
 import { platformScreenError } from '@/presentation/platform/platform-error'
 import { PlatformPageGate } from '@/app/platform-page-gate'
 import { usePlatformOrganization } from '@/app/use-platform-organization'
+import { PublicEconomicPreparation } from './public-economic-preparation'
 
 const TITLE = '가격 관리'
 const PUBLIC = 'public'
@@ -281,6 +283,19 @@ export function CatalogManagementClient() {
             })
             reload()
           }}
+        />
+      )}
+      {scopeId === PUBLIC && (
+        <p>
+          <Link href="/settings/data/pipeline">공개 자료 파이프라인 상태·이용 조건·재시도</Link>
+        </p>
+      )}
+      {scopeId === PUBLIC && current && organization && (
+        <PublicEconomicPreparation
+          key={`${me?.user?.id}:${organization.id}`}
+          api={api}
+          organizationId={organization.id}
+          canPublish={me?.platformRoles.includes('price_publisher') ?? false}
         />
       )}
     </PlatformPageGate>

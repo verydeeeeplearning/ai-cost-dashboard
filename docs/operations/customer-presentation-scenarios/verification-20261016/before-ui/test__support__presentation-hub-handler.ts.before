@@ -1,0 +1,328 @@
+import { randomUUID } from 'node:crypto'
+import { ReadPresentationCases } from '@/application/enterprise/use-cases/read-presentation-cases'
+import { createPresentationCaseAccess } from '@/infrastructure/enterprise/presentation-case-target-reader'
+import { installPresentationHubRuntime } from '@/infrastructure/enterprise/presentation-hub-runtime'
+import { requireEvidenceReferenceAccess } from '@/application/enterprise/evidence-reference-access'
+import type { EnterpriseEvidenceRef } from '@/domain/enterprise/context'
+import type { EnterpriseApplicabilityTarget } from '@/domain/enterprise/evidence-source'
+import { PlatformError } from '@/application/platform/platform-errors'
+import type { PresentationHubDetail } from '@/application/enterprise/dtos/presentation-hub'
+import type { TcaEvaluationView } from '@/application/tca/evaluations'
+import {
+  presentationCsv,
+  presentationFlatRows,
+  presentationLabel,
+  presentationBusinessValue,
+} from '@/presentation/enterprise/presentation-values'
+import type { prepareFullPresentation } from './presentation-full-seed'
+
+export function installFullPresentationHub(
+  f: Awaited<ReturnType<typeof prepareFullPresentation>>,
+  origin: string,
+) {
+  if (f.receipt.state !== 'ready' || f.receipt.bindings.length !== 60)
+    throw new Error('60개 사례의 준비가 끝나지 않았습니다.')
+  const dataset = f.dataset,
+    receipt = f.receipt,
+    scope = { organizationId: receipt.organizationId, dataMode: 'demo' as const }
+  const reader = new ReadPresentationCases({
+    dataset,
+    catalog: f.catalog,
+    access: createPresentationCaseAccess(f.deps.unitOfWork),
+    targets: f.targets,
+  })
+  const context = async () => ({
+    actor: await f.deps.currentActor.current(),
+    requestId: randomUUID(),
+    now: new Date(),
+  })
+  const list = async () => {
+    const input = {
+      ...scope,
+      sessionId: receipt.sessionId,
+      datasetVersion: receipt.datasetVersion,
+      limit: 50,
+    }
+    const c = await context(),
+      first = await reader.execute(c, input),
+      second = await reader.execute(c, { ...input, page: 2 })
+    return [...first.items, ...second.items]
+  }
+  const query = new URLSearchParams({
+    ...scope,
+    presentationSession: receipt.sessionId,
+    dataset: receipt.datasetVersion,
+  })
+  const baseHref = `/enterprise/presentation?${query}`
+  const displayServiceNames = Object.fromEntries(
+    receipt.services.flatMap((s) => {
+      const name = dataset.services.find((d) => d.key === s.key)!.name
+      return [
+        [s.entityId, name],
+        [s.revisionId, name],
+      ]
+    }),
+  )
+  async function detail(key: string): Promise<PresentationHubDetail> {
+    const binding = receipt.bindings.find((r) => r.catalogKey === key),
+      definition = dataset.cases.find((r) => r.key === key)
+    if (!definition || !binding?.reads?.length) throw new PlatformError('NOT_FOUND')
+    const target = await f.targets.read(await context(), scope, binding.target)
+    if (
+      target.organizationId !== scope.organizationId ||
+      target.dataMode !== 'demo' ||
+      target.revisionId !== binding.target.revisionId ||
+      target.entityId !== binding.target.entityId
+    )
+      throw new PlatformError('INTEGRITY_VIOLATION')
+    const service = dataset.services.find((s) => s.key === definition.serviceKey)!,
+      department = dataset.departments.find((d) => d.key === service.departmentKey)!
+    const item = {
+      key,
+      family: definition.family,
+      title: definition.title,
+      conditionSummary: definition.conditionSummary,
+      serviceName: service.name,
+      departmentKey: department.key,
+      departmentName: department.name,
+      period: binding.period,
+      state: target.state,
+      href: baseHref + '&presentationCase=' + key,
+    }
+    const sections = []
+    for (const plan of binding.reads) {
+      const response = await fetch(new URL(plan.path, origin), {
+        method: plan.method,
+        headers: {
+          Origin: origin,
+          Authorization: 'Bearer synthetic-session',
+          ...(plan.body ? { 'Content-Type': 'application/json' } : {}),
+        },
+        body: plan.body ? JSON.stringify(plan.body) : undefined,
+        redirect: 'error',
+        cache: 'no-store',
+        signal: AbortSignal.timeout(60000),
+      })
+      if (response.status !== (plan.expectedStatus ?? 200))
+        throw new Error(
+          `${key}:${plan.key}:${response.status}:` + (await response.text()).slice(0, 300),
+        )
+      let source: unknown = response.status === 403 ? null : await response.json()
+      if (plan.view === 'tca' && response.status === 200) {
+        const evaluation = source as TcaEvaluationView
+        if (evaluation.document && evaluation.access === 'available') {
+          const pins = evaluation.document.scenario.tca
+          const ledgerResponse = await fetch(
+            new URL(
+              `/api/organizations/${scope.organizationId}/enterprise/tca-ledger-revisions/${pins.ledgerRevisionId}?dataMode=demo&expectedLedgerHash=${pins.ledgerHash}`,
+              origin,
+            ),
+            {
+              headers: { Origin: origin, Authorization: 'Bearer synthetic-session' },
+              redirect: 'error',
+              cache: 'no-store',
+              signal: AbortSignal.timeout(60000),
+            },
+          )
+          if (!ledgerResponse.ok) throw new PlatformError('EVIDENCE_ACCESS_REVOKED')
+          source = { ...evaluation, ledger: await ledgerResponse.json() }
+        }
+      }
+      sections.push({
+        key: plan.key,
+        title: plan.title,
+        view: plan.view,
+        status: response.status,
+        value:
+          source && typeof source === 'object' && !Array.isArray(source)
+            ? { ...source, displayServiceNames }
+            : source,
+      })
+    }
+    return {
+      item,
+      sections,
+      ...(binding.workspace?.evaluationRunId && key.startsWith('CS-A')
+        ? { workspaceHref: `${baseHref}&presentationCase=${key}&workspace=1` }
+        : {}),
+    }
+  }
+  async function reportRights(key: string, document: PresentationHubDetail, native = true) {
+    const binding = receipt.bindings.find((r) => r.catalogKey === key)!
+    for (const plan of binding.reads!)
+      if (plan.report && native) {
+        const response = await fetch(new URL(plan.report.path, origin), {
+          method: 'POST',
+          headers: {
+            Origin: origin,
+            Authorization: 'Bearer synthetic-session',
+            'Content-Type': 'application/json',
+            'Idempotency-Key': randomUUID(),
+          },
+          body: JSON.stringify(plan.report.body),
+          redirect: 'error',
+          signal: AbortSignal.timeout(60000),
+        })
+        if (!response.ok) throw new PlatformError('FORBIDDEN')
+        await response.arrayBuffer()
+      }
+    const refs = new Map<string, EnterpriseEvidenceRef>()
+    const targets: EnterpriseApplicabilityTarget[] = receipt.services.map((s) => ({
+      type: 'business_service',
+      entityId: s.entityId,
+      revisionId: s.revisionId,
+    }))
+    for (const b of receipt.bindings)
+      if (b.target.kind === 'resource' || b.target.kind === 'contract')
+        targets.push({
+          type: b.target.kind === 'resource' ? 'resource_pool' : 'commercial_contract',
+          entityId: b.target.entityId,
+          revisionId: b.target.revisionId,
+        })
+    function visit(v: unknown) {
+      if (!v || typeof v !== 'object') return
+      const r = v as Record<string, unknown>
+      if (
+        (r.scope === 'organization' || r.scope === 'public') &&
+        typeof r.dataType === 'string' &&
+        typeof r.revisionId === 'string' &&
+        typeof r.applicabilityRevisionId === 'string'
+      )
+        refs.set(
+          r.revisionId + ':' + r.applicabilityRevisionId,
+          r as unknown as EnterpriseEvidenceRef,
+        )
+      if (
+        [
+          'business_service',
+          'commercial_contract',
+          'resource_pool',
+          'provider_offering',
+          'catalog_reference',
+        ].includes(String(r.type)) &&
+        typeof r.revisionId === 'string'
+      )
+        targets.push(r as unknown as EnterpriseApplicabilityTarget)
+      Object.values(v).forEach(visit)
+    }
+    document.sections.filter((s) => s.status === 200).forEach((s) => visit(s.value))
+    const c = await context()
+    await f.deps.unitOfWork.readSnapshot(async (tx) => {
+      await tx.currentAccess.requireReadAccess({
+        actor: c.actor,
+        organizationId: scope.organizationId,
+        action: 'enterprise.read',
+      })
+      await requireEvidenceReferenceAccess(
+        tx,
+        c,
+        scope,
+        [...refs.values()],
+        targets,
+        'internal_report',
+      )
+    })
+  }
+  installPresentationHubRuntime({
+    origin,
+    workspaces: receipt.bindings
+      .filter((b) => b.catalogKey.startsWith('CS-A') && b.workspace?.evaluationRunId)
+      .map((b) => ({
+        ...scope,
+        sessionId: receipt.sessionId,
+        datasetVersion: receipt.datasetVersion,
+        catalogKey: b.catalogKey,
+        serviceId: b.serviceId,
+        organizationName: dataset.organizationName,
+        caseId: b.workspace!.caseId,
+        evaluationRunId: b.workspace!.evaluationRunId!,
+        expectedFingerprint: b.workspace!.fingerprint,
+      })),
+    bootstrap: {
+      ...scope,
+      sessionId: receipt.sessionId,
+      datasetVersion: receipt.datasetVersion,
+      organizationName: dataset.organizationName,
+      families: dataset.families,
+      departments: dataset.departments,
+    },
+    handle: async (request) => {
+      const url = new URL(request.url),
+        key = url.searchParams.get('case'),
+        csv = url.searchParams.get('format') === 'csv'
+      if (
+        url.searchParams.getAll('case').length > 1 ||
+        url.searchParams.getAll('format').length > 1
+      )
+        throw new PlatformError('MALFORMED_REQUEST')
+      const headers = { 'Cache-Control': 'private, no-store' }
+      if (!key) {
+        const items = (await list()).filter((r) => {
+          const q = (url.searchParams.get('query') ?? '').toLocaleLowerCase('ko-KR')
+          return (
+            (!url.searchParams.get('family') || r.family === url.searchParams.get('family')) &&
+            (!url.searchParams.get('department') ||
+              r.departmentKey === url.searchParams.get('department')) &&
+            (!url.searchParams.get('state') || r.state === url.searchParams.get('state')) &&
+            [r.key, r.title, r.serviceName, r.departmentName, r.conditionSummary]
+              .join(' ')
+              .toLocaleLowerCase('ko-KR')
+              .includes(q)
+          )
+        })
+        return csv
+          ? new Response(
+              presentationCsv([
+                ['사례', '제목', '서비스', '부서', '상태', '시작', '종료'],
+                ...items.map((r) => [
+                  r.key,
+                  r.title,
+                  r.serviceName,
+                  r.departmentName,
+                  presentationLabel(r.state),
+                  r.period.start,
+                  r.period.end,
+                ]),
+              ]),
+              {
+                headers: {
+                  ...headers,
+                  'Content-Type': 'text/csv; charset=utf-8',
+                  'Content-Disposition': 'attachment; filename="cases.csv"',
+                },
+              },
+            )
+          : Response.json({ items, total: items.length }, { headers })
+      }
+      const value = await detail(key)
+      if (!csv) return Response.json(value, { headers })
+      await reportRights(key, value, false)
+      const rows = [
+        ['사례', '구분', '항목', '값'],
+        ...value.sections.flatMap((s) =>
+          s.status === 403
+            ? [[key, s.title, '상태', '접근 제한']]
+            : presentationFlatRows(presentationBusinessValue(s.value)).map((r) => [
+                key,
+                s.title,
+                ...r,
+              ]),
+        ),
+      ]
+      const content = presentationCsv(rows)
+      await reportRights(key, value)
+      await f.targets.read(
+        await context(),
+        scope,
+        receipt.bindings.find((r) => r.catalogKey === key)!.target,
+      )
+      return new Response(content, {
+        headers: {
+          ...headers,
+          'Content-Type': 'text/csv; charset=utf-8',
+          'Content-Disposition': `attachment; filename="${key}.csv"`,
+        },
+      })
+    },
+  })
+}

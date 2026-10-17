@@ -12,6 +12,7 @@ import {
 } from '../unit/domain/enterprise/decision-fixtures'
 import { decisionWorkspaceScreenFixture } from './decision-workspace-screen'
 import { timelineFixture } from './contract-transition-fixture'
+import { summarizePaymentClassification } from '@/domain/enterprise/payment-classification'
 
 /** 화면 상태 시험 전용입니다. 실제 저장·권한·금액 대사는 SQL 시험에서 확인합니다. */
 export async function decisionReviewUiFixture(): Promise<DecisionReviewView> {
@@ -30,6 +31,15 @@ export async function decisionReviewUiFixture(): Promise<DecisionReviewView> {
     document,
   }
   const action = { allowed: false, reasonCode: 'FORBIDDEN' }
+  const paymentClassification = investmentToJson(
+    summarizePaymentClassification(
+      packet,
+      packet.period,
+      packet.currency,
+      packet.keep.map((item) => item.contract),
+      null,
+    ),
+  ) as DecisionReviewView['g06']['alternatives'][number]['paymentClassification']
   return {
     ...decisionScope,
     caseId: caseRevision.entityId,
@@ -56,8 +66,14 @@ export async function decisionReviewUiFixture(): Promise<DecisionReviewView> {
       initialExpenditure: {
         status: 'unknown',
         reasonCode: 'INITIAL_PAYMENT_CLASSIFICATION_UNFIXED',
+        missingFields: ['phase'],
       },
-      capitalExpenditure: { status: 'unknown', reasonCode: 'CAPITAL_PAYMENT_SCHEDULE_UNFIXED' },
+      capitalExpenditure: {
+        status: 'unknown',
+        reasonCode: 'CAPITAL_PAYMENT_SCHEDULE_UNFIXED',
+        missingFields: ['nature'],
+      },
+      paymentClassifications: { selected: null, candidates: [] },
       sourceLedgers: [],
       alternatives: [
         {
@@ -67,6 +83,7 @@ export async function decisionReviewUiFixture(): Promise<DecisionReviewView> {
           ) as DecisionReviewView['g06']['alternatives'][number]['contracts'],
           timeline: contractTransitionResultDto(evaluateContractTransitionTimeline(packet)),
           reasonCode: null,
+          paymentClassification,
         },
       ],
     },

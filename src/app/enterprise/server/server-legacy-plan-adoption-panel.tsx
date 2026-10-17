@@ -1,4 +1,5 @@
 'use client'
+import { ServerCommandErrorView } from '@/presentation/enterprise/server-command-error-view'
 import { useState } from 'react'
 import type { EnterpriseScopeDto } from '@/application/enterprise/dtos/context'
 import type { ResultDocument3 } from '@/application/tca/documents'
@@ -199,9 +200,18 @@ export function ServerLegacyPlanAdoptionPanel({ scope }: { readonly scope: Enter
           />
         </label>
       </div>
-      {command.error && <p role="alert">{command.error}</p>}
+      <ServerCommandErrorView error={command.error} details={command.errorDetails} />
       <ScreenAction
         unavailable={command.busy || !run || !boundary || !periodIds}
+        unavailableReason={
+          command.busy
+            ? '요청을 처리하고 있습니다.'
+            : !run
+              ? '고정 계산를 먼저 확인하세요.'
+              : !boundary
+                ? '비용 경계를 먼저 확인하세요.'
+                : '평가 기간를 먼저 확인하세요.'
+        }
         onClick={() =>
           void command.run(async (signal) => {
             const p = await plans.preview(scope, draft(), signal)
@@ -214,11 +224,22 @@ export function ServerLegacyPlanAdoptionPanel({ scope }: { readonly scope: Enter
       </ScreenAction>
       <ScreenAction
         unavailable={command.busy || !preview || !!saved}
+        unavailableReason={
+          command.busy
+            ? '요청을 처리하고 있습니다.'
+            : !preview
+              ? '현재 미리보기를 먼저 확인하세요.'
+              : '이미 고정한 기록입니다. 현재 기록을 다시 확인하세요.'
+        }
         onClick={() => setConfirm('adopt')}
       >
         새 계획 원장 채택
       </ScreenAction>
-      <ScreenAction unavailable={command.busy} onClick={() => void command.run(load)}>
+      <ScreenAction
+        unavailable={command.busy}
+        unavailableReason={'요청을 처리하고 있습니다.'}
+        onClick={() => void command.run(load)}
+      >
         현재 권한으로 채택 근거·TC 다시 조회
       </ScreenAction>
       {preview && (
@@ -248,6 +269,9 @@ export function ServerLegacyPlanAdoptionPanel({ scope }: { readonly scope: Enter
       )}
       <ScreenAction
         unavailable={command.busy || !saved}
+        unavailableReason={
+          command.busy ? '요청을 처리하고 있습니다.' : '저장한 고정 기록를 먼저 확인하세요.'
+        }
         onClick={() =>
           void command.run(async (signal) => {
             if (!saved) return
@@ -261,6 +285,13 @@ export function ServerLegacyPlanAdoptionPanel({ scope }: { readonly scope: Enter
       </ScreenAction>
       <ScreenAction
         unavailable={command.busy || !saved || !tcPreview}
+        unavailableReason={
+          command.busy
+            ? '요청을 처리하고 있습니다.'
+            : !saved
+              ? '저장한 고정 기록를 먼저 확인하세요.'
+              : '제공 원가 미리보기를 먼저 확인하세요.'
+        }
         onClick={() => setConfirm('freeze')}
       >
         채택 원장 새 TC 고정
@@ -294,11 +325,16 @@ export function ServerLegacyPlanAdoptionPanel({ scope }: { readonly scope: Enter
           onCancel={() => setConfirm(null)}
         >
           <p>원래 실행과 과거 고정 TC 결과를 유지합니다.</p>
-          <ScreenAction unavailable={command.busy} onClick={() => setConfirm(null)}>
+          <ScreenAction
+            unavailable={command.busy}
+            unavailableReason={'요청을 처리하고 있습니다.'}
+            onClick={() => setConfirm(null)}
+          >
             채택 확인 취소
           </ScreenAction>
           <ScreenAction
             unavailable={command.busy}
+            unavailableReason={'요청을 처리하고 있습니다.'}
             onClick={() =>
               void command.run(async (signal) => {
                 if (confirm === 'adopt' && preview) {

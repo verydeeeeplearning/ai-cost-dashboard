@@ -1,4 +1,13 @@
 import { createBillingConfirmationSignals } from '@/infrastructure/db/billing-confirmation-signals'
+import { RunReferenceDataPipeline } from '@/application/reference-data/run-reference-data-pipeline'
+import { PublishDataManifest } from '@/application/reference-data/publish-data-manifest'
+import { DbPublishedManifestStore } from '@/infrastructure/db/repositories/published-manifest-store'
+import { DbPublicManifestAssets } from '@/infrastructure/db/repositories/public-manifest-assets'
+import { createReferenceDataRoutes } from './reference-data-api'
+import { defineRoute } from '@/infrastructure/http/route'
+import { ExecuteSourceRun } from '@/application/platform/use-cases/ingestion/execute-source-run'
+import { ResumeSourceRun } from '@/application/platform/use-cases/ingestion/ingestion-runs'
+import { readLocalReferenceManifest } from '@/infrastructure/reference-data/local-reference-manifest'
 import 'server-only'
 import type {
   BillingTransactionalPorts,
@@ -429,8 +438,10 @@ let ingestionRoutes: ReturnType<typeof createIngestionRoutes> | null = null
  */
 export function ingestionRoute(id: IngestionRouteId): NextRouteHandler {
   return (request, context) => {
+    const dependencies = catalogDependencies()
     ingestionRoutes ??= createIngestionRoutes({
-      ...catalogDependencies(),
+      ...dependencies,
+      pipeline: referencePipeline(dependencies),
       clock: new SystemClock(),
       cron: {
         secret: process.env.CRON_SECRET ?? null,
@@ -440,6 +451,96 @@ export function ingestionRoute(id: IngestionRouteId): NextRouteHandler {
       groups: ingestionGroups(),
     })
     return ingestionRoutes[id](request, context)
+  }
+}
+
+function referencePipeline(dependencies: ReturnType<typeof catalogDependencies>) {
+  const database = getDatabase(getServerContainer().config)
+  return new RunReferenceDataPipeline({
+    ...dependencies,
+    onTransition: (execution, code, requestId) =>
+      dependencies.log(
+        JSON.stringify({ event: 'reference_pipeline', requestId, code, ...execution }),
+      ),
+    performance: new ModelPerformanceReview({
+      ...dependencies,
+      compiler: new CandidateModelPerformanceCompiler(),
+    }),
+    clock: new SystemClock(),
+    publishManifest: async (expectedReleaseId) => {
+      if (!database.ok) throw new PlatformError('PLATFORM_NOT_CONFIGURED')
+      const manifest = await new PublishDataManifest({
+        store: new DbPublishedManifestStore(database.db),
+        reader: new DbPublicManifestAssets(database.db),
+        ids: dependencies.ids,
+        hasher: dependencies.hasher,
+        clock: new SystemClock(),
+      }).execute()
+      if (
+        expectedReleaseId !== null &&
+        !(await new DbPublicManifestAssets(database.db).descendsFrom(
+          manifest.assets.find((asset) => asset.kind === 'catalog')?.revisionId ?? '',
+          expectedReleaseId,
+        ))
+      )
+        throw new PlatformError(
+          'VALIDATION_FAILED',
+          '발행한 가격이 공통 자료 묶음에 포함되지 않았습니다.',
+        )
+      return manifest
+    },
+  })
+}
+
+let referenceDataRoutes: ReturnType<typeof createReferenceDataRoutes> | null = null
+export function referenceDataRoute(
+  id: keyof ReturnType<typeof createReferenceDataRoutes>,
+): NextRouteHandler {
+  return async (request, context) => {
+    const dependencies = catalogDependencies()
+    const database = getDatabase(getServerContainer().config)
+    if (!database.ok || !(await new DbPublishedManifestStore(database.db).available()))
+      return defineRoute(
+        {
+          method: request.method === 'POST' ? 'POST' : 'GET',
+          route: '/api/reference-data',
+          handle: async ({ params }) => {
+            if (database.ok || (id !== 'current' && id !== 'snapshot'))
+              throw new PlatformError('PLATFORM_NOT_CONFIGURED')
+            const local = await readLocalReferenceManifest(
+              id === 'snapshot' ? String(params.snapshotId) : undefined,
+            )
+            if (!local) throw new PlatformError('PLATFORM_NOT_CONFIGURED')
+            return { status: 200, body: local, headers: { 'Cache-Control': 'no-store' } }
+          },
+        },
+        dependencies,
+      )(request, context)
+    referenceDataRoutes ??= createReferenceDataRoutes({
+      ...dependencies,
+      clock: new SystemClock(),
+      manifests: new DbPublishedManifestStore(database.db),
+      pipeline: referencePipeline(dependencies),
+      resumeCollection: (context, runId, deadline) =>
+        new ResumeSourceRun({
+          ...dependencies,
+          executor: {
+            execute: (ctx, id) =>
+              new ExecuteSourceRun({ ...dependencies, clock: new SystemClock() }).execute(ctx, id, {
+                deadline,
+              }),
+          },
+        }).execute(context, runId),
+      publishManifest: () =>
+        new PublishDataManifest({
+          store: new DbPublishedManifestStore(database.db),
+          reader: new DbPublicManifestAssets(database.db),
+          ids: dependencies.ids,
+          hasher: dependencies.hasher,
+          clock: new SystemClock(),
+        }).execute(),
+    })
+    return referenceDataRoutes[id](request, context)
   }
 }
 

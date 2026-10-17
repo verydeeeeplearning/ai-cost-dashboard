@@ -1,0 +1,19 @@
+MISSING_COST_RESULT {"output":"C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\customer-presentation-scenarios\\verification-20261016\\missing-cost-ui-dc4f6c51-f67b-445f-820b-9143294d66e0.json","success":false,"error":"AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert.ok(proof.screenText.replace(/[\\s,]/g, '').includes('550000'))\n"}
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert.ok(proof.screenText.replace(/[\s,]/g, '').includes('550000'))
+
+    at file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/support/presentation-missing-cost-qa.mjs:91:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.20.0

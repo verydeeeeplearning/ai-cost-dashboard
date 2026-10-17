@@ -23,10 +23,25 @@
   min-width: 0;
 }
 
+.utilityHeader {
+  display: flex;
+  justify-content: flex-end;
+  min-width: 0;
+  padding: 2px 24px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+@media (max-width: 720px) {
+  .utilityHeader {
+    padding: 2px 12px;
+  }
+}
+
 .main {
   flex: 1;
   min-width: 0;
-  padding: 28px var(--page-gutter) 72px;
+  padding: 20px var(--page-gutter) 72px;
 }
 
 /* 좁은 화면에서는 이동 막대를 본문 위에 둔다. */
@@ -52,12 +67,16 @@
     display: none;
   }
 
+  .utilityHeader {
+    display: none;
+  }
+
   .main {
     padding: 0;
   }
 }
 
-/* 본문 바로가기는 초점을 받을 때만 화면 왼쪽 위에 표시한다(WCAG 2.4.1). */
+/* 본문 바로가기는 초점을 받을 때만 화면 상단에 표시한다(WCAG 2.4.1). */
 .skipLink {
   position: absolute;
   left: 12px;
@@ -74,6 +93,13 @@
 
 .skipLink:focus {
   transform: none;
+}
+
+@media (max-width: 700px) {
+  .skipLink {
+    left: auto;
+    right: 12px;
+  }
 }
 
 .main:focus {

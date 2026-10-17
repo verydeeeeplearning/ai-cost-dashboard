@@ -1,0 +1,1109 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ✓ |dom| test/unit/presentation/enterprise/screen-primitives.test.tsx > 안내 안의 문단과 목록을 브라우저가 다시 구성하지 않는 유효한 HTML로 제공합니다 44ms
+ × |dom| test/unit/presentation/enterprise/screen-primitives.test.tsx > 비활성 행동의 실제 사유를 title 없이 읽고 버튼과 연결합니다: 전환 시점을 선택하세요. 124ms
+   → expected null to be truthy
+ × |dom| test/unit/presentation/enterprise/screen-primitives.test.tsx > 비활성 행동의 실제 사유를 title 없이 읽고 버튼과 연결합니다: 저장 중입니다. 8ms
+   → expected null to be truthy
+ × |dom| test/unit/presentation/enterprise/screen-primitives.test.tsx > 비활성 행동의 실제 사유를 title 없이 읽고 버튼과 연결합니다: 현재 권한으로 이 자료를 확인할 수 없습니다. 7ms
+   → expected null to be truthy
+ × |dom| test/unit/presentation/enterprise/screen-primitives.test.tsx > 비활성 행동의 실제 사유를 title 없이 읽고 버튼과 연결합니다: 고정 평가를 선택하세요. 6ms
+   → expected null to be truthy
+ × |dom| test/unit/presentation/enterprise/screen-primitives.test.tsx > 비활성 행동의 실제 사유를 title 없이 읽고 버튼과 연결합니다: 이 작업은 현재 연결되지 않았습니다. 7ms
+   → expected null to be truthy
+ × |dom| test/unit/presentation/enterprise/screen-primitives.test.tsx > 여러 비활성 행동의 설명은 서로 다른 id로 연결합니다 7ms
+   → expected null to be truthy
+ × |dom| test/unit/presentation/enterprise/screen-primitives.test.tsx > 전환 날짜 없는 실제 계약 화면은 날짜 선택 사유를 보여 줍니다 161ms
+   → Unable to find an element with the text: 전환 시점을 선택하세요.. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"_stack_ab6d17"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33maria-label[39m=[32m"계약 검토"[39m
+        [33mclass[39m=[32m"_tabs_6abbfa"[39m
+        [33mrole[39m=[32m"tablist"[39m
+      [36m>[39m
+        [36m<button[39m
+          [33maria-controls[39m=[32m"_r_0_"[39m
+          [33maria-selected[39m=[32m"false"[39m
+          [33mid[39m=[32m"_r_0_-0"[39m
+          [33mrole[39m=[32m"tab"[39m
+          [33mtabindex[39m=[32m"-1"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m현금 계획[0m
+        [36m</button>[39m
+        [36m<button[39m
+          [33maria-controls[39m=[32m"_r_0_"[39m
+          [33maria-selected[39m=[32m"false"[39m
+          [33mid[39m=[32m"_r_0_-1"[39m
+          [33mrole[39m=[32m"tab"[39m
+          [33mtabindex[39m=[32m"-1"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m계약 조건[0m
+        [36m</button>[39m
+        [36m<button[39m
+          [33maria-controls[39m=[32m"_r_0_"[39m
+          [33maria-selected[39m=[32m"true"[39m
+          [33mid[39m=[32m"_r_0_-2"[39m
+          [33mrole[39m=[32m"tab"[39m
+          [33mtabindex[39m=[32m"0"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m전환 시점 분석[0m
+        [36m</button>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33maria-labelledby[39m=[32m"_r_0_-2"[39m
+        [33mclass[39m=[32m"_stack_ab6d17"[39m
+        [33mid[39m=[32m"_r_0_"[39m
+        [33mrole[39m=[32m"tabpanel"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"_twoColumns_ab6d17"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"_stack_ab6d17"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"_warning_ab6d17"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"24"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"1.5"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"24"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M12 3 2 21h20Z"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M12 9v5m0 3v1"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+              [36m<div>[39m
+                [36m<strong>[39m
+                  [0m계약 가정 · 체결 전[0m
+                [36m</strong>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"_noticeBody_ab6d17"[39m
+                [36m>[39m
+                  [0m실제 체결 계약이나 지급이 아닌 가상 계획입니다.[0m
+                [36m</div>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+            [36m<section[39m
+              [33maria-label[39m=[32m"Q4 현금 지급 타임라인 (B)"[39m
+              [33mclass[39m=[32m"_panel_ab6d17 "[39m
+            [36m>[39m
+              [36m<h2>[39m
+                [0mQ4 현금 지급 타임라인 (B)[0m
+              [36m</h2>[39m
+              [36m<p>[39m
+                [0m2026년 10~12월 · S 공동 구축 비용 제외[0m
+              [36m</p>[39m
+              [36m<div[39m
+                [33maria-label[39m=[32m"B 월별 지급 계획 상세 가로 스크롤"[39m
+                [33mclass[39m=[32m"_tableScroll_ab6d17"[39m
+                [33mrole[39m=[32m"region"[39m
+                [33mtabindex[39m=[32m"0"[39m
+              [36m>[39m
+                [36m<table[39m
+                  [33maria-label[39m=[32m"B 월별 지급 계획 상세"[39m
+                  [33mclass[39m=[32m"_table_ab6d17"[39m
+                [36m>[39m
+                  [36m<thead>[39m
+                    [36m<tr>[39m
+                      [36m<th[39m
+                        [33mscope[39m=[32m"col"[39m
+                      [36m>[39m
+                        [0m월[0m
+                      [36m</th>[39m
+                      [36m<th[39m
+                        [33mscope[39m=[32m"col"[39m
+                      [36m>[39m
+                        [0m비용 항목[0m
+                      [36m</th>[39m
+                      [36m<th[39m
+                        [33mscope[39m=[32m"col"[39m
+                      [36m>[39m
+                        [0m계획 지급액[0m
+                      [36m</th>[39m
+                      [36m<th[39m
+                        [33mscope[39m=[32m"col"[39m
+                      [36m>[39m
+                        [0m비고[0m
+                      [36m</th>[39m
+                    [36m</tr>[39m
+                  [36m</thead>[39m
+                  [36m<tbody>[39m
+                    [36m<tr>[39m
+                      [36m<th[39m
+                        [33mdata-label[39m=[32m"월"[39m
+                        [33mscope[39m=[32m"row"[39m
+                      [36m>[39m
+                        [0m2026년 10월[0m
+                      [36m</th>[39m
+                      [36m<td[39m
+                        [33mdata-label[39m=[32m"비용 항목"[39m
+                      [36m>[39m
+                        [0m초기 설정 2,000,000원 + 서비스 1,000,000원[0m
+                      [36m</td>[39m
+                      [36m<td[39m
+                        [33mclass[39m=[32m"_number_ab6d17"[39m
+                        [33mdata-label[39m=[32m"계획 지급액"[39m
+                      [36m>[39m
+                        [0m3,000,000[0m
+                        [0m원[0m
+                      [36m</td>[39m
+                      [36m<td[39m
+                        [33mdata-label[39m=[32m"비고"[39m
+                      [36m>[39m
+                        [0m가정 · 미지급[0m
+                      [36m</td>[39m
+                    [36m</tr>[39m
+                    [36m<tr>[39m
+                      [36m<th[39m
+                        [33mdata-label[39m=[32m"월"[39m
+                        [33mscope[39m=[32m"row"[39m
+                      [36m>[39m
+                        [0m2026년 11월[0m
+                      [36m</th>[39m
+                      [36m<td[39m
+                        [33mdata-label[39m=[32m"비용 항목"[39m
+                      [36m>[39m
+                        [0m서비스 이용료[0m
+                      [36m</td>[39m
+                      [36m<td[39m
+                        [33mclass[39m=[32m"_number_ab6d17"[39m
+                        [33mdata-label[39m=[32m"계획 지급액"[39m
+                      [36m>[39m
+                        [0m1,000,000[0m
+                        [0m원[0m
+                      [36m</td>[39m
+                      [36m<td[39m
+                        [33mdata-label[39m=[32m"비고"[39m
+                      [36m>[39m
+                        [0m가정 · 미지급[0m
+                      [36m</td>[39m
+                    [36m</tr>[39m
+                    [36m<tr>[39m
+                      [36m<th[39m
+                        [33mdata-label[39m=[32m"월"[39m
+                        [33mscope[39m=[32m"row"[39m
+                      [36m>[39m
+                        [0m2026년 12월[0m
+                      [36m</th>[39m
+                      [36m<td[39m
+                        [33mdata-label[39m=[32m"비용 항목"[39m
+                      [36m>[39m
+                        [0m서비스 이용료[0m
+                      [36m</td>[39m
+                      [36m<td[39m
+                        [33mclass[39m=[32m"_number_ab6d17"[39m
+                        [33mdata-label[39m=[32m"계획 지급액"[39m
+                      [36m>[39m
+                        [0m1,000,000[0m
+                        [0m원[0m
+                      [36m</td>[39m
+                      [36m<td[39m
+                        [33mdata-label[39m=[32m"비고"[39m
+                      [36m>[39m
+                        [0m가정 · 미지급[0m
+                      [36m</td>[39m
+                    [36m</tr>[39m
+                    [36m<tr[39m
+                      [33mclass[39m=[32m"_total_ab6d17"[39m
+                    [36m>[39m
+                      [36m<th[39m
+                        [33mdata-label[39m=[32m"월"[39m
+                        [33mscope[39m=[32m"row"[39m
+                      [36m>[39m
+                        [0mQ4 계획 지급 합계[0m
+                      [36m</th>[39m
+                      [36m<td[39m
+                        [33mdata-label[39m=[32m"비용 항목"[39m
+                      [36m>[39m
+                        [0mS 제외[0m
+                      [36m</td>[39m
+                      [36m<td[39m
+                        [33mclass[39m=[32m"_number_ab6d17"[39m
+                        [33mdata-label[39m=[32m"계획 지급액"[39m
+                      [36m>[39m
+                        [0m5,000,000[0m
+                        [0m원[0m
+                      [36m</td>[39m
+                      [36m<td[39m
+                        [33mdata-label[39m=[32m"비고"[39m
+                      [36m>[39m
+                        [0m실제 지급 아님[0m
+                      [36m</td>[39m
+                    [36m</tr>[39m
+                  [36m</tbody>[39m
+                [36m</table>[39m
+              [36m</div>[39m
+              [36m<h3>[39m
+                [0m기간 원가[0m
+              [36m</h3>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"_notice_ab6d17"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"24"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"1.5"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"24"[39m
+                [36m>[39m
+                  [36m<circle[39m
+                    [33mcx[39m=[32m"12"[39m
+                    [33mcy[39m=[32m"12"[39m
+                    [33mr[39m=[32m"10"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M12 11v6m0-10v1"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+                [36m<div>[39m
+                  [36m<strong>[39m
+                    [0m기간 원가 미산정 · 정책 확인 필요[0m
+                  [36m</strong>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"_noticeBody_ab6d17"[39m
+                  [36m>[39m
+                    [0m미사용 약정, 잔여 의무와 향후 지급을 동일한 금액으로 취급하지 않습니다.[0m
+                  [36m</div>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+            [36m</section>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"_stack_ab6d17"[39m
+          [36m>[39m
+            [36m<section[39m
+              [33maria-label[39m=[32m"계약 조건 (B)"[39m
+              [33mclass[39m=[32m"_panel_ab6d17 "[39m
+            [36m>[39m
+              [36m<h2>[39m
+                [0m계약 조건 (B)[0m
+              [36m</h2>[39m
+              [36m<dl[39m
+                [33mclass[39m=[32m"_definition_ab6d17"[39m
+              [36m>[39m
+                [36m<div>[39m
+                  [36m<dt>[39m
+                    [0m계약 기간[0m
+                  [36m</dt>[39m
+                  [36m<dd>[39m
+                    [0m2026-10-01 ~ 2027-01-01[0m
+                  [36m</dd>[39m
+                [36m</div>[39m
+                [36m<div>[39m
+                  [36m<dt>[39m
+                    [0m해지 조건[0m
+                  [36m</dt>[39m
+                  [36m<dd>[39m
+                    [0m미확인[0m
+                  [36m</dd>[39m
+                [36m</div>[39m
+                [36m<div>[39m
+                  [36m<dt>[39m
+                    [0m갱신 조건[0m
+                  [36m</dt>[39m
+                  [36m<dd>[39m
+                    [0m미확인[0m
+                  [36m</dd>[39m
+                [36m</div>[39m
+                [36m<div>[39m
+                  [36m<dt>[39m
+                    [0m잔여 의무[0m
+                  [36m</dt>[39m
+                  [36m<dd>[39m
+                    [0m확정 불가[0m
+                  [36m</dd>[39m
+                [36m</div>[39m
+              [36m</dl>[39m
+            [36m</section>[39m
+            [36m<section[39m
+              [33maria-label[39m=[32m"전환 시점"[39m
+              [33mclass[39m=[32m"_panel_ab6d17 "[39m
+            [36m>[39m
+              [36m<h2>[39m
+                [0m전환 시점[0m
+              [36m</h2>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"_form_ab6d17"[39m
+              [36m>[39m
+                [0m전환 시점[0m
+                [36m<select>[39m
+                  [36m<option[39m
+                    [33mvalue[39m=[32m""[39m
+                  [36m>[39m
+                    [0m선택하세요[0m
+                  [36m</option>[39m
+                  [36m<option>[39m
+                    [0m2026년 10월[0m
+                  [36m</option>[39m
+                  [36m<option>[39m
+                    [0m2026년 11월[0m
+                  [36m</option>[39m
+                  [36m<option>[39m
+                    [0m2026년 12월[0m
+                  [36m</option>[39m
+                [36m</select>[39m
+              [36m</label>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"_actions_ab6d17"[39m
+              [36m>[39m
+                [36m<button[39m
+                  [33mclass[39m=[32m"_button_ab6d17"[39m
+                  [33mdisabled[39m=[32m""[39m
+                  [33mtitle[39m=[32m"서버 기능이 연결되지 않았습니다."[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0m전환 시점 비교[0m
+                [36m</button>[39m
+              [36m</div>[39m
+            [36m</section>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<section[39m
+          [33maria-label[39m=[32m"후속 확인 과제"[39m
+          [33mclass[39m=[32m"_panel_ab6d17 "[39m
+        [36m>[39m
+          [36m<h2>[39m
+            [0m후속 확인 과제[0m
+          [36m</h2>[39m
+          [36m<div[39m
+            [33maria-label[39m=[32m"계약 확인 과제 가로 스크롤"[39m
+            [33mclass[39m=[32m"_tableScroll_ab6d17"[39m
+            [33mrole[39m=[32m"region"[39m
+            [33mtabindex[39m=[32m"0"[39m
+          [36m>[39m
+            [36m<table[39m
+              [33maria-label[39m=[32m"계약 확인 과제"[39m
+              [33mclass[39m=[32m"_table_ab6d17"[39m
+            [36m>[39m
+              [36m<thead>[39m
+                [36m<tr>[39m
+                  [36m<th[39m
+                    [33mscope[39m=[32m"col"[39m
+                  [36m>[39m
+                    [0m과제명[0m
+                  [36m</th>[39m
+                  [36m<th[39m
+                    [33mscope[39m=[32m"col"[39m
+                  [36m>[39m
+                    [0m설명[0m
+                  [36m</th>[39m
+                  [36m<th[39m
+                    [33mscope[39m=[32m"col"[39m
+                  [36m>[39m
+                    [0m담당[0m
+                  [36m</th>[39m
+                  [36m<th[39m
+                    [33mscope[39m=[32m"col"[39m
+                  [36m>[39m
+                    [0m목표일[0m
+                  [36m</th>[39m
+                  [36m<th[39m
+                    [33mscope[39m=[32m"col"[39m
+                  [36m>[39m
+                    [0m상태[0m
+                  [36m</th>[39m
+                [36m</tr>[39m
+              [36m</thead>[39m
+              [36m<tbody>[39m
+                [36m<tr>[39m
+                  [36m<th[39m
+                    [33mdata-label[39m=[32m"과제명"[39m
+                    [33mscope[39m=[32m"row"[39m
+                  [36m>[39m
+                    [0m해지 조건 확인[0m
+                  [36m</th>[39m
+                  [36m<td[39m
+                    [33mdata-label[39m=[32m"설명"[39m
+                  [36m>[39m
+                    [0m중도 해지 위약금·정산 기준 확인[0m
+                  [36m</td>[39m
+                  [36m<td[39m
+                    [33mdata-label[39m=[32m"담당"[39m
+                  [36m>[39m
+                    [0m미정[0m
+                  [36m</td>[39m
+                  [36m<td[39m
+                    [33mdata-label[39m=[32m"목표일"[39m
+                  [36m>[39m
+                    [0m미정[0m
+                  [36m</td>[39m
+                  [36m<td[39m
+                    [33mdata-label[39m=[32m"상태"[39m
+                  [36m>[39m
+                    [0m미시작[0m
+                  [36m</td>[39m
+                [36m</tr>[39m
+                [36m<tr>[39m
+                  [36m<th[39m
+                    [33mdata-label[39m=[32m"과제명"[39m
+                    [33mscope[39m=[32m"row"[39m
+                  [36m>[39m
+                    [0m중복 운영 기간 확인[0m
+                  [36m</th>[39m
+                  [36m<td[39m
+                    [33mdata-label[39m=[32m"설명"[39m
+                  [36m>[39m
+                    [0m서비스 전환 기간과 비용 영향 검토[0m
+                  [36m</td>[39m
+                  [36m<td[39m
+                    [33mdata-label[39m=[32m"담당"[39m
+                  [36m>[39m
+                    [0m미정[0m
+                  [36m</td>[39m
+                  [36m<td[39m
+                    [33mdata-label[39m=[32m"목표일"[39m
+                  [36m>[39m
+                    [0m미정[0m
+                  [36m</td>[39m
+                  [36m<td[39m
+                    [33mdata-label[39m=[32m"상태"[39m
+                  [36m>[39m
+                    [0m미시작[0m
+                  [36m</td>[39m
+                [36m</tr>[39m
+              [36m</tbody>[39m
+            [36m</table>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"_actions_ab6d17"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"_button_ab6d17"[39m
+              [33mhref[39m=[32m"/enterprise/demo/decision-cases/assist/economics"[39m
+            [36m>[39m
+              [0m비용 명세[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"_button_ab6d17"[39m
+              [33mhref[39m=[32m"/enterprise/demo/portfolios/q4-review"[39m
+            [36m>[39m
+              [0m투자 조합으로 돌아가기[0m
+            [36m</a>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ✓ |dom| test/unit/presentation/enterprise/screen-primitives.test.tsx > 활성 행동은 비활성 사유를 남기지 않고 한 번 실행합니다 40ms
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/server-screen-navigation.test.tsx [ test/unit/presentation/enterprise/server-screen-navigation.test.tsx ]
+Error: Failed to resolve import "@/presentation/enterprise/server-screen-navigation" from "test/unit/presentation/enterprise/server-screen-navigation.test.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/unit/presentation/enterprise/server-screen-navigation.test.tsx:4:39
+  2  |  import userEvent from "@testing-library/user-event";
+  3  |  import { describe, expect, it } from "vitest";
+  4  |  import { ServerScreenNavigation } from "@/presentation/enterprise/server-screen-navigation";
+     |                                          ^
+  5  |  import { serverScreenNames } from "@/app/enterprise/server/server-workspace-types";
+  6  |  var _jsxFileName = "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/unit/presentation/ente...
+ ❯ TransformPluginContext._formatLog node_modules/.pnpm/vite@8.3.1_@types+node@22.20.4_esbuild@0.28.2_tsx@4.23.15/node_modules/vite/dist/node/chunks/node.js:8736:39
+ ❯ TransformPluginContext.error node_modules/.pnpm/vite@8.3.1_@types+node@22.20.4_esbuild@0.28.2_tsx@4.23.15/node_modules/vite/dist/node/chunks/node.js:8733:14
+ ❯ normalizeUrl node_modules/.pnpm/vite@8.3.1_@types+node@22.20.4_esbuild@0.28.2_tsx@4.23.15/node_modules/vite/dist/node/chunks/node.js:26423:18
+ ❯ node_modules/.pnpm/vite@8.3.1_@types+node@22.20.4_esbuild@0.28.2_tsx@4.23.15/node_modules/vite/dist/node/chunks/node.js:26493:30
+ ❯ TransformPluginContext.transform node_modules/.pnpm/vite@8.3.1_@types+node@22.20.4_esbuild@0.28.2_tsx@4.23.15/node_modules/vite/dist/node/chunks/node.js:26459:4
+ ❯ EnvironmentPluginContainer.transform node_modules/.pnpm/vite@8.3.1_@types+node@22.20.4_esbuild@0.28.2_tsx@4.23.15/node_modules/vite/dist/node/chunks/node.js:8515:14
+ ❯ loadAndTransform node_modules/.pnpm/vite@8.3.1_@types+node@22.20.4_esbuild@0.28.2_tsx@4.23.15/node_modules/vite/dist/node/chunks/node.js:19998:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯
+
+ FAIL  |node| test/unit/presentation/enterprise/supply-chain-decision-summary.test.ts [ test/unit/presentation/enterprise/supply-chain-decision-summary.test.ts ]
+Error: Cannot find package '@/presentation/enterprise/supply-chain-decision-summary' imported from C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/unit/presentation/enterprise/supply-chain-decision-summary.test.ts
+ ❯ test/unit/presentation/enterprise/supply-chain-decision-summary.test.ts:3:1
+      1| import { describe, expect, it } from 'vitest'
+      2| import type { SupplyChainComparisonDto } from '@/application/enterpris…
+      3| import { buildSupplyChainDecisionSummary } from '@/presentation/enterp…
+       | ^
+      4|
+      5| type Row = SupplyChainComparisonDto['rows'][number]
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { code: 'ERR_MODULE_NOT_FOUND' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/screen-primitives.test.tsx > 비활성 행동의 실제 사유를 title 없이 읽고 버튼과 연결합니다: 전환 시점을 선택하세요.
+ FAIL  |dom| test/unit/presentation/enterprise/screen-primitives.test.tsx > 비활성 행동의 실제 사유를 title 없이 읽고 버튼과 연결합니다: 저장 중입니다.
+ FAIL  |dom| test/unit/presentation/enterprise/screen-primitives.test.tsx > 비활성 행동의 실제 사유를 title 없이 읽고 버튼과 연결합니다: 현재 권한으로 이 자료를 확인할 수 없습니다.
+ FAIL  |dom| test/unit/presentation/enterprise/screen-primitives.test.tsx > 비활성 행동의 실제 사유를 title 없이 읽고 버튼과 연결합니다: 고정 평가를 선택하세요.
+ FAIL  |dom| test/unit/presentation/enterprise/screen-primitives.test.tsx > 비활성 행동의 실제 사유를 title 없이 읽고 버튼과 연결합니다: 이 작업은 현재 연결되지 않았습니다.
+AssertionError: expected null to be truthy
+
+- Expected:
+true
+
++ Received:
+null
+
+ ❯ test/unit/presentation/enterprise/screen-primitives.test.tsx:36:25
+     34|   expect(button).toBeDisabled()
+     35|   const descriptionId = button.getAttribute('aria-describedby')
+     36|   expect(descriptionId).toBeTruthy()
+       |                         ^
+     37|   const description = document.getElementById(descriptionId!)
+     38|   expect(description?.textContent).toBe(reason)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/screen-primitives.test.tsx > 여러 비활성 행동의 설명은 서로 다른 id로 연결합니다
+AssertionError: expected null to be truthy
+
+- Expected:
+true
+
++ Received:
+null
+
+ ❯ test/unit/presentation/enterprise/screen-primitives.test.tsx:49:18
+     47|   const saving = screen.getByRole('button', { name: '저장' }).getAttribu…
+     48|   const choosing = screen.getByRole('button', { name: '선택' }).getAttri…
+     49|   expect(saving).toBeTruthy()
+       |                  ^
+     50|   expect(choosing).toBeTruthy()
+     51|   expect(saving).not.toBe(choosing)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/screen-primitives.test.tsx > 전환 날짜 없는 실제 계약 화면은 날짜 선택 사유를 보여 줍니다
+TestingLibraryElementError: Unable to find an element with the text: 전환 시점을 선택하세요.. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"_stack_ab6d17"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33maria-label[39m=[32m"계약 검토"[39m
+        [33mclass[39m=[32m"_tabs_6abbfa"[39m
+        [33mrole[39m=[32m"tablist"[39m
+      [36m>[39m
+        [36m<button[39m
+          [33maria-controls[39m=[32m"_r_0_"[39m
+          [33maria-selected[39m=[32m"false"[39m
+          [33mid[39m=[32m"_r_0_-0"[39m
+          [33mrole[39m=[32m"tab"[39m
+          [33mtabindex[39m=[32m"-1"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m현금 계획[0m
+        [36m</button>[39m
+        [36m<button[39m
+          [33maria-controls[39m=[32m"_r_0_"[39m
+          [33maria-selected[39m=[32m"false"[39m
+          [33mid[39m=[32m"_r_0_-1"[39m
+          [33mrole[39m=[32m"tab"[39m
+          [33mtabindex[39m=[32m"-1"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m계약 조건[0m
+        [36m</button>[39m
+        [36m<button[39m
+          [33maria-controls[39m=[32m"_r_0_"[39m
+          [33maria-selected[39m=[32m"true"[39m
+          [33mid[39m=[32m"_r_0_-2"[39m
+          [33mrole[39m=[32m"tab"[39m
+          [33mtabindex[39m=[32m"0"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m전환 시점 분석[0m
+        [36m</button>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33maria-labelledby[39m=[32m"_r_0_-2"[39m
+        [33mclass[39m=[32m"_stack_ab6d17"[39m
+        [33mid[39m=[32m"_r_0_"[39m
+        [33mrole[39m=[32m"tabpanel"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"_twoColumns_ab6d17"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"_stack_ab6d17"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"_warning_ab6d17"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"24"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"1.5"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"24"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M12 3 2 21h20Z"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M12 9v5m0 3v1"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+              [36m<div>[39m
+                [36m<strong>[39m
+                  [0m계약 가정 · 체결 전[0m
+                [36m</strong>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"_noticeBody_ab6d17"[39m
+                [36m>[39m
+                  [0m실제 체결 계약이나 지급이 아닌 가상 계획입니다.[0m
+                [36m</div>[39m
+              [36m</div>[39m
+            [36m</div>[39m
+            [36m<section[39m
+              [33maria-label[39m=[32m"Q4 현금 지급 타임라인 (B)"[39m
+              [33mclass[39m=[32m"_panel_ab6d17 "[39m
+            [36m>[39m
+              [36m<h2>[39m
+                [0mQ4 현금 지급 타임라인 (B)[0m
+              [36m</h2>[39m
+              [36m<p>[39m
+                [0m2026년 10~12월 · S 공동 구축 비용 제외[0m
+              [36m</p>[39m
+              [36m<div[39m
+                [33maria-label[39m=[32m"B 월별 지급 계획 상세 가로 스크롤"[39m
+                [33mclass[39m=[32m"_tableScroll_ab6d17"[39m
+                [33mrole[39m=[32m"region"[39m
+                [33mtabindex[39m=[32m"0"[39m
+              [36m>[39m
+                [36m<table[39m
+                  [33maria-label[39m=[32m"B 월별 지급 계획 상세"[39m
+                  [33mclass[39m=[32m"_table_ab6d17"[39m
+                [36m>[39m
+                  [36m<thead>[39m
+                    [36m<tr>[39m
+                      [36m<th[39m
+                        [33mscope[39m=[32m"col"[39m
+                      [36m>[39m
+                        [0m월[0m
+                      [36m</th>[39m
+                      [36m<th[39m
+                        [33mscope[39m=[32m"col"[39m
+                      [36m>[39m
+                        [0m비용 항목[0m
+                      [36m</th>[39m
+                      [36m<th[39m
+                        [33mscope[39m=[32m"col"[39m
+                      [36m>[39m
+                        [0m계획 지급액[0m
+                      [36m</th>[39m
+                      [36m<th[39m
+                        [33mscope[39m=[32m"col"[39m
+                      [36m>[39m
+                        [0m비고[0m
+                      [36m</th>[39m
+                    [36m</tr>[39m
+                  [36m</thead>[39m
+                  [36m<tbody>[39m
+                    [36m<tr>[39m
+                      [36m<th[39m
+                        [33mdata-label[39m=[32m"월"[39m
+                        [33mscope[39m=[32m"row"[39m
+                      [36m>[39m
+                        [0m2026년 10월[0m
+                      [36m</th>[39m
+                      [36m<td[39m
+                        [33mdata-label[39m=[32m"비용 항목"[39m
+                      [36m>[39m
+                        [0m초기 설정 2,000,000원 + 서비스 1,000,000원[0m
+                      [36m</td>[39m
+                      [36m<td[39m
+                        [33mclass[39m=[32m"_number_ab6d17"[39m
+                        [33mdata-label[39m=[32m"계획 지급액"[39m
+                      [36m>[39m
+                        [0m3,000,000[0m
+                        [0m원[0m
+                      [36m</td>[39m
+                      [36m<td[39m
+                        [33mdata-label[39m=[32m"비고"[39m
+                      [36m>[39m
+                        [0m가정 · 미지급[0m
+                      [36m</td>[39m
+                    [36m</tr>[39m
+                    [36m<tr>[39m
+                      [36m<th[39m
+                        [33mdata-label[39m=[32m"월"[39m
+                        [33mscope[39m=[32m"row"[39m
+                      [36m>[39m
+                        [0m2026년 11월[0m
+                      [36m</th>[39m
+                      [36m<td[39m
+                        [33mdata-label[39m=[32m"비용 항목"[39m
+                      [36m>[39m
+                        [0m서비스 이용료[0m
+                      [36m</td>[39m
+                      [36m<td[39m
+                        [33mclass[39m=[32m"_number_ab6d17"[39m
+                        [33mdata-label[39m=[32m"계획 지급액"[39m
+                      [36m>[39m
+                        [0m1,000,000[0m
+                        [0m원[0m
+                      [36m</td>[39m
+                      [36m<td[39m
+                        [33mdata-label[39m=[32m"비고"[39m
+                      [36m>[39m
+                        [0m가정 · 미지급[0m
+                      [36m</td>[39m
+                    [36m</tr>[39m
+                    [36m<tr>[39m
+                      [36m<th[39m
+                        [33mdata-label[39m=[32m"월"[39m
+                        [33mscope[39m=[32m"row"[39m
+                      [36m>[39m
+                        [0m2026년 12월[0m
+                      [36m</th>[39m
+                      [36m<td[39m
+                        [33mdata-label[39m=[32m"비용 항목"[39m
+                      [36m>[39m
+                        [0m서비스 이용료[0m
+                      [36m</td>[39m
+                      [36m<td[39m
+                        [33mclass[39m=[32m"_number_ab6d17"[39m
+                        [33mdata-label[39m=[32m"계획 지급액"[39m
+                      [36m>[39m
+                        [0m1,000,000[0m
+                        [0m원[0m
+                      [36m</td>[39m
+                      [36m<td[39m
+                        [33mdata-label[39m=[32m"비고"[39m
+                      [36m>[39m
+                        [0m가정 · 미지급[0m
+                      [36m</td>[39m
+                    [36m</tr>[39m
+                    [36m<tr[39m
+                      [33mclass[39m=[32m"_total_ab6d17"[39m
+                    [36m>[39m
+                      [36m<th[39m
+                        [33mdata-label[39m=[32m"월"[39m
+                        [33mscope[39m=[32m"row"[39m
+                      [36m>[39m
+                        [0mQ4 계획 지급 합계[0m
+                      [36m</th>[39m
+                      [36m<td[39m
+                        [33mdata-label[39m=[32m"비용 항목"[39m
+                      [36m>[39m
+                        [0mS 제외[0m
+                      [36m</td>[39m
+                      [36m<td[39m
+                        [33mclass[39m=[32m"_number_ab6d17"[39m
+                        [33mdata-label[39m=[32m"계획 지급액"[39m
+                      [36m>[39m
+                        [0m5,000,000[0m
+                        [0m원[0m
+                      [36m</td>[39m
+                      [36m<td[39m
+                        [33mdata-label[39m=[32m"비고"[39m
+                      [36m>[39m
+                        [0m실제 지급 아님[0m
+                      [36m</td>[39m
+                    [36m</tr>[39m
+                  [36m</tbody>[39m
+                [36m</table>[39m
+              [36m</div>[39m
+              [36m<h3>[39m
+                [0m기간 원가[0m
+              [36m</h3>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"_notice_ab6d17"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"24"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"1.5"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"24"[39m
+                [36m>[39m
+                  [36m<circle[39m
+                    [33mcx[39m=[32m"12"[39m
+                    [33mcy[39m=[32m"12"[39m
+                    [33mr[39m=[32m"10"[39m
+                  [36m/>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M12 11v6m0-10v1"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+                [36m<div>[39m
+                  [36m<strong>[39m
+                    [0m기간 원가 미산정 · 정책 확인 필요[0m
+                  [36m</strong>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"_noticeBody_ab6d17"[39m
+                  [36m>[39m
+                    [0m미사용 약정, 잔여 의무와 향후 지급을 동일한 금액으로 취급하지 않습니다.[0m
+                  [36m</div>[39m
+                [36m</div>[39m
+              [36m</div>[39m
+            [36m</section>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"_stack_ab6d17"[39m
+          [36m>[39m
+            [36m<section[39m
+              [33maria-label[39m=[32m"계약 조건 (B)"[39m
+              [33mclass[39m=[32m"_panel_ab6d17 "[39m
+            [36m>[39m
+              [36m<h2>[39m
+                [0m계약 조건 (B)[0m
+              [36m</h2>[39m
+              [36m<dl[39m
+                [33mclass[39m=[32m"_definition_ab6d17"[39m
+              [36m>[39m
+                [36m<div>[39m
+                  [36m<dt>[39m
+                    [0m계약 기간[0m
+                  [36m</dt>[39m
+                  [36m<dd>[39m
+                    [0m2026-10-01 ~ 2027-01-01[0m
+                  [36m</dd>[39m
+                [36m</div>[39m
+                [36m<div>[39m
+                  [36m<dt>[39m
+                    [0m해지 조건[0m
+                  [36m</dt>[39m
+                  [36m<dd>[39m
+                    [0m미확인[0m
+                  [36m</dd>[39m
+                [36m</div>[39m
+                [36m<div>[39m
+                  [36m<dt>[39m
+                    [0m갱신 조건[0m
+                  [36m</dt>[39m
+                  [36m<dd>[39m
+                    [0m미확인[0m
+                  [36m</dd>[39m
+                [36m</div>[39m
+                [36m<div>[39m
+                  [36m<dt>[39m
+                    [0m잔여 의무[0m
+                  [36m</dt>[39m
+                  [36m<dd>[39m
+                    [0m확정 불가[0m
+                  [36m</dd>[39m
+                [36m</div>[39m
+              [36m</dl>[39m
+            [36m</section>[39m
+            [36m<section[39m
+              [33maria-label[39m=[32m"전환 시점"[39m
+              [33mclass[39m=[32m"_panel_ab6d17 "[39m
+            [36m>[39m
+              [36m<h2>[39m
+                [0m전환 시점[0m
+              [36m</h2>[39m
+              [36m<label[39m
+                [33mclass[39m=[32m"_form_ab6d17"[39m
+              [36m>[39m
+                [0m전환 시점[0m
+                [36m<select>[39m
+                  [36m<option[39m
+                    [33mvalue[39m=[32m""[39m
+                  [36m>[39m
+                    [0m선택하세요[0m
+                  [36m</option>[39m
+                  [36m<option>[39m
+                    [0m2026년 10월[0m
+                  [36m</option>[39m
+                  [36m<option>[39m
+                    [0m2026년 11월[0m
+                  [36m</option>[39m
+                  [36m<option>[39m
+                    [0m2026년 12월[0m
+                  [36m</option>[39m
+                [36m</select>[39m
+              [36m</label>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"_actions_ab6d17"[39m
+              [36m>[39m
+                [36m<button[39m
+                  [33mclass[39m=[32m"_button_ab6d17"[39m
+                  [33mdisabled[39m=[32m""[39m
+                  [33mtitle[39m=[32m"서버 기능이 연결되지 않았습니다."[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0m전환 시점 비교[0m
+                [36m</button>[39m
+              [36m</div>[39m
+            [36m</section>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<section[39m
+          [33maria-label[39m=[32m"후속 확인 과제"[39m
+          [33mclass[39m=[32m"_panel_ab6d17 "[39m
+        [36m>[39m
+          [36m<h2>[39m
+            [0m후속 확인 과제[0m
+          [36m</h2>[39m
+          [36m<div[39m
+            [33maria-label[39m=[32m"계약 확인 과제 가로 스크롤"[39m
+            [33mclass[39m=[32m"_tableScroll_ab6d17"[39m
+            [33mrole[39m=[32m"region"[39m
+            [33mtabindex[39m=[32m"0"[39m
+          [36m>[39m
+            [36m<table[39m
+              [33maria-label[39m=[32m"계약 확인 과제"[39m
+              [33mclass[39m=[32m"_table_ab6d17"[39m
+            [36m>[39m
+              [36m<thead>[39m
+                [36m<tr>[39m
+                  [36m<th[39m
+                    [33mscope[39m=[32m"col"[39m
+                  [36m>[39m
+                    [0m과제명[0m
+                  [36m</th>[39m
+                  [36m<th[39m
+                    [33mscope[39m=[32m"col"[39m
+                  [36m>[39m
+                    [0m설명[0m
+                  [36m</th>[39m
+                  [36m<th[39m
+                    [33mscope[39m=[32m"col"[39m
+                  [36m>[39m
+                    [0m담당[0m
+                  [36m</th>[39m
+                  [36m<th[39m
+                    [33mscope[39m=[32m"col"[39m
+                  [36m>[39m
+                    [0m목표일[0m
+                  [36m</th>[39m
+                  [36m<th[39m
+                    [33mscope[39m=[32m"col"[39m
+                  [36m>[39m
+                    [0m상태[0m
+                  [36m</th>[39m
+                [36m</tr>[39m
+              [36m</thead>[39m
+              [36m<tbody>[39m
+                [36m<tr>[39m
+                  [36m<th[39m
+                    [33mdata-label[39m=[32m"과제명"[39m
+                    [33mscope[39m=[32m"row"[39m
+                  [36m>[39m
+                    [0m해지 조건 확인[0m
+                  [36m</th>[39m
+                  [36m<td[39m
+                    [33mdata-label[39m=[32m"설명"[39m
+                  [36m>[39m
+                    [0m중도 해지 위약금·정산 기준 확인[0m
+                  [36m</td>[39m
+                  [36m<td[39m
+                    [33mdata-label[39m=[32m"담당"[39m
+                  [36m>[39m
+                    [0m미정[0m
+                  [36m</td>[39m
+                  [36m<td[39m
+                    [33mdata-label[39m=[32m"목표일"[39m
+                  [36m>[39m
+                    [0m미정[0m
+                  [36m</td>[39m
+                  [36m<td[39m
+                    [33mdata-label[39m=[32m"상태"[39m
+                  [36m>[39m
+                    [0m미시작[0m
+                  [36m</td>[39m
+                [36m</tr>[39m
+                [36m<tr>[39m
+                  [36m<th[39m
+                    [33mdata-label[39m=[32m"과제명"[39m
+                    [33mscope[39m=[32m"row"[39m
+                  [36m>[39m
+                    [0m중복 운영 기간 확인[0m
+                  [36m</th>[39m
+                  [36m<td[39m
+                    [33mdata-label[39m=[32m"설명"[39m
+                  [36m>[39m
+                    [0m서비스 전환 기간과 비용 영향 검토[0m
+                  [36m</td>[39m
+                  [36m<td[39m
+                    [33mdata-label[39m=[32m"담당"[39m
+                  [36m>[39m
+                    [0m미정[0m
+                  [36m</td>[39m
+                  [36m<td[39m
+                    [33mdata-label[39m=[32m"목표일"[39m
+                  [36m>[39m
+                    [0m미정[0m
+                  [36m</td>[39m
+                  [36m<td[39m
+                    [33mdata-label[39m=[32m"상태"[39m
+                  [36m>[39m
+                    [0m미시작[0m
+                  [36m</td>[39m
+                [36m</tr>[39m
+              [36m</tbody>[39m
+            [36m</table>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"_actions_ab6d17"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"_button_ab6d17"[39m
+              [33mhref[39m=[32m"/enterprise/demo/decision-cases/assist/economics"[39m
+            [36m>[39m
+              [0m비용 명세[0m
+            [36m</a>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"_button_ab6d17"[39m
+              [33mhref[39m=[32m"/enterprise/demo/portfolios/q4-review"[39m
+            [36m>[39m
+              [0m투자 조합으로 돌아가기[0m
+            [36m</a>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ Object.getElementError node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ test/unit/presentation/enterprise/screen-primitives.test.tsx:60:17
+     58|   const button = screen.getByRole('button', { name: '전환 시점 비교' })
+     59|   expect(button).toBeDisabled()
+     60|   expect(screen.getByText('전환 시점을 선택하세요.')).toBeVisible()
+       |                 ^
+     61|   expect(button).toHaveAccessibleDescription('전환 시점을 선택하세요.')
+     62|   expect(screen.queryByText('서버 기능이 연결되지 않았습니다.')).not.toBeInTheDocume…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/9]⎯
+
+
+ Test Files  3 failed (3)
+      Tests  7 failed | 2 passed (9)
+   Start at  22:50:58
+   Duration  26.81s (environment 65%, setup 20%, import 9%, transform 4%, tests 2%)
+

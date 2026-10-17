@@ -1,0 +1,70 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/infrastructure/ingestion/artificial-analysis-free.test.ts (14 tests | 3 failed) 108ms
+   ❯ AA 무료 내부 성능 출처 (14)
+     × 보존한 AA 가격과 median을 단위 있는 읽기 값으로 소비하고 0과 누락을 구분합니다 64ms
+     × 미제공 가격과 성능을 0으로 채우지 않고 잘못된 선택 필드는 거부합니다 11ms
+     × HTTP 조직 reader의 typed 값도 현재 권한을 재검사하고 이전 성공을 반환하지 않습니다 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/infrastructure/ingestion/artificial-analysis-free.test.ts > AA 무료 내부 성능 출처 > 보존한 AA 가격과 median을 단위 있는 읽기 값으로 소비하고 0과 누락을 구분합니다
+TypeError: Cannot read properties of undefined (reading 'pricing')
+ ❯ test/unit/infrastructure/ingestion/artificial-analysis-free.test.ts:178:19
+    176|       snapshot = await parseModelPerformanceSnapshot(document.snapshot…
+    177|       values = snapshot.models[0]!.referenceValues!
+    178|     expect(values.pricing?.unit).toBe('USD/1M tokens')
+       |                   ^
+    179|     expect(values.pricing?.currency).toBe('USD')
+    180|     expect(values.pricing?.inputTokens?.toString()).toBe('0.15')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |node| test/unit/infrastructure/ingestion/artificial-analysis-free.test.ts > AA 무료 내부 성능 출처 > 미제공 가격과 성능을 0으로 채우지 않고 잘못된 선택 필드는 거부합니다
+AssertionError: expected undefined to deeply equal { pricing: null, performance: null }
+
+- Expected:
+{
+  "performance": null,
+  "pricing": null,
+}
+
++ Received:
+undefined
+
+ ❯ test/unit/infrastructure/ingestion/artificial-analysis-free.test.ts:202:49
+    200|     const document = await compiledDocument(input),
+    201|       snapshot = await parseModelPerformanceSnapshot(document.snapshot…
+    202|     expect(snapshot.models[0]!.referenceValues).toEqual({ pricing: nul…
+       |                                                 ^
+    203|     for (const invalid of ['-1', 'unknown', 1]) {
+    204|       input.candidates[0]!.payload.sourceValues = {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |node| test/unit/infrastructure/ingestion/artificial-analysis-free.test.ts > AA 무료 내부 성능 출처 > HTTP 조직 reader의 typed 값도 현재 권한을 재검사하고 이전 성공을 반환하지 않습니다
+AssertionError: expected undefined to be '0.15' // Object.is equality
+
+- Expected:
+"0.15"
+
++ Received:
+undefined
+
+ ❯ test/unit/infrastructure/ingestion/artificial-analysis-free.test.ts:234:7
+    232|       (await repository.getSnapshot(document.snapshotId)).models[0]!.r…
+    233|         ?.inputTokens?.toString(),
+    234|     ).toBe('0.15')
+       |       ^
+    235|     allowed = false
+    236|     await expect(repository.getSnapshot(document.snapshotId)).rejects.…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 11 passed (14)
+   Start at  02:56:34
+   Duration  3.43s (import 68%, transform 27%, tests 4%, worker 1%)
+

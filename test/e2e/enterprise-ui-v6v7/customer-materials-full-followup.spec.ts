@@ -1,3 +1,7 @@
+import {
+  enterpriseUiOrigin,
+  enterpriseUiOutputRoot,
+} from '../../support/enterprise-ui-runtime-paths'
 import { test, expect, type Page, type APIRequestContext } from '@playwright/test'
 import { createHash } from 'node:crypto'
 import { mkdir, writeFile } from 'node:fs/promises'
@@ -14,8 +18,7 @@ const org = '00000000-0000-4000-8000-000000000201',
   root = `/api/organizations/${org}/enterprise`,
   headers = { Authorization: 'Bearer synthetic-session', 'x-ui-next-http': '1' },
   output = resolve(
-    process.env.ENTERPRISE_UI_REPAIR_OUTPUT ??
-      'output/enterprise-ui-v6v7/j07-j08-full-followup/browser',
+    enterpriseUiOutputRoot('output/enterprise-ui-v6v7/j07-j08-full-followup/browser'),
     'customer-materials-full',
   )
 /** 대형 실행 보류 상태에서는 수집조차 실행하지 않는다. 별도 조율 뒤 전용 서버와 함께 활성화한다. */
@@ -176,7 +179,9 @@ test('J08 공개 고정 pointer·Economic1·customer CSV·정정 후 과거 mani
   const href = await reportPanel
     .getByRole('link', { name: 'P01 고정 출력 페이지', exact: true })
     .getAttribute('href')
-  expect(new URL(href!, 'http://localhost:3192').searchParams.get('dataMode')).toBe('customer')
+  expect(new URL(href!, enterpriseUiOrigin(3192, 'localhost')).searchParams.get('dataMode')).toBe(
+    'customer',
+  )
   await page.goto(href!)
   await expect(
     page.getByRole('link', { name: '합성 검토 화면으로 돌아가기', exact: true }),
@@ -184,7 +189,9 @@ test('J08 공개 고정 pointer·Economic1·customer CSV·정정 후 과거 mani
   const back = await page
     .getByRole('link', { name: '합성 검토 화면으로 돌아가기', exact: true })
     .getAttribute('href')
-  expect(new URL(back!, 'http://localhost:3192').searchParams.get('dataMode')).toBe('customer')
+  expect(new URL(back!, enterpriseUiOrigin(3192, 'localhost')).searchParams.get('dataMode')).toBe(
+    'customer',
+  )
   await page.getByRole('link', { name: '합성 검토 화면으로 돌아가기', exact: true }).click()
   await expect(page.getByTestId('server-native-economic')).toContainText(firstRevision.id)
   await p.getByLabel('자료 변경 · quality', { exact: true }).selectOption('replace')

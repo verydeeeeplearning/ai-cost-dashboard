@@ -1,0 +1,528 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--config",
+      "output/enterprise-decision-implementation-20261010/platform-isolated.config.ts",
+      "--project=clerk-setup"
+    ],
+    "configFile": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\enterprise-decision-implementation-20261010\\platform-isolated.config.ts",
+    "rootDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/e2e/platform",
+    "failOnFlakyTests": false,
+    "forbidOnly": true,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-decision-workflow/implementation-20261010/native/platform-3ecaba6a-8e61-4cb6-a0b7-40c4cae1aa7a/results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "clerk-setup",
+        "name": "clerk-setup",
+        "testDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/e2e/platform",
+        "testIgnore": [],
+        "testMatch": [
+          "/clerk\\.setup\\.ts/"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-decision-workflow/implementation-20261010/native/platform-3ecaba6a-8e61-4cb6-a0b7-40c4cae1aa7a/results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "public-pages",
+        "name": "public-pages",
+        "testDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/e2e/platform",
+        "testIgnore": [],
+        "testMatch": [
+          "/public-pages\\.spec\\.ts/"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-decision-workflow/implementation-20261010/native/platform-3ecaba6a-8e61-4cb6-a0b7-40c4cae1aa7a/results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "invitations",
+        "name": "invitations",
+        "testDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/e2e/platform",
+        "testIgnore": [],
+        "testMatch": [
+          "/invitations\\.spec\\.ts/"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-decision-workflow/implementation-20261010/native/platform-3ecaba6a-8e61-4cb6-a0b7-40c4cae1aa7a/results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "authentication",
+        "name": "authentication",
+        "testDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/e2e/platform",
+        "testIgnore": [],
+        "testMatch": [
+          "/authentication\\.spec\\.ts/"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-decision-workflow/implementation-20261010/native/platform-3ecaba6a-8e61-4cb6-a0b7-40c4cae1aa7a/results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "projects",
+        "name": "projects",
+        "testDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/e2e/platform",
+        "testIgnore": [],
+        "testMatch": [
+          "/projects\\.spec\\.ts/"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-decision-workflow/implementation-20261010/native/platform-3ecaba6a-8e61-4cb6-a0b7-40c4cae1aa7a/results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "save-flow",
+        "name": "save-flow",
+        "testDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/e2e/platform",
+        "testIgnore": [],
+        "testMatch": [
+          "/save-flow\\.spec\\.ts/"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-decision-workflow/implementation-20261010/native/platform-3ecaba6a-8e61-4cb6-a0b7-40c4cae1aa7a/results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "organization-settings",
+        "name": "organization-settings",
+        "testDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/e2e/platform",
+        "testIgnore": [],
+        "testMatch": [
+          "/organization-settings\\.spec\\.ts/"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-decision-workflow/implementation-20261010/native/platform-3ecaba6a-8e61-4cb6-a0b7-40c4cae1aa7a/results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "platform-roles",
+        "name": "platform-roles",
+        "testDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/e2e/platform",
+        "testIgnore": [],
+        "testMatch": [
+          "/platform-roles\\.spec\\.ts/"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-decision-workflow/implementation-20261010/native/platform-3ecaba6a-8e61-4cb6-a0b7-40c4cae1aa7a/results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "budgets",
+        "name": "budgets",
+        "testDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/e2e/platform",
+        "testIgnore": [],
+        "testMatch": [
+          "/budget\\.spec\\.ts/"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-decision-workflow/implementation-20261010/native/platform-3ecaba6a-8e61-4cb6-a0b7-40c4cae1aa7a/results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "experiments",
+        "name": "experiments",
+        "testDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/e2e/platform",
+        "testIgnore": [],
+        "testMatch": [
+          "/experiments\\.spec\\.ts/"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-decision-workflow/implementation-20261010/native/platform-3ecaba6a-8e61-4cb6-a0b7-40c4cae1aa7a/results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "public-links",
+        "name": "public-links",
+        "testDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/e2e/platform",
+        "testIgnore": [],
+        "testMatch": [
+          "/public-links\\.spec\\.ts/"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-decision-workflow/implementation-20261010/native/platform-3ecaba6a-8e61-4cb6-a0b7-40c4cae1aa7a/results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "imports",
+        "name": "imports",
+        "testDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/e2e/platform",
+        "testIgnore": [],
+        "testMatch": [
+          "/import\\.spec\\.ts/"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-decision-workflow/implementation-20261010/native/platform-3ecaba6a-8e61-4cb6-a0b7-40c4cae1aa7a/results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "verification-captures",
+        "name": "verification-captures",
+        "testDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/e2e/platform",
+        "testIgnore": [],
+        "testMatch": [
+          "/verification-captures\\.spec\\.ts/"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-decision-workflow/implementation-20261010/native/platform-3ecaba6a-8e61-4cb6-a0b7-40c4cae1aa7a/results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "catalog-management",
+        "name": "catalog-management",
+        "testDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/e2e/platform",
+        "testIgnore": [],
+        "testMatch": [
+          "/catalog-management-captures\\.spec\\.ts/"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-decision-workflow/implementation-20261010/native/platform-3ecaba6a-8e61-4cb6-a0b7-40c4cae1aa7a/results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "cross-organization",
+        "name": "cross-organization",
+        "testDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/e2e/platform",
+        "testIgnore": [],
+        "testMatch": [
+          "/cross-organization\\.spec\\.ts/"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-decision-workflow/implementation-20261010/native/platform-3ecaba6a-8e61-4cb6-a0b7-40c4cae1aa7a/results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "share-link-save",
+        "name": "share-link-save",
+        "testDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/e2e/platform",
+        "testIgnore": [],
+        "testMatch": [
+          "/share-link-save\\.spec\\.ts/"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-decision-workflow/implementation-20261010/native/platform-3ecaba6a-8e61-4cb6-a0b7-40c4cae1aa7a/results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "comparisons",
+        "name": "comparisons",
+        "testDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/e2e/platform",
+        "testIgnore": [],
+        "testMatch": [
+          "/price-refresh\\.spec\\.ts/"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-decision-workflow/implementation-20261010/native/platform-3ecaba6a-8e61-4cb6-a0b7-40c4cae1aa7a/results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "fx-selection",
+        "name": "fx-selection",
+        "testDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/e2e/platform",
+        "testIgnore": [],
+        "testMatch": [
+          "/fx-selection\\.spec\\.ts/"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-decision-workflow/implementation-20261010/native/platform-3ecaba6a-8e61-4cb6-a0b7-40c4cae1aa7a/results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "budget-actuals",
+        "name": "budget-actuals",
+        "testDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/e2e/platform",
+        "testIgnore": [],
+        "testMatch": [
+          "/budget-actuals\\.spec\\.ts/"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-decision-workflow/implementation-20261010/native/platform-3ecaba6a-8e61-4cb6-a0b7-40c4cae1aa7a/results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "data-integration-isolation",
+        "name": "data-integration-isolation",
+        "testDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/e2e/platform",
+        "testIgnore": [],
+        "testMatch": [
+          "/data-integration-isolation\\.spec\\.ts/"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-decision-workflow/implementation-20261010/native/platform-3ecaba6a-8e61-4cb6-a0b7-40c4cae1aa7a/results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "catalog-publication",
+        "name": "catalog-publication",
+        "testDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/e2e/platform",
+        "testIgnore": [],
+        "testMatch": [
+          "/catalog-publication\\.spec\\.ts/"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-decision-workflow/implementation-20261010/native/platform-3ecaba6a-8e61-4cb6-a0b7-40c4cae1aa7a/results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "publication-refresh",
+        "name": "publication-refresh",
+        "testDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/e2e/platform",
+        "testIgnore": [],
+        "testMatch": [
+          "/publication-refresh\\.spec\\.ts/"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-decision-workflow/implementation-20261010/native/platform-3ecaba6a-8e61-4cb6-a0b7-40c4cae1aa7a/results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "ingestion-recovery",
+        "name": "ingestion-recovery",
+        "testDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/e2e/platform",
+        "testIgnore": [],
+        "testMatch": [
+          "/ingestion-recovery\\.spec\\.ts/"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-decision-workflow/implementation-20261010/native/platform-3ecaba6a-8e61-4cb6-a0b7-40c4cae1aa7a/results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "benchmark-selection",
+        "name": "benchmark-selection",
+        "testDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/e2e/platform",
+        "testIgnore": [],
+        "testMatch": [
+          "/benchmark-selection\\.spec\\.ts/"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-decision-workflow/implementation-20261010/native/platform-3ecaba6a-8e61-4cb6-a0b7-40c4cae1aa7a/results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "decision-data-management",
+        "name": "decision-data-management",
+        "testDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/e2e/platform",
+        "testIgnore": [],
+        "testMatch": [
+          "/decision-data-management\\.spec\\.ts/"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\enterprise-decision-workflow\\implementation-20261010\\native\\platform-3ecaba6a-8e61-4cb6-a0b7-40c4cae1aa7a\\playwright-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 2,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "clerk.setup.ts",
+      "file": "clerk.setup.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "Clerk 시험 토큰을 준비한다",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [
+                {
+                  "type": "serial",
+                  "location": {
+                    "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\platform\\clerk.setup.ts",
+                    "line": 0,
+                    "column": 0
+                  }
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "clerk-setup",
+              "projectName": "clerk-setup",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 708,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[dotenv@17.2.2] injecting env (0) from .env.local,.env -- tip: ⚙️  write to custom object with { processEnv: myObject }\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-11T19:04:29.519Z",
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\platform\\clerk.setup.ts",
+                        "line": 0,
+                        "column": 0
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d59ac09a25f0737f300-31c2eadafe41bb85d23e",
+          "file": "clerk.setup.ts",
+          "line": 6,
+          "column": 6
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-11T19:04:28.021Z",
+    "duration": 2302.9320000000002,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

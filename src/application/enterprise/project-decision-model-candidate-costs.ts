@@ -1,3 +1,4 @@
+import { calculateDecisionRoleLabor } from '@/domain/enterprise/decision-role-labor'
 import type { Hasher } from '@/application/ports/hasher'
 import { canonicalJson } from '@/application/mappers/canonical-json'
 import { PlatformError } from '@/application/platform/platform-errors'
@@ -15,6 +16,7 @@ import { evaluateInvestmentCashFlow } from '@/domain/enterprise/investment-cash-
 import {
   DECISION_MODEL_COST_POLICY,
   DECISION_MODEL_LABOR_COST_POLICY,
+  DECISION_MODEL_ROLE_LABOR_COST_POLICY,
   assertDecisionModelCostSource,
   type DecisionModelCostSource,
   type DecisionModelCostRowKind,
@@ -58,7 +60,8 @@ export async function projectDecisionModelCandidateCosts(
   if (
     !(
       (fixed.version === 1 && fixed.modelPolicy === 'decision-analysis-model/1') ||
-      (fixed.version === 2 && fixed.modelPolicy === 'decision-analysis-model/2')
+      (fixed.version === 2 && fixed.modelPolicy === 'decision-analysis-model/2') ||
+      (fixed.version === 3 && fixed.modelPolicy === 'decision-analysis-model/3')
     ) ||
     policy.costScope !== 'direct_only' ||
     base === null ||
@@ -115,7 +118,11 @@ export async function projectDecisionModelCandidateCosts(
     },
     case: { id: fixed.selection.caseId, revisionId: fixed.selection.caseRevisionId },
     projectionPolicyVersion:
-      fixed.version === 2 ? DECISION_MODEL_LABOR_COST_POLICY : DECISION_MODEL_COST_POLICY,
+      fixed.version === 3
+        ? DECISION_MODEL_ROLE_LABOR_COST_POLICY
+        : fixed.version === 2
+          ? DECISION_MODEL_LABOR_COST_POLICY
+          : DECISION_MODEL_COST_POLICY,
     analysisEngineArtifactHash: DECISION_ANALYSIS_ENGINE_ARTIFACT_HASH,
     baseDemand,
     costScope: 'direct_only' as const,
@@ -134,9 +141,9 @@ export async function projectDecisionModelCandidateCosts(
       fixedCostClassification: classification,
     }
     const laborPartial =
-      alternative.laborBasis &&
+      (alternative.laborBasis || alternative.roleLaborBases) &&
       oracle.status === 'unknown' &&
-      oracle.reasonCode === 'EMPLOYER_BURDEN_UNCONFIRMED' &&
+      ['EMPLOYER_BURDEN_UNCONFIRMED', 'LABOR_ROLE_PHASE_UNCONFIRMED'].includes(oracle.reasonCode) &&
       oracle.knownPartial !== undefined
     if (
       (oracle.status !== 'calculated' && !laborPartial) ||
@@ -171,7 +178,9 @@ export async function projectDecisionModelCandidateCosts(
       [
         {
           ...alternative.operating,
-          ...(alternative.laborBasis ? { humanPricePerMinute: Money.zero(currency) } : {}),
+          ...(alternative.laborBasis || alternative.roleLaborBases
+            ? { humanPricePerMinute: Money.zero(currency) }
+            : {}),
           additionalCost: fixedExpense,
         },
       ],
@@ -184,16 +193,33 @@ export async function projectDecisionModelCandidateCosts(
       ],
       alternative.id,
     ).scenarios[0]!.alternatives[0]!
-    const laborCost = alternative.laborBasis
-      ? decisionAnalysisLaborCost(
-          alternative.laborBasis,
+    const roleLabor = alternative.roleLaborBases
+      ? calculateDecisionRoleLabor({
           period,
-          evaluated.operating.alternativeMinutes.toString(),
-          model.syntheticDependency,
-        )
-      : calculatedCost(
-          alternative.operating.humanPricePerMinute.times(evaluated.operating.alternativeMinutes),
-        )
+          assisted: {
+            ...alternative.operating.assumptions,
+            demand: { ...model.template.demand, value: totalDemand },
+          },
+          declaredRoles: alternative.rolePhaseBinding!.phases.map((item) => item.roleId),
+          roles: alternative.roleLaborBases.map((basis) => ({
+            basis,
+            phases: basis.selection.phases!,
+          })),
+          syntheticDependency: model.syntheticDependency,
+        })
+      : null
+    const laborCost = roleLabor
+      ? roleLabor.total
+      : alternative.laborBasis
+        ? decisionAnalysisLaborCost(
+            alternative.laborBasis,
+            period,
+            evaluated.operating.alternativeMinutes.toString(),
+            model.syntheticDependency,
+          )
+        : calculatedCost(
+            alternative.operating.humanPricePerMinute.times(evaluated.operating.alternativeMinutes),
+          )
     const laborAmount = knownLineAmount(laborCost)
     if (!laborAmount) throw new PlatformError('INTEGRITY_VIOLATION')
     const million = Decimal.fromInteger(1000000)
@@ -223,7 +249,9 @@ export async function projectDecisionModelCandidateCosts(
     if (
       !oracleAmount ||
       !direct.plus(fixedExpense).equals(oracleAmount) ||
-      (!alternative.laborBasis && !evaluated.cost.equals(oracleAmount))
+      (!alternative.laborBasis &&
+        !alternative.roleLaborBases &&
+        !evaluated.cost.equals(oracleAmount))
     )
       throw new PlatformError('INTEGRITY_VIOLATION', 'MODEL_COMPONENT_SUM_MISMATCH')
     const unclassifiedFixedCost =
@@ -238,23 +266,27 @@ export async function projectDecisionModelCandidateCosts(
       ...(laborCost.status === 'unknown' ? laborCost.missingFields : []),
       ...(unclassifiedFixedCost === null ? [] : ['fixedCostClassification']),
     ]
-    const total: CostValue = alternative.laborBasis
-      ? sumCosts([
-          ...amounts.map((row) =>
-            row.kind === 'personnel' ? laborCost : calculatedCost(row.amount),
-          ),
-          ...(unclassifiedFixedCost === null
-            ? []
-            : [unknownCost('FIXED_COST_CLASSIFICATION_UNCONFIRMED', ['fixedCostClassification'])]),
-        ])
-      : unclassifiedFixedCost === null
-        ? calculatedCost(evaluated.cost)
-        : unknownCost('FIXED_COST_CLASSIFICATION_UNCONFIRMED', missing, direct)
+    const total: CostValue =
+      alternative.laborBasis || alternative.roleLaborBases
+        ? sumCosts([
+            ...amounts.map((row) =>
+              row.kind === 'personnel' ? laborCost : calculatedCost(row.amount),
+            ),
+            ...(unclassifiedFixedCost === null
+              ? []
+              : [
+                  unknownCost('FIXED_COST_CLASSIFICATION_UNCONFIRMED', ['fixedCostClassification']),
+                ]),
+          ])
+        : unclassifiedFixedCost === null
+          ? calculatedCost(evaluated.cost)
+          : unknownCost('FIXED_COST_CLASSIFICATION_UNCONFIRMED', missing, direct)
     const projectionHash = await hash({
       ...source,
       period,
       currency,
       amounts,
+      ...(roleLabor ? { roleLaborRows: roleLabor.rows } : {}),
       total,
       oracleTotal: oracle,
       unclassifiedFixedCost,
@@ -298,7 +330,7 @@ export async function projectDecisionModelCandidateCosts(
         evidence: [],
         assumptions: [
           '고정 운영 모델의 기준 수요에 따른 조건부 직접비 추정입니다. 실제 청구·회피현금·실현 절감이 아닙니다.',
-          ...(alternative.laborBasis
+          ...(alternative.laborBasis || alternative.roleLaborBases
             ? [
                 '공개 임금 참조를 명시적으로 적용했습니다. 확인된 임금 부분만 포함하며 사용자 부담금과 실제 급여는 미확인입니다.',
               ]
@@ -311,6 +343,7 @@ export async function projectDecisionModelCandidateCosts(
     alternatives.push({
       alternativeRevisionId: alternative.id,
       projectionHash,
+      ...(roleLabor ? { roleLaborRows: roleLabor.rows } : {}),
       status: missing.length ? 'incomplete' : 'projected',
       rows,
       total,

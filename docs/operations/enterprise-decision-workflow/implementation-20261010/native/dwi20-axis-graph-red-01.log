@@ -1,0 +1,2421 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |dom| test/unit/presentation/enterprise/decision-analysis-graphs.test.tsx (12 tests | 1 failed) 2156ms
+   ❯ D02 고정 분석 그래프와 작업 상태 (12)
+     × 새 축 문서는 이전 모델의 월 수요 단위 대신 고정한 환율 축과 시나리오 범위를 표시합니다 648ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/decision-analysis-graphs.test.tsx > D02 고정 분석 그래프와 작업 상태 > 새 축 문서는 이전 모델의 월 수요 단위 대신 고정한 환율 축과 시나리오 범위를 표시합니다
+TestingLibraryElementError: Unable to find an accessible element with the role "region" and name "환율별 전환 조건"
+
+Here are the accessible roles:
+
+  region:
+
+  Name "분석 상태":
+  [36m<section[39m
+    [33maria-label[39m=[32m"분석 상태"[39m
+    [33mclass[39m=[32m"_panel_ab6d17 "[39m
+  [36m/>[39m
+
+  Name "비용 추이":
+  [36m<section[39m
+    [33maria-label[39m=[32m"비용 추이"[39m
+    [33mclass[39m=[32m"_panel_ab6d17 "[39m
+  [36m/>[39m
+
+  Name "비용 변화 요인":
+  [36m<section[39m
+    [33maria-label[39m=[32m"비용 변화 요인"[39m
+    [33mclass[39m=[32m"_panel_ab6d17 "[39m
+  [36m/>[39m
+
+  Name "수요별 전환 조건":
+  [36m<section[39m
+    [33maria-label[39m=[32m"수요별 전환 조건"[39m
+    [33mclass[39m=[32m"_panel_ab6d17 "[39m
+  [36m/>[39m
+
+  Name "수요별 고정 비용 곡선 가로 스크롤":
+  [36m<div[39m
+    [33maria-label[39m=[32m"수요별 고정 비용 곡선 가로 스크롤"[39m
+    [33mclass[39m=[32m"_plotScroll_800e0a"[39m
+    [33mrole[39m=[32m"region"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  heading:
+
+  Name "분석 상태":
+  [36m<h2 />[39m
+
+  Name "비용 추이":
+  [36m<h2 />[39m
+
+  Name "비용 변화 요인":
+  [36m<h2 />[39m
+
+  Name "수요별 전환 조건":
+  [36m<h2 />[39m
+
+  --------------------------------------------------
+  button:
+
+  Name "비용 추이·변화 분석":
+  [36m<button[39m
+    [33mclass[39m=[32m"_button_ab6d17"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "수요 전환 조건 분석":
+  [36m<button[39m
+    [33mclass[39m=[32m"_button_ab6d17"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "그래프로 보기":
+  [36m<button[39m
+    [33maria-pressed[39m=[32m"true"[39m
+    [33mclass[39m=[32m"_toggleButton_546195"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "표로 보기":
+  [36m<button[39m
+    [33maria-pressed[39m=[32m"false"[39m
+    [33mclass[39m=[32m"_toggleButton_546195"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "관측 청구 비용 근거":
+  [36m<button[39m
+    [33maria-describedby[39m=[32m"_r_0_-0"[39m
+    [33maria-label[39m=[32m"관측 청구 비용 근거"[39m
+    [33mclass[39m=[32m"_costRow_6f8a34"[39m
+    [33mdata-point[39m=[32m"observed-partial"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "전망 비용 근거":
+  [36m<button[39m
+    [33maria-describedby[39m=[32m"_r_0_-1"[39m
+    [33maria-label[39m=[32m"전망 비용 근거"[39m
+    [33mclass[39m=[32m"_costRow_6f8a34"[39m
+    [33mdata-point[39m=[32m"remaining-forecast"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "예산 비용 근거":
+  [36m<button[39m
+    [33maria-describedby[39m=[32m"_r_0_-2"[39m
+    [33maria-label[39m=[32m"예산 비용 근거"[39m
+    [33mclass[39m=[32m"_costRow_6f8a34"[39m
+    [33mdata-point[39m=[32m"budget"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "그래프로 보기":
+  [36m<button[39m
+    [33maria-pressed[39m=[32m"true"[39m
+    [33mclass[39m=[32m"_toggleButton_546195"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "표로 보기":
+  [36m<button[39m
+    [33maria-pressed[39m=[32m"false"[39m
+    [33mclass[39m=[32m"_toggleButton_546195"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "시작 비용 근거":
+  [36m<button[39m
+    [33maria-describedby[39m=[32m"_r_1_-opening"[39m
+    [33maria-label[39m=[32m"시작 비용 근거"[39m
+    [33mclass[39m=[32m"_costRow_6f8a34"[39m
+    [33mdata-point[39m=[32m"opening"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "처리량 근거":
+  [36m<button[39m
+    [33maria-describedby[39m=[32m"_r_1_-throughput"[39m
+    [33maria-label[39m=[32m"처리량 근거"[39m
+    [33mclass[39m=[32m"_costRow_6f8a34"[39m
+    [33mdata-point[39m=[32m"throughput"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "모델 구성 근거":
+  [36m<button[39m
+    [33maria-describedby[39m=[32m"_r_1_-model_mix"[39m
+    [33maria-label[39m=[32m"모델 구성 근거"[39m
+    [33mclass[39m=[32m"_costRow_6f8a34"[39m
+    [33mdata-point[39m=[32m"model_mix"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "재시도 근거":
+  [36m<button[39m
+    [33maria-describedby[39m=[32m"_r_1_-retry"[39m
+    [33maria-label[39m=[32m"재시도 근거"[39m
+    [33mclass[39m=[32m"_costRow_6f8a34"[39m
+    [33mdata-point[39m=[32m"retry"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "캐시 근거":
+  [36m<button[39m
+    [33maria-describedby[39m=[32m"_r_1_-cache"[39m
+    [33maria-label[39m=[32m"캐시 근거"[39m
+    [33mclass[39m=[32m"_costRow_6f8a34"[39m
+    [33mdata-point[39m=[32m"cache"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "미설명 차이 근거":
+  [36m<button[39m
+    [33maria-describedby[39m=[32m"_r_1_-residual"[39m
+    [33maria-label[39m=[32m"미설명 차이 근거"[39m
+    [33mclass[39m=[32m"_costRow_6f8a34"[39m
+    [33mdata-point[39m=[32m"residual"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "종료 비용 근거":
+  [36m<button[39m
+    [33maria-describedby[39m=[32m"_r_1_-closing"[39m
+    [33maria-label[39m=[32m"종료 비용 근거"[39m
+    [33mclass[39m=[32m"_costRow_6f8a34"[39m
+    [33mdata-point[39m=[32m"closing"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "그래프로 보기":
+  [36m<button[39m
+    [33maria-pressed[39m=[32m"true"[39m
+    [33mclass[39m=[32m"_toggleButton_546195"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "표로 보기":
+  [36m<button[39m
+    [33maria-pressed[39m=[32m"false"[39m
+    [33mclass[39m=[32m"_toggleButton_546195"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 수요 100,000 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-0-0"[39m
+    [33maria-label[39m=[32m"API 구성 개선 수요 100,000 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"100000"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "자체 GPU 수요 100,000 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-0-1"[39m
+    [33maria-label[39m=[32m"자체 GPU 수요 100,000 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"100000"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 수요 150,000 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-1-0"[39m
+    [33maria-label[39m=[32m"API 구성 개선 수요 150,000 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"150000"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "자체 GPU 수요 150,000 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-1-1"[39m
+    [33maria-label[39m=[32m"자체 GPU 수요 150,000 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"150000"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 수요 150,001 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-2-0"[39m
+    [33maria-label[39m=[32m"API 구성 개선 수요 150,001 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"150001"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "자체 GPU 수요 150,001 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-2-1"[39m
+    [33maria-label[39m=[32m"자체 GPU 수요 150,001 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"150001"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 수요 200,000 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-3-0"[39m
+    [33maria-label[39m=[32m"API 구성 개선 수요 200,000 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"200000"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "자체 GPU 수요 200,000 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-3-1"[39m
+    [33maria-label[39m=[32m"자체 GPU 수요 200,000 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"200000"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 수요 75,000 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-4-0"[39m
+    [33maria-label[39m=[32m"API 구성 개선 수요 75,000 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"75000"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "자체 GPU 수요 75,000 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-4-1"[39m
+    [33maria-label[39m=[32m"자체 GPU 수요 75,000 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"75000"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 수요 185,000 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-5-0"[39m
+    [33maria-label[39m=[32m"API 구성 개선 수요 185,000 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"185000"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "자체 GPU 수요 185,000 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-5-1"[39m
+    [33maria-label[39m=[32m"자체 GPU 수요 185,000 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"185000"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 수요 150,000 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-6-0"[39m
+    [33maria-label[39m=[32m"API 구성 개선 수요 150,000 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"boundary_limit"[39m
+    [33mdata-value[39m=[32m"150000"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "자체 GPU 수요 150,000 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-6-1"[39m
+    [33maria-label[39m=[32m"자체 GPU 수요 150,000 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"boundary_limit"[39m
+    [33mdata-value[39m=[32m"150000"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 수요 150,000 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-7-0"[39m
+    [33maria-label[39m=[32m"API 구성 개선 수요 150,000 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"boundary_limit"[39m
+    [33mdata-value[39m=[32m"150000"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "자체 GPU 수요 150,000 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-7-1"[39m
+    [33maria-label[39m=[32m"자체 GPU 수요 150,000 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"boundary_limit"[39m
+    [33mdata-value[39m=[32m"150000"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 수요 0 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-8-0"[39m
+    [33maria-label[39m=[32m"API 구성 개선 수요 0 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"boundary_limit"[39m
+    [33mdata-value[39m=[32m"0"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "자체 GPU 수요 0 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-8-1"[39m
+    [33maria-label[39m=[32m"자체 GPU 수요 0 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"boundary_limit"[39m
+    [33mdata-value[39m=[32m"0"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 수요 112,500 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-9-0"[39m
+    [33maria-label[39m=[32m"API 구성 개선 수요 112,500 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"112500"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "자체 GPU 수요 112,500 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-9-1"[39m
+    [33maria-label[39m=[32m"자체 GPU 수요 112,500 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"112500"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 수요 131,250 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-10-0"[39m
+    [33maria-label[39m=[32m"API 구성 개선 수요 131,250 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"131250"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "자체 GPU 수요 131,250 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-10-1"[39m
+    [33maria-label[39m=[32m"자체 GPU 수요 131,250 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"131250"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 수요 121,875 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-11-0"[39m
+    [33maria-label[39m=[32m"API 구성 개선 수요 121,875 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"121875"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "자체 GPU 수요 121,875 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-11-1"[39m
+    [33maria-label[39m=[32m"자체 GPU 수요 121,875 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"121875"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 수요 117,187.5 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-12-0"[39m
+    [33maria-label[39m=[32m"API 구성 개선 수요 117,187.5 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"117187.5"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "자체 GPU 수요 117,187.5 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-12-1"[39m
+    [33maria-label[39m=[32m"자체 GPU 수요 117,187.5 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"117187.5"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 수요 119,531.25 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-13-0"[39m
+    [33maria-label[39m=[32m"API 구성 개선 수요 119,531.25 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"119531.25"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "자체 GPU 수요 119,531.25 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-13-1"[39m
+    [33maria-label[39m=[32m"자체 GPU 수요 119,531.25 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"119531.25"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 수요 118,359.375 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-14-0"[39m
+    [33maria-label[39m=[32m"API 구성 개선 수요 118,359.375 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"118359.375"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "자체 GPU 수요 118,359.375 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-14-1"[39m
+    [33maria-label[39m=[32m"자체 GPU 수요 118,359.375 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"118359.375"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 수요 118,945.3125 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-15-0"[39m
+    [33maria-label[39m=[32m"API 구성 개선 수요 118,945.3125 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"118945.3125"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "자체 GPU 수요 118,945.3125 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-15-1"[39m
+    [33maria-label[39m=[32m"자체 GPU 수요 118,945.3125 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"118945.3125"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 수요 119,238.28125 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-16-0"[39m
+    [33maria-label[39m=[32m"API 구성 개선 수요 119,238.28125 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"119238.28125"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "자체 GPU 수요 119,238.28125 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-16-1"[39m
+    [33maria-label[39m=[32m"자체 GPU 수요 119,238.28125 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"119238.28125"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 수요 119,384.765625 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-17-0"[39m
+    [33maria-label[39m=[32m"API 구성 개선 수요 119,384.765625 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"119384.765625"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "자체 GPU 수요 119,384.765625 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-17-1"[39m
+    [33maria-label[39m=[32m"자체 GPU 수요 119,384.765625 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"119384.765625"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 수요 119,458.0078125 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-18-0"[39m
+    [33maria-label[39m=[32m"API 구성 개선 수요 119,458.0078125 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"119458.0078125"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "자체 GPU 수요 119,458.0078125 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-18-1"[39m
+    [33maria-label[39m=[32m"자체 GPU 수요 119,458.0078125 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"119458.0078125"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 수요 119,421.38671875 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-19-0"[39m
+    [33maria-label[39m=[32m"API 구성 개선 수요 119,421.38671875 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"119421.38671875"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "자체 GPU 수요 119,421.38671875 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-19-1"[39m
+    [33maria-label[39m=[32m"자체 GPU 수요 119,421.38671875 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"119421.38671875"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 수요 119,439.697265625 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-20-0"[39m
+    [33maria-label[39m=[32m"API 구성 개선 수요 119,439.697265625 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"119439.697265625"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "자체 GPU 수요 119,439.697265625 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-20-1"[39m
+    [33maria-label[39m=[32m"자체 GPU 수요 119,439.697265625 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"119439.697265625"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 수요 119,448.8525390625 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-21-0"[39m
+    [33maria-label[39m=[32m"API 구성 개선 수요 119,448.8525390625 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"119448.8525390625"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "자체 GPU 수요 119,448.8525390625 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-21-1"[39m
+    [33maria-label[39m=[32m"자체 GPU 수요 119,448.8525390625 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"119448.8525390625"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 수요 119,444.27490234375 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-22-0"[39m
+    [33maria-label[39m=[32m"API 구성 개선 수요 119,444.27490234375 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"119444.27490234375"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "자체 GPU 수요 119,444.27490234375 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-22-1"[39m
+    [33maria-label[39m=[32m"자체 GPU 수요 119,444.27490234375 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"119444.27490234375"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 수요 119,446.563720703125 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-23-0"[39m
+    [33maria-label[39m=[32m"API 구성 개선 수요 119,446.563720703125 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"119446.563720703125"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "자체 GPU 수요 119,446.563720703125 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-23-1"[39m
+    [33maria-label[39m=[32m"자체 GPU 수요 119,446.563720703125 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"119446.563720703125"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 수요 119,445.419311523438 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-24-0"[39m
+    [33maria-label[39m=[32m"API 구성 개선 수요 119,445.419311523438 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"119445.419311523438"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "자체 GPU 수요 119,445.419311523438 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-24-1"[39m
+    [33maria-label[39m=[32m"자체 GPU 수요 119,445.419311523438 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"119445.419311523438"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 수요 119,444.847106933594 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-25-0"[39m
+    [33maria-label[39m=[32m"API 구성 개선 수요 119,444.847106933594 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"119444.847106933594"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "자체 GPU 수요 119,444.847106933594 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-25-1"[39m
+    [33maria-label[39m=[32m"자체 GPU 수요 119,444.847106933594 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"119444.847106933594"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 수요 119,444.561004638672 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-26-0"[39m
+    [33maria-label[39m=[32m"API 구성 개선 수요 119,444.561004638672 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"119444.561004638672"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "자체 GPU 수요 119,444.561004638672 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-26-1"[39m
+    [33maria-label[39m=[32m"자체 GPU 수요 119,444.561004638672 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"119444.561004638672"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 수요 119,444.417953491211 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-27-0"[39m
+    [33maria-label[39m=[32m"API 구성 개선 수요 119,444.417953491211 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"119444.417953491211"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "자체 GPU 수요 119,444.417953491211 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-27-1"[39m
+    [33maria-label[39m=[32m"자체 GPU 수요 119,444.417953491211 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"119444.417953491211"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 수요 119,444.489479064942 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-28-0"[39m
+    [33maria-label[39m=[32m"API 구성 개선 수요 119,444.489479064942 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"119444.489479064942"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "자체 GPU 수요 119,444.489479064942 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-28-1"[39m
+    [33maria-label[39m=[32m"자체 GPU 수요 119,444.489479064942 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"119444.489479064942"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 수요 119,444.453716278076 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-29-0"[39m
+    [33maria-label[39m=[32m"API 구성 개선 수요 119,444.453716278076 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"119444.453716278076"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "자체 GPU 수요 119,444.453716278076 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-29-1"[39m
+    [33maria-label[39m=[32m"자체 GPU 수요 119,444.453716278076 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"119444.453716278076"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 수요 119,444.435834884644 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-30-0"[39m
+    [33maria-label[39m=[32m"API 구성 개선 수요 119,444.435834884644 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"119444.435834884644"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "자체 GPU 수요 119,444.435834884644 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-30-1"[39m
+    [33maria-label[39m=[32m"자체 GPU 수요 119,444.435834884644 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"119444.435834884644"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 수요 119,444.44477558136 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-31-0"[39m
+    [33maria-label[39m=[32m"API 구성 개선 수요 119,444.44477558136 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"119444.44477558136"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "자체 GPU 수요 119,444.44477558136 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-31-1"[39m
+    [33maria-label[39m=[32m"자체 GPU 수요 119,444.44477558136 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"119444.44477558136"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 수요 119,444.440305233002 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-32-0"[39m
+    [33maria-label[39m=[32m"API 구성 개선 수요 119,444.440305233002 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"119444.440305233002"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "자체 GPU 수요 119,444.440305233002 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-32-1"[39m
+    [33maria-label[39m=[32m"자체 GPU 수요 119,444.440305233002 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"119444.440305233002"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 수요 119,444.442540407181 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-33-0"[39m
+    [33maria-label[39m=[32m"API 구성 개선 수요 119,444.442540407181 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"119444.442540407181"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "자체 GPU 수요 119,444.442540407181 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-33-1"[39m
+    [33maria-label[39m=[32m"자체 GPU 수요 119,444.442540407181 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"119444.442540407181"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 수요 119,444.44365799427 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-34-0"[39m
+    [33maria-label[39m=[32m"API 구성 개선 수요 119,444.44365799427 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"119444.44365799427"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "자체 GPU 수요 119,444.44365799427 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-34-1"[39m
+    [33maria-label[39m=[32m"자체 GPU 수요 119,444.44365799427 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"119444.44365799427"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 수요 119,444.444216787815 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-35-0"[39m
+    [33maria-label[39m=[32m"API 구성 개선 수요 119,444.444216787815 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"119444.444216787815"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "자체 GPU 수요 119,444.444216787815 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-35-1"[39m
+    [33maria-label[39m=[32m"자체 GPU 수요 119,444.444216787815 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"119444.444216787815"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 수요 119,444.444496184588 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-36-0"[39m
+    [33maria-label[39m=[32m"API 구성 개선 수요 119,444.444496184588 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"119444.444496184588"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "자체 GPU 수요 119,444.444496184588 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-36-1"[39m
+    [33maria-label[39m=[32m"자체 GPU 수요 119,444.444496184588 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"119444.444496184588"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 수요 119,444.444356486202 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-37-0"[39m
+    [33maria-label[39m=[32m"API 구성 개선 수요 119,444.444356486202 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"119444.444356486202"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "자체 GPU 수요 119,444.444356486202 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-37-1"[39m
+    [33maria-label[39m=[32m"자체 GPU 수요 119,444.444356486202 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"119444.444356486202"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 수요 119,444.444426335395 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-38-0"[39m
+    [33maria-label[39m=[32m"API 구성 개선 수요 119,444.444426335395 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"119444.444426335395"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "자체 GPU 수요 119,444.444426335395 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-38-1"[39m
+    [33maria-label[39m=[32m"자체 GPU 수요 119,444.444426335395 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"119444.444426335395"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 수요 119,444.444461259992 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-39-0"[39m
+    [33maria-label[39m=[32m"API 구성 개선 수요 119,444.444461259992 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"119444.444461259992"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "자체 GPU 수요 119,444.444461259992 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-39-1"[39m
+    [33maria-label[39m=[32m"자체 GPU 수요 119,444.444461259992 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"119444.444461259992"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 수요 119,444.444443797694 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-40-0"[39m
+    [33maria-label[39m=[32m"API 구성 개선 수요 119,444.444443797694 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"119444.444443797694"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "자체 GPU 수요 119,444.444443797694 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-40-1"[39m
+    [33maria-label[39m=[32m"자체 GPU 수요 119,444.444443797694 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"119444.444443797694"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 수요 119,444.444452528843 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-41-0"[39m
+    [33maria-label[39m=[32m"API 구성 개선 수요 119,444.444452528843 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"119444.444452528843"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "자체 GPU 수요 119,444.444452528843 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-41-1"[39m
+    [33maria-label[39m=[32m"자체 GPU 수요 119,444.444452528843 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"119444.444452528843"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 수요 119,444.444448163268 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-42-0"[39m
+    [33maria-label[39m=[32m"API 구성 개선 수요 119,444.444448163268 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"119444.444448163268"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "자체 GPU 수요 119,444.444448163268 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-42-1"[39m
+    [33maria-label[39m=[32m"자체 GPU 수요 119,444.444448163268 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"119444.444448163268"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 수요 119,444.444445980481 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-43-0"[39m
+    [33maria-label[39m=[32m"API 구성 개선 수요 119,444.444445980481 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"119444.444445980481"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "자체 GPU 수요 119,444.444445980481 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-43-1"[39m
+    [33maria-label[39m=[32m"자체 GPU 수요 119,444.444445980481 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"119444.444445980481"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 수요 119,444.444444889088 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-44-0"[39m
+    [33maria-label[39m=[32m"API 구성 개선 수요 119,444.444444889088 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"119444.444444889088"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "자체 GPU 수요 119,444.444444889088 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-44-1"[39m
+    [33maria-label[39m=[32m"자체 GPU 수요 119,444.444444889088 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"119444.444444889088"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 수요 119,444.444444343391 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-45-0"[39m
+    [33maria-label[39m=[32m"API 구성 개선 수요 119,444.444444343391 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"119444.444444343391"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "자체 GPU 수요 119,444.444444343391 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-45-1"[39m
+    [33maria-label[39m=[32m"자체 GPU 수요 119,444.444444343391 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"119444.444444343391"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 수요 119,444.44444461624 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-46-0"[39m
+    [33maria-label[39m=[32m"API 구성 개선 수요 119,444.44444461624 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"119444.44444461624"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "자체 GPU 수요 119,444.44444461624 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-46-1"[39m
+    [33maria-label[39m=[32m"자체 GPU 수요 119,444.44444461624 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"119444.44444461624"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 수요 220,000 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-47-0"[39m
+    [33maria-label[39m=[32m"API 구성 개선 수요 220,000 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"boundary_limit"[39m
+    [33mdata-value[39m=[32m"220000"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "자체 GPU 수요 220,000 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-47-1"[39m
+    [33maria-label[39m=[32m"자체 GPU 수요 220,000 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"boundary_limit"[39m
+    [33mdata-value[39m=[32m"220000"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 수요 167,500 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-48-0"[39m
+    [33maria-label[39m=[32m"API 구성 개선 수요 167,500 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"167500"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "자체 GPU 수요 167,500 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-48-1"[39m
+    [33maria-label[39m=[32m"자체 GPU 수요 167,500 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"167500"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 수요 158,750 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-49-0"[39m
+    [33maria-label[39m=[32m"API 구성 개선 수요 158,750 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"158750"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "자체 GPU 수요 158,750 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-49-1"[39m
+    [33maria-label[39m=[32m"자체 GPU 수요 158,750 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"158750"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 수요 163,125 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-50-0"[39m
+    [33maria-label[39m=[32m"API 구성 개선 수요 163,125 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"163125"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "자체 GPU 수요 163,125 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-50-1"[39m
+    [33maria-label[39m=[32m"자체 GPU 수요 163,125 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"163125"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 수요 160,937.5 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-51-0"[39m
+    [33maria-label[39m=[32m"API 구성 개선 수요 160,937.5 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"160937.5"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "자체 GPU 수요 160,937.5 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-51-1"[39m
+    [33maria-label[39m=[32m"자체 GPU 수요 160,937.5 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"160937.5"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 수요 162,031.25 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-52-0"[39m
+    [33maria-label[39m=[32m"API 구성 개선 수요 162,031.25 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"162031.25"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "자체 GPU 수요 162,031.25 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-52-1"[39m
+    [33maria-label[39m=[32m"자체 GPU 수요 162,031.25 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"162031.25"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 수요 161,484.375 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-53-0"[39m
+    [33maria-label[39m=[32m"API 구성 개선 수요 161,484.375 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"161484.375"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "자체 GPU 수요 161,484.375 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-53-1"[39m
+    [33maria-label[39m=[32m"자체 GPU 수요 161,484.375 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"161484.375"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 수요 161,757.8125 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-54-0"[39m
+    [33maria-label[39m=[32m"API 구성 개선 수요 161,757.8125 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"161757.8125"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "자체 GPU 수요 161,757.8125 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-54-1"[39m
+    [33maria-label[39m=[32m"자체 GPU 수요 161,757.8125 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"161757.8125"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 수요 161,621.09375 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-55-0"[39m
+    [33maria-label[39m=[32m"API 구성 개선 수요 161,621.09375 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"161621.09375"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "자체 GPU 수요 161,621.09375 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-55-1"[39m
+    [33maria-label[39m=[32m"자체 GPU 수요 161,621.09375 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"161621.09375"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 수요 161,689.453125 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-56-0"[39m
+    [33maria-label[39m=[32m"API 구성 개선 수요 161,689.453125 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"161689.453125"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "자체 GPU 수요 161,689.453125 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-56-1"[39m
+    [33maria-label[39m=[32m"자체 GPU 수요 161,689.453125 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"161689.453125"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 수요 161,655.2734375 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-57-0"[39m
+    [33maria-label[39m=[32m"API 구성 개선 수요 161,655.2734375 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"161655.2734375"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "자체 GPU 수요 161,655.2734375 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-57-1"[39m
+    [33maria-label[39m=[32m"자체 GPU 수요 161,655.2734375 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"161655.2734375"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 수요 161,672.36328125 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-58-0"[39m
+    [33maria-label[39m=[32m"API 구성 개선 수요 161,672.36328125 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"161672.36328125"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "자체 GPU 수요 161,672.36328125 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-58-1"[39m
+    [33maria-label[39m=[32m"자체 GPU 수요 161,672.36328125 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"161672.36328125"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 수요 161,663.818359375 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-59-0"[39m
+    [33maria-label[39m=[32m"API 구성 개선 수요 161,663.818359375 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"161663.818359375"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "자체 GPU 수요 161,663.818359375 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-59-1"[39m
+    [33maria-label[39m=[32m"자체 GPU 수요 161,663.818359375 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"161663.818359375"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 수요 161,668.0908203125 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-60-0"[39m
+    [33maria-label[39m=[32m"API 구성 개선 수요 161,668.0908203125 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"161668.0908203125"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "자체 GPU 수요 161,668.0908203125 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-60-1"[39m
+    [33maria-label[39m=[32m"자체 GPU 수요 161,668.0908203125 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"161668.0908203125"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 수요 161,665.95458984375 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-61-0"[39m
+    [33maria-label[39m=[32m"API 구성 개선 수요 161,665.95458984375 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"161665.95458984375"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "자체 GPU 수요 161,665.95458984375 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-61-1"[39m
+    [33maria-label[39m=[32m"자체 GPU 수요 161,665.95458984375 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"161665.95458984375"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 수요 161,667.022705078125 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-62-0"[39m
+    [33maria-label[39m=[32m"API 구성 개선 수요 161,667.022705078125 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"161667.022705078125"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "자체 GPU 수요 161,667.022705078125 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-62-1"[39m
+    [33maria-label[39m=[32m"자체 GPU 수요 161,667.022705078125 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"161667.022705078125"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 수요 161,666.488647460938 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-63-0"[39m
+    [33maria-label[39m=[32m"API 구성 개선 수요 161,666.488647460938 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"161666.488647460938"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "자체 GPU 수요 161,666.488647460938 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-63-1"[39m
+    [33maria-label[39m=[32m"자체 GPU 수요 161,666.488647460938 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"161666.488647460938"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 수요 161,666.755676269532 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-64-0"[39m
+    [33maria-label[39m=[32m"API 구성 개선 수요 161,666.755676269532 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"161666.755676269532"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "자체 GPU 수요 161,666.755676269532 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-64-1"[39m
+    [33maria-label[39m=[32m"자체 GPU 수요 161,666.755676269532 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"161666.755676269532"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 수요 161,666.622161865235 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-65-0"[39m
+    [33maria-label[39m=[32m"API 구성 개선 수요 161,666.622161865235 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"161666.622161865235"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "자체 GPU 수요 161,666.622161865235 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-65-1"[39m
+    [33maria-label[39m=[32m"자체 GPU 수요 161,666.622161865235 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"161666.622161865235"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 수요 161,666.688919067384 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-66-0"[39m
+    [33maria-label[39m=[32m"API 구성 개선 수요 161,666.688919067384 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"161666.688919067384"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "자체 GPU 수요 161,666.688919067384 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-66-1"[39m
+    [33maria-label[39m=[32m"자체 GPU 수요 161,666.688919067384 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"161666.688919067384"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 수요 161,666.65554046631 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-67-0"[39m
+    [33maria-label[39m=[32m"API 구성 개선 수요 161,666.65554046631 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"161666.65554046631"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "자체 GPU 수요 161,666.65554046631 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-67-1"[39m
+    [33maria-label[39m=[32m"자체 GPU 수요 161,666.65554046631 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"161666.65554046631"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 수요 161,666.672229766847 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-68-0"[39m
+    [33maria-label[39m=[32m"API 구성 개선 수요 161,666.672229766847 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"161666.672229766847"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "자체 GPU 수요 161,666.672229766847 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-68-1"[39m
+    [33maria-label[39m=[32m"자체 GPU 수요 161,666.672229766847 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"161666.672229766847"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 수요 161,666.663885116578 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-69-0"[39m
+    [33maria-label[39m=[32m"API 구성 개선 수요 161,666.663885116578 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"161666.663885116578"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "자체 GPU 수요 161,666.663885116578 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-69-1"[39m
+    [33maria-label[39m=[32m"자체 GPU 수요 161,666.663885116578 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"161666.663885116578"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 수요 161,666.668057441712 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-70-0"[39m
+    [33maria-label[39m=[32m"API 구성 개선 수요 161,666.668057441712 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"161666.668057441712"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "자체 GPU 수요 161,666.668057441712 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-70-1"[39m
+    [33maria-label[39m=[32m"자체 GPU 수요 161,666.668057441712 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"161666.668057441712"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 수요 161,666.665971279145 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-71-0"[39m
+    [33maria-label[39m=[32m"API 구성 개선 수요 161,666.665971279145 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"161666.665971279145"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "자체 GPU 수요 161,666.665971279145 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-71-1"[39m
+    [33maria-label[39m=[32m"자체 GPU 수요 161,666.665971279145 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"161666.665971279145"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 수요 161,666.667014360428 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-72-0"[39m
+    [33maria-label[39m=[32m"API 구성 개선 수요 161,666.667014360428 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"161666.667014360428"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "자체 GPU 수요 161,666.667014360428 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-72-1"[39m
+    [33maria-label[39m=[32m"자체 GPU 수요 161,666.667014360428 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"161666.667014360428"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 수요 161,666.666492819786 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-73-0"[39m
+    [33maria-label[39m=[32m"API 구성 개선 수요 161,666.666492819786 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"161666.666492819786"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "자체 GPU 수요 161,666.666492819786 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-73-1"[39m
+    [33maria-label[39m=[32m"자체 GPU 수요 161,666.666492819786 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"161666.666492819786"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 수요 161,666.666753590107 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-74-0"[39m
+    [33maria-label[39m=[32m"API 구성 개선 수요 161,666.666753590107 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"161666.666753590107"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "자체 GPU 수요 161,666.666753590107 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-74-1"[39m
+    [33maria-label[39m=[32m"자체 GPU 수요 161,666.666753590107 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"161666.666753590107"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 수요 161,666.666623204946 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-75-0"[39m
+    [33maria-label[39m=[32m"API 구성 개선 수요 161,666.666623204946 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"161666.666623204946"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "자체 GPU 수요 161,666.666623204946 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-75-1"[39m
+    [33maria-label[39m=[32m"자체 GPU 수요 161,666.666623204946 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"161666.666623204946"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 수요 161,666.666688397526 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-76-0"[39m
+    [33maria-label[39m=[32m"API 구성 개선 수요 161,666.666688397526 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"161666.666688397526"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "자체 GPU 수요 161,666.666688397526 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-76-1"[39m
+    [33maria-label[39m=[32m"자체 GPU 수요 161,666.666688397526 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"161666.666688397526"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 수요 161,666.666655801236 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-77-0"[39m
+    [33maria-label[39m=[32m"API 구성 개선 수요 161,666.666655801236 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"161666.666655801236"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "자체 GPU 수요 161,666.666655801236 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-77-1"[39m
+    [33maria-label[39m=[32m"자체 GPU 수요 161,666.666655801236 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"161666.666655801236"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 수요 161,666.666672099381 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-78-0"[39m
+    [33maria-label[39m=[32m"API 구성 개선 수요 161,666.666672099381 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"161666.666672099381"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "자체 GPU 수요 161,666.666672099381 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-78-1"[39m
+    [33maria-label[39m=[32m"자체 GPU 수요 161,666.666672099381 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"161666.666672099381"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 수요 161,666.666663950308 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-79-0"[39m
+    [33maria-label[39m=[32m"API 구성 개선 수요 161,666.666663950308 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"161666.666663950308"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "자체 GPU 수요 161,666.666663950308 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-79-1"[39m
+    [33maria-label[39m=[32m"자체 GPU 수요 161,666.666663950308 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"161666.666663950308"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 수요 161,666.666668024844 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-80-0"[39m
+    [33maria-label[39m=[32m"API 구성 개선 수요 161,666.666668024844 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"161666.666668024844"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "자체 GPU 수요 161,666.666668024844 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-80-1"[39m
+    [33maria-label[39m=[32m"자체 GPU 수요 161,666.666668024844 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"161666.666668024844"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 수요 161,666.666665987576 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-81-0"[39m
+    [33maria-label[39m=[32m"API 구성 개선 수요 161,666.666665987576 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"161666.666665987576"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "자체 GPU 수요 161,666.666665987576 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-81-1"[39m
+    [33maria-label[39m=[32m"자체 GPU 수요 161,666.666665987576 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"161666.666665987576"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 수요 161,666.66666700621 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-82-0"[39m
+    [33maria-label[39m=[32m"API 구성 개선 수요 161,666.66666700621 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"161666.66666700621"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "자체 GPU 수요 161,666.66666700621 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-82-1"[39m
+    [33maria-label[39m=[32m"자체 GPU 수요 161,666.66666700621 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"161666.66666700621"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 수요 161,666.666666496893 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-83-0"[39m
+    [33maria-label[39m=[32m"API 구성 개선 수요 161,666.666666496893 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"161666.666666496893"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "자체 GPU 수요 161,666.666666496893 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-83-1"[39m
+    [33maria-label[39m=[32m"자체 GPU 수요 161,666.666666496893 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"161666.666666496893"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 수요 161,666.666666751552 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-84-0"[39m
+    [33maria-label[39m=[32m"API 구성 개선 수요 161,666.666666751552 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"161666.666666751552"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "자체 GPU 수요 161,666.666666751552 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-84-1"[39m
+    [33maria-label[39m=[32m"자체 GPU 수요 161,666.666666751552 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"161666.666666751552"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 수요 0 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-85-0"[39m
+    [33maria-label[39m=[32m"API 구성 개선 수요 0 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"0"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "자체 GPU 수요 0 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-85-1"[39m
+    [33maria-label[39m=[32m"자체 GPU 수요 0 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"0"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 수요 220,000 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-86-0"[39m
+    [33maria-label[39m=[32m"API 구성 개선 수요 220,000 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"220000"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "자체 GPU 수요 220,000 비용 근거":
+  [36m<g[39m
+    [33maria-describedby[39m=[32m"_r_2_-86-1"[39m
+    [33maria-label[39m=[32m"자체 GPU 수요 220,000 비용 근거"[39m
+    [33mclass[39m=[32m"_point_800e0a"[39m
+    [33mdata-point-kind[39m=[32m"scenario"[39m
+    [33mdata-value[39m=[32m"220000"[39m
+    [33mrole[39m=[32m"button"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"_axis_6f8a34"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  --------------------------------------------------
+  figure:
+
+  Name "":
+  [36m<figure[39m
+    [33mclass[39m=[32m"_figure_546195"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<figure[39m
+    [33mclass[39m=[32m"_figure_546195"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<figure[39m
+    [33mclass[39m=[32m"_figure_546195"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  group:
+
+  Name "비용 추이 표시 방식":
+  [36m<span[39m
+    [33maria-label[39m=[32m"비용 추이 표시 방식"[39m
+    [33mclass[39m=[32m"_toggle_546195"[39m
+    [33mrole[39m=[32m"group"[39m
+  [36m/>[39m
+
+  Name "비용 변화 요인 표시 방식":
+  [36m<span[39m
+    [33maria-label[39m=[32m"비용 변화 요인 표시 방식"[39m
+    [33mclass[39m=[32m"_toggle_546195"[39m
+    [33mrole[39m=[32m"group"[39m
+  [36m/>[39m
+
+  Name "수요별 전환 조건 표시 방식":
+  [36m<span[39m
+    [33maria-label[39m=[32m"수요별 전환 조건 표시 방식"[39m
+    [33mclass[39m=[32m"_toggle_546195"[39m
+    [33mrole[39m=[32m"group"[39m
+  [36m/>[39m
+
+  Name "수요별 고정 비용 곡선":
+  [36m<svg[39m
+    [33maria-label[39m=[32m"수요별 고정 비용 곡선"[39m
+    [33mclass[39m=[32m"_svg_546195 _curve_800e0a"[39m
+    [33mrole[39m=[32m"group"[39m
+    [33mviewBox[39m=[32m"0 0 700 300"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  list:
+
+  Name "":
+  [36m<ul[39m
+    [33mclass[39m=[32m"_legend_546195"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<ul[39m
+    [33mclass[39m=[32m"_events_800e0a"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  listitem:
+
+  Name "":
+  [36m<li />[39m
+
+  Name "":
+  [36m<li />[39m
+
+  Name "":
+  [36m<li />[39m
+
+  --------------------------------------------------
+  strong:
+
+  Name "":
+  [36m<strong />[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"_analysis_800e0a"[39m
+    [36m>[39m
+      [36m<section[39m
+        [33maria-label[39m=[32m"분석 상태"[39m
+        [33mclass[39m=[32m"_panel_ab6d17 "[39m
+      [36m>[39m
+        [36m<h2>[39m
+          [0m분석 상태[0m
+        [36m</h2>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"_actions_800e0a"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"_button_ab6d17"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0m비용 추이·변화 분석[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"_button_ab6d17"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0m수요 전환 조건 분석[0m
+          [36m</button>[39m
+        [36m</div>[39m
+        [36m<p>[39m
+          [0m수집 자료와 고정 가정을 사용합니다. 원천 금액이나 식별자를 다시 입력할 필요가 없습니다.[0m
+        [36m</p>[39m
+      [36m</section>[39m
+      [36m<section>[39m
+        [36m<section[39m
+          [33maria-label[39m=[32m"비용 추이"[39m
+          [33mclass[39m=[32m"_panel_ab6d17 "[39m
+        [36m>[39m
+          [36m<h2>[39m
+            [0m비용 추이[0m
+          [36m</h2>[39m
+          [36m<p>[39m
+            [0m관측·전망·예산을 합산하지 않습니다. 점선 막대는 확인된 부분이며 전체 비용이 아닙니다.[0m
+          [36m</p>[39m
+          [36m<figure[39m
+            [33mclass[39m=[32m"_figure_546195"[39m
+          [36m>[39m
+            [36m<figcaption[39m
+              [33mclass[39m=[32m"_caption_546195"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33maria-label[39m=[32m"비용 추이 표시 방식"[39m
+                [33mclass[39m=[32m"_toggle_546195"[39m
+                [33mrole[39m=[32m"group"[39m
+              [36m>[39m
+                [36m<button[39m
+                  [33maria-pressed[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"_toggleButton_546195"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0m그래프로 보기[0m
+                [36m</button>[39m
+                [36m<button[39m
+                  [33maria-pressed[39m=[32m"false"[39m
+                  [33mclass[39m=[32m"_toggleButton_546195"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [0m표로 보기[0m
+                [36m</button>[39m
+              [36m</span>[39m
+            [36m</figcaption>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"_bars_6f8a34"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33maria-describedby[39m=[32m"_r_0_-0"[39m
+                [33maria-label[39m=[32m"관측 청구 비용 근거"[39m
+                [33mclass[39m=[32m"_costRow_6f8a34"[39m
+                [33mdata-point[39m=[32m"observed-partial"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"_rowTitle_6f8a34"[39m
+                [36m>[39m
+                  [0m관측 청구[0m
+                  [0m · [0m
+                  [0m2026. 09. 01.[0m
+                  [0m ~[0m
+                  [0m [0m
+                  [0m2026. 09. 15.[0m
+                  [36m<small>[39m
+                    [0m부분 기간[0m
+                  [36m</small>[39m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"_plot_6f8a34"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"_zero_6f8a34"[39m
+                    [33mstyle[39m=[32m"left: 0%;"[39m
+                  [36m/>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"_bar_6f8a34"[39m
+                    [33mdata-bar[39m=[32m"true"[39m
+                    [33mdata-partial[39m=[32m"true"[39m
+                    [33mdata-zero[39m=[32m"false"[39m
+                    [33mstyle[39m=[32m"left: 0%; width: 100%;"[39m
+                  [36m/>[39m
+                [36m</span>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"_amount_800e0a"[39m
+                  [33mid[39m=[32m"_r_0_-0"[39m
+                [36m>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"_value_331e76"[39m
+                    [33mdata-status[39m=[32m"unknown"[39m
+                  [36m>[39m
+                    [36m<span[39m
+                      [33mclass[39m=[32m"_state_331e76"[39m
+                    [36m>[39m
+                      [36m<span[39m
+                        [33maria-hidden[39m=[32m"true"[39m
+                        [33mclass[39m=[32m"_icon_331e76"[39m
+                        [33mdata-icon[39m=[32m"unknown"[39m
+                      [36m>[39m
+                        [36m<svg[39m
+                          [33maria-hidden[39m=[32m"true"[39m
+                          [33mclass[39m=[32m"_icon_a9a990"[39m
+                          [33mfocusable[39m=[32m"false"[39m
+                          [33mviewBox[39m=[32m"0 0 16 16"[39m
+                        [36m>[39m
+                          [36m<path[39m
+                            [33md[39m=[32m"M8 1.9a6.1 6.1 0 1 0 0 12.2A6.1 6.1 0 0 0 8 1.9Z M6.3 6.4a1.8 1.8 0 1 1 2.4 1.7c-.5.2-.7.6-.7 1.1v.3 M8 11.4v.1"[39m
+                          [36m/>[39m
+                        [36m</svg>[39m
+                      [36m</span>[39m
+                      [36m<span[39m
+                        [33mtitle[39m=[32m"전체 금액을 확인하지 못했습니다."[39m
+                      [36m>[39m
+                        [0m미산정[0m
+                      [36m</span>[39m
+                    [36m</span>[39m
+                  [36m</span>[39m
+                  [36m<span>[39m
+                    [0m9,007,199,254,740,993.125[0m
+                    [0m [0m
+                    [0mKRW[0m
+                  [36m</span>[39m
+                  [36m<small>[39m
+                    [0m확인된 부분 · 전체 비용 미확인[0m
+                  [36m</small>[39m
+                [36m</span>[39m
+              [36m</button>[39m
+              [36m<button[39m
+                [33maria-describedby[39m=[32m"_r_0_-1"[39m
+                [33maria-label[39m=[32m"전망 비용 근거"[39m
+                [33mclass[39m=[32m"_costRow_6f8a34"[39m
+                [33mdata-point[39m=[32m"remaining-forecast"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"_rowTitle_6f8a34"[39m
+                [36m>[39m
+                  [0m전망[0m
+                  [0m · [0m
+                  [0m2026. 09. 15.[0m
+                  [0m ~[0m
+                  [0m [0m
+                  [0m2026. 10. 01.[0m
+                  [36...
+ ❯ Object.getElementError node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ test/unit/presentation/enterprise/decision-analysis-graphs.test.tsx:34:24
+     32|     }
+     33|     render(<DecisionAnalysisGraphs {...actions()} {...docs} sensitivit…
+     34|     const panel=screen.getByRole('region',{name:'환율별 전환 조건'})
+       |                        ^
+     35|     expect(within(panel).getByText(/가로축은 환율/)).toHaveTextContent('KRW/…
+     36|     expect(within(panel).getByText(/확률이나 신뢰구간이 아닙니다/)).toBeInTheDocume…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 11 passed (12)
+   Start at  07:02:48
+   Duration  4.36s (tests 51%, environment 23%, transform 15%, setup 7%, import 4%)
+

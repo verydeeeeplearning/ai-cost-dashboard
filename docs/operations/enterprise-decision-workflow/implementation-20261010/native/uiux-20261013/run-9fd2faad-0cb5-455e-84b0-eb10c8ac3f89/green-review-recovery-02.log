@@ -1,0 +1,34 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ✓ |dom| test/unit/presentation/enterprise/server-investment-recovery.test.tsx > 조합 고정 응답이 유실되면 원래 개정·미리보기 지문·요청 키로 다시 확인합니다 497ms
+ ✓ |dom| test/unit/presentation/enterprise/server-investment-recovery.test.tsx > 생성 응답이 유실되면 입력을 잠그고 같은 본문·키로 결과를 다시 확인합니다 58ms
+ ✓ |dom| test/unit/presentation/enterprise/server-investment-recovery.test.tsx > 422 뒤 수정한 입력은 원래 대상·CAS를 유지하여 새 키로 개정 저장합니다 64ms
+ ✓ |dom| test/unit/presentation/enterprise/server-investment-recovery.test.tsx > 409 뒤 최신 개정을 조회해 비교하더라도 초안을 덮지 않고 명시적 기준 적용 뒤 저장합니다 140ms
+ ✓ |dom| test/unit/presentation/enterprise/portfolio-choice-editor-recovery.test.tsx > 한 후보의 평가 403은 같은 조직의 다른 후보 안건 이름·선택·다음 목록도 함께 제거합니다 243ms
+ ✓ |dom| test/unit/presentation/enterprise/portfolio-choice-editor-recovery.test.tsx > 두 후보의 동시 조회 실패를 모두 누적하고 한 후보만 다시 선택해도 숨겨진 원참조를 저장하지 않습니다 60ms
+ ✓ |dom| test/unit/presentation/enterprise/portfolio-choice-selector.test.tsx > 이름으로 고정 후보 선택 > 평가 선택을 해제할 때 이전 고정 이름이 다시 표시되지 않습니다 197ms
+ ✓ |dom| test/unit/presentation/enterprise/portfolio-choice-selector.test.tsx > 이름으로 고정 후보 선택 > 이름·개정·시각이 같은 평가도 충돌하지 않는 평가 참조로 구분합니다 17ms
+ ✓ |dom| test/unit/presentation/enterprise/portfolio-choice-selector.test.tsx > 이름으로 고정 후보 선택 > 후보가 없는 조합에서도 이전 참조를 복제하지 않는 빈 편집 행을 추가합니다 71ms
+ ✓ |dom| test/unit/presentation/enterprise/portfolio-choice-selector.test.tsx > 이름으로 고정 후보 선택 > 평가가 하나여도 선택 전에는 대안이나 참조를 채우지 않습니다 71ms
+ ✓ |dom| test/unit/presentation/enterprise/portfolio-choice-selector.test.tsx > 이름으로 고정 후보 선택 > 이름으로 평가와 대안을 각각 고른 뒤 정확한 고정 참조를 표시합니다 208ms
+ ✓ |dom| test/unit/presentation/enterprise/portfolio-choice-options.test.tsx > 투자 후보 조회 문맥 > 목록을 읽은 뒤 평가 조회에서 조직 읽기 권리가 회수되면 이전 안건 이름과 cursor도 제거합니다 171ms
+ ✓ |dom| test/unit/presentation/enterprise/portfolio-choice-options.test.tsx > 투자 후보 조회 문맥 > 지원하지 않는 평가 형식의 422는 권한 회수와 구분하여 설명합니다 75ms
+ ✓ |dom| test/unit/presentation/enterprise/portfolio-choice-options.test.tsx > 투자 후보 조회 문맥 > 다른 조직의 안건 응답은 이름을 표시하거나 선택 가능한 목록으로 받지 않습니다 77ms
+ ✓ |dom| test/unit/presentation/enterprise/portfolio-choice-options.test.tsx > 투자 후보 조회 문맥 > 조직과 세션 변경 뒤 도착한 이전 목록을 버립니다 157ms
+ ✓ |dom| test/unit/presentation/enterprise/portfolio-choice-options.test.tsx > 투자 후보 조회 문맥 > 안건 변경 직전의 실패는 새 안건의 오류로 표시하지 않습니다 16ms
+ ✓ |dom| test/unit/presentation/enterprise/portfolio-result-detail.test.tsx > 고정 조합 제약의 여러 판정 > 같은 후보의 비용·품질 판정을 모두 유지하며 중복 React key를 만들지 않습니다 168ms
+ ✓ |node| test/unit/presentation/enterprise/portfolio-choice-draft.test.ts > 투자 후보 임시 편집 > 저장 후보의 평가를 바꾸면 이전 고정 이름과 권리 확인 표지를 함께 비웁니다 2ms
+ ✓ |node| test/unit/presentation/enterprise/portfolio-choice-draft.test.ts > 투자 후보 임시 편집 > 품질 제약이 참조하는 후보는 제약을 수정하기 전에 제거하지 않습니다 0ms
+ ✓ |node| test/unit/presentation/enterprise/portfolio-choice-draft.test.ts > 투자 후보 임시 편집 > 응답의 잘못된 UUID는 저장 후보로 변환하지 않습니다 0ms
+ ✓ |node| test/unit/presentation/enterprise/portfolio-choice-draft.test.ts > 투자 후보 임시 편집 > 현재 권리로 확인한 동일 네 참조 표시만 목록 밖 저장 후보로 복원합니다 1ms
+ ✓ |node| test/unit/presentation/enterprise/portfolio-choice-draft.test.ts > 투자 후보 임시 편집 > 빈 후보는 평가 참조를 만들어 내거나 저장 후보로 변환하지 않습니다 0ms
+ ✓ |node| test/unit/presentation/enterprise/portfolio-choice-draft.test.ts > 투자 후보 임시 편집 > 대안이 하나여도 평가 선택만으로 저장 참조가 완성되지 않습니다 1ms
+ ✓ |node| test/unit/presentation/enterprise/portfolio-choice-draft.test.ts > 투자 후보 임시 편집 > 평가를 바꾸면 대안을 비우고 기존 자원 참조를 재확인하게 합니다 0ms
+ ✓ |node| test/unit/presentation/enterprise/portfolio-choice-draft.test.ts > 투자 후보 임시 편집 > 다른 후보가 의존하는 후보는 관계를 해제하기 전까지 제거하지 않습니다 0ms
+
+ Test Files  6 passed (6)
+      Tests  25 passed (25)
+   Start at  01:01:10
+   Duration  12.14s (environment 45%, tests 20%, setup 14%, import 14%, transform 7%)
+

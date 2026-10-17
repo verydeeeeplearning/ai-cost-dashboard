@@ -1,0 +1,23 @@
+UI_NEXT_CONFIG_INJECTED
+✓ Running next.config took 25ms
+
+  We detected TypeScript in your project and reconfigured your tsconfig.json file for you.
+  The following suggested values were added to your tsconfig.json. These values can be changed to fit your project's needs:
+
+  	- include was updated to add '.data/enterprise-test-runs/31801862-1b79-4acf-8e7a-0968385fed06/uiux-next/types/**/*.ts'
+  	- include was updated to add '.data/enterprise-test-runs/31801862-1b79-4acf-8e7a-0968385fed06/uiux-next/dev/types/**/*.ts'
+
+UI_NEXT_CONFIG_INJECTED
+READY http://localhost:3201 PID 319688 RUN 31801862-1b79-4acf-8e7a-0968385fed06
+○ Compiling /experiments ...
+ GET /experiments?example=1 200 in 14.0s (next.js: 13.3s, application-code: 702ms)
+ GET /experiments?example=1 200 in 553ms (next.js: 180ms, application-code: 373ms)
+AssertionError [ERR_ASSERTION]: 실제 Next 구성·DB 조회와 정확한 1회 DB 종료 증거가 필요합니다.
+    at stop (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\support\uiux-next-server.ts:2:22939) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}

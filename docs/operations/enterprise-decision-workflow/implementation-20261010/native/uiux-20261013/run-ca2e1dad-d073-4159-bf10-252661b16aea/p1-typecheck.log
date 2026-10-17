@@ -1,0 +1,7 @@
+
+> ai-cost-dashboard@0.1.0 typecheck C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> tsc --noEmit
+
+src/presentation/enterprise/portfolio-result-detail.tsx(25,3): error TS2353: Object literal may only specify known properties, and 'allocated' does not exist in type 'Record<"cash" | "period_cost" | "commitment" | "incremental" | "avoidable", string>'.
+test/unit/presentation/enterprise/portfolio-result-detail.test.tsx(230,9): error TS2353: Object literal may only specify known properties, and 'allocated' does not exist in type 'Readonly<Record<"cash" | "period_cost" | "commitment" | "incremental" | "avoidable", EnterpriseCostValueDto>>'.
+ ELIFECYCLE  Command failed with exit code 2.

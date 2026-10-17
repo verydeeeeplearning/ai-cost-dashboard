@@ -1,0 +1,36 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/presentation/enterprise/presentation-local-token.test.ts (7 tests | 2 failed) 9ms
+   ❯ 소유한 로컬 시연 포트 (7)
+     × 호스트 localhost 포트 56632의 실행 범위를 확인한다 6ms
+     × 호스트 127.0.0.1 포트 56633의 실행 범위를 확인한다 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/presentation/enterprise/presentation-local-token.test.ts > 소유한 로컬 시연 포트 > 호스트 localhost 포트 56632의 실행 범위를 확인한다
+ FAIL  |node| test/unit/presentation/enterprise/presentation-local-token.test.ts > 소유한 로컬 시연 포트 > 호스트 127.0.0.1 포트 56633의 실행 범위를 확인한다
+AssertionError: expected null to be 'synthetic-session' // Object.is equality
+
+- Expected:
+"synthetic-session"
+
++ Received:
+null
+
+ ❯ test/unit/presentation/enterprise/presentation-local-token.test.ts:16:41
+     14|     vi.stubEnv('NEXT_PUBLIC_ENTERPRISE_SYNTHETIC_PORT',setting)
+     15|     vi.stubGlobal('window',{location:{hostname,port,protocol}})
+     16|     expect(await localSyntheticToken()).toBe(expected)
+       |                                         ^
+     17|   })
+     18| })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 5 passed (7)
+   Start at  00:39:41
+   Duration  628ms (transform 43%, import 39%, worker 14%, tests 4%)
+

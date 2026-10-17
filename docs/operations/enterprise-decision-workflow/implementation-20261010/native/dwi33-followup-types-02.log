@@ -1,0 +1,28 @@
+
+> ai-cost-dashboard@0.1.0 typecheck C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> tsc --noEmit
+
+src/infrastructure/db/decision-followup-source-reader.ts(51,52): error TS2339: Property 'sha256' does not exist on type 'Hasher'.
+src/infrastructure/db/decision-followup-source-reader.ts(53,11): error TS2322: Type '{ amount: string; complete: boolean; serviceId: string; period: EnterprisePeriod; currency: string; recognitionBasis: TcaRecognitionBasis; scopeKey: string; organizationId: string; dataMode: EnterpriseDataMode; } | null' is not assignable to type 'ScopedCost | null'.
+  Type '{ amount: string; complete: boolean; serviceId: string; period: EnterprisePeriod; currency: string; recognitionBasis: TcaRecognitionBasis; scopeKey: string; organizationId: string; dataMode: EnterpriseDataMode; }' is not assignable to type 'ScopedCost'.
+    Types of property 'recognitionBasis' are incompatible.
+      Type 'TcaRecognitionBasis' is not assignable to type '"commitment" | "cash" | "period_cost" | "incremental" | "avoidable"'.
+        Type '"nominal_cash"' is not assignable to type '"commitment" | "cash" | "period_cost" | "incremental" | "avoidable"'.
+src/infrastructure/db/decision-followup-source-reader.ts(54,11): error TS2322: Type '{ amount: string; complete: boolean; economicEventId: string; representation: "reported_cost"; serviceId: string; period: EnterprisePeriod; currency: string; recognitionBasis: TcaRecognitionBasis; scopeKey: string; organizationId: string; dataMode: EnterpriseDataMode; }[]' is not assignable to type 'ActualCostObservation[]'.
+  Type '{ amount: string; complete: boolean; economicEventId: string; representation: "reported_cost"; serviceId: string; period: EnterprisePeriod; currency: string; recognitionBasis: TcaRecognitionBasis; scopeKey: string; organizationId: string; dataMode: EnterpriseDataMode; }' is not assignable to type 'ActualCostObservation'.
+    Types of property 'recognitionBasis' are incompatible.
+      Type 'TcaRecognitionBasis' is not assignable to type '"commitment" | "cash" | "period_cost" | "incremental" | "avoidable"'.
+        Type '"nominal_cash"' is not assignable to type '"commitment" | "cash" | "period_cost" | "incremental" | "avoidable"'.
+src/infrastructure/db/decision-followup-source-reader.ts(106,198): error TS2322: Type 'TcaRecognitionBasis' is not assignable to type '"commitment" | "cash" | "period_cost" | "incremental" | "avoidable"'.
+  Type '"nominal_cash"' is not assignable to type '"commitment" | "cash" | "period_cost" | "incremental" | "avoidable"'.
+src/infrastructure/db/decision-followup-source-reader.ts(109,22): error TS7053: Element implicitly has an 'any' type because expression of type '"period_cost" | "nominal_cash"' can't be used to index type 'Readonly<Record<"commitment" | "cash" | "period_cost" | "incremental" | "avoidable", EnterpriseCostValueDto>>'.
+  Property 'nominal_cash' does not exist on type 'Readonly<Record<"commitment" | "cash" | "period_cost" | "incremental" | "avoidable", EnterpriseCostValueDto>>'.
+src/infrastructure/db/decision-followup-source-reader.ts(110,11): error TS2322: Type '{ serviceId: string; period: EnterprisePeriod; currency: any; recognitionBasis: "period_cost" | "nominal_cash"; scopeKey: string; amount: any; complete: true; organizationId: string; dataMode: EnterpriseDataMode; } | null' is not assignable to type 'ScopedCost | null'.
+  Type '{ serviceId: string; period: EnterprisePeriod; currency: any; recognitionBasis: "period_cost" | "nominal_cash"; scopeKey: string; amount: any; complete: true; organizationId: string; dataMode: EnterpriseDataMode; }' is not assignable to type 'ScopedCost'.
+    Types of property 'recognitionBasis' are incompatible.
+      Type '"period_cost" | "nominal_cash"' is not assignable to type '"commitment" | "cash" | "period_cost" | "incremental" | "avoidable"'.
+        Type '"nominal_cash"' is not assignable to type '"commitment" | "cash" | "period_cost" | "incremental" | "avoidable"'.
+test/unit/application/enterprise/register-synthetic-decision-monitors.test.ts(8,46): error TS2322: Type '"synthetic-monitor-feed"' is not assignable to type '"clerk_webhook" | "reference_seed" | "auto_publish_policy" | "catalog_cron"'.
+test/unit/infrastructure/db/readonly-query-snapshot.test.ts(47,5): error TS2571: Object is of type 'unknown'.
+test/unit/infrastructure/db/readonly-query-snapshot.test.ts(49,12): error TS2571: Object is of type 'unknown'.
+ ELIFECYCLE  Command failed with exit code 2.

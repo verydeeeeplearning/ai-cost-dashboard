@@ -1,0 +1,114 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |dom| test/unit/presentation/components/model-performance-screen.test.tsx (22 tests | 1 failed) 2912ms
+   ❯ ModelPerformanceScreen (22)
+     × 실제 고정 METR v3를 같은 화면에서 읽고 duration을 기존 성능·원가 점수나 적용으로 바꾸지 않습니다 32ms
+ ❯ |node| test/unit/infrastructure/ingestion/metr/normalize.test.ts (7 tests | 1 failed) 79ms
+   ❯ METR 고정 원값 정규화 (7)
+     × 실제 TH1.1의 50/80 성공 수준·전문가 분·scaffold·원값 CI와 미확인 평가일·권리를 보존합니다 11ms
+ ❯ |node| test/unit/infrastructure/persistence/legacy-projection-78258-preservation.test.ts (6 tests | 3 failed) 98ms
+   ❯ 78258 과거 투영 핀과 원문의 독립 보존 (6)
+     × 현재 핀이 달라도 과거 78258의 실제 구형 실행을 정확 핀으로 재현합니다 65ms
+     × I02의 현재 모델 성능 계약을 되돌리지 않고 정확한 00cfb1 원문만 복원합니다 3ms
+     × 나머지 111개 원문은 현재 SHA·bytes가 같을 때만 그대로 사용합니다 1ms
+ ❯ |node| test/unit/infrastructure/reference-data/pinned-metr-time-horizon-reader.test.ts (4 tests | 1 failed) 35ms
+   × 실제 고정 YAML과 읽기 투영을 따로 검증하며 공개 이용 권리는 미확인으로 보존합니다 25ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/components/model-performance-screen.test.tsx > ModelPerformanceScreen > 실제 고정 METR v3를 같은 화면에서 읽고 duration을 기존 성능·원가 점수나 적용으로 바꾸지 않습니다
+ApplicationError: METR suite와 고정 출처가 다릅니다.
+ ❯ buildMetrTimeHorizonDocument src/infrastructure/ingestion/metr/normalize.ts:45:11
+     43|   if (source.url !== `https://metr.org/assets/benchmark_results_${vers…
+     44|       Object.values(data.results).some(row => row.benchmark_name !== d…
+     45|     throw new ApplicationError('REFERENCE_DATA_INVALID', 'METR suite와 …
+       |           ^
+     46|   const metrics = [
+     47|     { id: 'p50_horizon_length', name: '50% 시간 지평', kind: 'duration' as…
+ ❯ getPinnedMetrTimeHorizonDocument src/infrastructure/reference-data/pinned-metr-time-horizon-reader.ts:42:10
+ ❯ readPinnedMetrTimeHorizons src/infrastructure/reference-data/pinned-metr-time-horizon-reader.ts:58:20
+ ❯ test/unit/presentation/components/model-performance-screen.test.tsx:103:48
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  |node| test/unit/infrastructure/reference-data/pinned-metr-time-horizon-reader.test.ts > 실제 고정 YAML과 읽기 투영을 따로 검증하며 공개 이용 권리는 미확인으로 보존합니다
+AssertionError: promise rejected "ApplicationError: METR suite와 고정 출처가 다릅니다. { …(2) }" instead of resolving
+ ❯ test/unit/infrastructure/reference-data/pinned-metr-time-horizon-reader.test.ts:6:52
+      4|
+      5| it('실제 고정 YAML과 읽기 투영을 따로 검증하며 공개 이용 권리는 미확인으로 보존합니다', async () => {
+      6|   await expect(readPinnedMetrTimeHorizons('TH1.1')).resolves.toMatchOb…
+       |                                                    ^
+      7|     schemaVersion: 3,
+      8|     source: {
+
+Caused by: ApplicationError: METR suite와 고정 출처가 다릅니다.
+ ❯ buildMetrTimeHorizonDocument src/infrastructure/ingestion/metr/normalize.ts:45:11
+ ❯ getPinnedMetrTimeHorizonDocument src/infrastructure/reference-data/pinned-metr-time-horizon-reader.ts:42:10
+ ❯ readPinnedMetrTimeHorizons src/infrastructure/reference-data/pinned-metr-time-horizon-reader.ts:58:20
+ ❯ test/unit/infrastructure/reference-data/pinned-metr-time-horizon-reader.test.ts:6:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { code: 'REFERENCE_DATA_INVALID', issues: [] }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  |node| test/unit/infrastructure/persistence/legacy-projection-78258-preservation.test.ts > 78258 과거 투영 핀과 원문의 독립 보존 > 현재 핀이 달라도 과거 78258의 실제 구형 실행을 정확 핀으로 재현합니다
+PlatformError: ENGINE_VERSION_UNAVAILABLE
+ ❯ engine src/infrastructure/tca/legacy-projection-artifact-registry.ts:83:9
+     81|   if (artifactHash === ARCHIVED_LEGACY_PROJECTION_7BF_HASH)
+     82|     return { replay: replay7bfLegacyPlan, build: build7bfLegacyProject…
+     83|   throw new PlatformError('ENGINE_VERSION_UNAVAILABLE')
+       |         ^
+     84| }
+     85| /** 고정 identity만 선택하며 최신 코드로 묵시적으로 바꾸지 않는다. */
+ ❯ Module.replayLegacyPlanForArtifact src/infrastructure/tca/legacy-projection-artifact-registry.ts:90:20
+ ❯ test/unit/infrastructure/persistence/legacy-projection-78258-preservation.test.ts:27:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  |node| test/unit/infrastructure/persistence/legacy-projection-78258-preservation.test.ts > 78258 과거 투영 핀과 원문의 독립 보존 > I02의 현재 모델 성능 계약을 되돌리지 않고 정확한 00cfb1 원문만 복원합니다
+Error: 78258 원문 복원 경계가 아직 구현되지 않았습니다.
+ ❯ Module.recoverLegacyProjectionSource scripts/archive-legacy-projection-78258.mjs:143:9
+    141|   void currentText
+    142|   void originalArchive
+    143|   throw new Error('78258 원문 복원 경계가 아직 구현되지 않았습니다.')
+       |         ^
+    144| }
+    145|
+ ❯ test/unit/infrastructure/persistence/legacy-projection-78258-preservation.test.ts:39:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  |node| test/unit/infrastructure/persistence/legacy-projection-78258-preservation.test.ts > 78258 과거 투영 핀과 원문의 독립 보존 > 나머지 111개 원문은 현재 SHA·bytes가 같을 때만 그대로 사용합니다
+Error: 78258 원문 복원 경계가 아직 구현되지 않았습니다.
+ ❯ Module.recoverLegacyProjectionSource scripts/archive-legacy-projection-78258.mjs:143:9
+    141|   void currentText
+    142|   void originalArchive
+    143|   throw new Error('78258 원문 복원 경계가 아직 구현되지 않았습니다.')
+       |         ^
+    144| }
+    145|
+ ❯ test/unit/infrastructure/persistence/legacy-projection-78258-preservation.test.ts:51:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  |node| test/unit/infrastructure/ingestion/metr/normalize.test.ts > METR 고정 원값 정규화 > 실제 TH1.1의 50/80 성공 수준·전문가 분·scaffold·원값 CI와 미확인 평가일·권리를 보존합니다
+ApplicationError: METR suite와 고정 출처가 다릅니다.
+ ❯ buildMetrTimeHorizonDocument src/infrastructure/ingestion/metr/normalize.ts:45:11
+     43|   if (source.url !== `https://metr.org/assets/benchmark_results_${vers…
+     44|       Object.values(data.results).some(row => row.benchmark_name !== d…
+     45|     throw new ApplicationError('REFERENCE_DATA_INVALID', 'METR suite와 …
+       |           ^
+     46|   const metrics = [
+     47|     { id: 'p50_horizon_length', name: '50% 시간 지평', kind: 'duration' as…
+ ❯ normalizeMetrTimeHorizons src/infrastructure/ingestion/metr/normalize.ts:87:28
+ ❯ test/unit/infrastructure/ingestion/metr/normalize.test.ts:17:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  4 failed | 4 passed (8)
+      Tests  6 failed | 74 passed (80)
+   Start at  11:11:26
+   Duration  29.79s (environment 44%, transform 17%, import 14%, setup 13%, tests 13%)
+

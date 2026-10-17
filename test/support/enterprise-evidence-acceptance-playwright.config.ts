@@ -1,5 +1,6 @@
 import { defineConfig } from '@playwright/test'
 import { resolve } from 'node:path'
+import { enterpriseUiOrigin, enterpriseUiArtifactPath } from './enterprise-ui-runtime-paths'
 export default defineConfig({
   testDir: '../e2e/enterprise-evidence-acceptance',
   fullyParallel: false,
@@ -7,13 +8,23 @@ export default defineConfig({
   retries: 0,
   timeout: 90_000,
   expect: { timeout: 20_000 },
-  outputDir: '../../.data/evidence-acceptance-v1-v2/browser',
+  outputDir: enterpriseUiArtifactPath(
+    '../../.data/evidence-acceptance-v1-v2/browser',
+    '.data/evidence-acceptance-v1-v2/browser',
+  ),
   reporter: [
     ['list'],
-    ['json', { outputFile: resolve('.data/evidence-acceptance-v1-v2/browser-results.json') }],
+    [
+      'json',
+      {
+        outputFile: resolve(
+          enterpriseUiArtifactPath('.data/evidence-acceptance-v1-v2/browser-results.json'),
+        ),
+      },
+    ],
   ],
   use: {
-    baseURL: 'http://127.0.0.1:3181',
+    baseURL: enterpriseUiOrigin(3181),
     locale: 'ko-KR',
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',

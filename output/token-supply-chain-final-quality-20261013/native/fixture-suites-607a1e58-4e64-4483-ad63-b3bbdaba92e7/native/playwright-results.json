@@ -1,0 +1,272 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\node_modules\\.pnpm\\@playwright+test@1.63.0\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--config",
+      "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\fixture-stage.config.ts"
+    ],
+    "configFile": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\fixture-stage.config.ts",
+    "rootDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/output/token-supply-chain-final-quality-20261013/native/fixture-suites-607a1e58-4e64-4483-ad63-b3bbdaba92e7/native/browser",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "enterprise-ui-v6v7/next-http.spec.ts",
+          "enterprise-ui-v6v7/public-api-candidates.spec.ts"
+        ],
+        "timeout": 300000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-607a1e58-4e64-4483-ad63-b3bbdaba92e7\\native\\playwright-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "enterprise-ui-v6v7\\next-http.spec.ts",
+      "file": "enterprise-ui-v6v7/next-http.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "실제 Next HTTP: TC preview→freeze→성공 멱등 replay→고정 GET→full CSV·409",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 30695,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T19:23:53.986Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d65c6dd88b96f1468ec1-a5f385583326b488d8c9",
+          "file": "enterprise-ui-v6v7/next-http.spec.ts",
+          "line": 70,
+          "column": 5
+        },
+        {
+          "title": "실제 Next HTTP: portfolio 현재 승인·예산 GET와 고정 ledger GET · no-store/current membership/무쓰기",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 15616,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T19:24:24.720Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d65c6dd88b96f1468ec1-10f8c0a2e7c9ea6fb5ba",
+          "file": "enterprise-ui-v6v7/next-http.spec.ts",
+          "line": 153,
+          "column": 5
+        },
+        {
+          "title": "실제 Next HTTP: withdrawal 고정값·현재 process/read 회수·restricted CSV·401·404·strict query",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3364,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T19:24:40.351Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d65c6dd88b96f1468ec1-8e351bbc843004155d33",
+          "file": "enterprise-ui-v6v7/next-http.spec.ts",
+          "line": 210,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "enterprise-ui-v6v7\\public-api-candidates.spec.ts",
+      "file": "enterprise-ui-v6v7/public-api-candidates.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "J01 문의2만·두 공개 가격 후보의 부분비용/공수 누락·서버 고정·정정·현재권리와 모바일",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 153902,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('alert').filter({ hasText: 'HTTP 403' })\nExpected: visible\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('alert').filter({ hasText: 'HTTP 403' }) with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('alert').filter({ hasText: 'HTTP 403' })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('alert').filter({ hasText: 'HTTP 403' })\nExpected: visible\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('alert').filter({ hasText: 'HTTP 403' }) with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('alert').filter({ hasText: 'HTTP 403' })\u001b[22m\n\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\public-api-candidates.spec.ts:153:73",
+                    "location": {
+                      "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\public-api-candidates.spec.ts",
+                      "column": 73,
+                      "line": 153
+                    },
+                    "snippet": "  151 |   const deniedBefore = (await stats(request)).counts\n  152 |   await button(page, `공개 후보 TC 미리보기 · ${names[0]}`).click()\n> 153 |   await expect(page.getByRole('alert').filter({ hasText: 'HTTP 403' })).toBeVisible()\n      |                                                                         ^\n  154 |   expect((await stats(request)).counts).toEqual(deniedBefore)\n  155 |   await button(page, '현재 권한으로 공개 후보 다시 조회').click()\n  156 |   await expect(panel(page, names[0]).getByTestId(`public-fixed-${names[0]}`)).toContainText("
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\public-api-candidates.spec.ts",
+                        "column": 73,
+                        "line": 153
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('alert').filter({ hasText: 'HTTP 403' })\nExpected: visible\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('alert').filter({ hasText: 'HTTP 403' }) with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('alert').filter({ hasText: 'HTTP 403' })\u001b[22m\n\n\n  151 |   const deniedBefore = (await stats(request)).counts\n  152 |   await button(page, `공개 후보 TC 미리보기 · ${names[0]}`).click()\n> 153 |   await expect(page.getByRole('alert').filter({ hasText: 'HTTP 403' })).toBeVisible()\n      |                                                                         ^\n  154 |   expect((await stats(request)).counts).toEqual(deniedBefore)\n  155 |   await button(page, '현재 권한으로 공개 후보 다시 조회').click()\n  156 |   await expect(panel(page, names[0]).getByTestId(`public-fixed-${names[0]}`)).toContainText(\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\public-api-candidates.spec.ts:153:73"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T19:24:43.743Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-607a1e58-4e64-4483-ad63-b3bbdaba92e7\\native\\browser\\enterprise-ui-v6v7-public--0bfff-비용-공수-누락·서버-고정·정정·현재권리와-모바일-chromium\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-607a1e58-4e64-4483-ad63-b3bbdaba92e7\\native\\browser\\enterprise-ui-v6v7-public--0bfff-비용-공수-누락·서버-고정·정정·현재권리와-모바일-chromium\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-607a1e58-4e64-4483-ad63-b3bbdaba92e7\\native\\browser\\enterprise-ui-v6v7-public--0bfff-비용-공수-누락·서버-고정·정정·현재권리와-모바일-chromium\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\public-api-candidates.spec.ts",
+                    "column": 73,
+                    "line": 153
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "044d652499a5032c7b81-655a2f391b85817bb4d5",
+          "file": "enterprise-ui-v6v7/public-api-candidates.spec.ts",
+          "line": 23,
+          "column": 5
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-15T19:23:53.286Z",
+    "duration": 205853.038,
+    "expected": 3,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

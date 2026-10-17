@@ -1,0 +1,63 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/infrastructure/db/readonly-query-snapshot.test.ts (3 tests | 3 failed) 13ms
+   ❯ 읽기 전용 snapshot 질의 재사용 (3)
+     × 같은 SQL과 매개변수만 재사용하고 반환 자료는 분리한다 5ms
+     × snapshot 종료 뒤 접근을 거부하며 새 snapshot은 다시 읽는다 5ms
+     × 실패 결과와 함수·잠금·복수 문장은 재사용하지 않는다 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/infrastructure/db/readonly-query-snapshot.test.ts > 읽기 전용 snapshot 질의 재사용 > 같은 SQL과 매개변수만 재사용하고 반환 자료는 분리한다
+AssertionError: expected "vi.fn()" to be called 1 times, but got 2 times
+ ❯ test/unit/infrastructure/db/readonly-query-snapshot.test.ts:14:21
+     12|     const second = await snapshot.database.execute(sql`select * from e…
+     13|     expect(second.rows).toHaveLength(1)
+     14|     expect(execute).toHaveBeenCalledTimes(1)
+       |                     ^
+     15|     await snapshot.database.execute(sql`select * from enterprise_evide…
+     16|     expect(execute).toHaveBeenCalledTimes(2)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |node| test/unit/infrastructure/db/readonly-query-snapshot.test.ts > 읽기 전용 snapshot 질의 재사용 > snapshot 종료 뒤 접근을 거부하며 새 snapshot은 다시 읽는다
+AssertionError: promise resolved "{ rows: [] }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "rows": [],
+  }
+
+ ❯ test/unit/infrastructure/db/readonly-query-snapshot.test.ts:24:89
+     22|     await first.database.execute(sql`select * from enterprise_evidence…
+     23|     first.close()
+     24|     await expect(first.database.execute(sql`select * from enterprise_e…
+       |                                                                                         ^
+     25|     await createReadonlyQuerySnapshot(db).database.execute(sql`select …
+     26|     expect(execute).toHaveBeenCalledTimes(2)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |node| test/unit/infrastructure/db/readonly-query-snapshot.test.ts > 읽기 전용 snapshot 질의 재사용 > 실패 결과와 함수·잠금·복수 문장은 재사용하지 않는다
+AssertionError: expected "vi.fn()" to be called 2 times, but got 3 times
+ ❯ test/unit/infrastructure/db/readonly-query-snapshot.test.ts:35:21
+     33|     await snapshot.database.execute(query)
+     34|     await snapshot.database.execute(query)
+     35|     expect(execute).toHaveBeenCalledTimes(2)
+       |                     ^
+     36|     for (const unsafe of [sql`select nextval('sequence')`, sql`select …
+     37|       await snapshot.database.execute(unsafe)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed (3)
+   Start at  23:40:49
+   Duration  1.26s (import 93%, transform 5%, tests 1%)
+

@@ -1,0 +1,95 @@
+{
+  "reviewRole": "independent-code-review",
+  "recommendation": "REQUEST CHANGES",
+  "reviewedAt": "2026-10-14T00:31:54+09:00",
+  "readOnlyProduct": true,
+  "executedTests": false,
+  "scope": {
+    "manifest": "review-scope.json",
+    "manifestSha256": "8fcb9bf3d29bae30d65fc65884aa89408ade5d77bb0b936cd566d894f11444b3",
+    "reviewedFileCount": 123,
+    "baselineCopyCount": 81,
+    "coverageMeaning": "123개 범위·해시 대사와 baseline 변경 검토, 고위험 경로 상세 읽기입니다. 모든 줄을 같은 깊이로 검토한 수가 아닙니다.",
+    "productHashMismatches": [],
+    "acknowledgedTestHashChanges": [
+      {
+        "path": "test/unit/presentation/enterprise/portfolio-result-detail.test.tsx",
+        "sha256": "96639c1d5ac03316d6b381508fcd96e77e24952754d0634eb0fd09c3df3053a4",
+        "reason": "부모가 통지한 version 2 fixture guard이며 상세 읽기를 완료했습니다."
+      }
+    ]
+  },
+  "severityCounts": { "CRITICAL": 0, "HIGH": 1, "MEDIUM": 3, "LOW": 0 },
+  "findings": [
+    {
+      "id": "CR-01",
+      "severity": "HIGH",
+      "classification": "new-ui-confidentiality-regression",
+      "title": "조직 읽기 권리 회수 뒤 이전 안건 이름이 선택 목록에 남습니다",
+      "location": { "path": "src/app/enterprise/server/use-portfolio-choice-options.ts", "line": 179 },
+      "supportingLocations": [
+        { "path": "src/app/enterprise/server/portfolio-choice-editor.tsx", "line": 80 },
+        { "path": "src/presentation/enterprise/portfolio-choice-selector.tsx", "line": 80 },
+        { "path": "src/application/enterprise/use-cases/read-decision-evaluation-options.ts", "line": 103 }
+      ],
+      "reproduction": "안건 목록 정상 조회 후 조직 enterprise.read 권리를 회수하고 평가 GET을 호출해 403을 받습니다. 기존 cases.items 이름과 cursor가 남습니다.",
+      "repair": "401/403에서 동일 scope 안건 cache·cursor·활성 참조도 제거하고 재권리 확인 전 표시하지 않습니다.",
+      "verification": "정상 목록→조직 read 회수→평가403의 React 반례에서 이전 이름·참조·cursor 제거를 검사합니다.",
+      "status": "open-at-reviewed-snapshot"
+    },
+    {
+      "id": "CR-02",
+      "severity": "MEDIUM",
+      "classification": "planned-recovery-flow-missing",
+      "title": "S 투자 패널에서 결과 미확정 명령을 같은 요청으로 재확인할 수 없습니다",
+      "location": { "path": "src/app/enterprise/server/server-investment-panel.tsx", "line": 258 },
+      "supportingLocations": [
+        { "path": "src/app/enterprise/server/server-investment-panel.tsx", "line": 148 },
+        { "path": "src/app/enterprise/server/server-workspace-session.ts", "line": 95 }
+      ],
+      "reproduction": "조합 생성·개정·고정 처리 뒤 응답 유실 또는5xx를 만듭니다. 이름·선택은 제거되고 같은 키·본문의 retry 행동이 없습니다.",
+      "repair": "결과 미확정 요청을 보관하고 기존 command.retry를 오류 종류에 맞춰 UI에 연결합니다.",
+      "verification": "응답 유실 뒤 재시도의 본문·키 동일성과 저장 사건 비중복을 확인합니다.",
+      "status": "open-at-reviewed-snapshot"
+    },
+    {
+      "id": "CR-03",
+      "severity": "MEDIUM",
+      "classification": "planned-validation-recovery-missing",
+      "title": "422 입력 오류를 수정해도 저장 행동이 복구되지 않습니다",
+      "location": { "path": "src/app/enterprise/server/server-investment-panel.tsx", "line": 305 },
+      "supportingLocations": [
+        { "path": "src/app/enterprise/server/server-investment-panel.tsx", "line": 139 },
+        { "path": "src/app/enterprise/server/server-investment-panel.tsx", "line": 120 }
+      ],
+      "reproduction": "서버 저장422 후 필드를 올바르게 수정해도 command.error 때문에 저장이 비활성입니다. 현재 재조회는 수정 초안을 덮어씁니다.",
+      "repair": "422의 수정 가능한 초안·대상·CAS를 보존하고 필드 수정 후 검증 오류만 해제하거나 수정 제출 행동을 제공합니다.409 자동 덮어쓰기는 금지합니다.",
+      "verification": "422→필드 수정→동일 대상 개정 저장에서 수정 입력·대상·CAS를 확인합니다.",
+      "status": "open-at-reviewed-snapshot"
+    },
+    {
+      "id": "CR-04",
+      "severity": "MEDIUM",
+      "classification": "new-ui-lost-update-regression",
+      "title": "여러 후보의 동시 조회 실패가 마지막 행만 부모 상태에서 초기화할 수 있습니다",
+      "location": { "path": "src/app/enterprise/server/portfolio-choice-editor.tsx", "line": 281 },
+      "supportingLocations": [
+        { "path": "src/app/enterprise/server/portfolio-choice-editor.tsx", "line": 39 },
+        { "path": "src/app/enterprise/server/portfolio-choice-editor.tsx", "line": 51 },
+        { "path": "src/app/enterprise/server/server-investment-panel.tsx", "line": 281 }
+      ],
+      "reproduction": "정상 참조를 가진 두 후보의 조회가 같은 commit에서 실패합니다. 각 effect가 이전 choices를 바탕으로 전체배열을 교체해 앞선 초기화가 마지막 갱신에 덮일 수 있습니다.",
+      "repair": "부모 함수형 갱신/reducer로 후보별 초기화를 누적하거나 오류 후보 집합을 부모가 한 번에 비웁니다.",
+      "verification": "두 후보 동시 실패 뒤 두 부모 참조가 모두 제거되고 한 후보만 복구했을 때 다른 숨겨진 참조가 제출되지 않는지 검사합니다.",
+      "evidenceType": "source-state-update-sequence; not dynamically executed by reviewer",
+      "status": "open-at-reviewed-snapshot"
+    }
+  ],
+  "limitations": [
+    "전체 품질·브라우저 검증은 부모에서 진행 중이며 완료를 가정하지 않습니다.",
+    "전달받은 시험 통과 수를 직접 재실행한 증거로 기록하지 않습니다.",
+    "baseline 없는 기존 파일은 새 읽기 투영 구간에 한정했습니다.",
+    "기존 성능·RAG 제한과 실제 고객·push·운영 보류를 유지합니다.",
+    "수리 이후 소스는 새 해시로 재검토해야 합니다."
+  ]
+}

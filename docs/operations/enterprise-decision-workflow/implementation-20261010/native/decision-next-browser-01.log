@@ -1,0 +1,19 @@
+UI_NEXT_CONFIG_INJECTED
+C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\node_modules\.pnpm\next@16.3.8_@babel+core@7.2_70c251082f3b011b312f002b23fced46\node_modules\next\src\server\app-render\async-local-storage.ts:24
+    throw sharedAsyncLocalStorageNotAvailableError
+    ^
+
+
+Error: Invariant: AsyncLocalStorage accessed in runtime where it is not available
+    at Object.<anonymous> (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\node_modules\.pnpm\next@16.3.8_@babel+core@7.2_70c251082f3b011b312f002b23fced46\node_modules\next\dist\server\app-render\async-local-storage.js:27:72)
+    at Module._compile (node:internal/modules/cjs/loader:1706:14)
+    at Object.transformer (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\node_modules\.pnpm\tsx@4.23.15\node_modules\tsx\dist\register-B1c7OH6V.cjs:22:2188)
+    at Module.load (node:internal/modules/cjs/loader:1441:32)
+    at Function._load (node:internal/modules/cjs/loader:1263:12)
+    at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:237:24)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1463:12)
+    at require (node:internal/modules/helpers:147:16)
+    at Object.<anonymous> (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\node_modules\.pnpm\next@16.3.8_@babel+core@7.2_70c251082f3b011b312f002b23fced46\node_modules\next\dist\server\app-render\work-async-storage-instance.js:11:28)
+
+Node.js v22.20.0

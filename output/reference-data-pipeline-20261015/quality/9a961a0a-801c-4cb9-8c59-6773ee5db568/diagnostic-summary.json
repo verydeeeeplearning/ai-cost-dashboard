@@ -1,0 +1,83 @@
+{
+  "runId": "9a961a0a-801c-4cb9-8c59-6773ee5db568",
+  "status": "failed-diagnostic-source-amended",
+  "files": 1240,
+  "fileSummary": {
+    "passed": 1216,
+    "failed": 8,
+    "skipped": 16
+  },
+  "tests": {
+    "numTotalTests": 10531,
+    "numPassedTests": 10463,
+    "numFailedTests": 8,
+    "numPendingTests": 60
+  },
+  "seconds": 8543.138835191727,
+  "guardStopped": false,
+  "postflightError": null,
+  "coverageSummaryExists": false,
+  "finalFrozenSourcePass": false,
+  "failures": [
+    {
+      "file": "unit/presentation/enterprise/canonical-tca-lineage-mount.test.tsx",
+      "name": "정식 TC 근거 패널 조립 view가 없어져도 고정 슬롯은 유지하고 기존 금액·CSV 표시는 사용하지 않는다",
+      "messageFirstLine": "Error: expect(element).not.toBeInTheDocument()",
+      "isTimeout": false
+    },
+    {
+      "file": "integration/http/enterprise-legacy-plan-ledgers.test.ts",
+      "name": "actual legacy engine → fixed workload mapping → service ledger preserves old fixed TC after process revocation, rejects new processing and masks read-revoked metadata",
+      "messageFirstLine": "Error: Test timed out in 60000ms.",
+      "isTimeout": true
+    },
+    {
+      "file": "integration/db/enterprise/observation-commercial-coverage.test.ts",
+      "name": "E06 상품·매출 누락 branch의 production 저장 계약 청구 단위 대응 없음 변경은 고정 결과 정의와 같아야 한다",
+      "messageFirstLine": "Error: promise resolved \"{ recordKind: 'commercial_plan', …(3) }\" instead of rejecting",
+      "isTimeout": false
+    },
+    {
+      "file": "integration/http/enterprise/decision-derived-csv.test.ts",
+      "name": "정상 저장한 합성 매출 CSV는 정밀 고정 값을 보존하고 보고 권리 회수 뒤 반환하지 않는다",
+      "messageFirstLine": "AssertionError: expected 403 to be 200 // Object.is equality",
+      "isTimeout": false
+    },
+    {
+      "file": "integration/http/enterprise/decision-execution-plans.test.ts",
+      "name": "합성 실행 계획 SQL·HTTP 고정 선택과 계획·적용 증거를 분리하고 충돌·정정·재전송을 보존합니다",
+      "messageFirstLine": "Error: Test timed out in 30000ms.",
+      "isTimeout": true
+    },
+    {
+      "file": "integration/http/enterprise/payment-classifications.test.ts",
+      "name": "고정 지급 분류 SQL·HTTP 합성 원천이 저장한 두 차원을 명시 선택하고 과거 문서·미분류·원금을 유지합니다",
+      "messageFirstLine": "Error: Test timed out in 30000ms.",
+      "isTimeout": true
+    },
+    {
+      "file": "integration/http/enterprise/provider-to-authorization.test.ts",
+      "name": "고정 공급단가·합성 사용량의 TCA에서 양수 승인과 프로젝트 예산을 연결합니다 양수 한도·배정·현재 권한·해제 후 재배정과 rollback을 SQL/HTTP로 확인합니다",
+      "messageFirstLine": "Error: Test timed out in 240000ms.",
+      "isTimeout": true
+    },
+    {
+      "file": "integration/http/enterprise/public-electricity.test.ts",
+      "name": "고정 공개 HWPX와 시스템 전력 설정을 정상 API로 저장하고 부분 TCA·새 안건 평가로 소비합니다",
+      "messageFirstLine": "Error: Test timed out in 60000ms.",
+      "isTimeout": true
+    }
+  ],
+  "followup": {
+    "oldCsvDisplayRegression": "fixed without changing original canonical assertion; focus198 and UI/storage41 passed",
+    "fiveTimeoutCases": {
+      "runId": "8b1b2e2c-16e3-4319-9fb3-0b8f561769a9",
+      "result": "5 passed with unchanged original limits, no coverage; not a coverage gate pass"
+    },
+    "remainingAssertions": [
+      "commercial plan credit-unit missing mapping draft is accepted (expected rejection)",
+      "commercial derived GET403 after internal_report denied (expected200)"
+    ],
+    "remainingAssertionsResolved": false
+  }
+}

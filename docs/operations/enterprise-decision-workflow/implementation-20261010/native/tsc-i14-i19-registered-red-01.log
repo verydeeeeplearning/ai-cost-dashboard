@@ -1,0 +1,323 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/application/enterprise/supply-chain-fixed-result-integrity.test.ts (5 tests | 2 failed) 54ms
+   ❯ 고정된 등록 결과 원값의 현재 열람과 재현 (5)
+     × 이전 선택의 역사 head는 대체 시 접근할 수 있지만 새 분석의 현재 head 조건은 유지합니다 8ms
+     × 과거 head를 허용하는 내부 선택 접근도 현재 process 회수를 우회하지 않습니다 6ms
+ ❯ |node| test/unit/application/enterprise/read-supply-chain-followup.test.ts (5 tests | 5 failed) 62ms
+   ❯ 명시 공급망 계약의 적용·관측 읽기 (5)
+     × 새 형식을 같은 두 read snapshot에서 확인하고 실제 관측이 없으면 0 없이 미확인으로 반환합니다 34ms
+     × 현재 선택이 바뀌면 옛 승인·대안의 관측을 반환하지 않습니다 11ms
+     × 고정 평가·대안·fingerprint의 다른 pin을 거부합니다 5ms
+     × 둘째 snapshot의 현재권리 회수를 숨기거나 첫 응답으로 대체하지 않습니다 5ms
+     × 등록되지 않은 observation selector는 임의 자료로 대체하지 않습니다 5ms
+ ❯ |node| test/unit/domain/enterprise/registered-supply-chain-observation.test.ts (4 tests | 4 failed) 10ms
+   ❯ 등록 공급망 관측 capture 계약 (4)
+     × 원천의 null 청구 종료·유료 시도와 고정 fact ref를 그대로 허용합니다 6ms
+     × 별도 workflow·client 금액·unknown을0으로 덮는 필드를 허용하지 않습니다 1ms
+     × 누락 boolean·alias 개정·누락 hash를 고정 등록으로 취급하지 않습니다 1ms
+     × 등록 hash가 없는 context 구성과 수량 단위 변경을 거부합니다 1ms
+ ❯ |node| test/unit/domain/enterprise/supply-chain-decision-record.test.ts (3 tests | 3 failed) 12ms
+   ❯ 새 고정 평가의 선택 사건 형식 구분 (3)
+     × 명시한 새 형식은 엄격히 왕복하고 구형 payload에 필드를 주입하지 않습니다 9ms
+     × 동일 ID여도 새 사건을 구형 평가로 해석하지 않습니다 2ms
+     × 새 평가 안에 있는 대안도 실행 적격성이 확인되지 않으면 선택하지 못합니다 1ms
+ ❯ |node| test/unit/infrastructure/api-client/decision-followup-view-api-client.test.ts (2 tests | 1 failed) 44ms
+   × 명시 고정 공급망 pin·등록 관측 selector·취소 signal을 기존 GET으로 전달합니다 37ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 15 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/application/enterprise/read-supply-chain-followup.test.ts > 명시 공급망 계약의 적용·관측 읽기 > 새 형식을 같은 두 read snapshot에서 확인하고 실제 관측이 없으면 0 없이 미확인으로 반환합니다
+Error: I19 RED: 명시 공급망 계약의 현재 선택·관측 조회를 연결해야 합니다.
+ ❯ ReadDecisionFollowup.projectSupplyChain src/application/enterprise/use-cases/read-decision-followup.ts:32:11
+     30|   ) {}
+     31|   private async projectSupplyChain(_c: RequestContext, _input: ReadSup…
+     32|     throw new Error('I19 RED: 명시 공급망 계약의 현재 선택·관측 조회를 연결해야 합니다.')
+       |           ^
+     33|   }
+     34|   private async project(
+ ❯ ReadDecisionFollowup.project src/application/enterprise/use-cases/read-decision-followup.ts:39:101
+ ❯ src/application/enterprise/use-cases/read-decision-followup.ts:238:72
+ ❯ Object.<anonymous> test/unit/application/enterprise/read-supply-chain-followup.test.ts:17:71
+ ❯ ReadDecisionFollowup.execute src/application/enterprise/use-cases/read-decision-followup.ts:238:46
+ ❯ test/unit/application/enterprise/read-supply-chain-followup.test.ts:26:61
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/15]⎯
+
+ FAIL  |node| test/unit/application/enterprise/read-supply-chain-followup.test.ts > 명시 공급망 계약의 적용·관측 읽기 > 현재 선택이 바뀌면 옛 승인·대안의 관측을 반환하지 않습니다
+AssertionError: expected Error: I19 RED: 명시 공급망 계약의 현재 선택·관측 조회를 연… to match object { code: 'STALE_REVISION' }
+
+- Expected
++ Received
+
+- {
+-   "code": "STALE_REVISION",
++ Error {
++   "message": "I19 RED: 명시 공급망 계약의 현재 선택·관측 조회를 연결해야 합니다.",
+  }
+
+ ❯ test/unit/application/enterprise/read-supply-chain-followup.test.ts:35:58
+     33|   it('현재 선택이 바뀌면 옛 승인·대안의 관측을 반환하지 않습니다', async () => {
+     34|     const f = await setup(); f.tx.evaluations.getCurrentDecisionRecord…
+     35|     await expect(f.service.execute(f.context, f.request)).rejects.toMa…
+       |                                                          ^
+     36|   })
+     37|   it('고정 평가·대안·fingerprint의 다른 pin을 거부합니다', async () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/15]⎯
+
+ FAIL  |node| test/unit/application/enterprise/read-supply-chain-followup.test.ts > 명시 공급망 계약의 적용·관측 읽기 > 고정 평가·대안·fingerprint의 다른 pin을 거부합니다
+AssertionError: expected Error: I19 RED: 명시 공급망 계약의 현재 선택·관측 조회를 연… to match object { code: 'FINGERPRINT_CHANGED' }
+
+- Expected
++ Received
+
+- {
+-   "code": "FINGERPRINT_CHANGED",
++ Error {
++   "message": "I19 RED: 명시 공급망 계약의 현재 선택·관측 조회를 연결해야 합니다.",
+  }
+
+ ❯ test/unit/application/enterprise/read-supply-chain-followup.test.ts:40:77
+     38|     for (const patch of [{ supplyChainEvaluationId: uid(998) }, { alte…
+     39|       const f = await setup()
+     40|       await expect(f.service.execute(f.context, { ...f.request, ...pat…
+       |                                                                             ^
+     41|     }
+     42|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/15]⎯
+
+ FAIL  |node| test/unit/application/enterprise/read-supply-chain-followup.test.ts > 명시 공급망 계약의 적용·관측 읽기 > 둘째 snapshot의 현재권리 회수를 숨기거나 첫 응답으로 대체하지 않습니다
+AssertionError: expected Error: I19 RED: 명시 공급망 계약의 현재 선택·관측 조회를 연… to match object { code: 'EVIDENCE_ACCESS_REVOKED' }
+
+- Expected
++ Received
+
+- {
+-   "code": "EVIDENCE_ACCESS_REVOKED",
++ Error {
++   "message": "I19 RED: 명시 공급망 계약의 현재 선택·관측 조회를 연결해야 합니다.",
+  }
+
+ ❯ test/unit/application/enterprise/read-supply-chain-followup.test.ts:45:58
+     43|   it('둘째 snapshot의 현재권리 회수를 숨기거나 첫 응답으로 대체하지 않습니다', async () => {
+     44|     const f = await setup(); f.readInSnapshot.mockRejectedValueOnce(ne…
+     45|     await expect(f.service.execute(f.context, f.request)).rejects.toMa…
+       |                                                          ^
+     46|     const later = await setup(); later.readInSnapshot.mockImplementati…
+     47|     await expect(later.service.execute(later.context, later.request)).…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/15]⎯
+
+ FAIL  |node| test/unit/application/enterprise/read-supply-chain-followup.test.ts > 명시 공급망 계약의 적용·관측 읽기 > 등록되지 않은 observation selector는 임의 자료로 대체하지 않습니다
+AssertionError: expected Error: I19 RED: 명시 공급망 계약의 현재 선택·관측 조회를 연… to match object { code: 'NOT_FOUND' }
+
+- Expected
++ Received
+
+- {
+-   "code": "NOT_FOUND",
++ Error {
++   "message": "I19 RED: 명시 공급망 계약의 현재 선택·관측 조회를 연결해야 합니다.",
+  }
+
+ ❯ test/unit/application/enterprise/read-supply-chain-followup.test.ts:52:106
+     50|   it('등록되지 않은 observation selector는 임의 자료로 대체하지 않습니다', async () => {
+     51|     const f = await setup()
+     52|     await expect(f.service.execute(f.context, { ...f.request, observat…
+       |                                                                                                          ^
+     53|     expect(f.tx.evidence.getEvidence).toHaveBeenCalled()
+     54|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/15]⎯
+
+ FAIL  |node| test/unit/application/enterprise/supply-chain-fixed-result-integrity.test.ts > 고정된 등록 결과 원값의 현재 열람과 재현 > 이전 선택의 역사 head는 대체 시 접근할 수 있지만 새 분석의 현재 head 조건은 유지합니다
+AssertionError: promise rejected "PlatformError: UNSUPPORTED_SCHEMA_VERSION { …(5) }" instead of resolving
+ ❯ test/unit/application/enterprise/supply-chain-fixed-result-integrity.test.ts:120:96
+    118|     const f = await fixture()
+    119|     f.advanceCase()
+    120|     await expect(f.resolver.requireStoredEvaluationAccess(f.context, f…
+       |                                                                                                ^
+    121|     await expect(f.resolver.requireAccess(f.context, f.fixed, f.tx, 'p…
+    122|   })
+
+Caused by: PlatformError: UNSUPPORTED_SCHEMA_VERSION
+ ❯ ResolveSupplyChainAnalysisJob.requireStoredEvaluationAccess src/application/enterprise/use-cases/resolve-supply-chain-analysis-job.ts:123:11
+ ❯ test/unit/application/enterprise/supply-chain-fixed-result-integrity.test.ts:120:29
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { code: 'UNSUPPORTED_SCHEMA_VERSION', publicMessage: null, fieldErrors: [], details: null, status: null }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/15]⎯
+
+ FAIL  |node| test/unit/application/enterprise/supply-chain-fixed-result-integrity.test.ts > 고정된 등록 결과 원값의 현재 열람과 재현 > 과거 head를 허용하는 내부 선택 접근도 현재 process 회수를 우회하지 않습니다
+AssertionError: expected PlatformError: UNSUPPORTED_SCHEMA_VERSION { …(5) } to match object { code: 'EVIDENCE_ACCESS_REVOKED' }
+(5 matching properties omitted from actual)
+
+- Expected
++ Received
+
+- {
+-   "code": "EVIDENCE_ACCESS_REVOKED",
++ PlatformError {
++   "code": "UNSUPPORTED_SCHEMA_VERSION",
+  }
+
+ ❯ test/unit/application/enterprise/supply-chain-fixed-result-integrity.test.ts:127:96
+    125|     f.advanceCase()
+    126|     await f.revoke('process')
+    127|     await expect(f.resolver.requireStoredEvaluationAccess(f.context, f…
+       |                                                                                                ^
+    128|   })
+    129| })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/15]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/registered-supply-chain-observation.test.ts > 등록 공급망 관측 capture 계약 > 원천의 null 청구 종료·유료 시도와 고정 fact ref를 그대로 허용합니다
+AssertionError: expected [Function] to not throw an error but 'Error: I19 RED: 등록 관측 capture의 폐쇄 계약을…' was thrown
+
+- Expected:
+undefined
+
++ Received:
+"Error: I19 RED: 등록 관측 capture의 폐쇄 계약을 검증해야 합니다."
+
+ ❯ test/unit/domain/enterprise/registered-supply-chain-observation.test.ts:15:73
+     13| describe('등록 공급망 관측 capture 계약', () => {
+     14|   it('원천의 null 청구 종료·유료 시도와 고정 fact ref를 그대로 허용합니다', () => {
+     15|     expect(() => assertRegisteredSupplyChainObservation(capture())).no…
+       |                                                                         ^
+     16|   })
+     17|   it('별도 workflow·client 금액·unknown을0으로 덮는 필드를 허용하지 않습니다', () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/15]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/registered-supply-chain-observation.test.ts > 등록 공급망 관측 capture 계약 > 별도 workflow·client 금액·unknown을0으로 덮는 필드를 허용하지 않습니다
+AssertionError: expected error to be instance of InvalidInputError
+
+- Expected:
+[Function InvalidInputError]
+
++ Received:
+Error {
+  "message": "I19 RED: 등록 관측 capture의 폐쇄 계약을 검증해야 합니다.",
+}
+
+ ❯ test/unit/domain/enterprise/registered-supply-chain-observation.test.ts:18:99
+     16|   })
+     17|   it('별도 workflow·client 금액·unknown을0으로 덮는 필드를 허용하지 않습니다', () => {
+     18|     expect(() => assertRegisteredSupplyChainObservation({ ...capture()…
+       |                                                                                                   ^
+     19|     expect(() => assertRegisteredSupplyChainObservation({ ...capture()…
+     20|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/15]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/registered-supply-chain-observation.test.ts > 등록 공급망 관측 capture 계약 > 누락 boolean·alias 개정·누락 hash를 고정 등록으로 취급하지 않습니다
+AssertionError: expected error to be instance of InvalidInputError
+
+- Expected:
+[Function InvalidInputError]
+
++ Received:
+Error {
+  "message": "I19 RED: 등록 관측 capture의 폐쇄 계약을 검증해야 합니다.",
+}
+
+ ❯ test/unit/domain/enterprise/registered-supply-chain-observation.test.ts:22:107
+     20|   })
+     21|   it('누락 boolean·alias 개정·누락 hash를 고정 등록으로 취급하지 않습니다', () => {
+     22|     expect(() => assertRegisteredSupplyChainObservation({ ...capture()…
+       |                                                                                                           ^
+     23|     expect(() => assertRegisteredSupplyChainObservation({ ...capture()…
+     24|     expect(() => assertRegisteredSupplyChainObservation({ ...capture()…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/15]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/registered-supply-chain-observation.test.ts > 등록 공급망 관측 capture 계약 > 등록 hash가 없는 context 구성과 수량 단위 변경을 거부합니다
+AssertionError: expected error to be instance of InvalidInputError
+
+- Expected:
+[Function InvalidInputError]
+
++ Received:
+Error {
+  "message": "I19 RED: 등록 관측 capture의 폐쇄 계약을 검증해야 합니다.",
+}
+
+ ❯ test/unit/domain/enterprise/registered-supply-chain-observation.test.ts:27:149
+     25|   })
+     26|   it('등록 hash가 없는 context 구성과 수량 단위 변경을 거부합니다', () => {
+     27|     expect(() => assertRegisteredSupplyChainObservation({ ...capture()…
+       |                                                                                                                                                     ^
+     28|   })
+     29| })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/15]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/supply-chain-decision-record.test.ts > 새 고정 평가의 선택 사건 형식 구분 > 명시한 새 형식은 엄격히 왕복하고 구형 payload에 필드를 주입하지 않습니다
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/unit/domain/enterprise/supply-chain-decision-record.test.ts:15:59
+     13|   it('명시한 새 형식은 엄격히 왕복하고 구형 payload에 필드를 주입하지 않습니다', () => {
+     14|     const value = { ...legacy, evaluationContractVersion: 'token-suppl…
+     15|     expect(decisionRecordSchema.safeParse(value).success).toBe(true)
+       |                                                           ^
+     16|     expect(decisionRecordSchema.parse(legacy)).toEqual(legacy)
+     17|     expect(decisionRecordSchema.safeParse({ ...value, evaluationContra…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/15]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/supply-chain-decision-record.test.ts > 새 고정 평가의 선택 사건 형식 구분 > 동일 ID여도 새 사건을 구형 평가로 해석하지 않습니다
+AssertionError: expected [Function] to throw an error
+ ❯ test/unit/domain/enterprise/supply-chain-decision-record.test.ts:21:52
+     19|   it('동일 ID여도 새 사건을 구형 평가로 해석하지 않습니다', () => {
+     20|     const value = { ...legacy, evaluationContractVersion: 'token-suppl…
+     21|     expect(() => assertDecisionRecord(value, ref)).toThrow()
+       |                                                    ^
+     22|     const supplyRef = { ...ref, evaluationContractVersion: 'token-supp…
+     23|     expect(() => assertDecisionRecord(value, supplyRef)).not.toThrow()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/15]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/supply-chain-decision-record.test.ts > 새 고정 평가의 선택 사건 형식 구분 > 새 평가 안에 있는 대안도 실행 적격성이 확인되지 않으면 선택하지 못합니다
+AssertionError: expected [Function] to throw an error
+ ❯ test/unit/domain/enterprise/supply-chain-decision-record.test.ts:31:56
+     29|     const pending = { ...ref, evaluationContractVersion: 'token-supply…
+     30|       executionEligibleAlternativeRevisionIds: [] }
+     31|     expect(() => assertDecisionRecord(value, pending)).toThrow()
+       |                                                        ^
+     32|     const eligible = { ...pending, executionEligibleAlternativeRevisio…
+     33|     expect(() => assertDecisionRecord(value, eligible)).not.toThrow()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/15]⎯
+
+ FAIL  |node| test/unit/infrastructure/api-client/decision-followup-view-api-client.test.ts > 명시 고정 공급망 pin·등록 관측 selector·취소 signal을 기존 GET으로 전달합니다
+AssertionError: expected '/api/organizations/11111111-1111-4111…' to contain 'contractVersion=token-supply-chain%2F1'
+
+Expected: "contractVersion=token-supply-chain%2F1"
+Received: "/api/organizations/11111111-1111-4111-8111-000000000100/enterprise/views/decision-cases/11111111-1111-4111-8111-000000000003/follow-up?dataMode=demo&decisionRecordId=11111111-1111-4111-8111-000000000090"
+
+ ❯ test/unit/infrastructure/api-client/decision-followup-view-api-client.test.ts:13:23
+     11|   await new DecisionFollowupViewApiClient(api).read({ ...f.request, ob…
+     12|   const [url, options] = vi.mocked(api.request).mock.lastCall!
+     13|   expect(String(url)).toContain('contractVersion=token-supply-chain%2F…
+       |                       ^
+     14|   expect(String(url)).toContain(`supplyChainEvaluationId=${f.stored.id…
+     15|   expect(String(url)).toContain(`supplyChainFingerprint=${f.stored.doc…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/15]⎯
+
+
+ Test Files  5 failed (5)
+      Tests  15 failed | 4 passed (19)
+   Start at  06:10:07
+   Duration  2.72s (transform 65%, import 25%, tests 9%, worker 1%)
+

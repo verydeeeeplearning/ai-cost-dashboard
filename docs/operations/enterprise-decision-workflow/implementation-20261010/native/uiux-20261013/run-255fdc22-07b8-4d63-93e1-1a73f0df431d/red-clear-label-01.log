@@ -1,0 +1,38 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ × |dom| test/unit/presentation/enterprise/portfolio-choice-selector.test.tsx > 이름으로 고정 후보 선택 > 평가 선택을 해제할 때 이전 고정 이름이 다시 표시되지 않습니다 164ms
+   → expect(element).not.toBeInTheDocument()
+
+expected document not to contain element, found <span>
+  이전 개정 안건
+</span> instead
+ ✓ |dom| test/unit/presentation/enterprise/portfolio-choice-selector.test.tsx > 이름으로 고정 후보 선택 > 이름·개정·시각이 같은 평가도 충돌하지 않는 평가 참조로 구분합니다 22ms
+ ✓ |dom| test/unit/presentation/enterprise/portfolio-choice-selector.test.tsx > 이름으로 고정 후보 선택 > 후보가 없는 조합에서도 이전 참조를 복제하지 않는 빈 편집 행을 추가합니다 103ms
+ ✓ |dom| test/unit/presentation/enterprise/portfolio-choice-selector.test.tsx > 이름으로 고정 후보 선택 > 평가가 하나여도 선택 전에는 대안이나 참조를 채우지 않습니다 87ms
+ ✓ |dom| test/unit/presentation/enterprise/portfolio-choice-selector.test.tsx > 이름으로 고정 후보 선택 > 이름으로 평가와 대안을 각각 고른 뒤 정확한 고정 참조를 표시합니다 178ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/portfolio-choice-selector.test.tsx > 이름으로 고정 후보 선택 > 평가 선택을 해제할 때 이전 고정 이름이 다시 표시되지 않습니다
+Error: expect(element).not.toBeInTheDocument()
+
+expected document not to contain element, found <span>
+  이전 개정 안건
+</span> instead
+ ❯ test/unit/presentation/enterprise/portfolio-choice-selector.test.tsx:49:48
+     47|     render(<Harness />)
+     48|     await userEvent.setup().selectOptions(screen.getByRole('combobox',…
+     49|     expect(screen.queryByText('이전 개정 안건')).not.toBeInTheDocument()
+       |                                                ^
+     50|     expect(screen.queryByText('이전 선택 대안')).not.toBeInTheDocument()
+     51|     expect(screen.queryByText('연결한 고정 근거')).not.toBeInTheDocument()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  00:21:03
+   Duration  2.86s (environment 44%, tests 20%, setup 15%, transform 14%, import 7%)
+

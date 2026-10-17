@@ -13,6 +13,11 @@ import { IngestDecisionFacts } from '@/application/enterprise/use-cases/ingest-d
 import { parseDecisionFact } from '@/infrastructure/persistence/decision-fact-schema'
 import { DECISION_FACT_KINDS } from '@/domain/enterprise/decision-fact'
 import { correctDecisionFact } from '../../../support/decision-facts'
+import { AutomaticDecisionWorkflow } from '@/application/enterprise/use-cases/automatic-decision-workflow'
+import { ReadDecisionWorkspace } from '@/application/enterprise/use-cases/read-decision-workspace'
+import { createDecisionComparisonGraphRoutes } from '@/infrastructure/http/routes/enterprise-decision-comparison-graphs-api'
+import { callRoute } from '../../../support/http'
+import type { DecisionComparisonGraphsDto } from '@/application/enterprise/mappers/decision-comparison-graphs'
 
 describe('자동 원천의 고정 기준안 품질 조회', () => {
   let fixture: Awaited<ReturnType<typeof createDecisionWorkspaceBrowserFixture>>
@@ -29,6 +34,7 @@ describe('자동 원천의 고정 기준안 품질 조회', () => {
     reader = new HydrateDecisionServiceQuality({
       unitOfWork,
       hasher: fixture.f.deps.hasher,
+      requestNow: () => new Date(context.now),
       workflowReader: new EnterpriseDecisions({
         ...fixture.f.deps,
         unitOfWork,
@@ -81,13 +87,14 @@ describe('자동 원천의 고정 기준안 품질 조회', () => {
 })
 
 describe('계획 안건의 실제 고정 정량 품질', () => {
-  it('합성 원천을 SQL에 저장하고 기준안 관측부분 0.93만 조회합니다', async () => {
+  it('각 대안에 명시 고정한 SQL 원천만 읽고 이전 품질·분모·권한을 보존합니다', async () => {
     const f = await createDecisionPlanningBrowserFixture()
     try {
       const reader = new HydrateDecisionServiceQuality({
         unitOfWork: f.unitOfWork,
         hasher: f.deps.hasher,
         workflowReader: f.decisions,
+        requestNow: () => new Date(f.context.now),
       })
       const value = await reader.execute(f.context, f.bootstrap)
       expect(value.result.value, JSON.stringify(value.result)).toBe('0.93')
@@ -118,7 +125,9 @@ describe('계획 안건의 실제 고정 정량 품질', () => {
       expect(modelOperating.outputPricePerMillion.amount.toString()).toBe(
         storedOperating.pricing.outputPricePerMillion.amount.toString(),
       )
-      expect(f.planning.publicSources).toHaveLength(2)
+      expect(f.planning.publicSources.map((source) => source.revisionId)).toEqual(
+        expect.arrayContaining(['gemini-api-2026-10-11', 'ecb-fx-2026-10-09']),
+      )
       expect(
         f.model.publicSources.every(
           (source) => source.sourceRevisionId && source.licenseName && source.observedAt,
@@ -181,13 +190,97 @@ describe('계획 안건의 실제 고정 정량 품질', () => {
           records: [
             correctDecisionFact(original.fact, '2', {
               observedAt: at,
-              data: { ...original.fact.data, jointPassedCount: '92500' },
+              data: {
+                ...original.fact.data,
+                qualityPassedCount: '96000',
+                jointPassedCount: '94545',
+              },
             }),
           ],
         },
       })
-      expect(ingested.receipt.status).toBe('applied')
+      expect(ingested.receipt.status, JSON.stringify(ingested.receipt)).toBe('applied')
       expect(await reader.execute(updatedContext, f.bootstrap)).toEqual(value)
+      await expect(
+        reader.execute(updatedContext, {
+          ...f.bootstrap,
+          alternativeRevisionId: f.planning.alternatives.api.id,
+        }),
+      ).rejects.toMatchObject({ code: 'VALIDATION_REQUIRED' })
+      const clock = { now: () => at }
+      const originalWorkflow = await f.decisions.readWorkflowEvaluation(
+        updatedContext,
+        f.bootstrap,
+        clock,
+      )
+      const command = {
+        scope: f.bootstrap.scope,
+        caseId: f.bootstrap.caseId,
+        expectedCaseRevisionId: originalWorkflow.caseRevisionId,
+        logicalCommandId: randomUUID(),
+        tcaEvaluations: [],
+      }
+      const next = await f.unitOfWork.writeSnapshot((tx) =>
+        new AutomaticDecisionWorkflow(f.deps).execute(updatedContext, command, clock, tx),
+      )
+      const currentTca = next.document.result.inputManifest.tcaInputs[0]!
+      const originalTca = originalWorkflow.document.result.inputManifest.tcaInputs[0]!
+      // 두 시점의 합성 원천을 각 대안에 명시 고정합니다. 최신 품질을 다른 대안에 복사하지 않습니다.
+      const comparisonInput = {
+        ...command,
+        logicalCommandId: randomUUID(),
+        tcaEvaluations: [
+          {
+            alternativeRevisionId: f.planning.alternatives.baseline.id,
+            runId: originalTca.runId,
+            fingerprint: originalTca.fingerprint,
+          },
+          {
+            alternativeRevisionId: f.planning.alternatives.api.id,
+            runId: currentTca.runId,
+            fingerprint: currentTca.fingerprint,
+          },
+        ],
+      }
+      const preview = await f.decisions.previewWorkflow(updatedContext, comparisonInput, clock)
+      const comparison = await f.decisions.freezeWorkflow(
+        updatedContext,
+        { ...comparisonInput, previewFingerprint: preview.previewFingerprint },
+        clock,
+      )
+      const target = { ...f.bootstrap, evaluationRunId: comparison.id }
+      const count = async () =>
+        (await f.f.database.client.query<{ n: number }>('select count(*)::int n from audit_events'))
+          .rows[0]!.n
+      const before = await count()
+      const values = await reader.executeAll(updatedContext, target)
+      expect(values.map((item) => item.result.value)).toEqual(['0.93', '0.955'])
+      expect(values[0]!.fixedSources.tcaEvaluationId).not.toBe(
+        values[1]!.fixedSources.tcaEvaluationId,
+      )
+      const workspace = await new ReadDecisionWorkspace(f.deps).execute(
+        updatedContext,
+        target,
+        clock,
+      )
+      expect(workspace.table.map((point) => point.quality.value)).toEqual(['0.93', '0.955', null])
+      expect(workspace.table[1]!.quality.measurement?.counts?.jointPassed).toBe('94545')
+      const routes = createDecisionComparisonGraphRoutes({
+        ...f.deps,
+        requestNow: () => new Date(at),
+      })
+      const graphs = await callRoute(
+        routes.decisionComparisonGraphsRead,
+        f.f.request(
+          `/api/organizations/${ORG_ID}/enterprise/decision-cases/${target.caseId}/evaluations/workflow/${comparison.id}/comparison-graphs?dataMode=demo`,
+        ),
+        { organizationId: ORG_ID, caseId: target.caseId, evaluationRunId: comparison.id },
+      )
+      expect(graphs.status, JSON.stringify(graphs.body)).toBe(200)
+      expect(
+        (graphs.body as DecisionComparisonGraphsDto).table.map((point) => point.quality),
+      ).toEqual(workspace.table.map((point) => point.quality))
+      expect(await count()).toBe(before)
       await f.f.database.client.query(
         "update memberships set roles=ARRAY['viewer'] where organization_id=$1 and user_id=$2",
         [ORG_ID, USER_ID],
@@ -198,5 +291,5 @@ describe('계획 안건의 실제 고정 정량 품질', () => {
     } finally {
       await f.close()
     }
-  }, 20000)
+  }, 60000)
 })

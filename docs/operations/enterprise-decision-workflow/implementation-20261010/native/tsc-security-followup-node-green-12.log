@@ -1,0 +1,34 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/application/enterprise/supply-chain-fixed-result-integrity.test.ts (3 tests | 1 failed) 52ms
+   ❯ 고정된 등록 결과 원값의 현재 열람과 재현 (3)
+     × 현재 process 회수는 새 처리만 막고 당시 허용된 결과의 현재 read·report는 유지합니다 13ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/application/enterprise/supply-chain-fixed-result-integrity.test.ts > 고정된 등록 결과 원값의 현재 열람과 재현 > 현재 process 회수는 새 처리만 막고 당시 허용된 결과의 현재 read·report는 유지합니다
+AssertionError: promise rejected "PlatformError: INTEGRITY_VIOLATION { …(5) }" instead of resolving
+ ❯ test/unit/application/enterprise/supply-chain-fixed-result-integrity.test.ts:109:77
+    107|     const f = await fixture()
+    108|     await f.revoke('process')
+    109|     await expect(f.resolver.requireAccess(f.context, f.fixed, f.tx, 'r…
+       |                                                                             ^
+    110|     await expect(f.resolver.requireAccess(f.context, f.fixed, f.tx, 'p…
+    111|   })
+
+Caused by: PlatformError: INTEGRITY_VIOLATION
+ ❯ verifyFixedWorkloadResultPackets src/application/enterprise/verify-fixed-workload-result-packets.ts:37:74
+ ❯ ResolveSupplyChainAnalysisJob.requireAccess src/application/enterprise/use-cases/resolve-supply-chain-analysis-job.ts:109:5
+ ❯ test/unit/application/enterprise/supply-chain-fixed-result-integrity.test.ts:109:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { code: 'INTEGRITY_VIOLATION', publicMessage: null, fieldErrors: [], details: null, status: null }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 7 passed (8)
+      Tests  1 failed | 63 passed (64)
+   Start at  05:58:16
+   Duration  3.31s (transform 57%, import 28%, tests 13%, worker 2%)
+

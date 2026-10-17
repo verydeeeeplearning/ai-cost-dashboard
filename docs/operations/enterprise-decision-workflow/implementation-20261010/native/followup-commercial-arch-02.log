@@ -1,0 +1,12 @@
+
+> ai-cost-dashboard@0.1.0 lint:arch C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> depcruise src --config .dependency-cruiser.cjs
+
+
+  error no-circular: src/domain/enterprise/decision-followup-comparison.ts → 
+      src/domain/enterprise/decision-followup-redeployment.ts →
+      src/domain/enterprise/decision-followup-comparison.ts
+
+x 1 dependency violations (1 errors, 0 warnings). 2209 modules, 12239 dependencies cruised.
+
+ ELIFECYCLE  Command failed with exit code 1.

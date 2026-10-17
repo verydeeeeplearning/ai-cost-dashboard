@@ -51,6 +51,7 @@ function LaborTarget({ api, view, canEvaluate, onFixed, onDenied }: Props) {
   const [referenceIndex, setReferenceIndex] = useState('')
   const [selected, setSelected] = useState<string[]>([])
   const [reason, setReason] = useState('')
+  const [roleReferences, setRoleReferences] = useState<Record<string, string>>({})
   const [message, setMessage] = useState('')
   const [busy, setBusy] = useState(false)
   const [stale, setStale] = useState(false)
@@ -58,6 +59,7 @@ function LaborTarget({ api, view, canEvaluate, onFixed, onDenied }: Props) {
   const [uncertain, setUncertain] = useState(false)
   const request = useRef<AbortController | null>(null)
   const command = useRef<{ body: FixDecisionAnalysisModelInput; key: string } | null>(null)
+  const phaseCommandKey = useRef<string | null>(null)
   useEffect(() => () => request.current?.abort(), [])
   const fail = (error: unknown) => {
     setMessage(platformScreenError(error).message)
@@ -99,7 +101,7 @@ function LaborTarget({ api, view, canEvaluate, onFixed, onDenied }: Props) {
       setSelected((current) =>
         current.filter((id) =>
           value.alternatives.some(
-            (a) => a.alternativeRevisionId === id && a.roleId && !a.isBaseline,
+            (a) => a.alternativeRevisionId === id && (a.roleId || a.roles?.length) && !a.isBaseline,
           ),
         ),
       )
@@ -113,6 +115,47 @@ function LaborTarget({ api, view, canEvaluate, onFixed, onDenied }: Props) {
   }
   const reference =
     referenceIndex === '' ? null : (options?.references[Number(referenceIndex)] ?? null)
+  const prepareRoles = async () => {
+    if (request.current || stale || !canEvaluate) return
+    const controller = new AbortController()
+    request.current = controller
+    setBusy(true)
+    phaseCommandKey.current ??= crypto.randomUUID()
+    try {
+      const result = await client.prepareLaborRoles(
+        { ...view.context, evaluationFingerprint: view.basis.fingerprint },
+        phaseCommandKey.current,
+        controller.signal,
+      )
+      const next = await client.laborOptions(
+        view.context,
+        view.context.caseId,
+        view.context.evaluationRunId,
+        controller.signal,
+      )
+      controller.signal.throwIfAborted()
+      if (
+        next.context.organizationId !== view.context.organizationId ||
+        next.context.dataMode !== view.context.dataMode ||
+        next.context.caseId !== view.context.caseId ||
+        next.context.evaluationRunId !== view.context.evaluationRunId ||
+        next.context.caseRevisionId !== view.context.caseRevisionId
+      )
+        throw new Error('ROLE_PHASE_CONTEXT_CHANGED')
+      setOptions(next)
+      phaseCommandKey.current = null
+      setMessage(
+        result.unavailable
+          ? '지원하지 않는 역할 구성은 미확인으로 남았습니다.'
+          : '고정 운영 설정의 역할 대응 근거를 준비했습니다.',
+      )
+    } catch (error) {
+      if (!controller.signal.aborted) fail(error)
+    } finally {
+      if (!controller.signal.aborted) setBusy(false)
+      if (request.current === controller) request.current = null
+    }
+  }
   const save = async () => {
     if (
       request.current ||
@@ -129,18 +172,39 @@ function LaborTarget({ api, view, canEvaluate, onFixed, onDenied }: Props) {
     setBusy(true)
     setMessage('')
     if (!command.current) {
-      const laborSelections = selected.map((id) => ({
-        alternativeRevisionId: id,
-        roleId: options.alternatives.find((a) => a.alternativeRevisionId === id)!.roleId!,
-        reference: reference.reference,
-        population: reference.population,
-        timeBasis: 'worked' as const,
-        reason: reason.trim(),
-      }))
+      const laborSelections = selected.flatMap((id) => {
+        const alternative = options.alternatives.find((a) => a.alternativeRevisionId === id)!
+        const roles = alternative.roles?.length
+          ? alternative.roles
+          : [{ roleId: alternative.roleId!, phases: undefined }]
+        return roles.map((role) => {
+          const applied =
+            options.references[Number(roleReferences[`${id}:${role.roleId}`] ?? referenceIndex)] ??
+            reference
+          return {
+            alternativeRevisionId: id,
+            roleId: role.roleId,
+            ...(role.phases ? { phases: role.phases } : {}),
+            reference: applied.reference,
+            population: applied.population,
+            timeBasis: 'worked' as const,
+            reason: reason.trim(),
+          }
+        })
+      })
       command.current = {
         key: crypto.randomUUID(),
         body: {
           ...options.selection,
+          ...(options.alternatives.some(
+            (a) => selected.includes(a.alternativeRevisionId) && a.rolePhaseBinding,
+          )
+            ? {
+                rolePhaseBindings: options.alternatives
+                  .filter((a) => selected.includes(a.alternativeRevisionId) && a.rolePhaseBinding)
+                  .map((a) => a.rolePhaseBinding!),
+              }
+            : {}),
           laborSelections: [
             ...(options.selection.laborSelections ?? []).filter(
               (s) => !selected.includes(s.alternativeRevisionId),
@@ -206,13 +270,34 @@ function LaborTarget({ api, view, canEvaluate, onFixed, onDenied }: Props) {
         기업 부담금은 미확인으로 남습니다.
       </p>
       {!options && !saved && (
-        <ScreenAction onClick={() => void load()} unavailable={busy}>
+        <ScreenAction
+          onClick={() => void load()}
+          unavailable={busy}
+          unavailableReason={'요청을 처리하고 있습니다.'}
+        >
           임금 통계 검토
         </ScreenAction>
       )}
       {options?.reasonCodes.map((code) => (
         <p key={code}>{reasons[code] ?? '임금 근거를 확인해야 합니다.'}</p>
       ))}
+      {Boolean(options?.rolePhasePreparation?.length) && !saved && (
+        <ScreenAction
+          onClick={() => void prepareRoles()}
+          unavailable={locked}
+          unavailableReason={
+            busy
+              ? '요청을 처리하고 있습니다.'
+              : uncertain
+                ? '처리 결과를 확인하지 못했습니다. 같은 요청으로 다시 확인하세요.'
+                : saved
+                  ? '이미 고정한 기록입니다. 현재 기록을 다시 확인하세요.'
+                  : '분석에 필요한 입력과 허용 조건를 먼저 확인하세요.'
+          }
+        >
+          운영 역할 근거 준비
+        </ScreenAction>
+      )}
       {options?.selection && !saved && (
         <>
           <label className={styles.bars}>
@@ -263,7 +348,7 @@ function LaborTarget({ api, view, canEvaluate, onFixed, onDenied }: Props) {
                 <label key={a.alternativeRevisionId}>
                   <input
                     type="checkbox"
-                    disabled={!a.roleId}
+                    disabled={!a.roleId && !a.roles?.length}
                     checked={selected.includes(a.alternativeRevisionId)}
                     onChange={(e) =>
                       setSelected((previous) =>
@@ -273,10 +358,67 @@ function LaborTarget({ api, view, canEvaluate, onFixed, onDenied }: Props) {
                       )
                     }
                   />{' '}
-                  {a.name} · {a.roleId ? '단일 사람 업무 역할' : '역할별 분리가 필요합니다'}
+                  {a.name} ·{' '}
+                  {a.roles?.length
+                    ? '고정 운영 설정의 역할별 공수'
+                    : a.roleId
+                      ? '단일 사람 업무 역할'
+                      : '역할별 고정 근거가 미확인입니다'}
                 </label>
               ))}
           </fieldset>
+          {options.alternatives
+            .filter((a) => selected.includes(a.alternativeRevisionId) && a.roles?.length)
+            .map((a) => (
+              <div key={a.alternativeRevisionId} className={editor.stack}>
+                <p>
+                  {a.name}의 역할 대응은 고정 운영 설정의 역할 가정입니다. 시간·임금 금액을 다시
+                  입력하지 않습니다.
+                </p>
+                {a.roles!.map((role) => (
+                  <label key={role.roleId} className={styles.bars}>
+                    {role.roleId} ·{' '}
+                    {role.phases
+                      .map(
+                        (phase) =>
+                          ({
+                            review: '검수',
+                            accepted_adjustment: '수락 후 조정',
+                            fallback: '대체 수행',
+                            operations: '운영',
+                          })[phase],
+                      )
+                      .join(' · ')}
+                    <select
+                      className={controls.select}
+                      disabled={locked}
+                      value={roleReferences[`${a.alternativeRevisionId}:${role.roleId}`] ?? ''}
+                      onChange={(e) => {
+                        command.current = null
+                        setRoleReferences((v) => ({
+                          ...v,
+                          [`${a.alternativeRevisionId}:${role.roleId}`]: e.target.value,
+                        }))
+                      }}
+                    >
+                      <option value="">선택한 공통 임금 근거 적용</option>
+                      {options.references.map((ref, index) => (
+                        <option
+                          key={`${ref.reference.revisionId}:${ref.reference.itemId}`}
+                          value={String(index)}
+                        >
+                          {ref.publisher} · {ref.periodLabel} · {ref.population.occupation}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                ))}
+                <p>
+                  역할별 값은 참고 통계이며 실제 급여·기업 부담금이 아닙니다. 근거가 없는 구성은
+                  미확인으로 유지합니다.
+                </p>
+              </div>
+            ))}
           <label className={styles.bars}>
             통계 적용 이유
             <textarea
@@ -309,7 +451,11 @@ function LaborTarget({ api, view, canEvaluate, onFixed, onDenied }: Props) {
       )}
       {message && <p role="alert">{message}</p>}
       {stale && (
-        <ScreenAction onClick={() => void load()} unavailable={busy}>
+        <ScreenAction
+          onClick={() => void load()}
+          unavailable={busy}
+          unavailableReason={'요청을 처리하고 있습니다.'}
+        >
           현재 임금 근거 다시 조회
         </ScreenAction>
       )}

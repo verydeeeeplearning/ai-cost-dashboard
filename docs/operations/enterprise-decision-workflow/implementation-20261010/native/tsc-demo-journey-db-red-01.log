@@ -1,0 +1,42 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/token-supply-chain-demo-journey.test.ts (2 tests | 2 failed) 5ms
+   ❯ 세 업무의 등록 공급망 시연 저장 (2)
+     × 한 DB의 세 실제 안건이 등록→job→고정→선택→적용→후속 원천을 고정 ID로 이어갑니다 4ms
+     × 고정 예상과 적용 뒤 등록한 관측을 구분하며 실제 고객·현금 절감 확인으로 표시하지 않습니다 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/token-supply-chain-demo-journey.test.ts > 세 업무의 등록 공급망 시연 저장 > 한 DB의 세 실제 안건이 등록→job→고정→선택→적용→후속 원천을 고정 ID로 이어갑니다
+Error: I20 RED: 세 업무의 실제 등록·고정·선택·적용·관측 시연을 연결해야 합니다.
+ ❯ createTokenSupplyChainDemoJourney test/support/token-supply-chain-demo-journey.ts:27:9
+     25|   readonly close: () => Promise<void>
+     26| }> {
+     27|   throw new Error('I20 RED: 세 업무의 실제 등록·고정·선택·적용·관측 시연을 연결해야 합니다.')
+       |         ^
+     28| }
+     29|
+ ❯ test/integration/http/enterprise/token-supply-chain-demo-journey.test.ts:8:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |db| test/integration/http/enterprise/token-supply-chain-demo-journey.test.ts > 세 업무의 등록 공급망 시연 저장 > 고정 예상과 적용 뒤 등록한 관측을 구분하며 실제 고객·현금 절감 확인으로 표시하지 않습니다
+Error: I20 RED: 세 업무의 실제 등록·고정·선택·적용·관측 시연을 연결해야 합니다.
+ ❯ createTokenSupplyChainDemoJourney test/support/token-supply-chain-demo-journey.ts:27:9
+     25|   readonly close: () => Promise<void>
+     26| }> {
+     27|   throw new Error('I20 RED: 세 업무의 실제 등록·고정·선택·적용·관측 시연을 연결해야 합니다.')
+       |         ^
+     28| }
+     29|
+ ❯ test/integration/http/enterprise/token-supply-chain-demo-journey.test.ts:26:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  06:50:29
+   Duration  193ms (transform 50%, import 31%, tests 10%, worker 8%)
+

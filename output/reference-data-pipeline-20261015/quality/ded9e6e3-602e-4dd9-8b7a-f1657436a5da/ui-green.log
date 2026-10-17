@@ -1,0 +1,33 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ✓ |dom| test/unit/presentation/enterprise/tca-lineage-panel.test.tsx (10 tests) 2085ms
+   ✓ 금액→고정 비용 근거 drawer (10)
+     ✓ 권한 조회 중 창을 닫아도 현재 available 응답을 확인한 뒤 표시와 초점을 복구한다 486ms
+ ❯ |dom| test/unit/presentation/enterprise/server-tca-panel.test.tsx (4 tests | 1 failed) 477ms
+   ❯ 서버 TC 현재 접근 projection (4)
+     × 고정 근거를 별도로 표시해도 현재 경계의 CSV 차단·다운로드·서버 파일 표시를 유지한다 356ms
+     ✓ 새 경계의 고정 결과를 기다리는 동안 전체 CSV 동작과 차단 이유를 표시한다 44ms
+     ✓ 역할 회수 projection은 과거 금액·이름·근거를 즉시 제거한다 59ms
+     ✓ 부분 미확인 비용을 0으로 표시하지 않는다 16ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/server-tca-panel.test.tsx > 서버 TC 현재 접근 projection > 고정 근거를 별도로 표시해도 현재 경계의 CSV 차단·다운로드·서버 파일 표시를 유지한다
+TypeError: screen.getByLabel is not a function
+ ❯ test/unit/presentation/enterprise/server-tca-panel.test.tsx:103:19
+    101|       />,
+    102|     )
+    103|     expect(screen.getByLabel('서버 CSV 본문')).toHaveValue(view.fingerprin…
+       |                   ^
+    104|   })
+    105|   it('새 경계의 고정 결과를 기다리는 동안 전체 CSV 동작과 차단 이유를 표시한다', () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 13 passed (14)
+   Start at  04:40:22
+   Duration  29.27s (environment 67%, setup 14%, tests 9%, import 7%, transform 4%)
+

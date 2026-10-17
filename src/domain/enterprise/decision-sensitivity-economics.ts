@@ -1,3 +1,5 @@
+import type { DecisionAnalysisRolePhaseBinding } from './decision-labor-phase'
+import { calculateDecisionRoleLabor } from './decision-role-labor'
 import { InvalidInputError } from '@/domain/errors/domain-error'
 import { Decimal } from '@/domain/value-objects/decimal'
 import {
@@ -43,6 +45,8 @@ export interface DecisionDemandAlternative {
   readonly operating: OperatingSensitivityAlternative | null
   readonly fixedCash: InvestmentCashFlowInput | null
   readonly laborBasis?: DecisionAnalysisLaborBasis
+  readonly roleLaborBases?: readonly DecisionAnalysisLaborBasis[]
+  readonly rolePhaseBinding?: DecisionAnalysisRolePhaseBinding
   readonly capacity:
     | 'not_applicable'
     | 'unknown'
@@ -120,6 +124,37 @@ export function assertDecisionDemandModel(model: DecisionDemandModel): void {
     ids.add(segment.id)
     for (const alternative of segment.alternatives) {
       assertEnterpriseText(alternative.id, 'alternativeId', 200)
+      if (alternative.laborBasis && alternative.roleLaborBases) invalid('roleLaborBases')
+      if (alternative.roleLaborBases) {
+        if (!alternative.operating || !alternative.rolePhaseBinding) invalid('rolePhaseBinding')
+        for (const basis of alternative.roleLaborBases)
+          if (
+            basis.selection.alternativeRevisionId !== alternative.id ||
+            basis.reference.currency !== model.template.sourceCurrency ||
+            !basis.selection.phases?.length
+          )
+            invalid('roleLaborBases')
+        for (const basis of alternative.roleLaborBases) {
+          const expected = alternative
+            .rolePhaseBinding!.phases.filter((item) => item.roleId === basis.selection.roleId)
+            .map((item) => item.phase)
+          if (
+            expected.length !== basis.selection.phases!.length ||
+            expected.some((phase) => !basis.selection.phases!.includes(phase))
+          )
+            invalid('rolePhaseMapping')
+        }
+        calculateDecisionRoleLabor({
+          period: model.template.demand.period,
+          assisted: alternative.operating!.assumptions,
+          declaredRoles: alternative.rolePhaseBinding!.phases.map((p) => p.roleId),
+          roles: alternative.roleLaborBases.map((basis) => ({
+            basis,
+            phases: basis.selection.phases!,
+          })),
+          syntheticDependency: model.syntheticDependency,
+        })
+      }
       if (alternative.laborBasis) {
         const basis = alternative.laborBasis
         if (
@@ -233,7 +268,7 @@ export function evaluateDecisionDemandPoint(
               alternative.id,
             ).scenarios[0]!.alternatives[0]!.cost,
           )
-    if (reason === null && alternative.laborBasis) {
+    if (reason === null && (alternative.laborBasis || alternative.roleLaborBases)) {
       const evaluated = evaluateOperatingSensitivity(
         model,
         [
@@ -246,14 +281,26 @@ export function evaluateDecisionDemandPoint(
         [{ ...model.template, id: 'labor-point', demand, exchangeRate }],
         alternative.id,
       ).scenarios[0]!.alternatives[0]!
-      const labor = decisionAnalysisLaborCost(
-        alternative.laborBasis,
-        demand.period,
-        evaluated.operating.alternativeMinutes.toString(),
-        model.syntheticDependency,
-      )
+      const labor = alternative.roleLaborBases
+        ? calculateDecisionRoleLabor({
+            period: demand.period,
+            assisted: { ...alternative.operating!.assumptions, demand },
+            declaredRoles: alternative.rolePhaseBinding!.phases.map((p) => p.roleId),
+            roles: alternative.roleLaborBases.map((basis) => ({
+              basis,
+              phases: basis.selection.phases!,
+            })),
+            syntheticDependency: model.syntheticDependency,
+          }).total
+        : decisionAnalysisLaborCost(
+            alternative.laborBasis!,
+            demand.period,
+            evaluated.operating.alternativeMinutes.toString(),
+            model.syntheticDependency,
+          )
       cost = sumCosts([calculatedCost(evaluated.cost), labor])
-      if (cost.status !== 'calculated') reason = 'EMPLOYER_BURDEN_UNCONFIRMED'
+      if (cost.status !== 'calculated')
+        reason = cost.status === 'unknown' ? cost.reasonCode : 'LABOR_ROLE_PHASE_UNCONFIRMED'
     }
     return {
       id: alternative.id,

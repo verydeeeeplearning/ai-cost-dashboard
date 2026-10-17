@@ -133,7 +133,7 @@ test('실적 CSV를 미리보기·정상 행 확정·매핑한 뒤, 예산 기�
   const drawer = page.getByRole('dialog', { name: /실적 배치 상세/ })
   await expect(drawer.getByRole('table', { name: '배치 행' })).toContainText('금액 형식 오류')
   await expect(drawer.getByRole('button', { name: '전체 확정' })).toBeDisabled()
-  const directory = resolve('captures/phase2c-7-9')
+  const directory = resolve(process.env.PLATFORM_TEST_CAPTURE_ROOT ?? 'captures', 'phase2c-7-9')
   await mkdir(directory, { recursive: true })
   await captureAll(page, directory, 'billing-import-detail')
   await drawer.getByRole('button', { name: '정상 행만 확정' }).click()

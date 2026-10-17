@@ -1,0 +1,26 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/infrastructure/db/tca-decision-fact-validation-dedup.test.ts (4 tests | 1 failed) 30ms
+   × 단일 validate 안의 같은 fact와 mapping 조회만 공유하며 다음 호출은 다시 읽는다 24ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/infrastructure/db/tca-decision-fact-validation-dedup.test.ts > 단일 validate 안의 같은 fact와 mapping 조회만 공유하며 다음 호출은 다시 읽는다
+AssertionError: expected "getFact" to be called 3 times, but got 6 times
+ ❯ test/unit/infrastructure/db/tca-decision-fact-validation-dedup.test.ts:41:21
+     39|   const f=await setup()
+     40|   await f.reader.validate(f.boundary,f.lines)
+     41|   expect(f.getFact).toHaveBeenCalledTimes(3)
+       |                     ^
+     42|   expect(f.getMapping).toHaveBeenCalledTimes(1)
+     43|   await f.reader.validate(f.boundary,f.lines)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  06:54:38
+   Duration  1.09s (transform 60%, import 36%, tests 3%)
+

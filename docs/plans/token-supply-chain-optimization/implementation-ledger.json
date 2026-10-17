@@ -1,0 +1,2379 @@
+{
+  "schemaVersion": "tso-implementation-plan/1",
+  "asOf": "2026-10-13",
+  "status": "implementation_in_progress",
+  "designScopeRef": "../../design/token-supply-chain-optimization/scope-decisions.json",
+  "currentWorktree": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration",
+  "currentBranch": "codex/windows-enterprise-integration",
+  "sourceMaps": [
+    "01-backend-change-map.md",
+    "02-ui-change-map.md",
+    "03-data-calculation-validation-map.md"
+  ],
+  "tasks": [
+    {
+      "id": "TSC-I01",
+      "phase": "DP1",
+      "title": "실제 기준선·호환·저장 결정",
+      "ownerLane": "integration",
+      "dependsOn": [],
+      "featureIds": ["TSO-F01", "TSO-F02", "TSO-F07"],
+      "primaryAcceptanceIds": ["TSC-A072"],
+      "apiRefs": [],
+      "knownExistingFiles": [
+        "src/infrastructure/db/schema/enterprise-measurements.ts",
+        "src/infrastructure/db/schema/enterprise-decisions.ts",
+        "src/infrastructure/db/schema/enterprise-decision-workflow.ts"
+      ],
+      "deliverable": "필드/버전/물리제약과 기존 고정 입력의 호환 결정을 먼저 기록합니다.",
+      "status": "implemented_local",
+      "executionEvidence": [
+        {
+          "kind": "implementation_decision",
+          "ref": "06-implementation-decisions.md",
+          "runtimeVerified": false
+        },
+        {
+          "kind": "source_baseline_and_storage_measurement",
+          "ref": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-20261013-baseline.json",
+          "runtimeVerified": false
+        }
+      ]
+    },
+    {
+      "id": "TSC-I02",
+      "phase": "DP1",
+      "title": "선택 공개 근거의 typed 소비",
+      "ownerLane": "data",
+      "dependsOn": ["TSC-I01"],
+      "featureIds": ["TSO-F01"],
+      "primaryAcceptanceIds": ["TSC-A001", "TSC-A002", "TSC-A003", "TSC-A004", "TSC-A075"],
+      "apiRefs": [],
+      "knownExistingFiles": ["src/application/reference-data/model-performance-snapshot.ts"],
+      "deliverable": "AA/ECI·관련 공급 가격/조건을 parser→typed→reader까지 소비하고 출처/권리/누락을 보존합니다.",
+      "status": "implemented_local",
+      "executionEvidence": [
+        {
+          "kind": "red_green_local_regression",
+          "refs": [
+            "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-i02-red-01-result.json",
+            "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-i02-green-01-result.json",
+            "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-i02-refactor-01-result.json"
+          ],
+          "productAcceptanceVerified": false
+        },
+        {
+          "kind": "actual_next_synthetic_browser_after_metr_v3",
+          "ref": "../../../output/playwright/1dbae90e-678e-4d2b-abab-38ad149068f2/token-supply-chain-ui/browser-results.json",
+          "serverResultRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-next-browser-02-result.json",
+          "serverProofRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/token-supply-chain-next-a79d30e1-031a-4508-9cc4-a9ebc5b64268/server-proof.json",
+          "serverFinalRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/token-supply-chain-next-a79d30e1-031a-4508-9cc4-a9ebc5b64268/server-final.json",
+          "testFile": "test/e2e/token-supply-chain-ui/flows.spec.ts",
+          "utcStart": "2026-10-13T06:37:39.375Z",
+          "serverUtcEnd": "2026-10-13T06:42:28Z",
+          "runExitCode": 0,
+          "guardStopped": false,
+          "testsPassed": 4,
+          "testsFailed": 0,
+          "testsSkipped": 0,
+          "runtimeVerified": true,
+          "productAcceptanceVerified": false,
+          "verifiedScope": "실제 Main/PUBLIC 모델 화면의 METR 원값·TH1.0/1.1·50/80 기준·전문가 분·CI·scaffold·읽기 전용·390px 패널입니다. 기업 성공률/API latency/고객 원가로 해석하지 않습니다.",
+          "remainingLimit": "후속 Main CSS·TC identity 변경 전 실행입니다. 전체380개/64개 인수·실제 Clerk·OS 인쇄/PDF·고객 연결 완료가 아닙니다.",
+          "screenshotRefs": [
+            "../../../output/playwright/1dbae90e-678e-4d2b-abab-38ad149068f2/token-supply-chain-ui/main-metr-reference.png",
+            "../../../output/playwright/1dbae90e-678e-4d2b-abab-38ad149068f2/token-supply-chain-ui/enterprise-metr-reference.png"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "TSC-I03",
+      "phase": "DP1",
+      "title": "기존 요구 명령의 능력·정책 확장",
+      "ownerLane": "backend",
+      "dependsOn": ["TSC-I01"],
+      "featureIds": ["TSO-F02"],
+      "primaryAcceptanceIds": [
+        "TSC-A005",
+        "TSC-A008",
+        "TSC-A049",
+        "TSC-A050",
+        "TSC-A051",
+        "TSC-A052"
+      ],
+      "apiRefs": ["existing:requirement-command"],
+      "knownExistingFiles": [
+        "src/domain/enterprise/workload-requirement.ts",
+        "src/application/enterprise/use-cases/service-outcomes.ts",
+        "src/infrastructure/http/routes/enterprise-service-outcomes-api.ts"
+      ],
+      "deliverable": "기존 requirement identity/권한/저장/감사를 재사용하고 능력·정책을 별도 판정합니다.",
+      "status": "implemented_local",
+      "executionEvidence": [
+        {
+          "kind": "red_green_local_regression",
+          "refs": [
+            "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-i03-red-01-result.json",
+            "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-i03-green-01-result.json",
+            "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-i03-regression-01-result.json"
+          ],
+          "productAcceptanceVerified": false
+        }
+      ]
+    },
+    {
+      "id": "TSC-I04",
+      "phase": "DP1",
+      "title": "등록 결과 참조의 동등성 binding",
+      "ownerLane": "backend",
+      "dependsOn": ["TSC-I01", "TSC-I03"],
+      "featureIds": ["TSO-F02"],
+      "primaryAcceptanceIds": ["TSC-A007", "TSC-A018", "TSC-A020"],
+      "apiRefs": ["existing:registered-results-binding"],
+      "knownExistingFiles": [
+        "src/domain/enterprise/measurement-dataset.ts",
+        "src/application/enterprise/ports/measurement-repository.ts"
+      ],
+      "deliverable": "같은 정의·구성·집단·기간·표본의 결과만 연결하고 새 ValidationPlan을 만들지 않습니다.",
+      "status": "implemented_local",
+      "executionEvidence": [
+        {
+          "kind": "mixed_run_selected_passed_files",
+          "ref": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-foundation-mixed-green-07-result.json",
+          "startRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-foundation-mixed-green-07-start.json",
+          "logRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-foundation-mixed-green-07.log",
+          "utcEnd": "2026-10-12T19:51:44Z",
+          "runExitCode": 1,
+          "guardStopped": false,
+          "selectedTestFiles": [
+            "test/unit/application/enterprise/registered-workload-result.test.ts",
+            "test/unit/application/enterprise/workload-result-binding-access.test.ts",
+            "test/unit/infrastructure/enterprise/workload-result-binding-schema.test.ts"
+          ],
+          "verifiedScope": "등록 QA/SLO 결과·구성/표본/누락·원천 접근의 통과 하위 파일입니다. 해당 실행 전체는 job schema 2건 실패였습니다.",
+          "runtimeVerified": true,
+          "wholeRunPassed": false,
+          "productAcceptanceVerified": false,
+          "remainingLimit": "producer 구현과 A020 freeze/검토 consumer 확인은 별개입니다. I11/I14 연동과 모든 정정/표본 조합의 인수 완료는 선언하지 않습니다."
+        },
+        {
+          "kind": "local_test_run",
+          "ref": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-pins-projections-node-green-05-result.json",
+          "startRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-pins-projections-node-green-05-start.json",
+          "logRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-pins-projections-node-green-05.log",
+          "utcEnd": "2026-10-12T22:13:21Z",
+          "runExitCode": 0,
+          "guardStopped": false,
+          "selectedTestFiles": [
+            "test/unit/application/enterprise/supply-chain-fixed-result-integrity.test.ts"
+          ],
+          "verifiedScope": "고정 결과를 등록 원자료와 다시 대사하고 현재 접근을 확인했습니다.",
+          "runtimeVerified": true,
+          "wholeRunPassed": true,
+          "productAcceptanceVerified": false,
+          "remainingLimit": "기준 전체와 최신 소스 전체 품질 완료를 뜻하지 않습니다. 같은 실행의 시험 수를 작업별 독립 시험으로 합산하지 않습니다."
+        }
+      ],
+      "progressRef": "07-implementation-progress.md",
+      "productAcceptanceVerified": false
+    },
+    {
+      "id": "TSC-I05",
+      "phase": "DP1",
+      "title": "집계·선택 상세 fact의 최소 계약",
+      "ownerLane": "data",
+      "dependsOn": ["TSC-I01"],
+      "featureIds": ["TSO-F07"],
+      "primaryAcceptanceIds": ["TSC-A026"],
+      "apiRefs": ["existing:fact-feed"],
+      "knownExistingFiles": [
+        "src/domain/enterprise/decision-fact.ts",
+        "src/application/enterprise/ports/decision-fact-feed.ts"
+      ],
+      "deliverable": "집계-only와 선택 root 상세를 모두 허용하며 비용/직접 joint와 원인분해의 coverage를 분리합니다.",
+      "status": "implemented_local",
+      "executionEvidence": [
+        {
+          "kind": "local_test_run",
+          "ref": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-i05-refactor-01-result.json",
+          "startRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-i05-refactor-01-start.json",
+          "logRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-i05-refactor-01.log",
+          "utcEnd": "2026-10-12T18:19:59Z",
+          "runExitCode": 0,
+          "guardStopped": false,
+          "selectedTestFiles": [
+            "test/unit/domain/enterprise/decision-fact-observation.test.ts",
+            "test/unit/application/enterprise/decision-fact-observation.test.ts",
+            "test/unit/domain/enterprise/decision-fact-lineage.test.ts"
+          ],
+          "verifiedScope": "집계-only/선택 상세·scope·중복 시도·원값·부분집합·coverage 및 v1 원문 보호입니다.",
+          "runtimeVerified": true,
+          "wholeRunPassed": true,
+          "productAcceptanceVerified": false,
+          "remainingLimit": "기준 전체와 최신 소스 전체 품질 완료를 뜻하지 않습니다. 같은 실행의 시험 수를 작업별 독립 시험으로 합산하지 않습니다."
+        }
+      ],
+      "progressRef": "07-implementation-progress.md",
+      "productAcceptanceVerified": false
+    },
+    {
+      "id": "TSC-I06",
+      "phase": "DP1",
+      "title": "전체 시도·구성 비용·대사 연결",
+      "ownerLane": "calculation",
+      "dependsOn": ["TSC-I02", "TSC-I05"],
+      "featureIds": ["TSO-F07"],
+      "primaryAcceptanceIds": [
+        "TSC-A025",
+        "TSC-A027",
+        "TSC-A028",
+        "TSC-A029",
+        "TSC-A030",
+        "TSC-A031",
+        "TSC-A074"
+      ],
+      "apiRefs": [],
+      "knownExistingFiles": ["src/domain/enterprise/decision-cost-reconciliation.ts"],
+      "deliverable": "cache/reasoning 부분집합·credit·등록 RAG 부가비용·공유 root와 직접 공동 분모를 기존 엔진에 연결합니다.",
+      "status": "implemented_local",
+      "executionEvidence": [
+        {
+          "kind": "local_test_run",
+          "ref": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-foundation-green-04-result.json",
+          "startRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-foundation-green-04-start.json",
+          "logRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-foundation-green-04.log",
+          "utcEnd": "2026-10-12T19:28:34Z",
+          "runExitCode": 0,
+          "guardStopped": false,
+          "selectedTestFiles": ["test/unit/domain/enterprise/token-supply-chain-cost.test.ts"],
+          "verifiedScope": "청구/추정/credit·cache read/write·reasoning 포함 관계와 직접 joint 분모 계산입니다. 제공 원가는 전체 TCA로 승격하지 않습니다.",
+          "runtimeVerified": true,
+          "wholeRunPassed": true,
+          "productAcceptanceVerified": false,
+          "remainingLimit": "기준 전체와 최신 소스 전체 품질 완료를 뜻하지 않습니다. 같은 실행의 시험 수를 작업별 독립 시험으로 합산하지 않습니다."
+        },
+        {
+          "kind": "local_test_run",
+          "ref": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-integrated-node-green-09-result.json",
+          "startRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-integrated-node-green-09-start.json",
+          "logRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-integrated-node-green-09.log",
+          "utcEnd": "2026-10-12T20:28:35Z",
+          "runExitCode": 0,
+          "guardStopped": false,
+          "selectedTestFiles": [
+            "test/unit/domain/enterprise/token-supply-chain-cost.test.ts",
+            "test/unit/application/enterprise/supply-chain-comparison.test.ts"
+          ],
+          "verifiedScope": "원가 결과를 공통 비교 fragment에 연결했습니다.",
+          "runtimeVerified": true,
+          "wholeRunPassed": true,
+          "productAcceptanceVerified": false,
+          "remainingLimit": "E03 등록 RAG 전체 숫자 oracle와 모든 조직 합계/대사 조건은 추가 확인 대상입니다."
+        }
+      ],
+      "progressRef": "07-implementation-progress.md",
+      "productAcceptanceVerified": false
+    },
+    {
+      "id": "TSC-I07",
+      "phase": "DP1",
+      "title": "공통 비교 fragment·근거 계약",
+      "ownerLane": "integration",
+      "dependsOn": ["TSC-I02", "TSC-I03", "TSC-I04", "TSC-I06"],
+      "featureIds": ["TSO-F01", "TSO-F02", "TSO-F07"],
+      "primaryAcceptanceIds": ["TSC-A070"],
+      "apiRefs": ["existing:decision-views"],
+      "knownExistingFiles": [],
+      "deliverable": "같은 서버 원값·비교조건·미확인/제외와 허용 행동을 D02/근거의 명시적 버전으로 투영합니다.",
+      "status": "implemented_local",
+      "executionEvidence": [
+        {
+          "kind": "local_test_run",
+          "ref": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-integrated-node-green-09-result.json",
+          "startRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-integrated-node-green-09-start.json",
+          "logRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-integrated-node-green-09.log",
+          "utcEnd": "2026-10-12T20:28:35Z",
+          "runExitCode": 0,
+          "guardStopped": false,
+          "selectedTestFiles": ["test/unit/application/enterprise/supply-chain-comparison.test.ts"],
+          "verifiedScope": "비용 범위·단위·직접 joint·필수 조건·unknown을 같은 typed fragment로 투영합니다.",
+          "runtimeVerified": true,
+          "wholeRunPassed": true,
+          "productAcceptanceVerified": false,
+          "remainingLimit": "기준 전체와 최신 소스 전체 품질 완료를 뜻하지 않습니다. 같은 실행의 시험 수를 작업별 독립 시험으로 합산하지 않습니다."
+        },
+        {
+          "kind": "local_test_run",
+          "ref": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-policy-projection-node-green-04-result.json",
+          "startRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-policy-projection-node-green-04-start.json",
+          "logRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-policy-projection-node-green-04.log",
+          "utcEnd": "2026-10-12T21:36:06Z",
+          "runExitCode": 0,
+          "guardStopped": false,
+          "selectedTestFiles": [
+            "test/unit/application/enterprise/supply-chain-comparison.test.ts",
+            "test/unit/application/enterprise/supply-chain-selection.test.ts"
+          ],
+          "verifiedScope": "동시 선언안·필수 위반/정책 미확인과 선택 제한을 보존합니다.",
+          "runtimeVerified": true,
+          "wholeRunPassed": true,
+          "productAcceptanceVerified": false,
+          "remainingLimit": "기준 전체와 최신 소스 전체 품질 완료를 뜻하지 않습니다. 같은 실행의 시험 수를 작업별 독립 시험으로 합산하지 않습니다."
+        }
+      ],
+      "progressRef": "07-implementation-progress.md",
+      "productAcceptanceVerified": false
+    },
+    {
+      "id": "TSC-I08",
+      "phase": "DP2",
+      "title": "N01 무쓰기 선택 preview",
+      "ownerLane": "backend",
+      "dependsOn": ["TSC-I07"],
+      "featureIds": ["TSO-F03"],
+      "primaryAcceptanceIds": ["TSC-A068"],
+      "apiRefs": ["API-N01"],
+      "knownExistingFiles": ["src/infrastructure/http/routes/enterprise-composition.ts"],
+      "deliverable": "model_endpoint/gpu_recipe의 현재 조직/조건/권리를 read snapshot에서 검증합니다.",
+      "status": "implemented_local",
+      "executionEvidence": [
+        {
+          "kind": "local_test_run",
+          "ref": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-integrated-node-green-09-result.json",
+          "startRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-integrated-node-green-09-start.json",
+          "logRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-integrated-node-green-09.log",
+          "utcEnd": "2026-10-12T20:28:35Z",
+          "runExitCode": 0,
+          "guardStopped": false,
+          "selectedTestFiles": [
+            "test/unit/application/enterprise/evidence-transfers.test.ts",
+            "test/unit/infrastructure/enterprise/registered-public-selection-reader.test.ts",
+            "test/unit/infrastructure/http/enterprise-evidence-transfers-api.test.ts"
+          ],
+          "verifiedScope": "N01 등록 ref 해석·RO snapshot/현재 권리·strict 입력·무쓰기를 확인했습니다.",
+          "runtimeVerified": true,
+          "wholeRunPassed": true,
+          "productAcceptanceVerified": false,
+          "remainingLimit": "실제 Next의 모든 preview branch와 최신 API 수정의 전체 회귀는 별도입니다."
+        }
+      ],
+      "progressRef": "07-implementation-progress.md",
+      "productAcceptanceVerified": false
+    },
+    {
+      "id": "TSC-I09",
+      "phase": "DP2",
+      "title": "N02 대안 초안·멱등·CAS",
+      "ownerLane": "backend",
+      "dependsOn": ["TSC-I08"],
+      "featureIds": ["TSO-F03"],
+      "primaryAcceptanceIds": ["TSC-A010", "TSC-A067"],
+      "apiRefs": ["API-N02"],
+      "knownExistingFiles": ["src/infrastructure/http/routes/enterprise-decisions-api.ts"],
+      "deliverable": "같은 preview를 재검사하고 새 대안·case head·감사를 한 transaction에 저장합니다.",
+      "status": "implemented_local",
+      "executionEvidence": [
+        {
+          "kind": "local_test_run",
+          "ref": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-integrated-node-green-09-result.json",
+          "startRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-integrated-node-green-09-start.json",
+          "logRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-integrated-node-green-09.log",
+          "utcEnd": "2026-10-12T20:28:35Z",
+          "runExitCode": 0,
+          "guardStopped": false,
+          "selectedTestFiles": [
+            "test/unit/application/enterprise/evidence-transfers.test.ts",
+            "test/unit/infrastructure/enterprise/public-evidence-transfer-persistence.test.ts",
+            "test/unit/infrastructure/http/enterprise-evidence-transfers-api.test.ts"
+          ],
+          "verifiedScope": "N02 same-key receipt·다른 body 충돌·CAS·원천 provenance와 기존 사적 근거 권리 재검사를 확인했습니다.",
+          "runtimeVerified": true,
+          "wholeRunPassed": true,
+          "productAcceptanceVerified": false,
+          "remainingLimit": "국소 저장 포트 시험을 실제 PostgreSQL N02 동시 경쟁/전체 감사 원자성으로 확대하지 않습니다."
+        }
+      ],
+      "progressRef": "07-implementation-progress.md",
+      "productAcceptanceVerified": false
+    },
+    {
+      "id": "TSC-I10",
+      "phase": "DP2",
+      "title": "N06 초안 fixed-input·job·receipt",
+      "ownerLane": "backend",
+      "dependsOn": ["TSC-I07", "TSC-I09"],
+      "featureIds": ["TSO-F03", "TSO-F07"],
+      "primaryAcceptanceIds": ["TSC-A073"],
+      "apiRefs": ["API-N06"],
+      "knownExistingFiles": [
+        "src/domain/enterprise/analysis-job.ts",
+        "src/application/enterprise/dtos/decision-analysis-jobs.ts",
+        "src/infrastructure/http/routes/enterprise-decision-analysis-jobs-api.ts"
+      ],
+      "deliverable": "새 canonical draft 입력 분기를 기존 job/lease/consumer/receipt에 등록하고 late-cancel/old-result를 차단합니다.",
+      "status": "implemented_local",
+      "executionEvidence": [
+        {
+          "kind": "local_test_run",
+          "ref": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-pins-projections-node-green-05-result.json",
+          "startRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-pins-projections-node-green-05-start.json",
+          "logRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-pins-projections-node-green-05.log",
+          "utcEnd": "2026-10-12T22:13:21Z",
+          "runExitCode": 0,
+          "guardStopped": false,
+          "selectedTestFiles": [
+            "test/unit/application/enterprise/resolve-supply-chain-analysis-job.test.ts",
+            "test/unit/application/enterprise/supply-chain-analysis-job.test.ts"
+          ],
+          "verifiedScope": "초안의 registered server pins·자동/명시 scenario·lease/hash/현재 접근 계약입니다.",
+          "runtimeVerified": true,
+          "wholeRunPassed": true,
+          "productAcceptanceVerified": false,
+          "remainingLimit": "기준 전체와 최신 소스 전체 품질 완료를 뜻하지 않습니다. 같은 실행의 시험 수를 작업별 독립 시험으로 합산하지 않습니다."
+        },
+        {
+          "kind": "local_test_run",
+          "ref": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-final-sql-persistence-followup-green-09-result.json",
+          "startRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-final-sql-persistence-followup-green-09-start.json",
+          "logRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-final-sql-persistence-followup-green-09.log",
+          "utcEnd": "2026-10-13T03:42:37Z",
+          "runExitCode": 0,
+          "guardStopped": false,
+          "selectedTestFiles": [
+            "test/integration/http/enterprise/supply-chain-persistence.test.ts"
+          ],
+          "verifiedScope": "현재 분석 접수→결과2와 SQL 저장/재조회·멱등/CAS 연동을 확인했습니다.",
+          "runtimeVerified": true,
+          "wholeRunPassed": true,
+          "productAcceptanceVerified": false,
+          "remainingLimit": "기준 전체와 최신 소스 전체 품질 완료를 뜻하지 않습니다. 같은 실행의 시험 수를 작업별 독립 시험으로 합산하지 않습니다."
+        }
+      ],
+      "progressRef": "07-implementation-progress.md",
+      "productAcceptanceVerified": false
+    },
+    {
+      "id": "TSC-I11",
+      "phase": "DP2",
+      "title": "N07 동일 receipt 평가 고정",
+      "ownerLane": "backend",
+      "dependsOn": ["TSC-I10"],
+      "featureIds": ["TSO-F03", "TSO-F02", "TSO-F07"],
+      "primaryAcceptanceIds": ["TSC-A012"],
+      "apiRefs": ["API-N07"],
+      "knownExistingFiles": [
+        "src/infrastructure/http/routes/enterprise-decision-model-costs-api.ts"
+      ],
+      "deliverable": "기대 case/input/result/projection/source와 현재 권리를 재검사해 검토 가능한 새 평가로 고정합니다.",
+      "status": "implemented_local",
+      "executionEvidence": [
+        {
+          "kind": "local_test_run",
+          "ref": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-integrated-node-green-09-result.json",
+          "startRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-integrated-node-green-09-start.json",
+          "logRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-integrated-node-green-09.log",
+          "utcEnd": "2026-10-12T20:28:35Z",
+          "runExitCode": 0,
+          "guardStopped": false,
+          "selectedTestFiles": [
+            "test/unit/application/enterprise/freeze-supply-chain-evaluation.test.ts",
+            "test/unit/infrastructure/persistence/token-supply-chain-job-schema.test.ts"
+          ],
+          "verifiedScope": "같은 result/receipt/hash의 명시 N07·unknown 검토 고정과 구형 codec을 확인했습니다.",
+          "runtimeVerified": true,
+          "wholeRunPassed": true,
+          "productAcceptanceVerified": false,
+          "remainingLimit": "기준 전체와 최신 소스 전체 품질 완료를 뜻하지 않습니다. 같은 실행의 시험 수를 작업별 독립 시험으로 합산하지 않습니다."
+        },
+        {
+          "kind": "local_test_run",
+          "ref": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-final-sql-persistence-followup-green-09-result.json",
+          "startRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-final-sql-persistence-followup-green-09-start.json",
+          "logRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-final-sql-persistence-followup-green-09.log",
+          "utcEnd": "2026-10-13T03:42:37Z",
+          "runExitCode": 0,
+          "guardStopped": false,
+          "selectedTestFiles": [
+            "test/integration/http/enterprise/supply-chain-persistence.test.ts"
+          ],
+          "verifiedScope": "실제 SQL의 결과2→고정→현재권리 재조회와 old 결과 보존입니다.",
+          "runtimeVerified": true,
+          "wholeRunPassed": true,
+          "productAcceptanceVerified": false,
+          "remainingLimit": "기준 전체와 최신 소스 전체 품질 완료를 뜻하지 않습니다. 같은 실행의 시험 수를 작업별 독립 시험으로 합산하지 않습니다."
+        },
+        {
+          "kind": "selected_postgres_concurrency_test",
+          "ref": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-i21-postgres-green-03-result.json",
+          "startRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-i21-postgres-green-03-start.json",
+          "logRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-i21-postgres-green-03.log",
+          "utcEnd": "2026-10-12T23:54:04Z",
+          "runExitCode": 0,
+          "guardStopped": false,
+          "selectedTestFiles": [
+            "test/integration/db/enterprise/supply-chain-backup-restore.test.ts"
+          ],
+          "verifiedScope": "실제 PG 두 연결의 N06/N07 same-key·case CAS 선택 시험입니다.",
+          "runtimeVerified": true,
+          "wholeRunPassed": true,
+          "productAcceptanceVerified": false,
+          "remainingLimit": "해당 실행은 1 PASS/1 skipped입니다. 모든 명령 경쟁과 복원 전체 PASS가 아닙니다."
+        },
+        {
+          "kind": "actual_stored_archive_current_rights_and_provider_regression",
+          "ref": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-stored-read-and-provider-final-green-04-result.json",
+          "logRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-stored-read-and-provider-final-green-04.log",
+          "utcEnd": "2026-10-13T06:07:14Z",
+          "runExitCode": 0,
+          "guardStopped": false,
+          "testsPassed": 5,
+          "selectedTestFiles": [
+            "test/integration/http/enterprise/supply-chain-stored-artifact-read.test.ts",
+            "test/integration/http/enterprise/provider-to-authorization.test.ts"
+          ],
+          "runtimeVerified": true,
+          "productAcceptanceVerified": false,
+          "verifiedScope": "저장된 지원 archive의 direct GET/decisions·현재 권리 거부422·위조 거부·신규 처리 current pin과 기존 승인/예산 회귀입니다.",
+          "remainingLimit": "선택한2파일5시험이며 전체 artifact·권리·승인/예산·복원 조합 인수가 아닙니다."
+        }
+      ],
+      "progressRef": "07-implementation-progress.md",
+      "productAcceptanceVerified": false
+    },
+    {
+      "id": "TSC-I12",
+      "phase": "DP2",
+      "title": "PUBLIC 선택·회사 전달 UI",
+      "ownerLane": "ui",
+      "dependsOn": ["TSC-I08", "TSC-I09"],
+      "featureIds": ["TSO-F03"],
+      "primaryAcceptanceIds": ["TSC-A009", "TSC-A011"],
+      "apiRefs": ["API-N01", "API-N02"],
+      "knownExistingFiles": ["src/app/enterprise/public-analysis-client.tsx"],
+      "deliverable": "Main 기존 mutation callback과 구분한 선택 callback·별도 회사 caller로 조건 preview/저장을 연결합니다.",
+      "status": "implemented_local",
+      "executionEvidence": [
+        {
+          "kind": "local_test_run",
+          "ref": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-components-dom-green-05-result.json",
+          "startRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-components-dom-green-05-start.json",
+          "logRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-components-dom-green-05.log",
+          "utcEnd": "2026-10-12T20:24:30Z",
+          "runExitCode": 0,
+          "guardStopped": false,
+          "selectedTestFiles": [
+            "test/unit/presentation/enterprise/public-evidence-transfer.test.tsx",
+            "test/unit/presentation/components/model-performance-screen.test.tsx",
+            "test/unit/presentation/components/hardware-comparison-screen.test.tsx",
+            "test/unit/presentation/enterprise/public-analysis-client.test.tsx"
+          ],
+          "verifiedScope": "Main 기존 mutation을 보존한 선택적 읽기 callback·PUBLIC 전달·preview/save·late/abort/409 편집 보호입니다.",
+          "runtimeVerified": true,
+          "wholeRunPassed": true,
+          "productAcceptanceVerified": false,
+          "remainingLimit": "기준 전체와 최신 소스 전체 품질 완료를 뜻하지 않습니다. 같은 실행의 시험 수를 작업별 독립 시험으로 합산하지 않습니다."
+        },
+        {
+          "kind": "local_test_run",
+          "ref": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-metr-slot-v3-final-green-01-result.json",
+          "startRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-metr-slot-v3-final-green-01-start.json",
+          "logRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-metr-slot-v3-final-green-01.log",
+          "utcEnd": "2026-10-13T03:08:51Z",
+          "runExitCode": 0,
+          "guardStopped": false,
+          "selectedTestFiles": [
+            "test/unit/presentation/components/model-performance-metr-reference-slot.test.tsx",
+            "test/unit/presentation/components/model-performance-screen.test.tsx"
+          ],
+          "verifiedScope": "공개 METR/v3 참고의 source 세대·late/unmount·다른 출처·합성 의존과 기존 Main 의미를 확인했습니다.",
+          "runtimeVerified": true,
+          "wholeRunPassed": true,
+          "productAcceptanceVerified": false,
+          "remainingLimit": "최신 METR 실제 브라우저 추가 assertion는 작성된 상태이며 성공 실행 증거와 구분합니다."
+        },
+        {
+          "kind": "actual_next_synthetic_browser",
+          "ref": "../../../output/playwright/55b36452-03de-4409-810c-a51a8bc0ee8f/token-supply-chain-ui/browser-results.json",
+          "serverResultRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-next-browser-01-result.json",
+          "testFile": "test/e2e/token-supply-chain-ui/flows.spec.ts",
+          "testsPassed": 4,
+          "runtimeVerified": true,
+          "productAcceptanceVerified": false,
+          "verifiedScope": "당시 실제 Next의 세 업무 N06/N07→D03·D04 기존 적용 pin, D01/Main/PUBLIC 무쓰기·320/390/1440·키보드/theme/Print CSS·Chrome 실제200%입니다.",
+          "remainingLimit": "최신 METR/v3/A060 변경 이후 브라우저·실제 Clerk 전체 여정·OS 인쇄/PDF는 이 실행의 증거가 아닙니다."
+        },
+        {
+          "kind": "actual_next_synthetic_browser_after_metr_v3",
+          "ref": "../../../output/playwright/1dbae90e-678e-4d2b-abab-38ad149068f2/token-supply-chain-ui/browser-results.json",
+          "serverResultRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-next-browser-02-result.json",
+          "serverProofRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/token-supply-chain-next-a79d30e1-031a-4508-9cc4-a9ebc5b64268/server-proof.json",
+          "serverFinalRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/token-supply-chain-next-a79d30e1-031a-4508-9cc4-a9ebc5b64268/server-final.json",
+          "testFile": "test/e2e/token-supply-chain-ui/flows.spec.ts",
+          "utcStart": "2026-10-13T06:37:39.375Z",
+          "serverUtcEnd": "2026-10-13T06:42:28Z",
+          "runExitCode": 0,
+          "guardStopped": false,
+          "testsPassed": 4,
+          "testsFailed": 0,
+          "testsSkipped": 0,
+          "runtimeVerified": true,
+          "productAcceptanceVerified": false,
+          "verifiedScope": "Main/PUBLIC 선택적 읽기와 METR/v3 패널, 조회 뒤 기존 저장 자료 불변입니다. 회사 명령의 모든 경쟁/권리 조합 검증은 아닙니다.",
+          "remainingLimit": "후속 Main CSS·TC identity 변경 전 실행입니다. 전체380개/64개 인수·실제 Clerk·OS 인쇄/PDF·고객 연결 완료가 아닙니다.",
+          "screenshotRefs": [
+            "../../../output/playwright/1dbae90e-678e-4d2b-abab-38ad149068f2/token-supply-chain-ui/main-metr-reference.png",
+            "../../../output/playwright/1dbae90e-678e-4d2b-abab-38ad149068f2/token-supply-chain-ui/enterprise-metr-reference.png"
+          ]
+        }
+      ],
+      "progressRef": "07-implementation-progress.md",
+      "productAcceptanceVerified": false
+    },
+    {
+      "id": "TSC-I13",
+      "phase": "DP2",
+      "title": "D02 비교표·근거·다음 행동",
+      "ownerLane": "ui",
+      "dependsOn": ["TSC-I07", "TSC-I10", "TSC-I11"],
+      "featureIds": ["TSO-F02", "TSO-F07"],
+      "primaryAcceptanceIds": ["TSC-A006"],
+      "apiRefs": ["API-N06", "API-N07"],
+      "knownExistingFiles": ["src/app/enterprise/decision-workspace-client.tsx"],
+      "deliverable": "비교표→필수 위반/unknown→변수→초안/분석/고정 순서와 최신 응답/편집 보존을 연결합니다.",
+      "status": "implemented_local",
+      "executionEvidence": [
+        {
+          "kind": "local_test_run",
+          "ref": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-integration-dom-green-05-result.json",
+          "startRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-integration-dom-green-05-start.json",
+          "logRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-integration-dom-green-05.log",
+          "utcEnd": "2026-10-12T22:33:26Z",
+          "runExitCode": 0,
+          "guardStopped": false,
+          "selectedTestFiles": [
+            "test/unit/presentation/enterprise/decision-supply-chain-comparison.test.tsx",
+            "test/unit/presentation/enterprise/decision-supply-chain-workspace.test.tsx",
+            "test/unit/presentation/enterprise/decision-workspace-client.test.tsx"
+          ],
+          "verifiedScope": "D02 controller·동일 비교표/근거·현재 대상과 N06/N07·편집/취소/늦은 응답 소비입니다.",
+          "runtimeVerified": true,
+          "wholeRunPassed": true,
+          "productAcceptanceVerified": false,
+          "remainingLimit": "기준 전체와 최신 소스 전체 품질 완료를 뜻하지 않습니다. 같은 실행의 시험 수를 작업별 독립 시험으로 합산하지 않습니다."
+        },
+        {
+          "kind": "actual_next_synthetic_browser",
+          "ref": "../../../output/playwright/55b36452-03de-4409-810c-a51a8bc0ee8f/token-supply-chain-ui/browser-results.json",
+          "serverResultRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-next-browser-01-result.json",
+          "testFile": "test/e2e/token-supply-chain-ui/flows.spec.ts",
+          "testsPassed": 4,
+          "runtimeVerified": true,
+          "productAcceptanceVerified": false,
+          "verifiedScope": "당시 실제 Next의 세 업무 N06/N07→D03·D04 기존 적용 pin, D01/Main/PUBLIC 무쓰기·320/390/1440·키보드/theme/Print CSS·Chrome 실제200%입니다.",
+          "remainingLimit": "최신 METR/v3/A060 변경 이후 브라우저·실제 Clerk 전체 여정·OS 인쇄/PDF는 이 실행의 증거가 아닙니다."
+        },
+        {
+          "kind": "actual_next_synthetic_browser_after_metr_v3",
+          "ref": "../../../output/playwright/1dbae90e-678e-4d2b-abab-38ad149068f2/token-supply-chain-ui/browser-results.json",
+          "serverResultRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-next-browser-02-result.json",
+          "serverProofRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/token-supply-chain-next-a79d30e1-031a-4508-9cc4-a9ebc5b64268/server-proof.json",
+          "serverFinalRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/token-supply-chain-next-a79d30e1-031a-4508-9cc4-a9ebc5b64268/server-final.json",
+          "testFile": "test/e2e/token-supply-chain-ui/flows.spec.ts",
+          "utcStart": "2026-10-13T06:37:39.375Z",
+          "serverUtcEnd": "2026-10-13T06:42:28Z",
+          "runExitCode": 0,
+          "guardStopped": false,
+          "testsPassed": 4,
+          "testsFailed": 0,
+          "testsSkipped": 0,
+          "runtimeVerified": true,
+          "productAcceptanceVerified": false,
+          "verifiedScope": "세 업무의 N06 분석→N07 검토 고정→D03 동일 pin과 별도 기존 적용 pin D04입니다.",
+          "remainingLimit": "후속 Main CSS·TC identity 변경 전 실행입니다. 전체380개/64개 인수·실제 Clerk·OS 인쇄/PDF·고객 연결 완료가 아닙니다."
+        }
+      ]
+    },
+    {
+      "id": "TSC-I14",
+      "phase": "DP2",
+      "title": "고정 D03·D01 영향 안건",
+      "ownerLane": "backend_ui",
+      "dependsOn": ["TSC-I02", "TSC-I11", "TSC-I13"],
+      "featureIds": ["TSO-F14", "TSO-F02"],
+      "primaryAcceptanceIds": ["TSC-A053", "TSC-A054", "TSC-A055", "TSC-A056"],
+      "apiRefs": ["existing:work-signals", "existing:decision-views"],
+      "knownExistingFiles": [
+        "src/app/enterprise/decision-home-client.tsx",
+        "src/app/enterprise/decision-review-client.tsx"
+      ],
+      "deliverable": "영향받은 고정 참조만 신호로 연결하고 검토/선택/승인 및 현재 권리를 보존합니다.",
+      "status": "implemented_local",
+      "executionEvidence": [
+        {
+          "kind": "local_test_run",
+          "ref": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-rights-proof-review-node-green-01-result.json",
+          "startRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-rights-proof-review-node-green-01-start.json",
+          "logRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-rights-proof-review-node-green-01.log",
+          "utcEnd": "2026-10-12T23:56:46Z",
+          "runExitCode": 0,
+          "guardStopped": false,
+          "selectedTestFiles": [
+            "test/unit/application/enterprise/supply-chain-decision-review.test.ts",
+            "test/unit/presentation/enterprise/supply-chain-decision-review-page.test.tsx",
+            "test/unit/presentation/enterprise/supply-chain-decision-review-consumer.test.tsx"
+          ],
+          "verifiedScope": "새 D03 같은 고정 pin의 현재권리·검토 요청·선택/한도/예산 분리입니다.",
+          "runtimeVerified": true,
+          "wholeRunPassed": true,
+          "productAcceptanceVerified": false,
+          "remainingLimit": "기준 전체와 최신 소스 전체 품질 완료를 뜻하지 않습니다. 같은 실행의 시험 수를 작업별 독립 시험으로 합산하지 않습니다."
+        },
+        {
+          "kind": "local_test_run",
+          "ref": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-final-db-dom-green-08-result.json",
+          "startRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-final-db-dom-green-08-start.json",
+          "logRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-final-db-dom-green-08.log",
+          "utcEnd": "2026-10-13T01:10:30Z",
+          "runExitCode": 0,
+          "guardStopped": false,
+          "selectedTestFiles": [
+            "test/integration/http/enterprise/supply-chain-decision-review.test.ts"
+          ],
+          "verifiedScope": "실제 검토 HTTP 제출/완료/재전송/CAS·파생 업무가 선택/승인/적용을 자동 생성하지 않음을 확인했습니다.",
+          "runtimeVerified": true,
+          "wholeRunPassed": true,
+          "productAcceptanceVerified": false,
+          "remainingLimit": "기준 전체와 최신 소스 전체 품질 완료를 뜻하지 않습니다. 같은 실행의 시험 수를 작업별 독립 시험으로 합산하지 않습니다."
+        },
+        {
+          "kind": "local_test_run",
+          "ref": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-overview-public-node-green-04-result.json",
+          "startRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-overview-public-node-green-04-start.json",
+          "logRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-overview-public-node-green-04.log",
+          "utcEnd": "2026-10-13T00:24:01Z",
+          "runExitCode": 0,
+          "guardStopped": false,
+          "selectedTestFiles": [
+            "test/unit/application/enterprise/read-decision-home.test.ts",
+            "test/unit/application/enterprise/read-supply-chain-home.test.ts"
+          ],
+          "verifiedScope": "D01의 같은 fixedID/fingerprint 링크·마지막 snapshot 권리 회수와 무쓰기입니다.",
+          "runtimeVerified": true,
+          "wholeRunPassed": true,
+          "productAcceptanceVerified": false,
+          "remainingLimit": "기준 전체와 최신 소스 전체 품질 완료를 뜻하지 않습니다. 같은 실행의 시험 수를 작업별 독립 시험으로 합산하지 않습니다."
+        },
+        {
+          "kind": "actual_next_synthetic_browser",
+          "ref": "../../../output/playwright/55b36452-03de-4409-810c-a51a8bc0ee8f/token-supply-chain-ui/browser-results.json",
+          "serverResultRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-next-browser-01-result.json",
+          "testFile": "test/e2e/token-supply-chain-ui/flows.spec.ts",
+          "testsPassed": 4,
+          "runtimeVerified": true,
+          "productAcceptanceVerified": false,
+          "verifiedScope": "당시 실제 Next의 세 업무 N06/N07→D03·D04 기존 적용 pin, D01/Main/PUBLIC 무쓰기·320/390/1440·키보드/theme/Print CSS·Chrome 실제200%입니다.",
+          "remainingLimit": "최신 METR/v3/A060 변경 이후 브라우저·실제 Clerk 전체 여정·OS 인쇄/PDF는 이 실행의 증거가 아닙니다."
+        },
+        {
+          "kind": "actual_next_synthetic_browser_after_metr_v3",
+          "ref": "../../../output/playwright/1dbae90e-678e-4d2b-abab-38ad149068f2/token-supply-chain-ui/browser-results.json",
+          "serverResultRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-next-browser-02-result.json",
+          "serverProofRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/token-supply-chain-next-a79d30e1-031a-4508-9cc4-a9ebc5b64268/server-proof.json",
+          "serverFinalRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/token-supply-chain-next-a79d30e1-031a-4508-9cc4-a9ebc5b64268/server-final.json",
+          "testFile": "test/e2e/token-supply-chain-ui/flows.spec.ts",
+          "utcStart": "2026-10-13T06:37:39.375Z",
+          "serverUtcEnd": "2026-10-13T06:42:28Z",
+          "runExitCode": 0,
+          "guardStopped": false,
+          "testsPassed": 4,
+          "testsFailed": 0,
+          "testsSkipped": 0,
+          "runtimeVerified": true,
+          "productAcceptanceVerified": false,
+          "verifiedScope": "D03 새 고정 pin의 검토/선택 UI와 현재 제한입니다. 고정만으로 실제 적용·승인·예산·지급이 생긴 것으로 표시하지 않습니다.",
+          "remainingLimit": "후속 Main CSS·TC identity 변경 전 실행입니다. 전체380개/64개 인수·실제 Clerk·OS 인쇄/PDF·고객 연결 완료가 아닙니다."
+        },
+        {
+          "kind": "actual_stored_archive_current_rights_and_provider_regression",
+          "ref": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-stored-read-and-provider-final-green-04-result.json",
+          "logRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-stored-read-and-provider-final-green-04.log",
+          "utcEnd": "2026-10-13T06:07:14Z",
+          "runExitCode": 0,
+          "guardStopped": false,
+          "testsPassed": 5,
+          "selectedTestFiles": [
+            "test/integration/http/enterprise/supply-chain-stored-artifact-read.test.ts",
+            "test/integration/http/enterprise/provider-to-authorization.test.ts"
+          ],
+          "runtimeVerified": true,
+          "productAcceptanceVerified": false,
+          "verifiedScope": "저장된 지원 archive의 direct GET/decisions·현재 권리 거부422·위조 거부·신규 처리 current pin과 기존 승인/예산 회귀입니다.",
+          "remainingLimit": "선택한2파일5시험이며 전체 artifact·권리·승인/예산·복원 조합 인수가 아닙니다."
+        }
+      ]
+    },
+    {
+      "id": "TSC-I15",
+      "phase": "DP3",
+      "title": "SLO·정수 용량·선언 공급안",
+      "ownerLane": "calculation",
+      "dependsOn": ["TSC-I03", "TSC-I04", "TSC-I06"],
+      "featureIds": ["TSO-F09"],
+      "primaryAcceptanceIds": [
+        "TSC-A033",
+        "TSC-A034",
+        "TSC-A035",
+        "TSC-A036",
+        "TSC-A037",
+        "TSC-A038",
+        "TSC-A039"
+      ],
+      "apiRefs": [],
+      "knownExistingFiles": [],
+      "deliverable": "같은 부하의 적격/확보/필요 용량과 실시간/batch/예비 선언안을 비교하며 scheduler를 추가하지 않습니다.",
+      "status": "implemented_local",
+      "executionEvidence": [
+        {
+          "kind": "local_test_run",
+          "ref": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-foundation-green-04-result.json",
+          "startRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-foundation-green-04-start.json",
+          "logRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-foundation-green-04.log",
+          "utcEnd": "2026-10-12T19:28:34Z",
+          "runExitCode": 0,
+          "guardStopped": false,
+          "selectedTestFiles": [
+            "test/unit/domain/enterprise/supply-chain-capacity.test.ts",
+            "test/unit/domain/goodput/throughput.test.ts",
+            "test/unit/domain/goodput/tail-latency.test.ts"
+          ],
+          "verifiedScope": "정수 replica/물리 chip·MIG/임대 묶음·tenant 집계 배정·full E2E 마감·p95/p99 구분입니다.",
+          "runtimeVerified": true,
+          "wholeRunPassed": true,
+          "productAcceptanceVerified": false,
+          "remainingLimit": "기준 전체와 최신 소스 전체 품질 완료를 뜻하지 않습니다. 같은 실행의 시험 수를 작업별 독립 시험으로 합산하지 않습니다."
+        },
+        {
+          "kind": "local_test_run",
+          "ref": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-i18-i21-artifacts-node-green-06-result.json",
+          "startRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-i18-i21-artifacts-node-green-06-start.json",
+          "logRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-i18-i21-artifacts-node-green-06.log",
+          "utcEnd": "2026-10-12T22:40:37Z",
+          "runExitCode": 0,
+          "guardStopped": false,
+          "selectedTestFiles": [
+            "test/unit/domain/enterprise/supply-chain-capacity.test.ts",
+            "test/unit/infrastructure/persistence/supply-chain-goodput-schema.test.ts"
+          ],
+          "verifiedScope": "정확 유리수 올림·0수요 최소 약정과 등록 goodput codec 경계를 확인했습니다.",
+          "runtimeVerified": true,
+          "wholeRunPassed": true,
+          "productAcceptanceVerified": false,
+          "remainingLimit": "기준 전체와 최신 소스 전체 품질 완료를 뜻하지 않습니다. 같은 실행의 시험 수를 작업별 독립 시험으로 합산하지 않습니다."
+        }
+      ],
+      "progressRef": "07-implementation-progress.md",
+      "productAcceptanceVerified": false
+    },
+    {
+      "id": "TSC-I16",
+      "phase": "DP3",
+      "title": "공급 TCA·국내 전력·임금·FX",
+      "ownerLane": "calculation",
+      "dependsOn": ["TSC-I02", "TSC-I03", "TSC-I04", "TSC-I06"],
+      "featureIds": ["TSO-F11"],
+      "primaryAcceptanceIds": ["TSC-A042", "TSC-A043", "TSC-A044"],
+      "apiRefs": [],
+      "knownExistingFiles": [],
+      "deliverable": "같은 requirement/결과 binding과 등록된 기존 goodput/품질 근거를 입력으로 API/임대/자가 운영 원가·물리 칩·전력 포함·유효 요금/FX·partial을 계산합니다. 새 I15 필요자원/공급안과의 전체 연결은 I18에서 확인합니다.",
+      "status": "implemented_local",
+      "executionEvidence": [
+        {
+          "kind": "local_test_run",
+          "ref": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-foundation-green-04-result.json",
+          "startRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-foundation-green-04-start.json",
+          "logRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-foundation-green-04.log",
+          "utcEnd": "2026-10-12T19:28:34Z",
+          "runExitCode": 0,
+          "guardStopped": false,
+          "selectedTestFiles": [
+            "test/unit/application/enterprise/supply-chain-domestic-costs.test.ts",
+            "test/unit/domain/enterprise/korean-electricity-cost.test.ts",
+            "test/unit/domain/enterprise/capital-plan.test.ts",
+            "test/unit/domain/enterprise/labor-and-fx-reference.test.ts"
+          ],
+          "verifiedScope": "E09 전력/PUE·고정 요금·임대 포함·동일 날짜 FX·급여/초기 자본/기간 원가를 분리합니다.",
+          "runtimeVerified": true,
+          "wholeRunPassed": true,
+          "productAcceptanceVerified": false,
+          "remainingLimit": "I16 단독 원가와 I15 필요/확보·I17 현금의 전체 F11 연결은 I18에서 확인합니다."
+        }
+      ],
+      "progressRef": "07-implementation-progress.md",
+      "productAcceptanceVerified": false
+    },
+    {
+      "id": "TSC-I17",
+      "phase": "DP3",
+      "title": "약정·잔여 의무·추가 현금",
+      "ownerLane": "calculation",
+      "dependsOn": ["TSC-I03", "TSC-I06"],
+      "featureIds": ["TSO-F12"],
+      "primaryAcceptanceIds": ["TSC-A045", "TSC-A046", "TSC-A047", "TSC-A048"],
+      "apiRefs": [],
+      "knownExistingFiles": [
+        "src/domain/enterprise/contract-cash-schedule.ts",
+        "src/domain/enterprise/contract-transition-timeline.ts"
+      ],
+      "deliverable": "기간 원가와 지급을 분리하고 잔여 의무/미사용/전환/초기 지급을 기존 계약·한도 흐름에 반영합니다.",
+      "status": "implemented_local",
+      "executionEvidence": [
+        {
+          "kind": "mixed_run_selected_passed_files",
+          "ref": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-foundation-mixed-green-07-result.json",
+          "startRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-foundation-mixed-green-07-start.json",
+          "logRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-foundation-mixed-green-07.log",
+          "utcEnd": "2026-10-12T19:51:44Z",
+          "runExitCode": 1,
+          "guardStopped": false,
+          "selectedTestFiles": [
+            "test/unit/domain/enterprise/supply-chain-contract-cash.test.ts",
+            "test/unit/domain/contract-transition-timeline.test.ts",
+            "test/unit/domain/enterprise/contract-cash-schedule.test.ts"
+          ],
+          "verifiedScope": "통과한 cash 하위 파일의 E06/E07·잔여 의무·지나간 due·과거 paid/현금/배부 분리입니다. 전체 실행은 job schema 2 FAIL이었습니다.",
+          "runtimeVerified": true,
+          "wholeRunPassed": false,
+          "productAcceptanceVerified": false,
+          "remainingLimit": "기준 전체와 최신 소스 전체 품질 완료를 뜻하지 않습니다. 같은 실행의 시험 수를 작업별 독립 시험으로 합산하지 않습니다."
+        },
+        {
+          "kind": "local_test_run",
+          "ref": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-rights-proof-review-node-green-01-result.json",
+          "startRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-rights-proof-review-node-green-01-start.json",
+          "logRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-rights-proof-review-node-green-01.log",
+          "utcEnd": "2026-10-12T23:56:46Z",
+          "runExitCode": 0,
+          "guardStopped": false,
+          "selectedTestFiles": [
+            "test/unit/application/enterprise/registered-supply-chain-scenario-money.test.ts",
+            "test/unit/application/enterprise/registered-supply-chain-money-access.test.ts"
+          ],
+          "verifiedScope": "실제 등록 금액·별도 지급 사건 근거·보고 권리와 원천별 역할의 제한을 검사했습니다.",
+          "runtimeVerified": true,
+          "wholeRunPassed": true,
+          "productAcceptanceVerified": false,
+          "remainingLimit": "기준 전체와 최신 소스 전체 품질 완료를 뜻하지 않습니다. 같은 실행의 시험 수를 작업별 독립 시험으로 합산하지 않습니다."
+        }
+      ],
+      "progressRef": "07-implementation-progress.md",
+      "productAcceptanceVerified": false
+    },
+    {
+      "id": "TSC-I18",
+      "phase": "DP3",
+      "title": "조건별 공급·현금 UI와 기존 X01",
+      "ownerLane": "ui",
+      "dependsOn": ["TSC-I13", "TSC-I15", "TSC-I16", "TSC-I17"],
+      "featureIds": ["TSO-F09", "TSO-F11", "TSO-F12"],
+      "primaryAcceptanceIds": ["TSC-A041"],
+      "apiRefs": ["existing:portfolio-actions"],
+      "knownExistingFiles": ["src/app/enterprise/decision-portfolio-client.tsx"],
+      "deliverable": "관련 안건에서만 기존 그래프/표·지급·공유 한도/필수 자원·인력 비교를 연결하고 새 optimizer는 만들지 않습니다.",
+      "status": "implemented_local",
+      "executionEvidence": [
+        {
+          "kind": "local_test_run",
+          "ref": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-i18-i21-artifacts-node-green-06-result.json",
+          "startRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-i18-i21-artifacts-node-green-06-start.json",
+          "logRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-i18-i21-artifacts-node-green-06.log",
+          "utcEnd": "2026-10-12T22:40:37Z",
+          "runExitCode": 0,
+          "guardStopped": false,
+          "selectedTestFiles": [
+            "test/unit/application/enterprise/registered-supply-chain-scenarios.test.ts",
+            "test/unit/application/enterprise/supply-chain-portfolio-reference.test.ts"
+          ],
+          "verifiedScope": "등록 유한 공급안·F11 관련 자원/원가/현금·기존 X01 참조를 연결합니다.",
+          "runtimeVerified": true,
+          "wholeRunPassed": true,
+          "productAcceptanceVerified": false,
+          "remainingLimit": "기준 전체와 최신 소스 전체 품질 완료를 뜻하지 않습니다. 같은 실행의 시험 수를 작업별 독립 시험으로 합산하지 않습니다."
+        },
+        {
+          "kind": "local_test_run",
+          "ref": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-rights-proof-review-node-green-01-result.json",
+          "startRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-rights-proof-review-node-green-01-start.json",
+          "logRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-rights-proof-review-node-green-01.log",
+          "utcEnd": "2026-10-12T23:56:46Z",
+          "runExitCode": 0,
+          "guardStopped": false,
+          "selectedTestFiles": [
+            "test/unit/application/enterprise/registered-supply-chain-hydrator.test.ts",
+            "test/unit/application/enterprise/registered-supply-chain-scenarios.test.ts",
+            "test/unit/application/enterprise/registered-supply-chain-scenario-money.test.ts"
+          ],
+          "verifiedScope": "같은 요구/결과와 회사 API 구성 근거·원가/현금/정책 source/currentrights를 확인했습니다.",
+          "runtimeVerified": true,
+          "wholeRunPassed": true,
+          "productAcceptanceVerified": false,
+          "remainingLimit": "기준 전체와 최신 소스 전체 품질 완료를 뜻하지 않습니다. 같은 실행의 시험 수를 작업별 독립 시험으로 합산하지 않습니다."
+        }
+      ]
+    },
+    {
+      "id": "TSC-I19",
+      "phase": "DP3",
+      "title": "적용·동등 관측 projection",
+      "ownerLane": "backend",
+      "dependsOn": ["TSC-I04", "TSC-I05", "TSC-I06", "TSC-I11"],
+      "featureIds": ["TSO-F15"],
+      "primaryAcceptanceIds": ["TSC-A057", "TSC-A058", "TSC-A059", "TSC-A060"],
+      "apiRefs": ["existing:follow-up-actions"],
+      "knownExistingFiles": [
+        "src/domain/enterprise/decision-followup-comparison.ts",
+        "src/infrastructure/http/routes/enterprise-decision-followup-view-api.ts"
+      ],
+      "deliverable": "같은 configuration/cohort·전체 비용·직접 joint·누락·정정을 고정 기대와 비교하며 인과 ROI를 자동 만들지 않습니다.",
+      "status": "implemented_local",
+      "executionEvidence": [
+        {
+          "kind": "local_test_run",
+          "ref": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-followup-value-batch-final-green-01-result.json",
+          "startRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-followup-value-batch-final-green-01-start.json",
+          "logRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-followup-value-batch-final-green-01.log",
+          "utcEnd": "2026-10-13T03:39:03Z",
+          "runExitCode": 0,
+          "guardStopped": false,
+          "selectedTestFiles": [
+            "test/unit/domain/enterprise/supply-chain-followup.test.ts",
+            "test/unit/application/enterprise/supply-chain-followup.test.ts",
+            "test/unit/application/enterprise/read-supply-chain-followup.test.ts",
+            "test/unit/application/enterprise/read-registered-supply-chain-observation.test.ts",
+            "test/unit/presentation/enterprise/supply-chain-followup-value-boundary.test.tsx",
+            "test/unit/presentation/enterprise/supply-chain-followup-comparison.test.tsx",
+            "test/unit/presentation/enterprise/decision-followup-screen.test.tsx"
+          ],
+          "verifiedScope": "A060 시간가치/확보 여력/재투입/현금/매출/ROI, expected 불변·실제 적용/청구/direct joint·현재권리의 새 경계와 D04 소비를 확인했습니다.",
+          "runtimeVerified": true,
+          "wholeRunPassed": true,
+          "productAcceptanceVerified": false,
+          "remainingLimit": "시연 QA Oct1..2와 적용 Oct13의 기간 차이/coverage 미고정은 unknown입니다. 양성 단위 시험을 실제 적용 후 고객 효과로 확대하지 않습니다."
+        },
+        {
+          "kind": "local_test_run",
+          "ref": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-final-sql-persistence-followup-green-09-result.json",
+          "startRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-final-sql-persistence-followup-green-09-start.json",
+          "logRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-final-sql-persistence-followup-green-09.log",
+          "utcEnd": "2026-10-13T03:42:37Z",
+          "runExitCode": 0,
+          "guardStopped": false,
+          "selectedTestFiles": [
+            "test/integration/http/enterprise/token-supply-chain-demo-journey.test.ts"
+          ],
+          "verifiedScope": "실제 합성 등록/선택/적용/capture 조회→D04의 기간/coverage 제한을 확인했습니다.",
+          "runtimeVerified": true,
+          "wholeRunPassed": true,
+          "productAcceptanceVerified": false,
+          "remainingLimit": "기준 전체와 최신 소스 전체 품질 완료를 뜻하지 않습니다. 같은 실행의 시험 수를 작업별 독립 시험으로 합산하지 않습니다."
+        },
+        {
+          "kind": "actual_next_synthetic_browser_after_metr_v3",
+          "ref": "../../../output/playwright/1dbae90e-678e-4d2b-abab-38ad149068f2/token-supply-chain-ui/browser-results.json",
+          "serverResultRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-next-browser-02-result.json",
+          "serverProofRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/token-supply-chain-next-a79d30e1-031a-4508-9cc4-a9ebc5b64268/server-proof.json",
+          "serverFinalRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/token-supply-chain-next-a79d30e1-031a-4508-9cc4-a9ebc5b64268/server-final.json",
+          "testFile": "test/e2e/token-supply-chain-ui/flows.spec.ts",
+          "utcStart": "2026-10-13T06:37:39.375Z",
+          "serverUtcEnd": "2026-10-13T06:42:28Z",
+          "runExitCode": 0,
+          "guardStopped": false,
+          "testsPassed": 4,
+          "testsFailed": 0,
+          "testsSkipped": 0,
+          "runtimeVerified": true,
+          "productAcceptanceVerified": false,
+          "verifiedScope": "기존 선택/실제 적용 pin의 D04 관측과 원값·unknown 제한입니다. 적용 전 QA/coverage 및 인과 ROI 미확인을 유지합니다.",
+          "remainingLimit": "후속 Main CSS·TC identity 변경 전 실행입니다. 전체380개/64개 인수·실제 Clerk·OS 인쇄/PDF·고객 연결 완료가 아닙니다."
+        }
+      ]
+    },
+    {
+      "id": "TSC-I20",
+      "phase": "DP3",
+      "title": "세 업무 합성 저장·D04 여정",
+      "ownerLane": "ui_data",
+      "dependsOn": ["TSC-I12", "TSC-I13", "TSC-I18", "TSC-I19"],
+      "featureIds": ["TSO-F15", "TSO-F07"],
+      "primaryAcceptanceIds": ["TSC-A069"],
+      "apiRefs": [],
+      "knownExistingFiles": ["src/app/enterprise/decision-followup-client.tsx"],
+      "deliverable": "고객지원/정책 RAG/상품 콘텐츠의 저장·재조회·고정·적용/결과 fixture와 D04 후속 검토를 검증합니다.",
+      "status": "implemented_local",
+      "executionEvidence": [
+        {
+          "kind": "local_test_run",
+          "ref": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-final-sql-persistence-followup-green-09-result.json",
+          "startRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-final-sql-persistence-followup-green-09-start.json",
+          "logRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-final-sql-persistence-followup-green-09.log",
+          "utcEnd": "2026-10-13T03:42:37Z",
+          "runExitCode": 0,
+          "guardStopped": false,
+          "selectedTestFiles": [
+            "test/integration/http/enterprise/token-supply-chain-demo-journey.test.ts"
+          ],
+          "verifiedScope": "같은 업무 DB의 세 업무 등록→분석→고정→선택→적용→관측 조회입니다.",
+          "runtimeVerified": true,
+          "wholeRunPassed": true,
+          "productAcceptanceVerified": false,
+          "remainingLimit": "demo/합성·미확인 공개 가격/품질/전체 TCA/지급과 적용 전 QA 제한을 유지합니다. 고객 연동은 held입니다."
+        },
+        {
+          "kind": "actual_next_synthetic_browser",
+          "ref": "../../../output/playwright/55b36452-03de-4409-810c-a51a8bc0ee8f/token-supply-chain-ui/browser-results.json",
+          "serverResultRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-next-browser-01-result.json",
+          "testFile": "test/e2e/token-supply-chain-ui/flows.spec.ts",
+          "testsPassed": 4,
+          "runtimeVerified": true,
+          "productAcceptanceVerified": false,
+          "verifiedScope": "당시 실제 Next의 세 업무 N06/N07→D03·D04 기존 적용 pin, D01/Main/PUBLIC 무쓰기·320/390/1440·키보드/theme/Print CSS·Chrome 실제200%입니다.",
+          "remainingLimit": "최신 METR/v3/A060 변경 이후 브라우저·실제 Clerk 전체 여정·OS 인쇄/PDF는 이 실행의 증거가 아닙니다."
+        },
+        {
+          "kind": "actual_next_synthetic_browser_after_metr_v3",
+          "ref": "../../../output/playwright/1dbae90e-678e-4d2b-abab-38ad149068f2/token-supply-chain-ui/browser-results.json",
+          "serverResultRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-next-browser-02-result.json",
+          "serverProofRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/token-supply-chain-next-a79d30e1-031a-4508-9cc4-a9ebc5b64268/server-proof.json",
+          "serverFinalRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/token-supply-chain-next-a79d30e1-031a-4508-9cc4-a9ebc5b64268/server-final.json",
+          "testFile": "test/e2e/token-supply-chain-ui/flows.spec.ts",
+          "utcStart": "2026-10-13T06:37:39.375Z",
+          "serverUtcEnd": "2026-10-13T06:42:28Z",
+          "runExitCode": 0,
+          "guardStopped": false,
+          "testsPassed": 4,
+          "testsFailed": 0,
+          "testsSkipped": 0,
+          "runtimeVerified": true,
+          "productAcceptanceVerified": false,
+          "verifiedScope": "세 합성 업무의 실제 등록 맥락·N06/N07·D03와 기존 적용/관측 D04입니다. 고객 실측·승인·지급·실현 절감이 아닙니다.",
+          "remainingLimit": "후속 Main CSS·TC identity 변경 전 실행입니다. 전체380개/64개 인수·실제 Clerk·OS 인쇄/PDF·고객 연결 완료가 아닙니다."
+        }
+      ]
+    },
+    {
+      "id": "TSC-I21",
+      "phase": "DP4",
+      "title": "조직·현재 권리·파생값·호환 회귀",
+      "ownerLane": "verification",
+      "dependsOn": ["TSC-I14", "TSC-I18", "TSC-I19", "TSC-I20"],
+      "featureIds": [
+        "TSO-F01",
+        "TSO-F02",
+        "TSO-F03",
+        "TSO-F07",
+        "TSO-F09",
+        "TSO-F11",
+        "TSO-F12",
+        "TSO-F14",
+        "TSO-F15"
+      ],
+      "primaryAcceptanceIds": ["TSC-A065", "TSC-A066", "TSC-A071", "TSC-A076"],
+      "apiRefs": [],
+      "knownExistingFiles": [],
+      "deliverable": "SQL/HTTP/codec replay·cache권리/TTL/정정·old payload·파생 차액/출력·transaction 경합을 대사합니다.",
+      "status": "in_progress",
+      "executionEvidence": [
+        {
+          "kind": "local_test_run",
+          "ref": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-rights-proof-review-node-green-01-result.json",
+          "startRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-rights-proof-review-node-green-01-start.json",
+          "logRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-rights-proof-review-node-green-01.log",
+          "utcEnd": "2026-10-12T23:56:46Z",
+          "runExitCode": 0,
+          "guardStopped": false,
+          "selectedTestFiles": [
+            "test/unit/infrastructure/db/supply-chain-review-reader.test.ts",
+            "test/unit/application/enterprise/registered-supply-chain-money-access.test.ts",
+            "test/unit/infrastructure/db/supply-chain-fixed-proof-snapshot.test.ts"
+          ],
+          "verifiedScope": "report·원천 read/report·두 snapshot 현재권리와 제한 파생값 경계입니다.",
+          "runtimeVerified": true,
+          "wholeRunPassed": true,
+          "productAcceptanceVerified": false,
+          "remainingLimit": "기준 전체와 최신 소스 전체 품질 완료를 뜻하지 않습니다. 같은 실행의 시험 수를 작업별 독립 시험으로 합산하지 않습니다."
+        },
+        {
+          "kind": "local_test_run",
+          "ref": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-followup-value-batch-final-green-01-result.json",
+          "startRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-followup-value-batch-final-green-01-start.json",
+          "logRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-followup-value-batch-final-green-01.log",
+          "utcEnd": "2026-10-13T03:39:03Z",
+          "runExitCode": 0,
+          "guardStopped": false,
+          "selectedTestFiles": [
+            "test/unit/infrastructure/db/repositories/supply-chain-evaluation-repository.test.ts"
+          ],
+          "verifiedScope": "같은 새 fixed getter의 한정 일괄 조회와 scope/manifest/raw hash·원문/순서 검증을 확인했습니다.",
+          "runtimeVerified": true,
+          "wholeRunPassed": true,
+          "productAcceptanceVerified": false,
+          "remainingLimit": "기준 전체와 최신 소스 전체 품질 완료를 뜻하지 않습니다. 같은 실행의 시험 수를 작업별 독립 시험으로 합산하지 않습니다."
+        },
+        {
+          "kind": "selected_backup_restore_test",
+          "ref": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-i21-backup-green-03-result.json",
+          "startRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-i21-backup-green-03-start.json",
+          "logRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-i21-backup-green-03.log",
+          "utcEnd": "2026-10-12T23:49:17Z",
+          "runExitCode": 0,
+          "guardStopped": false,
+          "selectedTestFiles": [
+            "test/integration/db/enterprise/supply-chain-backup-restore.test.ts"
+          ],
+          "verifiedScope": "실제 결과2/old-new bytes·같은 receipt 복원 및 현재 권리 거부의 선택 시험입니다.",
+          "runtimeVerified": true,
+          "wholeRunPassed": true,
+          "productAcceptanceVerified": false,
+          "remainingLimit": "해당 실행은 1 PASS/1 skipped이며 모든 artifact/모든 출력권리 복원 완료가 아닙니다."
+        },
+        {
+          "kind": "actual_stored_archive_current_rights_and_provider_regression",
+          "ref": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-stored-read-and-provider-final-green-04-result.json",
+          "logRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-stored-read-and-provider-final-green-04.log",
+          "utcEnd": "2026-10-13T06:07:14Z",
+          "runExitCode": 0,
+          "guardStopped": false,
+          "testsPassed": 5,
+          "selectedTestFiles": [
+            "test/integration/http/enterprise/supply-chain-stored-artifact-read.test.ts",
+            "test/integration/http/enterprise/provider-to-authorization.test.ts"
+          ],
+          "runtimeVerified": true,
+          "productAcceptanceVerified": false,
+          "verifiedScope": "저장된 지원 archive의 direct GET/decisions·현재 권리 거부422·위조 거부·신규 처리 current pin과 기존 승인/예산 회귀입니다.",
+          "remainingLimit": "선택한2파일5시험이며 전체 artifact·권리·승인/예산·복원 조합 인수가 아닙니다."
+        },
+        {
+          "kind": "actual_tca_archive_replay",
+          "ref": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-tca-63f660-registry-green-05-result.json",
+          "startRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-tca-63f660-registry-green-05-start.json",
+          "logRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-tca-63f660-registry-green-05.log",
+          "utcStart": "2026-10-13T08:05:52Z",
+          "utcEnd": "2026-10-13T08:06:09Z",
+          "runExitCode": 0,
+          "guardStopped": false,
+          "runtimeVerified": true,
+          "productAcceptanceVerified": false,
+          "verifiedScope": "old63의66개 원문と独立bundle·同時위조거부·live차단재현·공개p99권리미확인/분모비승격입니다.",
+          "remainingLimit": "전체 artifact/출력·고객 권리 수용을 의미하지 않습니다.",
+          "testsPassed": 21,
+          "seconds": 16.954890966415405
+        },
+        {
+          "kind": "actual_current_tca_tail_db_regression",
+          "ref": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-tca-current-and-tail-green-06-result.json",
+          "startRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-tca-current-and-tail-green-06-start.json",
+          "logRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-tca-current-and-tail-green-06.log",
+          "utcStart": "2026-10-13T08:07:40Z",
+          "utcEnd": "2026-10-13T08:09:27Z",
+          "runExitCode": 0,
+          "guardStopped": false,
+          "runtimeVerified": true,
+          "productAcceptanceVerified": false,
+          "verifiedScope": "현재TC449/69원문·공개p99·TC DB저장의 선택3파일16시험입니다.",
+          "remainingLimit": "고객/운영 DB와 전체 출력 인수가 아니며 공급망 관련5핀은 유지합니다.",
+          "testsPassed": 16,
+          "seconds": 107.06858539581299
+        },
+        {
+          "kind": "actual_browser_stage_with_shutdown_result",
+          "ref": "../../../output/token-supply-chain-final-quality-20261013/native/fixture-suites-493759c6-d6ea-45e6-9263-0063e3f3175d/fixture-security-result.json",
+          "browserRef": "../../../output/token-supply-chain-final-quality-20261013/native/fixture-suites-493759c6-d6ea-45e6-9263-0063e3f3175d/security/playwright-results.json",
+          "stageProofRef": "../../../output/token-supply-chain-final-quality-20261013/native/fixture-suites-493759c6-d6ea-45e6-9263-0063e3f3175d/security/stage-proof.json",
+          "utcEnd": "2026-10-13T08:46:08Z",
+          "runExitCode": 0,
+          "guardStopped": false,
+          "testsPassed": 3,
+          "runtimeVerified": true,
+          "wholeRunPassed": true,
+          "productAcceptanceVerified": false,
+          "verifiedScope": "security 개별3시험 PASS와 전용 서버 종료를 대사합니다.",
+          "remainingLimit": "정상 종료까지 PASS입니다. 전체 권리/출력 조합 인수는 별도입니다."
+        },
+        {
+          "kind": "actual_browser_stage_with_shutdown_result",
+          "ref": "../../../output/token-supply-chain-final-quality-20261013/native/fixture-suites-493759c6-d6ea-45e6-9263-0063e3f3175d/fixture-evidence-result.json",
+          "browserRef": "../../../output/token-supply-chain-final-quality-20261013/native/fixture-suites-493759c6-d6ea-45e6-9263-0063e3f3175d/evidence/playwright-results.json",
+          "stageProofRef": "../../../output/token-supply-chain-final-quality-20261013/native/fixture-suites-493759c6-d6ea-45e6-9263-0063e3f3175d/evidence/stage-proof.json",
+          "utcEnd": "2026-10-13T08:50:05Z",
+          "runExitCode": 0,
+          "guardStopped": false,
+          "testsPassed": 6,
+          "runtimeVerified": true,
+          "wholeRunPassed": true,
+          "productAcceptanceVerified": false,
+          "verifiedScope": "evidence 개별6시험 PASS와 전용 서버 종료를 대사합니다.",
+          "remainingLimit": "정상 종료까지 PASS입니다. 전체 권리/출력 조합 인수는 별도입니다."
+        },
+        {
+          "kind": "actual_browser_stage_with_shutdown_result",
+          "ref": "../../../output/token-supply-chain-final-quality-20261013/native/fixture-suites-493759c6-d6ea-45e6-9263-0063e3f3175d/fixture-shares-result.json",
+          "browserRef": "../../../output/token-supply-chain-final-quality-20261013/native/fixture-suites-493759c6-d6ea-45e6-9263-0063e3f3175d/shares/playwright-results.json",
+          "stageProofRef": "../../../output/token-supply-chain-final-quality-20261013/native/fixture-suites-493759c6-d6ea-45e6-9263-0063e3f3175d/shares/stage-proof.json",
+          "utcEnd": "2026-10-13T08:54:21Z",
+          "runExitCode": 1,
+          "guardStopped": false,
+          "testsPassed": 4,
+          "runtimeVerified": true,
+          "wholeRunPassed": false,
+          "productAcceptanceVerified": false,
+          "verifiedScope": "shares 개별4시험 PASS와 전용 서버 종료를 대사합니다.",
+          "remainingLimit": "raw 시험 PASS이나 서버 종료 FAIL입니다. 전체 stage PASS로 표시하지 않습니다."
+        },
+        {
+          "kind": "actual_browser_stage_with_shutdown_result",
+          "ref": "../../../output/token-supply-chain-final-quality-20261013/native/fixture-suites-493759c6-d6ea-45e6-9263-0063e3f3175d/fixture-exports-result.json",
+          "browserRef": "../../../output/token-supply-chain-final-quality-20261013/native/fixture-suites-493759c6-d6ea-45e6-9263-0063e3f3175d/exports/playwright-results.json",
+          "stageProofRef": "../../../output/token-supply-chain-final-quality-20261013/native/fixture-suites-493759c6-d6ea-45e6-9263-0063e3f3175d/exports/stage-proof.json",
+          "utcEnd": "2026-10-13T09:00:42Z",
+          "runExitCode": 1,
+          "guardStopped": false,
+          "testsPassed": 5,
+          "runtimeVerified": true,
+          "wholeRunPassed": false,
+          "productAcceptanceVerified": false,
+          "verifiedScope": "exports 개별5시험 PASS와 전용 서버 종료를 대사합니다.",
+          "remainingLimit": "raw 시험 PASS이나 서버 종료 FAIL입니다. 전체 stage PASS로 표시하지 않습니다."
+        },
+        {
+          "kind": "shared_export_shutdown_failed",
+          "ref": "../../../output/token-supply-chain-final-quality-20261013/native/fixture-suites-36cbf663-5c4e-4f89-afae-4778e87ee2d7/fixture-shares-result.json",
+          "runExitCode": 1,
+          "guardStopped": false,
+          "testsPassed": 4,
+          "runtimeVerified": true,
+          "wholeRunPassed": false,
+          "productAcceptanceVerified": false,
+          "remainingLimit": "개별4시험 PASS·PID/journal 저장 확인과 정상 종료 FAIL을 분리합니다. 용량 검사 보완 후 후속 종료 재검증은 남습니다."
+        },
+        {
+          "kind": "actual_shared_stage_with_normal_shutdown",
+          "ref": "../../../output/token-supply-chain-final-quality-20261013/native/fixture-suites-5ffc682a-87d0-425f-a870-95d3b51bd59e/fixture-shares-result.json",
+          "utcStart": "2026-10-13T10:02:19Z",
+          "utcEnd": "2026-10-13T10:06:12Z",
+          "runExitCode": 0,
+          "guardStopped": false,
+          "seconds": 232.84217524528503,
+          "runtimeVerified": true,
+          "wholeRunPassed": true,
+          "productAcceptanceVerified": false,
+          "verifiedScope": "공유4시험과 같은 소유 PID/DB의 journal→fixture/budget→Next→normal exit 4단계28.037초·서버exit0/signal null·원 설정 복원입니다.30초 종료 제한은 유지합니다.",
+          "remainingLimit": "공유4개만 선택했으며 원380개 집계false·나머지376개 미실행입니다. 전체 출력/권리 또는 최종 browser PASS로 확대하지 않습니다.",
+          "startRef": "../../../output/token-supply-chain-final-quality-20261013/native/fixture-suites-5ffc682a-87d0-425f-a870-95d3b51bd59e/fixture-shares-start.json",
+          "logRef": "../../../output/token-supply-chain-final-quality-20261013/native/fixture-suites-5ffc682a-87d0-425f-a870-95d3b51bd59e/fixture-shares.log",
+          "testsPassed": 4,
+          "stageProofRef": "../../../output/token-supply-chain-final-quality-20261013/native/fixture-suites-5ffc682a-87d0-425f-a870-95d3b51bd59e/shares/stage-proof.json",
+          "shutdownSeconds": 28.037,
+          "allRequiredPassed": false,
+          "unexecutedRequiredTests": 376
+        }
+      ]
+    },
+    {
+      "id": "TSC-I22",
+      "phase": "DP4",
+      "title": "브라우저·접근성·Main 회귀",
+      "ownerLane": "verification",
+      "dependsOn": ["TSC-I14", "TSC-I18", "TSC-I20"],
+      "featureIds": [
+        "TSO-F01",
+        "TSO-F02",
+        "TSO-F03",
+        "TSO-F07",
+        "TSO-F09",
+        "TSO-F11",
+        "TSO-F12",
+        "TSO-F14",
+        "TSO-F15"
+      ],
+      "primaryAcceptanceIds": ["TSC-A077", "TSC-A078"],
+      "apiRefs": [],
+      "knownExistingFiles": [],
+      "deliverable": "J01~J16·키보드/모바일·Light/Dark·정확한 표/인쇄·기존 Main callback/직접 URL을 실제 브라우저에서 확인합니다.",
+      "status": "in_progress",
+      "executionEvidence": [
+        {
+          "kind": "local_test_run",
+          "ref": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-metr-slot-v3-final-green-01-result.json",
+          "startRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-metr-slot-v3-final-green-01-start.json",
+          "logRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-metr-slot-v3-final-green-01.log",
+          "utcEnd": "2026-10-13T03:08:51Z",
+          "runExitCode": 0,
+          "guardStopped": false,
+          "selectedTestFiles": [
+            "test/unit/presentation/components/model-performance-metr-reference-slot.test.tsx",
+            "test/unit/presentation/components/model-performance-screen.test.tsx",
+            "test/unit/presentation/components/metr-time-horizon-reference.test.tsx"
+          ],
+          "verifiedScope": "최신 공개 참고의 DOM 수명/자료 성격·단위/CI와 기존 Main 소비를 확인했습니다.",
+          "runtimeVerified": true,
+          "wholeRunPassed": true,
+          "productAcceptanceVerified": false,
+          "remainingLimit": "실제 Next4 PASS는 후속 METR/v3/A060 변경 이전 범위입니다. 최신 브라우저 재실행·OS 인쇄·실제 Clerk 전체 여정은 별도입니다."
+        },
+        {
+          "kind": "actual_next_synthetic_browser",
+          "ref": "../../../output/playwright/55b36452-03de-4409-810c-a51a8bc0ee8f/token-supply-chain-ui/browser-results.json",
+          "serverResultRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-next-browser-01-result.json",
+          "testFile": "test/e2e/token-supply-chain-ui/flows.spec.ts",
+          "testsPassed": 4,
+          "runtimeVerified": true,
+          "productAcceptanceVerified": false,
+          "verifiedScope": "당시 실제 Next의 세 업무 N06/N07→D03·D04 기존 적용 pin, D01/Main/PUBLIC 무쓰기·320/390/1440·키보드/theme/Print CSS·Chrome 실제200%입니다.",
+          "remainingLimit": "최신 METR/v3/A060 변경 이후 브라우저·실제 Clerk 전체 여정·OS 인쇄/PDF는 이 실행의 증거가 아닙니다."
+        },
+        {
+          "kind": "actual_next_synthetic_browser_after_metr_v3",
+          "ref": "../../../output/playwright/1dbae90e-678e-4d2b-abab-38ad149068f2/token-supply-chain-ui/browser-results.json",
+          "serverResultRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-next-browser-02-result.json",
+          "serverProofRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/token-supply-chain-next-a79d30e1-031a-4508-9cc4-a9ebc5b64268/server-proof.json",
+          "serverFinalRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/token-supply-chain-next-a79d30e1-031a-4508-9cc4-a9ebc5b64268/server-final.json",
+          "testFile": "test/e2e/token-supply-chain-ui/flows.spec.ts",
+          "utcStart": "2026-10-13T06:37:39.375Z",
+          "serverUtcEnd": "2026-10-13T06:42:28Z",
+          "runExitCode": 0,
+          "guardStopped": false,
+          "testsPassed": 4,
+          "testsFailed": 0,
+          "testsSkipped": 0,
+          "runtimeVerified": true,
+          "productAcceptanceVerified": false,
+          "verifiedScope": "세 업무·D01/Main/PUBLIC·METR 패널,320/390/1440·Light/Dark·키보드 drawer·Print CSS·실제 Chrome200%의4시험입니다.",
+          "remainingLimit": "후속 Main CSS·TC identity 변경 전 실행입니다. 전체380개/64개 인수·실제 Clerk·OS 인쇄/PDF·고객 연결 완료가 아닙니다.",
+          "screenshotRefs": [
+            "../../../output/playwright/1dbae90e-678e-4d2b-abab-38ad149068f2/token-supply-chain-ui/main-metr-reference.png",
+            "../../../output/playwright/1dbae90e-678e-4d2b-abab-38ad149068f2/token-supply-chain-ui/enterprise-metr-reference.png"
+          ]
+        },
+        {
+          "kind": "required_ui_suite_interrupted",
+          "ref": "../../../output/token-supply-chain-final-quality-20261013/native/fixture-suites-493759c6-d6ea-45e6-9263-0063e3f3175d/required-suite-aggregate.json",
+          "requiredCount": 380,
+          "observedUniqueCount": 291,
+          "interrupted": true,
+          "allRequiredPassed": false,
+          "runtimeVerified": true,
+          "productAcceptanceVerified": false,
+          "verifiedScope": "Main251 PASS/1 FAIL·API3 FAIL·demo15 PASS/3 FAIL,security3/evidence6 정상 종료 PASS입니다.",
+          "remainingLimit": "shares4/exports5 raw PASS와 종료 FAIL을 구분하며89개 미관찰과32→40GiB 계약 충돌·소유 실행 중단/설정 복원 기록을 보존합니다. 후속 CSS/A079·native 확대/locator 재검증과 실제 Clerk/OS 인쇄는 남습니다."
+        },
+        {
+          "kind": "required_browser_suite_in_progress",
+          "ref": "../../../output/token-supply-chain-final-quality-20261013/native/fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62/required-suite-plan.json",
+          "startRef": "../../../output/token-supply-chain-final-quality-20261013/native/fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62/fixture-main-start.json",
+          "status": "in_progress",
+          "runtimeVerified": false,
+          "productAcceptanceVerified": false,
+          "allRequiredPassed": false,
+          "verifiedScope": "최신 빌드a22의 원380 stable ID 배정과 실행 시작만 확인했습니다.",
+          "remainingLimit": "이 대사 cutoff에서 진행 중입니다. 일부 출력·이전 빌드 PASS로 종료·전체380·coverage/platform을 완료 처리하지 않습니다."
+        },
+        {
+          "kind": "required_browser_suite_final_interrupted_result",
+          "ref": "../../../output/token-supply-chain-final-quality-20261013/native/fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62/required-suite-aggregate.json",
+          "preservationRef": "../../../output/token-supply-chain-final-quality-20261013/native/fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62/preserved/preservation.json",
+          "recordedAtUtc": "2026-10-13T11:52:07Z",
+          "requiredCount": 380,
+          "observedUniqueCount": 377,
+          "testsPassed": 336,
+          "testsFailed": 41,
+          "unexecutedCount": 3,
+          "unexecutedStage": "disabled",
+          "outerGuardPassedCount": 4,
+          "interrupted": true,
+          "allRequiredPassed": false,
+          "runtimeVerified": true,
+          "wholeRunPassed": false,
+          "productAcceptanceVerified": false,
+          "stageResults": [
+            {
+              "stage": "main",
+              "testsPassed": 251,
+              "testsFailed": 1,
+              "ref": "../../../output/token-supply-chain-final-quality-20261013/native/fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62/fixture-main-result.json",
+              "utcEnd": "2026-10-13T10:26:53Z",
+              "runExitCode": 1,
+              "guardStopped": false
+            },
+            {
+              "stage": "api",
+              "testsPassed": 2,
+              "testsFailed": 1,
+              "ref": "../../../output/token-supply-chain-final-quality-20261013/native/fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62/fixture-api-result.json",
+              "utcEnd": "2026-10-13T10:28:21Z",
+              "runExitCode": 1,
+              "guardStopped": false
+            },
+            {
+              "stage": "demo",
+              "testsPassed": 17,
+              "testsFailed": 1,
+              "ref": "../../../output/token-supply-chain-final-quality-20261013/native/fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62/fixture-demo-result.json",
+              "utcEnd": "2026-10-13T10:33:51Z",
+              "runExitCode": 1,
+              "guardStopped": false
+            },
+            {
+              "stage": "security",
+              "testsPassed": 3,
+              "testsFailed": 0,
+              "ref": "../../../output/token-supply-chain-final-quality-20261013/native/fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62/fixture-security-result.json",
+              "utcEnd": "2026-10-13T10:34:39Z",
+              "runExitCode": 0,
+              "guardStopped": false
+            },
+            {
+              "stage": "evidence",
+              "testsPassed": 6,
+              "testsFailed": 0,
+              "ref": "../../../output/token-supply-chain-final-quality-20261013/native/fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62/fixture-evidence-result.json",
+              "utcEnd": "2026-10-13T10:37:57Z",
+              "runExitCode": 0,
+              "guardStopped": false
+            },
+            {
+              "stage": "shares",
+              "testsPassed": 4,
+              "testsFailed": 0,
+              "ref": "../../../output/token-supply-chain-final-quality-20261013/native/fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62/fixture-shares-result.json",
+              "utcEnd": "2026-10-13T10:41:19Z",
+              "runExitCode": 0,
+              "guardStopped": false
+            },
+            {
+              "stage": "exports",
+              "testsPassed": 4,
+              "testsFailed": 1,
+              "ref": "../../../output/token-supply-chain-final-quality-20261013/native/fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62/fixture-exports-result.json",
+              "utcEnd": "2026-10-13T10:44:37Z",
+              "runExitCode": 1,
+              "guardStopped": false
+            },
+            {
+              "stage": "final",
+              "testsPassed": 5,
+              "testsFailed": 1,
+              "ref": "../../../output/token-supply-chain-final-quality-20261013/native/fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62/fixture-final-result.json",
+              "utcEnd": "2026-10-13T10:47:35Z",
+              "runExitCode": 1,
+              "guardStopped": false
+            },
+            {
+              "stage": "server",
+              "testsPassed": 3,
+              "testsFailed": 6,
+              "ref": "../../../output/token-supply-chain-final-quality-20261013/native/fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62/fixture-server-result.json",
+              "utcEnd": "2026-10-13T10:55:28Z",
+              "runExitCode": 1,
+              "guardStopped": false
+            },
+            {
+              "stage": "server-demo",
+              "testsPassed": 17,
+              "testsFailed": 1,
+              "ref": "../../../output/token-supply-chain-final-quality-20261013/native/fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62/fixture-server-demo-result.json",
+              "utcEnd": "2026-10-13T11:05:08Z",
+              "runExitCode": 1,
+              "guardStopped": false
+            },
+            {
+              "stage": "v6",
+              "testsPassed": 19,
+              "testsFailed": 13,
+              "ref": "../../../output/token-supply-chain-final-quality-20261013/native/fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62/fixture-v6-result.json",
+              "utcEnd": "2026-10-13T11:19:43Z",
+              "runExitCode": 1,
+              "guardStopped": false
+            },
+            {
+              "stage": "native",
+              "testsPassed": 3,
+              "testsFailed": 1,
+              "ref": "../../../output/token-supply-chain-final-quality-20261013/native/fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62/fixture-native-result.json",
+              "utcEnd": "2026-10-13T11:23:30Z",
+              "runExitCode": 1,
+              "guardStopped": false
+            },
+            {
+              "stage": "canonical",
+              "testsPassed": 0,
+              "testsFailed": 5,
+              "ref": "../../../output/token-supply-chain-final-quality-20261013/native/fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62/fixture-canonical-result.json",
+              "utcEnd": "2026-10-13T11:28:41Z",
+              "runExitCode": 1,
+              "guardStopped": false
+            },
+            {
+              "stage": "lineage",
+              "testsPassed": 1,
+              "testsFailed": 0,
+              "ref": "../../../output/token-supply-chain-final-quality-20261013/native/fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62/fixture-lineage-result.json",
+              "utcEnd": "2026-10-13T11:31:15Z",
+              "runExitCode": 0,
+              "guardStopped": false
+            },
+            {
+              "stage": "billing",
+              "testsPassed": 0,
+              "testsFailed": 2,
+              "ref": "../../../output/token-supply-chain-final-quality-20261013/native/fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62/fixture-billing-result.json",
+              "utcEnd": "2026-10-13T11:33:56Z",
+              "runExitCode": 1,
+              "guardStopped": false
+            },
+            {
+              "stage": "materials",
+              "testsPassed": 1,
+              "testsFailed": 3,
+              "ref": "../../../output/token-supply-chain-final-quality-20261013/native/fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62/fixture-materials-result.json",
+              "utcEnd": "2026-10-13T11:36:41Z",
+              "runExitCode": 1,
+              "guardStopped": false
+            },
+            {
+              "stage": "full-followup",
+              "testsPassed": 0,
+              "testsFailed": 3,
+              "ref": "../../../output/token-supply-chain-final-quality-20261013/native/fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62/fixture-full-followup-result.json",
+              "utcEnd": "2026-10-13T11:39:22Z",
+              "runExitCode": 1,
+              "guardStopped": false
+            },
+            {
+              "stage": "counter",
+              "testsPassed": 0,
+              "testsFailed": 2,
+              "ref": "../../../output/token-supply-chain-final-quality-20261013/native/fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62/fixture-counter-result.json",
+              "utcEnd": "2026-10-13T11:42:17Z",
+              "runExitCode": 1,
+              "guardStopped": false
+            }
+          ],
+          "configurationRestoration": [
+            {
+              "path": "tsconfig.json",
+              "existedBefore": true,
+              "beforeHash": "977df5357c62b7824d83cec4fc8cf767fcbafa816d6442deaa27ad5f6c1fd418",
+              "afterHash": "471919f315d833ebad0298f9acb15c0c2a67525709c6867cce6a9add23e6b083",
+              "restoredHash": "977df5357c62b7824d83cec4fc8cf767fcbafa816d6442deaa27ad5f6c1fd418",
+              "changed": true,
+              "createdFileRemoved": false
+            },
+            {
+              "path": "next-env.d.ts",
+              "existedBefore": true,
+              "beforeHash": "fb51337aa1a56bc98b7080983953bfe1179c819f170f1324532c3b1844556f11",
+              "afterHash": "b7bb93df60e4b8ba237dc74b4d03ca3f69a5938dd6f3f557e627476d99b5f10f",
+              "restoredHash": "fb51337aa1a56bc98b7080983953bfe1179c819f170f1324532c3b1844556f11",
+              "changed": true,
+              "createdFileRemoved": false
+            }
+          ],
+          "verifiedScope": "원380 stable ID를 유지한18개 stage의 실제 관찰377개/336 PASS/41 FAIL과 tsconfig/next-env의 beforeHash=restoredHash·현재 파일 동일 SHA를 대사했습니다.",
+          "remainingLimit": "disabled3개는 미실행입니다. 41 FAIL을41개 미구현으로 바꾸지 않으며 전체 인수·정상 종료·coverage/platform PASS가 아닙니다. 사용자 결정으로 실패 수리·새 보강·재실행을 중단합니다."
+        }
+      ]
+    },
+    {
+      "id": "TSC-I23",
+      "phase": "DP4",
+      "title": "상한·성능·전체 품질 명령",
+      "ownerLane": "verification",
+      "dependsOn": ["TSC-I21", "TSC-I22"],
+      "featureIds": [
+        "TSO-F01",
+        "TSO-F02",
+        "TSO-F03",
+        "TSO-F07",
+        "TSO-F09",
+        "TSO-F11",
+        "TSO-F12",
+        "TSO-F14",
+        "TSO-F15"
+      ],
+      "primaryAcceptanceIds": ["TSC-A079"],
+      "apiRefs": [],
+      "knownExistingFiles": [
+        "docs/operations/enterprise-decision-workflow/full-delivery-20261011/ACTIVE.md",
+        "package.json"
+      ],
+      "deliverable": "40GiB(2026-10-13 사용자 승인; 이전32GiB 실행 기록 보존)·여유/fixture guard와 Python 산술 예약의 실제 범위를 먼저 대사하고 무거운 시험을 직렬화합니다. 한 격리 fixture DB의50업무/동시20HTTP·p95와 전체 품질을 측정하며 실행당새디스크DB최대8개를 별도 준수합니다. 미실행 조건은 따로 기록합니다.",
+      "status": "in_progress",
+      "executionEvidence": [
+        {
+          "kind": "performance_measurement_target_failed",
+          "ref": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-i23-performance-green-06-result.json",
+          "startRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-i23-performance-green-06-start.json",
+          "logRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-i23-performance-green-06.log",
+          "reportRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-i23-performance-1791855575913-57bb26b3-f0ea-49ed-930e-f4f10e942661.json",
+          "utcEnd": "2026-10-13T01:43:13Z",
+          "runExitCode": 1,
+          "guardStopped": false,
+          "testFile": "test/performance/token-supply-chain-benchmarks.ts",
+          "runtimeMeasured": true,
+          "targetPassed": false,
+          "productAcceptanceVerified": false,
+          "verifiedScope": "같은 memory SQL DB50업무·동시20 HTTP의 정합성20건, p95 요약70038.3884/preview70260.6071/접수71598.7536ms를 실측·기록했습니다.",
+          "remainingLimit": "2/3/2초 목표 FAIL입니다. 후속 green07은 별도 종료 증거로 추가하며 전체 coverage/build/Main-platform E2E 완료와 구분합니다."
+        },
+        {
+          "kind": "quality_command_at_recorded_revision",
+          "ref": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-current-typecheck-12-result.json",
+          "startRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-current-typecheck-12-start.json",
+          "logRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-current-typecheck-12.log",
+          "utcEnd": "2026-10-13T03:10:20Z",
+          "runExitCode": 0,
+          "guardStopped": false,
+          "commandPassed": true,
+          "productAcceptanceVerified": false,
+          "remainingLimit": "형식06은 exit1입니다. style07/08은 정리 실행이며 후속 format 검사는 미실행입니다. 타입12/계층04/lint04는 이후 A060/e77 변경 전 시점의 검사입니다."
+        },
+        {
+          "kind": "quality_command_at_recorded_revision",
+          "ref": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-lint-arch-04-result.json",
+          "startRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-lint-arch-04-start.json",
+          "logRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-lint-arch-04.log",
+          "utcEnd": "2026-10-13T03:11:13Z",
+          "runExitCode": 0,
+          "guardStopped": false,
+          "commandPassed": true,
+          "productAcceptanceVerified": false,
+          "remainingLimit": "형식06은 exit1입니다. style07/08은 정리 실행이며 후속 format 검사는 미실행입니다. 타입12/계층04/lint04는 이후 A060/e77 변경 전 시점의 검사입니다."
+        },
+        {
+          "kind": "quality_command_at_recorded_revision",
+          "ref": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-lint-full-04-result.json",
+          "startRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-lint-full-04-start.json",
+          "logRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-lint-full-04.log",
+          "utcEnd": "2026-10-13T03:13:22Z",
+          "runExitCode": 0,
+          "guardStopped": false,
+          "commandPassed": true,
+          "productAcceptanceVerified": false,
+          "remainingLimit": "형식06은 exit1입니다. style07/08은 정리 실행이며 후속 format 검사는 미실행입니다. 타입12/계층04/lint04는 이후 A060/e77 변경 전 시점의 검사입니다."
+        },
+        {
+          "kind": "quality_command_at_recorded_revision",
+          "ref": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-final-format-check-06-result.json",
+          "startRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-final-format-check-06-start.json",
+          "logRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-final-format-check-06.log",
+          "utcEnd": "2026-10-13T03:14:55Z",
+          "runExitCode": 1,
+          "guardStopped": false,
+          "commandPassed": false,
+          "productAcceptanceVerified": false,
+          "remainingLimit": "형식06은 exit1입니다. style07/08은 정리 실행이며 후속 format 검사는 미실행입니다. 타입12/계층04/lint04는 이후 A060/e77 변경 전 시점의 검사입니다."
+        },
+        {
+          "kind": "performance_measurement_target_failed",
+          "ref": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-i23-performance-green-07-result.json",
+          "startRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-i23-performance-green-07-start.json",
+          "logRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-i23-performance-green-07.log",
+          "reportRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-i23-performance-1791863107176-0a647b4a-f0e0-43ee-a087-3d8d325c1957.json",
+          "utcEnd": "2026-10-13T03:48:38Z",
+          "runExitCode": 1,
+          "guardStopped": false,
+          "testFile": "test/performance/token-supply-chain-benchmarks.ts",
+          "runtimeMeasured": true,
+          "targetPassed": false,
+          "productAcceptanceVerified": false,
+          "verifiedScope": "같은 memory SQL 단일 업무 DB50개 업무·동시20 HTTP의 정합성20건을 확인했습니다. p95 요약62217.7145/preview62462.4532/접수63847.7344ms, warm SQL23010회·seed SQL92904회·seed124343.6086ms·batch63848.516ms입니다.",
+          "remainingLimit": "모든 2/3/2초 목표 FAIL입니다. SQL5600회 감소를 목표 달성으로 기록하지 않습니다. 서버 네트워크/TLS/브라우저·process cold start·job 완료는 측정하지 않았고 전체 timeout/quota/상한 경계와 전체 품질은 미확인입니다."
+        },
+        {
+          "kind": "quality_command_at_recorded_revision",
+          "ref": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-current-typecheck-16-result.json",
+          "logRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-current-typecheck-16.log",
+          "utcEnd": "2026-10-13T07:15:07Z",
+          "runExitCode": 0,
+          "guardStopped": false,
+          "productAcceptanceVerified": false,
+          "verifiedScope": "당시 전체 타입",
+          "remainingLimit": "이후 Main CSS·TC·harness 변경 및 전체380개/64개 인수 통과로 확대하지 않습니다."
+        },
+        {
+          "kind": "quality_command_at_recorded_revision",
+          "ref": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-lint-arch-07-result.json",
+          "logRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-lint-arch-07.log",
+          "utcEnd": "2026-10-13T07:16:15Z",
+          "runExitCode": 0,
+          "guardStopped": false,
+          "productAcceptanceVerified": false,
+          "verifiedScope": "당시 계층",
+          "remainingLimit": "이후 Main CSS·TC·harness 변경 및 전체380개/64개 인수 통과로 확대하지 않습니다."
+        },
+        {
+          "kind": "quality_command_at_recorded_revision",
+          "ref": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-lint-full-07-result.json",
+          "logRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-lint-full-07.log",
+          "utcEnd": "2026-10-13T07:18:55Z",
+          "runExitCode": 0,
+          "guardStopped": false,
+          "productAcceptanceVerified": false,
+          "verifiedScope": "당시 lint 오류0/기존 경고53",
+          "remainingLimit": "이후 Main CSS·TC·harness 변경 및 전체380개/64개 인수 통과로 확대하지 않습니다."
+        },
+        {
+          "kind": "quality_command_at_recorded_revision",
+          "ref": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-final-format-check-10-result.json",
+          "logRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-final-format-check-10.log",
+          "utcEnd": "2026-10-13T07:20:25Z",
+          "runExitCode": 0,
+          "guardStopped": false,
+          "productAcceptanceVerified": false,
+          "verifiedScope": "당시 전체 서식",
+          "remainingLimit": "이후 Main CSS·TC·harness 변경 및 전체380개/64개 인수 통과로 확대하지 않습니다."
+        },
+        {
+          "kind": "fresh_isolated_build_at_recorded_revision",
+          "ref": "../../../output/token-supply-chain-final-quality-20261013/native/e96d551d-b1b5-4609-ae13-89059acba9e0/build-result.json",
+          "buildReadyRef": "../../../output/token-supply-chain-final-quality-20261013/native/e96d551d-b1b5-4609-ae13-89059acba9e0/build-ready.json",
+          "utcEnd": "2026-10-13T07:26:05Z",
+          "runExitCode": 0,
+          "guardStopped": false,
+          "productAcceptanceVerified": false,
+          "verifiedScope": "당시 고유 출력의 실제 전체 Next 빌드입니다.",
+          "remainingLimit": "후속 Main CSS·TC 변경 이후 빌드·전체 static/coverage/E2E 통과 증거가 아닙니다."
+        },
+        {
+          "kind": "main_partition_actual_browser_failed",
+          "ref": "../../../output/token-supply-chain-final-quality-20261013/native/fixture-suites-c9e9b354-0346-47ef-90bc-c608b3bc3cfb/fixture-main-result.json",
+          "browserRef": "../../../output/token-supply-chain-final-quality-20261013/native/fixture-suites-c9e9b354-0346-47ef-90bc-c608b3bc3cfb/main/playwright-results.json",
+          "aggregateRef": "../../../output/token-supply-chain-final-quality-20261013/native/fixture-suites-c9e9b354-0346-47ef-90bc-c608b3bc3cfb/required-suite-aggregate.json",
+          "utcEnd": "2026-10-13T07:35:48Z",
+          "runExitCode": 1,
+          "guardStopped": false,
+          "testsPassed": 230,
+          "testsFailed": 22,
+          "testsSkipped": 0,
+          "requiredCount": 380,
+          "unexecutedCount": 128,
+          "runtimeVerified": true,
+          "productAcceptanceVerified": false,
+          "allRequiredPassed": false,
+          "verifiedScope": "원380개 중 Main252개를 fresh build로 실행했습니다. 원/현재 line과 stable ID를 유지했습니다.",
+          "remainingLimit": "22실패·다른18문맥128미실행을 PASS로 세지 않습니다. 후속 수정 화면 검증은 별도입니다."
+        },
+        {
+          "kind": "sdk_secret_alias_guard_local_regression",
+          "ref": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-sdk-bundle-alias-green-05-result.json",
+          "logRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-sdk-bundle-alias-green-05.log",
+          "utcEnd": "2026-10-13T07:37:09Z",
+          "runExitCode": 0,
+          "guardStopped": false,
+          "testsPassed": 10,
+          "productAcceptanceVerified": false,
+          "verifiedScope": "허용 SDK의 미사용 환경 변수/저장 키와 금지 비밀값·별칭·구조분해 검사입니다.",
+          "remainingLimit": "전체 static와 고객·운영 보안 인수가 아닙니다."
+        },
+        {
+          "kind": "whole_static_failed_tca_source_identity",
+          "ref": "../../../output/token-supply-chain-final-quality-20261013/native/7be327e1-a808-47a9-aa9a-49fca35607a6/static-result.json",
+          "logRef": "../../../output/token-supply-chain-final-quality-20261013/native/7be327e1-a808-47a9-aa9a-49fca35607a6/static.log",
+          "utcEnd": "2026-10-13T07:39:01Z",
+          "runExitCode": 1,
+          "guardStopped": false,
+          "productAcceptanceVerified": false,
+          "verifiedScope": "정적 경로/클라이언트 검사 뒤 TC63f66 manifest 원문2개 불일치로 중단됐습니다.",
+          "remainingLimit": "TC 독립 보존/새 identity 검증 진행 중입니다. 전체 static FAIL이며 공급망 관련5핀은 유지합니다."
+        },
+        {
+          "kind": "whole_coverage_interrupted_not_completed",
+          "ref": "../../../output/token-supply-chain-final-quality-20261013/native/19ebf6e0-4e62-4910-878d-848a956024ba/coverage-result.json",
+          "interruptionRef": "../../../output/token-supply-chain-final-quality-20261013/native/19ebf6e0-4e62-4910-878d-848a956024ba/coverage-interrupted-for-isolated-debugging.json",
+          "utcEnd": "2026-10-13T04:49:55Z",
+          "runExitCode": 4294967295,
+          "guardStopped": false,
+          "completeSuiteExecuted": false,
+          "productAcceptanceVerified": false,
+          "remainingLimit": "원 출력과 임시 V8 자료를 보존하며 전체 coverage·threshold 통과로 표시하지 않습니다."
+        },
+        {
+          "kind": "remaining_verification_status",
+          "refs": ["07-implementation-progress.md", "09-live-verification-ledger.md"],
+          "runtimeVerified": false,
+          "productAcceptanceVerified": false,
+          "remainingLimit": "platform 전체 여정 미실행입니다. Clerk 준비1PASS≠전체 플랫폼 PASS이며 성능2/3/2초 목표 FAIL입니다."
+        },
+        {
+          "kind": "quality_command_at_recorded_revision",
+          "ref": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-current-typecheck-17-result.json",
+          "startRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-current-typecheck-17-start.json",
+          "logRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-current-typecheck-17.log",
+          "utcStart": "2026-10-13T08:12:45Z",
+          "utcEnd": "2026-10-13T08:13:36Z",
+          "runExitCode": 0,
+          "guardStopped": false,
+          "runtimeVerified": true,
+          "productAcceptanceVerified": false,
+          "verifiedScope": "타입17의 당시 전체 검사입니다.",
+          "remainingLimit": "후속 grid CSS/A079·harness 수정 전 범위이며 최종 전체 품질 PASS로 확대하지 않습니다.",
+          "seconds": 50.352155685424805
+        },
+        {
+          "kind": "quality_command_at_recorded_revision",
+          "ref": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-lint-arch-08-result.json",
+          "startRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-lint-arch-08-start.json",
+          "logRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-lint-arch-08.log",
+          "utcStart": "2026-10-13T08:14:13Z",
+          "utcEnd": "2026-10-13T08:14:34Z",
+          "runExitCode": 0,
+          "guardStopped": false,
+          "runtimeVerified": true,
+          "productAcceptanceVerified": false,
+          "verifiedScope": "계층08의 당시 전체 검사입니다.",
+          "remainingLimit": "후속 grid CSS/A079·harness 수정 전 범위이며 최종 전체 품질 PASS로 확대하지 않습니다.",
+          "seconds": 20.70899200439453
+        },
+        {
+          "kind": "quality_command_at_recorded_revision",
+          "ref": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-lint-full-08-result.json",
+          "startRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-lint-full-08-start.json",
+          "logRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-lint-full-08.log",
+          "utcStart": "2026-10-13T08:15:13Z",
+          "utcEnd": "2026-10-13T08:17:13Z",
+          "runExitCode": 0,
+          "guardStopped": false,
+          "runtimeVerified": true,
+          "productAcceptanceVerified": false,
+          "verifiedScope": "lint08 오류0/기존경고53의 당시 전체 검사입니다.",
+          "remainingLimit": "후속 grid CSS/A079·harness 수정 전 범위이며 최종 전체 품질 PASS로 확대하지 않습니다.",
+          "seconds": 120.91835975646973
+        },
+        {
+          "kind": "quality_command_at_recorded_revision",
+          "ref": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-final-format-check-13-result.json",
+          "startRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-final-format-check-13-start.json",
+          "logRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-final-format-check-13.log",
+          "utcStart": "2026-10-13T08:18:02Z",
+          "utcEnd": "2026-10-13T08:19:00Z",
+          "runExitCode": 0,
+          "guardStopped": false,
+          "runtimeVerified": true,
+          "productAcceptanceVerified": false,
+          "verifiedScope": "서식13의 당시 전체 검사입니다.",
+          "remainingLimit": "후속 grid CSS/A079·harness 수정 전 범위이며 최종 전체 품질 PASS로 확대하지 않습니다.",
+          "seconds": 58.72687816619873
+        },
+        {
+          "kind": "quality_command_at_recorded_revision",
+          "ref": "../../../output/token-supply-chain-final-quality-20261013/native/31131655-fda5-44d2-bca6-dd94a552369f/build-result.json",
+          "utcStart": "2026-10-13T08:20:29Z",
+          "utcEnd": "2026-10-13T08:24:29Z",
+          "runExitCode": 0,
+          "guardStopped": false,
+          "runtimeVerified": true,
+          "productAcceptanceVerified": false,
+          "verifiedScope": "빌드311 PASS·TC449 보완 뒤 실제 검사입니다.",
+          "remainingLimit": "후속 grid CSS/A079 소스 변경 이전입니다. 새 빌드/static·전체 coverage/E2E·64개 최종 수용은 별도입니다."
+        },
+        {
+          "kind": "quality_command_at_recorded_revision",
+          "ref": "../../../output/token-supply-chain-final-quality-20261013/native/d5d6db40-c7e2-4a85-bdeb-27c25f1269bf/static-result.json",
+          "utcStart": "2026-10-13T08:26:30Z",
+          "utcEnd": "2026-10-13T08:26:47Z",
+          "runExitCode": 0,
+          "guardStopped": false,
+          "runtimeVerified": true,
+          "productAcceptanceVerified": false,
+          "verifiedScope": "staticd5 PASS·TC449 보완 뒤 실제 검사입니다.",
+          "remainingLimit": "후속 grid CSS/A079 소스 변경 이전입니다. 새 빌드/static·전체 coverage/E2E·64개 최종 수용은 별도입니다."
+        },
+        {
+          "kind": "actual_sql_http_request_boundaries",
+          "ref": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-supply-chain-request-limits-01-result.json",
+          "startRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-supply-chain-request-limits-01-start.json",
+          "logRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-supply-chain-request-limits-01.log",
+          "utcStart": "2026-10-13T09:25:57Z",
+          "utcEnd": "2026-10-13T09:26:38Z",
+          "runExitCode": 0,
+          "guardStopped": false,
+          "runtimeVerified": true,
+          "productAcceptanceVerified": false,
+          "verifiedScope": "실제SQL/HTTP1시험에서scenario16/17·본문4000/4001bytes·UTF-8/잘못된Content-Length 및 거부 시 revision/evaluation/audit/idempotency 무쓰기를 확인했습니다.",
+          "remainingLimit": "40.69초 국소 시험입니다. p95 목표와 전체 과대 요청/권리 조합 완료가 아닙니다.",
+          "testsPassed": 1,
+          "seconds": 40.69318127632141
+        },
+        {
+          "kind": "actual_analysis_timeout_retry_local_green",
+          "ref": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-analysis-timeout-and-retry-green-01-result.json",
+          "startRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-analysis-timeout-and-retry-green-01-start.json",
+          "logRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-analysis-timeout-and-retry-green-01.log",
+          "utcStart": "2026-10-13T09:49:23Z",
+          "utcEnd": "2026-10-13T09:49:57Z",
+          "runExitCode": 0,
+          "guardStopped": false,
+          "runtimeVerified": true,
+          "productAcceptanceVerified": false,
+          "verifiedScope": "2파일27PASS:lease 내 비동기await·timeout settlement/queued 재시도·late결과 미저장·현재권리/owner/gen/revision/CAS·503 이전표/고정차단입니다.",
+          "remainingLimit": "만료 running UI 복구 P2 및 관련 DB6 검증은 진행 중입니다. 전체 품질/380개/64개나 p95 목표 PASS를 뜻하지 않습니다.",
+          "testsPassed": 27,
+          "seconds": 34.053772926330566
+        },
+        {
+          "kind": "storage_byte_count_meaningful_red",
+          "ref": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-storage-byte-count-red-01-result.json",
+          "startRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-storage-byte-count-red-01-start.json",
+          "logRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-storage-byte-count-red-01.log",
+          "utcStart": "2026-10-13T09:48:01Z",
+          "utcEnd": "2026-10-13T09:48:20Z",
+          "runExitCode": 1,
+          "guardStopped": false,
+          "runtimeVerified": false,
+          "productAcceptanceVerified": false,
+          "verifiedScope": "7시험6PASS/1FAIL로 한정 병렬 byte 조회의 실패를 확인했습니다.",
+          "remainingLimit": "후속GREEN·공유/내보내기 정상 종료 재검증은 아직 확인하지 않았습니다.",
+          "testsPassed": 6,
+          "seconds": 19.109651803970337
+        },
+        {
+          "kind": "actual_timeout_expired_running_local_green",
+          "ref": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-analysis-timeout-and-expired-green-02-result.json",
+          "utcStart": "2026-10-13T09:58:50Z",
+          "utcEnd": "2026-10-13T09:59:49Z",
+          "runExitCode": 0,
+          "guardStopped": false,
+          "seconds": 58.62956428527832,
+          "runtimeVerified": true,
+          "wholeRunPassed": true,
+          "productAcceptanceVerified": false,
+          "verifiedScope": "3파일32 PASS입니다. 남은 lease의 비동기 대기·timeout 실패만의 동일 claim/현재권리/CAS 종결·queued/만료 running 복구·늦은 결과 미저장·503 이전 검증 표/고정 차단을 확인했습니다. CPU·IO 강제중단을 뜻하지 않습니다.",
+          "remainingLimit": "선택한 실행 증거이며 원64개 최종 인수·전체380·coverage/platform 완료와 다릅니다. 추가 성능 최적화/반복 측정은 중단합니다.",
+          "startRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-analysis-timeout-and-expired-green-02-start.json",
+          "logRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-analysis-timeout-and-expired-green-02.log",
+          "testsPassed": 32
+        },
+        {
+          "kind": "actual_legacy_analysis_job_lease_db_regression",
+          "ref": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-analysis-job-lease-db-regression-01-result.json",
+          "utcStart": "2026-10-13T09:51:43Z",
+          "utcEnd": "2026-10-13T09:54:22Z",
+          "runExitCode": 0,
+          "guardStopped": false,
+          "seconds": 158.92544221878052,
+          "runtimeVerified": true,
+          "wholeRunPassed": true,
+          "productAcceptanceVerified": false,
+          "verifiedScope": "기존 실제 SQL6시험에서 성공/일반 실패의 만료 검사·새 worker·취소·rollback·현재 권리와 결과1/receipt를 유지했습니다. 고객/운영 DB가 아닙니다.",
+          "remainingLimit": "선택한 실행 증거이며 원64개 최종 인수·전체380·coverage/platform 완료와 다릅니다. 추가 성능 최적화/반복 측정은 중단합니다.",
+          "startRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-analysis-job-lease-db-regression-01-start.json",
+          "logRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-analysis-job-lease-db-regression-01.log",
+          "testsPassed": 6
+        },
+        {
+          "kind": "actual_storage_byte_count_local_green",
+          "ref": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-storage-byte-count-green-01-result.json",
+          "utcStart": "2026-10-13T10:01:31Z",
+          "utcEnd": "2026-10-13T10:01:42Z",
+          "runExitCode": 0,
+          "guardStopped": false,
+          "seconds": 11.453288316726685,
+          "runtimeVerified": true,
+          "wholeRunPassed": true,
+          "productAcceptanceVerified": false,
+          "verifiedScope": "2파일12 PASS입니다. 정확한 byte 합계·링크 거부·ENOENT/오류 전달·최대32개 조회 묶음을 확인했습니다. 40GiB·여유16GiB·실행당 새 디스크 DB8개/각512MiB를 유지합니다.",
+          "remainingLimit": "선택한 실행 증거이며 원64개 최종 인수·전체380·coverage/platform 완료와 다릅니다. 추가 성능 최적화/반복 측정은 중단합니다.",
+          "startRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-storage-byte-count-green-01-start.json",
+          "logRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-storage-byte-count-green-01.log",
+          "testsPassed": 12
+        },
+        {
+          "kind": "quality_command_at_recorded_revision",
+          "ref": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-current-typecheck-18-result.json",
+          "utcStart": "2026-10-13T10:07:34Z",
+          "utcEnd": "2026-10-13T10:08:02Z",
+          "runExitCode": 2,
+          "guardStopped": false,
+          "seconds": 28.847129106521606,
+          "runtimeVerified": false,
+          "wholeRunPassed": false,
+          "productAcceptanceVerified": false,
+          "verifiedScope": "새 시험의 readonly 요청시각 직접대입/입력union 확인 오류로 type18 exit2입니다. 실패 원문을 보존합니다.",
+          "remainingLimit": "선택한 실행 증거이며 원64개 최종 인수·전체380·coverage/platform 완료와 다릅니다. 추가 성능 최적화/반복 측정은 중단합니다.",
+          "startRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-current-typecheck-18-start.json",
+          "logRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-current-typecheck-18.log"
+        },
+        {
+          "kind": "quality_command_at_recorded_revision",
+          "ref": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-current-typecheck-19-result.json",
+          "utcStart": "2026-10-13T10:13:12Z",
+          "utcEnd": "2026-10-13T10:13:28Z",
+          "runExitCode": 0,
+          "guardStopped": false,
+          "seconds": 16.02953815460205,
+          "runtimeVerified": true,
+          "wholeRunPassed": true,
+          "productAcceptanceVerified": false,
+          "verifiedScope": "mutable clockState·명시 입력 확인의 시험 보강 뒤 현재 전체 타입검사 PASS입니다. 생산 계약은 바꾸지 않았습니다.",
+          "remainingLimit": "선택한 실행 증거이며 원64개 최종 인수·전체380·coverage/platform 완료와 다릅니다. 추가 성능 최적화/반복 측정은 중단합니다.",
+          "startRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-current-typecheck-19-start.json",
+          "logRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-current-typecheck-19.log"
+        },
+        {
+          "kind": "actual_clock_http_request_boundary_regression",
+          "ref": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-request-limits-and-clock-regression-01-result.json",
+          "utcStart": "2026-10-13T10:13:37Z",
+          "utcEnd": "2026-10-13T10:14:11Z",
+          "runExitCode": 0,
+          "guardStopped": false,
+          "seconds": 34.015942335128784,
+          "runtimeVerified": true,
+          "wholeRunPassed": true,
+          "productAcceptanceVerified": false,
+          "verifiedScope": "관련2파일13 PASS입니다. 시험 clock의30초/1초/2초·claim/CAS/무쓰기와 실제 HTTP/SQL 요청 경계의 의미를 유지함을 확인했습니다.",
+          "remainingLimit": "선택한 실행 증거이며 원64개 최종 인수·전체380·coverage/platform 완료와 다릅니다. 추가 성능 최적화/반복 측정은 중단합니다.",
+          "startRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-request-limits-and-clock-regression-01-start.json",
+          "logRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-request-limits-and-clock-regression-01.log",
+          "testsPassed": 13
+        },
+        {
+          "kind": "quality_command_at_recorded_revision",
+          "ref": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-lint-arch-09-result.json",
+          "utcStart": "2026-10-13T10:08:20Z",
+          "utcEnd": "2026-10-13T10:08:51Z",
+          "runExitCode": 0,
+          "guardStopped": false,
+          "seconds": 31.457979917526245,
+          "runtimeVerified": true,
+          "wholeRunPassed": true,
+          "productAcceptanceVerified": false,
+          "verifiedScope": "현재 소스의 전체 계층09 PASS입니다.",
+          "remainingLimit": "선택한 실행 증거이며 원64개 최종 인수·전체380·coverage/platform 완료와 다릅니다. 추가 성능 최적화/반복 측정은 중단합니다.",
+          "startRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-lint-arch-09-start.json",
+          "logRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-lint-arch-09.log"
+        },
+        {
+          "kind": "quality_command_at_recorded_revision",
+          "ref": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-lint-full-09-result.json",
+          "utcStart": "2026-10-13T10:09:07Z",
+          "utcEnd": "2026-10-13T10:11:04Z",
+          "runExitCode": 0,
+          "guardStopped": false,
+          "seconds": 116.9386157989502,
+          "runtimeVerified": true,
+          "wholeRunPassed": true,
+          "productAcceptanceVerified": false,
+          "verifiedScope": "현재 소스의 전체lint09 오류0/기존경고53입니다. 경고0이 아닙니다.",
+          "remainingLimit": "선택한 실행 증거이며 원64개 최종 인수·전체380·coverage/platform 완료와 다릅니다. 추가 성능 최적화/반복 측정은 중단합니다.",
+          "startRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-lint-full-09-start.json",
+          "logRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-lint-full-09.log"
+        },
+        {
+          "kind": "quality_command_at_recorded_revision",
+          "ref": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-final-format-check-14-result.json",
+          "utcStart": "2026-10-13T10:11:16Z",
+          "utcEnd": "2026-10-13T10:12:24Z",
+          "runExitCode": 0,
+          "guardStopped": false,
+          "seconds": 68.29346942901611,
+          "runtimeVerified": true,
+          "wholeRunPassed": true,
+          "productAcceptanceVerified": false,
+          "verifiedScope": "당시 전체 서식14 PASS입니다. 이 문서 갱신 뒤 서식은 별도 확인합니다.",
+          "remainingLimit": "선택한 실행 증거이며 원64개 최종 인수·전체380·coverage/platform 완료와 다릅니다. 추가 성능 최적화/반복 측정은 중단합니다.",
+          "startRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-final-format-check-14-start.json",
+          "logRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-final-format-check-14.log"
+        },
+        {
+          "kind": "quality_command_at_recorded_revision",
+          "ref": "../../../output/token-supply-chain-final-quality-20261013/native/a22a4d8e-65a6-47e0-98d4-4f8385548fb9/build-result.json",
+          "utcStart": "2026-10-13T10:15:20Z",
+          "utcEnd": "2026-10-13T10:19:38Z",
+          "runExitCode": 0,
+          "guardStopped": false,
+          "seconds": 257.80468821525574,
+          "runtimeVerified": true,
+          "wholeRunPassed": true,
+          "productAcceptanceVerified": false,
+          "verifiedScope": "grid CSS·A079 보완 뒤 현재 소스의 실제 고유 빌드a22 PASS·원 설정 복원입니다.",
+          "remainingLimit": "선택한 실행 증거이며 원64개 최종 인수·전체380·coverage/platform 완료와 다릅니다. 추가 성능 최적화/반복 측정은 중단합니다.",
+          "startRef": "../../../output/token-supply-chain-final-quality-20261013/native/a22a4d8e-65a6-47e0-98d4-4f8385548fb9/build-start.json",
+          "logRef": "../../../output/token-supply-chain-final-quality-20261013/native/a22a4d8e-65a6-47e0-98d4-4f8385548fb9/build.log"
+        },
+        {
+          "kind": "quality_command_at_recorded_revision",
+          "ref": "../../../output/token-supply-chain-final-quality-20261013/native/72384131-1784-43b6-9ba8-0cc95c779e89/static-result.json",
+          "utcStart": "2026-10-13T10:20:35Z",
+          "utcEnd": "2026-10-13T10:20:45Z",
+          "runExitCode": 0,
+          "guardStopped": false,
+          "seconds": 9.927485942840576,
+          "runtimeVerified": true,
+          "wholeRunPassed": true,
+          "productAcceptanceVerified": false,
+          "verifiedScope": "현재 빌드a22 대상 static723 PASS입니다. 전체browser/coverage/platform을 대신하지 않습니다.",
+          "remainingLimit": "선택한 실행 증거이며 원64개 최종 인수·전체380·coverage/platform 완료와 다릅니다. 추가 성능 최적화/반복 측정은 중단합니다.",
+          "startRef": "../../../output/token-supply-chain-final-quality-20261013/native/72384131-1784-43b6-9ba8-0cc95c779e89/static-start.json",
+          "logRef": "../../../output/token-supply-chain-final-quality-20261013/native/72384131-1784-43b6-9ba8-0cc95c779e89/static.log"
+        },
+        {
+          "kind": "actual_coverage_guard_preflight_blocked",
+          "ref": "../../../output/token-supply-chain-final-quality-20261013/native/coverage-preflight-blocked-20261013.json",
+          "utc": "2026-10-13T11:46:22Z",
+          "runExitCode": 1,
+          "reasonCode": "TEST_STORAGE_TOTAL",
+          "execSessionId": 16037,
+          "beforeVitest": true,
+          "completeSuiteExecuted": false,
+          "coverageThresholdVerified": false,
+          "totalBytes": 42712863334,
+          "reservationBytes": 805306368,
+          "maxTotalBytes": 42949672960,
+          "fixtureRunTotalBytes": 41981314775,
+          "runtimeVerified": false,
+          "wholeRunPassed": false,
+          "productAcceptanceVerified": false,
+          "verifiedScope": "11:46:22 UTC 실제 guard 전검사에서 TEST_STORAGE_TOTAL로 시험 전에 종료했습니다. Vitest 시작 없음/coverage 미실행입니다. 93ff보다 넓은 기존 보존 roots를 조회해42712863334B+805306368B가40GiB를 초과했습니다.",
+          "remainingLimit": "platform·disabled3·modern Next4 새1GiB도 미실행입니다. 일반352MiB 예약도 불가해 문서 갱신 후 전역 format 재검사는 미실행입니다. 제품 소스는 format14 이후 바꾸지 않았으며 상한 확대·삭제·예약 축소·guard 우회·재실행을 하지 않습니다."
+        }
+      ]
+    },
+    {
+      "id": "TSC-I24",
+      "phase": "DP4",
+      "title": "64개 증거·복원·인수 정리",
+      "ownerLane": "integration",
+      "dependsOn": ["TSC-I23"],
+      "featureIds": [
+        "TSO-F01",
+        "TSO-F02",
+        "TSO-F03",
+        "TSO-F07",
+        "TSO-F09",
+        "TSO-F11",
+        "TSO-F12",
+        "TSO-F14",
+        "TSO-F15"
+      ],
+      "primaryAcceptanceIds": ["TSC-A080"],
+      "apiRefs": [],
+      "knownExistingFiles": [],
+      "deliverable": "64개 기준 증거·16retired·기존55/180/DWI 영향·artifact/hash/복원·고객/운영 보류를 구분해 인계합니다.",
+      "status": "in_progress",
+      "executionEvidence": [
+        {
+          "kind": "local_test_run",
+          "ref": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-6e7-archive-green-01-result.json",
+          "startRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-6e7-archive-green-01-start.json",
+          "logRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-6e7-archive-green-01.log",
+          "utcEnd": "2026-10-13T03:32:06Z",
+          "runExitCode": 0,
+          "guardStopped": false,
+          "selectedTestFiles": [
+            "test/unit/infrastructure/enterprise/supply-chain-6e7e61-archive.test.ts",
+            "test/unit/infrastructure/enterprise/format-pins-replay.test.ts"
+          ],
+          "verifiedScope": "current와 다른 보관6e 핀의 실제 frozen fixture 재현·72 원raw/독립 bundle SHA·위조 거부와 기존5 핀을 확인했습니다.",
+          "runtimeVerified": true,
+          "wholeRunPassed": true,
+          "productAcceptanceVerified": false,
+          "remainingLimit": "기준 전체와 최신 소스 전체 품질 완료를 뜻하지 않습니다. 같은 실행의 시험 수를 작업별 독립 시험으로 합산하지 않습니다."
+        },
+        {
+          "kind": "selected_backup_restore_test",
+          "ref": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-i21-backup-green-03-result.json",
+          "startRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-i21-backup-green-03-start.json",
+          "logRef": "../../operations/enterprise-decision-workflow/implementation-20261010/native/tsc-i21-backup-green-03.log",
+          "utcEnd": "2026-10-12T23:49:17Z",
+          "runExitCode": 0,
+          "guardStopped": false,
+          "selectedTestFiles": [
+            "test/integration/db/enterprise/supply-chain-backup-restore.test.ts"
+          ],
+          "verifiedScope": "선택한 old/new 저장 문서·receipt·현재권리 복원을 확인했습니다.",
+          "runtimeVerified": true,
+          "wholeRunPassed": true,
+          "productAcceptanceVerified": false,
+          "remainingLimit": "64개 최종 인수·전체 품질·전체 역사 artifact/retention/disposition 완료는 아닙니다."
+        },
+        {
+          "kind": "acceptance_evidence_document",
+          "refs": [
+            "08-acceptance-evidence-draft.md",
+            "09-live-verification-ledger.md",
+            "10-local-delivery-evidence.md"
+          ],
+          "runtimeVerified": false,
+          "productAcceptanceVerified": false,
+          "verifiedScope": "현재64/retired16 기준별 증거와 원문 zip/실패/고객 held를 보존합니다. 문서만으로 원기준 PASS를 만들지 않습니다."
+        },
+        {
+          "kind": "delivery_evidence_status_at_recorded_termination",
+          "refs": [
+            "07-implementation-progress.md",
+            "../../../output/token-supply-chain-final-quality-20261013/native/fixture-suites-c9e9b354-0346-47ef-90bc-c608b3bc3cfb/required-suite-aggregate.json",
+            "../../../output/token-supply-chain-final-quality-20261013/native/7be327e1-a808-47a9-aa9a-49fca35607a6/static-result.json"
+          ],
+          "utcEnd": "2026-10-13T07:39:01Z",
+          "runtimeVerified": false,
+          "productAcceptanceVerified": false,
+          "remainingLimit": "20implemented_local/4in_progress·원64/retired16·08/ZIP/CSV 유지. Main22FAIL/128미실행·staticFAIL·coverage중단·platform미실행·성능목표FAIL 및 고객/운영/배포 보류를 보존합니다."
+        },
+        {
+          "kind": "user_direction_and_delivery_boundary",
+          "refs": [
+            "11-known-limitations.md",
+            "09-live-verification-ledger.md",
+            "10-local-delivery-evidence.md",
+            "../../../HANDOFF.md"
+          ],
+          "userQuote": "성능같이 안되는 영역들은 이제 그만하자 더이상 수정 못할것 같아",
+          "runtimeVerified": false,
+          "productAcceptanceVerified": false,
+          "verifiedScope": "추가 성능 최적화·반복 측정과 새 보강 범위 확대를 중단하고 현재 구현의 필수 검증·인수인계만 계속합니다.",
+          "remainingLimit": "20implemented_local·4in_progress·64개 최종수용false/retired16 제외, p95목표FAIL과 A029/A030 일부 구현·양성 증거 부족은 유지합니다. 완료·retired·인수 면제로 바꾸지 않습니다. 고객/운영/push/배포held·원08/ZIP/CSV/실패/계산핀/원문/미커밋을 보존합니다."
+        },
+        {
+          "kind": "final_delivery_with_known_failures_and_unexecuted_gates",
+          "refs": [
+            "07-implementation-progress.md",
+            "10-local-delivery-evidence.md",
+            "11-known-limitations.md",
+            "../../../output/token-supply-chain-final-quality-20261013/native/fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62/required-suite-aggregate.json",
+            "../../../output/token-supply-chain-final-quality-20261013/native/fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62/preserved/preservation.json",
+            "../../../output/token-supply-chain-final-quality-20261013/native/coverage-preflight-blocked-20261013.json"
+          ],
+          "recordedAtUtc": "2026-10-13T11:52:07Z",
+          "runtimeVerified": false,
+          "productAcceptanceVerified": false,
+          "sourceFrozen": true,
+          "finalAcceptanceVerified": false,
+          "verifiedScope": "소스 최종 동결과 실제336 PASS/41 FAIL/3미실행, coverage 시험 전 차단·platform held·정확 설정 복원을 인계합니다. 현재 builda22/static723/common19 등의 PASS는 해당 범위로 보존합니다.",
+          "remainingLimit": "20 implemented_local·4 in_progress/64false·retired16 제외, A029/A030 일부 구현/양성 증거 부족·p95 목표 FAIL을 유지합니다. 원08/ZIP/CSV/currentpins/과거 원문/실패/미커밋 자료와 고객/운영/push held를 유지합니다. 실패 수리·최적화·반복 측정·상한 확대·삭제·새 기능·재실행은 하지 않고 소스 태그도 만들지 않습니다."
+        }
+      ]
+    }
+  ],
+  "newHTTPProposals": ["API-N01", "API-N02", "API-N06", "API-N07"],
+  "prohibitedProductResponsibilities": [
+    "general_DAG",
+    "H_A_M_curve_solver",
+    "RAG_tuning_workbench",
+    "root_time_scheduler",
+    "new_minimax_workforce_optimizer",
+    "ValidationPlan_platform"
+  ],
+  "customerConnection": "held",
+  "operationalDeployment": "separate_authorization",
+  "implementationStarted": true,
+  "implementationStartedAtUtc": "2026-10-12T17:56:37.687378+00:00",
+  "notes": [
+    "I01 결정과 I02/I03 생산자는 로컬 구현됐습니다. 소비자 통합과 해당 기준 판정은 아직 미검증입니다.",
+    "I02 추가 경계 반례와 I03 실제 HTTP 저장/권한 회귀는 후속으로 기록합니다.",
+    "2026-10-13 07:39:01 UTC 정리: Next a79d/1dba4PASS·old-read/provider5PASS·type16/arch07/lint07/fmt10/build e96와 Main230PASS/22FAIL/128미실행·static7beFAIL·coverage중단·platform미실행·성능목표FAIL을 구분합니다. 앞의 메모는 초기 생산자 구현 시점 기록이며 현재 소비자 증거는 각 executionEvidence를 따릅니다.",
+    "09:50 UTC 원장/HANDOFF와 A079 GREEN01(09:49:57 종료,2파일27PASS/34.05초)을 추가 대사했습니다.20/24개 implemented_local·4in_progress 유지,40GiB 승인/493의291ID 관찰·중단 및 정확 설정 복원,Main251PASS/1FAIL·security3/evidence6 정상 종료 PASS·shares4/exports5 raw PASS와 종료 FAIL을 분리합니다. 빌드311/staticd5는 후속 grid CSS/A079 이전이며 관련DB6·만료running P2·용량RED7개6PASS/1FAIL·전체수용/품질/성능 목표는 추가 검증 중입니다.",
+    "2026-10-13 10:20:45 UTC 종료까지 대사:timeout/expired32PASS·DBlease6PASS·storage12PASS·shares5ffc4PASS/정상종료4단계28.037초/원설정복원·type18시험오류→type19PASS/clock+HTTP13PASS·arch09/lint09오류0경고53/format14·현재builda22/static723PASS를 기록했습니다. 원380개93ff 진행·coverage/platform미완료,20implemented_local/4in_progress·64최종false는 유지합니다. 사용자의 추가 성능 개선 중단 지시와11의p95목표FAIL/A029·A030 일부 구현·양성증거 부족을 연결하고 추가 최적화/반복 측정/새 보강 확대 없이 현재 필수검증·인수인계만 계속합니다.",
+    "2026-10-13 11:52:07 UTC 최종 기록:93ff 원380/관찰377·336 PASS/41 FAIL/disabled3 미실행·interrupted=true/allRequiredPassed=false/outerGuardPassedCount4와 tsconfig/next-env 정확 복원을 연결했습니다. coverage adapter는 조직 guard보다 넓은 보존 roots42712863334B+805306368B 예약으로40GiB를 초과해11:46:22 시험 전 실패·Vitest 미시작/coverage 미실행입니다. 실제 wx coverage-preflight-blocked 원본을 연결했으며 platform/disabled3/modern4 새1GiB 및 일반352MiB 예약의 문서 후 전역 format도 미실행입니다. 소스는 format14 이후 바꾸지 않았으며 최종 동결합니다. 41 FAIL은41개 미구현이 아니고20 implemented_local/4 in_progress·64false·p95 FAIL/A029·A030 한계·고객/운영/push held·기존 자료를 유지합니다. 추가 수정·확대·삭제·재실행·예약 축소·guard 우회는 하지 않습니다."
+  ]
+}

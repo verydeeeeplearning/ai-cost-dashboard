@@ -1,0 +1,202 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |dom| test/unit/presentation/enterprise/server-tca-panel.test.tsx (7 tests | 1 failed) 497ms
+   ❯ 서버 TC 현재 접근 projection (7)
+     × 고정 근거를 별도로 표시해도 현재 실행의 지문·엔진 개정을 표시하고 미확인 상태에서는 숨긴다 73ms
+ ❯ |node| test/unit/support/enterprise-test-storage-loader.test.ts (1 test | 1 failed) 796ms
+   × 저장 보호 유틸을 실제 Playwright CommonJS 시험 수집 경로에서도 가져온다 794ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/server-tca-panel.test.tsx > 서버 TC 현재 접근 projection > 고정 근거를 별도로 표시해도 현재 실행의 지문·엔진 개정을 표시하고 미확인 상태에서는 숨긴다
+TestingLibraryElementError: Unable to find an element by: [data-testid="tca-fingerprint"]
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<section[39m
+      [33maria-label[39m=[32m"서버 고정 TC 검토"[39m
+      [33mclass[39m=[32m"_panel_ab6d17 "[39m
+    [36m>[39m
+      [36m<h2>[39m
+        [0m서버 고정 TC 검토[0m
+      [36m</h2>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"_notice_ab6d17"[39m
+      [36m>[39m
+        [36m<svg[39m
+          [33maria-hidden[39m=[32m"true"[39m
+          [33mfill[39m=[32m"none"[39m
+          [33mheight[39m=[32m"24"[39m
+          [33mstroke[39m=[32m"currentColor"[39m
+          [33mstroke-linecap[39m=[32m"round"[39m
+          [33mstroke-linejoin[39m=[32m"round"[39m
+          [33mstroke-width[39m=[32m"1.5"[39m
+          [33mviewBox[39m=[32m"0 0 24 24"[39m
+          [33mwidth[39m=[32m"24"[39m
+        [36m>[39m
+          [36m<circle[39m
+            [33mcx[39m=[32m"12"[39m
+            [33mcy[39m=[32m"12"[39m
+            [33mr[39m=[32m"10"[39m
+          [36m/>[39m
+          [36m<path[39m
+            [33md[39m=[32m"M12 11v6m0-10v1"[39m
+          [36m/>[39m
+        [36m</svg>[39m
+        [36m<div>[39m
+          [36m<strong>[39m
+            [0m서버 저장과 확인 범위[0m
+          [36m</strong>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"_noticeBody_ab6d17"[39m
+          [36m>[39m
+            [0m고정 원장과 근거 개정을 서버에서 확인합니다. 고객 청구·실제 절감액으로 해석하지 않습니다.[0m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+      [36m<label[39m
+        [33mclass[39m=[32m"_form_ab6d17"[39m
+      [36m>[39m
+        [0mTC 검토 이름[0m
+        [36m<input[39m
+          [33mvalue[39m=[32m"PRIVATE-SYNTHETIC-TCA"[39m
+        [36m/>[39m
+      [36m</label>[39m
+      [36m<label[39m
+        [33mclass[39m=[32m"_form_ab6d17"[39m
+      [36m>[39m
+        [0m예상 유효 결과[0m
+        [36m<input[39m
+          [33maria-invalid[39m=[32m"false"[39m
+          [33mdisabled[39m=[32m""[39m
+          [33minputmode[39m=[32m"decimal"[39m
+          [33mvalue[39m=[32m""[39m
+        [36m/>[39m
+      [36m</label>[39m
+      [36m<label>[39m
+        [36m<input[39m
+          [33mchecked[39m=[32m""[39m
+          [33mtype[39m=[32m"checkbox"[39m
+        [36m/>[39m
+        [0m [0m
+        [0m같은 코호트의 결과 정의·기간 완료 확인[0m
+      [36m</label>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"_actions_ab6d17"[39m
+      [36m>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"_button_ab6d17"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m서버 TC 미리보기[0m
+        [36m</button>[39m
+        [36m<button[39m
+          [33maria-describedby[39m=[32m"_r_1_"[39m
+          [33mclass[39m=[32m"_button_ab6d17"[39m
+          [33mdisabled[39m=[32m""[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m서버 TC 고정 저장[0m
+        [36m</button>[39m
+        [36m<span[39m
+          [33mid[39m=[32m"_r_1_"[39m
+        [36m>[39m
+          [0m입력·이전 단계와 현재 처리 상태를 확인해 주세요.[0m
+        [36m</span>[39m
+      [36m</div>[39m
+      [36m<dialog[39m
+        [33maria-labelledby[39m=[32m"_r_2_"[39m
+        [33mclass[39m=[32m"_dialog_ab6d17"[39m
+      [36m>[39m
+        [36m<h2[39m
+          [33mid[39m=[32m"_r_2_"[39m
+        [36m>[39m
+          [0m서버 TC 고정 저장 확인[0m
+        [36m</h2>[39m
+        [36m<p>[39m
+          [0m현재 미리보기와 같은 고정 원장 개정으로 저장합니다.[0m
+        [36m</p>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"_button_ab6d17"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m고정 취소[0m
+        [36m</button>[39m
+        [36m<button[39m
+          [33maria-describedby[39m=[32m"_r_4_"[39m
+          [33mclass[39m=[32m"_button_ab6d17"[39m
+          [33mdisabled[39m=[32m""[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m고정 저장 확인[0m
+        [36m</button>[39m
+        [36m<span[39m
+          [33mid[39m=[32m"_r_4_"[39m
+        [36m>[39m
+          [0m입력·이전 단계와 현재 처리 상태를 확인해 주세요.[0m
+        [36m</span>[39m
+      [36m</dialog>[39m
+      [36m<p>[39m
+        [0m현재 권한 근거[0m
+      [36m</p>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"_actions_ab6d17"[39m
+      [36m>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"_button_ab6d17"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m서버 전체 CSV 받기[0m
+        [36m</button>[39m
+      [36m</div>[39m
+    [36m</section>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ Object.getElementError node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ test/unit/presentation/enterprise/server-tca-panel.test.tsx:97:19
+     95|     }
+     96|     const { rerender } = render(<ServerTcaPanel {...props} />)
+     97|     expect(screen.getByTestId('tca-fingerprint')).toHaveTextContent(vi…
+       |                   ^
+     98|     expect(screen.getByTestId('engine-artifact-hash')).toHaveTextConte…
+     99|     rerender(<ServerTcaPanel {...props} view={{ ...current, access: 'r…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |node| test/unit/support/enterprise-test-storage-loader.test.ts > 저장 보호 유틸을 실제 Playwright CommonJS 시험 수집 경로에서도 가져온다
+Error: Command failed: C:\Program Files\nodejs\node.exe C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\node_modules\.pnpm\@playwright+test@1.63.0\node_modules\@playwright\test\cli.js test native-zoom.spec.ts --list --config test/support/enterprise-ui-v6v7-playwright.config.ts --reporter=list --output C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\.data\enterprise-test-runs\e7890e61-4e84-4e2b-b397-a958ccd9014e\artifacts-storage-loader-list-d556ec81-43b1-4c5f-903b-50f640cfe071\browser
+(node:320144) Warning: Failed to load the ES module: C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\support\enterprise-test-storage.ts. Make sure to set "type": "module" in the nearest package.json file or use the .mjs extension.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+SyntaxError: Cannot use 'import.meta' outside a module
+
+   at native-zoom.spec.ts:8
+
+   6 | import { resolve } from 'node:path'
+   7 | import { mkdir, writeFile } from 'node:fs/promises'
+>  8 | import { enterpriseTestArtifactDirectory } from '../../support/enterprise-test-storage'
+     | ^
+   9 | interface ZoomApi {
+  10 |   tabs: {
+  11 |     query(input: { url: string }): Promise<{ id: number }[]>
+    at Object.<anonymous> (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\enterprise-ui-v6v7\native-zoom.spec.ts:8:1)
+
+Error: No tests found.
+Make sure that arguments are regular expressions matching test files.
+You may need to escape symbols like "$" or "*" and quote the arguments.
+
+ ❯ Object.<anonymous> test/e2e/enterprise-ui-v6v7/native-zoom.spec.ts:8:1
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  2 failed | 6 passed (8)
+   Start at  07:13:12
+   Duration  15.88s (environment 67%, import 13%, tests 8%, setup 6%, transform 5%)
+

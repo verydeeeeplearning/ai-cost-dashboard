@@ -1,0 +1,63 @@
+{
+  "stage": "full-followup",
+  "baselineSha256": "971d488cff386a5a3a38d25c146554f328de68f7f747912da4c2221c2fb63ed9",
+  "port": 3308,
+  "serverPid": 55520,
+  "serverParentPid": 85100,
+  "owner": {
+    "pid": 55520,
+    "ppid": 85100,
+    "utc": "2026-10-13T11:36:51.256Z",
+    "entry": "enterprise-ui-next-http-entry.ts",
+    "tsconfigPath": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\support\\enterprise-ui-server-tsconfig.json",
+    "owningWebpackFlag": "1"
+  },
+  "serverArgv": [
+    "--require",
+    "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\node_modules\\.pnpm\\tsx@4.23.15\\node_modules\\tsx\\dist\\preflight.cjs",
+    "--import",
+    "file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/tsx@4.23.15/node_modules/tsx/dist/loader.mjs",
+    "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\fixture-server-entry.ts"
+  ],
+  "expectedIds": [
+    "4eb83f23d8cdb0ab7871f807ec19d05df31872ad8b6edc01de2dff13f19cd929",
+    "c4ada7d80ecf47f42c6ead11dd5587a83f77d46f38d3e5260e3a9319ff6fb203",
+    "8dc84a18b72fc19932b3ef445358cbd5b6eea96f4ec7ae76416de0bf55016705"
+  ],
+  "preflight": {
+    "registeredDatabase": true,
+    "counts": {
+      "billing_native_ledgers": 0,
+      "billing_heads": 0,
+      "billing_imports": 0,
+      "billing_admissions": 0,
+      "billing_mapping_revisions": 0,
+      "review_signals": 0,
+      "customer_materials": 0,
+      "customer_evaluations": 0,
+      "customer_material_commands": 0,
+      "customer_reviews": 0,
+      "receipts": 0,
+      "artifacts": 0,
+      "shares": 0,
+      "share_events": 0,
+      "tca": 2,
+      "imports": 4,
+      "datasets": 4,
+      "economic": 0,
+      "revenue_imports": 1,
+      "revenue_datasets": 1,
+      "baselines": 0,
+      "audit": 54,
+      "completed_keys": 2
+    },
+    "durable": false,
+    "dataDirectory": null
+  },
+  "bundler": {
+    "requested": "webpack",
+    "owningWebpackFlag": "1",
+    "inheritedOtherBundler": false
+  },
+  "customerIntegration": "held"
+}

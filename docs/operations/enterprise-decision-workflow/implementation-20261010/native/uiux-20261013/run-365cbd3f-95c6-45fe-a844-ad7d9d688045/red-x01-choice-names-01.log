@@ -1,0 +1,48 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ × |dom| test/unit/presentation/enterprise/decision-portfolio-screen.test.tsx > 저장된 투자 조합 그래프 > X01 선택 후보와 근거 상세는 같은 고정 안건·대안 이름을 표시합니다 251ms
+   → expect(element).toHaveTextContent()
+
+Expected element to have text content:
+  고정 안건 1
+Received:
+  후보선택포함 조건선행 의존후보 1제외선택 가능없음후보 2포함선택 가능후보 4후보 3포함선택 가능후보 4후보 4포함선택 가능없음
+ ↓ |dom| test/unit/presentation/enterprise/decision-portfolio-screen.test.tsx > 저장된 투자 조합 그래프 > 평가 목록은 고정 당시 이름·기간·개정으로 구분하고 목록 순번으로 이름을 만들지 않습니다
+ ↓ |dom| test/unit/presentation/enterprise/decision-portfolio-screen.test.tsx > 저장된 투자 조합 그래프 > 선택 후보와 고정 제약을 먼저 보여주고 현재 승인 기록은 별도 상세로 둡니다
+ ↓ |dom| test/unit/presentation/enterprise/decision-portfolio-screen.test.tsx > 저장된 투자 조합 그래프 > 고정 제약과 선택 대안을 한국어로 설명하고 원문은 근거에 보존합니다
+ ↓ |dom| test/unit/presentation/enterprise/decision-portfolio-screen.test.tsx > 저장된 투자 조합 그래프 > 비교 제한 COMPARISON_PERIOD_MISMATCH를 한국어로 설명합니다
+ ↓ |dom| test/unit/presentation/enterprise/decision-portfolio-screen.test.tsx > 저장된 투자 조합 그래프 > 비교 제한 COMPARISON_CURRENCY_MISMATCH를 한국어로 설명합니다
+ ↓ |dom| test/unit/presentation/enterprise/decision-portfolio-screen.test.tsx > 저장된 투자 조합 그래프 > 비교 제한 COMPARISON_COST_SCOPE_MISMATCH를 한국어로 설명합니다
+ ↓ |dom| test/unit/presentation/enterprise/decision-portfolio-screen.test.tsx > 저장된 투자 조합 그래프 > 비교 제한 COMPARISON_COST_SCOPE_UNCONFIRMED를 한국어로 설명합니다
+ ↓ |dom| test/unit/presentation/enterprise/decision-portfolio-screen.test.tsx > 저장된 투자 조합 그래프 > 조회 링크가 현재 선택을 보존하고 선택을 초기화하는 조합 self link는 제공하지 않습니다
+ ↓ |dom| test/unit/presentation/enterprise/decision-portfolio-screen.test.tsx > 저장된 투자 조합 그래프 > 선택과 승인 일치를 각각 표시하고 승인 한도와 배정 잔액을 대사한다
+ ↓ |dom| test/unit/presentation/enterprise/decision-portfolio-screen.test.tsx > 저장된 투자 조합 그래프 > 평가 미선택과 빈 저장 목록에서 금액이나 최신 평가를 만들지 않는다
+ ↓ |dom| test/unit/presentation/enterprise/decision-portfolio-screen.test.tsx > 저장된 투자 조합 그래프 > 미확인 전체와 확인 부분을 구분하고 같은 그래프의 표와 고정 근거를 연다
+ ↓ |dom| test/unit/presentation/enterprise/decision-portfolio-screen.test.tsx > 저장된 투자 조합 그래프 > 명시 선택만 요청하고 제한된 비교를 비용 차액·최적 순위로 바꾸지 않는다
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/decision-portfolio-screen.test.tsx > 저장된 투자 조합 그래프 > X01 선택 후보와 근거 상세는 같은 고정 안건·대안 이름을 표시합니다
+Error: expect(element).toHaveTextContent()
+
+Expected element to have text content:
+  고정 안건 1
+Received:
+  후보선택포함 조건선행 의존후보 1제외선택 가능없음후보 2포함선택 가능후보 4후보 3포함선택 가능후보 4후보 4포함선택 가능없음
+ ❯ test/unit/presentation/enterprise/decision-portfolio-screen.test.tsx:21:21
+     19|     const table = screen.getByRole('table', { name: '조합의 선택 후보와 포함 조건'…
+     20|     for (const choice of dto.evaluation!.choices) {
+     21|       expect(table).toHaveTextContent(choice.display.caseName)
+       |                     ^
+     22|       expect(table).toHaveTextContent(choice.display.alternativeName)
+     23|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 12 skipped (13)
+   Start at  01:15:54
+   Duration  6.27s (environment 42%, import 27%, setup 15%, transform 13%, tests 4%)
+

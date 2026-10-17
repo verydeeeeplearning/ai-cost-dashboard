@@ -3,25 +3,40 @@ import type { DecisionWorkspaceDto } from '@/application/enterprise/dtos/decisio
 import { evaluateFixedDecisionWorkflow } from '@/application/enterprise/use-cases/evaluate-decision-workflow'
 import { decisionComparisonGraphs } from '@/application/enterprise/mappers/decision-comparison-graphs'
 import { alternativeToDto } from '@/application/enterprise/mappers/alternative'
+import type { EnterpriseScope } from '@/domain/enterprise/context'
 import {
-  caseRevision,
+  caseRevision as fixtureCaseRevision,
   decisionScope,
   makeAlternative,
   uid,
 } from '../unit/domain/enterprise/decision-fixtures'
 
 /** 표현·상호작용 시험용이며 실제 저장·산술 검증은 SQL/HTTP 시험에서 수행합니다. */
-export async function decisionWorkspaceScreenFixture(): Promise<DecisionWorkspaceDto> {
+export async function decisionWorkspaceScreenFixture(
+  scope: EnterpriseScope = decisionScope,
+): Promise<DecisionWorkspaceDto> {
+  const caseRevision = {
+    ...fixtureCaseRevision,
+    ...scope,
+    targets: fixtureCaseRevision.targets.map((target) => ({ ...target, ...scope })),
+  }
   const alternatives = [
     { ...makeAlternative(6), name: '현행 상담 지원', changeType: 'status_quo' as const },
     { ...makeAlternative(8), name: 'API 구성 개선' },
-  ]
+  ].map((alternative) => ({
+    ...alternative,
+    ...scope,
+    components: alternative.components.map((component) => ({
+      ...component,
+      target: component.target ? { ...component.target, ...scope } : null,
+    })),
+  }))
   const document = await evaluateFixedDecisionWorkflow(
     { caseRevision, alternatives, tcaInputs: [] },
     { sha256Hex: async (v) => createHash('sha256').update(v).digest('hex') },
   )
   const record = {
-    ...decisionScope,
+    ...scope,
     id: uid(90),
     caseRevisionId: caseRevision.id,
     document,
@@ -51,7 +66,7 @@ export async function decisionWorkspaceScreenFixture(): Promise<DecisionWorkspac
     syntheticDependency: true,
     decisionCase: {
       decisionCase: {
-        ...decisionScope,
+        ...scope,
         id: caseRevision.entityId,
         currentRevisionId: caseRevision.id,
         generation: 1,

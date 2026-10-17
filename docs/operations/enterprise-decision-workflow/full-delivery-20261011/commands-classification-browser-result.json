@@ -1,0 +1,87 @@
+{
+  "status": "partial_scope_verified",
+  "browser": "CUA in-app browser",
+  "environment": "product React and route factories with isolated PGlite synthetic membership; not Next/Clerk",
+  "investment": {
+    "writes": [
+      {
+        "status": 201,
+        "kind": "decisions"
+      },
+      {
+        "status": 201,
+        "kind": "authorizations"
+      },
+      {
+        "status": 201,
+        "kind": "reserve"
+      },
+      {
+        "status": 201,
+        "kind": "link"
+      },
+      {
+        "status": 201,
+        "kind": "release"
+      }
+    ],
+    "approvedLimit": "100000 USD",
+    "reservedAmount": "72836.064 USD",
+    "linkedRemaining": "27163.936 USD",
+    "releasedRemaining": "100000 USD",
+    "refreshRestored": true,
+    "revokedResponse": 404,
+    "auditDelta": 5
+  },
+  "paymentClassification": {
+    "initialKRW": "4000000",
+    "capitalKRW": "2000000",
+    "dimensionsOverlap": true,
+    "cashKRW": "6100000",
+    "periodCostKRW": "3050000",
+    "explicitSelection": true,
+    "reloadRestored": true,
+    "revokedResponse": 404,
+    "readAuditDelta": 0
+  },
+  "limitations": [
+    "v2 investment link preflight failed because harness baseline-mapping GET route was missing; v3 added existing route factory and all five commands passed",
+    "v3 screenshots precede later shared form styling and restored approval basis copy fix; recheck visuals in final screen verification",
+    "cash mobile effective width368 documentWidth370: 2px horizontal overflow remains for DWI41",
+    "full Next/Clerk, 11 final gates, PostgreSQL concurrency and full coverage pending"
+  ],
+  "evidence": [
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/commands-classification-browser-v2/server-final.json",
+      "sha256": "74fbb5dcfab40ddac84bbfa59e8301aaf8abaa1d63324faeee07d43a0a920914"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/commands-classification-browser-v3/server-final.json",
+      "sha256": "3f8b142079815921b2121094dc7b73bc86ec736f535634f174f0c147db77feb9"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/commands-classification-browser-v2/cash-classification-desktop.png",
+      "sha256": "f10350f584c225284a9a277830f1a6ef3d20b30aa37b260cc572dcd9361af3a0"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/commands-classification-browser-v2/cash-classification-mobile.png",
+      "sha256": "086b0fd744e279f4e38c597074802a418fdd8dcf7412d836029d269e64b3b3c1"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/commands-classification-browser-v2/cash-revoked.png",
+      "sha256": "64fabccd7a1848a90844a51125331653f13de88c23d8faf6ee531613f707c003"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/commands-classification-browser-v3/budget-linked.png",
+      "sha256": "ace708b7c6aca1b832b77bd3426f38a98f04d052e88026bf5c2b0f2d9080ad03"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/commands-classification-browser-v3/budget-released.png",
+      "sha256": "9ac007bcb5d4c951550c5da703b2ac18df6559776118a6689d1496ab6f178b55"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/commands-classification-browser-v3/investment-revoked.png",
+      "sha256": "25a112da76d03aa43dd59914fcca568f7ebeb125cdd8dd324841f021dc0c87e0"
+    }
+  ]
+}

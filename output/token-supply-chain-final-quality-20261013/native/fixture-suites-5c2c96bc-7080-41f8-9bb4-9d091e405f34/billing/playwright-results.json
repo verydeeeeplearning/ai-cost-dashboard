@@ -1,0 +1,204 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\node_modules\\.pnpm\\@playwright+test@1.63.0\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--config",
+      "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\fixture-stage.config.ts"
+    ],
+    "configFile": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\fixture-stage.config.ts",
+    "rootDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/output/token-supply-chain-final-quality-20261013/native/fixture-suites-5c2c96bc-7080-41f8-9bb4-9d091e405f34/billing/browser",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "enterprise-ui-v6v7/billing-measurement-regression.spec.ts",
+          "enterprise-ui-v6v7/billing-scope.spec.ts"
+        ],
+        "timeout": 300000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-5c2c96bc-7080-41f8-9bb4-9d091e405f34\\billing\\playwright-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "enterprise-ui-v6v7\\billing-measurement-regression.spec.ts",
+      "file": "enterprise-ui-v6v7/billing-measurement-regression.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "J07 기존 공수·품질 actual Next 저장·정정·재방문과 합성 계획",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 132276,
+                  "error": {
+                    "message": "TimeoutError: locator.inputValue: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('region', { name: '서버 실적 확인·정정', exact: true }).getByLabel('실적 JSON 입력', { exact: true })\u001b[22m\n",
+                    "stack": "TimeoutError: locator.inputValue: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('region', { name: '서버 실적 확인·정정', exact: true }).getByLabel('실적 JSON 입력', { exact: true })\u001b[22m\n\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\billing-measurement-regression.spec.ts:72:67",
+                    "location": {
+                      "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\billing-measurement-regression.spec.ts",
+                      "column": 67,
+                      "line": 72
+                    },
+                    "snippet": "  70 |     await expect(saved).toContainText(oldRevision)\n  71 |     const text = JSON.parse(\n> 72 |       await measurement.getByLabel('실적 JSON 입력', { exact: true }).inputValue(),\n     |                                                                   ^\n  73 |     )\n  74 |     if (kind === 'labor') text[1].value.quantity = '900'\n  75 |     else text[0].jointPassedCount = '85'"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\billing-measurement-regression.spec.ts",
+                        "column": 67,
+                        "line": 72
+                      },
+                      "message": "TimeoutError: locator.inputValue: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('region', { name: '서버 실적 확인·정정', exact: true }).getByLabel('실적 JSON 입력', { exact: true })\u001b[22m\n\n\n  70 |     await expect(saved).toContainText(oldRevision)\n  71 |     const text = JSON.parse(\n> 72 |       await measurement.getByLabel('실적 JSON 입력', { exact: true }).inputValue(),\n     |                                                                   ^\n  73 |     )\n  74 |     if (kind === 'labor') text[1].value.quantity = '900'\n  75 |     else text[0].jointPassedCount = '85'\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\billing-measurement-regression.spec.ts:72:67"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T22:04:23.098Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-5c2c96bc-7080-41f8-9bb4-9d091e405f34\\billing\\browser\\enterprise-ui-v6v7-billing-a5ea6-ctual-Next-저장·정정·재방문과-합성-계획-chromium\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-5c2c96bc-7080-41f8-9bb4-9d091e405f34\\billing\\browser\\enterprise-ui-v6v7-billing-a5ea6-ctual-Next-저장·정정·재방문과-합성-계획-chromium\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-5c2c96bc-7080-41f8-9bb4-9d091e405f34\\billing\\browser\\enterprise-ui-v6v7-billing-a5ea6-ctual-Next-저장·정정·재방문과-합성-계획-chromium\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\billing-measurement-regression.spec.ts",
+                    "column": 67,
+                    "line": 72
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "15c1cfc7fafe532d2571-4c23f46176a58ccc70a0",
+          "file": "enterprise-ui-v6v7/billing-measurement-regression.spec.ts",
+          "line": 34,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "enterprise-ui-v6v7\\billing-scope.spec.ts",
+      "file": "enterprise-ui-v6v7/billing-scope.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "J07 청구 서버 import·명시정정·mapping CAS·현재head 비교·과거보존·재방문·모바일",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 123373,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T22:06:37.346Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4fd47987e1aea1f3adcc-5a712b587ba9e7496cb6",
+          "file": "enterprise-ui-v6v7/billing-scope.spec.ts",
+          "line": 72,
+          "column": 5
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-15T22:04:22.396Z",
+    "duration": 259216.483,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

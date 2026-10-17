@@ -1,0 +1,84 @@
+"""최종 기록 기준을 대사하고 원 조건을 유지한 채 추적표를 동기화합니다."""
+from pathlib import Path
+from datetime import datetime, timezone
+import csv
+import hashlib
+import json
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[5]
+PLAN = ROOT / 'docs/plans/uiux-diagnostic-improvements'
+REL = HERE.relative_to(ROOT).as_posix()
+resolution = HERE / 'main-e2e-preservation-resolution.json'
+recovered = json.loads(resolution.read_text(encoding='utf-8')) if resolution.exists() else {}
+if recovered.get('status') not in ['restored_all_original_hashes', 'restored_user_approved_canonical'] or not recovered.get('allCanonicalHashesMatch') or recovered.get('restoredFiles') != 51:
+    raise RuntimeError('기존 검증 산출물 51개 경로의 쓰기 영향이 해결되지 않았습니다. 최종 기준을 일괄 승격하지 않습니다.')
+if recovered.get('status') == 'restored_user_approved_canonical':
+    assert json.loads((HERE / recovered['userApproval']).read_text(encoding='utf-8'))['userAnswer'] == '검증된 보관 원본으로 되놓고 계속'
+quality = json.loads((HERE / 'quality-matrix.json').read_text(encoding='utf-8'))
+assert len(quality['commands']) == 11
+assert all(row['status'] in ['PASS', 'FAIL', 'NOT_RUN'] for row in quality['commands'])
+acceptance_path = PLAN / 'acceptance.json'
+tasks_path = PLAN / 'task-ledger.json'
+csv_path = PLAN / 'traceability.csv'
+for path in [acceptance_path, tasks_path, csv_path]:
+    data = path.read_bytes()
+    backup = HERE / (hashlib.sha256(data).hexdigest() + '.final-ledger-before')
+    if not backup.exists():
+        backup.write_bytes(data)
+acceptance = json.loads(acceptance_path.read_text(encoding='utf-8'))
+tasks = json.loads(tasks_path.read_text(encoding='utf-8'))
+criteria = {row['id']: row for row in acceptance['criteria']}
+immutable = {key: {field: row[field] for field in ['id', 'taskId', 'issues', 'title', 'given', 'when', 'then', 'verification']} for key, row in criteria.items()}
+updates = {
+    'UXA-004': (['storage-cap-80gb-approval.json', 'storage-cap-48gib-approval.json', 'guard-evidence-final.json', 'INCIDENT-20261014.md'], '현재 승인 80GB와 이전48GiB 상한의 전후 guard·예약·미실행을 대사했습니다. 잘못된 일반 E2E의 505개 출력 경로 누락은 사고로 기록하고 중앙 root를 보강했습니다. 후속 통과로 과거 누락을 지우지 않습니다.'),
+    'UXA-005': (['final-ui-server-stop-proof.json', 'quality-matrix.json', 'INCIDENT-20261014.md'], '소유 PID만 종료했습니다. 일반 E2E의 기본 포트/출력 격리 누락과 관찰된 3192 연결 거부를 기록하고 그 진입점을 차단했습니다. 고유 port/output을 주는 전용 suite 경로로 수정했습니다.'),
+    'UXA-069': (['final-ui-server-stop-proof.json'], '마지막 소유 Next 서버의 정상 종료·같은 DB close 1회·설정 정확 복원을 확인했습니다. 앞선 OOM 실행의 정상 종료 미수신은 별도 제한으로 보존합니다.'),
+    'UXA-070': (['critique-combined-final-copy.md', 'facts-final-current-confirmation.md'], '같은 명시 범위의 독립 A/B는 28/40, P0/P1 미해결 0건입니다. 실제 고객·사용자 시험이 아니며 마지막 표시 변경의 후속 확인 범위를 명시했습니다.'),
+    'UXA-072': (['design-finalization-limit.md', 'FINAL-REPORT.md'], 'DA의 실제 DELIVERED_WITH_LIMITATIONS와 stale craft·사업 확인·minor 제한을 보고했습니다. 별도 최신 판단은 종료된 최종 보고서의 전체 PASS를 뜻하지 않습니다.'),
+    'UXA-073': (['quality-matrix.json', 'FINAL-REPORT.md'], '11개 명령별 실제 결과·미실행 사유를 연결했습니다. 이 기록 기준의 확인을 전체 품질 통과로 바꾸지 않습니다.'),
+    'UXA-076': (['FINAL-REPORT.md', 'completion-audit-independent.md'], '78개 조건별 주증거·현재 상태와 26개 작업·추적표를 대사했습니다. 기존 64기준/380시험 원장은 별도로 보존했습니다.'),
+    'UXA-077': (['INCIDENT-20261014.md', 'main-e2e-preservation-resolution.json', 'canonical-recovery-user-approval.json'], '기존 출력 51개 경로의 쓰기를 기록했습니다. 사용자 승인으로 hash가 확인된 보관 시점으로 복구하고 사고 뒤 bytes도 유지했습니다. 사고 직전 bytes의 완전 동일성은 미확정입니다. reset/clean/일괄 restore는 사용하지 않았습니다.'),
+    'UXA-078': (['FINAL-REPORT.md'], '실제 고객 연결·main/branch/tag push·운영 DB·환경 변경·배포를 실행하지 않았으며 별도 명시 승인 경계를 기록했습니다.'),
+}
+for key, (paths, note) in updates.items():
+    evidence = [REL + '/' + p for p in paths]
+    assert all((ROOT / p).is_file() for p in evidence), evidence
+    row = criteria[key]
+    row['status'] = 'verified_local'
+    row['evidence'] = list(dict.fromkeys([*row.get('evidence', []), *evidence]))
+    row['verificationNotes'] = note
+assert immutable == {key: {field: row[field] for field in immutable[key]} for key, row in criteria.items()}
+for row in criteria.values():
+    assert row['evidence'] or row.get('verificationNotes'), row['id']
+    assert all((ROOT / path).is_file() for path in row['evidence']), row['id']
+whole_quality = all(row['status'] == 'PASS' for row in quality['commands'])
+acceptance['status'] = 'implemented_local_with_limitations'
+acceptance['wholeQualityPassed'] = whole_quality
+acceptance['finalImplementationAccepted'] = False
+acceptance['remainingLimitations'] = ['DA 최종 stale craft 기록과 원계획 순서의 제한', '고객·운영 반영 보류'] + ([] if whole_quality else ['공통 11개 품질 명령 전체 통과 아님'])
+acceptance_path.write_text(json.dumps(acceptance, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+for task in tasks['tasks']:
+    rows = [criteria[key] for key in task['acceptanceIds']]
+    if all(row['status'] == 'verified_local' for row in rows):
+        task['status'] = 'verified_local'
+    task['evidence'] = list(dict.fromkeys([*task.get('evidence', []), *[p for row in rows for p in row['evidence']]]))
+tasks['status'] = 'implemented_local_with_limitations'
+tasks['wholeQualityPassed'] = whole_quality
+tasks['finalImplementationAccepted'] = False
+tasks_path.write_text(json.dumps(tasks, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+with csv_path.open('r', encoding='utf-8-sig', newline='') as stream:
+    reader = csv.DictReader(stream)
+    fields = reader.fieldnames
+    records = list(reader)
+assert len(records) == 78 and {row['수용기준'] for row in records} == set(criteria)
+for row in records:
+    row['상태'] = criteria[row['수용기준']]['status']
+with csv_path.open('w', encoding='utf-8', newline='') as stream:
+    writer = csv.DictWriter(stream, fieldnames=fields, lineterminator='\n')
+    writer.writeheader()
+    writer.writerows(records)
+index = {'generatedAt': datetime.now(timezone.utc).isoformat(), 'scope': '78 original criteria; record completion is not whole product acceptance', 'criteriaCount':78, 'taskCount':26, 'wholeQualityPassed':whole_quality, 'finalImplementationAccepted':False, 'criteria':list(criteria.values())}
+with (HERE / 'acceptance-evidence-final.json').open('x', encoding='utf-8') as stream:
+    json.dump(index, stream, ensure_ascii=False, indent=2)
+print(json.dumps({'verifiedCriteria':sum(c['status']=='verified_local' for c in criteria.values()), 'verifiedTasks':sum(t['status']=='verified_local' for t in tasks['tasks']), 'wholeQualityPassed':whole_quality,'finalImplementationAccepted':False}))

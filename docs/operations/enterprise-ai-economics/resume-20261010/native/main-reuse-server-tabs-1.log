@@ -1,0 +1,352 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |dom| test/unit/presentation/enterprise/main-ui-reuse.test.tsx (8 tests | 1 failed) 1792ms
+   ❯ 전사 화면의 Main 공통 탭 연결 (8)
+     × 서버 검토 탭은 연결 오류를 유지하면서 선택한 화면을 주소와 세션에 기록합니다 1066ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/main-ui-reuse.test.tsx > 전사 화면의 Main 공통 탭 연결 > 서버 검토 탭은 연결 오류를 유지하면서 선택한 화면을 주소와 세션에 기록합니다
+TestingLibraryElementError: Found multiple elements with the role "alert"
+
+Here are the matching elements:
+
+Ignored nodes: comments, script, style
+[36m<p[39m
+  [33mclass[39m=[32m"_error_ab6d17"[39m
+  [33mrole[39m=[32m"alert"[39m
+[36m>[39m
+  [0m이 합성 검증 공간은 지정한 전용 localhost 시험 서버에서 실행합니다.[0m
+[36m</p>[39m
+
+Ignored nodes: comments, script, style
+[36m<div[39m
+  [33maria-busy[39m=[32m"false"[39m
+  [33mdata-enterprise-state[39m=[32m"K09"[39m
+  [33mrole[39m=[32m"alert"[39m
+[36m>[39m
+  [36m<section[39m
+    [33maria-label[39m=[32m"자료 처리를 완료하지 못했습니다"[39m
+    [33mclass[39m=[32m"_panel_ab6d17 "[39m
+  [36m>[39m
+    [36m<h2>[39m
+      [0m자료 처리를 완료하지 못했습니다[0m
+    [36m</h2>[39m
+    [36m<p>[39m
+      [0m요청 처리에 실패했습니다. 입력을 보존했습니다. 현재 조회와 같은 요청 재시도를 구분해 사용해 주세요.[0m
+    [36m</p>[39m
+  [36m</section>[39m
+[36m</div>[39m
+
+(If this is intentional, then use the `*AllBy*` variant of the query (like `queryAllByText`, `getAllByText`, or `findAllByText`)).
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"_stack_ab6d17"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"_notice_ab6d17"[39m
+      [36m>[39m
+        [36m<svg[39m
+          [33maria-hidden[39m=[32m"true"[39m
+          [33mfill[39m=[32m"none"[39m
+          [33mheight[39m=[32m"24"[39m
+          [33mstroke[39m=[32m"currentColor"[39m
+          [33mstroke-linecap[39m=[32m"round"[39m
+          [33mstroke-linejoin[39m=[32m"round"[39m
+          [33mstroke-width[39m=[32m"1.5"[39m
+          [33mviewBox[39m=[32m"0 0 24 24"[39m
+          [33mwidth[39m=[32m"24"[39m
+        [36m>[39m
+          [36m<circle[39m
+            [33mcx[39m=[32m"12"[39m
+            [33mcy[39m=[32m"12"[39m
+            [33mr[39m=[32m"10"[39m
+          [36m/>[39m
+          [36m<path[39m
+            [33md[39m=[32m"M12 11v6m0-10v1"[39m
+          [36m/>[39m
+        [36m</svg>[39m
+        [36m<div>[39m
+          [36m<strong>[39m
+            [0m전용 로컬 HTTP·격리 DB[0m
+          [36m</strong>[39m
+          [36m<p>[39m
+            [0m기존 typed handler와 현재 DB 권한을 사용하는 합성 시험입니다. 실제 고객 연동·Clerk 로그인·운영 DB 검증은 포함하지 않습니다.[0m
+          [36m</p>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+      [36m<a[39m
+        [33mclass[39m=[32m"_button_ab6d17"[39m
+        [33mhref[39m=[32m"/enterprise/demo"[39m
+      [36m>[39m
+        [0m11개 합성 시연 화면 열기[0m
+      [36m</a>[39m
+      [36m<div>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"_error_ab6d17"[39m
+          [33mrole[39m=[32m"alert"[39m
+        [36m>[39m
+          [0m이 합성 검증 공간은 지정한 전용 localhost 시험 서버에서 실행합니다.[0m
+        [36m</p>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"_button_ab6d17"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m같은 서버 요청 재시도[0m
+        [36m</button>[39m
+      [36m</div>[39m
+      [36m<section[39m
+        [33maria-label[39m=[32m"서버 상태 복구"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33maria-busy[39m=[32m"false"[39m
+          [33mdata-enterprise-state[39m=[32m"K09"[39m
+          [33mrole[39m=[32m"alert"[39m
+        [36m>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"자료 처리를 완료하지 못했습니다"[39m
+            [33mclass[39m=[32m"_panel_ab6d17 "[39m
+          [36m>[39m
+            [36m<h2>[39m
+              [0m자료 처리를 완료하지 못했습니다[0m
+            [36m</h2>[39m
+            [36m<p>[39m
+              [0m요청 처리에 실패했습니다. 입력을 보존했습니다. 현재 조회와 같은 요청 재시도를 구분해 사용해 주세요.[0m
+            [36m</p>[39m
+          [36m</section>[39m
+        [36m</div>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"_button_ab6d17"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m현재 권한으로 기록 다시 확인[0m
+        [36m</button>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"_button_ab6d17"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m같은 요청 재시도 · 입력 유지[0m
+        [36m</button>[39m
+        [36m<dialog[39m
+          [33maria-labelledby[39m=[32m"_r_1_"[39m
+          [33mclass[39m=[32m"_dialog_ab6d17"[39m
+        [36m>[39m
+          [36m<h2[39m
+            [33mid[39m=[32m"_r_1_"[39m
+          [36m>[39m
+            [0m현재 권한 담당 역할 확인[0m
+          [36m</h2>[39m
+          [36m<p>[39m
+            [0m조직 소유자·관리자에게 현재 조직 멤버십과 해당 자료의 read/process 권리를 확인합니다. 이 버튼은 권리를 변경하거나 외부 메시지를 발송하지 않습니다.[0m
+          [36m</p>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"_button_ab6d17"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0m권한 안내 닫기[0m
+          [36m</button>[39m
+        [36m</dialog>[39m
+      [36m</section>[39m
+      [36m<div[39m
+        [33maria-label[39m=[32m"서버 검토"[39m
+        [33mclass[39m=[32m"_tabs_6abbfa"[39m
+        [33mrole[39m=[32m"tablist"[39m
+      [36m>[39m
+        [36m<button[39m
+          [33maria-controls[39m=[32m"_r_0_"[39m
+          [33maria-selected[39m=[32m"true"[39m
+          [33mid[39m=[32m"_r_0_-0"[39m
+          [33mrole[39m=[32m"tab"[39m
+          [33mtabindex[39m=[32m"0"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0mTC 고정[0m
+        [36m</button>[39m
+        [36m<button[39m
+          [33maria-controls[39m=[32m"_r_0_"[39m
+          [33maria-selected[39m=[32m"false"[39m
+          [33mid[39m=[32m"_r_0_-1"[39m
+          [33mrole[39m=[32m"tab"[39m
+          [33mtabindex[39m=[32m"-1"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m실적·경제성[0m
+        [36m</button>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33maria-labelledby[39m=[32m"_r_0_-0"[39m
+        [33mclass[39m=[32m"_stack_ab6d17"[39m
+        [33mid[39m=[32m"_r_0_"[39m
+        [33mrole[39m=[32m"tabpanel"[39m
+      [36m/>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"_stack_ab6d17"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"_notice_ab6d17"[39m
+      [36m>[39m
+        [36m<svg[39m
+          [33maria-hidden[39m=[32m"true"[39m
+          [33mfill[39m=[32m"none"[39m
+          [33mheight[39m=[32m"24"[39m
+          [33mstroke[39m=[32m"currentColor"[39m
+          [33mstroke-linecap[39m=[32m"round"[39m
+          [33mstroke-linejoin[39m=[32m"round"[39m
+          [33mstroke-width[39m=[32m"1.5"[39m
+          [33mviewBox[39m=[32m"0 0 24 24"[39m
+          [33mwidth[39m=[32m"24"[39m
+        [36m>[39m
+          [36m<circle[39m
+            [33mcx[39m=[32m"12"[39m
+            [33mcy[39m=[32m"12"[39m
+            [33mr[39m=[32m"10"[39m
+          [36m/>[39m
+          [36m<path[39m
+            [33md[39m=[32m"M12 11v6m0-10v1"[39m
+          [36m/>[39m
+        [36m</svg>[39m
+        [36m<div>[39m
+          [36m<strong>[39m
+            [0m전용 로컬 HTTP·격리 DB[0m
+          [36m</strong>[39m
+          [36m<p>[39m
+            [0m기존 typed handler와 현재 DB 권한을 사용하는 합성 시험입니다. 실제 고객 연동·Clerk 로그인·운영 DB 검증은 포함하지 않습니다.[0m
+          [36m</p>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+      [36m<a[39m
+        [33mclass[39m=[32m"_button_ab6d17"[39m
+        [33mhref[39m=[32m"/enterprise/demo"[39m
+      [36m>[39m
+        [0m11개 합성 시연 화면 열기[0m
+      [36m</a>[39m
+      [36m<div>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"_error_ab6d17"[39m
+          [33mrole[39m=[32m"alert"[39m
+        [36m>[39m
+          [0m이 합성 검증 공간은 지정한 전용 localhost 시험 서버에서 실행합니다.[0m
+        [36m</p>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"_button_ab6d17"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m같은 서버 요청 재시도[0m
+        [36m</button>[39m
+      [36m</div>[39m
+      [36m<section[39m
+        [33maria-label[39m=[32m"서버 상태 복구"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33maria-busy[39m=[32m"false"[39m
+          [33mdata-enterprise-state[39m=[32m"K09"[39m
+          [33mrole[39m=[32m"alert"[39m
+        [36m>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"자료 처리를 완료하지 못했습니다"[39m
+            [33mclass[39m=[32m"_panel_ab6d17 "[39m
+          [36m>[39m
+            [36m<h2>[39m
+              [0m자료 처리를 완료하지 못했습니다[0m
+            [36m</h2>[39m
+            [36m<p>[39m
+              [0m요청 처리에 실패했습니다. 입력을 보존했습니다. 현재 조회와 같은 요청 재시도를 구분해 사용해 주세요.[0m
+            [36m</p>[39m
+          [36m</section>[39m
+        [36m</div>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"_button_ab6d17"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m현재 권한으로 기록 다시 확인[0m
+        [36m</button>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"_button_ab6d17"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m같은 요청 재시도 · 입력 유지[0m
+        [36m</button>[39m
+        [36m<dialog[39m
+          [33maria-labelledby[39m=[32m"_r_1_"[39m
+          [33mclass[39m=[32m"_dialog_ab6d17"[39m
+        [36m>[39m
+          [36m<h2[39m
+            [33mid[39m=[32m"_r_1_"[39m
+          [36m>[39m
+            [0m현재 권한 담당 역할 확인[0m
+          [36m</h2>[39m
+          [36m<p>[39m
+            [0m조직 소유자·관리자에게 현재 조직 멤버십과 해당 자료의 read/process 권리를 확인합니다. 이 버튼은 권리를 변경하거나 외부 메시지를 발송하지 않습니다.[0m
+          [36m</p>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"_button_ab6d17"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0m권한 안내 닫기[0m
+          [36m</button>[39m
+        [36m</dialog>[39m
+      [36m</section>[39m
+      [36m<div[39m
+        [33maria-label[39m=[32m"서버 검토"[39m
+        [33mclass[39m=[32m"_tabs_6abbfa"[39m
+        [33mrole[39m=[32m"tablist"[39m
+      [36m>[39m
+        [36m<button[39m
+          [33maria-controls[39m=[32m"_r_0_"[39m
+          [33maria-selected[39m=[32m"true"[39m
+          [33mid[39m=[32m"_r_0_-0"[39m
+          [33mrole[39m=[32m"tab"[39m
+          [33mtabindex[39m=[32m"0"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0mTC 고정[0m
+        [36m</button>[39m
+        [36m<button[39m
+          [33maria-controls[39m=[32m"_r_0_"[39m
+          [33maria-selected[39m=[32m"false"[39m
+          [33mid[39m=[32m"_r_0_-1"[39m
+          [33mrole[39m=[32m"tab"[39m
+          [33mtabindex[39m=[32m"-1"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m실적·경제성[0m
+        [36m</button>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33maria-labelledby[39m=[32m"_r_0_-0"[39m
+        [33mclass[39m=[32m"_stack_ab6d17"[39m
+        [33mid[39m=[32m"_r_0_"[39m
+        [33mrole[39m=[32m"tabpanel"[39m
+      [36m/>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ test/unit/presentation/enterprise/main-ui-reuse.test.tsx:27:20
+     25|     try {
+     26|       render(<ServerDemoClient embedded />)
+     27|       await screen.findByRole('alert')
+       |                    ^
+     28|       const actuals = screen.getByRole('tab', { name: '실적·경제성', exact:…
+     29|       await user.click(actuals)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 9 passed (10)
+   Start at  12:23:44
+   Duration  34.92s (environment 64%, setup 19%, import 8%, transform 5%, tests 3%)
+

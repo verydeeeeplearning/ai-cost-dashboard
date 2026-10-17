@@ -1,0 +1,33 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/synthetic-company-execution-producer.test.ts (1 test | 1 failed) 26153ms
+   × 합성 실행 fact를 정상 plan·관측·coverage·비교로 소비하고 반복 자료는 재사용합니다 26152ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/synthetic-company-execution-producer.test.ts > 합성 실행 fact를 정상 plan·관측·coverage·비교로 소비하고 반복 자료는 재사용합니다
+PlatformError: VALIDATION_FAILED
+ ❯ src/application/enterprise/use-cases/record-evidence.ts:54:15
+     52|         throw new PlatformError('REVISION_CONFLICT')
+     53|       if (input.capture.sourceLocation !== source.sourceLocation)
+     54|         throw new PlatformError('VALIDATION_FAILED')
+       |               ^
+     55|       const now = this.deps.clock.now()
+     56|       const meta = () => ({
+ ❯ materializeSyntheticCompanyUsageComparison src/application/enterprise/use-cases/materialize-synthetic-company-usage-comparison.ts:238:22
+ ❯ Object.comparisonSources src/infrastructure/enterprise/synthetic-company-comparison-sources.ts:67:23
+ ❯ SyncSyntheticCompanyExecution.compare src/application/enterprise/use-cases/sync-synthetic-company-execution.ts:169:17
+ ❯ SyncSyntheticCompanyExecution.consumeInSnapshot src/application/enterprise/use-cases/sync-synthetic-company-execution.ts:441:26
+ ❯ work src/application/enterprise/use-cases/sync-synthetic-company-execution.ts:496:22
+ ❯ test/integration/http/enterprise/synthetic-company-execution-producer.test.ts:152:9
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/base.ts:514:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  04:24:31
+   Duration  35.86s (tests 73%, transform 21%, import 6%)
+

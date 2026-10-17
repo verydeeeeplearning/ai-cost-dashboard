@@ -3,12 +3,16 @@ import { randomUUID, createHash } from 'node:crypto'
 import { execFileSync } from 'node:child_process'
 import { resolve } from 'node:path'
 import { mkdir, writeFile } from 'node:fs/promises'
+import {
+  enterpriseUiOrigin,
+  enterpriseUiArtifactPath,
+} from '../../support/enterprise-ui-runtime-paths'
 
 // 실제 localhost TCP HTTP → production route/UoW → 디스크 PGlite와 실제 Chromium을 사용한다.
 // 인증 identity만 합성이며 fixture 제어 경로는 제품 API의 수용 증거로 세지 않는다.
-const origin = 'http://127.0.0.1:3181'
+const origin = enterpriseUiOrigin(3181)
 const headers = { Authorization: 'Bearer synthetic-session', Origin: origin }
-const output = '.data/evidence-acceptance-v1-v2/browser-evidence'
+const output = enterpriseUiArtifactPath('.data/evidence-acceptance-v1-v2/browser-evidence')
 const amounts = ['4000000', '3000000', '10000000', '7800']
 const rawCanary = '시험용 원문입니다. 실제 외부 계약이나 이용 조건이 아닙니다.'
 type Target = {
@@ -232,7 +236,9 @@ test('V1: 성공 뒤 권리 회수는 저장 파일·고정 hash를 보존하고
     403,
   )
   await page.getByRole('button', { name: '현재 권한으로 출력 다시 조회', exact: true }).click()
-  await expect(page.locator('p[role=alert]')).toContainText('403')
+  await expect(page.locator('p[role=alert]')).toHaveText(
+    '현재 권한으로 이 자료를 확인할 수 없습니다. 제한된 표시를 초기화했습니다. 현재 조회 권한을 다시 확인하세요.',
+  )
   noCanary(await page.locator('main').innerText())
   await expect(page.getByTestId('export-receipt')).toHaveCount(0)
   const after = await stats(request)
@@ -407,16 +413,19 @@ test('V1: 시연 측정 계획을 저장하고 보호 서버 결과 정의의 �
   )
   await page.getByLabel('첫 확인일', { exact: true }).fill('2026-11-15')
   await page.getByLabel('자료 담당 역할', { exact: true }).fill('합성 자료 담당자 V1')
-  const planButton = page.getByRole('button', { name: '시연 측정 계획 저장', exact: true })
+  const planPanel = page.getByRole('region', { name: '실적 측정 계획', exact: true })
+  const planButton = planPanel.getByRole('button', { name: '측정 계획 저장', exact: true })
   // 버튼 활성화를 실제 UI에서 확인하고 실패 화면·자산 오류를 항상 남긴다.
   try {
     await expect(planButton).toBeEnabled({ timeout: 10_000 })
     await planButton.click()
-    await expect(page.getByText('저장된 시연 계획:', { exact: false })).toContainText(
+    await expect(planPanel.getByText('저장된 측정 계획:', { exact: false })).toContainText(
       '합성 자료 담당자 V1',
     )
     await page.reload()
-    await expect(page.getByText('저장된 시연 계획:', { exact: false })).toContainText('2026-11-15')
+    await expect(planPanel.getByText('저장된 측정 계획:', { exact: false })).toContainText(
+      '2026-11-15',
+    )
   } finally {
     await evidence(page, request, '05-editor-plan', {
       serverOutcomeDefinition: {

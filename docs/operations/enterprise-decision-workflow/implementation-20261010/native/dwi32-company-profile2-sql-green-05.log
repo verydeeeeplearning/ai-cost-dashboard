@@ -1,0 +1,31 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/synthetic-company-execution-producer.test.ts (1 test | 1 failed) 73300ms
+   × 합성 실행 fact를 정상 plan·관측·coverage·비교로 소비하고 반복 자료는 재사용합니다 73298ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/synthetic-company-execution-producer.test.ts > 합성 실행 fact를 정상 plan·관측·coverage·비교로 소비하고 반복 자료는 재사용합니다
+DataCloneError: Cannot clone object of unsupported type.
+ ❯ IngestDecisionFacts.syncOnce src/application/enterprise/use-cases/ingest-decision-facts.ts:115:17
+    113|   ) {
+    114|     const fixed = { ...structuredClone(input) },
+    115|       request = structuredClone(context)
+       |                 ^
+    116|     assertEnterpriseTimestamp(fixed.through, 'through')
+    117|     fixed.through = new Date(fixed.through).toISOString()
+ ❯ prepareSyntheticCompanyObservationFeed src/infrastructure/enterprise/prepare-synthetic-company-observation-feed.ts:126:33
+ ❯ Object.prepare src/infrastructure/enterprise/synthetic-company-template-profile.ts:340:9
+ ❯ work src/application/enterprise/use-cases/prepare-synthetic-company-settings.ts:379:24
+ ❯ work src/application/enterprise/use-cases/sync-synthetic-company-execution.ts:489:10
+ ❯ SyncSyntheticCompanyExecution.<anonymous> test/integration/http/enterprise/synthetic-company-execution-producer.test.ts:442:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  05:39:00
+   Duration  81.45s (tests 90%, transform 7%, import 2%)
+

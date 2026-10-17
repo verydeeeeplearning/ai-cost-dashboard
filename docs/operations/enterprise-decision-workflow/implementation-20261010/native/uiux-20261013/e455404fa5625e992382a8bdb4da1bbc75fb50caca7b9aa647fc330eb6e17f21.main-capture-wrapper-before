@@ -1,0 +1,48 @@
+"""원 380개 ID의 전용 실행 문맥과 승인된 복구 산출물의 보존을 연결합니다."""
+from pathlib import Path
+import argparse
+import hashlib
+import json
+import os
+import subprocess
+import sys
+import uuid
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[5]
+parser = argparse.ArgumentParser()
+parser.add_argument('--build-record', required=True)
+args = parser.parse_args()
+resolution = json.loads((HERE / 'main-e2e-preservation-resolution.json').read_text(encoding='utf-8'))
+assert resolution['status'] == 'restored_user_approved_canonical' and resolution['allCanonicalHashesMatch']
+sources = json.loads((HERE / 'owned-source-files.json').read_text(encoding='utf-8'))
+def hashes(names):
+    return {name:hashlib.sha256((ROOT / name).read_bytes()).hexdigest() for name in names}
+expected = {row['path']:row['canonicalHash'] for row in resolution['files']}
+assert hashes(expected) == expected
+browser = Path('C:/Users/aquap/AppData/Local/ms-playwright/chromium-1243/chrome-win64/chrome.exe')
+assert browser.is_file()
+out = HERE / ('quality-required-e2e-' + str(uuid.uuid4()))
+out.mkdir()
+before = hashes(sources)
+(out / 'source-before.json').write_text(json.dumps(before, indent=2), encoding='utf-8')
+(out / 'protected-before.json').write_text(json.dumps(expected, indent=2), encoding='utf-8')
+command = [sys.executable, str(ROOT / 'output/token-supply-chain-final-quality-20261013/fixture-suite-run.py'), 'run', '--build-record', args.build_record]
+print('WRAPPER_REPORT', out, flush=True)
+with (out / 'wrapper.log').open('wb') as log:
+    child = subprocess.run(command, cwd=ROOT, env={**os.environ, 'PLAYWRIGHT_CHROMIUM_EXECUTABLE':str(browser), 'PYTHONIOENCODING':'utf-8'}, stdout=log, stderr=subprocess.STDOUT)
+after = hashes(sources)
+protected = hashes(expected)
+raw = (out / 'wrapper.log').read_text(encoding='utf-8', errors='replace')
+record = {'stage':'required-e2e','exitCode':child.returncode,'sourceUnchanged':before==after,
+          'canonicalArtifactsUnchanged':protected==expected,'protectedArtifacts':51,
+          'changedSourceFiles':[name for name in before if before[name]!=after[name]],
+          'changedProtectedFiles':[name for name in expected if protected[name]!=expected[name]],
+          'adapterOutput':[line[7:] for line in raw.splitlines() if line.startswith('OUTPUT ')],
+          'guardReached':'OUTPUT ' in raw,'command':command}
+(out / 'source-after.json').write_text(json.dumps(after,indent=2),encoding='utf-8')
+(out / 'protected-after.json').write_text(json.dumps(protected,indent=2),encoding='utf-8')
+(out / 'result.json').write_text(json.dumps(record,indent=2),encoding='utf-8')
+print(raw,flush=True)
+print(json.dumps(record),flush=True)
+raise SystemExit(child.returncode or (0 if before==after and protected==expected else 1))

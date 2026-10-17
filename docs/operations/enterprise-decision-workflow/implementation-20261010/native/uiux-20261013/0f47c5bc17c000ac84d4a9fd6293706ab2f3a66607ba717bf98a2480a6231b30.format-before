@@ -1,0 +1,304 @@
+'use client'
+import { useEffect, useEffectEvent } from 'react'
+import type { EnterpriseScope } from '@/domain/enterprise/context'
+import { EnterpriseDecisionApiClient } from '@/infrastructure/api-client/enterprise-decision-api-client'
+import { serverWorkspaceApi } from './server-workspace-session'
+import { usePortfolioChoiceOptions } from './use-portfolio-choice-options'
+import { PortfolioChoiceSelector } from '@/presentation/enterprise/portfolio-choice-selector'
+import {
+  emptyPortfolioChoiceDraft,
+  portfolioChoiceRemovalReason,
+  type PortfolioChoiceDraft,
+} from '@/presentation/enterprise/portfolio-choice-draft'
+import { ScreenAction } from '@/presentation/enterprise/screen-primitives'
+import styles from '@/presentation/enterprise/screens.module.css'
+import editor from '@/presentation/enterprise/enterprise-editor.module.css'
+const decisions = new EnterpriseDecisionApiClient(serverWorkspaceApi)
+function ChoiceRow({
+  scope,
+  sessionKey,
+  draft,
+  index,
+  choices,
+  busy,
+  onChange,
+  onRemove,
+  constraints,
+}: {
+  scope: EnterpriseScope
+  sessionKey: string
+  draft: PortfolioChoiceDraft
+  index: number
+  choices: readonly PortfolioChoiceDraft[]
+  busy: boolean
+  onChange: (draft: PortfolioChoiceDraft) => void
+  onRemove: () => void
+  constraints: readonly { readonly kind: string; readonly choiceId?: string }[]
+}) {
+  const options = usePortfolioChoiceOptions(scope, sessionKey, decisions)
+  const clearSelection = useEffectEvent(() => {
+    onChange({
+      ...draft,
+      caseId: null,
+      reference: null,
+      original: null,
+      originalAuthorized: false,
+      alternativeRevisionId: null,
+      frozenCaseName: undefined,
+      frozenAlternativeName: undefined,
+    })
+  })
+  useEffect(() => {
+    if (options.cases.error || options.evaluations.error) clearSelection()
+  }, [options.cases.error, options.evaluations.error])
+  const removalReason = portfolioChoiceRemovalReason(choices, draft.id, constraints)
+  const loading = busy || options.cases.loading || options.evaluations.loading
+  const safeDraft =
+    options.cases.error || options.evaluations.error
+      ? {
+          ...draft,
+          caseId: null,
+          reference: null,
+          original: null,
+          originalAuthorized: false,
+          alternativeRevisionId: null,
+          frozenCaseName: undefined,
+          frozenAlternativeName: undefined,
+        }
+      : draft
+  return (
+    <fieldset className={editor.fieldset}>
+      <legend>
+        후보 {index + 1}
+        {safeDraft.frozenAlternativeName || safeDraft.reference
+          ? ` · ${safeDraft.frozenAlternativeName ?? safeDraft.reference?.alternatives.find((row) => row.alternativeRevisionId === safeDraft.alternativeRevisionId)?.alternativeName ?? '대안 미선택'}`
+          : ''}
+      </legend>
+      <PortfolioChoiceSelector
+        draft={safeDraft}
+        index={index}
+        cases={options.cases.items}
+        evaluations={options.evaluations.items}
+        busy={loading}
+        onChange={onChange}
+        onCaseChange={options.selectCase}
+      />
+      {options.cases.loading || options.evaluations.loading ? (
+        <p role="status">후보 자료를 조회하고 있습니다.</p>
+      ) : null}
+      {options.cases.error || options.evaluations.error ? (
+        <p role="alert">{options.cases.error ?? options.evaluations.error}</p>
+      ) : null}
+      {!options.cases.loading && !options.cases.error && options.cases.items.length === 0 && (
+        <p>현재 권한으로 조회할 수 있는 안건이 없습니다.</p>
+      )}
+      {options.caseId &&
+        !options.evaluations.loading &&
+        !options.evaluations.error &&
+        options.evaluations.items.length === 0 && (
+          <p>이 안건에 조회할 수 있는 고정 평가가 없습니다.</p>
+        )}
+      <ScreenAction
+        unavailable={loading}
+        unavailableReason="후보 자료를 조회하고 있습니다."
+        onClick={() => void options.reloadCases()}
+      >
+        안건 다시 조회 · 후보 {index + 1}
+      </ScreenAction>
+      {draft.caseId && (
+        <ScreenAction
+          unavailable={loading}
+          unavailableReason="후보 자료를 조회하고 있습니다."
+          onClick={() => void options.readEvaluations(draft.caseId!)}
+        >
+          고정 평가 다시 조회 · 후보 {index + 1}
+        </ScreenAction>
+      )}
+      {options.cases.nextCursor && (
+        <>
+          <p>안건은 현재 목록 일부입니다.</p>
+          <ScreenAction
+            unavailable={loading}
+            unavailableReason="후보 자료를 조회하고 있습니다."
+            onClick={() => void options.nextCases()}
+          >
+            안건 다음 목록 · 후보 {index + 1}
+          </ScreenAction>
+        </>
+      )}
+      {options.evaluations.nextCursor && (
+        <>
+          <p>고정 평가는 현재 목록 일부입니다.</p>
+          <ScreenAction
+            unavailable={loading}
+            unavailableReason="후보 자료를 조회하고 있습니다."
+            onClick={() => void options.nextEvaluations()}
+          >
+            평가 다음 목록 · 후보 {index + 1}
+          </ScreenAction>
+        </>
+      )}
+      <label>
+        <input
+          type="checkbox"
+          checked={draft.selected}
+          disabled={busy}
+          onChange={(event) => onChange({ ...draft, selected: event.target.checked })}
+        />{' '}
+        조합에 포함 · 후보 {index + 1}
+      </label>
+      {(['startsAt', 'readyAt', 'scale', 'laborRoleId', 'exclusiveGroupId'] as const).map(
+        (field) => (
+          <label className={styles.form} key={field}>
+            {
+              (
+                {
+                  startsAt: '시작 시각',
+                  readyAt: '준비 시각',
+                  scale: '적용 규모',
+                  laborRoleId: '공수 역할',
+                  exclusiveGroupId: '배타 그룹',
+                } as const
+              )[field]
+            }{' '}
+            · 후보 {index + 1}
+            <input
+              disabled={busy}
+              value={draft[field] ?? ''}
+              onChange={(event) =>
+                onChange({
+                  ...draft,
+                  [field]:
+                    (field === 'readyAt' || field === 'exclusiveGroupId') && !event.target.value
+                      ? null
+                      : event.target.value,
+                })
+              }
+            />
+          </label>
+        ),
+      )}
+      <label>
+        <input
+          type="checkbox"
+          disabled={busy}
+          checked={draft.required}
+          onChange={(event) => onChange({ ...draft, required: event.target.checked })}
+        />{' '}
+        필수 후보 · {index + 1}
+      </label>
+      <label className={styles.form}>
+        선행 후보 · {index + 1}
+        <select
+          multiple
+          disabled={busy}
+          value={[...draft.dependsOnChoiceIds]}
+          onChange={(event) =>
+            onChange({
+              ...draft,
+              dependsOnChoiceIds: Array.from(
+                event.target.selectedOptions,
+                (option) => option.value,
+              ),
+            })
+          }
+        >
+          {choices
+            .filter((row) => row.id !== draft.id)
+            .map((row) => (
+              <option key={row.id} value={row.id}>
+                후보 {choices.indexOf(row) + 1} ·{' '}
+                {row.frozenAlternativeName ?? row.reference?.caseName ?? '대안 미선택'}
+              </option>
+            ))}
+        </select>
+      </label>
+      {!draft.resourcesConfirmed && (
+        <p role="alert">
+          이전 대안에 연결한 자원 참조를 확인하지 못했습니다. 자원 참조를 해제한 뒤 다시 연결하세요.
+        </p>
+      )}
+      {draft.resourceUsageRevisionIds.length > 0 && (
+        <>
+          <details>
+            <summary>연결 자원 참조</summary>
+            {draft.resourceUsageRevisionIds.map((id) => (
+              <p key={id} style={{ overflowWrap: 'anywhere' }}>
+                {id}
+              </p>
+            ))}
+          </details>
+          <ScreenAction
+            unavailable={busy}
+            unavailableReason="조합 작업을 처리하고 있습니다."
+            onClick={() =>
+              onChange({ ...draft, resourceUsageRevisionIds: [], resourcesConfirmed: true })
+            }
+          >
+            이전 자원 참조 해제 · 후보 {index + 1}
+          </ScreenAction>
+        </>
+      )}
+      <ScreenAction
+        unavailable={busy || !!removalReason}
+        unavailableReason={removalReason ?? '조합 작업을 처리하고 있습니다.'}
+        onClick={onRemove}
+      >
+        후보 제거 · {index + 1}
+      </ScreenAction>
+    </fieldset>
+  )
+}
+export function PortfolioChoiceEditor({
+  scope,
+  sessionKey,
+  choices,
+  startsAt,
+  busy,
+  onChange,
+  constraints = [],
+}: {
+  scope: EnterpriseScope
+  sessionKey: string
+  choices: readonly PortfolioChoiceDraft[]
+  startsAt: string
+  busy: boolean
+  onChange: (choices: readonly PortfolioChoiceDraft[]) => void
+  constraints?: readonly { readonly kind: string; readonly choiceId?: string }[]
+}) {
+  return (
+    <div className={editor.stack}>
+      {choices.map((draft, index) => (
+        <ChoiceRow
+          key={`${sessionKey}:${draft.id}`}
+          scope={scope}
+          sessionKey={sessionKey}
+          draft={draft}
+          index={index}
+          choices={choices}
+          constraints={constraints}
+          busy={busy}
+          onChange={(next) => onChange(choices.map((row) => (row.id === draft.id ? next : row)))}
+          onRemove={() => {
+            if (!portfolioChoiceRemovalReason(choices, draft.id, constraints))
+              onChange(choices.filter((row) => row.id !== draft.id))
+          }}
+        />
+      ))}
+      <ScreenAction
+        unavailable={busy}
+        unavailableReason="조합 작업을 처리하고 있습니다."
+        onClick={() => {
+          const id = crypto.randomUUID()
+          onChange([...choices, { ...emptyPortfolioChoiceDraft(id, startsAt), persistedId: id }])
+        }}
+      >
+        후보 추가
+      </ScreenAction>
+      <p>
+        후보는 안건, 고정 평가, 해당 평가의 대안 순서로 선택합니다. 후보 선택은 승인·예산
+        배정·지급과 별도입니다.
+      </p>
+    </div>
+  )
+}

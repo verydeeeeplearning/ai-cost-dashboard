@@ -1,0 +1,27 @@
+PRESENTATION_BUILD {"runId":"c0273890-6e7c-4080-859a-472edf26184b","workspace":"C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\.data\\enterprise-test-runs\\c0273890-6e7c-4080-859a-472edf26184b\\build-workspace"}
+▲ Next.js 16.3.8 (webpack)
+⚠ Warning: Next.js inferred your workspace root, but it may not be correct.
+ We detected multiple lockfiles and selected the directory of C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\pnpm-lock.yaml as the root directory.
+ To silence this warning, set `outputFileTracingRoot` in your Next.js config, or consider removing one of the lockfiles if it's not needed.
+   See https://nextjs.org/docs/app/api-reference/config/next-config-js/output#caveats for more information.
+ Detected additional lockfiles: 
+   * C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\.data\enterprise-test-runs\c0273890-6e7c-4080-859a-472edf26184b\build-workspace\pnpm-lock.yaml
+
+✓ Running next.config.ts took 182ms
+- Experiments (use with caution):
+  · cpus: 2
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 110s
+  Running TypeScript ...
+src/application/enterprise/use-cases/read-presentation-cases.ts(184,24): error TS2683: 'this' implicitly has type 'any' because it does not have a type annotation.
+src/application/enterprise/use-cases/read-presentation-cases.ts(185,27): error TS2683: 'this' implicitly has type 'any' because it does not have a type annotation.
+test/support/presentation-full-seed.ts(263,52): error TS2322: Type 'EnterpriseUnitOfWork' is not assignable to type 'EnterpriseObservationUnitOfWork'.
+  Types of property 'readSnapshot' are incompatible.
+    Type '<T>(work: (tx: EnterpriseReadPorts) => Promise<T>) => Promise<T>' is not assignable to type '<T>(work: (tx: ObservationReadPorts) => Promise<T>) => Promise<T>'.
+      Types of parameters 'work' and 'work' are incompatible.
+        Types of parameters 'tx' and 'tx' are incompatible.
+          Type 'EnterpriseReadPorts' is missing the following properties from type 'ObservationReadPorts': observations, observationRights, observationReferences
+Failed to type check.
+
+PRESENTATION_BUILD_RESULT {"runId":"c0273890-6e7c-4080-859a-472edf26184b","workspace":"C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\.data\\enterprise-test-runs\\c0273890-6e7c-4080-859a-472edf26184b\\build-workspace","code":1,"bytes":308049192}

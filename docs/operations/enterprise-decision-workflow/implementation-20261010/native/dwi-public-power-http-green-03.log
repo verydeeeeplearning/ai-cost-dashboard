@@ -1,0 +1,36 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/public-electricity.test.ts (1 test | 1 failed) 18405ms
+   × 고정 공개 HWPX와 시스템 전력 설정을 정상 API로 저장하고 부분 TCA·새 안건 평가로 소비합니다 10873ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/public-electricity.test.ts > 고정 공개 HWPX와 시스템 전력 설정을 정상 API로 저장하고 부분 TCA·새 안건 평가로 소비합니다
+PlatformError: INTEGRITY_VIOLATION
+ ❯ work src/application/enterprise/use-cases/public-electricity-costs.ts:239:29
+    237|         return this.output(input, prepared, workflow, tx)
+    238|       } catch (error) {
+    239|         throw Object.assign(new PlatformError('INTEGRITY_VIOLATION'), …
+       |                             ^
+    240|       }
+    241|     }
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/base.ts:514:24
+
+Caused by: PlatformError: 환산·공유 자원·엔진 투영은 고정 검증 정책이 필요하며 원천 기반 비용행에는 근거가 필요합니다.
+ ❯ DrizzleCostLedgerRepository.unsupportedLine src/infrastructure/db/repositories/tca-ledger-store.ts:120:13
+ ❯ DrizzleCostLedgerRepository.insertCostLineRevision src/infrastructure/db/repositories/tca-ledger-store.ts:516:10
+ ❯ DrizzleCostLedgerRepository.insertCostLineRevision src/infrastructure/db/repositories/tca-ledger-repository.ts:38:18
+ ❯ work src/application/enterprise/use-cases/public-electricity-costs.ts:162:9
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-JDT7TZ73.js:8:1744
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { code: 'UNSUPPORTED_SCHEMA_VERSION', publicMessage: '환산·공유 자원·엔진 투영은 고정 검증 정책이 필요하며 원천 기반 비용행에는 근거가 필요합니다.', fieldErrors: [], details: null, status: null }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  04:20:54
+   Duration  27.48s (tests 67%, transform 24%, import 8%)
+

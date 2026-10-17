@@ -1,0 +1,159 @@
+
+Running 4 tests using 1 worker
+
+(node:305036) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 [chromium] › test\e2e\enterprise-ui-v6v7\customer-materials.spec.ts:141:5 › J08 부분 원장 교체·새 TC·과거 불변·응답유실·CAS 초안·현재권한·모바일 (49.0s)
+(node:329668) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  2 [chromium] › test\e2e\enterprise-ui-v6v7\customer-materials.spec.ts:457:5 › J08 품질 일부 제출과 명시 제거는 미입수·합성 의존·과거 평가를 보존한다 (31.6s)
+(node:313188) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  3 [chromium] › test\e2e\enterprise-ui-v6v7\customer-preparation.spec.ts:5:5 › J08 준비 계약만 실행: 빈 식별자·미입수·부분 mock 브라우저 기록 · 취소/반복/모바일 재방문 · 서버 복제 미실행 (31.5s)
+(node:307168) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  4 [chromium] › test\e2e\enterprise-ui-v6v7\customer-review-server.spec.ts:50:5 › J08 초기 입력서만 실제 서버 저장·응답유실 같은UUID재시도·현재권한·재방문·mock분리·모바일 (31.7s)
+
+
+  1) [chromium] › test\e2e\enterprise-ui-v6v7\customer-materials.spec.ts:141:5 › J08 부분 원장 교체·새 TC·과거 불변·응답유실·CAS 초안·현재권한·모바일 
+
+    TimeoutError: locator.selectOption: Timeout 30000ms exceeded.
+    Call log:
+      - waiting for getByLabel('합성 구조 선택', { exact: true })
+
+
+      24 | async function create(page: Page, fixture: 'PF-Q4' | 'OPS-MONTH') {
+      25 |   await page.goto('/enterprise/synthetic-server/prepare-customer-review')
+    > 26 |   await page.getByLabel('합성 구조 선택', { exact: true }).selectOption(fixture)
+         |                                                      ^
+      27 |   const initial = page.getByRole('region', { name: '서버 초기 고객 입력서 저장', exact: true })
+      28 |   await expect(
+      29 |     initial.getByRole('button', { name: '새 서버 초기 입력서 저장 확인', exact: true }),
+        at create (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\enterprise-ui-v6v7\customer-materials.spec.ts:26:54)
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\enterprise-ui-v6v7\customer-materials.spec.ts:149:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-4246856f-a87a-46b3-91da-a7fbb6b0fdb5\materials\browser\enterprise-ui-v6v7-custome-b3464-·과거-불변·응답유실·CAS-초안·현재권한·모바일-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\token-supply-chain-final-quality-20261013\native\fixture-suites-4246856f-a87a-46b3-91da-a7fbb6b0fdb5\materials\browser\enterprise-ui-v6v7-custome-b3464-·과거-불변·응답유실·CAS-초안·현재권한·모바일-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-4246856f-a87a-46b3-91da-a7fbb6b0fdb5\materials\browser\enterprise-ui-v6v7-custome-b3464-·과거-불변·응답유실·CAS-초안·현재권한·모바일-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\token-supply-chain-final-quality-20261013\native\fixture-suites-4246856f-a87a-46b3-91da-a7fbb6b0fdb5\materials\browser\enterprise-ui-v6v7-custome-b3464-·과거-불변·응답유실·CAS-초안·현재권한·모바일-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [chromium] › test\e2e\enterprise-ui-v6v7\customer-materials.spec.ts:457:5 › J08 품질 일부 제출과 명시 제거는 미입수·합성 의존·과거 평가를 보존한다 
+
+    TimeoutError: locator.selectOption: Timeout 30000ms exceeded.
+    Call log:
+      - waiting for getByLabel('합성 구조 선택', { exact: true })
+
+
+      24 | async function create(page: Page, fixture: 'PF-Q4' | 'OPS-MONTH') {
+      25 |   await page.goto('/enterprise/synthetic-server/prepare-customer-review')
+    > 26 |   await page.getByLabel('합성 구조 선택', { exact: true }).selectOption(fixture)
+         |                                                      ^
+      27 |   const initial = page.getByRole('region', { name: '서버 초기 고객 입력서 저장', exact: true })
+      28 |   await expect(
+      29 |     initial.getByRole('button', { name: '새 서버 초기 입력서 저장 확인', exact: true }),
+        at create (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\enterprise-ui-v6v7\customer-materials.spec.ts:26:54)
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\enterprise-ui-v6v7\customer-materials.spec.ts:464:13
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-4246856f-a87a-46b3-91da-a7fbb6b0fdb5\materials\browser\enterprise-ui-v6v7-custome-e61a6-시-제거는-미입수·합성-의존·과거-평가를-보존한다-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\token-supply-chain-final-quality-20261013\native\fixture-suites-4246856f-a87a-46b3-91da-a7fbb6b0fdb5\materials\browser\enterprise-ui-v6v7-custome-e61a6-시-제거는-미입수·합성-의존·과거-평가를-보존한다-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-4246856f-a87a-46b3-91da-a7fbb6b0fdb5\materials\browser\enterprise-ui-v6v7-custome-e61a6-시-제거는-미입수·합성-의존·과거-평가를-보존한다-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\token-supply-chain-final-quality-20261013\native\fixture-suites-4246856f-a87a-46b3-91da-a7fbb6b0fdb5\materials\browser\enterprise-ui-v6v7-custome-e61a6-시-제거는-미입수·합성-의존·과거-평가를-보존한다-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [chromium] › test\e2e\enterprise-ui-v6v7\customer-preparation.spec.ts:5:5 › J08 준비 계약만 실행: 빈 식별자·미입수·부분 mock 브라우저 기록 · 취소/반복/모바일 재방문 · 서버 복제 미실행 
+
+    Error: expect(locator).toBeEnabled() failed
+
+    Locator: getByRole('button', { name: '새 빈 검토 입력서 준비 확인', exact: true })
+    Expected: enabled
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeEnabled" getByRole('button', { name: '새 빈 검토 입력서 준비 확인', exact: true }) with timeout 30000ms
+      - waiting for getByRole('button', { name: '새 빈 검토 입력서 준비 확인', exact: true })
+
+
+      23 |     }, CUSTOMER_PREPARATION_STORAGE_KEY)
+      24 |   const prepare = page.getByRole('button', { name: '새 빈 검토 입력서 준비 확인', exact: true })
+    > 25 |   await expect(prepare).toBeEnabled()
+         |                         ^
+      26 |   expect(await stored()).toBeNull()
+      27 |   await prepare.click()
+      28 |   await page.getByRole('button', { name: '입력서 기록 취소', exact: true }).click()
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\enterprise-ui-v6v7\customer-preparation.spec.ts:25:25
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-4246856f-a87a-46b3-91da-a7fbb6b0fdb5\materials\browser\enterprise-ui-v6v7-custome-f61b1-·-취소-반복-모바일-재방문-·-서버-복제-미실행-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\token-supply-chain-final-quality-20261013\native\fixture-suites-4246856f-a87a-46b3-91da-a7fbb6b0fdb5\materials\browser\enterprise-ui-v6v7-custome-f61b1-·-취소-반복-모바일-재방문-·-서버-복제-미실행-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-4246856f-a87a-46b3-91da-a7fbb6b0fdb5\materials\browser\enterprise-ui-v6v7-custome-f61b1-·-취소-반복-모바일-재방문-·-서버-복제-미실행-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\token-supply-chain-final-quality-20261013\native\fixture-suites-4246856f-a87a-46b3-91da-a7fbb6b0fdb5\materials\browser\enterprise-ui-v6v7-custome-f61b1-·-취소-반복-모바일-재방문-·-서버-복제-미실행-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [chromium] › test\e2e\enterprise-ui-v6v7\customer-review-server.spec.ts:50:5 › J08 초기 입력서만 실제 서버 저장·응답유실 같은UUID재시도·현재권한·재방문·mock분리·모바일 
+
+    Error: expect(locator).toBeEnabled() failed
+
+    Locator: getByRole('region', { name: '서버 초기 고객 입력서 저장', exact: true }).getByRole('button', { name: '새 서버 초기 입력서 저장 확인', exact: true })
+    Expected: enabled
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeEnabled" getByRole('region', { name: '서버 초기 고객 입력서 저장', exact: true }).getByRole('button', { name: '새 서버 초기 입력서 저장 확인', exact: true }) with timeout 30000ms
+      - waiting for getByRole('region', { name: '서버 초기 고객 입력서 저장', exact: true }).getByRole('button', { name: '새 서버 초기 입력서 저장 확인', exact: true })
+
+
+      64 |   const panel = page.getByRole('region', { name: '서버 초기 고객 입력서 저장', exact: true }),
+      65 |     open = panel.getByRole('button', { name: '새 서버 초기 입력서 저장 확인', exact: true })
+    > 66 |   await expect(open).toBeEnabled()
+         |                      ^
+      67 |   await open.click()
+      68 |   await page.getByRole('button', { name: '서버 초기 입력서 저장 취소', exact: true }).click()
+      69 |   expect((await stats(request)).counts).toEqual(before.counts)
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\enterprise-ui-v6v7\customer-review-server.spec.ts:66:22
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-4246856f-a87a-46b3-91da-a7fbb6b0fdb5\materials\browser\enterprise-ui-v6v7-custome-29058-UUID재시도·현재권한·재방문·mock분리·모바일-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\token-supply-chain-final-quality-20261013\native\fixture-suites-4246856f-a87a-46b3-91da-a7fbb6b0fdb5\materials\browser\enterprise-ui-v6v7-custome-29058-UUID재시도·현재권한·재방문·mock분리·모바일-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-4246856f-a87a-46b3-91da-a7fbb6b0fdb5\materials\browser\enterprise-ui-v6v7-custome-29058-UUID재시도·현재권한·재방문·mock분리·모바일-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\token-supply-chain-final-quality-20261013\native\fixture-suites-4246856f-a87a-46b3-91da-a7fbb6b0fdb5\materials\browser\enterprise-ui-v6v7-custome-29058-UUID재시도·현재권한·재방문·mock분리·모바일-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4 failed
+    [chromium] › test\e2e\enterprise-ui-v6v7\customer-materials.spec.ts:141:5 › J08 부분 원장 교체·새 TC·과거 불변·응답유실·CAS 초안·현재권한·모바일 
+    [chromium] › test\e2e\enterprise-ui-v6v7\customer-materials.spec.ts:457:5 › J08 품질 일부 제출과 명시 제거는 미입수·합성 의존·과거 평가를 보존한다 
+    [chromium] › test\e2e\enterprise-ui-v6v7\customer-preparation.spec.ts:5:5 › J08 준비 계약만 실행: 빈 식별자·미입수·부분 mock 브라우저 기록 · 취소/반복/모바일 재방문 · 서버 복제 미실행 
+    [chromium] › test\e2e\enterprise-ui-v6v7\customer-review-server.spec.ts:50:5 › J08 초기 입력서만 실제 서버 저장·응답유실 같은UUID재시도·현재권한·재방문·mock분리·모바일 
+실제 Next handler·동일 SQL·container 전송 증거가 부족합니다.

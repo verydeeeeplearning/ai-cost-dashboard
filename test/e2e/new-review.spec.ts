@@ -1,4 +1,6 @@
 import { test, expect } from '@playwright/test'
+import { enterpriseTestArtifactDirectory } from '../support/enterprise-test-storage'
+import { resolve } from 'node:path'
 
 test('분석 도구는 주 메뉴의 중복 주소를 제거하고 고유 기능 5개를 표시한다', async ({ page }) => {
   await page.goto('/')
@@ -16,7 +18,12 @@ test('분석 도구는 주 메뉴의 중복 주소를 제거하고 고유 기능
     .evaluateAll((links) => links.map((link) => new URL((link as HTMLAnchorElement).href).pathname))
   expect(toolPaths).toEqual(['/crossover', '/hardware', '/experiments', '/catalog', '/report'])
   expect(toolPaths.filter((path) => primaryPaths.includes(path))).toEqual([])
-  await page.screenshot({ path: 'output/playwright/dw-analysis-nav.png' })
+  await page.screenshot({
+    path: resolve(
+      enterpriseTestArtifactDirectory('main-analysis-navigation'),
+      'dw-analysis-nav.png',
+    ),
+  })
 })
 
 test('검토 홈에서 수요·API 적용·최초 기준·비용·브라우저 저장·보고서까지 같은 입력으로 이어진다', async ({

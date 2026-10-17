@@ -1,0 +1,27 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ✓ |dom| test/unit/presentation/enterprise/decision-portfolio-screen.test.tsx > 저장된 투자 조합 그래프 > X01 선택 후보와 근거 상세는 같은 고정 안건·대안 이름을 표시합니다 372ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-portfolio-screen.test.tsx > 저장된 투자 조합 그래프 > 평가 목록은 고정 당시 이름·기간·개정으로 구분하고 목록 순번으로 이름을 만들지 않습니다 45ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-portfolio-screen.test.tsx > 저장된 투자 조합 그래프 > 선택 후보와 고정 제약을 먼저 보여주고 현재 승인 기록은 별도 상세로 둡니다 55ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-portfolio-screen.test.tsx > 저장된 투자 조합 그래프 > 고정 제약과 선택 대안을 한국어로 설명하고 원문은 근거에 보존합니다 100ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-portfolio-screen.test.tsx > 저장된 투자 조합 그래프 > 비교 제한 COMPARISON_PERIOD_MISMATCH를 한국어로 설명합니다 38ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-portfolio-screen.test.tsx > 저장된 투자 조합 그래프 > 비교 제한 COMPARISON_CURRENCY_MISMATCH를 한국어로 설명합니다 38ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-portfolio-screen.test.tsx > 저장된 투자 조합 그래프 > 비교 제한 COMPARISON_COST_SCOPE_MISMATCH를 한국어로 설명합니다 41ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-portfolio-screen.test.tsx > 저장된 투자 조합 그래프 > 비교 제한 COMPARISON_COST_SCOPE_UNCONFIRMED를 한국어로 설명합니다 35ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-portfolio-screen.test.tsx > 저장된 투자 조합 그래프 > 조회 링크가 현재 선택을 보존하고 선택을 초기화하는 조합 self link는 제공하지 않습니다 40ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-portfolio-screen.test.tsx > 저장된 투자 조합 그래프 > 선택과 승인 일치를 각각 표시하고 승인 한도와 배정 잔액을 대사한다 33ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-portfolio-screen.test.tsx > 저장된 투자 조합 그래프 > 평가 미선택과 빈 저장 목록에서 금액이나 최신 평가를 만들지 않는다 14ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-portfolio-screen.test.tsx > 저장된 투자 조합 그래프 > 미확인 전체와 확인 부분을 구분하고 같은 그래프의 표와 고정 근거를 연다 127ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-portfolio-screen.test.tsx > 저장된 투자 조합 그래프 > 명시 선택만 요청하고 제한된 비교를 비용 차액·최적 순위로 바꾸지 않는다 80ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-portfolio-client.test.tsx > 저장된 투자 조합 조회 세션 > 목록 다음 페이지에서도 고정 선택을 보존하고 명시 선택을 URL에 전달합니다 436ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-portfolio-client.test.tsx > 저장된 투자 조합 조회 세션 > 미선택 목록을 읽고 선택 ID와 같은 지문으로 고정 평가를 조회하며 해제를 지원한다 187ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-portfolio-client.test.tsx > 저장된 투자 조합 조회 세션 > 근거를 열기 전에 현재 권리를 조회하고 실패하면 이전 금액과 drawer를 제거한다 223ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-portfolio-client.test.tsx > 저장된 투자 조합 조회 세션 > 같은 평가 ID라도 다른 원천 지문이면 금액을 표시하지 않는다 31ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-portfolio-client.test.tsx > 저장된 투자 조합 조회 세션 > session 전환 후 이전 조회의 늦은 응답을 버린다 114ms
+
+ Test Files  2 passed (2)
+      Tests  18 passed (18)
+   Start at  01:17:01
+   Duration  6.57s (environment 37%, tests 32%, transform 12%, setup 12%, import 7%)
+

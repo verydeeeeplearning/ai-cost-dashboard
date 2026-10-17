@@ -1,0 +1,33 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/supply-chain-decision-review.test.ts (1 test | 1 failed) 9810ms
+   × 새 고정 평가에서 검토 제출·검토 완료·재전송·CAS와 파생 업무를 실제 저장하고 승인·예산과 구분한다 9809ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/supply-chain-decision-review.test.ts > 새 고정 평가에서 검토 제출·검토 완료·재전송·CAS와 파생 업무를 실제 저장하고 승인·예산과 구분한다
+AssertionError: expected { item: { …(20) }, …(1) } to have property "item.targetRevisionId" with value 'c76bb408-da6b-80f1-8ba6-0b824d3841ff'
+
+- Expected:
+"c76bb408-da6b-80f1-8ba6-0b824d3841ff"
+
++ Received:
+null
+
+ ❯ test/integration/http/enterprise/supply-chain-decision-review.test.ts:41:29
+     39|     { organizationId: f.scope.organizationId, workItemId: view.item.wo…
+     40|   expect(workResponse.status, JSON.stringify(workResponse.body)).toBe(…
+     41|   expect(workResponse.body).toHaveProperty('item.targetRevisionId', fr…
+       |                             ^
+     42|   const params = { ...f.params, requestId: view.item.requestId }, tran…
+     43|   const command = { dataMode: 'demo', contractVersion: 'token-supply-c…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  08:30:00
+   Duration  19.66s (tests 50%, transform 39%, import 11%)
+

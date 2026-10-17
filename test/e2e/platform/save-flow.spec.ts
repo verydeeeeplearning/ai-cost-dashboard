@@ -124,7 +124,10 @@ test('키보드만으로 수요 입력·후보 적용·개선 채택·프로젝�
   expect((await approvedResponse).status()).toBe(201)
   await expect(page.getByRole('link', { name: '이 예산의 실적 확인', exact: true })).toBeVisible()
   expect(tabs).toBeGreaterThan(0)
-  const directory = resolve('captures/decision-workflow/dw7-3/platform')
+  const directory = resolve(
+    process.env.PLATFORM_TEST_CAPTURE_ROOT ?? 'captures',
+    'decision-workflow/dw7-3/platform',
+  )
   await mkdir(directory, { recursive: true })
   const capture = async (name: string) => {
     for (const colorScheme of ['light', 'dark'] as const) {
@@ -319,7 +322,7 @@ test('문맥 막대 상태 3개의 캡처와 높이에 따른 실험 효과 고�
   await seed(page)
   const visitorContext = await browser.newContext({ locale: 'ko-KR' })
   const visitor = await visitorContext.newPage()
-  const directory = resolve('captures/phase2b-5-8')
+  const directory = resolve(process.env.PLATFORM_TEST_CAPTURE_ROOT ?? 'captures', 'phase2b-5-8')
   await mkdir(directory, { recursive: true })
   for (const [width, height] of [
     [2560, 1440],

@@ -1,3 +1,4 @@
+import { resolve } from 'node:path'
 import { expect, test, type Browser, type Page } from '@playwright/test'
 import { randomUUID } from 'node:crypto'
 import { Client } from 'pg'
@@ -130,7 +131,12 @@ test('앱을 다시 빌드하지 않고 새 발행을 새 견적에 반영하고
     const marker = bar(initial.page).getByRole('button', { name: /^새 버전으로 전환: / })
     await expect(marker).toBeVisible()
     await expect(versionSelect(initial.page)).toHaveValue(BASE)
-    await initial.page.screenshot({ path: 'captures/phase2d-6-2/new-version-marker-1920x1080.png' })
+    await initial.page.screenshot({
+      path: resolve(
+        process.env.PLATFORM_TEST_CAPTURE_ROOT ?? 'captures',
+        'phase2d-6-2/new-version-marker-1920x1080.png',
+      ),
+    })
     await marker.click()
     await expect(versionSelect(initial.page)).toHaveValue(releaseId)
     await expect(marker).toHaveCount(0)

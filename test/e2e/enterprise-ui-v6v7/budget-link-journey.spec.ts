@@ -1,3 +1,7 @@
+import {
+  enterpriseUiOrigin,
+  enterpriseUiOutputRoot,
+} from '../../support/enterprise-ui-runtime-paths'
 import { test, expect } from '@playwright/test'
 import { randomUUID } from 'node:crypto'
 import { mkdir, writeFile } from 'node:fs/promises'
@@ -166,7 +170,7 @@ test('J06 같은 USD 고정 원본: 두 독립 승인→명시적 canonical 기�
     'superseded',
   )
   const stale = await request.post(`${base}/portfolios/${portfolioId}/budget-links`, {
-    headers: { ...headers, Origin: 'http://127.0.0.1:3192', 'Idempotency-Key': randomUUID() },
+    headers: { ...headers, Origin: enterpriseUiOrigin(3192), 'Idempotency-Key': randomUUID() },
     data: {
       dataMode: 'demo',
       command: 'release',
@@ -187,7 +191,7 @@ test('J06 같은 USD 고정 원본: 두 독립 승인→명시적 canonical 기�
   await expect(page.getByTestId('investment-authorization')).toContainText(approval.id)
   await expect(page.getByTestId('investment-budget-link')).toContainText(linked.id)
   expect(await stats()).toEqual(beforeRevisit)
-  const output = `${process.env.ENTERPRISE_UI_REPAIR_OUTPUT}/budget-link-journey`
+  const output = `${enterpriseUiOutputRoot('output/enterprise-ui-v6v7/final')}/budget-link-journey`
   await mkdir(output, { recursive: true })
   await page.screenshot({ path: `${output}/linked-mobile.png`, fullPage: true })
   await request.post('/__ui-fixture/control', { headers, data: { memberStatus: 'removed' } })

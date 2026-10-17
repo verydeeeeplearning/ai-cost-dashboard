@@ -1,0 +1,52 @@
+--- before/src/presentation/enterprise/server-tca-panel.tsx
++++ current/src/presentation/enterprise/server-tca-panel.tsx
+@@ -20,11 +20,15 @@
+   readonly read: (runId: string) => Promise<void>
+   readonly exportCsv: (projection: 'full' | 'restricted') => Promise<void>
+ }
++export type ServerTcaFileReference = Pick<TcaEvaluationView, 'runId' | 'fingerprint'> & {
++  readonly projection: 'full' | 'restricted'
++}
+ export function ServerTcaPanel({
+   initial,
+   outcomeContext,
+   view,
+   file,
++  fileReference,
+   busy,
+   actions,
+   preview,
+@@ -44,6 +48,7 @@
+   >
+   readonly view: TcaEvaluationView | null
+   readonly file: ExportedFile | null
++  readonly fileReference?: ServerTcaFileReference | null
+   readonly busy: boolean
+   readonly preview: ResultDocument3 | null
+   readonly actions: ServerTcaActions
+@@ -87,6 +92,16 @@
+     },
+     current = preview?.scenario.workloadSetId === label
+   const cost = formatTcaCost
++  const currentFile =
++    file &&
++    view &&
++    !busy &&
++    !exportBlockedReason &&
++    (fileReference
++      ? fileReference.runId === view.runId &&
++        fileReference.fingerprint === view.fingerprint &&
++        (fileReference.projection === 'restricted' || view.access === 'available')
++      : fixedResult === undefined && view.access === 'available')
+   return (
+     <ScreenPanel title="서버 고정 TC 검토">
+       <ScreenNotice title="서버 저장과 확인 범위">
+@@ -277,7 +292,7 @@
+         </ScreenAction>
+       </div>
+       {exportBlockedReason && <p role="status">{exportBlockedReason}</p>}
+-      {file && (
++      {currentFile && (
+         <section aria-label="서버 CSV 확인">
+           <p>{file.fileName} · 서버가 현재 read·보고 이용 권리를 다시 확인한 파일</p>
+           <textarea

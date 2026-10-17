@@ -1,0 +1,77 @@
+{
+  "stage": "materials",
+  "hostname": "localhost",
+  "origin": "http://localhost:3308",
+  "exitCode": 1,
+  "ready": true,
+  "transportVerified": false,
+  "expectedIds": [
+    "23e3cb7d4ad47de8c899940be78aa203d1f87465f0a363964c29bb549a2a2efb",
+    "ac6d36540a529662ab9bde52893abf5fbc59a8e011a0a3f7722e75cd94630bb0",
+    "81c66175017eb51bb4dd04f363a102e264f6c4c28aca7b04cc9e00b5700539d6",
+    "7cae92aa533bb08a7178bdab47c82d6b095cc8e7a004ad483c5eaaf10e0e0521"
+  ],
+  "preflight": {
+    "registeredDatabase": true,
+    "counts": {
+      "billing_native_ledgers": 0,
+      "billing_heads": 0,
+      "billing_imports": 0,
+      "billing_admissions": 0,
+      "billing_mapping_revisions": 0,
+      "review_signals": 0,
+      "customer_materials": 0,
+      "customer_evaluations": 0,
+      "customer_material_commands": 0,
+      "customer_reviews": 0,
+      "receipts": 0,
+      "artifacts": 0,
+      "shares": 0,
+      "share_events": 0,
+      "tca": 2,
+      "imports": 4,
+      "datasets": 4,
+      "economic": 0,
+      "revenue_imports": 1,
+      "revenue_datasets": 1,
+      "baselines": 0,
+      "audit": 54,
+      "completed_keys": 2
+    },
+    "durable": false,
+    "dataDirectory": null
+  },
+  "nativeProof": {
+    "enabled": true,
+    "hostname": "localhost",
+    "origin": "http://localhost:3308",
+    "injection": "test-only DB resolver and synthetic actor; production route/composition/factory unchanged",
+    "containerReads": 0,
+    "databaseReads": 0,
+    "actualNextRequests": 0
+  },
+  "bundler": {
+    "requested": "webpack",
+    "owningWebpackFlag": "1",
+    "inheritedOtherBundler": false
+  },
+  "failure": "실제 Next handler·동일 SQL·container 전송 증거가 부족합니다.",
+  "serverExitCode": 0,
+  "serverSignalCode": null,
+  "serverPid": 323428,
+  "serverParentPid": 328624,
+  "owner": {
+    "pid": 323428,
+    "ppid": 328624,
+    "utc": "2026-10-14T10:25:28.167Z",
+    "entry": "enterprise-ui-next-http-entry.ts",
+    "hostname": "localhost",
+    "port": 3308,
+    "origin": "http://localhost:3308",
+    "tsconfigPath": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\support\\enterprise-ui-server-tsconfig.json",
+    "owningWebpackFlag": "1"
+  },
+  "shutdownPhases": null,
+  "existingPorts3192And3193": "untouched",
+  "customerIntegration": "held"
+}

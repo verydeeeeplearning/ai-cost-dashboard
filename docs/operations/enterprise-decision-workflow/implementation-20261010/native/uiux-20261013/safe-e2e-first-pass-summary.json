@@ -1,0 +1,76 @@
+{
+  "utc": "2026-10-14T00:39:54.311673+00:00",
+  "suite": "output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-6f36b3b6-00bc-4dd5-be37-69f022da6ff4",
+  "aggregateSha256": "464b8379692541ef16b094ddc010a6ae927ca4996ffa76aa7d3e1b6f74de7ea6",
+  "required": 380,
+  "observed": 282,
+  "passed": 278,
+  "failedObserved": 4,
+  "notRun": 98,
+  "allRequiredPassed": false,
+  "interrupted": true,
+  "sourceUnchangedDuringRun": true,
+  "canonical51UnchangedDuringRun": true,
+  "canonical51StillUnchanged": true,
+  "configurationStillRestored": {
+    "tsconfig.json": true,
+    "next-env.d.ts": true
+  },
+  "stages": {
+    "main": {
+      "exitCode": 1,
+      "ready": true,
+      "transportVerified": true,
+      "serverExitCode": null,
+      "serverSignalCode": "SIGTERM",
+      "serverPid": 284384,
+      "shutdownPhases": []
+    },
+    "api": {
+      "exitCode": 1,
+      "ready": true,
+      "transportVerified": true,
+      "serverExitCode": null,
+      "serverSignalCode": "SIGTERM",
+      "serverPid": 302516,
+      "shutdownPhases": []
+    },
+    "demo": {
+      "exitCode": 1,
+      "ready": true,
+      "transportVerified": true,
+      "serverExitCode": null,
+      "serverSignalCode": "SIGTERM",
+      "serverPid": 320204,
+      "shutdownPhases": []
+    },
+    "security": {
+      "exitCode": 0,
+      "ready": true,
+      "transportVerified": true,
+      "serverExitCode": null,
+      "serverSignalCode": "SIGTERM",
+      "serverPid": 318560,
+      "shutdownPhases": []
+    },
+    "evidence": {
+      "exitCode": 1,
+      "ready": true,
+      "transportVerified": true,
+      "serverExitCode": 0,
+      "serverSignalCode": null,
+      "serverPid": 313740,
+      "shutdownPhases": [
+        "journal_written",
+        "fixture_budget_closed",
+        "next_closed",
+        "normal_exit"
+      ]
+    }
+  },
+  "limits": {
+    "maxTotalGiB": 48,
+    "increaseApprovalPending": true
+  },
+  "subsequentTestRepairsNotRetested": true
+}

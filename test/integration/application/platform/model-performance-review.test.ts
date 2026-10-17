@@ -23,6 +23,8 @@ import { DrizzleRunRepository } from '@/infrastructure/db/repositories/run-repos
 import { USER_ID, ORG_ID, SECOND_ORG_ID } from '../../../support/platform-db'
 import { Sha256Hasher } from '@/infrastructure/hashing/sha256-hasher'
 import { canonicalJson } from '@/application/mappers/canonical-json'
+import { DbPipelineStateStore } from '@/infrastructure/db/repositories/pipeline-state-store'
+import { defaultSourcePipelinePolicy } from '@/infrastructure/reference-data/source-pipeline-registry'
 import release from '@/infrastructure/reference-data/releases/2026-06-workbook.json'
 import catalog from '@/infrastructure/reference-data/catalogs/2026-06-workbook-models.json'
 
@@ -203,6 +205,44 @@ describe('성능 후보의 명시적 검토·원자 발행·철회', () => {
     expect(wrong.status).toBe(500)
     expect(wrong.body).not.toHaveProperty('models')
   })
+  it.each([
+    {
+      name: '미지원 형식4',
+      failure: 'unsupported',
+      status: 422,
+      code: 'UNSUPPORTED_SCHEMA_VERSION',
+    },
+    { name: '잘못된 정규 내용 해시', failure: 'hash', status: 500, code: 'INTERNAL_ERROR' },
+  ])(
+    '저장 발행의 본문과 상태 GET은 오류를 거부하고 현재 상태를 노출하지 않습니다: $name',
+    async ({ failure, status, code }) => {
+      const published = await publish()
+      const invalid =
+        failure === 'unsupported'
+          ? { ...published, payload: { ...published.payload, schemaVersion: 4 } }
+          : { ...published, contentHash: '0'.repeat(64) }
+      const review = intercepted((tx) => ({
+        ...tx,
+        modelPerformance: Object.assign(Object.create(tx.modelPerformance), {
+          find: async () => invalid,
+        }),
+      }))
+      const handlers = createModelPerformanceReadRoutes({ ...f.deps, review })
+      const path = '/api/model-performance/snapshots/' + published.snapshotId
+      const params = { snapshotId: published.snapshotId }
+      const body = await callRoute(handlers.snapshot, f.request(path), params)
+      expect(body).toMatchObject({ status, body: { code } })
+      const state = await callRoute(handlers.status, f.request(path + '/status'), params)
+      expect(state).toMatchObject({ status, body: { code } })
+      expect(state.body).not.toHaveProperty('current')
+      expect(state.body).not.toHaveProperty('publicationId')
+      expect(state.body).not.toHaveProperty('models')
+      if (failure === 'unsupported')
+        expect(state.body).toMatchObject({ details: { supportedVersions: [1, 2, 3] } })
+      expect(state.headers.get('cache-control')).not.toContain('immutable')
+    },
+  )
+
   let f: Awaited<ReturnType<typeof createProjectHttpFixture>>
   let sourceId: string, runId: string, candidateId: string
   beforeEach(async () => {
@@ -369,20 +409,24 @@ describe('성능 후보의 명시적 검토·원자 발행·철회', () => {
     unfinished?: boolean
     payload?: Record<string, unknown>
     issues?: CandidateIssue[]
+    aliasIds?: readonly string[]
+    recordCount?: number
   }) {
     const previousRunId = runId,
       previousCandidateId = candidateId
     runId = randomUUID()
     candidateId = randomUUID()
     await f.database.client.query(
-      `insert into ingestion_runs (id,source_id,scope_key,trigger,dedup_key,parser_version,status,page_count,record_count,finished_at,request_id,created_by,model_mapping_release_id,cursor)
-      select $1::uuid,source_id,scope_key,trigger,$1::text,parser_version,$2,page_count,record_count,case when $4 then null else finished_at end,request_id,created_by,model_mapping_release_id,$3::jsonb from ingestion_runs where id=$5`,
+      `insert into ingestion_runs (id,source_id,scope_key,trigger,dedup_key,parser_version,status,page_count,record_count,finished_at,request_id,created_by,model_mapping_release_id,cursor,model_mapping_alias_ids)
+      select $1::uuid,source_id,scope_key,trigger,$1::text,parser_version,$2,page_count,coalesce($7,record_count),case when $4 then null else finished_at end,request_id,created_by,model_mapping_release_id,$3::jsonb,coalesce($6::uuid[],model_mapping_alias_ids) from ingestion_runs where id=$5`,
       [
         runId,
         options.status ?? 'completed',
         JSON.stringify(options.cursor ?? null),
         options.unfinished ?? false,
         previousRunId,
+        options.aliasIds ?? null,
+        options.recordCount ?? null,
       ],
     )
     const evidenceId = randomUUID()
@@ -413,6 +457,210 @@ describe('성능 후보의 명시적 검토·원자 발행·철회', () => {
       ],
     )
   }
+
+  it('검토한 다섯 모델 중 한 모델의 새 지표만 추가되면 시스템 발행과 고정 개정을 실제 DB에 남긴다', async () => {
+    const origin = (
+      await f.database.client.query<{ payload: Record<string, unknown>; evidence_id: string }>(
+        'select payload,evidence_id from staged_records where id=$1',
+        [candidateId],
+      )
+    ).rows[0]!
+    const extras: Record<string, unknown>[] = []
+    const aliasIds = [String(origin.payload.modelAliasId)]
+    for (const model of catalog.models.filter((row) => row.id !== 'kimi-k2-5').slice(0, 4)) {
+      const revisionId = randomUUID(),
+        aliasId = randomUUID(),
+        providerModelId = `fixture-${model.id}`
+      await f.database.client.query(
+        "insert into reference_revisions(id,scope,scope_key,kind,logical_key,payload_version,payload,content_hash,evidence_ids,created_by) values($1,'public','public','model',$2,1,$3::jsonb,$4,$5,$6)",
+        [
+          revisionId,
+          `model:${model.id}`,
+          JSON.stringify(model),
+          await hash(model),
+          [origin.evidence_id],
+          USER_ID,
+        ],
+      )
+      const alias = {
+        sourceId,
+        providerModelId,
+        channel: 'epoch',
+        region: null,
+        modelRevisionId: revisionId,
+        evidenceIds: [origin.evidence_id],
+      }
+      await f.database.client.query(
+        "insert into model_aliases(id,source_id,provider_model_id,channel,region,model_revision_id,evidence_ids,content_hash,approved_by) values($1,$2,$3,'epoch',null,$4,$5,$6,$7)",
+        [
+          aliasId,
+          sourceId,
+          providerModelId,
+          revisionId,
+          [origin.evidence_id],
+          await hash(alias),
+          USER_ID,
+        ],
+      )
+      aliasIds.push(aliasId)
+      extras.push({
+        ...origin.payload,
+        providerModelId,
+        name: providerModelId,
+        sourceModel: providerModelId,
+        modelId: model.id,
+        modelRevisionId: revisionId,
+        modelAliasId: aliasId,
+      })
+    }
+    const addExtras = async () => {
+      const evidenceId = (
+        await f.database.client.query<{ evidence_id: string }>(
+          'select evidence_id from staged_records where id=$1',
+          [candidateId],
+        )
+      ).rows[0]!.evidence_id
+      for (const payload of extras)
+        await f.database.client.query(
+          "insert into staged_records(id,source_id,run_id,evidence_id,scope_key,kind,logical_key,content_hash,payload,issues,row_location) values($1,$2,$3,$4,'public','model_performance',$5,$6,$7::jsonb,'[]'::jsonb,'fixture:new-measurement')",
+          [
+            randomUUID(),
+            sourceId,
+            runId,
+            evidenceId,
+            `performance:${payload.modelId}`,
+            await hash({ payload, issues: [] }),
+            JSON.stringify(payload),
+          ],
+        )
+      const performance = (
+        await f.database.client.query<{ payload: Record<string, unknown> }>(
+          'select payload from staged_records where run_id=$1 and kind=$2',
+          [runId, 'model_performance'],
+        )
+      ).rows
+      for (const { payload } of performance) {
+        const model = {
+          providerModelId: payload.providerModelId,
+          channel: payload.channel,
+          region: payload.region,
+          modelId: payload.modelId,
+          modelRevisionId: payload.modelRevisionId,
+          modelAliasId: payload.modelAliasId,
+          mappingStatus: 'resolved',
+        }
+        await f.database.client.query(
+          "insert into staged_records(id,source_id,run_id,evidence_id,scope_key,kind,logical_key,content_hash,payload,issues,row_location) values($1,$2,$3,$4,'public','model',$5,$6,$7::jsonb,'[]'::jsonb,'fixture:model-discovery')",
+          [
+            randomUUID(),
+            sourceId,
+            runId,
+            evidenceId,
+            `model:${payload.modelId}`,
+            await hash({ payload: model, issues: [] }),
+            JSON.stringify(model),
+          ],
+        )
+      }
+    }
+    await freshRun({ aliasIds, recordCount: 10 })
+    await addExtras()
+    const previous = await publish()
+    await freshRun({
+      payload: {
+        scores: [
+          ...(origin.payload.scores as object[]),
+          { metric: 'swe_bench_verified', value: '0.7', conditions: {} },
+        ],
+      },
+    })
+    await addExtras()
+    await f.database.client.query('update catalog_sources set auto_publish=true where id=$1', [
+      sourceId,
+    ])
+    const policy = defaultSourcePipelinePolicy('epoch-model-performance')!
+    await new DbPipelineStateStore(f.database.db).savePolicy(
+      {
+        ...policy,
+        autoPublish: true,
+        holdReason: null,
+        rights: {
+          store: true,
+          publish: true,
+          redistribute: true,
+          offline: true,
+          requiresCurrentCheck: false,
+          evidence: 'fixture:reviewed-license',
+          checkedAt: context.now.toISOString(),
+          validUntil: null,
+        },
+      },
+      USER_ID,
+      context.now,
+    )
+    const published = await service().autoPublish(
+      { ...context, actor: { kind: 'system', source: 'auto_publish_policy' } },
+      { sourceId, runId },
+    )
+    expect(published.snapshotId).not.toBe(previous.snapshotId)
+    expect(published).toMatchObject({
+      reviewedBy: null,
+      publishedBy: null,
+      review: { actorSource: 'auto_publish_policy' },
+    })
+    expect((await service().current(context, { kind: 'public' }))[0]).toMatchObject({
+      snapshotId: published.snapshotId,
+      generation: 2,
+    })
+    expect(
+      (await service().readSnapshot(context, previous.snapshotId))?.publication.contentHash,
+    ).toBe(previous.contentHash)
+  })
+
+  it('자동 정책도 기존 발행 기능을 사용하며 동일 측정은 유지하고 기존 점수 정정은 보류한다', async () => {
+    const first = await publish()
+    await f.database.client.query('update catalog_sources set auto_publish=true where id=$1', [
+      sourceId,
+    ])
+    const policy = defaultSourcePipelinePolicy('epoch-model-performance')!
+    await new DbPipelineStateStore(f.database.db).savePolicy(
+      {
+        ...policy,
+        autoPublish: true,
+        holdReason: null,
+        rights: {
+          store: true,
+          publish: true,
+          redistribute: true,
+          offline: true,
+          requiresCurrentCheck: false,
+          evidence: 'fixture:reviewed-license',
+          checkedAt: context.now.toISOString(),
+          validUntil: null,
+        },
+      },
+      USER_ID,
+      context.now,
+    )
+    const system = {
+      ...context,
+      actor: { kind: 'system' as const, source: 'auto_publish_policy' as const },
+    }
+    await freshRun({})
+    expect((await service().autoPublish(system, { sourceId, runId })).snapshotId).toBe(
+      first.snapshotId,
+    )
+    await freshRun({
+      payload: { scores: [{ metric: 'gpqa_diamond', value: '0.81', conditions: {} }] },
+    })
+    await expect(service().autoPublish(system, { sourceId, runId })).rejects.toMatchObject({
+      code: 'VALIDATION_FAILED',
+      message: 'MEASUREMENT_CORRECTION_REVIEW_REQUIRED',
+    })
+    expect((await service().current(context, { kind: 'public' }))[0]?.snapshotId).toBe(
+      first.snapshotId,
+    )
+  })
 
   it('같은 검증 내용을 검토해 발행하고 첫 발행을 null로 철회해도 과거 자료와 가격 포인터를 보존한다', async () => {
     const before = (

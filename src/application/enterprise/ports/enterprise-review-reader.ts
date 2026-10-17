@@ -29,6 +29,7 @@ export interface EnterpriseReviewPacket {
   readonly sources: readonly {
     readonly context: EnterpriseEvidenceContext
     readonly sourceRevisionId: string
+    readonly captureRevisionId?: string
   }[]
 }
 export interface EnterpriseReviewReader {

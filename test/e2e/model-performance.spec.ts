@@ -1,4 +1,6 @@
 import { openExample } from '../support/example-page'
+import { enterpriseTestArtifactDirectory } from '../support/enterprise-test-storage'
+import { resolve } from 'node:path'
 import { expect, test, type Page } from '@playwright/test'
 
 // 모델 성능 비교 화면을 번들 자료(Epoch AI 스냅숏 epoch-2026-09-30, 기준정보 2026-06 워크북)와 기본 시나리오로
@@ -29,7 +31,9 @@ test.describe('모델 성능 비교', () => {
       page.getByRole('img', { name: '모델별 혼합 단가와 성능 지표 산점도' }),
     ).toHaveCount(0)
     await expect(table(page).getByRole('row')).not.toHaveCount(1)
-    await page.screenshot({ path: 'output/playwright/dw-graph-empty.png' })
+    await page.screenshot({
+      path: resolve(enterpriseTestArtifactDirectory('main-model-empty'), 'dw-graph-empty.png'),
+    })
     await empty.getByRole('button', { name: '표로 보기' }).click()
     await expect(page.getByRole('radio', { name: '표', exact: true })).toBeChecked()
     await expect(empty).toHaveCount(0)
@@ -68,7 +72,9 @@ test.describe('모델 성능 비교', () => {
     await expect(page.locator('[role="img"][data-status="ready"]')).toBeVisible()
     const chart = page.getByRole('img', { name: '모델별 혼합 단가와 성능 지표 산점도' })
     await expect(chart.locator('svg')).toBeVisible()
-    await chart.screenshot({ path: 'output/playwright/dw-graph-ready.png' })
+    await chart.screenshot({
+      path: resolve(enterpriseTestArtifactDirectory('main-model-ready'), 'dw-graph-ready.png'),
+    })
 
     // Act
     await modelRow(page, 'Claude Sonnet 4.6')

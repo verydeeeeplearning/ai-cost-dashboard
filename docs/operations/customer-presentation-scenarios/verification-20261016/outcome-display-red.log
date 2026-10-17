@@ -1,0 +1,61 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/presentation/enterprise/presentation-values.test.ts (5 tests | 2 failed) 10ms
+   ❯ 고객 화면과 CSV의 업무 값 (5)
+     × 실적 고정 개정의 유효 결과 판정을 화면과 CSV에 보존한다: calculated 6ms
+     × 실적 고정 개정의 유효 결과 판정을 화면과 CSV에 보존한다: unknown 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/presentation/enterprise/presentation-values.test.ts > 고객 화면과 CSV의 업무 값 > 실적 고정 개정의 유효 결과 판정을 화면과 CSV에 보존한다: calculated
+AssertionError: expected undefined to deeply equal { status: 'calculated', …(2) }
+
+- Expected:
+{
+  "datumBasis": "assumed",
+  "status": "calculated",
+  "value": "950",
+}
+
++ Received:
+undefined
+
+ ❯ test/unit/presentation/enterprise/presentation-values.test.ts:16:27
+     14|     const original = structuredClone(source)
+     15|     const value = presentationBusinessValue(source) as Record<string, …
+     16|     expect(value.outcome).toEqual(outcome)
+       |                           ^
+     17|     const csv = presentationCsv(presentationFlatRows(value))
+     18|     expect(csv).toContain(outcome.status === 'calculated' ? '950' : 'S…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |node| test/unit/presentation/enterprise/presentation-values.test.ts > 고객 화면과 CSV의 업무 값 > 실적 고정 개정의 유효 결과 판정을 화면과 CSV에 보존한다: unknown
+AssertionError: expected undefined to deeply equal { status: 'unknown', …(1) }
+
+- Expected:
+{
+  "reasonCode": "SAMPLE_SCOPE_INCOMPLETE",
+  "status": "unknown",
+}
+
++ Received:
+undefined
+
+ ❯ test/unit/presentation/enterprise/presentation-values.test.ts:16:27
+     14|     const original = structuredClone(source)
+     15|     const value = presentationBusinessValue(source) as Record<string, …
+     16|     expect(value.outcome).toEqual(outcome)
+       |                           ^
+     17|     const csv = presentationCsv(presentationFlatRows(value))
+     18|     expect(csv).toContain(outcome.status === 'calculated' ? '950' : 'S…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 3 passed (5)
+   Start at  04:31:45
+   Duration  246ms (transform 59%, import 24%, tests 12%, worker 6%)
+

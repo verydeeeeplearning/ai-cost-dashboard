@@ -1,0 +1,49 @@
+
+Running 5 tests using 1 worker
+
+(node:67736) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 [chromium] › test\e2e\enterprise-ui-exports\exports.spec.ts:90:5 › S09/P01 PF-Q4 대사·취소·반복 클릭·실제 PDF/CSV 저장과 원본 복원 (28.8s)
+(node:70496) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 2 [chromium] › test\e2e\enterprise-ui-exports\exports.spec.ts:134:5 › 현재 권리 회수는 화면·receipt·원본·성공 replay를 차단하고 명시 제한 파일은 확장하지 않는다 (52.5s)
+  ok 3 [chromium] › test\e2e\enterprise-ui-exports\exports.spec.ts:186:5 › 오류·감사 실패 재시도는 입력과 같은 명령을 보존하고 반쪽 저장하지 않는다 (35.6s)
+  ok 4 [chromium] › test\e2e\enterprise-ui-exports\exports.spec.ts:225:5 › 모바일 320/390 재방문·다운로드·권한 회수와 키보드 취소 (25.9s)
+  ok 5 [chromium] › test\e2e\enterprise-ui-exports\exports.spec.ts:248:5 › S09 고정 안건의 같은 실행을 P01 CSV로 출력하고 stale 지문은 409로 제한한다 (11.9s)
+
+
+  1) [chromium] › test\e2e\enterprise-ui-exports\exports.spec.ts:90:5 › S09/P01 PF-Q4 대사·취소·반복 클릭·실제 PDF/CSV 저장과 원본 복원 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 400
+
+      42 |     { headers },
+      43 |   )
+    > 44 |   expect(r.status()).toBe(200)
+         |                      ^
+      45 |   return r.json()
+      46 | }
+      47 | async function save(page: Page, format = 'PDF', projection = '전체 고정 문서', twice = false) {
+        at receipt (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\enterprise-ui-exports\exports.spec.ts:44:22)
+        at download (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\enterprise-ui-exports\exports.spec.ts:62:13)
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\enterprise-ui-exports\exports.spec.ts:107:15
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-493759c6-d6ea-45e6-9263-0063e3f3175d\exports\browser\enterprise-ui-exports-expo-20428-·반복-클릭·실제-PDF-CSV-저장과-원본-복원-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\token-supply-chain-final-quality-20261013\native\fixture-suites-493759c6-d6ea-45e6-9263-0063e3f3175d\exports\browser\enterprise-ui-exports-expo-20428-·반복-클릭·실제-PDF-CSV-저장과-원본-복원-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-493759c6-d6ea-45e6-9263-0063e3f3175d\exports\browser\enterprise-ui-exports-expo-20428-·반복-클릭·실제-PDF-CSV-저장과-원본-복원-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\token-supply-chain-final-quality-20261013\native\fixture-suites-493759c6-d6ea-45e6-9263-0063e3f3175d\exports\browser\enterprise-ui-exports-expo-20428-·반복-클릭·실제-PDF-CSV-저장과-원본-복원-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [chromium] › test\e2e\enterprise-ui-exports\exports.spec.ts:90:5 › S09/P01 PF-Q4 대사·취소·반복 클릭·실제 PDF/CSV 저장과 원본 복원 
+  4 passed (2.6m)

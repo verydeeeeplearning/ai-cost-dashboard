@@ -21,7 +21,12 @@ import {
   type EnterpriseRevision,
 } from './revision'
 import { assertEnterpriseText, assertOptionalEnterpriseUuid } from './business-service'
+import { assertWorkloadResultBinding, type WorkloadResultBinding } from './workload-result-binding'
 import { assertDecisionTarget, type DecisionTarget } from './decision-case'
+import {
+  assertPublicEvidenceTransfer,
+  type PublicEvidenceTransfer,
+} from './public-evidence-selection'
 import {
   assertAppliedEffectsOnce,
   nonnegativeOperatingDecimal,
@@ -77,6 +82,12 @@ export type OutcomeDenominator =
     }
   | { readonly status: 'unknown' | 'not_applicable'; readonly reasonCode: string }
 
+export interface AlternativeResponseTime {
+  readonly valueMs: string
+  readonly statistic: 'p95' | 'p99' | 'maximum' | 'mean' | 'median'
+  readonly coverage: 'complete_lifecycle' | 'next_attempt_only' | 'unknown'
+}
+
 export interface AlternativeRevision extends EnterpriseScope, EnterpriseRevision {
   readonly caseRevisionId: string
   readonly name: string
@@ -98,11 +109,14 @@ export interface AlternativeRevision extends EnterpriseScope, EnterpriseRevision
   readonly costCoverage: 'direct_only' | 'full_tca' | 'unknown'
   readonly missingCostFields: readonly string[]
   readonly qualityRatio: string | null
+  readonly responseTime?: AlternativeResponseTime
   readonly outcome: OutcomeDenominator
   readonly components: readonly AlternativeComponent[]
   readonly assumptions: readonly { readonly field: string; readonly statement: string }[]
   readonly evidence: readonly EnterpriseEvidenceRef[]
   readonly syntheticDependency: boolean
+  readonly workloadResultBindings?: readonly WorkloadResultBinding[]
+  readonly publicEvidenceTransfer?: PublicEvidenceTransfer
 }
 
 export function assertFixedEvaluationRunRef(ref: FixedEvaluationRunRef): void {
@@ -156,6 +170,8 @@ export function sameEnterprisePeriod(left: EnterprisePeriod, right: EnterprisePe
 }
 
 export function assertAlternativeRevision(alternative: AlternativeRevision): void {
+  if (alternative.publicEvidenceTransfer !== undefined)
+    assertPublicEvidenceTransfer(alternative.publicEvidenceTransfer)
   assertEnterpriseRevision(alternative)
   assertSameEnterpriseScope(alternative, alternative)
   assertEnterpriseUuid(alternative.caseRevisionId, 'caseRevisionId')
@@ -184,6 +200,19 @@ export function assertAlternativeRevision(alternative: AlternativeRevision): voi
   )
   assertOptionalEnterpriseUuid(alternative.requirementRevisionId, 'requirementRevisionId')
   if (alternative.qualityRatio !== null) operatingFraction(alternative.qualityRatio, 'qualityRatio')
+  if (alternative.responseTime !== undefined) {
+    const response = alternative.responseTime
+    if (
+      !response ||
+      !['p95', 'p99', 'maximum', 'mean', 'median'].includes(response.statistic) ||
+      !['complete_lifecycle', 'next_attempt_only', 'unknown'].includes(response.coverage)
+    )
+      throw new InvalidInputError(
+        'responseTime',
+        '응답시간 통계와 전체 생애주기 범위를 명시해야 한다.',
+      )
+    nonnegativeOperatingDecimal(response.valueMs, 'responseTime.valueMs')
+  }
   if (typeof alternative.syntheticDependency !== 'boolean')
     throw new InvalidInputError('syntheticDependency', '합성 의존을 명시해야 한다.')
   alternative.missingCostFields.forEach((field) => assertEnterpriseText(field, 'missingCostFields'))
@@ -192,6 +221,28 @@ export function assertAlternativeRevision(alternative: AlternativeRevision): voi
     assertEnterpriseText(assumption.statement, 'assumption.statement', 2000)
   }
   alternative.evidence.forEach((ref) => assertEnterpriseEvidenceRef(ref, alternative))
+  if (alternative.workloadResultBindings !== undefined) {
+    if (alternative.workloadResultBindings.length > 100)
+      throw new InvalidInputError('workloadResultBindings', '등록 결과 참조는 100개 이하입니다.')
+    const seen = new Set<string>()
+    for (const binding of alternative.workloadResultBindings) {
+      assertWorkloadResultBinding(binding, alternative)
+      const key = `${binding.result.kind}:${binding.result.revisionId.toLowerCase()}`
+      if (
+        seen.has(key) ||
+        binding.definitionRevisionId.toLowerCase() !==
+          alternative.outcomeDefinitionRevisionId?.toLowerCase() ||
+        binding.requirementRevisionId.toLowerCase() !==
+          alternative.requirementRevisionId?.toLowerCase() ||
+        !sameEnterprisePeriod(binding.period, alternative.period)
+      )
+        throw new InvalidInputError(
+          'workloadResultBindings',
+          '같은 정의·요구·기간의 중복 없는 결과 참조가 필요합니다.',
+        )
+      seen.add(key)
+    }
+  }
   if (alternative.outcome.status === 'calculated') {
     const outcome = alternative.outcome
     assertEnterpriseQuantity(outcome.quantity)

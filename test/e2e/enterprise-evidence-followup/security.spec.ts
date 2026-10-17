@@ -2,9 +2,12 @@ import { test, expect } from '@playwright/test'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { createHash } from 'node:crypto'
 import { PARITY_SCENARIOS } from '../../support/scenarios'
+import { enterpriseUiArtifactPath } from '../../support/enterprise-ui-runtime-paths'
 
 const raw = '시험용 원문입니다. 실제 외부 계약이나 이용 조건이 아닙니다.'
-const output = '.data/evidence-acceptance-v1-v2-followup/security-browser/evidence'
+const output = enterpriseUiArtifactPath(
+  '.data/evidence-acceptance-v1-v2-followup/security-browser/evidence',
+)
 const encode = (input: unknown) =>
   Buffer.from(JSON.stringify({ version: 1, scenario: input })).toString('base64url')
 const hash = (bytes: string | Uint8Array) => createHash('sha256').update(bytes).digest('hex')

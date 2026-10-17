@@ -1,3 +1,7 @@
+import {
+  enterpriseUiOrigin,
+  enterpriseUiOutputRoot,
+} from '../../support/enterprise-ui-runtime-paths'
 import type { ResultDocument3 } from '@/application/tca/documents'
 import type { TcaEvaluationRecord } from '@/application/tca/ports/tca-evaluation-repository'
 import { test, expect, type APIRequestContext, type APIResponse } from '@playwright/test'
@@ -7,9 +11,9 @@ const org = '00000000-0000-4000-8000-000000000201',
   base = `/api/organizations/${org}/enterprise`
 const auth = { Authorization: 'Bearer synthetic-session' },
   headers = { ...auth, 'x-ui-next-http': '1' },
-  origin = 'http://localhost:3192'
+  origin = enterpriseUiOrigin(3192, 'localhost')
 const writes = () => ({ ...headers, Origin: origin, 'Idempotency-Key': randomUUID() })
-test.use({ baseURL: 'http://localhost:3192' })
+test.use({ baseURL: enterpriseUiOrigin(3192, 'localhost') })
 test.skip(
   process.env.ENTERPRISE_UI_NEXT_HTTP_TEST !== 'true',
   '전용 actual Next HTTP 서버에서만 실행',
@@ -32,7 +36,7 @@ async function proof(request: APIRequestContext, name: string, details: unknown)
   expect(witness.containerReads).toBeGreaterThan(0)
   expect(witness.databaseReads).toBeGreaterThan(0)
   expect(witness.actualNextRequests).toBeGreaterThan(0)
-  const out = `${process.env.ENTERPRISE_UI_REPAIR_OUTPUT}/next-http`
+  const out = `${enterpriseUiOutputRoot('output/enterprise-ui-v6v7/final')}/next-http`
   await mkdir(out, { recursive: true })
   await writeFile(
     `${out}/${name}.json`,

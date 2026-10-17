@@ -1,0 +1,42 @@
+{
+  "utc": "2026-10-14T11:48:12.823099+00:00",
+  "handle": 50354,
+  "status": "terminal",
+  "exitCode": 1,
+  "stage": "server",
+  "partialDiagnostic": true,
+  "observedCount": 9,
+  "passed": 7,
+  "failed": 2,
+  "fullRequired380Passed": false,
+  "configsRestored": true,
+  "sourceUnchanged": true,
+  "protected156Unchanged": true,
+  "serverProof": {
+    "serverPid": 305012,
+    "serverExitCode": 0,
+    "serverSignalCode": null,
+    "transportVerified": true,
+    "failure": null
+  },
+  "failedTests": [
+    {
+      "file": "enterprise-ui-server/server.spec.ts",
+      "line": 205,
+      "title": "실적 실제 preview·validate·cancel·confirm·CAS 정정과 과거 개정 보존",
+      "errors": [
+        "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeEnabled\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('button', { name: '서버 TC 미리보기', exact: true })\nExpected: enabled\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeEnabled\" getByRole('button', { name: '서버 TC 미리보기', exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: '서버 TC 미리보기', exact: true })\u001b[22m\n\n\n  255 |   ).toEqual(first.revision)\n  256 |   await page.reload()\n> 257 |   await expect(page.getByRole('button', { name: '서버 TC 미리보기', exact: true })).toBeEnabled()\n      |                                                                               ^\n  258 |   await page\n  259 |     .getByRole('tablist', { name: '서버 검토', exact: true })\n  260 |     .getByRole('tab', { name: '실적·경제성', exact: true })\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-server\\server.spec.ts:257:79"
+      ]
+    },
+    {
+      "file": "enterprise-ui-server/server.spec.ts",
+      "line": 388,
+      "title": "TC withdrawn 과거 고정 조회와 비회원404",
+      "errors": [
+        "\u001b[31mTest timeout of 180000ms exceeded.\u001b[39m",
+        "Error: locator.click: Test timeout of 180000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'TC 고정', exact: true })\u001b[22m\n\n\n  435 |   )\n  436 |   await evidence(page, request, 'observation-withdraw-past-read')\n> 437 |   await page.getByRole('button', { name: 'TC 고정', exact: true }).click()\n      |                                                                  ^\n  438 |   await control(request, { memberStatus: 'removed' })\n  439 |   await page.getByRole('button', { name: '현재 권한으로 TC 다시 조회', exact: true }).click()\n  440 |   await expect(\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-server\\server.spec.ts:437:66"
+      ]
+    }
+  ],
+  "wrapper": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/quality-required-e2e-92bf84fc-4c96-4412-8506-0362782c453a"
+}

@@ -82,6 +82,15 @@ function fixture() {
   }
 }
 describe('검토 홈의 저장 근거와 최종 접근', () => {
+  it('첫 snapshot은 목록 pin만 읽고 안건·그래프는 최종 새 snapshot에서만 투영합니다', async () => {
+    const f = fixture()
+    await f.service.execute(context, { scope, filter: 'all', limit: 20 })
+    expect(f.listInSnapshot).toHaveBeenCalledTimes(2)
+    expect(f.readSnapshot).toHaveBeenCalledTimes(2)
+    expect(f.readEvaluation).toHaveBeenCalledTimes(1)
+    expect(f.readJob).toHaveBeenCalledTimes(1)
+    expect(f.writeSnapshot).not.toHaveBeenCalled()
+  })
   it('같은 읽기 snapshot에서 명시 연결 안건과 저장 G01을 반환하고 쓰지 않는다', async () => {
     const f = fixture()
     const home = await f.service.execute(context, { scope, filter: 'all', limit: 20 })
@@ -114,7 +123,10 @@ describe('검토 홈의 저장 근거와 최종 접근', () => {
   })
   it('반환 직전 그래프 권리가 철회되면 앞 snapshot의 금액을 남기지 않는다', async () => {
     const f = fixture()
-    f.readJob.mockResolvedValueOnce(f.job).mockRejectedValueOnce(new PlatformError('FORBIDDEN'))
+    f.readJob.mockImplementation(async () => {
+      if (f.readSnapshot.mock.calls.length >= 2) throw new PlatformError('FORBIDDEN')
+      return f.job
+    })
     const home = await f.service.execute(context, { scope, filter: 'all', limit: 20 })
     expect(home.trend.status).toBe('unavailable')
     expect(JSON.stringify(home)).not.toContain('"fingerprint":"graph"')

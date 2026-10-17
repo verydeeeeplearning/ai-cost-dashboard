@@ -1,7 +1,9 @@
 'use client'
 
+import { usePresentationNavigation } from '@/presentation/enterprise/presentation-navigation-context'
 import { useEffect, useEffectEvent, useMemo, useRef, useState } from 'react'
-import type { DecisionWorkspaceDto } from '@/application/enterprise/dtos/decision-workspace'
+import type { FixedDecisionReviewBasis } from '@/application/enterprise/dtos/fixed-decision-review-basis'
+import type { StoredSupplyChainEvaluation } from '@/application/enterprise/dtos/supply-chain-evaluation'
 import type {
   DecisionRecordDto,
   DecisionRecordInputDto,
@@ -16,41 +18,62 @@ import {
   ScreenAction,
   ScreenNotice,
   ScreenPanel,
+  ScreenLink,
 } from '@/presentation/enterprise/screen-primitives'
 import editor from '@/presentation/enterprise/enterprise-editor.module.css'
+import shared from '@/presentation/enterprise/screens.module.css'
 
 export interface DecisionWorkspaceRecordProps {
   readonly api: PlatformApiClient
-  readonly view: DecisionWorkspaceDto
+  readonly view: FixedDecisionReviewBasis | StoredSupplyChainEvaluation
   readonly canRecord: boolean
   readonly onDenied: (error: unknown) => void
 }
 const labels = { select: '선택', defer: '보류', reject: '기각' } as const
 interface PendingCommand {
-  readonly body: DecisionRecordInputDto
+  readonly body: DecisionRecordInputDto & { readonly contractVersion?: 'token-supply-chain/1' }
   readonly key: string
 }
-const matchesCommand = (record: DecisionRecordDto, body: DecisionRecordInputDto) =>
+const matchesCommand = (record: DecisionRecordDto, body: PendingCommand['body']) =>
   record.caseRevisionId === body.expectedCaseRevisionId &&
   record.evaluationRunId === body.evaluationRunId &&
   record.selectionType === body.selectionType &&
   record.selectedAlternativeRevisionId === body.selectedAlternativeRevisionId &&
   record.reason === body.reason &&
   record.supersedesRecordId === body.expectedCurrentDecisionRecordId &&
-  JSON.stringify(record.conditions) === JSON.stringify(body.conditions)
+  JSON.stringify(record.conditions) === JSON.stringify(body.conditions) &&
+  ('evaluationContractVersion' in record ? record.evaluationContractVersion : undefined) ===
+    body.contractVersion
 /** 대상 전환 때 초안과 늦은 응답이 다른 고정 평가로 넘어가지 않도록 분리합니다. */
 export function DecisionWorkspaceRecord(props: DecisionWorkspaceRecordProps) {
-  const c = props.view.context
+  const c =
+    'document' in props.view
+      ? { ...props.view.document.result.context, evaluationRunId: props.view.id }
+      : props.view.context
+  const fingerprint =
+    'document' in props.view ? props.view.document.fingerprint : props.view.basis.fingerprint
   return (
     <RecordPanel
-      key={`${c.organizationId}:${c.dataMode}:${c.caseId}:${c.evaluationRunId}:${c.caseRevisionId}:${props.view.basis.fingerprint}`}
+      key={`${c.organizationId}:${c.dataMode}:${c.caseId}:${c.evaluationRunId}:${c.caseRevisionId}:${fingerprint}`}
       {...props}
     />
   )
 }
 function RecordPanel({ api, view, canRecord, onDenied }: DecisionWorkspaceRecordProps) {
+  const presentation = usePresentationNavigation()
   const client = useMemo(() => new EnterpriseDecisionApiClient(api), [api])
-  const context = view.context
+  const supply = 'document' in view ? view : null
+  const context =
+    'document' in view
+      ? { ...view.document.result.context, evaluationRunId: view.id }
+      : view.context
+  const rows = 'document' in view ? view.document.result.rows : view.table
+  const selectable = (id: string) =>
+    rows.some(
+      (row) =>
+        row.alternativeRevisionId === id &&
+        (supply === null || ('executionEligible' in row && row.executionEligible === true)),
+    )
   const [saved, setSaved] = useState<DecisionRecordDto | null>(null)
   const [currentId, setCurrentId] = useState<string | null>(null)
   const [selection, setSelection] = useState<DecisionRecordInputDto['selectionType']>('defer')
@@ -73,8 +96,53 @@ function RecordPanel({ api, view, canRecord, onDenied }: DecisionWorkspaceRecord
   const request = useRef<AbortController | null>(null)
   const pending = useRef<PendingCommand | null>(null)
   const alive = useRef(true)
+  useEffect(() => {
+    if (!presentation || !(uncertain || (dirty && (reason || conditions || alternativeId)))) return
+    const unload = (event: BeforeUnloadEvent) => {
+      event.preventDefault()
+      event.returnValue = ''
+    }
+    const leave = (event: MouseEvent) => {
+      const target =
+        event.target instanceof Element
+          ? (event.target.closest('a[href]') as HTMLAnchorElement | null)
+          : null
+      if (
+        !target ||
+        target.href === window.location.href ||
+        (target.hash &&
+          target.pathname === window.location.pathname &&
+          target.search === window.location.search)
+      )
+        return
+      if (uncertain) {
+        event.preventDefault()
+        event.stopImmediatePropagation()
+        window.alert(
+          '저장 결과를 확인하지 못했습니다. 같은 요청으로 결과를 확인한 뒤 이동해 주세요.',
+        )
+        return
+      }
+      if (
+        !window.confirm(
+          '저장하지 않은 검토 입력이 있습니다. 이동하면 입력이 사라집니다. 이동할까요?',
+        )
+      ) {
+        event.preventDefault()
+        event.stopImmediatePropagation()
+      }
+    }
+    window.addEventListener('beforeunload', unload)
+    document.addEventListener('click', leave, true)
+    return () => {
+      window.removeEventListener('beforeunload', unload)
+      document.removeEventListener('click', leave, true)
+    }
+  }, [presentation, uncertain, dirty, reason, conditions, alternativeId])
   const alternativeName = (id: string | null) =>
-    view.decisionCase.alternatives.find((a) => a.id === id)?.name ?? '이전 평가의 대안'
+    ('document' in view
+      ? view.document.result.rows.find((a) => a.alternativeRevisionId === id)?.name
+      : view.decisionCase.alternatives.find((a) => a.id === id)?.name) ?? '이전 평가의 대안'
   const redact = (error: unknown) => {
     pending.current = null
     setUncertain(false)
@@ -119,6 +187,9 @@ function RecordPanel({ api, view, canRecord, onDenied }: DecisionWorkspaceRecord
       !value.caseRevisionId ||
       (value.evaluationRunId === context.evaluationRunId &&
         value.caseRevisionId !== context.caseRevisionId) ||
+      (value.evaluationRunId === context.evaluationRunId &&
+        ('evaluationContractVersion' in value ? value.evaluationContractVersion : undefined) !==
+          (supply ? 'token-supply-chain/1' : undefined)) ||
       !['select', 'defer', 'reject'].includes(value.selectionType) ||
       typeof value.reason !== 'string' ||
       !Array.isArray(value.conditions) ||
@@ -201,13 +272,13 @@ function RecordPanel({ api, view, canRecord, onDenied }: DecisionWorkspaceRecord
         !reason.trim() ||
         reason.trim().length > 2000 ||
         !validConditions ||
-        (selection === 'select' &&
-          !view.table.some((row) => row.alternativeRevisionId === alternativeId))
+        (selection === 'select' && !selectable(alternativeId))
       )
         return
       pending.current = {
         key: crypto.randomUUID(),
         body: {
+          ...(supply ? { contractVersion: 'token-supply-chain/1' as const } : {}),
           expectedCaseRevisionId: context.caseRevisionId,
           evaluationRunId: context.evaluationRunId,
           expectedCurrentDecisionRecordId: currentId,
@@ -294,6 +365,26 @@ function RecordPanel({ api, view, canRecord, onDenied }: DecisionWorkspaceRecord
                   : ''}
               </p>
               <p>{saved.reason}</p>
+              {saved.selectionType === 'select' && saved.selectedAlternativeRevisionId && (
+                <ScreenLink
+                  href={`/enterprise/${context.organizationId}/decision-cases/${context.caseId}/follow-up?${new URLSearchParams(
+                    {
+                      dataMode: context.dataMode,
+                      decisionRecordId: saved.id,
+                      ...(supply && saved.evaluationRunId === supply.id
+                        ? {
+                            contractVersion: 'token-supply-chain/1',
+                            supplyChainEvaluationId: supply.id,
+                            supplyChainFingerprint: supply.document.fingerprint,
+                            alternativeRevisionId: saved.selectedAlternativeRevisionId,
+                          }
+                        : {}),
+                    },
+                  )}`}
+                >
+                  이 선택의 실행·성과 확인
+                </ScreenLink>
+              )}
               {saved.conditions.length > 0 && (
                 <ul>
                   {saved.conditions.map((v, i) => (
@@ -309,7 +400,7 @@ function RecordPanel({ api, view, canRecord, onDenied }: DecisionWorkspaceRecord
             </section>
           )}
           {!canRecord && <p>검토 기록 저장 권한이 필요합니다. 현재 기록은 조회할 수 있습니다.</p>}
-          <div className={editor.stack}>
+          <div className={`${editor.stack} ${shared.form}`}>
             <label>
               검토 결과
               <select
@@ -337,9 +428,14 @@ function RecordPanel({ api, view, canRecord, onDenied }: DecisionWorkspaceRecord
                   }}
                 >
                   <option value="">대안을 선택하세요</option>
-                  {view.table.map((row) => (
-                    <option key={row.alternativeRevisionId} value={row.alternativeRevisionId}>
+                  {rows.map((row) => (
+                    <option
+                      key={row.alternativeRevisionId}
+                      value={row.alternativeRevisionId}
+                      disabled={!selectable(row.alternativeRevisionId)}
+                    >
                       {alternativeName(row.alternativeRevisionId)}
+                      {!selectable(row.alternativeRevisionId) ? ' · 조건 확인 필요' : ''}
                     </option>
                   ))}
                 </select>
@@ -377,7 +473,7 @@ function RecordPanel({ api, view, canRecord, onDenied }: DecisionWorkspaceRecord
                 !dirty ||
                 !reason.trim() ||
                 !validConditions ||
-                (selection === 'select' && !alternativeId)
+                (selection === 'select' && !selectable(alternativeId))
               }
               unavailableReason="현재 권한과 고정 평가, 검토 이유를 확인하세요."
               onClick={() => void save()}

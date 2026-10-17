@@ -1,0 +1,30 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/domain/enterprise/decision-multi-axis-sensitivity.test.ts (7 tests | 1 failed) 75ms
+   × 숫자 축의 경계에서 비용이 같아지는 접점을 누락하지 않습니다 9ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/domain/enterprise/decision-multi-axis-sensitivity.test.ts > 숫자 축의 경계에서 비용이 같아지는 접점을 누락하지 않습니다
+AssertionError: expected 'none' to be 'contact' // Object.is equality
+
+Expected: "contact"
+Received: "none"
+
+ ❯ test/unit/domain/enterprise/decision-multi-axis-sensitivity.test.ts:81:35
+     79|     scenarios: [], baseScenario: { ...scenario, usdFxRate: null }, min…
+     80|   })
+     81|   expect(result.pairs[0]!.status).toBe('contact')
+       |                                   ^
+     82|   expect(result.pairs[0]!.events[0]).toMatchObject({kind:'contact',val…
+     83| })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (7)
+   Start at  07:36:19
+   Duration  485ms (transform 61%, tests 22%, import 16%, worker 1%)
+

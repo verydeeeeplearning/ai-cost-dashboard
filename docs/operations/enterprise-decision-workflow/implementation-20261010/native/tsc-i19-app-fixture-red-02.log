@@ -1,0 +1,70 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/application/enterprise/supply-chain-followup.test.ts (6 tests | 4 failed) 34ms
+   ❯ 고정 공급망 예상 문서의 관측 투영 (6)
+     × 고정 canonical 등록 packet을 그대로 domain에 전달하며 UI 비용·품질을 다시 계산하지 않습니다 24ms
+     × 원래 receipt·고정 입력·결과·source manifest를 보존하며 후속 정정은 예상값을 바꾸지 않습니다 1ms
+     × 조직·자료 모드가 다른 관측을 거부하고 현재 권리를 확인했다는 표시를 만들지 않습니다 2ms
+     × 등록 metadata 없는 예상 품질과 관측 없는 비용을 0으로 보완하지 않습니다 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/application/enterprise/supply-chain-followup.test.ts > 고정 공급망 예상 문서의 관측 투영 > 고정 canonical 등록 packet을 그대로 domain에 전달하며 UI 비용·품질을 다시 계산하지 않습니다
+Error: I19 RED: 고정 예상 문서와 관측 projection을 연결해야 합니다.
+ ❯ Module.createSupplyChainFollowup src/application/enterprise/supply-chain-followup.ts:12:9
+     10| /** 현재 권리와 정정 개정의 저장은 기존 read/source-reader 유스케이스가 담당합니다. */
+     11| export function createSupplyChainFollowup(_input: SupplyChainFollowupM…
+     12|   throw new Error('I19 RED: 고정 예상 문서와 관측 projection을 연결해야 합니다.')
+       |         ^
+     13| }
+     14|
+ ❯ test/unit/application/enterprise/supply-chain-followup.test.ts:43:45
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |node| test/unit/application/enterprise/supply-chain-followup.test.ts > 고정 공급망 예상 문서의 관측 투영 > 원래 receipt·고정 입력·결과·source manifest를 보존하며 후속 정정은 예상값을 바꾸지 않습니다
+Error: I19 RED: 고정 예상 문서와 관측 projection을 연결해야 합니다.
+ ❯ Module.createSupplyChainFollowup src/application/enterprise/supply-chain-followup.ts:12:9
+     10| /** 현재 권리와 정정 개정의 저장은 기존 read/source-reader 유스케이스가 담당합니다. */
+     11| export function createSupplyChainFollowup(_input: SupplyChainFollowupM…
+     12|   throw new Error('I19 RED: 고정 예상 문서와 관측 projection을 연결해야 합니다.')
+       |         ^
+     13| }
+     14|
+ ❯ test/unit/application/enterprise/supply-chain-followup.test.ts:49:101
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |node| test/unit/application/enterprise/supply-chain-followup.test.ts > 고정 공급망 예상 문서의 관측 투영 > 조직·자료 모드가 다른 관측을 거부하고 현재 권리를 확인했다는 표시를 만들지 않습니다
+Error: I19 RED: 고정 예상 문서와 관측 projection을 연결해야 합니다.
+ ❯ Module.createSupplyChainFollowup src/application/enterprise/supply-chain-followup.ts:12:9
+     10| /** 현재 권리와 정정 개정의 저장은 기존 read/source-reader 유스케이스가 담당합니다. */
+     11| export function createSupplyChainFollowup(_input: SupplyChainFollowupM…
+     12|   throw new Error('I19 RED: 고정 예상 문서와 관측 projection을 연결해야 합니다.')
+       |         ^
+     13| }
+     14|
+ ❯ test/unit/application/enterprise/supply-chain-followup.test.ts:67:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |node| test/unit/application/enterprise/supply-chain-followup.test.ts > 고정 공급망 예상 문서의 관측 투영 > 등록 metadata 없는 예상 품질과 관측 없는 비용을 0으로 보완하지 않습니다
+Error: I19 RED: 고정 예상 문서와 관측 projection을 연결해야 합니다.
+ ❯ Module.createSupplyChainFollowup src/application/enterprise/supply-chain-followup.ts:12:9
+     10| /** 현재 권리와 정정 개정의 저장은 기존 read/source-reader 유스케이스가 담당합니다. */
+     11| export function createSupplyChainFollowup(_input: SupplyChainFollowupM…
+     12|   throw new Error('I19 RED: 고정 예상 문서와 관측 projection을 연결해야 합니다.')
+       |         ^
+     13| }
+     14|
+ ❯ test/unit/application/enterprise/supply-chain-followup.test.ts:72:45
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 2 passed (6)
+   Start at  05:52:57
+   Duration  514ms (transform 71%, import 18%, tests 9%, worker 1%)
+

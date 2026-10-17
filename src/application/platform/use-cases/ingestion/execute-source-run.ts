@@ -174,7 +174,12 @@ export class ExecuteSourceRun {
             false,
           )
       } catch (error) {
-        const code = error instanceof SourceConnectorError ? error.code : 'SOURCE_UNEXPECTED_ERROR'
+        const code =
+          error instanceof SourceConnectorError
+            ? error.code === 'SOURCE_HTTP_ERROR' && !error.retryable
+              ? 'SOURCE_HTTP_PERMANENT'
+              : error.code
+            : 'SOURCE_UNEXPECTED_ERROR'
         return this.finish(
           context,
           run,

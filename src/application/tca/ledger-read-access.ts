@@ -17,6 +17,7 @@ export async function requireTcaLedgerReadAccess(
   boundary: CostBoundaryRevision,
   ledger: CostLedgerRevision,
   hasher: Hasher,
+  purpose: 'read' | 'internal_report' = 'read',
 ): Promise<void> {
   const references: EnterpriseDataReference[] = ledger.lines
     .filter((line) => line.origin === 'organization_record')
@@ -31,7 +32,7 @@ export async function requireTcaLedgerReadAccess(
       organizationId: boundary.organizationId,
       dataKind: 'project',
     })
-  await tx.currentAccess.requireReadAccess({
+  const actor = await tx.currentAccess.requireReadAccess({
     actor: context.actor,
     organizationId: boundary.organizationId,
     action: 'enterprise.read',
@@ -44,7 +45,7 @@ export async function requireTcaLedgerReadAccess(
       ...(await tx.costLedgers.validateProviderInputs(
         boundary,
         ledger.lines,
-        'read',
+        purpose,
         context.now.toISOString(),
       )),
     )
@@ -62,7 +63,7 @@ export async function requireTcaLedgerReadAccess(
       ...(await tx.costLedgers.validateLegacyServiceMappings(
         boundary,
         ledger.lines,
-        'read',
+        purpose,
         context.now.toISOString(),
       )),
     )
@@ -73,19 +74,27 @@ export async function requireTcaLedgerReadAccess(
       references,
     })
   }
-  await requireTcaEvidenceAccess(tx, context, boundary, ledger.lines, 'read')
+  await requireTcaEvidenceAccess(tx, context, boundary, ledger.lines, purpose)
   if (ledger.lines.some((line) => line.sourceProjection !== undefined) && !tx.legacyPlanProjections)
     throw new PlatformError('ENGINE_VERSION_UNAVAILABLE')
   if (tx.legacyPlanProjections) {
     const bindings = await readTcaProjectionBindings(tx.legacyPlanProjections, ledger.lines)
-    for (const projection of new Map(bindings.map((b) => [b.projection.id, b.projection])).values())
+    for (const projection of new Map(
+      bindings.map((b) => [b.projection.id, b.projection]),
+    ).values()) {
+      if (purpose === 'internal_report') {
+        if (!tx.legacyPlanProjections.requireCurrentReporting)
+          throw new PlatformError('ENGINE_VERSION_UNAVAILABLE')
+        await tx.legacyPlanProjections.requireCurrentReporting(projection, actor.userId)
+      }
       await tx.currentAccess.requireReadAccess({
         actor: context.actor,
         organizationId: boundary.organizationId,
         action: 'calculation.read',
         references: await tx.legacyPlanProjections.requiredAccessReferences(projection),
       })
+    }
   }
-  await readAccessibleTcaSupportBindings(tx, context, ledger.lines, 'read', hasher)
-  await readAccessibleSharedResourceBindings(tx, context, boundary, ledger.lines, hasher)
+  await readAccessibleTcaSupportBindings(tx, context, ledger.lines, purpose, hasher)
+  await readAccessibleSharedResourceBindings(tx, context, boundary, ledger.lines, hasher, purpose)
 }

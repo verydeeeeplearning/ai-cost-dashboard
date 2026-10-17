@@ -1,0 +1,70 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/application/enterprise/supply-chain-portfolio-reference.test.ts (3 tests | 1 failed) 55ms
+   ❯ 기존 X01의 명시 공급망 고정 참조 (3)
+     × 실제 portfolio read는 새 고정 getter와 현재 권리 wrapper까지 연결한다 38ms
+ ❯ |node| test/unit/infrastructure/db/supply-chain-monitor-reference.test.ts (2 tests | 2 failed) 58ms
+   ❯ 기존 모니터의 등록 공급망 고정 실행 참조 (2)
+     × 새 고정 실행을 찾은 뒤에도 기존 업무·조건 head·process 원천권리를 확인한다 39ms
+     × 새 고정 실행 존재만으로 현재 process 권리 철회를 우회하지 않는다 18ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/application/enterprise/supply-chain-portfolio-reference.test.ts > 기존 X01의 명시 공급망 고정 참조 > 실제 portfolio read는 새 고정 getter와 현재 권리 wrapper까지 연결한다
+AssertionError: promise rejected "PlatformError: NOT_FOUND { …(5) }" instead of resolving
+ ❯ test/unit/application/enterprise/supply-chain-portfolio-reference.test.ts:38:142
+     36|     const context = { actor: { kind: 'anonymous' as const }, now: new …
+     37|     const checked = vi.spyOn(EnterpriseDecisions.prototype, 'readSuppl…
+     38|     await expect(service.readPortfolioInSnapshot(context, { scope: f.s…
+       |                                                                                                                                              ^
+     39|     expect(checked).toHaveBeenCalledWith(context, { scope: f.scope, ca…
+     40|       evaluationRunId: f.stored.id }, tx, 'read')
+
+Caused by: PlatformError: NOT_FOUND
+ ❯ present src/application/enterprise/use-cases/investments.ts:90:29
+ ❯ EnterpriseInvestments.loadPortfolioInputs src/application/enterprise/use-cases/investments.ts:464:26
+ ❯ EnterpriseInvestments.readPortfolioInSnapshot src/application/enterprise/use-cases/investments.ts:694:5
+ ❯ test/unit/application/enterprise/supply-chain-portfolio-reference.test.ts:38:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { code: 'NOT_FOUND', publicMessage: null, fieldErrors: [], details: null, status: null }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |node| test/unit/infrastructure/db/supply-chain-monitor-reference.test.ts > 기존 모니터의 등록 공급망 고정 실행 참조 > 새 고정 실행을 찾은 뒤에도 기존 업무·조건 head·process 원천권리를 확인한다
+PlatformError: NOT_FOUND
+ ❯ DrizzleDecisionMonitorStore.requireCurrentProcessing src/infrastructure/db/repositories/decision-monitor-store.ts:87:13
+
+ ❯ test/unit/infrastructure/db/supply-chain-monitor-reference.test.ts:34:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |node| test/unit/infrastructure/db/supply-chain-monitor-reference.test.ts > 기존 모니터의 등록 공급망 고정 실행 참조 > 새 고정 실행 존재만으로 현재 process 권리 철회를 우회하지 않는다
+AssertionError: expected PlatformError: NOT_FOUND { …(5) } to match object { code: 'EVIDENCE_ACCESS_REVOKED' }
+(5 matching properties omitted from actual)
+
+- Expected
++ Received
+
+- {
+-   "code": "EVIDENCE_ACCESS_REVOKED",
++ PlatformError {
++   "code": "NOT_FOUND",
+  }
+
+ ❯ test/unit/infrastructure/db/supply-chain-monitor-reference.test.ts:40:79
+     38|     const f = await fixture()
+     39|     f.requireReference.mockRejectedValue(new PlatformError('EVIDENCE_A…
+     40|     await expect(f.store.requireCurrentProcessing(f.c, f.scope, f.moni…
+       |                                                                               ^
+     41|   })
+     42| })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  2 failed | 6 passed (8)
+      Tests  3 failed | 66 passed (69)
+   Start at  07:24:14
+   Duration  11.12s (transform 60%, import 36%, tests 4%)
+

@@ -1,0 +1,101 @@
+src/application/enterprise/read-registered-supply-chain-observation.ts 117ms
+src/application/enterprise/registered-supply-chain-endpoint-policy.ts 14ms
+src/application/enterprise/registered-supply-chain-hydrator.ts 21ms
+src/application/enterprise/registered-supply-chain-scenario-capture.ts 41ms
+src/application/enterprise/registered-supply-chain-scenario-money.ts 39ms
+src/application/enterprise/registered-supply-chain-scenarios.ts 48ms
+src/application/enterprise/supply-chain-comparison.ts 23ms
+src/application/enterprise/supply-chain-domestic-costs.ts 10ms (unchanged)
+src/application/enterprise/supply-chain-draft.ts 8ms
+src/application/enterprise/supply-chain-engine-artifact.ts 2ms
+src/application/enterprise/supply-chain-engine-entry.ts 2ms
+src/application/enterprise/supply-chain-followup.ts 6ms
+src/application/enterprise/supply-chain-selection.ts 2ms
+src/application/enterprise/dtos/supply-chain-commands.ts 2ms (unchanged)
+src/application/enterprise/dtos/supply-chain-comparison.ts 4ms
+src/application/enterprise/dtos/supply-chain-evaluation.ts 2ms
+src/application/enterprise/dtos/supply-chain-evidence-selection.ts 1ms
+src/application/enterprise/dtos/supply-chain-followup.ts 1ms (unchanged)
+src/application/enterprise/ports/supply-chain-comparison-hydrator.ts 2ms
+src/application/enterprise/use-cases/freeze-supply-chain-evaluation.ts 14ms
+src/application/enterprise/use-cases/read-supply-chain-evaluation.ts 4ms
+src/application/enterprise/use-cases/resolve-supply-chain-analysis-job.ts 26ms
+src/domain/enterprise/registered-supply-chain-observation.ts 12ms
+src/domain/enterprise/supply-chain-capacity.ts 32ms
+src/domain/enterprise/supply-chain-contract-cash.ts 18ms (unchanged)
+src/domain/enterprise/supply-chain-draft.ts 3ms
+src/domain/enterprise/supply-chain-followup.ts 23ms
+src/domain/enterprise/token-supply-chain-cost.ts 25ms (unchanged)
+src/domain/enterprise/workload-requirement.ts 7ms (unchanged)
+src/application/enterprise/registered-workload-result.ts 16ms
+src/application/enterprise/verify-fixed-workload-result-packets.ts 7ms
+src/app/enterprise/decision-supply-chain-comparison.tsx 42ms
+src/app/enterprise/decision-supply-chain-workspace.tsx 37ms
+src/app/enterprise/decision-workspace-record.tsx 24ms
+src/infrastructure/enterprise/decision-analysis-engine-registry.ts 7ms
+src/infrastructure/enterprise/decision-multi-axis-engine-registry.ts 2ms
+src/infrastructure/enterprise/decision-workflow-engine-registry.ts 2ms (unchanged)
+src/infrastructure/enterprise/portfolio-engine-registry.ts 1ms
+src/infrastructure/enterprise/supply-chain-engine-registry.ts 1ms
+scripts/archive-decision-analysis-e6ea-engine.d.mts 1ms (unchanged)
+scripts/archive-decision-analysis-e6ea-engine.mjs 43ms
+scripts/archive-decision-workflow-f22c-engine.d.mts 2ms (unchanged)
+scripts/archive-decision-workflow-f22c-engine.mjs 9ms
+scripts/archive-enterprise-portfolio-e5787-engine.d.mts 1ms
+scripts/archive-enterprise-portfolio-e5787-engine.mjs 9ms
+scripts/archive-decision-multi-axis-26e4-engine.d.mts 1ms
+scripts/archive-decision-multi-axis-26e4-engine.mjs 7ms
+scripts/supply-chain-artifact.mjs 7ms
+test/integration/db/enterprise/supply-chain-backup-restore.test.ts 38ms
+test/integration/http/enterprise/supply-chain-persistence.test.ts 29ms
+test/integration/http/enterprise/token-supply-chain-demo-journey.test.ts 4ms
+test/performance/token-supply-chain-benchmarks.ts 25ms
+test/support/registered-supply-chain-scenario-fixture.ts 8ms
+test/support/supply-chain-followup-fixture.ts 4ms
+test/support/supply-chain-persistence-fixture.ts 11ms
+test/support/supply-chain-review.ts 3ms
+test/support/token-supply-chain-demo-journey.ts 33ms
+test/support/token-supply-chain-performance.ts 19ms
+test/unit/application/enterprise/freeze-supply-chain-evaluation.test.ts 10ms
+test/unit/application/enterprise/read-registered-supply-chain-observation.test.ts 12ms
+test/unit/application/enterprise/read-supply-chain-evaluation.test.ts 5ms
+test/unit/application/enterprise/read-supply-chain-followup.test.ts 6ms
+test/unit/application/enterprise/read-supply-chain-home.test.ts 5ms
+test/unit/application/enterprise/registered-supply-chain-endpoint-policy.test.ts 3ms
+test/unit/application/enterprise/registered-supply-chain-hydrator.test.ts 7ms
+test/unit/application/enterprise/registered-supply-chain-scenario-money.test.ts 5ms
+test/unit/application/enterprise/registered-supply-chain-scenario-read.test.ts 17ms
+test/unit/application/enterprise/registered-supply-chain-scenarios.test.ts 19ms
+test/unit/application/enterprise/resolve-supply-chain-analysis-job.test.ts 10ms
+test/unit/application/enterprise/supply-chain-analysis-job.test.ts 10ms
+test/unit/application/enterprise/supply-chain-comparison.test.ts 18ms
+test/unit/application/enterprise/supply-chain-decision-review.test.ts 8ms
+test/unit/application/enterprise/supply-chain-domestic-costs.test.ts 16ms (unchanged)
+test/unit/application/enterprise/supply-chain-fixed-result-integrity.test.ts 12ms
+test/unit/application/enterprise/supply-chain-followup.test.ts 12ms
+test/unit/application/enterprise/supply-chain-portfolio-reference.test.ts 7ms
+test/unit/application/enterprise/supply-chain-review-output.test.ts 4ms
+test/unit/application/enterprise/supply-chain-selection.test.ts 4ms
+test/unit/domain/enterprise/registered-supply-chain-observation.test.ts 4ms
+test/unit/domain/enterprise/supply-chain-capacity.test.ts 20ms
+test/unit/domain/enterprise/supply-chain-contract-cash.test.ts 17ms (unchanged)
+test/unit/domain/enterprise/supply-chain-decision-record.test.ts 3ms
+test/unit/domain/enterprise/supply-chain-followup.test.ts 16ms
+test/unit/domain/enterprise/token-supply-chain-cost.test.ts 18ms (unchanged)
+test/unit/domain/enterprise/workload-supply-chain-requirement.test.ts 5ms (unchanged)
+test/unit/infrastructure/api-client/supply-chain-workspace-api-client.test.ts 2ms
+test/unit/infrastructure/db/supply-chain-monitor-reference.test.ts 5ms
+test/unit/infrastructure/db/supply-chain-review-reader.test.ts 4ms
+test/unit/infrastructure/enterprise/service-outcomes-supply-chain-schema.test.ts 4ms
+test/unit/infrastructure/http/enterprise-supply-chain-workspace-api.test.ts 6ms
+test/unit/infrastructure/persistence/supply-chain-goodput-schema.test.ts 4ms
+test/unit/infrastructure/persistence/token-supply-chain-job-schema.test.ts 5ms
+test/unit/presentation/enterprise/decision-supply-chain-comparison.test.tsx 7ms
+test/unit/presentation/enterprise/decision-supply-chain-workspace.test.tsx 11ms
+test/unit/presentation/enterprise/supply-chain-decision-review-page.test.tsx 3ms
+test/unit/presentation/enterprise/supply-chain-followup-comparison.test.tsx 4ms
+test/unit/presentation/enterprise/supply-chain-review-output.test.tsx 2ms
+test/unit/infrastructure/enterprise/decision-e6ea-replay.test.ts 5ms
+test/unit/infrastructure/enterprise/decision-f22c-replay.test.ts 3ms
+test/unit/infrastructure/enterprise/portfolio-e5787-replay.test.ts 2ms
+package.json 2ms (unchanged)

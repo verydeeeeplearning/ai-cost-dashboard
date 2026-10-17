@@ -25,7 +25,7 @@ export function DemoSavedReviewClient({ reviewId }: { readonly reviewId?: string
     review = chosenId ? reviews.find((item) => item.id === chosenId) : reviews.at(-1)
   if (store.dataset !== 'PF-Q4')
     return (
-      <ScreenNotice title="다른 시연 자료 범위입니다">
+      <ScreenNotice title="다른 자료 범위입니다">
         {store.dataset}에서 PF-Q4 고정본을 조회하거나 선택 기록으로 합산하지 않습니다.
       </ScreenNotice>
     )
@@ -34,11 +34,11 @@ export function DemoSavedReviewClient({ reviewId }: { readonly reviewId?: string
   const context = {
     ...demoScreenContext(
       '고정 투자안 검토',
-      `2026년 4분기 · ${name} · ${review ? '브라우저 시연 저장본' : '합성 참고 예시'}`,
+      `2026년 4분기 · ${name} · ${review ? '브라우저 저장본' : '참고 예시'}`,
       'PF-Q4',
     ),
     actions: {
-      freeze: { reason: '브라우저 시연 기록입니다. 서버 영속화·투자 승인과 구분합니다.' },
+      freeze: { reason: '브라우저 기록입니다. 서버 영속화·투자 승인과 구분합니다.' },
     },
   }
   const current = createDemoPortfolioScreen(store.selected).current
@@ -47,16 +47,16 @@ export function DemoSavedReviewClient({ reviewId }: { readonly reviewId?: string
       dto={context}
       activeArea="investment"
       tabs={[]}
-      statusLabel={review ? '시연 저장본 · 승인 전' : '고정 예시 · 미저장'}
+      statusLabel={review ? '브라우저 저장본 · 승인 전' : '고정 예시 · 미저장'}
       action={{ label: '편집 조합 보기', href: paths.portfolio }}
     >
       <DemoStorageFeedback />
       {reviews.length > 0 ? (
-        <ScreenPanel title="이 브라우저의 시연 검토안">
+        <ScreenPanel title="이 브라우저의 검토안">
           <label className={styles.form}>
-            조회할 시연 검토안
+            조회할 검토안
             <select
-              aria-label="조회할 시연 검토안"
+              aria-label="조회할 검토안"
               value={review?.id ?? ''}
               onChange={(event) => {
                 setChosenId(event.target.value)
@@ -81,20 +81,20 @@ export function DemoSavedReviewClient({ reviewId }: { readonly reviewId?: string
           )}
         </ScreenPanel>
       ) : (
-        <ScreenNotice title="저장된 시연 검토안이 없습니다">
-          아래는 승인된 합성 참고 예시입니다.{' '}
-          <ScreenLink href={paths.portfolio}>S08에서 시연 검토안 저장</ScreenLink> 후 같은
+        <ScreenNotice title="저장된 검토안이 없습니다">
+          아래는 검토용 참고 예시입니다.{' '}
+          <ScreenLink href={paths.portfolio}>투자 배분에서 검토안 저장</ScreenLink> 후 같은
           입력·결과를 조회할 수 있습니다.
         </ScreenNotice>
       )}
       {chosenId && !review && !store.loading && (
-        <ScreenNotice title="지정한 시연 검토안을 찾지 못했습니다">
+        <ScreenNotice title="지정한 검토안을 찾지 못했습니다">
           다른 브라우저의 기록이나 보관·복구한 과거 기록일 수 있습니다. 현재 목록에서 직접 선택해
           주세요.
         </ScreenNotice>
       )}
       {store.loading ? (
-        <ScreenNotice title="시연 고정 기록 조회 중">
+        <ScreenNotice title="고정 기록 조회 중">
           조회가 완료되면 선택 이유를 입력할 수 있습니다.
         </ScreenNotice>
       ) : (

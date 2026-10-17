@@ -22,6 +22,14 @@ import {
 import { container, MODELS_PARAM, screenQuery } from '../app-services'
 
 const services: ModelPerformanceServices = {
+  metrSnapshotId: async (suite) =>
+    (
+      await (
+        await import('@/infrastructure/reference-data/pinned-metr-time-horizon-reader')
+      ).getPinnedMetrTimeHorizonDocument(suite)
+    ).snapshotId,
+  compareVersionedModelPerformance: (input, settings) =>
+    container.compareModelPerformance.executeVersioned(input, settings),
   adoptPerformance: (input, selection, date) =>
     container.applyApiCandidate.adoptPerformance(input, selection, date),
   applyApiCandidate: (input, request) => container.applyApiCandidate.execute(input, request),
@@ -32,6 +40,9 @@ const services: ModelPerformanceServices = {
     container.compareModelPerformance.execute(input, settings),
 }
 const draftServices: ModelPerformanceServices<DecisionDraft> = {
+  metrSnapshotId: services.metrSnapshotId,
+  compareVersionedModelPerformance: (draft, settings) =>
+    container.compareModelPerformance.executeDraftVersioned(draft, settings),
   adoptPerformance: (input, selection, date) =>
     container.applyApiCandidate.adoptPerformance(input, selection, date),
   applyApiCandidate: (input, request) => container.applyApiCandidate.execute(input, request),

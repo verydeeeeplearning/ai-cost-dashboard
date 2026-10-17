@@ -1,0 +1,99 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/application/enterprise/investment-command-options.test.ts (5 tests | 5 failed) 34ms
+   ❯ 고정 투자 승인·프로젝트 예산 명령 옵션 (5)
+     × 금액·매핑·현재 승인 head를 서버 선택 목록으로 제공하고 GET은 쓰지 않습니다 22ms
+     × 매핑이 없거나 기간·통화가 다르면 금액을 재입력하는 연결 옵션을 만들지 않습니다 1ms
+     × 프로젝트 권한이 없으면 후보를 조회하지 않고 투자 조회를 보존합니다 2ms
+     × 두 번째 snapshot에서 현재 head가 바뀌면 원래 옵션을 반환하지 않습니다 6ms
+     × 두 번째 snapshot에서 현재 권한이 회수되면 자료를 반환하지 않습니다 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/application/enterprise/investment-command-options.test.ts > 고정 투자 승인·프로젝트 예산 명령 옵션 > 금액·매핑·현재 승인 head를 서버 선택 목록으로 제공하고 GET은 쓰지 않습니다
+PlatformError: ENGINE_VERSION_UNAVAILABLE
+ ❯ ReadInvestmentCommandOptions.execute src/application/enterprise/use-cases/read-investment-command-options.ts:15:11
+     13|   constructor(private readonly deps: ConstructorParameters<typeof Ente…
+     14|   async execute(_context: RequestContext, _input: InvestmentCommandOpt…
+     15|     throw new PlatformError('ENGINE_VERSION_UNAVAILABLE')
+       |           ^
+     16|   }
+     17| }
+ ❯ test/unit/application/enterprise/investment-command-options.test.ts:36:67
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  |node| test/unit/application/enterprise/investment-command-options.test.ts > 고정 투자 승인·프로젝트 예산 명령 옵션 > 매핑이 없거나 기간·통화가 다르면 금액을 재입력하는 연결 옵션을 만들지 않습니다
+PlatformError: ENGINE_VERSION_UNAVAILABLE
+ ❯ ReadInvestmentCommandOptions.execute src/application/enterprise/use-cases/read-investment-command-options.ts:15:11
+     13|   constructor(private readonly deps: ConstructorParameters<typeof Ente…
+     14|   async execute(_context: RequestContext, _input: InvestmentCommandOpt…
+     15|     throw new PlatformError('ENGINE_VERSION_UNAVAILABLE')
+       |           ^
+     16|   }
+     17| }
+ ❯ test/unit/application/enterprise/investment-command-options.test.ts:45:67
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  |node| test/unit/application/enterprise/investment-command-options.test.ts > 고정 투자 승인·프로젝트 예산 명령 옵션 > 프로젝트 권한이 없으면 후보를 조회하지 않고 투자 조회를 보존합니다
+PlatformError: ENGINE_VERSION_UNAVAILABLE
+ ❯ ReadInvestmentCommandOptions.execute src/application/enterprise/use-cases/read-investment-command-options.ts:15:11
+     13|   constructor(private readonly deps: ConstructorParameters<typeof Ente…
+     14|   async execute(_context: RequestContext, _input: InvestmentCommandOpt…
+     15|     throw new PlatformError('ENGINE_VERSION_UNAVAILABLE')
+       |           ^
+     16|   }
+     17| }
+ ❯ test/unit/application/enterprise/investment-command-options.test.ts:52:67
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  |node| test/unit/application/enterprise/investment-command-options.test.ts > 고정 투자 승인·프로젝트 예산 명령 옵션 > 두 번째 snapshot에서 현재 head가 바뀌면 원래 옵션을 반환하지 않습니다
+AssertionError: expected PlatformError: ENGINE_VERSION_UNAVAILABLE { …(5) } to match object { code: 'STALE_REVISION' }
+(5 matching properties omitted from actual)
+
+- Expected
++ Received
+
+- {
+-   "code": "STALE_REVISION",
++ PlatformError {
++   "code": "ENGINE_VERSION_UNAVAILABLE",
+  }
+
+ ❯ test/unit/application/enterprise/investment-command-options.test.ts:61:87
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  |node| test/unit/application/enterprise/investment-command-options.test.ts > 고정 투자 승인·프로젝트 예산 명령 옵션 > 두 번째 snapshot에서 현재 권한이 회수되면 자료를 반환하지 않습니다
+AssertionError: expected PlatformError: ENGINE_VERSION_UNAVAILABLE { …(5) } to match object { code: 'FORBIDDEN' }
+(5 matching properties omitted from actual)
+
+- Expected
++ Received
+
+- {
+-   "code": "FORBIDDEN",
++ PlatformError {
++   "code": "ENGINE_VERSION_UNAVAILABLE",
+  }
+
+ ❯ test/unit/application/enterprise/investment-command-options.test.ts:67:87
+     65|     const f = fixture()
+     66|     f.access.mockResolvedValueOnce(f.user).mockRejectedValueOnce(new P…
+     67|     await expect(new ReadInvestmentCommandOptions(f.deps).execute(f.co…
+       |                                                                                       ^
+     68|   })
+     69| })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed (5)
+   Start at  22:32:28
+   Duration  401ms (transform 67%, import 18%, tests 13%, worker 1%)
+

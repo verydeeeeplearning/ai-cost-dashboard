@@ -1,5 +1,7 @@
 import { openExample } from '../support/example-page'
-import { writeFile } from 'node:fs/promises'
+import { mkdir, mkdtemp, writeFile } from 'node:fs/promises'
+import { join } from 'node:path'
+import { enterpriseUiArtifactPath } from '../support/enterprise-ui-runtime-paths'
 import { expect, test, type Page } from '@playwright/test'
 
 const verdict = (page: Page) => page.getByRole('region', { name: '비교 결과' })
@@ -105,12 +107,15 @@ test.describe('사용량별 전환 지점 화면', () => {
 
   test('잘못된 측정값 파일을 고친 뒤 같은 경로의 파일을 다시 고르면 파일을 다시 읽어 결과를 표시한다', async ({
     page,
-  }, testInfo) => {
+  }) => {
     await openCrossover(page)
     const panel = page.getByRole('region', { name: '처리량 측정값 가져오기' })
     const input = panel.getByLabel('측정값 CSV 파일')
-    const path = testInfo.outputPath('bench.csv')
-    await writeFile(path, ['모델,하드웨어', 'Llama 4 Scout,A100'].join('\n'))
+    // Windows 브라우저의 파일 읽기 제한을 넘지 않도록 긴 시험 제목 대신 고유한 짧은 경로를 사용합니다.
+    const directory = enterpriseUiArtifactPath('output/playwright/crossover-inputs', 'inputs')
+    await mkdir(directory, { recursive: true })
+    const path = join(await mkdtemp(join(directory, 'crossover-')), 'bench.csv')
+    await writeFile(path, ['모델,하드웨어', 'Llama 4 Scout,A100'].join('\n'), { flag: 'wx' })
 
     await input.setInputFiles(path)
     await expect(panel.getByRole('alert')).toContainText(

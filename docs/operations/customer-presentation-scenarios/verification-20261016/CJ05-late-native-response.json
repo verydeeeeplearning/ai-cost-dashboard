@@ -1,0 +1,219 @@
+{
+  "case": "CS-E04",
+  "oldStatus": 200,
+  "delivery": "late native response fulfilled",
+  "currentStatus": 200,
+  "current": {
+    "format": "ai-cost-dashboard/contract-transition-preview",
+    "version": 1,
+    "engineVersion": "enterprise-investment-preview-1.0.0",
+    "inputManifest": {
+      "dataMode": "demo",
+      "currency": "KRW",
+      "period": {
+        "start": "2026-10-01T00:00:00+09:00",
+        "end": "2027-01-01T00:00:00+09:00",
+        "timeZone": "Asia/Seoul"
+      },
+      "asOf": "2026-11-01T00:00:00+09:00",
+      "keep": [
+        {
+          "entityId": "7276cbe5-1dab-41b8-ae50-11fe5a252713",
+          "revisionId": "2b24d1a9-5ec0-416b-b207-bee399e9f93e",
+          "payloadHash": "6f70d446af6b60f798e45ddd0b24b76176e9a494cb512a1b51e7d2fccf38105b",
+          "recognitionPolicyRevisionId": "94a1e420-fee8-4b2b-8467-c2ced3d7f894",
+          "recognitionHash": "9ec647d7e04afded91d346fba727abfafd65f1c8b6e2438afa3b3ada181b6488"
+        }
+      ],
+      "change": [
+        {
+          "entityId": "7276cbe5-1dab-41b8-ae50-11fe5a252713",
+          "revisionId": "2b24d1a9-5ec0-416b-b207-bee399e9f93e",
+          "payloadHash": "6f70d446af6b60f798e45ddd0b24b76176e9a494cb512a1b51e7d2fccf38105b",
+          "recognitionPolicyRevisionId": "94a1e420-fee8-4b2b-8467-c2ced3d7f894",
+          "recognitionHash": "9ec647d7e04afded91d346fba727abfafd65f1c8b6e2438afa3b3ada181b6488"
+        }
+      ],
+      "scope": {
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "dataMode": "demo"
+      },
+      "transitionPolicyVersion": "contract-transition-timeline/1"
+    },
+    "inputHash": "14ed368d64e9256f2f8932700a8ff56075899c82b0fc83ab65ea1eff5ccc2493",
+    "result": {
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "dataMode": "demo",
+      "asOf": "2026-11-01T00:00:00+09:00",
+      "comparisonPeriod": {
+        "start": "2026-10-31T15:00:00.000Z",
+        "end": "2027-01-01T00:00:00+09:00",
+        "timeZone": "Asia/Seoul"
+      },
+      "policyVersion": "contract-transition-timeline/1",
+      "syntheticDependency": true,
+      "cash": {
+        "keepCash": {
+          "status": "unknown",
+          "reasonCode": "PAYMENT_TIMING_UNCONFIRMED",
+          "missingFields": [
+            "paymentTiming"
+          ],
+          "knownPartial": {
+            "amount": "-2000000",
+            "currency": "KRW"
+          }
+        },
+        "keepOutflow": {
+          "status": "unknown",
+          "reasonCode": "PAYMENT_TIMING_UNCONFIRMED",
+          "missingFields": [
+            "paymentTiming"
+          ],
+          "knownPartial": {
+            "amount": "2000000",
+            "currency": "KRW"
+          }
+        },
+        "switchCash": {
+          "status": "unknown",
+          "reasonCode": "PAYMENT_TIMING_UNCONFIRMED",
+          "missingFields": [
+            "paymentTiming"
+          ],
+          "knownPartial": {
+            "amount": "-2000000",
+            "currency": "KRW"
+          }
+        },
+        "switchOutflow": {
+          "status": "unknown",
+          "reasonCode": "PAYMENT_TIMING_UNCONFIRMED",
+          "missingFields": [
+            "paymentTiming"
+          ],
+          "knownPartial": {
+            "amount": "2000000",
+            "currency": "KRW"
+          }
+        }
+      },
+      "incrementalOutflow": {
+        "status": "unknown",
+        "reasonCode": "PAYMENT_TIMING_UNCONFIRMED",
+        "missingFields": [
+          "paymentTiming"
+        ],
+        "knownPartial": {
+          "amount": "0",
+          "currency": "KRW"
+        }
+      },
+      "periodCost": {
+        "status": "calculated",
+        "value": {
+          "amount": "2000000",
+          "currency": "KRW"
+        }
+      },
+      "periodCosts": {
+        "keep": {
+          "status": "calculated",
+          "value": {
+            "amount": "2000000",
+            "currency": "KRW"
+          }
+        },
+        "change": {
+          "status": "calculated",
+          "value": {
+            "amount": "2000000",
+            "currency": "KRW"
+          }
+        },
+        "incremental": {
+          "status": "calculated",
+          "value": {
+            "amount": "0",
+            "currency": "KRW"
+          }
+        }
+      },
+      "keepObligations": {
+        "confirmed": {
+          "amount": "0",
+          "currency": "KRW"
+        },
+        "hypothetical": {
+          "amount": "3000000",
+          "currency": "KRW"
+        },
+        "futureConfirmed": {
+          "amount": "0",
+          "currency": "KRW"
+        },
+        "futureHypothetical": {
+          "amount": "2000000",
+          "currency": "KRW"
+        }
+      },
+      "changeObligations": {
+        "confirmed": {
+          "amount": "0",
+          "currency": "KRW"
+        },
+        "hypothetical": {
+          "amount": "3000000",
+          "currency": "KRW"
+        },
+        "futureConfirmed": {
+          "amount": "0",
+          "currency": "KRW"
+        },
+        "futureHypothetical": {
+          "amount": "2000000",
+          "currency": "KRW"
+        }
+      },
+      "missingObligations": [],
+      "preservedCashEventIds": [],
+      "overdueObligations": {
+        "keep": [
+          "2b24d1a9-5ec0-416b-b207-bee399e9f93e:CS-E04:current:monthly-10"
+        ],
+        "change": [
+          "2b24d1a9-5ec0-416b-b207-bee399e9f93e:CS-E04:current:monthly-10"
+        ]
+      },
+      "sunk": {
+        "keep": {
+          "amount": "0",
+          "currency": "KRW"
+        },
+        "change": {
+          "amount": "0",
+          "currency": "KRW"
+        }
+      },
+      "overlap": {
+        "status": "calculated",
+        "basis": "fixed_contract_service_periods",
+        "actualExecution": false,
+        "hours": "0",
+        "intervals": []
+      },
+      "claimEligibility": {
+        "realizedSavings": false
+      }
+    },
+    "resultHash": "1b06f82b23be49fe0f96465197514c2911643b02bd1b8a5d6e9469477cd360fd",
+    "fingerprint": "b41ae2cbd41e44378a31b830c2f9e6fd8b2b7a0eff6f051ff20d5c6904ce6a7c",
+    "persisted": false,
+    "authorizationCreated": false
+  },
+  "visibleBefore": "전환 시점 2026-11-01T00:00:00+09:00 · 2026-10-31T15:00:00.000Z ~ 2027-01-01T00:00:00+09:00 · Asia/Seoul\n\n입력한 계약 가정에 따른 미리보기이며 체결·지급 기록과 구분합니다.\n\n지표\t유지\t전환\n현금 유출\t미산정 · PAYMENT_TIMING_UNCONFIRMED · 확인 부분 2,000,000 KRW\t미산정 · PAYMENT_TIMING_UNCONFIRMED · 확인 부분 2,000,000 KRW\n기간 원가\t2,000,000 KRW\t2,000,000 KRW\n미지급 의무 · 확인/가정\t0 KRW / 3,000,000 KRW\t0 KRW / 3,000,000 KRW\n중복 운영 검토\t기존 고정 서비스 기간\t0시간 · 고정 계약 서비스 기간 교집합\n\n전환 이후 예정 의무 · 확인 0 KRW / 가정 2,000,000 KRW\n\n매몰 지급 · 유지 0 KRW / 전환 0 KRW\n\n중복 기간은 고정 계약 조건의 비교이며 실제 중복 실행 기록이 아닙니다. 미확인 인식 정책이나 지급 시점은 미산정으로 남깁니다.\n\n고정 계약·계산 근거",
+  "visibleAfter": "전환 시점 2026-11-01T00:00:00+09:00 · 2026-10-31T15:00:00.000Z ~ 2027-01-01T00:00:00+09:00 · Asia/Seoul\n\n입력한 계약 가정에 따른 미리보기이며 체결·지급 기록과 구분합니다.\n\n지표\t유지\t전환\n현금 유출\t미산정 · PAYMENT_TIMING_UNCONFIRMED · 확인 부분 2,000,000 KRW\t미산정 · PAYMENT_TIMING_UNCONFIRMED · 확인 부분 2,000,000 KRW\n기간 원가\t2,000,000 KRW\t2,000,000 KRW\n미지급 의무 · 확인/가정\t0 KRW / 3,000,000 KRW\t0 KRW / 3,000,000 KRW\n중복 운영 검토\t기존 고정 서비스 기간\t0시간 · 고정 계약 서비스 기간 교집합\n\n전환 이후 예정 의무 · 확인 0 KRW / 가정 2,000,000 KRW\n\n매몰 지급 · 유지 0 KRW / 전환 0 KRW\n\n중복 기간은 고정 계약 조건의 비교이며 실제 중복 실행 기록이 아닙니다. 미확인 인식 정책이나 지급 시점은 미산정으로 남깁니다.\n\n고정 계약·계산 근거",
+  "unchangedAfterOldResponse": true,
+  "currentInput": "2026-11-01T00:00:00+09:00",
+  "noWrites": true
+}

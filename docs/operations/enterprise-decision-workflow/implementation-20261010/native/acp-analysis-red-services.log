@@ -1,0 +1,24 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/presentation/enterprise/public-analysis-services.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/presentation/enterprise/public-analysis-services.test.ts [ test/unit/presentation/enterprise/public-analysis-services.test.ts ]
+Error: Cannot find package '@/app/enterprise/public-analysis-services' imported from C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/unit/presentation/enterprise/public-analysis-services.test.ts
+ ❯ test/unit/presentation/enterprise/public-analysis-services.test.ts:2:1
+      1| import { describe, expect, it, vi } from 'vitest'
+      2| import { createPublicReferenceFetcher, createPublicAnalysisServices } …
+       | ^
+      3|
+      4| describe('Enterprise 공개 분석 조회 경계', () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  19:09:41
+   Duration  212ms (worker 97%, environment 3%)
+

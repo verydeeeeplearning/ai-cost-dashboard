@@ -1,0 +1,637 @@
+[
+  {
+    "id": "O01",
+    "name": "OpenAI 요금",
+    "urls": ["https://developers.openai.com/api/docs/pricing"],
+    "fieldsAndAccess": "입력·출력·캐시·처리 모드, 도구 호출, 저장, 컨테이너·메모리별 단가. HTML·공식 문서, 비인증 읽기.",
+    "verificationAndRights": "H. 재배포 범위 미확인. 가격·모드 변경을 일 단위 후보로 확인합니다.",
+    "consumers": "R1 모델 외 비용까지 포함하고 R3 공통 도구·저장 비용을 추정합니다. 계정 할인·실사용은 내부 자료입니다.",
+    "evidence": "docs/research/PUBLIC_DATA_enterprise-ai-economics.md"
+  },
+  {
+    "id": "O02",
+    "name": "Anthropic 요금",
+    "urls": ["https://platform.claude.com/docs/en/about-claude/pricing"],
+    "fieldsAndAccess": "token·캐시 TTL·batch·지역·검색·실행 도구·구매 채널 조건. HTML.",
+    "verificationAndRights": "H. 비인증 무료 열람, 재배포 미확인. 일 단위 후보 확인.",
+    "consumers": "R1 캐시·도구·지역 비용, R4 구매 채널 비교. 공개 환산 단위와 실제 계약 할인을 구분합니다.",
+    "evidence": "docs/research/PUBLIC_DATA_enterprise-ai-economics.md"
+  },
+  {
+    "id": "O03",
+    "name": "Gemini 요금",
+    "urls": ["https://ai.google.dev/gemini-api/docs/pricing"],
+    "fieldsAndAccess": "텍스트·멀티모달 단위, 캐시 저장 시간, grounding·batch·무료/유료 구간. HTML.",
+    "verificationAndRights": "H. 비인증 열람, 재배포 미확인. 효력일과 기간 한정 조건 확인.",
+    "consumers": "R1 요청 외 비용과 모달 차이, R4 처리 방식 비교. 미래 효력 가격은 현재 요금으로 적용하지 않습니다.",
+    "evidence": "docs/research/PUBLIC_DATA_enterprise-ai-economics.md"
+  },
+  {
+    "id": "O04",
+    "name": "OpenRouter Models API",
+    "urls": [
+      "https://openrouter.ai/docs/api/api-reference/models/list-all-models-and-their-properties"
+    ],
+    "fieldsAndAccess": "모델 ID·context·modalities·가격·provider limits·지원 매개변수·만료일. 공개 JSON.",
+    "verificationAndRights": "D. 무인증 465행 응답. total_count·links가 있으나 다음 링크는 추적하지 않았습니다. 데이터 재사용 조건 별도 확인.",
+    "consumers": "R1 후보 발견·대응, R4 공급 경로 비교. OpenRouter 판매 가격과 공급업체 직접 가격을 별도로 보존합니다.",
+    "evidence": "docs/research/PUBLIC_DATA_enterprise-ai-economics.md"
+  },
+  {
+    "id": "O05",
+    "name": "models.dev와 저장소",
+    "urls": ["https://models.dev/", "https://github.com/anomalyco/models.dev"],
+    "fieldsAndAccess": "모델·공급자·기능·한도·모달·가격·출시·수정·라이선스 메타데이터. JSON/TOML.",
+    "verificationAndRights": "D. 무인증 JSON 약 5.3MB. 저장소 MIT, 개별 모델 이용 조건은 별도. 모델 수는 이번 집계하지 않았습니다.",
+    "consumers": "R1 후보 기능·가격 교차 확인, R4 교체 후보. 커뮤니티 메타데이터보다 공식 판매 조건을 우선합니다.",
+    "evidence": "docs/research/PUBLIC_DATA_enterprise-ai-economics.md"
+  },
+  {
+    "id": "O06",
+    "name": "Epoch AI 자료와 ML hardware",
+    "urls": ["https://epoch.ai/data", "https://epoch.ai/data/machine-learning-hardware"],
+    "fieldsAndAccess": "장비·제조사·출시 가격·메모리·대역폭·연산·TDP·원문 출처. CSV/ZIP. 모델·데이터센터는 별도 자료군.",
+    "verificationAndRights": "D. 하드웨어 CSV 178행. Attribution 조건과 원자료 출처를 보존합니다. 새 데이터 버전 시 확인.",
+    "consumers": "R1 사양·용량, R4 구매·세대, R5 시장 가정. 출시 가격은 현행 견적, TDP는 실전력이 아닙니다.",
+    "evidence": "docs/research/PUBLIC_DATA_enterprise-ai-economics.md"
+  },
+  {
+    "id": "O07",
+    "name": "Artificial Analysis API",
+    "urls": ["https://artificialanalysis.ai/api-reference"],
+    "fieldsAndAccess": "모델 식별·평가 점수·가격·출력 속도·TTFT·prompt 조건. JSON.",
+    "verificationAndRights": "M. 무료 계정·키 필요, 문서상 무료 API 한도 1,000요청/일. 이번 키·인증 응답 미조회. 출처 표시·API 약관 확인 필요.",
+    "consumers": "R1 기술 후보·속도, R2 평가 설계 참조. 기존 내부 이용 허용 자료와 상업 API 범위를 구분합니다.",
+    "evidence": "docs/research/PUBLIC_DATA_enterprise-ai-economics.md"
+  },
+  {
+    "id": "O08",
+    "name": "InferenceX와 OpenAPI",
+    "urls": [
+      "https://github.com/SemiAnalysisAI/InferenceX",
+      "https://inferencex.semianalysis.com/api/openapi.json"
+    ],
+    "fieldsAndAccess": "run·모델·GPU·framework·precision·병렬화·입출력 길이·동시성·지연·처리량·전력·recipe. JSON.",
+    "verificationAndRights": "D. OpenAPI와 조건 쿼리 154행. 실제 길이 조건으로 로컬 재필터링하지 않았습니다. benchmark 코드 Apache-2.0, 앱 코드 GPL-3.0, 데이터 권리는 별도 확인.",
+    "consumers": "R1 기술 운영점·Goodput·용량·에너지, R4 장비 비교. 다른 환경의 공급 성능·업무 통과율로 확대하지 않습니다. 앱 코드 복사 금지를 유지합니다.",
+    "evidence": "docs/research/PUBLIC_DATA_enterprise-ai-economics.md"
+  },
+  {
+    "id": "O09",
+    "name": "ClusterMAX 평가와 도구",
+    "urls": ["https://www.clustermax.ai/v3", "https://github.com/SemiAnalysisAI/ClusterMAX"],
+    "fieldsAndAccess": "공개 평가 서술·대상·방법론, 감사 항목·버전 기준·생성일·maxAgeDays. HTML/JSON.",
+    "verificationAndRights": "D minimum-versions, H 평가·도구. 도구 Apache-2.0, 전체 평가 결과 API·재배포 미확인. 평가와 기준 버전 갱신 때 확인.",
+    "consumers": "R1 확인 질문·적용 범위, R3 운영 역량, R4 공급 검토. 등급을 장애율로 환산하거나 감사 통과를 공급업체 등급으로 표시하지 않습니다.",
+    "evidence": "docs/research/PUBLIC_DATA_enterprise-ai-economics.md"
+  },
+  {
+    "id": "O10",
+    "name": "Hugging Face Hub API",
+    "urls": ["https://huggingface.co/docs/hub/en/api"],
+    "fieldsAndAccess": "모델 ID·tags·library·pipeline·model card·license·평가 메타데이터. JSON.",
+    "verificationAndRights": "D 공개 목록 limit=1. gated/private 자료 제외. 파일·모델마다 권리와 접근 조건이 다릅니다.",
+    "consumers": "R1 자체 운영 후보, R4 교체·모델 조건. 인기도·다운로드 수는 업무 적합성의 근거가 아닙니다.",
+    "evidence": "docs/research/PUBLIC_DATA_enterprise-ai-economics.md"
+  },
+  {
+    "id": "O11",
+    "name": "MLCommons 결과와 표시 지침",
+    "urls": [
+      "https://mlcommons.org/benchmarks/inference-datacenter/",
+      "https://github.com/mlcommons/policies/blob/master/MLPerf_Results_Messaging_Guidelines.adoc"
+    ],
+    "fieldsAndAccess": "시스템·가속기·소프트웨어·scenario·처리량·지연·품질·해당 시험의 전력. XLSX/GitHub.",
+    "verificationAndRights": "H. 결과 파일은 이번 직접 다운로드하지 않았습니다. 결과 표시 지침과 버전별 조건 적용.",
+    "consumers": "R1·R4 표준 시험 비교. Open/Closed, Available/Preview/RDI와 시험 조건을 유지합니다. 실제 업무 전력·품질을 보장하지 않습니다.",
+    "evidence": "docs/research/PUBLIC_DATA_enterprise-ai-economics.md"
+  },
+  {
+    "id": "O12",
+    "name": "AWS Price List, S3, Savings Plans, Spot Advisor",
+    "urls": [
+      "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/price-changes.html",
+      "https://aws.amazon.com/s3/pricing/",
+      "https://aws.amazon.com/savingsplans/compute-pricing/",
+      "https://aws.amazon.com/ec2/spot/instance-advisor/"
+    ],
+    "fieldsAndAccess": "SKU·region·단위·구간·발행일·저장·전송·요청·공개 약정·spot 참고. JSON/CSV/HTML.",
+    "verificationAndRights": "D 무인증 offers index만. SDK 조회에는 IAM이 필요합니다. 일반 Price List의 Spot, Query API의 Savings Plans 포함 범위를 구분합니다. 재배포 미확인.",
+    "consumers": "R1 compute 외 요금, R3 공통 자원, R4 약정·spot 가정. Spot의 과거 중단 구간은 미래 업무의 장애 확률이 아닙니다.",
+    "evidence": "docs/research/PUBLIC_DATA_enterprise-ai-economics.md"
+  },
+  {
+    "id": "O13",
+    "name": "Azure Retail Prices",
+    "urls": [
+      "https://learn.microsoft.com/en-us/rest/api/cost-management/retail-prices/azure-retail-prices"
+    ],
+    "fieldsAndAccess": "SKU·meter·region·효력일·통화·단위·tier·소비/예약·reservationTerm. JSON.",
+    "verificationAndRights": "D 무인증 첫 페이지 1,000행. NextPageLink 필수. preview savingsPlan은 버전별 확인. 재배포 미확인.",
+    "consumers": "R1·R3 인프라 단가, R4 예약 비교. USD 공식 retail과 다른 통화의 예산 참고 의미를 구분합니다.",
+    "evidence": "docs/research/PUBLIC_DATA_enterprise-ai-economics.md"
+  },
+  {
+    "id": "O14",
+    "name": "Google Cloud Catalog, Compute 가격, 계산기",
+    "urls": [
+      "https://docs.cloud.google.com/billing/v1/how-tos/catalog-api",
+      "https://cloud.google.com/products/compute/pricing",
+      "https://cloud.google.com/products/calculator"
+    ],
+    "fieldsAndAccess": "service·SKU·region·tier·단위·public price·VM/GPU 구성. JSON/HTML.",
+    "verificationAndRights": "M API는 프로젝트 API 활성화·key 필요. H 가격·계산기. 맞춤 가격은 별도 billing-account 인증 경로. 재배포 미확인.",
+    "consumers": "R1 인프라, R3 공통 기반, R4 공급 대안. 계산기의 예시와 계약 가격을 구분합니다.",
+    "evidence": "docs/research/PUBLIC_DATA_enterprise-ai-economics.md"
+  },
+  {
+    "id": "O15",
+    "name": "Runpod 가격",
+    "urls": ["https://www.runpod.io/pricing"],
+    "fieldsAndAccess": "GPU·구성·cloud 유형·시간/초·serverless·디스크·네트워크 저장 요금. HTML.",
+    "verificationAndRights": "H. 비인증 열람, HTML은 Scrapling 후보. 실재고·상업 API·재배포 미확인.",
+    "consumers": "R1 임대·서버리스·저장, R4 약정. Contact sales를 0원으로 처리하지 않습니다.",
+    "evidence": "docs/research/PUBLIC_DATA_enterprise-ai-economics.md"
+  },
+  {
+    "id": "O16",
+    "name": "Lambda 가격",
+    "urls": ["https://lambda.ai/pricing"],
+    "fieldsAndAccess": "GPU 수·메모리·CPU/RAM·SSD·GPU-hour 요금과 세금 조건. HTML.",
+    "verificationAndRights": "H. 비인증 열람, 재배포 미확인. 실제 공급·맞춤 계약 미조회.",
+    "consumers": "R1 임대 비교, R4 구매·임대. GPU당 단가와 인스턴스 총액·포함 SSD를 구분합니다.",
+    "evidence": "docs/research/PUBLIC_DATA_enterprise-ai-economics.md"
+  },
+  {
+    "id": "O17",
+    "name": "AWS SLA, Support, Credits, GCP SLA",
+    "urls": [
+      "https://aws.amazon.com/compute/sla/",
+      "https://aws.amazon.com/premiumsupport/pricing/",
+      "https://aws.amazon.com/awscredits/",
+      "https://cloud.google.com/compute/sla"
+    ],
+    "fieldsAndAccess": "topology·uptime 정의·credit·제외 조건·지원 최소액·구간·산정 모수. HTML 수동 큐레이션.",
+    "verificationAndRights": "H. 무료 열람, 저장·재사용 조건 확인 필요. 개정·갱신 검토 시 확인.",
+    "consumers": "R1 지원 포함, R3 공통 지원 부담, R4 조건 비교. SLA 약속은 실제 가용률이 아니며 지원료의 할인 전 모수·최소액을 보존합니다.",
+    "evidence": "docs/research/PUBLIC_DATA_enterprise-ai-economics.md"
+  },
+  {
+    "id": "O18",
+    "name": "OpenAI Status",
+    "urls": ["https://status.openai.com/"],
+    "fieldsAndAccess": "component ID·name·status·updatedAt. 공개 상태 JSON.",
+    "verificationAndRights": "D summary 25개 구성요소. 사건 이력은 이번 미조회, 재배포 미확인.",
+    "consumers": "R1·R4 공급 확인 질문, R2 장애 원인 참조. 공급자 전체 집계를 자사 가용률·손실로 환산하지 않습니다.",
+    "evidence": "docs/research/PUBLIC_DATA_enterprise-ai-economics.md"
+  },
+  {
+    "id": "S01",
+    "name": "Microsoft Copilot Enterprise와 USL·UBB 설명",
+    "urls": [
+      "https://www.microsoft.com/en-us/copilot/pricing/enterprise",
+      "https://learn.microsoft.com/en-us/microsoft-365/copilot/user-subscription-license-usage-based-billing"
+    ],
+    "fieldsAndAccess": "좌석·연간/월간·기본 라이선스 요건·포함 기능·별도 agent/credit 과금. HTML.",
+    "verificationAndRights": "H. 비인증 열람. 표시 가격과 checkout·국가별 실제 가격 차이를 명시합니다. 재배포 미확인.",
+    "consumers": "R1 전체 구독 범위, R3 공통 도구, R4 약정·갱신. 실제 좌석·사용·tenant credit은 내부 자료입니다.",
+    "evidence": "docs/research/PUBLIC_DATA_enterprise-ai-economics.md"
+  },
+  {
+    "id": "S02",
+    "name": "Google Workspace 가격",
+    "urls": ["https://workspace.google.com/pricing.html"],
+    "fieldsAndAccess": "요금제·사용자·기간·저장·Gemini 포함 범위·인원 제한·Enterprise 별도 견적. HTML.",
+    "verificationAndRights": "H. 페이지에 조사일보다 뒤인 2026-10-20 시작 프로모션과 일반 가격이 함께 표시됐습니다. 현재 적용값으로 자동 채택하지 않습니다.",
+    "consumers": "R1 묶음 서비스 예상 비용, R4 기간·인원 조건. 전체 묶음 가격을 AI만의 원가로 단정하지 않습니다.",
+    "evidence": "docs/research/PUBLIC_DATA_enterprise-ai-economics.md"
+  },
+  {
+    "id": "S03",
+    "name": "GitHub Copilot 조직 과금",
+    "urls": [
+      "https://docs.github.com/en/enterprise-cloud@latest/copilot/concepts/billing-and-usage/organizations-and-enterprises/seats-and-billing-cycles"
+    ],
+    "fieldsAndAccess": "Business/Enterprise 좌석·포함 AI credits·공유 pool·초과 단위. HTML.",
+    "verificationAndRights": "H. 무료 공개 문서, 실제 라이선스·사용 report는 권한 필요. 재배포 미확인.",
+    "consumers": "R1 좌석+소비 예상, R3 조직 pool, R4 갱신. 공개 과금 단위를 현재 선택 모델·정책 버전에 맞춰 저장합니다.",
+    "evidence": "docs/research/PUBLIC_DATA_enterprise-ai-economics.md"
+  },
+  {
+    "id": "S04",
+    "name": "Salesforce Agentforce와 2026-02-23 rate card",
+    "urls": [
+      "https://www.salesforce.com/agentforce/pricing/",
+      "https://www.salesforce.com/en-us/wp-content/uploads/sites/4/assets/pdf/agentforce/Flex-Credits-Rate-Card-02.23.2026.pdf"
+    ],
+    "fieldsAndAccess": "action·voice·conversation·credit·사용자 과금, multiplier·생산/시험·만료·이월 조건. HTML/PDF.",
+    "verificationAndRights": "H. 공개 가격과 버전 있는 rate card. 재배포 미확인. 계약별 entitlement·초과요율은 별도.",
+    "consumers": "R1 action 비용, R4 credit 약정, P 경쟁 제공 조건. 과금 action·resolution을 자사의 검증된 업무 성공과 동일시하지 않습니다.",
+    "evidence": "docs/research/PUBLIC_DATA_enterprise-ai-economics.md"
+  },
+  {
+    "id": "S05",
+    "name": "Notion, Slack, Cursor, Claude, ChatGPT Business",
+    "urls": [
+      "https://www.notion.com/pricing",
+      "https://slack.com/pricing",
+      "https://cursor.com/pricing",
+      "https://claude.com/pricing",
+      "https://openai.com/business/pricing/"
+    ],
+    "fieldsAndAccess": "공개 좌석·plan·포함 AI·기능·사용 제한·부가 credit·별도 견적 여부. HTML.",
+    "verificationAndRights": "H 각 가격 페이지. 서비스별 지역·기간·기본 상품·사용 제한을 따로 보존합니다. 일괄 데이터 재배포 권리 미확인.",
+    "consumers": "R1 공급 후보를 GPU/API 밖으로 확대, R4 갱신, P 시장 가격 참조. 사용 효과·실제 할인·지불 의향은 제공하지 않습니다.",
+    "evidence": "docs/research/PUBLIC_DATA_enterprise-ai-economics.md"
+  },
+  {
+    "id": "S06",
+    "name": "Claude 모델 종료 공지",
+    "urls": ["https://platform.claude.com/docs/en/about-claude/model-deprecations"],
+    "fieldsAndAccess": "모델 ID·deprecated/retired 상태·공지·종료일·대체 모델. HTML.",
+    "verificationAndRights": "H. 무료 공개 본문. 공지 개정 시 확인하며 다른 공급자도 각자의 공식 공지에서 확장합니다.",
+    "consumers": "R2 재평가 계기, R4 전환 시점·잔여 약정, R5 투자 가정. 실제 전환 공수는 조직이 측정합니다.",
+    "evidence": "docs/research/PUBLIC_DATA_enterprise-ai-economics.md"
+  },
+  {
+    "id": "S07",
+    "name": "GitHub 공개 상태와 사건",
+    "urls": [
+      "https://www.githubstatus.com/api/v2/summary.json",
+      "https://www.githubstatus.com/api/v2/incidents.json"
+    ],
+    "fieldsAndAccess": "component, incident ID·impact·started/resolved·updates. 비인증 JSON.",
+    "verificationAndRights": "D 직접 GET, summary 12개 구성요소·사건 응답 50개. 전체 이력을 수집하지 않았습니다. 데이터 재배포 미확인.",
+    "consumers": "R2 사건 대조·재검토, R4 공급 질문. 보고된 사건의 시작·종료를 그대로 자사 중단시간으로 계산하지 않습니다.",
+    "evidence": "docs/research/PUBLIC_DATA_enterprise-ai-economics.md"
+  },
+  {
+    "id": "L01",
+    "name": "2026 SW기술자 평균임금",
+    "urls": ["https://www.sw.or.kr/site/kipa/ex/board/View.do?bcIdx=64717&cbIdx=304&gubun=G"],
+    "fieldsAndAccess": "직무·포함 직무·월/일/시간 평균임금·분위 참고. HTML 표·XLSX·HWP.",
+    "verificationAndRights": "D 공개 표·첨부 경로. 2025 조사, 2026 적용. 재배포 라이선스 미확정. 연도별 공표 확인.",
+    "consumers": "R1·R3·R4 인력 단가 가정. 기본급·수당·상여·퇴직급여충당금·사업주 보험 부담이 포함돼 같은 항목을 다시 가산하지 않습니다. 내부 시간·실급여는 별도입니다.",
+    "evidence": "docs/research/PUBLIC_DATA_enterprise-ai-economics.md"
+  },
+  {
+    "id": "L02",
+    "name": "KOSIS 노동 지표, API, 이용 조건",
+    "urls": [
+      "https://kosis.kr/visual/economyBoard/economyDash.do?lang=ko",
+      "https://kosis.kr/openapi/devGuide/devGuide_0201List.do",
+      "https://kosis.kr/openapi/community/community_0401List.do"
+    ],
+    "fieldsAndAccess": "산업·규모·지위·기간·임금·근로시간·고용, orgId·tblId·itmId·분류·단위. 표/CSV/Excel, API key.",
+    "verificationAndRights": "H 공개 지표, M 인증 API. 국내 통계 출처 조건과 국제·북한 통계의 비상업·재배포 제한 예외를 구분합니다. 표별 주기.",
+    "consumers": "R1 인건비 범위, R2 업무 측정, R3·R5 산업 맥락. 특정 표·항목을 확정하기 전 연동 완료로 표시하지 않습니다.",
+    "evidence": "docs/research/PUBLIC_DATA_enterprise-ai-economics.md"
+  },
+  {
+    "id": "L03",
+    "name": "O*NET DB와 라이선스",
+    "urls": [
+      "https://www.onetcenter.org/database.html",
+      "https://www.onetcenter.org/license_db.html"
+    ],
+    "fieldsAndAccess": "SOC 직업·작업·중요도·빈도·기술·역량·업무 맥락·표본/표준오차. CSV·JSON·XLSX·SQL.",
+    "verificationAndRights": "H/M 데이터 사전·표본 필드·다운로드. 31.0, 2026-08 버전·분기 갱신 설명. DB CC BY 4.0, 사이트 전체 권리와 구분.",
+    "consumers": "R2 업무 분해·사람과 AI 역할, R3 역량 공통화, R5 인력 가설. 미국 직무·작업 빈도는 한국 조직의 작업 시간이나 자동화율이 아닙니다.",
+    "evidence": "docs/research/PUBLIC_DATA_enterprise-ai-economics.md"
+  },
+  {
+    "id": "L04",
+    "name": "BLS OEWS, API, 권리",
+    "urls": [
+      "https://www.bls.gov/oes/tables.htm",
+      "https://www.bls.gov/audience/developers.htm",
+      "https://www.bls.gov/bls/linksite.htm"
+    ],
+    "fieldsAndAccess": "직업·지역·산업 임금/고용, series·year·period·value·footnotes. JSON·XLSX·TXT.",
+    "verificationAndRights": "D 무키 v1 CES0500000003 응답, OEWS 파일 자체는 M. 확장 v2는 등록 조건. 정부 자료 public domain, 외부 자료 예외.",
+    "consumers": "R1·R4 미국 인력비·물가 민감도, R5 지역 맥락. CES 평균 시계열과 OEWS 직업별 값을 구분하고 복리후생 포함 여부를 확인합니다.",
+    "evidence": "docs/research/PUBLIC_DATA_enterprise-ai-economics.md"
+  },
+  {
+    "id": "L05",
+    "name": "OECD Employment, API, 이용 조건",
+    "urls": [
+      "https://www.oecd.org/en/data/datasets/oecd-employment-database.html",
+      "https://www.oecd.org/en/data/insights/data-explainers/2024/09/api.html",
+      "https://www.oecd.org/en/about/terms-conditions.html"
+    ],
+    "fieldsAndAccess": "국가·산업·임금·근로시간·생산성·단위·기간·관측 상태. SDMX/CSV.",
+    "verificationAndRights": "M 개별 시계열 미조회. 무료 API, 일반 이용 조건·추가 제한·제3자 출처 확인. 보고서와 데이터 권리 구분.",
+    "consumers": "R2·R3·R5 국가·직무 맥락. PPP·실질·명목 금액을 섞지 않고 국가 생산성을 기업 AI 효과로 사용하지 않습니다.",
+    "evidence": "docs/research/PUBLIC_DATA_enterprise-ai-economics.md"
+  },
+  {
+    "id": "E01",
+    "name": "Ember 전력와 API",
+    "urls": [
+      "https://ember-energy.org/data/yearly-electricity-data/",
+      "https://api.ember-energy.org/docs"
+    ],
+    "fieldsAndAccess": "국가·연월·발전원·TWh·GW·비중·MtCO₂e·gCO₂e/kWh. CSV/API.",
+    "verificationAndRights": "M CSV 경로·API 필드. API key 필요, CC BY 4.0. 2026-07 CSV metric 행→열 구조 변경 확인.",
+    "consumers": "R1·R4 전력·탄소 시나리오, R5 지역 가정. 국가 평균은 시설 실측·시간별 한계배출이 아니며 탄소량을 자동으로 금전 비용화하지 않습니다.",
+    "evidence": "docs/research/PUBLIC_DATA_enterprise-ai-economics.md"
+  },
+  {
+    "id": "E02",
+    "name": "EIA Open Data, 명세, 재사용",
+    "urls": [
+      "https://www.eia.gov/opendata/",
+      "https://www.eia.gov/opendata/documentation.php",
+      "https://www.eia.gov/about/copyrights_reuse.php"
+    ],
+    "fieldsAndAccess": "미국 주·부문·기간별 전력·수요·소매가격, 계열별 단위. JSON·Excel·bulk.",
+    "verificationAndRights": "M. 무료 API key 필요. 정부 데이터 public domain, 외부 기고·이미지 예외. 계열별 시간/월/연 갱신.",
+    "consumers": "R1·R4 지역 비용 가정, R5 전력 환경. 평균 소매가로 데이터센터의 개별 계약·수요요금을 대체하지 않습니다.",
+    "evidence": "docs/research/PUBLIC_DATA_enterprise-ai-economics.md"
+  },
+  {
+    "id": "E03",
+    "name": "IEA Energy and AI와 약관",
+    "urls": [
+      "https://www.iea.org/reports/energy-and-ai/energy-demand-from-ai",
+      "https://www.iea.org/terms"
+    ],
+    "fieldsAndAccess": "서버·네트워크·냉각 비중, 지역 전력 소비, 시나리오와 전망 기간. HTML/PDF.",
+    "verificationAndRights": "H 공개 보고서·수치. 2025 보고서. 보고서 CC BY 4.0와 독립 datasets·data explorers·데이터 부록의 예외를 구분합니다.",
+    "consumers": "R1·R3 시설 부담 가정, R4·R5 전력 제약. 관측·전망을 구분하고 개별 PUE·실측·증설 견적으로 사용하지 않습니다.",
+    "evidence": "docs/research/PUBLIC_DATA_enterprise-ai-economics.md"
+  },
+  {
+    "id": "Q01",
+    "name": "SWE-bench 데이터 안내와 Verified",
+    "urls": [
+      "https://www.swebench.com/SWE-bench/guides/datasets/",
+      "https://huggingface.co/datasets/SWE-bench/SWE-bench_Verified"
+    ],
+    "fieldsAndAccess": "instance·repo·base commit·issue·patch·test·성공 판정·난도. 공개 viewer/Parquet.",
+    "verificationAndRights": "D 표본 행·필드, Verified 500개 설명. 실행 코드 MIT를 모든 원천 repo·issue·patch 권리로 확대하지 않습니다. dataset·harness commit 고정.",
+    "consumers": "R1·R2 개발 에이전트 평가 설계, P 품질 가설. 공개 이슈 해결률은 사내 생산성·검수·ROI가 아닙니다.",
+    "evidence": "docs/research/PUBLIC_DATA_enterprise-ai-economics.md"
+  },
+  {
+    "id": "Q02",
+    "name": "METR 시간 지평, 공개 분석, 개발자 실험",
+    "urls": [
+      "https://metr.org/time-horizons/",
+      "https://github.com/METR/eval-analysis-public",
+      "https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/"
+    ],
+    "fieldsAndAccess": "task·family·human_minutes·성공 점수·모델·p50/p80·평가 설정. JSONL/CSV/논문.",
+    "verificationAndRights": "H/M. 원시 파일 전체 미수집, 저장소 LICENSE 확인 미완료. 페이지 2026-05-08 갱신 표기와 2025 연구 시점을 구분합니다.",
+    "consumers": "R2 자동화 가설·시험 설계, R5 검증 투자. 시간 지평은 AI 실행시간·일반 업무 대체시간이 아닙니다. 연구 평균을 절감률 기본값으로 넣지 않습니다.",
+    "evidence": "docs/research/PUBLIC_DATA_enterprise-ai-economics.md"
+  },
+  {
+    "id": "T01",
+    "name": "FOCUS 1.4",
+    "urls": ["https://focus.finops.org/docs/specification/v1-4/"],
+    "fieldsAndAccess": "비용·통화·기간·단위·정정·배분·계약/청구 필드의 의미. 공개 규격.",
+    "verificationAndRights": "H/M 규격 CC BY 4.0. 채택 버전을 고정하고 후속 1.5 작업과 구분합니다.",
+    "consumers": "R1~R5 비용 자료의 연결 계약. 공개된 것은 규격이며 기업 청구 데이터베이스가 아닙니다.",
+    "evidence": "docs/research/PUBLIC_DATA_enterprise-ai-economics.md"
+  },
+  {
+    "id": "T02",
+    "name": "OTel GenAI와 이동 안내",
+    "urls": [
+      "https://github.com/open-telemetry/semantic-conventions-genai",
+      "https://opentelemetry.io/docs/specs/semconv/gen-ai/"
+    ],
+    "fieldsAndAccess": "provider·operation·모델·입출력/캐시 토큰·시간·agent·오류·사건 식별. Markdown/schema.",
+    "verificationAndRights": "H/M Development 규약, Apache-2.0. 버전/commit 고정. 기존 문서 이동 확인.",
+    "consumers": "R1·R2·R3·P 내부 관측 자료의 필드 설계. 공개 규약이 내부 traces를 제공하지 않으며 메시지 본문은 선택·권한·민감정보를 고려합니다.",
+    "evidence": "docs/research/PUBLIC_DATA_enterprise-ai-economics.md"
+  },
+  {
+    "id": "C01",
+    "name": "한전ON과 공식 개편 공지",
+    "urls": [
+      "https://online.kepco.co.kr/",
+      "https://www.kepco.co.kr/home/media/newsroom/notice/boardView.do?boardMngNo=14&boardNo=2566"
+    ],
+    "fieldsAndAccess": "계약종·전압·계절·시간대·원/kW·원/kWh·효력일·부가 항목의 후보.",
+    "verificationAndRights": "U. 공식 경로와 공지 검색 메타만 확인, 최신 요금표 본문·요율·재배포 미검증.",
+    "consumers": "R1·R4 국내 전력비의 우선 확인 후보. 실제 요율 확보 전 계산값을 만들지 않습니다. 계약전력·최대 수요·계량은 내부 자료입니다.",
+    "evidence": "docs/research/PUBLIC_DATA_enterprise-ai-economics.md"
+  },
+  {
+    "id": "C02",
+    "name": "KPX EPSIS와 개방 목록",
+    "urls": [
+      "https://epsis.kpx.or.kr/epsisnew/selectEkccFlow.do?menuId=090102",
+      "https://www.kpx.or.kr/boardDownload.es?bid=0045&list_no=71003&seq=2"
+    ],
+    "fieldsAndAccess": "기준시각·발전원별 출력·수급·SMP 후보. REST JSON/XML·통계표.",
+    "verificationAndRights": "H/M/U 개방 안내, 최신 endpoint·단위·키·허락범위는 dataset별 재확인. API 미호출.",
+    "consumers": "R4·R5 전력 환경. SMP·계통 발전 구성·기업 전기요금을 구분합니다. 시설 장애 확률로 변환하지 않습니다.",
+    "evidence": "docs/research/PUBLIC_DATA_enterprise-ai-economics.md"
+  },
+  {
+    "id": "C03",
+    "name": "ATB 2025와 조건",
+    "urls": [
+      "https://atb.nlr.gov/electricity/2025/data",
+      "https://atb.nlr.gov/electricity/2025/disclaimer"
+    ],
+    "fieldsAndAccess": "발전 기술의 CAPEX·OPEX·용량계수·LCOE·재무 가정·기준연도. Excel/CSV/OEDI.",
+    "verificationAndRights": "H/M/U 파일 링크와 설명 확인, 최종 파일 라이선스·원시 단위 미검증. NREL 계열의 현재 페이지는 NLR 표기.",
+    "consumers": "R4·R5 에너지 공급 투자 보조. 발전 설비 단가를 GPU 서버·데이터센터 건축비로 바꾸지 않습니다.",
+    "evidence": "docs/research/PUBLIC_DATA_enterprise-ai-economics.md"
+  },
+  {
+    "id": "C04",
+    "name": "Stanford HELM와 코드",
+    "urls": ["https://crfm.stanford.edu/helm/", "https://github.com/stanford-crfm/helm"],
+    "fieldsAndAccess": "scenario·accuracy·robustness·fairness·toxicity·efficiency·평가 설정. 결과/코드.",
+    "verificationAndRights": "H/M/U. 코드 Apache-2.0, 결과·원천 dataset 권리는 별도. 공식 저장소 2026-06-01 maintenance mode 공지 확인.",
+    "consumers": "R1·R2·P 평가 방법 참고. 지속 최신 순위나 내부 한국어 업무 통과율을 제공한다고 가정하지 않습니다.",
+    "evidence": "docs/research/PUBLIC_DATA_enterprise-ai-economics.md"
+  },
+  {
+    "id": "C05",
+    "name": "NBER Generative AI at Work와 업무 패턴 연구",
+    "urls": ["https://www.nber.org/papers/w31161", "https://www.nber.org/papers/w33795"],
+    "fieldsAndAccess": "업무·도입 방식·처리량·시간·경험·품질·연구 설계의 후보.",
+    "verificationAndRights": "U 공식 검색 메타·경로 확인, 이번 본문/PDF 열기 실패. 원시 기업 데이터 공개·라이선스 미확정.",
+    "consumers": "R2·R5 측정 방법·가설을 위한 후속 검토. 논문 공개와 원시 dataset 공개를 구분하며 평균 효과를 직접 적용하지 않습니다.",
+    "evidence": "docs/research/PUBLIC_DATA_enterprise-ai-economics.md"
+  },
+  {
+    "id": "C06",
+    "name": "NIST AI RMF, GenAI Profile, ARIA",
+    "urls": [
+      "https://www.nist.gov/itl/ai-risk-management-framework",
+      "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf",
+      "https://ai-challenges.nist.gov/aria"
+    ],
+    "fieldsAndAccess": "위험 범주·평가 맥락·측정·시험 요구의 방법 자료.",
+    "verificationAndRights": "H/M RMF·Profile, U ARIA 개별 dataset·접근·권리. 버전별 상태 확인.",
+    "consumers": "R2·R5·P 품질·위험 조건 설계. 사고 발생률·기대 손실 DB나 조직의 보안 승인으로 사용하지 않습니다.",
+    "evidence": "docs/research/PUBLIC_DATA_enterprise-ai-economics.md"
+  },
+  {
+    "id": "F01",
+    "name": "OpenDART 재무 API와 약관",
+    "urls": [
+      "https://opendart.fss.or.kr/guide/detail.do?apiGrpCd=DS003&apiId=2019020",
+      "https://opendart.fss.or.kr/intro/terms.do"
+    ],
+    "fieldsAndAccess": "기업·연도·보고서·연결/별도·계정·당기/누적 금액·통화·접수번호. JSON/XML·원문·일괄 자료.",
+    "verificationAndRights": "M. 원칙적 무료, 인증키 필요. 실제 기업 재무 응답 미조회. 정정 공시와 원문·첨부별 권리 확인.",
+    "consumers": "R4·R5·P 기업·자본·현금 맥락. 회사 전체 매출·CAPEX를 AI 프로젝트 비용·효과로 배분하지 않습니다.",
+    "evidence": "docs/research/PUBLIC_DATA_enterprise-ai-economics.md"
+  },
+  {
+    "id": "F02",
+    "name": "SEC EDGAR API",
+    "urls": ["https://www.sec.gov/search-filings/edgar-application-programming-interfaces"],
+    "fieldsAndAccess": "CIK·accession·form·filed·concept·unit·start/end·value·fiscal period. JSON·HTML·bulk ZIP.",
+    "verificationAndRights": "M. 무키 접근 문서, 실제 companyfacts 미조회. 자동 접근 정책, 제출 자료의 권리 별도 확인. API와 야간 bulk의 갱신 차이 보존.",
+    "consumers": "R4·R5·P 미국 공시 기업 비교. 확장 taxonomy·주석 누락과 회계 범위를 확인하고 AI 언급을 인과적 효과로 해석하지 않습니다.",
+    "evidence": "docs/research/PUBLIC_DATA_enterprise-ai-economics.md"
+  },
+  {
+    "id": "F03",
+    "name": "한국은행 ECOS 안내와 API",
+    "urls": [
+      "https://www.bok.or.kr/portal/bbs/B0000522/view.do?menuNo=201692&nttId=10070977",
+      "https://ecos.bok.or.kr/api/"
+    ],
+    "fieldsAndAccess": "기준/시장금리·환율·물가·기업경영통계 후보, 기간·단위·작성기관.",
+    "verificationAndRights": "M/U 인증키 명세 경로 확인. 상세 API 본문 추출 실패로 현재 schema·응답·재사용 조건 미확정.",
+    "consumers": "R1 환산, R4 금융 시나리오, R5 산업 맥락. 기준금리는 기업 차입금리·WACC가 아닙니다.",
+    "evidence": "docs/research/PUBLIC_DATA_enterprise-ai-economics.md"
+  },
+  {
+    "id": "F04",
+    "name": "ECB API와 이용 조건",
+    "urls": [
+      "https://data.ecb.europa.eu/help/api/data",
+      "https://www.ecb.europa.eu/services/using-our-site/disclaimer/html/index.en.html"
+    ],
+    "fieldsAndAccess": "EXR 통화·분모통화·날짜·관측값·상태·단위·배율, 금리 계열. SDMX JSON/XML/CSV.",
+    "verificationAndRights": "D 무키 USD/EUR 최신 1관측 CSV. 출처·수정·무료 원출처 안내 등의 조건. 전체 계열 미검증.",
+    "consumers": "R1·R4 환산·금융 환경. USD/EUR와 KRW/USD, 참고환율과 결제환율을 구분합니다.",
+    "evidence": "docs/research/PUBLIC_DATA_enterprise-ai-economics.md"
+  },
+  {
+    "id": "F05",
+    "name": "FRED API와 현재 이용 조건",
+    "urls": [
+      "https://fred.stlouisfed.org/docs/api/fred/series_observations.html",
+      "https://fred.stlouisfed.org/legal/"
+    ],
+    "fieldsAndAccess": "series·날짜·value·개정 범위, 금리·물가 등.",
+    "verificationAndRights": "M/U. 키 API, 데이터 호출·저장 미실시. API 추가 조건 (k)·(l)의 개발·훈련 및 저장·캐싱·DB 편입 제한을 확인했습니다. 사용 방식의 최종 허용 판단은 미확정입니다.",
+    "consumers": "R4·R5 참고 후보. **자동 수집·스냅숏 편입은 보류**하고 ECB·BOK·원발행자 경로를 먼저 확인합니다.",
+    "evidence": "docs/research/PUBLIC_DATA_enterprise-ai-economics.md"
+  },
+  {
+    "id": "F06",
+    "name": "World Bank API, 지표 명세, WDI 메타",
+    "urls": [
+      "https://datahelpdesk.worldbank.org/knowledgebase/articles/889392-about-the-indicators-api-documentation",
+      "https://datahelpdesk.worldbank.org/knowledgebase/articles/898599-indicator-api-queries",
+      "https://data360files.worldbank.org/data360-data/datasetmetadata/WB_WDI.pdf"
+    ],
+    "fieldsAndAccess": "국가·지표·연도·값·source·단위·주석·개정. JSON/XML/파일.",
+    "verificationAndRights": "D 무키 한국 2024 GDP 1관측. WDI CC BY 4.0, 다른 자료까지 일괄 적용하지 않습니다. 대부분 연 자료로 시차·개정 확인.",
+    "consumers": "R4·R5·P 국가·시장·물가 가정. GDP는 기업 매출·AI 수요·지불 의향의 대체값이 아닙니다.",
+    "evidence": "docs/research/PUBLIC_DATA_enterprise-ai-economics.md"
+  },
+  {
+    "id": "F07",
+    "name": "나라장터 계약과 계약과정",
+    "urls": [
+      "https://www.data.go.kr/data/15129427/openapi.do",
+      "https://www.data.go.kr/data/15129459/openapi.do"
+    ],
+    "fieldsAndAccess": "계약번호·기관·품명·일자·계약 방식·금액·변경/삭제·공고 연결. JSON/XML.",
+    "verificationAndRights": "M. 무료·서비스키·활용 신청, 포털 이용허락범위 제한 없음. 문서 갱신 주기와 시간 범위 표기가 달라 최신 실제 행은 검증 필요.",
+    "consumers": "R1·R4·R5 유사 사업 범위·규모. 계약 총액을 GPU-hour·내부 원가로 나누지 않고 공고·낙찰·계약 연결 누락도 보존합니다.",
+    "evidence": "docs/research/PUBLIC_DATA_enterprise-ai-economics.md"
+  },
+  {
+    "id": "F08",
+    "name": "나라장터쇼핑몰 품목과 catalog 메타",
+    "urls": [
+      "https://www.data.go.kr/data/15129471/openapi.do",
+      "https://www.data.go.kr/catalog/15129471/openapi.json"
+    ],
+    "fieldsAndAccess": "품목 계약·규격·인증·단가 관련 정보의 후보. JSON/XML.",
+    "verificationAndRights": "D **catalog 메타만**, 수정일 2026-08-10·이용허락범위 확인. 품목 행·가격·재고는 미조회, 서비스키 필요.",
+    "consumers": "R1·R4 서버·저장 구매 가정 후보. 수량·단위·납품·설치·보증을 확인한 후 적용하고 민간 기업 견적으로 단정하지 않습니다.",
+    "evidence": "docs/research/PUBLIC_DATA_enterprise-ai-economics.md"
+  },
+  {
+    "id": "F09",
+    "name": "USAspending API와 데이터 해설",
+    "urls": ["https://api.usaspending.gov/", "https://www.usaspending.gov/federal-spending-guide"],
+    "fieldsAndAccess": "award·기관·수령자·action date·기간·분류·obligation·outlay. JSON/CSV/bulk.",
+    "verificationAndRights": "M 공개 무키 API 명세, 실제 award 미조회. 원천별 반영·정정 주기와 첨부 권리 별도.",
+    "consumers": "R4·R5·P 조달 규모·범위. obligation은 지출 의무이고 outlay는 실제 지급입니다. ceiling·누적 의무·단가·공급 원가를 혼동하지 않습니다.",
+    "evidence": "docs/research/PUBLIC_DATA_enterprise-ai-economics.md"
+  },
+  {
+    "id": "F10",
+    "name": "GSA Pricing Central과 CALC+ API",
+    "urls": ["https://buy.gsa.gov/pricing/", "https://open.gsa.gov/api/dx-calc-api/"],
+    "fieldsAndAccess": "labor category·current price·경험·학력·장소·계약·연도별 USD/hour 상한.",
+    "verificationAndRights": "H/M. Ceiling Rates 공개, 문서상 API 무키·야간 갱신. **Prices Paid는 .gov/.mil 계정 제한**. 현재 API·오픈 라이선스 미확인.",
+    "consumers": "R1·R2·R4 외부 인력 서비스 참고. 상한 단가는 직원 임금·실제 낙찰가·한국 시장 단가가 아닙니다.",
+    "evidence": "docs/research/PUBLIC_DATA_enterprise-ai-economics.md"
+  },
+  {
+    "id": "F11",
+    "name": "Eurostat AI 활용, API, 재사용",
+    "urls": [
+      "https://ec.europa.eu/eurostat/statistics-explained/SEPDF/cache/106920.pdf",
+      "https://ec.europa.eu/eurostat/web/user-guides/data-browser/api-data-access/api-introduction",
+      "https://ec.europa.eu/eurostat/about-us/communicating-disseminating-statistics"
+    ],
+    "fieldsAndAccess": "isoc_eb_ai 국가·기업 규모·경제활동·기술/목적별 활용 비율. JSON-stat/SDMX.",
+    "verificationAndRights": "H/M. 무키, 출처·수정 표시와 데이터별 제3자 조건. 개별 행 미조회. 연도·표본 범위·시계열 단절 보존.",
+    "consumers": "R3·R5·P 도입·시장 가설. 활용률은 생산성·절감률·수익성을 설명하지 않습니다.",
+    "evidence": "docs/research/PUBLIC_DATA_enterprise-ai-economics.md"
+  },
+  {
+    "id": "F12",
+    "name": "NIA 기업정보화통계 2025와 조사 안내",
+    "urls": [
+      "https://nia.or.kr/site/nia_kor/ex/bbs/View.do?bcIdx=28926&cbIdx=62156&parentSeq=28926",
+      "https://www.nia.or.kr/site/nia_kor/ex/bbs/View.do?bcIdx=28327&cbIdx=99835"
+    ],
+    "fieldsAndAccess": "한국 기업 클라우드·AI 활용·정보화 투자·인력·응답 효과, PDF/ZIP·설문지.",
+    "verificationAndRights": "H/M 게시글·목차·10인 이상 조사 안내. PDF 표값·API·파일별 공공누리 유형은 미확인. 연간 자료.",
+    "consumers": "R2·R3·R5 국내 업종·규모 맥락. 설문 응답을 인과적 AI 효과나 모든 소기업의 기준으로 사용하지 않습니다.",
+    "evidence": "docs/research/PUBLIC_DATA_enterprise-ai-economics.md"
+  },
+  {
+    "id": "F13",
+    "name": "Microsoft SLA 판본, 온라인 서비스 약관, GenAI 계약 안내",
+    "urls": [
+      "https://www.microsoft.com/licensing/docs/view/Service-Level-Agreements-SLA-for-Online-Services?lang=1",
+      "https://www.microsoft.com/licensing/terms/en-US/product/ForOnlineServices/eaeas",
+      "https://www.microsoft.com/licensing/faqs/123"
+    ],
+    "fieldsAndAccess": "상품·구매 경로·한도·초과·SLA·예외·적용 문서. HTML/PDF.",
+    "verificationAndRights": "H/M 2026-10 판본 목록·안내. 모든 상품 PDF 조항을 검증한 것은 아닙니다. 재배포 미확인.",
+    "consumers": "R1·R4·P 포함 범위·확인 목록. 표준 약관과 기업 EA/MCA·파트너·협상 계약을 구분합니다.",
+    "evidence": "docs/research/PUBLIC_DATA_enterprise-ai-economics.md"
+  },
+  {
+    "id": "F14",
+    "name": "Dell PowerEdge 구성 가격",
+    "urls": ["https://www.dell.com/en-gb/shop/cty/pdp/spd/poweredge-r760xa/emea_r760xa"],
+    "fieldsAndAccess": "모델·옵션·지원·시작가·VAT·통화·재고. 영국 공개 HTML.",
+    "verificationAndRights": "H. 구성 완료 견적·가격 API·상용 DB 편입 권리 미확인. 갱신 주기 보장 없음.",
+    "consumers": "R1·R4 보유 CAPEX의 초기 구성 질문. 시작가에 필요한 GPU·수량·지원·설치가 모두 포함됐다고 가정하지 않습니다.",
+    "evidence": "docs/research/PUBLIC_DATA_enterprise-ai-economics.md"
+  }
+]

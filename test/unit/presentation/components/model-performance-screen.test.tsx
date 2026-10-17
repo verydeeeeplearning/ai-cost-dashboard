@@ -1,7 +1,13 @@
-import { render, screen, waitFor, within } from '@testing-library/react'
+import { act, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
-import type { ModelPerformanceSettings } from '@/application/dtos/model-performance-view'
+import type {
+  ModelPerformanceSettings,
+  ModelPerformanceV3ViewDto,
+} from '@/application/dtos/model-performance-view'
+import { readPinnedMetrTimeHorizons } from '@/infrastructure/reference-data/pinned-metr-time-horizon-reader'
+import { modelPerformanceV3ViewOf } from '@/application/mappers/model-performance-v3'
+import type { SupplyChainEvidenceSelection } from '@/application/enterprise/dtos/supply-chain-evidence-selection'
 import type { ScenarioInput } from '@/application/dtos/scenario-input'
 import { createDecisionDraft } from '@/application/scenario/decision-draft'
 import { CompareModelPerformance } from '@/application/use-cases/compare-model-performance'
@@ -45,8 +51,10 @@ function setup(
     readonly initialState?: Partial<ModelsScreenState>
     readonly loader?: ScatterChartLoader
     readonly currentSnapshotId?: () => Promise<string | null>
+    readonly versionedReference?: ModelPerformanceV3ViewDto
   } = {},
 ) {
+  const versionedReference = options.versionedReference
   const useCase = new CompareModelPerformance({
     referenceData: new FakeReferenceDataRepository(catalogRelease()),
     hasher: new FakeHasher(),
@@ -63,6 +71,14 @@ function setup(
     <ModelPerformanceScreen
       initialScenario={syntheticScenario()}
       services={{
+        ...(versionedReference === undefined
+          ? {}
+          : {
+              compareVersionedModelPerformance: async () => ({
+                ok: true as const,
+                value: versionedReference,
+              }),
+            }),
         ...(options.currentSnapshotId === undefined
           ? {}
           : { currentSnapshotId: options.currentSnapshotId }),
@@ -93,6 +109,150 @@ function rowNames(element: HTMLElement): string[] {
 }
 
 describe('ModelPerformanceScreen', () => {
+  it('실제 고정 METR v3를 같은 화면에서 읽고 duration을 기존 성능·원가 점수나 적용으로 바꾸지 않습니다', async () => {
+    const reference = modelPerformanceV3ViewOf(await readPinnedMetrTimeHorizons('TH1.1'))
+    const f = setup({ versionedReference: reference })
+    expect(await screen.findByRole('heading', { name: 'METR 외부 과제 참고' })).toBeVisible()
+    expect(screen.queryByRole('table', { name: '모델별 성능과 비용' })).not.toBeInTheDocument()
+    expect(f.chart.renders).toHaveLength(0)
+    expect(f.scenarios).toHaveLength(0)
+    expect(screen.queryByRole('button', { name: /적용|후보에 추가/ })).not.toBeInTheDocument()
+  })
+  async function fixedEvidenceView() {
+    const scenario = syntheticScenario()
+    const compare = new CompareModelPerformance({
+      referenceData: new FakeReferenceDataRepository(catalogRelease()),
+      hasher: new FakeHasher(),
+      catalogs: new FakeModelCatalogRepository(),
+      performance: new FakeModelPerformanceRepository(),
+    })
+    const result = await compare.execute(scenario, { workloadId: 'analysis' })
+    if (!result.ok) throw new Error('합성 공개 비교 준비 실패')
+    return {
+      scenario,
+      value: {
+        ...result.value,
+        source: {
+          ...result.value.source,
+          key: 'epoch',
+          scope: { kind: 'public' as const },
+          snapshotHash: 'a'.repeat(64),
+        },
+        points: result.value.points.map((point) => ({
+          ...point,
+          applicableOptions: point.applicableOptions.map((option) => ({
+            ...option,
+            modelId: point.modelId,
+            priceRevisionId: 'registered-price',
+          })),
+        })),
+      },
+    }
+  }
+  it('선택 콜백이 없는 Main에는 새 검토 근거 버튼을 표시하지 않습니다', async () => {
+    setup()
+    await table()
+    expect(screen.queryByRole('button', { name: /검토 근거 선택/ })).not.toBeInTheDocument()
+  })
+  it('모델·endpoint 읽기 선택은 고정 참조 한 번만 보내며 기존 적용은 호출하지 않습니다', async () => {
+    const { scenario, value } = await fixedEvidenceView()
+    const onEvidenceSelection = vi.fn<(selection: SupplyChainEvidenceSelection | null) => void>()
+    const onScenarioChange = vi.fn()
+    const adoptPerformance = vi.fn(async () => ({ ok: true as const, value: scenario }))
+    const applyApiCandidate = vi.fn(async () => ({
+      ok: true as const,
+      value: { input: scenario, releaseChanged: false },
+    }))
+    render(
+      <ModelPerformanceScreen
+        initialScenario={scenario}
+        services={{
+          compareModelPerformance: async () => ({ ok: true, value }),
+          adoptPerformance,
+          applyApiCandidate,
+        }}
+        chartLoader={fakeChart().loader}
+        onEvidenceSelection={onEvidenceSelection}
+        onScenarioChange={onScenarioChange}
+      />,
+    )
+    await userEvent.click(await screen.findByRole('button', { name: /Alpha.*검토 근거 선택/ }))
+    expect(onEvidenceSelection).toHaveBeenCalledTimes(1)
+    expect(onEvidenceSelection).toHaveBeenCalledWith({
+      kind: 'model_endpoint',
+      performance: {
+        sourceKey: 'epoch',
+        snapshotId: value.source.snapshotId,
+        snapshotHash: 'a'.repeat(64),
+      },
+      catalog: {
+        releaseId: value.price.releaseId,
+        modelId: 'alpha',
+        sourceOptionId: 'api-balanced',
+        priceRevisionId: 'registered-price',
+      },
+    })
+    expect(onScenarioChange).not.toHaveBeenCalled()
+    expect(adoptPerformance).not.toHaveBeenCalled()
+    expect(applyApiCandidate).not.toHaveBeenCalled()
+  })
+  it('고정 snapshot hash가 없으면 전달용 참조를 만들어 채우지 않습니다', async () => {
+    const { scenario, value } = await fixedEvidenceView()
+    render(
+      <ModelPerformanceScreen
+        initialScenario={scenario}
+        services={{
+          compareModelPerformance: async () => ({
+            ok: true,
+            value: { ...value, source: { ...value.source, snapshotHash: undefined } },
+          }),
+        }}
+        chartLoader={fakeChart().loader}
+        onEvidenceSelection={vi.fn()}
+      />,
+    )
+    await table()
+    expect(screen.queryByRole('button', { name: /검토 근거 선택/ })).not.toBeInTheDocument()
+  })
+  it('다른 출처를 읽는 동안 옛 선택을 해제하고 이전 버튼을 다시 전달하지 않습니다', async () => {
+    const { scenario, value } = await fixedEvidenceView()
+    const onEvidenceSelection = vi.fn<(selection: SupplyChainEvidenceSelection | null) => void>()
+    const first = { compareModelPerformance: async () => ({ ok: true as const, value }) }
+    const nextValue = {
+      ...value,
+      source: {
+        ...value.source,
+        key: 'artificial-analysis',
+        snapshotId: 'aa-fixed',
+        snapshotHash: 'b'.repeat(64),
+      },
+    }
+    let complete!: (result: { ok: true; value: typeof nextValue }) => void
+    const second = {
+      compareModelPerformance: () =>
+        new Promise<{ ok: true; value: typeof nextValue }>((resolve) => {
+          complete = resolve
+        }),
+    }
+    const props = {
+      initialScenario: scenario,
+      chartLoader: fakeChart().loader,
+      onEvidenceSelection,
+    }
+    const ui = render(<ModelPerformanceScreen {...props} services={first} />)
+    const old = await screen.findByRole('button', { name: /Alpha.*검토 근거 선택/ })
+    await userEvent.click(old)
+    ui.rerender(<ModelPerformanceScreen {...props} services={second} />)
+    await waitFor(() => expect(onEvidenceSelection).toHaveBeenLastCalledWith(null))
+    await userEvent.click(old)
+    expect(onEvidenceSelection).toHaveBeenCalledTimes(2)
+    await act(async () => complete({ ok: true, value: nextValue }))
+    await userEvent.click(await screen.findByRole('button', { name: /Alpha.*검토 근거 선택/ }))
+    expect(onEvidenceSelection).toHaveBeenCalledTimes(3)
+    expect(onEvidenceSelection.mock.calls[2]?.[0]).toMatchObject({
+      performance: { sourceKey: 'artificial-analysis', snapshotId: 'aa-fixed' },
+    })
+  })
   it('GPU를 선택한 업무에서 GPU 비교 링크에 하드웨어 ID를 API ID로 넘기지 않는다', async () => {
     const input = syntheticScenario()
     const compare = new CompareModelPerformance({
@@ -288,6 +448,8 @@ describe('ModelPerformanceScreen', () => {
 
     // Assert
     expect(candidates).toContainElement(await table())
+    expect(candidates).toHaveAttribute('tabindex', '0')
+    expect(candidates).toHaveAccessibleName('모델 비교 표 가로 스크롤')
   })
   it('수요 없는 빈 초안은 전체 후보와 독립적인 점수·가격을 보여 주고 계산 입력·적용 버튼을 만들지 않는다', async () => {
     const service = new CompareModelPerformance({
@@ -336,6 +498,9 @@ describe('ModelPerformanceScreen', () => {
       '검색·공개 조건에 맞는 모델이 없다.',
     )
     expect(screen.queryByRole('img', { name: '모델별 혼합 단가와 성능 지표 산점도' })).toBeNull()
+    expect(screen.getByRole('region', { name: '비교 결론' })).toHaveTextContent(
+      '검색 전 후보 기준:',
+    )
     await user.click(screen.getByRole('button', { name: '검색·공개 조건 초기화' }))
     await screen.findByRole('img', { name: '모델별 혼합 단가와 성능 지표 산점도' })
     await waitFor(() => expect(chart.renders.at(-1)?.points).toHaveLength(3))

@@ -100,7 +100,24 @@ export const ingestionRuns = pgTable(
   ],
 )
 
-/** 원문 근거다. 원문 바이트와 해시, 바이트 수를 함께 저장하고, 저장한 뒤에는 바꾸지 않는다. */
+export const sourceEvidenceBlobs = pgTable(
+  'source_evidence_blobs',
+  {
+    scopeKey: text('scope_key').notNull(),
+    rawHash: text('raw_hash').notNull(),
+    rawBytes: bytea('raw_bytes').notNull(),
+    byteLength: integer('byte_length').notNull(),
+  },
+  (table) => [
+    primaryKey({ columns: [table.scopeKey, table.rawHash] }),
+    check(
+      'ck_source_evidence_blob_bytes',
+      sql`${table.byteLength} between 0 and 8388608 and octet_length(${table.rawBytes})=${table.byteLength} and encode(sha256(${table.rawBytes}),'hex')=${table.rawHash}`,
+    ),
+  ],
+)
+
+/** 기존 원문은 보존하고, 새 원문은 범위·해시로 중복 없이 저장합니다. */
 export const sourceEvidence = pgTable(
   'source_evidence',
   {
@@ -111,7 +128,8 @@ export const sourceEvidence = pgTable(
     sourceUrl: text('source_url').notNull(),
     pageIndex: integer('page_index').notNull(),
     rawHash: text('raw_hash').notNull(),
-    rawBytes: bytea('raw_bytes').notNull(),
+    rawBytes: bytea('raw_bytes'),
+    rawBlobHash: text('raw_blob_hash'),
     byteLength: integer('byte_length').notNull(),
     contentType: text('content_type').notNull(),
     observedAt: timestamp('observed_at', { withTimezone: true }).notNull(),
@@ -122,6 +140,15 @@ export const sourceEvidence = pgTable(
   (table) => [
     uniqueIndex('ux_source_evidence_id_scope').on(table.id, table.scopeKey),
     uniqueIndex('ux_source_evidence_page').on(table.runId, table.pageIndex, table.rawHash),
+    foreignKey({
+      name: 'fk_source_evidence_blob',
+      columns: [table.scopeKey, table.rawBlobHash],
+      foreignColumns: [sourceEvidenceBlobs.scopeKey, sourceEvidenceBlobs.rawHash],
+    }).onDelete('restrict'),
+    check(
+      'ck_source_evidence_blob_reference',
+      sql`(${table.rawBytes} is not null and ${table.rawBlobHash} is null) or (${table.rawBytes} is null and ${table.rawBlobHash}=${table.rawHash} and ${table.rawBlobHash} is not null)`,
+    ),
     index('ix_source_evidence_scope_hash').on(table.scopeKey, table.rawHash),
     foreignKey({
       name: 'fk_source_evidence_run_scope',
@@ -234,9 +261,7 @@ export const catalogChangeSets = pgTable(
     currentRevisionId: uuid('current_revision_id'),
     status: text('status').notNull(),
     note: text('note'),
-    createdBy: uuid('created_by')
-      .notNull()
-      .references(() => users.id, { onDelete: 'restrict' }),
+    createdBy: uuid('created_by').references(() => users.id, { onDelete: 'restrict' }),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
   },
@@ -282,9 +307,7 @@ export const catalogChangeSetRevisions = pgTable(
     validation: jsonb('validation'),
     validationHash: text('validation_hash'),
     impactSummary: jsonb('impact_summary'),
-    createdBy: uuid('created_by')
-      .notNull()
-      .references(() => users.id, { onDelete: 'restrict' }),
+    createdBy: uuid('created_by').references(() => users.id, { onDelete: 'restrict' }),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   },
   (table) => [

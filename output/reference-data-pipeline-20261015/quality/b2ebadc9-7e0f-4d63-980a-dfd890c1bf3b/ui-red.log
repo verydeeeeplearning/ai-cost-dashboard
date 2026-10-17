@@ -1,0 +1,600 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |dom| test/unit/presentation/enterprise/tca-lineage-panel.test.tsx (10 tests | 2 failed) 3941ms
+   ❯ 금액→고정 비용 근거 drawer (10)
+     × 권한 조회 중 창을 닫아도 현재 available 응답을 확인한 뒤 표시와 초점을 복구한다 1534ms
+     × 권한 조회 중 창을 닫아도 현재 restricted 응답을 확인한 뒤 표시와 초점을 복구한다 1200ms
+     ✓ 선택 행의 금액·담당·포함·정책을 보여주고 닫기 action은 같은 금액 버튼으로 복귀한다 195ms
+     ✓ 원천 목표와 초점을 일치시키며 근거로 돌아가기는 같은 source 버튼을 복원한다 252ms
+     ✓ 현재 restricted는 비용·원천을 제거하고 parent 금액/CSV 무효화에 같은 projection을 전달한다 197ms
+     ✓ source 현재 read 실패는 모든 파생금액을 제거하고 이전 원문을 재사용하지 않는다 164ms
+     ✓ withdrawn은 고정 결과를 보존하며 store 회수는 원문 위치를 가린다 188ms
+     ✓ 늦게 도착한 취소 응답은 결과를 채택하지 않으며 반복 클릭은 조회 한 번이다 115ms
+     ✓ 다른 조직으로 전환하면 고정 금액과 열린 근거를 제거한다 68ms
+     ✓ 재방문은 조직·모드별 실행 ID만 복원하고 현재 서버 read를 다시 호출한다 23ms
+ ❯ |dom| test/unit/presentation/enterprise/server-tca-panel.test.tsx (3 tests | 1 failed) 281ms
+   ❯ 서버 TC 현재 접근 projection (3)
+     × 새 경계의 고정 결과를 기다리는 동안 전체 CSV 동작과 차단 이유를 표시한다 220ms
+     ✓ 역할 회수 projection은 과거 금액·이름·근거를 즉시 제거한다 50ms
+     ✓ 부분 미확인 비용을 0으로 표시하지 않는다 9ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/server-tca-panel.test.tsx > 서버 TC 현재 접근 projection > 새 경계의 고정 결과를 기다리는 동안 전체 CSV 동작과 차단 이유를 표시한다
+TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "서버 전체 CSV 받기"
+
+Here are the accessible roles:
+
+  region:
+
+  Name "서버 고정 TC 검토":
+  [36m<section[39m
+    [33maria-label[39m=[32m"서버 고정 TC 검토"[39m
+    [33mclass[39m=[32m"_panel_ab6d17 "[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  heading:
+
+  Name "서버 고정 TC 검토":
+  [36m<h2 />[39m
+
+  --------------------------------------------------
+  strong:
+
+  Name "":
+  [36m<strong />[39m
+
+  --------------------------------------------------
+  textbox:
+
+  Name "TC 검토 이름":
+  [36m<input[39m
+    [33mvalue[39m=[32m"PRIVATE-SYNTHETIC-TCA"[39m
+  [36m/>[39m
+
+  Name "예상 유효 결과":
+  [36m<input[39m
+    [33maria-invalid[39m=[32m"false"[39m
+    [33mdisabled[39m=[32m""[39m
+    [33minputmode[39m=[32m"decimal"[39m
+    [33mvalue[39m=[32m""[39m
+  [36m/>[39m
+
+  Name "저장 TC 실행 ID":
+  [36m<input[39m
+    [33mvalue[39m=[32m""[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  checkbox:
+
+  Name "같은 코호트의 결과 정의·기간 완료 확인":
+  [36m<input[39m
+    [33mchecked[39m=[32m""[39m
+    [33mtype[39m=[32m"checkbox"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  button:
+
+  Name "서버 TC 미리보기":
+  [36m<button[39m
+    [33mclass[39m=[32m"_button_ab6d17"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "서버 TC 고정 저장":
+  [36m<button[39m
+    [33maria-describedby[39m=[32m"_r_1_"[39m
+    [33mclass[39m=[32m"_button_ab6d17"[39m
+    [33mdisabled[39m=[32m""[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "서버 TC 실행 조회":
+  [36m<button[39m
+    [33maria-describedby[39m=[32m"_r_5_"[39m
+    [33mclass[39m=[32m"_button_ab6d17"[39m
+    [33mdisabled[39m=[32m""[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<section[39m
+      [33maria-label[39m=[32m"서버 고정 TC 검토"[39m
+      [33mclass[39m=[32m"_panel_ab6d17 "[39m
+    [36m>[39m
+      [36m<h2>[39m
+        [0m서버 고정 TC 검토[0m
+      [36m</h2>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"_notice_ab6d17"[39m
+      [36m>[39m
+        [36m<svg[39m
+          [33maria-hidden[39m=[32m"true"[39m
+          [33mfill[39m=[32m"none"[39m
+          [33mheight[39m=[32m"24"[39m
+          [33mstroke[39m=[32m"currentColor"[39m
+          [33mstroke-linecap[39m=[32m"round"[39m
+          [33mstroke-linejoin[39m=[32m"round"[39m
+          [33mstroke-width[39m=[32m"1.5"[39m
+          [33mviewBox[39m=[32m"0 0 24 24"[39m
+          [33mwidth[39m=[32m"24"[39m
+        [36m>[39m
+          [36m<circle[39m
+            [33mcx[39m=[32m"12"[39m
+            [33mcy[39m=[32m"12"[39m
+            [33mr[39m=[32m"10"[39m
+          [36m/>[39m
+          [36m<path[39m
+            [33md[39m=[32m"M12 11v6m0-10v1"[39m
+          [36m/>[39m
+        [36m</svg>[39m
+        [36m<div>[39m
+          [36m<strong>[39m
+            [0m서버 저장과 확인 범위[0m
+          [36m</strong>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"_noticeBody_ab6d17"[39m
+          [36m>[39m
+            [0m고정 원장과 근거 개정을 서버에서 확인합니다. 고객 청구·실제 절감액으로 해석하지 않습니다.[0m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+      [36m<label[39m
+        [33mclass[39m=[32m"_form_ab6d17"[39m
+      [36m>[39m
+        [0mTC 검토 이름[0m
+        [36m<input[39m
+          [33mvalue[39m=[32m"PRIVATE-SYNTHETIC-TCA"[39m
+        [36m/>[39m
+      [36m</label>[39m
+      [36m<label[39m
+        [33mclass[39m=[32m"_form_ab6d17"[39m
+      [36m>[39m
+        [0m예상 유효 결과[0m
+        [36m<input[39m
+          [33maria-invalid[39m=[32m"false"[39m
+          [33mdisabled[39m=[32m""[39m
+          [33minputmode[39m=[32m"decimal"[39m
+          [33mvalue[39m=[32m""[39m
+        [36m/>[39m
+      [36m</label>[39m
+      [36m<label>[39m
+        [36m<input[39m
+          [33mchecked[39m=[32m""[39m
+          [33mtype[39m=[32m"checkbox"[39m
+        [36m/>[39m
+        [0m [0m
+        [0m같은 코호트의 결과 정의·기간 완료 확인[0m
+      [36m</label>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"_actions_ab6d17"[39m
+      [36m>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"_button_ab6d17"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m서버 TC 미리보기[0m
+        [36m</button>[39m
+        [36m<button[39m
+          [33maria-describedby[39m=[32m"_r_1_"[39m
+          [33mclass[39m=[32m"_button_ab6d17"[39m
+          [33mdisabled[39m=[32m""[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m서버 TC 고정 저장[0m
+        [36m</button>[39m
+        [36m<span[39m
+          [33mid[39m=[32m"_r_1_"[39m
+        [36m>[39m
+          [0m입력·이전 단계와 현재 처리 상태를 확인해 주세요.[0m
+        [36m</span>[39m
+      [36m</div>[39m
+      [36m<dialog[39m
+        [33maria-labelledby[39m=[32m"_r_2_"[39m
+        [33mclass[39m=[32m"_dialog_ab6d17"[39m
+      [36m>[39m
+        [36m<h2[39m
+          [33mid[39m=[32m"_r_2_"[39m
+        [36m>[39m
+          [0m서버 TC 고정 저장 확인[0m
+        [36m</h2>[39m
+        [36m<p>[39m
+          [0m현재 미리보기와 같은 고정 원장 개정으로 저장합니다.[0m
+        [36m</p>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"_button_ab6d17"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m고정 취소[0m
+        [36m</button>[39m
+        [36m<button[39m
+          [33maria-describedby[39m=[32m"_r_4_"[39m
+          [33mclass[39m=[32m"_button_ab6d17"[39m
+          [33mdisabled[39m=[32m""[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m고정 저장 확인[0m
+        [36m</button>[39m
+        [36m<span[39m
+          [33mid[39m=[32m"_r_4_"[39m
+        [36m>[39m
+          [0m입력·이전 단계와 현재 처리 상태를 확인해 주세요.[0m
+        [36m</span>[39m
+      [36m</dialog>[39m
+      [36m<label[39m
+        [33mclass[39m=[32m"_form_ab6d17"[39m
+      [36m>[39m
+        [0m저장 TC 실행 ID[0m
+        [36m<input[39m
+          [33mvalue[39m=[32m""[39m
+        [36m/>[39m
+      [36m</label>[39m
+      [36m<button[39m
+        [33maria-describedby[39m=[32m"_r_5_"[39m
+        [33mclass[39m=[32m"_button_ab6d17"[39m
+        [33mdisabled[39m=[32m""[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [0m서버 TC 실행 조회[0m
+      [36m</button>[39m
+      [36m<span[39m
+        [33mid[39m=[32m"_r_5_"[39m
+      [36m>[39m
+        [0m고정 계산 ID를 먼저 확인하세요.[0m
+      [36m</span>[39m
+    [36m</section>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ Object.getElementError node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ test/unit/presentation/enterprise/server-tca-panel.test.tsx:80:19
+     78|   it('새 경계의 고정 결과를 기다리는 동안 전체 CSV 동작과 차단 이유를 표시한다', () => {
+     79|     render(<ServerTcaPanel initial={scenario} view={null} preview={nul…
+     80|     expect(screen.getByRole('button', { name: '서버 전체 CSV 받기' })).toBeD…
+       |                   ^
+     81|     expect(screen.getByText('현재 권한으로 고정 계산을 확인한 뒤 파일을 받을 수 있습니다.')).to…
+     82|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/tca-lineage-panel.test.tsx > 금액→고정 비용 근거 drawer > 권한 조회 중 창을 닫아도 현재 available 응답을 확인한 뒤 표시와 초점을 복구한다
+AssertionError: expected last "vi.fn()" call to have been called with [ { …(11) } ]
+
+Ignored nodes: comments, script, style
+[36m<html>[39m
+  [36m<head />[39m
+  [36m<body>[39m
+    [36m<div>[39m
+      [36m<section[39m
+        [33maria-label[39m=[32m"저장 TC 고정 근거 추적"[39m
+        [33mclass[39m=[32m"_panel_ab6d17 "[39m
+      [36m>[39m
+        [36m<h2>[39m
+          [0m저장 TC 고정 근거 추적[0m
+        [36m</h2>[39m
+        [36m<label>[39m
+          [0m근거 조회 TC 실행 ID[0m
+          [0m [0m
+          [36m<input[39m
+            [33mvalue[39m=[32m"00000000-0000-4000-8000-000000000811"[39m
+          [36m/>[39m
+        [36m</label>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"_button_ab6d17"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m현재 권한으로 고정 TC 근거 조회[0m
+        [36m</button>[39m
+        [36m<dialog[39m
+          [33maria-labelledby[39m=[32m"_r_1_"[39m
+          [33mclass[39m=[32m"_dialog_ab6d17"[39m
+        [36m>[39m
+          [36m<h2[39m
+            [33mid[39m=[32m"_r_1_"[39m
+          [36m>[39m
+            [0m총비용 고정 근거[0m
+          [36m</h2>[39m
+          [36m<h3[39m
+            [33mtabindex[39m=[32m"-1"[39m
+          [36m>[39m
+            [0m총비용 고정 근거[0m
+          [36m</h3>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"_button_ab6d17"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0m고정 근거 닫기[0m
+          [36m</button>[39m
+        [36m</dialog>[39m
+      [36m</section>[39m
+    [36m</div>[39m
+  [36m</body>[39m
+[36m</html>[39m
+
+- Expected
++ Received
+
+  [
+-   {
+-     "access": "available",
+-     "createdAt": "2026-10-01T00:00:00Z",
+-     "dataMode": "demo",
+-     "document": {
+-       "engineVersion": "tca-1.0.0",
+-       "fingerprint": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+-       "format": "ai-cost-dashboard/result",
+-       "inputHash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+-       "inputManifest": {
+-         "boundaryHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+-         "boundaryRevisionId": "00000000-0000-4000-8000-000000000801",
+-         "costLineRevisions": [
+-           {
+-             "hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+-             "id": "00000000-0000-4000-8000-000000000804",
+-           },
+-         ],
+-         "evidenceBindings": [
+-           {
+-             "applicability": {
+-               "hash": "ae56d8a8565477d14fcc5cac6456d7c41b932a1b8dbf72bdb06ab5421260ec39",
+-               "id": "00000000-0000-4000-8000-000000000970",
+-             },
+-             "capture": {
+-               "capturedAt": "2026-10-07T00:00:00.000Z",
+-               "hash": "633a2d8a427cfc31d7eaf0d6484e7ea80d093ea51c3a8b3ce23985c95e98276f",
+-               "id": "00000000-0000-4000-8000-000000002105",
+-               "mode": "stored",
+-               "rawBytesHash": "36634e3871b4e1e02c435538dc99da79ea228f412ada88ba9649f27c54a1ea58",
+-             },
+-             "captureRights": {
+-               "hash": "1b39d5c5a52c055bf4da45ac22a626ec2a17f53dc09bc97f6f86346185f49909",
+-               "id": "00000000-0000-4000-8000-000000002103",
+-             },
+-             "evidence": {
+-               "hash": "a82792a467b6de00f3fd3b60a28b2524a729b559361ec8d20cf1d026da3a7dde",
+-               "id": "00000000-0000-4000-8000-000000002107",
+-               "referenceRevisionId": null,
+-             },
+-             "lineRevisionId": "00000000-0000-4000-8000-000000000804",
+-             "processingRights": {
+-               "hash": "1b39d5c5a52c055bf4da45ac22a626ec2a17f53dc09bc97f6f86346185f49909",
+-               "id": "00000000-0000-4000-8000-000000002103",
+-             },
+-             "ref": {
+-               "applicabilityRevisionId": "00000000-0000-4000-8000-000000000970",
+-               "dataMode": "demo",
+-               "dataType": "telemetry",
+-               "organizationId": "00000000-0000-4000-8000-000000000201",
+-               "revisionId": "00000000-0000-4000-8000-000000002107",
+-               "scope": "organization",
+-             },
+-             "source": {
+-               "hash": "4adba8255a932ba85afefcaf50ad4b44e28301744d4ad0863358ed88abd200a0",
+-               "id": "00000000-0000-4000-8000-000000002102",
+-               "schemaVersion": "fixture/1",
+-             },
+-           },
+-         ],
+-         "ledgerHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+-         "ledgerRevisionId": "00000000-0000-4000-8000-000000000803",
+-         "outcomeDefinition": null,
+-         "policyVersion": "tca-recognition/1",
+-         "scenarioHash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+-       },
+-       "policyVersion": "tca-recognition/1",
+-       "result": {
+-         "claimEligibility": {
+-           "boundaryTotal": false,
+-           "realizedSavings": false,
+-         },
+-         "completeness": {
+-           "missingFields": [
+-             "capacity",
+-           ],
+-           "requiredCount": 0,
+-           "resolvedCount": 0,
+-           "status": "partial",
+-         },
+-         "evidenceLevels": [
+-           "assumed",
+-         ],
+-         "excludedCategories": [],
+-         "outcome": {
+-           "reasonCode": "OUTCOME_NOT_MEASURED",
+-           "status": "unknown",
+-         },
+-         "recognitionBasis": "period_cost",
+-         "rows": [
+-           {
+-             "cost": {
+-               "status": "calculated",
+-               "value": {
+-                 "amount": "1800000",
+-                 "currency": "KRW",
+-               },
+-             },
+-             "economicEventId": "00000000-0000-4000-8000-000000000805",
+-             "includedInTotal": true,
+-             "lineRevisionId": "00000000-0000-4000-8000-000000000804",
+-             "sourceLineKey": "synthetic-shared-resource",
+-           },
+-         ],
+-         "syntheticDependency": true,
+-         "total": {
+-           "status": "calculated",
+-           "value": {
+-             "amount": "1800000",
+-             "currency": "KRW",
+-           },
+-         },
+-         "unallocated": {
+-           "status": "calculated",
+-           "value": {
+-             "amount": "300000",
+-             "currency": "KRW",
+-           },
+-         },
+-         "unitCost": {
+-           "missingFields": [
+-             "outcome",
+-           ],
+-           "reasonCode": "OUTCOME_NOT_MEASURED",
+-           "status": "unknown",
+-         },
+-       },
+-       "resultHash": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+-       "scenario": {
+-         "baselineSelection": {},
+-         "periods": [],
+-         "pricingCondition": "reserved_1_year",
+-         "releaseId": "synthetic-release",
+-         "schemaVersion": 7,
+-         "selection": {},
+-         "tca": {
+-           "boundaryHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+-           "boundaryRevisionId": "00000000-0000-4000-8000-000000000801",
+-           "dataMode": "demo",
+-           "ledgerHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+-           "ledgerRevisionId": "00000000-0000-4000-8000-000000000803",
+-           "organizationId": "00000000-0000-4000-8000-000000000201",
+-           "outcome": {
+-             "reasonCode": "OUTCOME_NOT_MEASURED",
+-             "status": "unknown",
+-           },
+-           "outcomeDefinitionRevisionId": null,
+-           "policyVersion": "tca-recognition/1",
+-         },
+-         "workloadSetId": "synthetic-native-ui",
+-         "workloads": [],
+-       },
+-       "version": 3,
+-     },
+-     "fingerprint": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+-     "organizationId": "00000000-0000-4000-8000-000000000201",
+-     "projectionPolicyVersion": "enterprise-tca-1",
+-     "restrictionCodes": [],
+-     "runId": "00000000-0000-4000-8000-000000000811",
+-     "schemaVersion": 3,
+-     "sourceWarnings": [],
+-   },
++   null,
+  ]
+
+ ❯ test/unit/presentation/enterprise/tca-lineage-panel.test.tsx:56:48
+     54|         : { view: lineageRestricted, ledger: null, allocation: null }
+     55|       await act(async () => finish(response))
+     56|       await waitFor(() => expect(onProjection).toHaveBeenLastCalledWit…
+       |                                                ^
+     57|       if (access === 'available') {
+     58|         await waitFor(() => expect(screen.getByRole('button', { name: …
+ ❯ runWithExpensiveErrorDiagnosticsDisabled node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/tca-lineage-panel.test.tsx > 금액→고정 비용 근거 drawer > 권한 조회 중 창을 닫아도 현재 restricted 응답을 확인한 뒤 표시와 초점을 복구한다
+AssertionError: expected last "vi.fn()" call to have been called with [ { …(11) } ]
+
+Ignored nodes: comments, script, style
+[36m<html>[39m
+  [36m<head />[39m
+  [36m<body>[39m
+    [36m<div>[39m
+      [36m<section[39m
+        [33maria-label[39m=[32m"저장 TC 고정 근거 추적"[39m
+        [33mclass[39m=[32m"_panel_ab6d17 "[39m
+      [36m>[39m
+        [36m<h2>[39m
+          [0m저장 TC 고정 근거 추적[0m
+        [36m</h2>[39m
+        [36m<label>[39m
+          [0m근거 조회 TC 실행 ID[0m
+          [0m [0m
+          [36m<input[39m
+            [33mvalue[39m=[32m"00000000-0000-4000-8000-000000000811"[39m
+          [36m/>[39m
+        [36m</label>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"_button_ab6d17"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m현재 권한으로 고정 TC 근거 조회[0m
+        [36m</button>[39m
+        [36m<dialog[39m
+          [33maria-labelledby[39m=[32m"_r_4_"[39m
+          [33mclass[39m=[32m"_dialog_ab6d17"[39m
+        [36m>[39m
+          [36m<h2[39m
+            [33mid[39m=[32m"_r_4_"[39m
+          [36m>[39m
+            [0m총비용 고정 근거[0m
+          [36m</h2>[39m
+          [36m<h3[39m
+            [33mtabindex[39m=[32m"-1"[39m
+          [36m>[39m
+            [0m총비용 고정 근거[0m
+          [36m</h3>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"_button_ab6d17"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0m고정 근거 닫기[0m
+          [36m</button>[39m
+        [36m</dialog>[39m
+      [36m</section>[39m
+    [36m</div>[39m
+  [36m</body>[39m
+[36m</html>[39m
+
+- Expected
++ Received
+
+  [
+-   {
+-     "access": "restricted",
+-     "createdAt": "2026-10-01T00:00:00Z",
+-     "dataMode": "demo",
+-     "document": null,
+-     "fingerprint": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+-     "organizationId": "00000000-0000-4000-8000-000000000201",
+-     "projectionPolicyVersion": "enterprise-tca-1",
+-     "restrictionCodes": [
+-       "EVIDENCE_ACCESS_REVOKED",
+-     ],
+-     "runId": "00000000-0000-4000-8000-000000000811",
+-     "schemaVersion": 3,
+-     "sourceWarnings": [],
+-   },
++   null,
+  ]
+
+ ❯ test/unit/presentation/enterprise/tca-lineage-panel.test.tsx:56:48
+     54|         : { view: lineageRestricted, ledger: null, allocation: null }
+     55|       await act(async () => finish(response))
+     56|       await waitFor(() => expect(onProjection).toHaveBeenLastCalledWit…
+       |                                                ^
+     57|       if (access === 'available') {
+     58|         await waitFor(() => expect(screen.getByRole('button', { name: …
+ ❯ runWithExpensiveErrorDiagnosticsDisabled node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  3 failed | 10 passed (13)
+   Start at  04:35:28
+   Duration  38.37s (environment 59%, setup 20%, tests 11%, import 6%, transform 3%)
+

@@ -486,6 +486,28 @@
     padding-block: 8px;
   }
 
+  /* 기준정보는 두 열에 유지해, 긴 선택값 때문에 항목 전체가 한 줄씩 밀리지 않게 한다. */
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 12px;
+    flex-basis: 100%;
+  }
+
+  .fact {
+    padding: 0;
+    border-left: 0;
+  }
+
+  /* 환율 입력과 현재 상태 표시는 같은 줄에 두고, 일반 통화 선택은 두 열 배치를 유지한다. */
+  .fact:has(.rate) {
+    grid-column: 1 / -1;
+  }
+
+  .select {
+    max-width: 100%;
+  }
+
   /* 막대 끝의 묶음은 전체 폭을 사용해, 저장·공유 버튼 묶음의 가로 스크롤 영역이 화면 폭에 맞게 한다. */
   .trail {
     flex: 1 1 100%;

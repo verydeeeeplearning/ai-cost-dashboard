@@ -1,0 +1,30 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/infrastructure/enterprise-ui-runtime-paths.test.ts (4 tests | 1 failed) 27ms
+   × 기존 출력 상대 분류를 새 root 밑에 보존하고 이미 같은 root의 경로는 중복 접두하지 않습니다 14ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/infrastructure/enterprise-ui-runtime-paths.test.ts > 기존 출력 상대 분류를 새 root 밑에 보존하고 이미 같은 root의 경로는 중복 접두하지 않습니다
+AssertionError: expected 'C:\Users\aquap\Documents\Codex\2026-1…' to be 'C:\Users\aquap\Documents\Codex\2026-1…' // Object.is equality
+
+Expected: "C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\.data\e2e-runtime-unit\output\legacy\file.png"
+Received: "C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\.data\e2e-runtime-unit\.data\e2e-runtime-unit\output\legacy\file.png"
+
+ ❯ test/unit/infrastructure/enterprise-ui-runtime-paths.test.ts:31:46
+     29|   const expected = resolve('.data/e2e-runtime-unit/output/legacy/file.…
+     30|   expect(enterpriseUiArtifactPath('output/legacy/file.png')).toBe(expe…
+     31|   expect(enterpriseUiArtifactPath(expected)).toBe(expected)
+       |                                              ^
+     32|   expect(enterpriseUiArtifactPath('../../output/legacy/browser','outpu…
+     33| })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  13:16:12
+   Duration  405ms (transform 45%, import 27%, tests 20%, worker 8%)
+

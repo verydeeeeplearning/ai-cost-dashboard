@@ -108,6 +108,7 @@ export function ServiceScreen({
                   <ScreenAction
                     onClick={() => onReviseDefinition?.(dto.id)}
                     unavailable={!onReviseDefinition}
+                    unavailableReason={'업무 정의 수정 기능이 연결되지 않았습니다.'}
                   >
                     업무·결과 정의 개정
                   </ScreenAction>
@@ -190,7 +191,7 @@ export function ServiceScreen({
             </dl>
             <ScreenNotice title={`${directLabel} 직접 원천의 범위`}>
               {demo
-                ? '아래 의존 업무 S는 별도 원천이며 B의 비용과 시간에 포함되지 않습니다. 실제 집행 비용이 아닌 합성 계획입니다.'
+                ? '아래 의존 업무 S는 별도 원천이며 B의 비용과 시간에 포함되지 않습니다. 실제 집행 비용으로 확인된 계획은 아닙니다.'
                 : '확인되지 않은 원가·공수는 미확인으로 표시합니다. 공유 원천의 포함 관계를 담당자가 확인해야 합니다.'}
             </ScreenNotice>
             <h3>

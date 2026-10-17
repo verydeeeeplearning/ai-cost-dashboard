@@ -1,0 +1,105 @@
+{
+  "case": "CS-F05",
+  "status": 422,
+  "value": {
+    "code": "VALIDATION_FAILED",
+    "message": "입력 항목을 확인한다.",
+    "retryable": false,
+    "requestId": "466007fe-3609-48de-a1f0-b0adf66f2ba2",
+    "fieldErrors": [
+      {
+        "path": "selectedChoiceIds",
+        "code": "INVALID_INPUT",
+        "message": "입력 값의 범위·단위·참조 관계를 확인합니다."
+      }
+    ]
+  },
+  "request": {
+    "dataMode": "demo",
+    "fields": {
+      "name": "상호 배제 투자안",
+      "purpose": "같은 업무의 외부 구매안·자체 구축안 동시 선택",
+      "period": {
+        "start": "2026-10-01T00:00:00+09:00",
+        "end": "2027-01-01T00:00:00+09:00",
+        "timeZone": "Asia/Seoul"
+      },
+      "currency": "KRW",
+      "baselineRevisionId": null,
+      "choices": [
+        {
+          "id": "dd5d788b-55db-4ec7-8a07-3705aa6d71e2",
+          "caseRevisionId": "06089189-7269-8f2d-8260-2513240ae98f",
+          "alternativeRevisionId": "086d71b7-b285-8faa-8c3c-f883ca1a6f7a",
+          "evaluationRunId": "894209cd-7072-8fbe-8534-2a0c42a8bb60",
+          "evaluationFingerprint": "fd1a0a53992585de65d962131c9a92953216cbae5f7915bfa10d697b44ecdf9b",
+          "startsAt": "2026-10-01T00:00:00+09:00",
+          "readyAt": "2026-10-01T00:00:00+09:00",
+          "scale": "1",
+          "laborRoleId": "operator",
+          "required": false,
+          "dependsOnChoiceIds": [],
+          "exclusiveGroupId": "people-service-adoption",
+          "resourceUsageRevisionIds": []
+        },
+        {
+          "id": "d5b600ec-273c-89b9-86fe-ed49b850b4de",
+          "caseRevisionId": "06089189-7269-8f2d-8260-2513240ae98f",
+          "alternativeRevisionId": "d5b600ec-273c-89b9-86fe-ed49b850b4de",
+          "evaluationRunId": "894209cd-7072-8fbe-8534-2a0c42a8bb60",
+          "evaluationFingerprint": "fd1a0a53992585de65d962131c9a92953216cbae5f7915bfa10d697b44ecdf9b",
+          "startsAt": "2026-10-01T00:00:00+09:00",
+          "readyAt": "2026-10-01T00:00:00+09:00",
+          "scale": "1",
+          "laborRoleId": "operator",
+          "required": false,
+          "dependsOnChoiceIds": [],
+          "exclusiveGroupId": "people-service-adoption",
+          "resourceUsageRevisionIds": []
+        }
+      ],
+      "selectedChoiceIds": [
+        "dd5d788b-55db-4ec7-8a07-3705aa6d71e2",
+        "d5b600ec-273c-89b9-86fe-ed49b850b4de"
+      ],
+      "resourcePoolRevisionIds": [],
+      "constraints": [
+        {
+          "id": "b50e4fc5-f3e3-4bbf-8773-31bf8f43b11f",
+          "kind": "cash",
+          "period": {
+            "start": "2026-10-01T00:00:00+09:00",
+            "end": "2027-01-01T00:00:00+09:00",
+            "timeZone": "Asia/Seoul"
+          },
+          "limit": {
+            "amount": "12000000",
+            "currency": "KRW"
+          },
+          "costScope": "direct_only"
+        },
+        {
+          "id": "f04a0a8e-4cfd-48a8-8691-bfccf2b659b2",
+          "kind": "human_minutes",
+          "period": {
+            "start": "2026-10-01T00:00:00+09:00",
+            "end": "2027-01-01T00:00:00+09:00",
+            "timeZone": "Asia/Seoul"
+          },
+          "roleId": "operator",
+          "limit": "9600"
+        }
+      ]
+    },
+    "expectedRevisionId": "e3659693-4a42-462f-8d58-37367d589156",
+    "expectedGeneration": 1
+  },
+  "changedTables": [
+    {
+      "table": "idempotency_keys",
+      "before": "1689",
+      "after": "1690"
+    }
+  ],
+  "inputPreserved": true
+}

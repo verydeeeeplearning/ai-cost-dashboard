@@ -1,0 +1,29 @@
+{
+  "runId": "eab21263-d9b7-48ad-b0e5-ad106ad97919",
+  "fixtureRunId": "88353ca2-42ad-423d-b071-ae563a6082e9",
+  "kind": "development-api-compilation-only",
+  "productTestPassed": false,
+  "performanceTargetPassed": false,
+  "records": [
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/decision-home?dataMode=demo&filter=all&limit=25",
+      "status": 200,
+      "ms": 4235
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/69716abc-14aa-8264-8a93-5650bd15c9c2?dataMode=demo",
+      "status": 200,
+      "ms": 228
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/decision-cases/69716abc-14aa-8264-8a93-5650bd15c9c2?dataMode=demo&evaluationRunId=476d015d-061b-8294-8d69-504bb23e137a&contractVersion=token-supply-chain%2F1",
+      "status": 200,
+      "ms": 713
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/69716abc-14aa-8264-8a93-5650bd15c9c2/decisions/7b69db3b-3cb5-8a7b-8efc-133f3e32055c?dataMode=demo",
+      "status": 200,
+      "ms": 830
+    }
+  ]
+}

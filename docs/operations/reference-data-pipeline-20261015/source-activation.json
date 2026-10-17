@@ -1,0 +1,2228 @@
+{
+  "researchGroups": 57,
+  "registeredPolicies": 95,
+  "defaultAutoPublishEnabled": 0,
+  "defaultRightsAllowed": 0,
+  "items": [
+    {
+      "sourceKey": "catalog:seed",
+      "researchGroupId": null,
+      "kind": "catalog",
+      "intervalDays": 7,
+      "nextReleaseAt": null,
+      "extraction": "verified_extractor",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": ["initial_catalog"],
+      "consumers": ["calculator", "comparison"],
+      "holdReason": "INITIAL_CATALOG_RIGHTS_REVIEW_REQUIRED"
+    },
+    {
+      "sourceKey": "economic:labor_statistics",
+      "researchGroupId": null,
+      "kind": "economic",
+      "intervalDays": 7,
+      "nextReleaseAt": null,
+      "extraction": "verified_extractor",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": ["sourceRevisionId", "unit", "sourcePeriod", "effectivePeriod", "rawBytesHash"],
+      "consumers": ["enterprise"],
+      "holdReason": "FIXED_PUBLICATION_REVIEW_REQUIRED"
+    },
+    {
+      "sourceKey": "economic:korean_electricity",
+      "researchGroupId": "C01",
+      "kind": "economic",
+      "intervalDays": 7,
+      "nextReleaseAt": null,
+      "extraction": "verified_extractor",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": ["sourceRevisionId", "unit", "sourcePeriod", "effectivePeriod", "rawBytesHash"],
+      "consumers": ["enterprise"],
+      "holdReason": "FIXED_PUBLICATION_REVIEW_REQUIRED"
+    },
+    {
+      "sourceKey": "economic:macro_series",
+      "researchGroupId": "F03",
+      "kind": "economic",
+      "intervalDays": 7,
+      "nextReleaseAt": null,
+      "extraction": "verified_extractor",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": ["sourceRevisionId", "unit", "sourcePeriod", "effectivePeriod", "rawBytesHash"],
+      "consumers": ["enterprise"],
+      "holdReason": "FIXED_PUBLICATION_REVIEW_REQUIRED"
+    },
+    {
+      "sourceKey": "economic:api_price",
+      "researchGroupId": null,
+      "kind": "economic",
+      "intervalDays": 1,
+      "nextReleaseAt": null,
+      "extraction": "verified_extractor",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": ["sourceRevisionId", "unit", "sourcePeriod", "effectivePeriod", "rawBytesHash"],
+      "consumers": ["enterprise"],
+      "holdReason": "FIXED_PUBLICATION_REVIEW_REQUIRED"
+    },
+    {
+      "sourceKey": "economic:exchange_rate",
+      "researchGroupId": null,
+      "kind": "economic",
+      "intervalDays": 1,
+      "nextReleaseAt": null,
+      "extraction": "verified_extractor",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": ["sourceRevisionId", "unit", "sourcePeriod", "effectivePeriod", "rawBytesHash"],
+      "consumers": ["enterprise"],
+      "holdReason": "FIXED_PUBLICATION_REVIEW_REQUIRED"
+    },
+    {
+      "sourceKey": "research:O01",
+      "researchGroupId": "O01",
+      "kind": "terms",
+      "intervalDays": 7,
+      "nextReleaseAt": null,
+      "extraction": "change_notice",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": [
+        "입력·출력·캐시·처리 모드, 도구 호출, 저장, 컨테이너·메모리별 단가. HTML·공식 문서, 비인증 읽기."
+      ],
+      "consumers": [
+        "R1 모델 외 비용까지 포함하고 R3 공통 도구·저장 비용을 추정합니다. 계정 할인·실사용은 내부 자료입니다."
+      ],
+      "holdReason": "EXTRACTION_AND_RIGHTS_REVIEW_REQUIRED"
+    },
+    {
+      "sourceKey": "research:O02",
+      "researchGroupId": "O02",
+      "kind": "terms",
+      "intervalDays": 7,
+      "nextReleaseAt": null,
+      "extraction": "change_notice",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": ["token·캐시 TTL·batch·지역·검색·실행 도구·구매 채널 조건. HTML."],
+      "consumers": [
+        "R1 캐시·도구·지역 비용, R4 구매 채널 비교. 공개 환산 단위와 실제 계약 할인을 구분합니다."
+      ],
+      "holdReason": "EXTRACTION_AND_RIGHTS_REVIEW_REQUIRED"
+    },
+    {
+      "sourceKey": "research:O03",
+      "researchGroupId": "O03",
+      "kind": "terms",
+      "intervalDays": 7,
+      "nextReleaseAt": null,
+      "extraction": "change_notice",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": ["텍스트·멀티모달 단위, 캐시 저장 시간, grounding·batch·무료/유료 구간. HTML."],
+      "consumers": [
+        "R1 요청 외 비용과 모달 차이, R4 처리 방식 비교. 미래 효력 가격은 현재 요금으로 적용하지 않습니다."
+      ],
+      "holdReason": "EXTRACTION_AND_RIGHTS_REVIEW_REQUIRED"
+    },
+    {
+      "sourceKey": "research:O04",
+      "researchGroupId": "O04",
+      "kind": "terms",
+      "intervalDays": 7,
+      "nextReleaseAt": null,
+      "extraction": "change_notice",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": [
+        "모델 ID·context·modalities·가격·provider limits·지원 매개변수·만료일. 공개 JSON."
+      ],
+      "consumers": [
+        "R1 후보 발견·대응, R4 공급 경로 비교. OpenRouter 판매 가격과 공급업체 직접 가격을 별도로 보존합니다."
+      ],
+      "holdReason": "EXTRACTION_AND_RIGHTS_REVIEW_REQUIRED"
+    },
+    {
+      "sourceKey": "research:O05",
+      "researchGroupId": "O05",
+      "kind": "terms",
+      "intervalDays": 7,
+      "nextReleaseAt": null,
+      "extraction": "change_notice",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": ["모델·공급자·기능·한도·모달·가격·출시·수정·라이선스 메타데이터. JSON/TOML."],
+      "consumers": [
+        "R1 후보 기능·가격 교차 확인, R4 교체 후보. 커뮤니티 메타데이터보다 공식 판매 조건을 우선합니다."
+      ],
+      "holdReason": "EXTRACTION_AND_RIGHTS_REVIEW_REQUIRED"
+    },
+    {
+      "sourceKey": "research:O06",
+      "researchGroupId": "O06",
+      "kind": "terms",
+      "intervalDays": 7,
+      "nextReleaseAt": null,
+      "extraction": "change_notice",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": [
+        "장비·제조사·출시 가격·메모리·대역폭·연산·TDP·원문 출처. CSV/ZIP. 모델·데이터센터는 별도 자료군."
+      ],
+      "consumers": [
+        "R1 사양·용량, R4 구매·세대, R5 시장 가정. 출시 가격은 현행 견적, TDP는 실전력이 아닙니다."
+      ],
+      "holdReason": "EXTRACTION_AND_RIGHTS_REVIEW_REQUIRED"
+    },
+    {
+      "sourceKey": "research:O07",
+      "researchGroupId": "O07",
+      "kind": "terms",
+      "intervalDays": 7,
+      "nextReleaseAt": null,
+      "extraction": "change_notice",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": ["모델 식별·평가 점수·가격·출력 속도·TTFT·prompt 조건. JSON."],
+      "consumers": [
+        "R1 기술 후보·속도, R2 평가 설계 참조. 기존 내부 이용 허용 자료와 상업 API 범위를 구분합니다."
+      ],
+      "holdReason": "EXTRACTION_AND_RIGHTS_REVIEW_REQUIRED"
+    },
+    {
+      "sourceKey": "research:O08",
+      "researchGroupId": "O08",
+      "kind": "terms",
+      "intervalDays": 7,
+      "nextReleaseAt": null,
+      "extraction": "change_notice",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": [
+        "run·모델·GPU·framework·precision·병렬화·입출력 길이·동시성·지연·처리량·전력·recipe. JSON."
+      ],
+      "consumers": [
+        "R1 기술 운영점·Goodput·용량·에너지, R4 장비 비교. 다른 환경의 공급 성능·업무 통과율로 확대하지 않습니다. 앱 코드 복사 금지를 유지합니다."
+      ],
+      "holdReason": "EXTRACTION_AND_RIGHTS_REVIEW_REQUIRED"
+    },
+    {
+      "sourceKey": "research:O09",
+      "researchGroupId": "O09",
+      "kind": "terms",
+      "intervalDays": 7,
+      "nextReleaseAt": null,
+      "extraction": "change_notice",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": ["공개 평가 서술·대상·방법론, 감사 항목·버전 기준·생성일·maxAgeDays. HTML/JSON."],
+      "consumers": [
+        "R1 확인 질문·적용 범위, R3 운영 역량, R4 공급 검토. 등급을 장애율로 환산하거나 감사 통과를 공급업체 등급으로 표시하지 않습니다."
+      ],
+      "holdReason": "EXTRACTION_AND_RIGHTS_REVIEW_REQUIRED"
+    },
+    {
+      "sourceKey": "research:O10",
+      "researchGroupId": "O10",
+      "kind": "terms",
+      "intervalDays": 7,
+      "nextReleaseAt": null,
+      "extraction": "change_notice",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": ["모델 ID·tags·library·pipeline·model card·license·평가 메타데이터. JSON."],
+      "consumers": [
+        "R1 자체 운영 후보, R4 교체·모델 조건. 인기도·다운로드 수는 업무 적합성의 근거가 아닙니다."
+      ],
+      "holdReason": "EXTRACTION_AND_RIGHTS_REVIEW_REQUIRED"
+    },
+    {
+      "sourceKey": "research:O11",
+      "researchGroupId": "O11",
+      "kind": "terms",
+      "intervalDays": 7,
+      "nextReleaseAt": null,
+      "extraction": "change_notice",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": [
+        "시스템·가속기·소프트웨어·scenario·처리량·지연·품질·해당 시험의 전력. XLSX/GitHub."
+      ],
+      "consumers": [
+        "R1·R4 표준 시험 비교. Open/Closed, Available/Preview/RDI와 시험 조건을 유지합니다. 실제 업무 전력·품질을 보장하지 않습니다."
+      ],
+      "holdReason": "EXTRACTION_AND_RIGHTS_REVIEW_REQUIRED"
+    },
+    {
+      "sourceKey": "research:O12",
+      "researchGroupId": "O12",
+      "kind": "terms",
+      "intervalDays": 7,
+      "nextReleaseAt": null,
+      "extraction": "change_notice",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": ["SKU·region·단위·구간·발행일·저장·전송·요청·공개 약정·spot 참고. JSON/CSV/HTML."],
+      "consumers": [
+        "R1 compute 외 요금, R3 공통 자원, R4 약정·spot 가정. Spot의 과거 중단 구간은 미래 업무의 장애 확률이 아닙니다."
+      ],
+      "holdReason": "EXTRACTION_AND_RIGHTS_REVIEW_REQUIRED"
+    },
+    {
+      "sourceKey": "research:O13",
+      "researchGroupId": "O13",
+      "kind": "terms",
+      "intervalDays": 7,
+      "nextReleaseAt": null,
+      "extraction": "change_notice",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": ["SKU·meter·region·효력일·통화·단위·tier·소비/예약·reservationTerm. JSON."],
+      "consumers": [
+        "R1·R3 인프라 단가, R4 예약 비교. USD 공식 retail과 다른 통화의 예산 참고 의미를 구분합니다."
+      ],
+      "holdReason": "EXTRACTION_AND_RIGHTS_REVIEW_REQUIRED"
+    },
+    {
+      "sourceKey": "research:O14",
+      "researchGroupId": "O14",
+      "kind": "terms",
+      "intervalDays": 7,
+      "nextReleaseAt": null,
+      "extraction": "change_notice",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": ["service·SKU·region·tier·단위·public price·VM/GPU 구성. JSON/HTML."],
+      "consumers": [
+        "R1 인프라, R3 공통 기반, R4 공급 대안. 계산기의 예시와 계약 가격을 구분합니다."
+      ],
+      "holdReason": "EXTRACTION_AND_RIGHTS_REVIEW_REQUIRED"
+    },
+    {
+      "sourceKey": "research:O15",
+      "researchGroupId": "O15",
+      "kind": "terms",
+      "intervalDays": 7,
+      "nextReleaseAt": null,
+      "extraction": "change_notice",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": ["GPU·구성·cloud 유형·시간/초·serverless·디스크·네트워크 저장 요금. HTML."],
+      "consumers": ["R1 임대·서버리스·저장, R4 약정. Contact sales를 0원으로 처리하지 않습니다."],
+      "holdReason": "EXTRACTION_AND_RIGHTS_REVIEW_REQUIRED"
+    },
+    {
+      "sourceKey": "research:O16",
+      "researchGroupId": "O16",
+      "kind": "terms",
+      "intervalDays": 7,
+      "nextReleaseAt": null,
+      "extraction": "change_notice",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": ["GPU 수·메모리·CPU/RAM·SSD·GPU-hour 요금과 세금 조건. HTML."],
+      "consumers": [
+        "R1 임대 비교, R4 구매·임대. GPU당 단가와 인스턴스 총액·포함 SSD를 구분합니다."
+      ],
+      "holdReason": "EXTRACTION_AND_RIGHTS_REVIEW_REQUIRED"
+    },
+    {
+      "sourceKey": "research:O17",
+      "researchGroupId": "O17",
+      "kind": "terms",
+      "intervalDays": 7,
+      "nextReleaseAt": null,
+      "extraction": "change_notice",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": [
+        "topology·uptime 정의·credit·제외 조건·지원 최소액·구간·산정 모수. HTML 수동 큐레이션."
+      ],
+      "consumers": [
+        "R1 지원 포함, R3 공통 지원 부담, R4 조건 비교. SLA 약속은 실제 가용률이 아니며 지원료의 할인 전 모수·최소액을 보존합니다."
+      ],
+      "holdReason": "EXTRACTION_AND_RIGHTS_REVIEW_REQUIRED"
+    },
+    {
+      "sourceKey": "research:O18",
+      "researchGroupId": "O18",
+      "kind": "terms",
+      "intervalDays": 7,
+      "nextReleaseAt": null,
+      "extraction": "change_notice",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": ["component ID·name·status·updatedAt. 공개 상태 JSON."],
+      "consumers": [
+        "R1·R4 공급 확인 질문, R2 장애 원인 참조. 공급자 전체 집계를 자사 가용률·손실로 환산하지 않습니다."
+      ],
+      "holdReason": "EXTRACTION_AND_RIGHTS_REVIEW_REQUIRED"
+    },
+    {
+      "sourceKey": "research:S01",
+      "researchGroupId": "S01",
+      "kind": "terms",
+      "intervalDays": 7,
+      "nextReleaseAt": null,
+      "extraction": "change_notice",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": ["좌석·연간/월간·기본 라이선스 요건·포함 기능·별도 agent/credit 과금. HTML."],
+      "consumers": [
+        "R1 전체 구독 범위, R3 공통 도구, R4 약정·갱신. 실제 좌석·사용·tenant credit은 내부 자료입니다."
+      ],
+      "holdReason": "EXTRACTION_AND_RIGHTS_REVIEW_REQUIRED"
+    },
+    {
+      "sourceKey": "research:S02",
+      "researchGroupId": "S02",
+      "kind": "terms",
+      "intervalDays": 7,
+      "nextReleaseAt": null,
+      "extraction": "change_notice",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": ["요금제·사용자·기간·저장·Gemini 포함 범위·인원 제한·Enterprise 별도 견적. HTML."],
+      "consumers": [
+        "R1 묶음 서비스 예상 비용, R4 기간·인원 조건. 전체 묶음 가격을 AI만의 원가로 단정하지 않습니다."
+      ],
+      "holdReason": "EXTRACTION_AND_RIGHTS_REVIEW_REQUIRED"
+    },
+    {
+      "sourceKey": "research:S03",
+      "researchGroupId": "S03",
+      "kind": "terms",
+      "intervalDays": 7,
+      "nextReleaseAt": null,
+      "extraction": "change_notice",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": ["Business/Enterprise 좌석·포함 AI credits·공유 pool·초과 단위. HTML."],
+      "consumers": [
+        "R1 좌석+소비 예상, R3 조직 pool, R4 갱신. 공개 과금 단위를 현재 선택 모델·정책 버전에 맞춰 저장합니다."
+      ],
+      "holdReason": "EXTRACTION_AND_RIGHTS_REVIEW_REQUIRED"
+    },
+    {
+      "sourceKey": "research:S04",
+      "researchGroupId": "S04",
+      "kind": "terms",
+      "intervalDays": 7,
+      "nextReleaseAt": null,
+      "extraction": "change_notice",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": [
+        "action·voice·conversation·credit·사용자 과금, multiplier·생산/시험·만료·이월 조건. HTML/PDF."
+      ],
+      "consumers": [
+        "R1 action 비용, R4 credit 약정, P 경쟁 제공 조건. 과금 action·resolution을 자사의 검증된 업무 성공과 동일시하지 않습니다."
+      ],
+      "holdReason": "EXTRACTION_AND_RIGHTS_REVIEW_REQUIRED"
+    },
+    {
+      "sourceKey": "research:S05",
+      "researchGroupId": "S05",
+      "kind": "terms",
+      "intervalDays": 7,
+      "nextReleaseAt": null,
+      "extraction": "change_notice",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": ["공개 좌석·plan·포함 AI·기능·사용 제한·부가 credit·별도 견적 여부. HTML."],
+      "consumers": [
+        "R1 공급 후보를 GPU/API 밖으로 확대, R4 갱신, P 시장 가격 참조. 사용 효과·실제 할인·지불 의향은 제공하지 않습니다."
+      ],
+      "holdReason": "EXTRACTION_AND_RIGHTS_REVIEW_REQUIRED"
+    },
+    {
+      "sourceKey": "research:S06",
+      "researchGroupId": "S06",
+      "kind": "terms",
+      "intervalDays": 7,
+      "nextReleaseAt": null,
+      "extraction": "change_notice",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": ["모델 ID·deprecated/retired 상태·공지·종료일·대체 모델. HTML."],
+      "consumers": [
+        "R2 재평가 계기, R4 전환 시점·잔여 약정, R5 투자 가정. 실제 전환 공수는 조직이 측정합니다."
+      ],
+      "holdReason": "EXTRACTION_AND_RIGHTS_REVIEW_REQUIRED"
+    },
+    {
+      "sourceKey": "research:S07",
+      "researchGroupId": "S07",
+      "kind": "terms",
+      "intervalDays": 7,
+      "nextReleaseAt": null,
+      "extraction": "change_notice",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": ["component, incident ID·impact·started/resolved·updates. 비인증 JSON."],
+      "consumers": [
+        "R2 사건 대조·재검토, R4 공급 질문. 보고된 사건의 시작·종료를 그대로 자사 중단시간으로 계산하지 않습니다."
+      ],
+      "holdReason": "EXTRACTION_AND_RIGHTS_REVIEW_REQUIRED"
+    },
+    {
+      "sourceKey": "research:L01",
+      "researchGroupId": "L01",
+      "kind": "economic",
+      "intervalDays": 7,
+      "nextReleaseAt": null,
+      "extraction": "change_notice",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": ["직무·포함 직무·월/일/시간 평균임금·분위 참고. HTML 표·XLSX·HWP."],
+      "consumers": [
+        "R1·R3·R4 인력 단가 가정. 기본급·수당·상여·퇴직급여충당금·사업주 보험 부담이 포함돼 같은 항목을 다시 가산하지 않습니다. 내부 시간·실급여는 별도입니다."
+      ],
+      "holdReason": "EXTRACTION_AND_RIGHTS_REVIEW_REQUIRED"
+    },
+    {
+      "sourceKey": "research:L02",
+      "researchGroupId": "L02",
+      "kind": "economic",
+      "intervalDays": 7,
+      "nextReleaseAt": null,
+      "extraction": "change_notice",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": [
+        "산업·규모·지위·기간·임금·근로시간·고용, orgId·tblId·itmId·분류·단위. 표/CSV/Excel, API key."
+      ],
+      "consumers": [
+        "R1 인건비 범위, R2 업무 측정, R3·R5 산업 맥락. 특정 표·항목을 확정하기 전 연동 완료로 표시하지 않습니다."
+      ],
+      "holdReason": "EXTRACTION_AND_RIGHTS_REVIEW_REQUIRED"
+    },
+    {
+      "sourceKey": "research:L03",
+      "researchGroupId": "L03",
+      "kind": "economic",
+      "intervalDays": 7,
+      "nextReleaseAt": null,
+      "extraction": "change_notice",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": ["SOC 직업·작업·중요도·빈도·기술·역량·업무 맥락·표본/표준오차. CSV·JSON·XLSX·SQL."],
+      "consumers": [
+        "R2 업무 분해·사람과 AI 역할, R3 역량 공통화, R5 인력 가설. 미국 직무·작업 빈도는 한국 조직의 작업 시간이나 자동화율이 아닙니다."
+      ],
+      "holdReason": "EXTRACTION_AND_RIGHTS_REVIEW_REQUIRED"
+    },
+    {
+      "sourceKey": "research:L04",
+      "researchGroupId": "L04",
+      "kind": "economic",
+      "intervalDays": 7,
+      "nextReleaseAt": null,
+      "extraction": "change_notice",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": ["직업·지역·산업 임금/고용, series·year·period·value·footnotes. JSON·XLSX·TXT."],
+      "consumers": [
+        "R1·R4 미국 인력비·물가 민감도, R5 지역 맥락. CES 평균 시계열과 OEWS 직업별 값을 구분하고 복리후생 포함 여부를 확인합니다."
+      ],
+      "holdReason": "EXTRACTION_AND_RIGHTS_REVIEW_REQUIRED"
+    },
+    {
+      "sourceKey": "research:L05",
+      "researchGroupId": "L05",
+      "kind": "economic",
+      "intervalDays": 7,
+      "nextReleaseAt": null,
+      "extraction": "change_notice",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": ["국가·산업·임금·근로시간·생산성·단위·기간·관측 상태. SDMX/CSV."],
+      "consumers": [
+        "R2·R3·R5 국가·직무 맥락. PPP·실질·명목 금액을 섞지 않고 국가 생산성을 기업 AI 효과로 사용하지 않습니다."
+      ],
+      "holdReason": "EXTRACTION_AND_RIGHTS_REVIEW_REQUIRED"
+    },
+    {
+      "sourceKey": "research:E01",
+      "researchGroupId": "E01",
+      "kind": "economic",
+      "intervalDays": 7,
+      "nextReleaseAt": null,
+      "extraction": "change_notice",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": ["국가·연월·발전원·TWh·GW·비중·MtCO₂e·gCO₂e/kWh. CSV/API."],
+      "consumers": [
+        "R1·R4 전력·탄소 시나리오, R5 지역 가정. 국가 평균은 시설 실측·시간별 한계배출이 아니며 탄소량을 자동으로 금전 비용화하지 않습니다."
+      ],
+      "holdReason": "EXTRACTION_AND_RIGHTS_REVIEW_REQUIRED"
+    },
+    {
+      "sourceKey": "research:E02",
+      "researchGroupId": "E02",
+      "kind": "economic",
+      "intervalDays": 7,
+      "nextReleaseAt": null,
+      "extraction": "change_notice",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": ["미국 주·부문·기간별 전력·수요·소매가격, 계열별 단위. JSON·Excel·bulk."],
+      "consumers": [
+        "R1·R4 지역 비용 가정, R5 전력 환경. 평균 소매가로 데이터센터의 개별 계약·수요요금을 대체하지 않습니다."
+      ],
+      "holdReason": "EXTRACTION_AND_RIGHTS_REVIEW_REQUIRED"
+    },
+    {
+      "sourceKey": "research:E03",
+      "researchGroupId": "E03",
+      "kind": "economic",
+      "intervalDays": 7,
+      "nextReleaseAt": null,
+      "extraction": "change_notice",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": ["서버·네트워크·냉각 비중, 지역 전력 소비, 시나리오와 전망 기간. HTML/PDF."],
+      "consumers": [
+        "R1·R3 시설 부담 가정, R4·R5 전력 제약. 관측·전망을 구분하고 개별 PUE·실측·증설 견적으로 사용하지 않습니다."
+      ],
+      "holdReason": "EXTRACTION_AND_RIGHTS_REVIEW_REQUIRED"
+    },
+    {
+      "sourceKey": "research:Q01",
+      "researchGroupId": "Q01",
+      "kind": "terms",
+      "intervalDays": 7,
+      "nextReleaseAt": null,
+      "extraction": "change_notice",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": ["instance·repo·base commit·issue·patch·test·성공 판정·난도. 공개 viewer/Parquet."],
+      "consumers": [
+        "R1·R2 개발 에이전트 평가 설계, P 품질 가설. 공개 이슈 해결률은 사내 생산성·검수·ROI가 아닙니다."
+      ],
+      "holdReason": "EXTRACTION_AND_RIGHTS_REVIEW_REQUIRED"
+    },
+    {
+      "sourceKey": "research:Q02",
+      "researchGroupId": "Q02",
+      "kind": "terms",
+      "intervalDays": 7,
+      "nextReleaseAt": null,
+      "extraction": "change_notice",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": ["task·family·human_minutes·성공 점수·모델·p50/p80·평가 설정. JSONL/CSV/논문."],
+      "consumers": [
+        "R2 자동화 가설·시험 설계, R5 검증 투자. 시간 지평은 AI 실행시간·일반 업무 대체시간이 아닙니다. 연구 평균을 절감률 기본값으로 넣지 않습니다."
+      ],
+      "holdReason": "EXTRACTION_AND_RIGHTS_REVIEW_REQUIRED"
+    },
+    {
+      "sourceKey": "research:T01",
+      "researchGroupId": "T01",
+      "kind": "terms",
+      "intervalDays": 7,
+      "nextReleaseAt": null,
+      "extraction": "change_notice",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": ["비용·통화·기간·단위·정정·배분·계약/청구 필드의 의미. 공개 규격."],
+      "consumers": [
+        "R1~R5 비용 자료의 연결 계약. 공개된 것은 규격이며 기업 청구 데이터베이스가 아닙니다."
+      ],
+      "holdReason": "EXTRACTION_AND_RIGHTS_REVIEW_REQUIRED"
+    },
+    {
+      "sourceKey": "research:T02",
+      "researchGroupId": "T02",
+      "kind": "terms",
+      "intervalDays": 7,
+      "nextReleaseAt": null,
+      "extraction": "change_notice",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": [
+        "provider·operation·모델·입출력/캐시 토큰·시간·agent·오류·사건 식별. Markdown/schema."
+      ],
+      "consumers": [
+        "R1·R2·R3·P 내부 관측 자료의 필드 설계. 공개 규약이 내부 traces를 제공하지 않으며 메시지 본문은 선택·권한·민감정보를 고려합니다."
+      ],
+      "holdReason": "EXTRACTION_AND_RIGHTS_REVIEW_REQUIRED"
+    },
+    {
+      "sourceKey": "research:C01",
+      "researchGroupId": "C01",
+      "kind": "terms",
+      "intervalDays": 7,
+      "nextReleaseAt": null,
+      "extraction": "change_notice",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": ["계약종·전압·계절·시간대·원/kW·원/kWh·효력일·부가 항목의 후보."],
+      "consumers": [
+        "R1·R4 국내 전력비의 우선 확인 후보. 실제 요율 확보 전 계산값을 만들지 않습니다. 계약전력·최대 수요·계량은 내부 자료입니다."
+      ],
+      "holdReason": "EXTRACTION_AND_RIGHTS_REVIEW_REQUIRED"
+    },
+    {
+      "sourceKey": "research:C02",
+      "researchGroupId": "C02",
+      "kind": "terms",
+      "intervalDays": 7,
+      "nextReleaseAt": null,
+      "extraction": "change_notice",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": ["기준시각·발전원별 출력·수급·SMP 후보. REST JSON/XML·통계표."],
+      "consumers": [
+        "R4·R5 전력 환경. SMP·계통 발전 구성·기업 전기요금을 구분합니다. 시설 장애 확률로 변환하지 않습니다."
+      ],
+      "holdReason": "EXTRACTION_AND_RIGHTS_REVIEW_REQUIRED"
+    },
+    {
+      "sourceKey": "research:C03",
+      "researchGroupId": "C03",
+      "kind": "terms",
+      "intervalDays": 7,
+      "nextReleaseAt": null,
+      "extraction": "change_notice",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": ["발전 기술의 CAPEX·OPEX·용량계수·LCOE·재무 가정·기준연도. Excel/CSV/OEDI."],
+      "consumers": [
+        "R4·R5 에너지 공급 투자 보조. 발전 설비 단가를 GPU 서버·데이터센터 건축비로 바꾸지 않습니다."
+      ],
+      "holdReason": "EXTRACTION_AND_RIGHTS_REVIEW_REQUIRED"
+    },
+    {
+      "sourceKey": "research:C04",
+      "researchGroupId": "C04",
+      "kind": "terms",
+      "intervalDays": 7,
+      "nextReleaseAt": null,
+      "extraction": "change_notice",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": ["scenario·accuracy·robustness·fairness·toxicity·efficiency·평가 설정. 결과/코드."],
+      "consumers": [
+        "R1·R2·P 평가 방법 참고. 지속 최신 순위나 내부 한국어 업무 통과율을 제공한다고 가정하지 않습니다."
+      ],
+      "holdReason": "EXTRACTION_AND_RIGHTS_REVIEW_REQUIRED"
+    },
+    {
+      "sourceKey": "research:C05",
+      "researchGroupId": "C05",
+      "kind": "terms",
+      "intervalDays": 7,
+      "nextReleaseAt": null,
+      "extraction": "change_notice",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": ["업무·도입 방식·처리량·시간·경험·품질·연구 설계의 후보."],
+      "consumers": [
+        "R2·R5 측정 방법·가설을 위한 후속 검토. 논문 공개와 원시 dataset 공개를 구분하며 평균 효과를 직접 적용하지 않습니다."
+      ],
+      "holdReason": "EXTRACTION_AND_RIGHTS_REVIEW_REQUIRED"
+    },
+    {
+      "sourceKey": "research:C06",
+      "researchGroupId": "C06",
+      "kind": "terms",
+      "intervalDays": 7,
+      "nextReleaseAt": null,
+      "extraction": "change_notice",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": ["위험 범주·평가 맥락·측정·시험 요구의 방법 자료."],
+      "consumers": [
+        "R2·R5·P 품질·위험 조건 설계. 사고 발생률·기대 손실 DB나 조직의 보안 승인으로 사용하지 않습니다."
+      ],
+      "holdReason": "EXTRACTION_AND_RIGHTS_REVIEW_REQUIRED"
+    },
+    {
+      "sourceKey": "research:F01",
+      "researchGroupId": "F01",
+      "kind": "economic",
+      "intervalDays": 7,
+      "nextReleaseAt": null,
+      "extraction": "change_notice",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": [
+        "기업·연도·보고서·연결/별도·계정·당기/누적 금액·통화·접수번호. JSON/XML·원문·일괄 자료."
+      ],
+      "consumers": [
+        "R4·R5·P 기업·자본·현금 맥락. 회사 전체 매출·CAPEX를 AI 프로젝트 비용·효과로 배분하지 않습니다."
+      ],
+      "holdReason": "EXTRACTION_AND_RIGHTS_REVIEW_REQUIRED"
+    },
+    {
+      "sourceKey": "research:F02",
+      "researchGroupId": "F02",
+      "kind": "economic",
+      "intervalDays": 7,
+      "nextReleaseAt": null,
+      "extraction": "change_notice",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": [
+        "CIK·accession·form·filed·concept·unit·start/end·value·fiscal period. JSON·HTML·bulk ZIP."
+      ],
+      "consumers": [
+        "R4·R5·P 미국 공시 기업 비교. 확장 taxonomy·주석 누락과 회계 범위를 확인하고 AI 언급을 인과적 효과로 해석하지 않습니다."
+      ],
+      "holdReason": "EXTRACTION_AND_RIGHTS_REVIEW_REQUIRED"
+    },
+    {
+      "sourceKey": "research:F03",
+      "researchGroupId": "F03",
+      "kind": "economic",
+      "intervalDays": 7,
+      "nextReleaseAt": null,
+      "extraction": "change_notice",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": ["기준/시장금리·환율·물가·기업경영통계 후보, 기간·단위·작성기관."],
+      "consumers": [
+        "R1 환산, R4 금융 시나리오, R5 산업 맥락. 기준금리는 기업 차입금리·WACC가 아닙니다."
+      ],
+      "holdReason": "EXTRACTION_AND_RIGHTS_REVIEW_REQUIRED"
+    },
+    {
+      "sourceKey": "research:F04",
+      "researchGroupId": "F04",
+      "kind": "economic",
+      "intervalDays": 7,
+      "nextReleaseAt": null,
+      "extraction": "change_notice",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": ["EXR 통화·분모통화·날짜·관측값·상태·단위·배율, 금리 계열. SDMX JSON/XML/CSV."],
+      "consumers": ["R1·R4 환산·금융 환경. USD/EUR와 KRW/USD, 참고환율과 결제환율을 구분합니다."],
+      "holdReason": "EXTRACTION_AND_RIGHTS_REVIEW_REQUIRED"
+    },
+    {
+      "sourceKey": "research:F05",
+      "researchGroupId": "F05",
+      "kind": "economic",
+      "intervalDays": 7,
+      "nextReleaseAt": null,
+      "extraction": "change_notice",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": ["series·날짜·value·개정 범위, 금리·물가 등."],
+      "consumers": [
+        "R4·R5 참고 후보. **자동 수집·스냅숏 편입은 보류**하고 ECB·BOK·원발행자 경로를 먼저 확인합니다."
+      ],
+      "holdReason": "FRED_STORAGE_TERMS_HELD"
+    },
+    {
+      "sourceKey": "research:F06",
+      "researchGroupId": "F06",
+      "kind": "economic",
+      "intervalDays": 7,
+      "nextReleaseAt": null,
+      "extraction": "change_notice",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": ["국가·지표·연도·값·source·단위·주석·개정. JSON/XML/파일."],
+      "consumers": [
+        "R4·R5·P 국가·시장·물가 가정. GDP는 기업 매출·AI 수요·지불 의향의 대체값이 아닙니다."
+      ],
+      "holdReason": "EXTRACTION_AND_RIGHTS_REVIEW_REQUIRED"
+    },
+    {
+      "sourceKey": "research:F07",
+      "researchGroupId": "F07",
+      "kind": "economic",
+      "intervalDays": 7,
+      "nextReleaseAt": null,
+      "extraction": "change_notice",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": ["계약번호·기관·품명·일자·계약 방식·금액·변경/삭제·공고 연결. JSON/XML."],
+      "consumers": [
+        "R1·R4·R5 유사 사업 범위·규모. 계약 총액을 GPU-hour·내부 원가로 나누지 않고 공고·낙찰·계약 연결 누락도 보존합니다."
+      ],
+      "holdReason": "EXTRACTION_AND_RIGHTS_REVIEW_REQUIRED"
+    },
+    {
+      "sourceKey": "research:F08",
+      "researchGroupId": "F08",
+      "kind": "economic",
+      "intervalDays": 7,
+      "nextReleaseAt": null,
+      "extraction": "change_notice",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": ["품목 계약·규격·인증·단가 관련 정보의 후보. JSON/XML."],
+      "consumers": [
+        "R1·R4 서버·저장 구매 가정 후보. 수량·단위·납품·설치·보증을 확인한 후 적용하고 민간 기업 견적으로 단정하지 않습니다."
+      ],
+      "holdReason": "EXTRACTION_AND_RIGHTS_REVIEW_REQUIRED"
+    },
+    {
+      "sourceKey": "research:F09",
+      "researchGroupId": "F09",
+      "kind": "economic",
+      "intervalDays": 7,
+      "nextReleaseAt": null,
+      "extraction": "change_notice",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": ["award·기관·수령자·action date·기간·분류·obligation·outlay. JSON/CSV/bulk."],
+      "consumers": [
+        "R4·R5·P 조달 규모·범위. obligation은 지출 의무이고 outlay는 실제 지급입니다. ceiling·누적 의무·단가·공급 원가를 혼동하지 않습니다."
+      ],
+      "holdReason": "EXTRACTION_AND_RIGHTS_REVIEW_REQUIRED"
+    },
+    {
+      "sourceKey": "research:F10",
+      "researchGroupId": "F10",
+      "kind": "economic",
+      "intervalDays": 7,
+      "nextReleaseAt": null,
+      "extraction": "change_notice",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": ["labor category·current price·경험·학력·장소·계약·연도별 USD/hour 상한."],
+      "consumers": [
+        "R1·R2·R4 외부 인력 서비스 참고. 상한 단가는 직원 임금·실제 낙찰가·한국 시장 단가가 아닙니다."
+      ],
+      "holdReason": "EXTRACTION_AND_RIGHTS_REVIEW_REQUIRED"
+    },
+    {
+      "sourceKey": "research:F11",
+      "researchGroupId": "F11",
+      "kind": "economic",
+      "intervalDays": 7,
+      "nextReleaseAt": null,
+      "extraction": "change_notice",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": ["isoc_eb_ai 국가·기업 규모·경제활동·기술/목적별 활용 비율. JSON-stat/SDMX."],
+      "consumers": ["R3·R5·P 도입·시장 가설. 활용률은 생산성·절감률·수익성을 설명하지 않습니다."],
+      "holdReason": "EXTRACTION_AND_RIGHTS_REVIEW_REQUIRED"
+    },
+    {
+      "sourceKey": "research:F12",
+      "researchGroupId": "F12",
+      "kind": "economic",
+      "intervalDays": 7,
+      "nextReleaseAt": null,
+      "extraction": "change_notice",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": ["한국 기업 클라우드·AI 활용·정보화 투자·인력·응답 효과, PDF/ZIP·설문지."],
+      "consumers": [
+        "R2·R3·R5 국내 업종·규모 맥락. 설문 응답을 인과적 AI 효과나 모든 소기업의 기준으로 사용하지 않습니다."
+      ],
+      "holdReason": "EXTRACTION_AND_RIGHTS_REVIEW_REQUIRED"
+    },
+    {
+      "sourceKey": "research:F13",
+      "researchGroupId": "F13",
+      "kind": "economic",
+      "intervalDays": 7,
+      "nextReleaseAt": null,
+      "extraction": "change_notice",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": ["상품·구매 경로·한도·초과·SLA·예외·적용 문서. HTML/PDF."],
+      "consumers": [
+        "R1·R4·P 포함 범위·확인 목록. 표준 약관과 기업 EA/MCA·파트너·협상 계약을 구분합니다."
+      ],
+      "holdReason": "EXTRACTION_AND_RIGHTS_REVIEW_REQUIRED"
+    },
+    {
+      "sourceKey": "research:F14",
+      "researchGroupId": "F14",
+      "kind": "economic",
+      "intervalDays": 7,
+      "nextReleaseAt": null,
+      "extraction": "change_notice",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": ["모델·옵션·지원·시작가·VAT·통화·재고. 영국 공개 HTML."],
+      "consumers": [
+        "R1·R4 보유 CAPEX의 초기 구성 질문. 시작가에 필요한 GPU·수량·지원·설치가 모두 포함됐다고 가정하지 않습니다."
+      ],
+      "holdReason": "EXTRACTION_AND_RIGHTS_REVIEW_REQUIRED"
+    },
+    {
+      "sourceKey": "artificial-analysis-free",
+      "researchGroupId": "O07",
+      "kind": "model_performance",
+      "intervalDays": 1,
+      "nextReleaseAt": null,
+      "extraction": "connector",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": ["model_performance", "sourceUrl", "rawHash", "parserVersion"],
+      "consumers": ["analysis", "comparison", "enterprise"],
+      "holdReason": "ORGANIZATION_INTERNAL_ONLY"
+    },
+    {
+      "sourceKey": "epoch-model-performance",
+      "researchGroupId": "O06",
+      "kind": "model_performance",
+      "intervalDays": 1,
+      "nextReleaseAt": null,
+      "extraction": "connector",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": ["model_performance", "sourceUrl", "rawHash", "parserVersion"],
+      "consumers": ["analysis", "comparison", "enterprise"],
+      "holdReason": "RIGHTS_UNCONFIRMED"
+    },
+    {
+      "sourceKey": "models-dev-api",
+      "researchGroupId": "O05",
+      "kind": "catalog",
+      "intervalDays": 1,
+      "nextReleaseAt": null,
+      "extraction": "connector",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": ["model", "sourceUrl", "rawHash", "parserVersion"],
+      "consumers": ["analysis", "comparison", "enterprise"],
+      "holdReason": "RIGHTS_UNCONFIRMED"
+    },
+    {
+      "sourceKey": "openrouter-models",
+      "researchGroupId": "O04",
+      "kind": "catalog",
+      "intervalDays": 1,
+      "nextReleaseAt": null,
+      "extraction": "connector",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": ["price", "sourceUrl", "rawHash", "parserVersion"],
+      "consumers": ["analysis", "comparison", "enterprise"],
+      "holdReason": "RIGHTS_UNCONFIRMED"
+    },
+    {
+      "sourceKey": "azure-retail-prices",
+      "researchGroupId": "O13",
+      "kind": "catalog",
+      "intervalDays": 1,
+      "nextReleaseAt": null,
+      "extraction": "connector",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": ["price", "sourceUrl", "rawHash", "parserVersion"],
+      "consumers": ["analysis", "comparison", "enterprise"],
+      "holdReason": "RIGHTS_UNCONFIRMED"
+    },
+    {
+      "sourceKey": "aws-price-list",
+      "researchGroupId": "O12",
+      "kind": "catalog",
+      "intervalDays": 1,
+      "nextReleaseAt": null,
+      "extraction": "connector",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": ["price", "sourceUrl", "rawHash", "parserVersion"],
+      "consumers": ["analysis", "comparison", "enterprise"],
+      "holdReason": "RIGHTS_UNCONFIRMED"
+    },
+    {
+      "sourceKey": "anthropic-pricing-page",
+      "researchGroupId": "O02",
+      "kind": "catalog",
+      "intervalDays": 1,
+      "nextReleaseAt": null,
+      "extraction": "connector",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": ["price", "sourceUrl", "rawHash", "parserVersion"],
+      "consumers": ["analysis", "comparison", "enterprise"],
+      "holdReason": "RIGHTS_UNCONFIRMED"
+    },
+    {
+      "sourceKey": "openai-pricing-page",
+      "researchGroupId": "O01",
+      "kind": "catalog",
+      "intervalDays": 1,
+      "nextReleaseAt": null,
+      "extraction": "connector",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": ["price", "sourceUrl", "rawHash", "parserVersion"],
+      "consumers": ["analysis", "comparison", "enterprise"],
+      "holdReason": "RIGHTS_UNCONFIRMED"
+    },
+    {
+      "sourceKey": "deepinfra-models",
+      "researchGroupId": null,
+      "kind": "catalog",
+      "intervalDays": 1,
+      "nextReleaseAt": null,
+      "extraction": "connector",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": ["price", "sourceUrl", "rawHash", "parserVersion"],
+      "consumers": ["analysis", "comparison", "enterprise"],
+      "holdReason": "RIGHTS_UNCONFIRMED"
+    },
+    {
+      "sourceKey": "novita-models",
+      "researchGroupId": null,
+      "kind": "catalog",
+      "intervalDays": 1,
+      "nextReleaseAt": null,
+      "extraction": "connector",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": ["price", "sourceUrl", "rawHash", "parserVersion"],
+      "consumers": ["analysis", "comparison", "enterprise"],
+      "holdReason": "RIGHTS_UNCONFIRMED"
+    },
+    {
+      "sourceKey": "cerebras-models",
+      "researchGroupId": null,
+      "kind": "catalog",
+      "intervalDays": 1,
+      "nextReleaseAt": null,
+      "extraction": "connector",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": ["price", "sourceUrl", "rawHash", "parserVersion"],
+      "consumers": ["analysis", "comparison", "enterprise"],
+      "holdReason": "RIGHTS_UNCONFIRMED"
+    },
+    {
+      "sourceKey": "sambanova-models",
+      "researchGroupId": null,
+      "kind": "catalog",
+      "intervalDays": 1,
+      "nextReleaseAt": null,
+      "extraction": "connector",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": ["price", "sourceUrl", "rawHash", "parserVersion"],
+      "consumers": ["analysis", "comparison", "enterprise"],
+      "holdReason": "RIGHTS_UNCONFIRMED"
+    },
+    {
+      "sourceKey": "gemini-pricing-page",
+      "researchGroupId": "O03",
+      "kind": "catalog",
+      "intervalDays": 1,
+      "nextReleaseAt": null,
+      "extraction": "connector",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": ["price", "sourceUrl", "rawHash", "parserVersion"],
+      "consumers": ["analysis", "comparison", "enterprise"],
+      "holdReason": "RIGHTS_UNCONFIRMED"
+    },
+    {
+      "sourceKey": "xai-models-page",
+      "researchGroupId": null,
+      "kind": "catalog",
+      "intervalDays": 1,
+      "nextReleaseAt": null,
+      "extraction": "connector",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": ["price", "sourceUrl", "rawHash", "parserVersion"],
+      "consumers": ["analysis", "comparison", "enterprise"],
+      "holdReason": "RIGHTS_UNCONFIRMED"
+    },
+    {
+      "sourceKey": "cloudflare-workers-ai-pricing",
+      "researchGroupId": null,
+      "kind": "catalog",
+      "intervalDays": 1,
+      "nextReleaseAt": null,
+      "extraction": "connector",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": ["price", "sourceUrl", "rawHash", "parserVersion"],
+      "consumers": ["analysis", "comparison", "enterprise"],
+      "holdReason": "RIGHTS_UNCONFIRMED"
+    },
+    {
+      "sourceKey": "aws-bedrock-price-list",
+      "researchGroupId": "O12",
+      "kind": "catalog",
+      "intervalDays": 1,
+      "nextReleaseAt": null,
+      "extraction": "connector",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": ["price", "sourceUrl", "rawHash", "parserVersion"],
+      "consumers": ["analysis", "comparison", "enterprise"],
+      "holdReason": "RIGHTS_UNCONFIRMED"
+    },
+    {
+      "sourceKey": "azure-foundry-prices",
+      "researchGroupId": "O13",
+      "kind": "catalog",
+      "intervalDays": 1,
+      "nextReleaseAt": null,
+      "extraction": "connector",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": ["price", "sourceUrl", "rawHash", "parserVersion"],
+      "consumers": ["analysis", "comparison", "enterprise"],
+      "holdReason": "RIGHTS_UNCONFIRMED"
+    },
+    {
+      "sourceKey": "oci-price-list",
+      "researchGroupId": null,
+      "kind": "catalog",
+      "intervalDays": 1,
+      "nextReleaseAt": null,
+      "extraction": "connector",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": ["price", "sourceUrl", "rawHash", "parserVersion"],
+      "consumers": ["analysis", "comparison", "enterprise"],
+      "holdReason": "RIGHTS_UNCONFIRMED"
+    },
+    {
+      "sourceKey": "oci-gpu-price-list",
+      "researchGroupId": null,
+      "kind": "catalog",
+      "intervalDays": 1,
+      "nextReleaseAt": null,
+      "extraction": "connector",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": ["price", "sourceUrl", "rawHash", "parserVersion"],
+      "consumers": ["analysis", "comparison", "enterprise"],
+      "holdReason": "RIGHTS_UNCONFIRMED"
+    },
+    {
+      "sourceKey": "aws-ec2-on-demand-prices",
+      "researchGroupId": "O12",
+      "kind": "catalog",
+      "intervalDays": 1,
+      "nextReleaseAt": null,
+      "extraction": "connector",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": ["price", "sourceUrl", "rawHash", "parserVersion"],
+      "consumers": ["analysis", "comparison", "enterprise"],
+      "holdReason": "RIGHTS_UNCONFIRMED"
+    },
+    {
+      "sourceKey": "verda-instance-types",
+      "researchGroupId": null,
+      "kind": "catalog",
+      "intervalDays": 1,
+      "nextReleaseAt": null,
+      "extraction": "connector",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": ["price", "sourceUrl", "rawHash", "parserVersion"],
+      "consumers": ["analysis", "comparison", "enterprise"],
+      "holdReason": "RIGHTS_UNCONFIRMED"
+    },
+    {
+      "sourceKey": "vultr-plans-metal",
+      "researchGroupId": null,
+      "kind": "catalog",
+      "intervalDays": 1,
+      "nextReleaseAt": null,
+      "extraction": "connector",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": ["price", "sourceUrl", "rawHash", "parserVersion"],
+      "consumers": ["analysis", "comparison", "enterprise"],
+      "holdReason": "RIGHTS_UNCONFIRMED"
+    },
+    {
+      "sourceKey": "coreweave-pricing-page",
+      "researchGroupId": null,
+      "kind": "catalog",
+      "intervalDays": 1,
+      "nextReleaseAt": null,
+      "extraction": "connector",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": ["price", "sourceUrl", "rawHash", "parserVersion"],
+      "consumers": ["analysis", "comparison", "enterprise"],
+      "holdReason": "RIGHTS_UNCONFIRMED"
+    },
+    {
+      "sourceKey": "nebius-pricing-page",
+      "researchGroupId": null,
+      "kind": "catalog",
+      "intervalDays": 1,
+      "nextReleaseAt": null,
+      "extraction": "connector",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": ["price", "sourceUrl", "rawHash", "parserVersion"],
+      "consumers": ["analysis", "comparison", "enterprise"],
+      "holdReason": "RIGHTS_UNCONFIRMED"
+    },
+    {
+      "sourceKey": "crusoe-pricing-page",
+      "researchGroupId": null,
+      "kind": "catalog",
+      "intervalDays": 1,
+      "nextReleaseAt": null,
+      "extraction": "connector",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": ["price", "sourceUrl", "rawHash", "parserVersion"],
+      "consumers": ["analysis", "comparison", "enterprise"],
+      "holdReason": "RIGHTS_UNCONFIRMED"
+    },
+    {
+      "sourceKey": "digitalocean-gpu-pricing-page",
+      "researchGroupId": null,
+      "kind": "catalog",
+      "intervalDays": 1,
+      "nextReleaseAt": null,
+      "extraction": "connector",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": ["price", "sourceUrl", "rawHash", "parserVersion"],
+      "consumers": ["analysis", "comparison", "enterprise"],
+      "holdReason": "RIGHTS_UNCONFIRMED"
+    },
+    {
+      "sourceKey": "hyperstack-pricing-page",
+      "researchGroupId": null,
+      "kind": "catalog",
+      "intervalDays": 1,
+      "nextReleaseAt": null,
+      "extraction": "connector",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": ["price", "sourceUrl", "rawHash", "parserVersion"],
+      "consumers": ["analysis", "comparison", "enterprise"],
+      "holdReason": "RIGHTS_UNCONFIRMED"
+    },
+    {
+      "sourceKey": "hot-aisle-pricing-page",
+      "researchGroupId": null,
+      "kind": "catalog",
+      "intervalDays": 1,
+      "nextReleaseAt": null,
+      "extraction": "connector",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": ["price", "sourceUrl", "rawHash", "parserVersion"],
+      "consumers": ["analysis", "comparison", "enterprise"],
+      "holdReason": "RIGHTS_UNCONFIRMED"
+    },
+    {
+      "sourceKey": "runpod-pricing-page",
+      "researchGroupId": "O15",
+      "kind": "catalog",
+      "intervalDays": 1,
+      "nextReleaseAt": null,
+      "extraction": "connector",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": ["price", "sourceUrl", "rawHash", "parserVersion"],
+      "consumers": ["analysis", "comparison", "enterprise"],
+      "holdReason": "RIGHTS_UNCONFIRMED"
+    },
+    {
+      "sourceKey": "google-cloud-gpu-pricing-page",
+      "researchGroupId": "O14",
+      "kind": "catalog",
+      "intervalDays": 1,
+      "nextReleaseAt": null,
+      "extraction": "connector",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": ["price", "sourceUrl", "rawHash", "parserVersion"],
+      "consumers": ["analysis", "comparison", "enterprise"],
+      "holdReason": "RIGHTS_UNCONFIRMED"
+    },
+    {
+      "sourceKey": "inferencex-benchmarks",
+      "researchGroupId": "O08",
+      "kind": "catalog",
+      "intervalDays": 1,
+      "nextReleaseAt": null,
+      "extraction": "connector",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": ["throughput", "sourceUrl", "rawHash", "parserVersion"],
+      "consumers": ["analysis", "comparison", "enterprise"],
+      "holdReason": "RIGHTS_UNCONFIRMED"
+    },
+    {
+      "sourceKey": "frankfurter-ecb-rates",
+      "researchGroupId": "F04",
+      "kind": "fx",
+      "intervalDays": 1,
+      "nextReleaseAt": null,
+      "extraction": "connector",
+      "autoPublish": false,
+      "rights": {
+        "store": false,
+        "publish": false,
+        "redistribute": false,
+        "offline": false,
+        "requiresCurrentCheck": true,
+        "evidence": null,
+        "checkedAt": null,
+        "validUntil": null
+      },
+      "fields": ["fx", "sourceUrl", "rawHash", "parserVersion"],
+      "consumers": ["calculator", "enterprise"],
+      "holdReason": "RIGHTS_UNCONFIRMED"
+    }
+  ]
+}

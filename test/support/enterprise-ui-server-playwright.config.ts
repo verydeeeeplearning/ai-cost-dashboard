@@ -1,16 +1,24 @@
+import { enterpriseUiOrigin, enterpriseUiArtifactPath } from './enterprise-ui-runtime-paths'
 import { resolve } from 'node:path'
 import { defineConfig } from '@playwright/test'
 export default defineConfig({
   testDir: '../e2e/enterprise-ui-server',
-  outputDir: resolve('output/enterprise-ui-server/browser'),
+  outputDir: resolve(enterpriseUiArtifactPath('output/enterprise-ui-server/browser')),
   workers: 1,
   timeout: 180000,
   reporter: [
     ['list'],
-    ['json', { outputFile: resolve('output/enterprise-ui-server/browser-results.json') }],
+    [
+      'json',
+      {
+        outputFile: resolve(
+          enterpriseUiArtifactPath('output/enterprise-ui-server/browser-results.json'),
+        ),
+      },
+    ],
   ],
   use: {
-    baseURL: `http://127.0.0.1:${process.env.ENTERPRISE_UI_SERVER_PORT ?? '3188'}`,
+    baseURL: enterpriseUiOrigin(3188),
     locale: 'ko-KR',
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',

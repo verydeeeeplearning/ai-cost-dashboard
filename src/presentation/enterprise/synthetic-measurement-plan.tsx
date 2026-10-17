@@ -74,8 +74,8 @@ export function SyntheticMeasurementPlan({
     thresholdsValid = false
   }
   return (
-    <ScreenPanel title="내부 자료 없는 합성 측정 계획">
-      <ScreenNotice title="브라우저 시연 계획">
+    <ScreenPanel title="측정 계획">
+      <ScreenNotice title="브라우저 측정 계획">
         내부 실적이 없어도 담당·첫 확인일·확인 임계값을 기록합니다. 서버 관측·승인·실현 ROI가
         아닙니다.
       </ScreenNotice>
@@ -112,6 +112,13 @@ export function SyntheticMeasurementPlan({
       </label>
       <ScreenAction
         unavailable={!firstCheck || !ownerRole.trim() || !thresholdsValid}
+        unavailableReason={
+          !firstCheck
+            ? '첫 확인 시점를 먼저 확인하세요.'
+            : !ownerRole.trim()
+              ? '확인 담당 역할를 먼저 확인하세요.'
+              : '유효한 측정 기준를 먼저 확인하세요.'
+        }
         onClick={() => {
           try {
             const plan: BrowserPlan = {
@@ -129,7 +136,7 @@ export function SyntheticMeasurementPlan({
           }
         }}
       >
-        합성 측정 계획 저장
+        측정 계획 저장
       </ScreenAction>
       {!thresholdsValid && (
         <p role="alert">품질 임계값은 0~1, 최대 비용은 0 이상의 10진수여야 합니다.</p>
@@ -137,7 +144,7 @@ export function SyntheticMeasurementPlan({
       {error && <p role="alert">{error}</p>}
       {saved && (
         <p>
-          저장된 브라우저 합성 측정 계획: {saved.firstCheck} · {saved.ownerRole} · 품질{' '}
+          저장된 브라우저 측정 계획: {saved.firstCheck} · {saved.ownerRole} · 품질{' '}
           {saved.minimumQuality || '미확인'} · 단가 {saved.maximumUnitCost || '미확인'} · 서버 실적
           없음
         </p>

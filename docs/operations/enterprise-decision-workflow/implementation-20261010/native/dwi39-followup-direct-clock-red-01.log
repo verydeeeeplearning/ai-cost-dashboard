@@ -1,0 +1,477 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/application/enterprise/decision-followup-comparison.test.ts (6 tests | 1 failed) 74ms
+   ❯ 고정 후속 비교 저장과 실제 관측 sample (6)
+     × requestNow를 생략한 직접 GET reader도 초기 시각을 계속 재사용하지 않습니다 37ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/application/enterprise/decision-followup-comparison.test.ts > 고정 후속 비교 저장과 실제 관측 sample > requestNow를 생략한 직접 GET reader도 초기 시각을 계속 재사용하지 않습니다
+AssertionError: promise resolved "{ document: { …(21) }, …(1) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "currentRestrictions": [],
++   "document": {
++     "caseId": "33333333-3333-4333-8333-000000000040",
++     "caseRevisionId": "33333333-3333-4333-8333-000000000031",
++     "commandHash": "4fd6c3a2f0c67ac54dc6e27640e214e6fe5a4707d44028bb9c74a954c5f08bca",
++     "createdAt": "2026-11-02T00:00:00.000Z",
++     "createdBy": "00000000-0000-4000-8000-000000000101",
++     "dataMode": "demo",
++     "decisionRecordId": "33333333-3333-4333-8333-000000000023",
++     "evaluationFingerprint": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
++     "evaluationRunId": "33333333-3333-4333-8333-000000000030",
++     "id": "33333333-3333-4333-8333-000000000200",
++     "inputManifestHash": "62c2eaabc16a0134cdd20bd23026309be6ae4256982f2cc4e3da33facdb3b6c8",
++     "organizationId": "00000000-0000-4000-8000-000000000201",
++     "parentComparisonId": null,
++     "payloadHash": "09f60f65a763139784570eadd0f6dc529faa3d54e0570545dc3505189bf0e869",
++     "policyVersion": "decision-followup-comparison/1",
++     "result": {
++       "basis": {
++         "cohortBasis": "cohort_complete",
++         "cohortId": "cohort-1",
++         "currency": "KRW",
++         "dataMode": "demo",
++         "definitionRevisionIds": [
++           "00000000-0000-4000-8000-000000001002",
++         ],
++         "organizationId": "00000000-0000-4000-8000-000000000201",
++         "period": {
++           "end": "2026-11-01T00:00:00.000Z",
++           "start": "2026-10-16T00:00:00.000Z",
++           "timeZone": "Asia/Seoul",
++         },
++         "populationId": "cohort-1",
++         "recognitionBasis": "period_cost",
++         "scopeKey": "fixture-cohort-tca",
++         "serviceId": "00000000-0000-4000-8000-000000001001",
++       },
++       "claimEligibility": {
++         "causalEffect": false,
++         "financeConfirmed": false,
++         "realizedSavings": false,
++       },
++       "cost": {
++         "actual": "810",
++         "currency": "KRW",
++         "delta": "-90",
++         "planned": "900",
++         "scopeKey": "fixture-cohort-tca",
++         "status": "calculated",
++         "wholeTca": false,
++       },
++       "execution": {
++         "appliedRatio": "0.6",
++         "coverage": {
++           "actualAppliedAt": "2026-10-16T00:00:00.000Z",
++           "appliedCount": "60",
++           "cohortId": "cohort-1",
++           "populationId": "cohort-1",
++           "sourceHash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
++           "sourceRevisionId": "33333333-3333-4333-8333-000000000025",
++           "targetCount": "100",
++         },
++         "observation": {
++           "correctsObservationRevisionId": null,
++           "createdAt": "2026-11-01T00:00:00.000Z",
++           "createdBy": "00000000-0000-4000-8000-000000000101",
++           "dataMode": "demo",
++           "decisionRecordId": "33333333-3333-4333-8333-000000000023",
++           "description": "합성 원천의 부분 적용입니다. 설명문에서 비율을 읽지 않습니다.",
++           "entityId": "33333333-3333-4333-8333-000000000021",
++           "executionPlanId": "33333333-3333-4333-8333-000000000022",
++           "id": "33333333-3333-4333-8333-000000000020",
++           "occurredAt": "2026-10-16T00:00:00.000Z",
++           "organizationId": "00000000-0000-4000-8000-000000000201",
++           "outcome": "partial",
++           "parentRevisionId": null,
++           "payloadHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
++           "recordKind": "execution_observation",
++           "revisionNo": 1,
++           "schemaVersion": 1,
++           "serviceId": "00000000-0000-4000-8000-000000001001",
++           "syntheticDependency": true,
++         },
++         "planRevisionId": "33333333-3333-4333-8333-000000000024",
++         "plannedStart": "2026-10-01T00:00:00.000Z",
++         "rollbackAt": null,
++       },
++       "labor": {
++         "actual": "90",
++         "baseline": "120",
++         "basis": "estimated",
++         "cashSaving": null,
++         "estimatedValue": null,
++         "saved": "30",
++         "status": "calculated",
++         "unit": "person_minute",
++       },
++       "originalPlan": {
++         "alternativeRevisionId": "33333333-3333-4333-8333-000000000032",
++         "caseRevisionId": "33333333-3333-4333-8333-000000000031",
++         "cost": {
++           "amount": "1000",
++           "cohortBasis": "cohort_complete",
++           "cohortId": "cohort-1",
++           "complete": true,
++           "currency": "KRW",
++           "dataMode": "demo",
++           "definitionRevisionIds": [
++             "00000000-0000-4000-8000-000000001002",
++           ],
++           "organizationId": "00000000-0000-4000-8000-000000000201",
++           "period": {
++             "end": "2026-11-01T00:00:00.000Z",
++             "start": "2026-10-01T00:00:00.000Z",
++             "timeZone": "Asia/Seoul",
++           },
++           "populationId": "cohort-1",
++           "recognitionBasis": "period_cost",
++           "scopeKey": "fixture-cohort-tca",
++           "serviceId": "00000000-0000-4000-8000-000000001001",
++         },
++         "evaluationRunId": "33333333-3333-4333-8333-000000000030",
++         "fingerprint": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
++         "period": {
++           "end": "2026-11-01T00:00:00.000Z",
++           "start": "2026-10-01T00:00:00.000Z",
++           "timeZone": "Asia/Seoul",
++         },
++       },
++       "outcome": {
++         "actual": "1",
++         "confidence": "assumed",
++         "delta": "-1",
++         "measurementKind": "joint_quality_slo",
++         "planned": "2",
++         "status": "calculated",
++         "unit": "item",
++       },
++       "policyVersion": "decision-followup-comparison/1",
++       "quality": {
++         "actual": "0.5",
++         "denominator": "2",
++         "denominatorBasis": "expected_population",
++         "planned": "1",
++         "status": "calculated",
++         "unit": "ratio",
++       },
++       "redeployment": {
++         "reasonCode": "REDEPLOYMENT_PLAN_UNPINNED",
++         "status": "unknown",
++       },
++       "restrictionCodes": [
++         "EXECUTION_DELAYED",
++         "PARTIAL_APPLICATION",
++       ],
++       "syntheticDependency": true,
++     },
++     "samples": [
++       {
++         "cohort": {
++           "basis": "cohort_complete",
++           "closed": true,
++           "cohortId": "cohort-1",
++           "definitionRevisionIds": [
++             "00000000-0000-4000-8000-000000001002",
++           ],
++           "observedUntil": "2026-11-01T00:00:00.000Z",
++           "populationId": "cohort-1",
++         },
++         "dataMode": "demo",
++         "dataReferences": [
++           {
++             "dataKind": "measurement",
++             "kind": "organization",
++             "organizationId": "00000000-0000-4000-8000-000000000201",
++           },
++         ],
++         "economicSampleKey": "92146940e8fcc35d2f832f02b3bd4620ff3952d8b9fb9dab88912abfac334c3f",
++         "execution": {
++           "actualAppliedAt": "2026-10-16T00:00:00.000Z",
++           "appliedCount": "60",
++           "observationRevisionId": "33333333-3333-4333-8333-000000000020",
++           "planId": "33333333-3333-4333-8333-000000000022",
++           "planRevisionId": "33333333-3333-4333-8333-000000000024",
++           "targetCount": "100",
++         },
++         "generatedAt": "2026-11-02T00:00:00.000Z",
++         "metric": "cost_delta",
++         "observedAt": "2026-11-01T00:00:00.000Z",
++         "organizationId": "00000000-0000-4000-8000-000000000201",
++         "period": {
++           "end": "2026-11-01T00:00:00.000Z",
++           "start": "2026-10-16T00:00:00.000Z",
++           "timeZone": "Asia/Seoul",
++         },
++         "producerEventKey": "synthetic-source-event-one",
++         "reasonCodes": [],
++         "serviceId": "00000000-0000-4000-8000-000000001001",
++         "sourceComparisonId": "33333333-3333-4333-8333-000000000200",
++         "sourcePins": [
++           {
++             "id": "33333333-3333-4333-8333-000000000042",
++             "kind": "fixture",
++             "payloadHash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
++           },
++         ],
++         "status": "calculated",
++         "syntheticDependency": true,
++         "unit": "KRW",
++         "value": "-90",
++       },
++       {
++         "cohort": {
++           "basis": "cohort_complete",
++           "closed": true,
++           "cohortId": "cohort-1",
++           "definitionRevisionIds": [
++             "00000000-0000-4000-8000-000000001002",
++           ],
++           "observedUntil": "2026-11-01T00:00:00.000Z",
++           "populationId": "cohort-1",
++         },
++         "dataMode": "demo",
++         "dataReferences": [
++           {
++             "dataKind": "measurement",
++             "kind": "organization",
++             "organizationId": "00000000-0000-4000-8000-000000000201",
++           },
++         ],
++         "economicSampleKey": "fbd913d4a3f4092aa2077a44104006a7d4002bd7c672f5b62bb6f4634126ee36",
++         "execution": {
++           "actualAppliedAt": "2026-10-16T00:00:00.000Z",
++           "appliedCount": "60",
++           "observationRevisionId": "33333333-3333-4333-8333-000000000020",
++           "planId": "33333333-3333-4333-8333-000000000022",
++           "planRevisionId": "33333333-3333-4333-8333-000000000024",
++           "targetCount": "100",
++         },
++         "generatedAt": "2026-11-02T00:00:00.000Z",
++         "metric": "valid_outcomes",
++         "observedAt": "2026-11-01T00:00:00.000Z",
++         "organizationId": "00000000-0000-4000-8000-000000000201",
++         "period": {
++           "end": "2026-11-01T00:00:00.000Z",
++           "start": "2026-10-16T00:00:00.000Z",
++           "timeZone": "Asia/Seoul",
++         },
++         "producerEventKey": "synthetic-source-event-one",
++         "reasonCodes": [],
++         "serviceId": "00000000-0000-4000-8000-000000001001",
++         "sourceComparisonId": "33333333-3333-4333-8333-000000000200",
++         "sourcePins": [
++           {
++             "id": "33333333-3333-4333-8333-000000000011",
++             "kind": "fixture",
++             "payloadHash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
++           },
++         ],
++         "status": "calculated",
++         "syntheticDependency": true,
++         "unit": "item",
++         "value": "1",
++       },
++       {
++         "cohort": {
++           "basis": "cohort_complete",
++           "closed": true,
++           "cohortId": "cohort-1",
++           "definitionRevisionIds": [
++             "00000000-0000-4000-8000-000000001002",
++           ],
++           "observedUntil": "2026-11-01T00:00:00.000Z",
++           "populationId": "cohort-1",
++         },
++         "dataMode": "demo",
++         "dataReferences": [
++           {
++             "dataKind": "measurement",
++             "kind": "organization",
++             "organizationId": "00000000-0000-4000-8000-000000000201",
++           },
++         ],
++         "economicSampleKey": "362c44518e9d2bd4aac787fc6e2828ae39a1646863fe82b0cf154267a71d75d1",
++         "execution": {
++           "actualAppliedAt": "2026-10-16T00:00:00.000Z",
++           "appliedCount": "60",
++           "observationRevisionId": "33333333-3333-4333-8333-000000000020",
++           "planId": "33333333-3333-4333-8333-000000000022",
++           "planRevisionId": "33333333-3333-4333-8333-000000000024",
++           "targetCount": "100",
++         },
++         "generatedAt": "2026-11-02T00:00:00.000Z",
++         "metric": "quality_ratio",
++         "observedAt": "2026-11-01T00:00:00.000Z",
++         "organizationId": "00000000-0000-4000-8000-000000000201",
++         "period": {
++           "end": "2026-11-01T00:00:00.000Z",
++           "start": "2026-10-16T00:00:00.000Z",
++           "timeZone": "Asia/Seoul",
++         },
++         "producerEventKey": "synthetic-source-event-one",
++         "reasonCodes": [],
++         "serviceId": "00000000-0000-4000-8000-000000001001",
++         "sourceComparisonId": "33333333-3333-4333-8333-000000000200",
++         "sourcePins": [
++           {
++             "id": "33333333-3333-4333-8333-000000000011",
++             "kind": "fixture",
++             "payloadHash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
++           },
++         ],
++         "status": "calculated",
++         "syntheticDependency": true,
++         "unit": "ratio",
++         "value": "0.5",
++       },
++       {
++         "cohort": {
++           "basis": "cohort_complete",
++           "closed": true,
++           "cohortId": "cohort-1",
++           "definitionRevisionIds": [
++             "00000000-0000-4000-8000-000000001002",
++           ],
++           "observedUntil": "2026-11-01T00:00:00.000Z",
++           "populationId": "cohort-1",
++         },
++         "dataMode": "demo",
++         "dataReferences": [
++           {
++             "dataKind": "measurement",
++             "kind": "organization",
++             "organizationId": "00000000-0000-4000-8000-000000000201",
++           },
++         ],
++         "economicSampleKey": "fd75cd1eac4712f46bb842f5e03dc6e3bf81686e8d6f4f7ccfffb5e1aabdfa5d",
++         "execution": {
++           "actualAppliedAt": "2026-10-16T00:00:00.000Z",
++           "appliedCount": "60",
++           "observationRevisionId": "33333333-3333-4333-8333-000000000020",
++           "planId": "33333333-3333-4333-8333-000000000022",
++           "planRevisionId": "33333333-3333-4333-8333-000000000024",
++           "targetCount": "100",
++         },
++         "generatedAt": "2026-11-02T00:00:00.000Z",
++         "metric": "labor_time_delta",
++         "observedAt": "2026-11-01T00:00:00.000Z",
++         "organizationId": "00000000-0000-4000-8000-000000000201",
++         "period": {
++           "end": "2026-11-01T00:00:00.000Z",
++           "start": "2026-10-16T00:00:00.000Z",
++           "timeZone": "Asia/Seoul",
++         },
++         "producerEventKey": "synthetic-source-event-one",
++         "reasonCodes": [],
++         "serviceId": "00000000-0000-4000-8000-000000001001",
++         "sourceComparisonId": "33333333-3333-4333-8333-000000000200",
++         "sourcePins": [
++           {
++             "id": "33333333-3333-4333-8333-000000000013",
++             "kind": "fixture",
++             "payloadHash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
++           },
++         ],
++         "status": "calculated",
++         "syntheticDependency": true,
++         "unit": "person_minute",
++         "value": "-30",
++       },
++     ],
++     "schemaVersion": 1,
++     "selection": {
++       "actualCostLedgerRevisionId": "33333333-3333-4333-8333-000000000042",
++       "actualLaborDatasetRevisionId": "33333333-3333-4333-8333-000000000013",
++       "actualOutcomeDatasetRevisionId": "33333333-3333-4333-8333-000000000011",
++       "adjustedLaborDatasetRevisionId": "33333333-3333-4333-8333-000000000012",
++       "adjustedOutcomeDatasetRevisionId": "33333333-3333-4333-8333-000000000010",
++       "adjustedPlanLedgerRevisionId": "33333333-3333-4333-8333-000000000041",
++       "applicationCoverageRevisionId": "33333333-3333-4333-8333-000000000025",
++       "caseId": "33333333-3333-4333-8333-000000000040",
++       "dataMode": "demo",
++       "decisionRecordId": "33333333-3333-4333-8333-000000000023",
++       "evaluationFingerprint": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
++       "evaluationRunId": "33333333-3333-4333-8333-000000000030",
++       "executionObservationRevisionId": "33333333-3333-4333-8333-000000000020",
++       "executionPlanRevisionId": "33333333-3333-4333-8333-000000000024",
++       "logicalCommandId": "command-one",
++       "organizationId": "00000000-0000-4000-8000-000000000201",
++       "parentComparisonId": null,
++       "producerEventKey": "synthetic-source-event-one",
++     },
++     "sourcePins": [
++       {
++         "id": "33333333-3333-4333-8333-000000000010",
++         "kind": "fixture",
++         "payloadHash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
++       },
++       {
++         "id": "33333333-3333-4333-8333-000000000011",
++         "kind": "fixture",
++         "payloadHash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
++       },
++       {
++         "id": "33333333-3333-4333-8333-000000000012",
++         "kind": "fixture",
++         "payloadHash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
++       },
++       {
++         "id": "33333333-3333-4333-8333-000000000013",
++         "kind": "fixture",
++         "payloadHash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
++       },
++       {
++         "id": "33333333-3333-4333-8333-000000000020",
++         "kind": "fixture",
++         "payloadHash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
++       },
++       {
++         "id": "33333333-3333-4333-8333-000000000024",
++         "kind": "fixture",
++         "payloadHash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
++       },
++       {
++         "id": "33333333-3333-4333-8333-000000000025",
++         "kind": "fixture",
++         "payloadHash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
++       },
++       {
++         "id": "33333333-3333-4333-8333-000000000030",
++         "kind": "fixture",
++         "payloadHash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
++       },
++       {
++         "id": "33333333-3333-4333-8333-000000000041",
++         "kind": "fixture",
++         "payloadHash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
++       },
++       {
++         "id": "33333333-3333-4333-8333-000000000042",
++         "kind": "fixture",
++         "payloadHash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
++       },
++     ],
++     "syntheticDependency": true,
++   },
+  }
+
+ ❯ test/unit/application/enterprise/decision-followup-comparison.test.ts:157:152
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Start at  01:09:35
+   Duration  737ms (transform 60%, import 27%, tests 12%, worker 1%)
+

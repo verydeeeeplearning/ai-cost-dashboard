@@ -1,0 +1,66 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |dom| test/unit/presentation/enterprise/public-analysis-client.test.tsx (5 tests | 2 failed) 931ms
+   ❯ Enterprise 공개 분석 진입 (5)
+     × Next 내부 상태가 있어도 출처 선택은 공개 자료 상태와 선택 칸을 함께 갱신한다 400ms
+     × 지표 변경은 Next 검색 상태에 반영되어 다음 GPU 탭 링크에도 유지된다 61ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/public-analysis-client.test.tsx > Enterprise 공개 분석 진입 > Next 내부 상태가 있어도 출처 선택은 공개 자료 상태와 선택 칸을 함께 갱신한다
+AssertionError: expected last "replaceState" call to have been called with [ null, '', Any<URL> ]
+
+- Expected
++ Received
+
+  [
+-   null,
++   {
++     "__NA": true,
++   },
+    "",
+    "http://localhost:3000/enterprise/demo/analysis?tab=models&dataMode=demo&source=artificial-analysis&hw=retained",
+  ]
+
+ ❯ test/unit/presentation/enterprise/public-analysis-client.test.tsx:94:21
+     92|       'artificial-analysis',
+     93|     )
+     94|     expect(replace).toHaveBeenLastCalledWith(null, '', expect.any(URL))
+       |                     ^
+     95|     await screen.findByRole('alert')
+     96|     expect(screen.getByRole('combobox', { name: '성능 출처' })).toHaveValu…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/public-analysis-client.test.tsx > Enterprise 공개 분석 진입 > 지표 변경은 Next 검색 상태에 반영되어 다음 GPU 탭 링크에도 유지된다
+AssertionError: expected last "replaceState" call to have been called with [ null, '', Any<URL> ]
+
+- Expected
++ Received
+
+  [
+-   null,
++   {
++     "__NA": true,
++   },
+    "",
+    "http://localhost:3000/enterprise/demo/analysis?tab=models&dataMode=demo&source=epoch&hw=retained&mp=%7B%22settings%22%3A%7B%22metric%22%3A%22gpqa_diamond%22%7D%7D",
+  ]
+
+ ❯ test/unit/presentation/enterprise/public-analysis-client.test.tsx:106:21
+    104|     render(<PublicAnalysisClient organizationId="demo" dataMode="demo"…
+    105|     await userEvent.click(await screen.findByRole('button', { name: '지…
+    106|     expect(replace).toHaveBeenLastCalledWith(null, '', expect.any(URL))
+       |                     ^
+    107|     const href = new URL(
+    108|       screen.getByRole('link', { name: 'GPU 추론' }).getAttribute('href'…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 3 passed (5)
+   Start at  19:44:12
+   Duration  6.06s (transform 41%, environment 25%, tests 16%, import 11%, setup 6%)
+

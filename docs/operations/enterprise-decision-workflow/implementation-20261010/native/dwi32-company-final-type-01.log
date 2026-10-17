@@ -1,0 +1,11 @@
+
+> ai-cost-dashboard@0.1.0 typecheck C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> tsc --noEmit
+
+src/application/enterprise/project-decision-model-candidate-costs.ts(267,9): error TS2322: Type '2 | 3 | 1' is not assignable to type '2 | 1'.
+  Type '3' is not assignable to type '2 | 1'.
+test/integration/http/enterprise/synthetic-company-settings.test.ts(334,30): error TS2339: Property 'sources' does not exist on type '{}'.
+test/integration/http/enterprise/synthetic-company-settings.test.ts(334,60): error TS2339: Property 'sources' does not exist on type '{}'.
+test/integration/http/enterprise/synthetic-company-settings.test.ts(335,30): error TS2339: Property 'captures' does not exist on type '{}'.
+test/integration/http/enterprise/synthetic-company-settings.test.ts(335,61): error TS2339: Property 'captures' does not exist on type '{}'.
+ ELIFECYCLE  Command failed with exit code 2.

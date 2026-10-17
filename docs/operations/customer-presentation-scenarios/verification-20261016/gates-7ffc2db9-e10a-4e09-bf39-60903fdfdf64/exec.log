@@ -1,0 +1,119 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.0.2 [39m[90mC:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration[39m
+
+ [32m✓[39m [30m[45m db [49m[39m test/integration/db/enterprise/observation-references-coverage.test.ts [2m([22m[2m24 tests[22m[2m)[22m[33m 651211[2mms[22m[39m
+   [32m✓[39m E06 관측·가치·reviewData 거부와 GET 저장 불변 [2m(24)[22m
+     [33m[2m✓[22m[39m 측정 preview는 없는 service를 생성하지 않는다[33m 25555[2mms[22m[39m
+     [33m[2m✓[22m[39m 측정 preview는 없는 definition를 생성하지 않는다[33m 25773[2mms[22m[39m
+     [33m[2m✓[22m[39m 모집단 불일치 측정은 raw bytes·import·감사를 남기지 않는다[33m 26161[2mms[22m[39m
+     [33m[2m✓[22m[39m 단위 불일치 측정은 raw bytes·import·감사를 남기지 않는다[33m 26526[2mms[22m[39m
+     [33m[2m✓[22m[39m 기간 시작 불일치 측정은 raw bytes·import·감사를 남기지 않는다[33m 26307[2mms[22m[39m
+     [33m[2m✓[22m[39m 기간 종료 불일치 측정은 raw bytes·import·감사를 남기지 않는다[33m 27861[2mms[22m[39m
+     [33m[2m✓[22m[39m 시간대 불일치 측정은 raw bytes·import·감사를 남기지 않는다[33m 26345[2mms[22m[39m
+     [33m[2m✓[22m[39m 없는 import 검증·확정과 dataset GET은 NOT_FOUND이며 쓰기 0이다[33m 25693[2mms[22m[39m
+     [33m[2m✓[22m[39m 확정되지 않은 preview 재수입은 audit를 추가하지 않고 stale 검증·잘못된 hash·정정 ID 누락은 rollback한다[33m 27631[2mms[22m[39m
+     [33m[2m✓[22m[39m 첫 가치 생성의 검토 상태와 없는 head 수정은 거부한다[33m 25338[2mms[22m[39m
+     [33m[2m✓[22m[39m 같은 draft 상태의 금액 정정은 새 개정으로 남기고 다른 서비스로 head를 옮기지 않는다[33m 25606[2mms[22m[39m
+     [33m[2m✓[22m[39m 재무 승인과 동시에 금액 변경은 거부하고 검토한 금액 그대로만 승인한다: 합성 고객 계약 자료[33m 51755[2mms[22m[39m
+     [33m[2m✓[22m[39m ID 없는 조회와 다른 entity를 붙인 과거 조회는 GET 저장 없이 숨긴다[33m 26123[2mms[22m[39m
+     [33m[2m✓[22m[39m 후속 신호의 condition_missing는 상태를 남기지 않는다[33m 25337[2mms[22m[39m
+     [33m[2m✓[22m[39m 후속 신호의 target_mismatch는 상태를 남기지 않는다[33m 25980[2mms[22m[39m
+     [33m[2m✓[22m[39m 후속 신호의 new_state는 상태를 남기지 않는다[33m 25403[2mms[22m[39m
+     [33m[2m✓[22m[39m 신호 해결용 same_target 평가 참조는 거부하고 열린 신호를 보존한다[33m 25928[2mms[22m[39m
+     [33m[2m✓[22m[39m 신호 해결용 missing_evaluation 평가 참조는 거부하고 열린 신호를 보존한다[33m 26210[2mms[22m[39m
+     [33m[2m✓[22m[39m metric을 서비스 개정으로 조회하면 자료를 꾸미지 않고 undetermined이며 같은 GET을 반복해도 쓰지 않는다[33m 26732[2mms[22m[39m
+     [33m[2m✓[22m[39m metric의 partial dataset은 완료 성과로 승격하지 않고 쓰기 0이다[33m 25709[2mms[22m[39m
+     [33m[2m✓[22m[39m metric의 labor dataset은 완료 성과로 승격하지 않고 쓰기 0이다[33m 25871[2mms[22m[39m
+     [33m[2m✓[22m[39m metric의 quality dataset은 완료 성과로 승격하지 않고 쓰기 0이다[33m 25214[2mms[22m[39m
+     [33m[2m✓[22m[39m target reader는 다른 서비스·없는 대상·context 누락을 거부하고 Economic1 권한 목록을 실제로 수집한다[33m 25815[2mms[22m[39m
+     [33m[2m✓[22m[39m 미완성 정의의 metric GET은 summary를 날조하지 않고 undetermined로 보존한다[33m 26334[2mms[22m[39m
+[90mstderr[2m | test/integration/http/enterprise/decision-native-gpu-axis-jobs.test.ts[2m > [22m[2m신규 GPU·FX receipt의 격리 복원
+[22m[39mWarning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: [32m'public, drizzle'[39m } ],
+  fields: [ { name: [32m'search_path'[39m, dataTypeID: [33m25[39m } ],
+  command: [32m'SHOW'[39m,
+  affectedRows: [33m0[39m
+}
+
+[90mstderr[2m | test/integration/http/enterprise/decision-native-gpu-axis-jobs.test.ts[2m > [22m[2m신규 GPU·FX receipt의 격리 복원[2m > [22m[2m0078 함수·정책·원장·TCA·두 receipt를 보존하고 복원 뒤 GET·완료 재전송은 쓰지 않습니다
+[22m[39mWarning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: [32m'public, drizzle'[39m } ],
+  fields: [ { name: [32m'search_path'[39m, dataTypeID: [33m25[39m } ],
+  command: [32m'SHOW'[39m,
+  affectedRows: [33m0[39m
+}
+
+[90mstderr[2m | test/integration/http/enterprise/decision-native-gpu-axis-jobs.test.ts[2m > [22m[2m신규 GPU·FX receipt의 격리 복원[2m > [22m[2m0078 함수·정책·원장·TCA·두 receipt를 보존하고 복원 뒤 GET·완료 재전송은 쓰지 않습니다
+[22m[39mWarning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: [32m'public, drizzle'[39m } ],
+  fields: [ { name: [32m'search_path'[39m, dataTypeID: [33m25[39m } ],
+  command: [32m'SHOW'[39m,
+  affectedRows: [33m0[39m
+}
+
+[90mstderr[2m | test/integration/http/enterprise/decision-native-gpu-axis-jobs.test.ts[2m > [22m[2m신규 GPU·FX receipt의 격리 복원[2m > [22m[2m0078 함수·정책·원장·TCA·두 receipt를 보존하고 복원 뒤 GET·완료 재전송은 쓰지 않습니다
+[22m[39mWarning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: [32m'public, drizzle'[39m } ],
+  fields: [ { name: [32m'search_path'[39m, dataTypeID: [33m25[39m } ],
+  command: [32m'SHOW'[39m,
+  affectedRows: [33m0[39m
+}
+
+[90mstderr[2m | test/integration/http/enterprise/decision-native-gpu-axis-jobs.test.ts[2m > [22m[2m신규 GPU·FX receipt의 격리 복원[2m > [22m[2m자기 일치 hash를 붙인 미등록 receipt 필드도 백업 복원에서 거절합니다
+[22m[39mWarning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: [32m'public, drizzle'[39m } ],
+  fields: [ { name: [32m'search_path'[39m, dataTypeID: [33m25[39m } ],
+  command: [32m'SHOW'[39m,
+  affectedRows: [33m0[39m
+}
+
+[90mstderr[2m | test/integration/http/enterprise/decision-native-gpu-axis-jobs.test.ts[2m > [22m[2m신규 GPU·FX receipt의 격리 복원[2m > [22m[2m복원한 정책의 현재 읽기 권리 회수는 두 receipt의 금액 반환과 재전송을 차단합니다
+[22m[39mWarning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: [32m'public, drizzle'[39m } ],
+  fields: [ { name: [32m'search_path'[39m, dataTypeID: [33m25[39m } ],
+  command: [32m'SHOW'[39m,
+  affectedRows: [33m0[39m
+}
+
+[90mstderr[2m | test/integration/http/enterprise/decision-native-gpu-axis-jobs.test.ts[2m > [22m[2m신규 GPU·FX receipt의 격리 복원[2m > [22m[2m복원한 정책의 현재 읽기 권리 회수는 두 receipt의 금액 반환과 재전송을 차단합니다
+[22m[39mWarning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: [32m'public, drizzle'[39m } ],
+  fields: [ { name: [32m'search_path'[39m, dataTypeID: [33m25[39m } ],
+  command: [32m'SHOW'[39m,
+  affectedRows: [33m0[39m
+}
+
+[90mstderr[2m | test/integration/http/enterprise/decision-native-gpu-axis-jobs.test.ts[2m > [22m[2m신규 GPU·FX receipt의 격리 복원[2m > [22m[2m복원한 정책 원문 만료 뒤 기존 금액을 재사용하거나 새 receipt를 쓰지 않습니다
+[22m[39mWarning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: [32m'public, drizzle'[39m } ],
+  fields: [ { name: [32m'search_path'[39m, dataTypeID: [33m25[39m } ],
+  command: [32m'SHOW'[39m,
+  affectedRows: [33m0[39m
+}
+
+[90mstderr[2m | test/integration/http/enterprise/decision-native-gpu-axis-jobs.test.ts[2m > [22m[2m신규 GPU·FX receipt의 격리 복원[2m > [22m[2m복원한 정책 원문 만료 뒤 기존 금액을 재사용하거나 새 receipt를 쓰지 않습니다
+[22m[39mWarning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: [32m'public, drizzle'[39m } ],
+  fields: [ { name: [32m'search_path'[39m, dataTypeID: [33m25[39m } ],
+  command: [32m'SHOW'[39m,
+  affectedRows: [33m0[39m
+}
+
+ [32m✓[39m [30m[45m db [49m[39m test/integration/http/enterprise/decision-native-gpu-axis-jobs.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 127578[2mms[22m[39m
+   [33m[2m✓[22m[39m 정상 native GPU·FX 원천과 별도 선언 용량을 새 job에 연결하고 미확인 전체 원가는 유지합니다[33m 27130[2mms[22m[39m
+   [32m✓[39m 신규 GPU·FX receipt의 격리 복원 [2m(4)[22m
+     [33m[2m✓[22m[39m 0078 함수·정책·원장·TCA·두 receipt를 보존하고 복원 뒤 GET·완료 재전송은 쓰지 않습니다[33m 12674[2mms[22m[39m
+     [33m[2m✓[22m[39m 자기 일치 hash를 붙인 미등록 receipt 필드도 백업 복원에서 거절합니다[33m 3268[2mms[22m[39m
+     [33m[2m✓[22m[39m 복원한 정책의 현재 읽기 권리 회수는 두 receipt의 금액 반환과 재전송을 차단합니다[33m 7044[2mms[22m[39m
+     [33m[2m✓[22m[39m 복원한 정책 원문 만료 뒤 기존 금액을 재사용하거나 새 receipt를 쓰지 않습니다[33m 6906[2mms[22m[39m
+[90mstdout[2m | test/integration/http/enterprise/presentation-seed-coordinator.test.ts[2m > [22m[2m실제 자원·계약 API를 순서대로 준비하고 실패 뒤 완료 단계를 재실행하지 않습니다
+[22m[39mPRESENTATION_COORDINATOR_EVIDENCE C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\.data\enterprise-test-runs\7ffc2db9-e10a-4e09-bf39-60903fdfdf64\evidence-presentation-seed-coordinator-14dd9bea-0bec-4519-919c-e5863c45f338.json
+
+ [32m✓[39m [30m[45m db [49m[39m test/integration/http/enterprise/presentation-seed-coordinator.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 19420[2mms[22m[39m
+   [33m[2m✓[22m[39m 실제 자원·계약 API를 순서대로 준비하고 실패 뒤 완료 단계를 재실행하지 않습니다[33m 19419[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m      Tests [22m [1m[32m30 passed[39m[22m[90m (30)[39m
+[2m   Start at [22m 07:22:44
+[2m   Duration [22m 813.88s[2m (tests 98%, transform 1%, import 1%)[22m
+

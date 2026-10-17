@@ -1,4 +1,5 @@
 'use client'
+import { ServerCommandErrorView } from '@/presentation/enterprise/server-command-error-view'
 import { useState } from 'react'
 import { ServerBillingNativeLedgerPanel } from './server-billing-native-ledger-panel'
 import { BillingVarianceDetail } from '@/presentation/enterprise/billing-variance-detail'
@@ -242,7 +243,7 @@ export function ServerBillingScopePanel() {
         파일과 공급업체 계정은 연결하지 않습니다.
       </ScreenNotice>
       {!base && <p role="status">이 전용 서버의 청구 고정 원장 참조가 아직 준비되지 않았습니다.</p>}
-      {command.error && <p role="alert">{command.error}</p>}
+      <ServerCommandErrorView error={command.error} details={command.errorDetails} />
       <label className={styles.form}>
         고정 합성 청구 원문
         <select
@@ -277,15 +278,30 @@ export function ServerBillingScopePanel() {
         ))}
       <ScreenAction
         unavailable={command.busy || !base || !fixtures.length}
+        unavailableReason={
+          command.busy
+            ? '요청을 처리하고 있습니다.'
+            : !base
+              ? '기준 청구 자료를 먼저 확인하세요.'
+              : '연결할 청구 자료를 먼저 조회하세요.'
+        }
         onClick={() => setDialog('preview')}
       >
         청구 미리보기 저장 확인
       </ScreenAction>
-      <ScreenAction unavailable={command.busy} onClick={() => void command.run(load)}>
+      <ScreenAction
+        unavailable={command.busy}
+        unavailableReason={'요청을 처리하고 있습니다.'}
+        onClick={() => void command.run(load)}
+      >
         현재 권한으로 청구 다시 조회
       </ScreenAction>
       {command.error && (
-        <ScreenAction unavailable={command.busy} onClick={command.retry}>
+        <ScreenAction
+          unavailable={command.busy}
+          unavailableReason={'요청을 처리하고 있습니다.'}
+          onClick={command.retry}
+        >
           같은 청구 요청 재시도
         </ScreenAction>
       )}
@@ -325,6 +341,9 @@ export function ServerBillingScopePanel() {
           </label>
           <ScreenAction
             unavailable={command.busy || imported.import.status !== 'previewed'}
+            unavailableReason={
+              command.busy ? '요청을 처리하고 있습니다.' : '자료 미리보기를 먼저 준비하세요.'
+            }
             onClick={() => setDialog('confirm')}
           >
             청구 확정·정정 확인
@@ -346,6 +365,15 @@ export function ServerBillingScopePanel() {
           !scope ||
           !counterDraft.enabled ||
           billingCounterfactualDraftIssue(counterDraft) !== null
+        }
+        unavailableReason={
+          command.busy
+            ? '요청을 처리하고 있습니다.'
+            : !scope
+              ? '자료 범위를 먼저 고정하세요.'
+              : !counterDraft.enabled
+                ? '비교할 대체 시나리오를 먼저 설정하세요.'
+                : '대체 시나리오의 입력 조건을 수정하세요.'
         }
         onClick={() =>
           void command.run(async (signal) => {
@@ -444,7 +472,15 @@ export function ServerBillingScopePanel() {
               </p>
             )}
           </fieldset>
-          <ScreenAction unavailable={command.busy || !canMap} onClick={() => setDialog('mapping')}>
+          <ScreenAction
+            unavailable={command.busy || !canMap}
+            unavailableReason={
+              command.busy
+                ? '요청을 처리하고 있습니다.'
+                : '기준안과 경제성 연결 조건를 먼저 확인하세요.'
+            }
+            onClick={() => setDialog('mapping')}
+          >
             {mapping ? '청구 비교 범위 새 개정 확인' : '청구 비교 범위 고정 확인'}
           </ScreenAction>
         </div>
@@ -482,13 +518,20 @@ export function ServerBillingScopePanel() {
               <option value="cost_outcome_value">같은 범위의 성과·편익 확인</option>
             </select>
           </label>
-          <ScreenAction unavailable={command.busy} onClick={() => void compare()}>
+          <ScreenAction
+            unavailable={command.busy}
+            unavailableReason={'요청을 처리하고 있습니다.'}
+            onClick={() => void compare()}
+          >
             선택 범위 청구 비교 새 조회
           </ScreenAction>
         </div>
       )}
       <ScreenAction
         unavailable={command.busy || !scope}
+        unavailableReason={
+          command.busy ? '요청을 처리하고 있습니다.' : '자료 범위를 먼저 고정하세요.'
+        }
         onClick={() =>
           void command.run(async (signal) => {
             if (!scope) throw new Error('조직 범위 필요')
@@ -514,6 +557,13 @@ export function ServerBillingScopePanel() {
       )}
       <ScreenAction
         unavailable={command.busy || !scope || !mapping?.revision.economicEvaluation}
+        unavailableReason={
+          command.busy
+            ? '요청을 처리하고 있습니다.'
+            : !scope
+              ? '자료 범위를 먼저 고정하세요.'
+              : '고정한 경제성 평가 연결이 필요합니다.'
+        }
         onClick={() =>
           void command.run(async (signal) => {
             const pin = mapping?.revision.economicEvaluation
@@ -646,10 +696,18 @@ export function ServerBillingScopePanel() {
               ? '고정 원문 hash와 현재 배치를 재확인합니다. 정정은 대체를 명시한 경우에만 허용하며 과거 개정·보고를 다시 쓰지 않습니다.'
               : '청구 행별 사건과 선택 원장 행의 범위를 새 서버 개정으로 고정합니다. 비용 차이는 전체 절감액이 아닙니다.'}
         </p>
-        <ScreenAction unavailable={command.busy} onClick={() => setDialog(null)}>
+        <ScreenAction
+          unavailable={command.busy}
+          unavailableReason={'요청을 처리하고 있습니다.'}
+          onClick={() => setDialog(null)}
+        >
           청구 저장 취소
         </ScreenAction>
-        <ScreenAction unavailable={command.busy} onClick={() => void execute()}>
+        <ScreenAction
+          unavailable={command.busy}
+          unavailableReason={'요청을 처리하고 있습니다.'}
+          onClick={() => void execute()}
+        >
           청구 단계 저장
         </ScreenAction>
       </ScreenDialog>

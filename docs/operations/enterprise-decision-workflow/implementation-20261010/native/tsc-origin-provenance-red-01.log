@@ -1,0 +1,38 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/application/enterprise/decision-origin-provenance.test.ts (3 tests | 2 failed) 31ms
+   × 등록 origin에서 비용 행 provenance가 없으면 저장·감사 전에 INTEGRITY로 거부합니다 ([]) 25ms
+   × 등록 origin에서 비용 행 provenance가 없으면 저장·감사 전에 INTEGRITY로 거부합니다 ([ [] ]) 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/application/enterprise/decision-origin-provenance.test.ts > 등록 origin에서 비용 행 provenance가 없으면 저장·감사 전에 INTEGRITY로 거부합니다 ([])
+ FAIL  |node| test/unit/application/enterprise/decision-origin-provenance.test.ts > 등록 origin에서 비용 행 provenance가 없으면 저장·감사 전에 INTEGRITY로 거부합니다 ([ [] ])
+AssertionError: expected TypeError: Cannot read properties of unde… to match object { code: 'INTEGRITY_VIOLATION' }
+
+- Expected
++ Received
+
+- {
+-   "code": "INTEGRITY_VIOLATION",
++ TypeError {
++   "message": "Cannot read properties of undefined (reading 'sourceKind')",
+  }
+
+ ❯ test/unit/application/enterprise/decision-origin-provenance.test.ts:42:23
+     40| it.each([{ entries: [] }, { entries: [[]] }])('등록 origin에서 비용 행 proven…
+     41|   const f = await createWithOrigin(entries)
+     42|   await expect(f.work).rejects.toMatchObject({ code: 'INTEGRITY_VIOLAT…
+       |                       ^
+     43|   expect(f.saved).toHaveLength(0); expect(f.insert).not.toHaveBeenCall…
+     44| })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed (3)
+   Start at  09:50:11
+   Duration  1.19s (transform 79%, import 17%, tests 3%)
+

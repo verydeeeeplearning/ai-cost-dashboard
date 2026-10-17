@@ -1,0 +1,262 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |dom| test/unit/presentation/enterprise/decision-supply-chain-workspace.test.tsx (12 tests | 2 failed) 1134ms
+   ❯ 공급망 비교·고정의 실제 화면 흐름 (12)
+     × timeout 뒤 queued 재시도는 같은 작업을 서버에 다시 실행하고 새 접수를 만들지 않습니다 49ms
+     × run의503·자료 한도 오류는 이전 완료 표를 유지하고 가짜0으로 바꾸지 않습니다 93ms
+ ❯ |node| test/unit/application/enterprise/supply-chain-analysis-job.test.ts (12 tests | 8 failed) 124ms
+   ❯ 기존 lease를 재사용하는 공급망 초안 작업 (12)
+     × 응답 없는 실행은 lease30초에서 벗어나고1초·2초 뒤 최대3회만 재시도합니다 13ms
+     × claim을 마친 뒤 이미 지난10초를 빼고 남은20초만 기다립니다 5ms
+     × timeout 뒤 늦은 resolve는 결과·개정·감사를 추가하지 않습니다 3ms
+     × timeout 뒤 늦은 reject는 결과·개정·감사를 추가하지 않습니다 4ms
+     × timeout은 cancel 이후의 현재 head를 덮어쓰지 않습니다 4ms
+     × timeout은 new_worker 이후의 현재 head를 덮어쓰지 않습니다 6ms
+     × timeout은 new_head 이후의 현재 head를 덮어쓰지 않습니다 3ms
+     × timeout 뒤에도 현재 원천 처리 권리가 회수되면 실패 개정조차 저장하지 않습니다 4ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/decision-supply-chain-workspace.test.tsx > 공급망 비교·고정의 실제 화면 흐름 > timeout 뒤 queued 재시도는 같은 작업을 서버에 다시 실행하고 새 접수를 만들지 않습니다
+AssertionError: expected 1 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 1
+
+ ❯ test/unit/presentation/enterprise/decision-supply-chain-workspace.test.tsx:335:18
+    333|     expect(runs).toBe(1)
+    334|     await act(async () => { await vi.advanceTimersByTimeAsync(2000) })
+    335|     expect(runs).toBe(2)
+       |                  ^
+    336|     expect(screen.getByRole('table', { name: '같은 업무의 공급망 대안 비교' })).to…
+    337|     expect(f.fetcher.mock.calls.filter(([url]) => String(url).includes…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/decision-supply-chain-workspace.test.tsx > 공급망 비교·고정의 실제 화면 흐름 > run의503·자료 한도 오류는 이전 완료 표를 유지하고 가짜0으로 바꾸지 않습니다
+TestingLibraryElementError: Unable to find an accessible element with the role "table" and name "같은 업무의 공급망 대안 비교"
+
+Here are the accessible roles:
+
+  region:
+
+  Name "공급망 의사결정":
+  [36m<section[39m
+    [33maria-label[39m=[32m"공급망 의사결정"[39m
+    [33mclass[39m=[32m"_panel_ab6d17 "[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  heading:
+
+  Name "공급망 의사결정":
+  [36m<h2 />[39m
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  --------------------------------------------------
+  alert:
+
+  Name "":
+  [36m<p[39m
+    [33mrole[39m=[32m"alert"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  button:
+
+  Name "현재 안건 다시 조회":
+  [36m<button[39m
+    [33mclass[39m=[32m"_button_ab6d17"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "분석 상태 다시 확인":
+  [36m<button[39m
+    [33mclass[39m=[32m"_button_ab6d17"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "공개 근거에서 후보 찾기":
+  [36m<button[39m
+    [33mclass[39m=[32m"_button_ab6d17"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div>[39m
+      [36m<section[39m
+        [33maria-label[39m=[32m"공급망 의사결정"[39m
+        [33mclass[39m=[32m"_panel_ab6d17 "[39m
+      [36m>[39m
+        [36m<h2>[39m
+          [0m공급망 의사결정[0m
+        [36m</h2>[39m
+        [36m<p>[39m
+          [0m등록된 업무 결과·전체 유료 시도·공개 근거를 같은 안건에서 비교합니다.[0m
+        [36m</p>[39m
+        [36m<p[39m
+          [33mrole[39m=[32m"alert"[39m
+        [36m>[39m
+          [0m자료 한도에 도달했습니다. 5초 뒤 다시 확인하세요.[0m
+        [36m</p>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"_button_ab6d17"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m현재 안건 다시 조회[0m
+        [36m</button>[39m
+        [36m<p>[39m
+          [0m문의 처리 방식[0m
+          [0m · 현재 개정 [0m
+          [0m1[0m
+        [36m</p>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"_button_ab6d17"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m분석 상태 다시 확인[0m
+        [36m</button>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"_button_ab6d17"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m공개 근거에서 후보 찾기[0m
+        [36m</button>[39m
+      [36m</section>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ Object.getElementError node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ test/unit/presentation/enterprise/decision-supply-chain-workspace.test.tsx:398:19
+    396|     fireEvent.click(screen.getByRole('button', { name: '현재 자료로 공급망 비교'…
+    397|     expect(await screen.findByRole('alert')).toHaveTextContent('5초 뒤 다…
+    398|     expect(screen.getByRole('table', { name: '같은 업무의 공급망 대안 비교' }).tex…
+       |                   ^
+    399|     expect(screen.queryByText('고정 입력으로 공급망 대안을 비교하고 있습니다.')).not.toBeI…
+    400|     expect(screen.getByRole('button', { name: stage === 'enqueue' ? '현…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+ FAIL  |node| test/unit/application/enterprise/supply-chain-analysis-job.test.ts > 기존 lease를 재사용하는 공급망 초안 작업 > 응답 없는 실행은 lease30초에서 벗어나고1초·2초 뒤 최대3회만 재시도합니다
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/unit/application/enterprise/supply-chain-analysis-job.test.ts:239:31
+    237|       f.context.now = new Date(f.context.now.getTime() + 30_000)
+    238|       await vi.advanceTimersByTimeAsync(30_000)
+    239|       expect(pending.settled).toBe(true)
+       |                               ^
+    240|       expect(pending.error).toBeNull()
+    241|       expect(pending.value).toMatchObject({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯
+
+ FAIL  |node| test/unit/application/enterprise/supply-chain-analysis-job.test.ts > 기존 lease를 재사용하는 공급망 초안 작업 > claim을 마친 뒤 이미 지난10초를 빼고 남은20초만 기다립니다
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/unit/application/enterprise/supply-chain-analysis-job.test.ts:275:29
+    273|     f.context.now = new Date(start + 30_000)
+    274|     await vi.advanceTimersByTimeAsync(1)
+    275|     expect(pending.settled).toBe(true)
+       |                             ^
+    276|     expect(pending.value).toMatchObject({ state: 'queued', errorCode: …
+    277|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯
+
+ FAIL  |node| test/unit/application/enterprise/supply-chain-analysis-job.test.ts > 기존 lease를 재사용하는 공급망 초안 작업 > timeout 뒤 늦은 resolve는 결과·개정·감사를 추가하지 않습니다
+ FAIL  |node| test/unit/application/enterprise/supply-chain-analysis-job.test.ts > 기존 lease를 재사용하는 공급망 초안 작업 > timeout 뒤 늦은 reject는 결과·개정·감사를 추가하지 않습니다
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/unit/application/enterprise/supply-chain-analysis-job.test.ts:291:29
+    289|     f.context.now = new Date(f.context.now.getTime() + 30_000)
+    290|     await vi.advanceTimersByTimeAsync(30_000)
+    291|     expect(pending.settled).toBe(true)
+       |                             ^
+    292|     expect(pending.value).toMatchObject({ state: 'queued', errorCode: …
+    293|     const revisionCount = f.revisions.size, auditCount = vi.mocked(f.t…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯
+
+ FAIL  |node| test/unit/application/enterprise/supply-chain-analysis-job.test.ts > 기존 lease를 재사용하는 공급망 초안 작업 > timeout은 cancel 이후의 현재 head를 덮어쓰지 않습니다
+ FAIL  |node| test/unit/application/enterprise/supply-chain-analysis-job.test.ts > 기존 lease를 재사용하는 공급망 초안 작업 > timeout은 new_worker 이후의 현재 head를 덮어쓰지 않습니다
+ FAIL  |node| test/unit/application/enterprise/supply-chain-analysis-job.test.ts > 기존 lease를 재사용하는 공급망 초안 작업 > timeout은 new_head 이후의 현재 head를 덮어쓰지 않습니다
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/unit/application/enterprise/supply-chain-analysis-job.test.ts:327:29
+    325|       auditCount = vi.mocked(f.tx.audit.append).mock.calls.length
+    326|     await vi.advanceTimersByTimeAsync(30_000)
+    327|     expect(pending.settled).toBe(true)
+       |                             ^
+    328|     expect(pending.error).toBeNull()
+    329|     expect(f.identities.get(queued.job.jobId)!.currentRevisionId).toBe…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/10]⎯
+
+ FAIL  |node| test/unit/application/enterprise/supply-chain-analysis-job.test.ts > 기존 lease를 재사용하는 공급망 초안 작업 > timeout 뒤에도 현재 원천 처리 권리가 회수되면 실패 개정조차 저장하지 않습니다
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/unit/application/enterprise/supply-chain-analysis-job.test.ts:345:29
+    343|     f.context.now = new Date(f.context.now.getTime() + 30_000)
+    344|     await vi.advanceTimersByTimeAsync(30_000)
+    345|     expect(pending.settled).toBe(true)
+       |                             ^
+    346|     expect(pending.error).toMatchObject({ code: 'EVIDENCE_ACCESS_REVOK…
+    347|     expect(f.revisions.size).toBe(2)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/10]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  10 failed | 14 passed (24)
+   Start at  18:41:19
+   Duration  31.70s (environment 58%, setup 20%, transform 14%, tests 4%, import 3%)
+

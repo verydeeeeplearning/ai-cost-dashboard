@@ -21,8 +21,8 @@ export interface ModelPerformancePublication {
   readonly candidateIds: readonly string[]
   readonly review: Readonly<Record<string, unknown>>
   readonly validationHash: string
-  readonly reviewedBy: string
-  readonly publishedBy: string
+  readonly reviewedBy: string | null
+  readonly publishedBy: string | null
   readonly publishedAt: Date
   readonly payload: Readonly<Record<string, unknown>>
   readonly contentHash: string
@@ -58,7 +58,7 @@ export interface ModelPerformancePublicationStore {
     sourceId: string,
     publicationId: string | null,
     expected: ModelPerformanceHead | null,
-    actorUserId: string,
+    actorUserId: string | null,
     now: Date,
   ): Promise<void>
   withdraw(

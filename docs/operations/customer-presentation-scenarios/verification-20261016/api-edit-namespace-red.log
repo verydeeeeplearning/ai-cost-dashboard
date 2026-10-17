@@ -1,0 +1,27 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/infrastructure/enterprise/presentation-seed-commands.test.ts (4 tests | 1 failed) 39ms
+   ❯ 자료 준비 요청의 범위 (4)
+     × 조건 변경 요청을 원래 준비와 분리하고 같은 변경은 재시도 키를 보존합니다 7ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/infrastructure/enterprise/presentation-seed-commands.test.ts > 자료 준비 요청의 범위 > 조건 변경 요청을 원래 준비와 분리하고 같은 변경은 재시도 키를 보존합니다
+AssertionError: expected '7f3caaf64aa1e3380f02f6f0d66d1c4ffb7bd…' not to be '7f3caaf64aa1e3380f02f6f0d66d1c4ffb7bd…' // Object.is equality
+ ❯ test/unit/infrastructure/enterprise/presentation-seed-commands.test.ts:20:51
+     18|     const b = createPresentationSeedCommands(hasher, { ...input, comma…
+     19|     expect(await a.stable('source','CS-A01')).toBe(await retry.stable(…
+     20|     expect(await a.stable('source','CS-A01')).not.toBe(await original.…
+       |                                                   ^
+     21|     expect(await b.stable('source','CS-A01')).not.toBe(await a.stable(…
+     22|     expect(() => createPresentationSeedCommands(hasher, { ...input, co…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  18:06:50
+   Duration  422ms (transform 48%, import 36%, tests 14%, worker 2%)
+

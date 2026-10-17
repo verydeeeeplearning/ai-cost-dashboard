@@ -1,11 +1,12 @@
 import 'server-only'
+import { memoReadonlyFixedProof } from '../readonly-query-snapshot'
 import { sql } from 'drizzle-orm'
 import type { DecisionCaseRepository } from '@/application/enterprise/ports/decision-case-repository'
 import { canonicalJson } from '@/application/mappers/canonical-json'
 import { PlatformError } from '@/application/platform/platform-errors'
 import type { DecisionCase, DecisionCaseRevision } from '@/domain/enterprise/decision-case'
 import type { AlternativeRevision } from '@/domain/enterprise/alternative'
-import type { EnterpriseScope } from '@/domain/enterprise/context'
+import { assertEnterpriseUuid, type EnterpriseScope } from '@/domain/enterprise/context'
 import type { EnterpriseRevision } from '@/domain/enterprise/revision'
 import {
   alternativeRevisionSchema,
@@ -32,6 +33,7 @@ import { DrizzleCostLedgerRepository } from './tca-ledger-repository'
 import type { PlatformDatabase } from './platform-database'
 
 type Row = Record<string, unknown>
+type AlternativeChildRows = { components: Row[]; classifications: Row[]; costs: Row[] }
 const iso = (value: unknown) => new Date(value as Date | string).toISOString()
 const sameId = (a: unknown, b: unknown) => String(a).toLowerCase() === String(b).toLowerCase()
 const optionalId = (a: unknown, b: unknown) => (a === null || b === null ? a === b : sameId(a, b))
@@ -115,7 +117,8 @@ export class DrizzleDecisionCaseRepository implements DecisionCaseRepository {
         if (
           !samePeriod(boundary.period) ||
           boundary.reportingCurrency !== value.currency ||
-          boundary.recognitionBasis !== value.costBasis ||
+          boundary.recognitionBasis !==
+            (value.costBasis === 'cash' ? 'nominal_cash' : value.costBasis) ||
           target.type !== 'service' ||
           !targets.some(
             (candidate) =>
@@ -195,6 +198,18 @@ export class DrizzleDecisionCaseRepository implements DecisionCaseRepository {
     return values.filter((value): value is DecisionCase => value !== null)
   }
   private async readCase(row: Row): Promise<DecisionCaseRevision> {
+    return memoReadonlyFixedProof(
+      this.database,
+      'decision_case',
+      {
+        organizationId: row.organization_id,
+        dataMode: row.data_mode,
+        row,
+      },
+      () => this.readCaseProof(row),
+    )
+  }
+  private async readCaseProof(row: Row): Promise<DecisionCaseRevision> {
     const parsed = decisionCaseRevisionSchema.safeParse(row.payload)
     if (!parsed.success) throw new PlatformError('INTEGRITY_VIOLATION')
     const value = parsed.data
@@ -403,7 +418,26 @@ export class DrizzleDecisionCaseRepository implements DecisionCaseRepository {
         )
     }
   }
-  private async readAlternative(row: Row): Promise<AlternativeRevision> {
+  private async readAlternative(
+    row: Row,
+    children?: AlternativeChildRows,
+  ): Promise<AlternativeRevision> {
+    return memoReadonlyFixedProof(
+      this.database,
+      'alternative',
+      {
+        organizationId: row.organization_id,
+        dataMode: row.data_mode,
+        row,
+        children: children ?? null,
+      },
+      () => this.readAlternativeProof(row, children),
+    )
+  }
+  private async readAlternativeProof(
+    row: Row,
+    children?: AlternativeChildRows,
+  ): Promise<AlternativeRevision> {
     const parsed = alternativeRevisionSchema.safeParse(row.payload)
     if (!parsed.success) throw new PlatformError('INTEGRITY_VIOLATION')
     const value = parsed.data
@@ -420,9 +454,11 @@ export class DrizzleDecisionCaseRepository implements DecisionCaseRepository {
       row.synthetic_dependency !== value.syntheticDependency
     )
       throw new PlatformError('INTEGRITY_VIOLATION')
-    const components = await this.database.execute(
-      sql`select id,service_id,service_revision_id,execution_kind,calculation_run_id,scenario_revision_id,execution_result_hash from enterprise_decision_alternative_components where alternative_revision_id=${value.id} and organization_id=${value.organizationId} and data_mode=${value.dataMode} order by id`,
-    )
+    const components = children
+      ? { rows: children.components }
+      : await this.database.execute(
+          sql`select id,service_id,service_revision_id,execution_kind,calculation_run_id,scenario_revision_id,execution_result_hash from enterprise_decision_alternative_components where alternative_revision_id=${value.id} and organization_id=${value.organizationId} and data_mode=${value.dataMode} order by id`,
+        )
     const expected = value.components
       .map((component) => ({
         id: component.id,
@@ -444,9 +480,11 @@ export class DrizzleDecisionCaseRepository implements DecisionCaseRepository {
     if (canonicalJson(components.rows) !== canonicalJson(expected))
       throw new PlatformError('INTEGRITY_VIOLATION')
     await assertComponentExternalTargetRows(this.database, value)
-    const classifications = await this.database.execute(
-      sql`select component_id,binding_revision_id from enterprise_decision_run_classification_refs where alternative_revision_id=${value.id} and organization_id=${value.organizationId} and data_mode=${value.dataMode} order by component_id,binding_revision_id`,
-    )
+    const classifications = children
+      ? { rows: children.classifications }
+      : await this.database.execute(
+          sql`select component_id,binding_revision_id from enterprise_decision_run_classification_refs where alternative_revision_id=${value.id} and organization_id=${value.organizationId} and data_mode=${value.dataMode} order by component_id,binding_revision_id`,
+        )
     const expectedClassifications = value.components
       .flatMap((component) =>
         component.execution?.kind === 'calculation_run'
@@ -463,9 +501,11 @@ export class DrizzleDecisionCaseRepository implements DecisionCaseRepository {
       )
     if (canonicalJson(classifications.rows) !== canonicalJson(expectedClassifications))
       throw new PlatformError('INTEGRITY_VIOLATION')
-    const costs = await this.database.execute(
-      sql`select component_id,id,economic_event_id,source_line_key,recognition_basis,inclusion,included_in_economic_event_id from enterprise_decision_alternative_cost_refs where alternative_revision_id=${value.id} and organization_id=${value.organizationId} and data_mode=${value.dataMode} order by id`,
-    )
+    const costs = children
+      ? { rows: children.costs }
+      : await this.database.execute(
+          sql`select component_id,id,economic_event_id,source_line_key,recognition_basis,inclusion,included_in_economic_event_id from enterprise_decision_alternative_cost_refs where alternative_revision_id=${value.id} and organization_id=${value.organizationId} and data_mode=${value.dataMode} order by id`,
+        )
     const expectedCosts = value.components
       .flatMap((component) =>
         component.costLines.map((line) => ({
@@ -507,6 +547,63 @@ export class DrizzleDecisionCaseRepository implements DecisionCaseRepository {
     const result = await this.database.execute(
       sql`select a.* from enterprise_decision_alternative_revisions a join enterprise_decision_case_alternatives r on r.alternative_revision_id=a.id and r.case_revision_id=a.case_revision_id and r.organization_id=a.organization_id and r.data_mode=a.data_mode where a.case_revision_id=${caseRevisionId} and a.organization_id=${scope.organizationId} and a.data_mode=${scope.dataMode} order by r.display_order`,
     )
-    return Promise.all(result.rows.map((row) => this.readAlternative(row)))
+    if (result.rows.length === 0) return []
+    const grouped = new Map<string, AlternativeChildRows>()
+    const ids = result.rows.map((row) => {
+      const id = String(row.id)
+      try {
+        assertEnterpriseUuid(id)
+      } catch {
+        throw new PlatformError('INTEGRITY_VIOLATION')
+      }
+      if (
+        !sameId(row.organization_id, scope.organizationId) ||
+        row.data_mode !== scope.dataMode ||
+        !sameId(row.case_revision_id, caseRevisionId) ||
+        grouped.has(id.toLowerCase())
+      )
+        throw new PlatformError('INTEGRITY_VIOLATION')
+      grouped.set(id.toLowerCase(), { components: [], classifications: [], costs: [] })
+      return id
+    })
+    // 이 목록 호출의 고정 관계 행만 모읍니다. 각 본문·현재 대상·정책·component 원천 검사는 아래에서 그대로 수행합니다.
+    const requested = sql.join(
+      ids.map((id) => sql`${id}`),
+      sql`, `,
+    )
+    const components = await this.database.execute(sql`
+      select alternative_revision_id,id,service_id,service_revision_id,execution_kind,calculation_run_id,scenario_revision_id,execution_result_hash
+      from enterprise_decision_alternative_components where organization_id=${scope.organizationId} and data_mode=${scope.dataMode}
+      and alternative_revision_id in (${requested}) order by alternative_revision_id,id`)
+    const classifications = await this.database.execute(sql`
+      select alternative_revision_id,component_id,binding_revision_id
+      from enterprise_decision_run_classification_refs where organization_id=${scope.organizationId} and data_mode=${scope.dataMode}
+      and alternative_revision_id in (${requested}) order by alternative_revision_id,component_id,binding_revision_id`)
+    const costs = await this.database.execute(sql`
+      select alternative_revision_id,component_id,id,economic_event_id,source_line_key,recognition_basis,inclusion,included_in_economic_event_id
+      from enterprise_decision_alternative_cost_refs where organization_id=${scope.organizationId} and data_mode=${scope.dataMode}
+      and alternative_revision_id in (${requested}) order by alternative_revision_id,id`)
+    for (const [kind, rows] of [
+      ['components', components.rows],
+      ['classifications', classifications.rows],
+      ['costs', costs.rows],
+    ] as const) {
+      for (const raw of rows) {
+        const owner = grouped.get(String(raw.alternative_revision_id).toLowerCase())
+        if (!owner) throw new PlatformError('INTEGRITY_VIOLATION')
+        owner[kind].push(
+          Object.fromEntries(
+            Object.entries(raw).filter(([key]) => key !== 'alternative_revision_id'),
+          ),
+        )
+      }
+    }
+    return Promise.all(
+      result.rows.map((row) => {
+        const children = grouped.get(String(row.id).toLowerCase())
+        if (!children) throw new PlatformError('INTEGRITY_VIOLATION')
+        return this.readAlternative(row, children)
+      }),
+    )
   }
 }

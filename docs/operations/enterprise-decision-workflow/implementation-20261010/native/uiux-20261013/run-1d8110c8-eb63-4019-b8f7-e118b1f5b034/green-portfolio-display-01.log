@@ -1,0 +1,23 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ✓ |db| test/integration/application/enterprise/decision-portfolio-view.test.ts > 고정 투자 조합 조회 > 평가를 임의로 선택하지 않고 저장 목록과 현재 선택을 별도로 제공합니다 106ms
+ ✓ |db| test/integration/application/enterprise/decision-portfolio-view.test.ts > 고정 투자 조합 조회 > 지정한 원문 비용과 미확인 역할·용량을 보존하며 GET으로 쓰지 않습니다 105ms
+ ✓ |db| test/integration/application/enterprise/decision-portfolio-view.test.ts > 고정 투자 조합 조회 > 명시 비교만 제공하고 다른 mode와 잘못된 fingerprint를 거부합니다 158ms
+ ✓ |db| test/integration/application/enterprise/decision-portfolio-view.test.ts > 고정 투자 조합 조회 > GET factory가 명시 평가를 반환하고 중복 query를 거부합니다 143ms
+ ✓ |db| test/integration/application/enterprise/decision-portfolio-view.test.ts > 고정 투자 조합 조회 > 첫 snapshot 뒤 실제 membership을 회수하면 응답 전체를 거부합니다 50ms
+ ✓ |db| test/integration/application/enterprise/decision-portfolio-view.test.ts > 고정 조합·후보 이름의 표시 투영 > 목록·명시 선택·비교에 고정 이름을 투영하고 document/hash를 그대로 보존합니다 112ms
+ ✓ |db| test/integration/application/enterprise/decision-portfolio-view.test.ts > 고정 조합·후보 이름의 표시 투영 > S read가 저장 네 참조를 유지하며 과거 개정의 case identity와 이름을 제공합니다 52ms
+ ✓ |db| test/integration/application/enterprise/decision-portfolio-view.test.ts > 고정 조합·후보 이름의 표시 투영 > current head의 이름을 바꿔도 페이지 밖의 과거 선택·비교와 지문을 유지합니다 363ms
+ ✓ |db| test/integration/application/enterprise/decision-portfolio-view.test.ts > 새 고정 이름의 현재 권리 > X01 이름을 반환하기 전에 비선택 대안의 근거 권리를 다시 검사합니다 1916ms
+ ✓ |db| test/integration/application/enterprise/decision-portfolio-view.test.ts > 새 고정 이름의 현재 권리 > S 이름을 반환하기 전에 비선택 대안의 근거 권리를 다시 검사합니다 2195ms
+ ✓ |dom| test/unit/presentation/enterprise/server-navigation-guard.test.tsx > S 투자 편집 중 명시적인 화면 이동 > 수정하지 않았다면 추가 확인 없이 기존 링크 이동을 허용합니다 174ms
+ ✓ |dom| test/unit/presentation/enterprise/server-navigation-guard.test.tsx > S 투자 편집 중 명시적인 화면 이동 > 취소하면 초안과 URL을 유지하며 이동 링크로 초점을 돌립니다 141ms
+ ✓ |dom| test/unit/presentation/enterprise/server-navigation-guard.test.tsx > S 투자 편집 중 명시적인 화면 이동 > 변경을 버리는 명시적 확인 뒤 목적지로 한 번 이동합니다 106ms
+ ✓ |dom| test/unit/presentation/enterprise/server-navigation-guard.test.tsx > S 투자 편집 중 명시적인 화면 이동 > Escape의 dialog cancel도 이동을 실행하지 않습니다 69ms
+
+ Test Files  2 passed (2)
+      Tests  14 passed (14)
+   Start at  23:22:32
+   Duration  24.01s (tests 52%, transform 32%, import 11%, environment 4%, setup 1%)
+

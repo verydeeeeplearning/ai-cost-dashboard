@@ -1,5 +1,6 @@
 import { canonicalJson } from '@/application/mappers/canonical-json'
 import { PlatformError } from '@/application/platform/platform-errors'
+import { supplyChainReviewSummary } from '../mappers/supply-chain-review-summary'
 import type { RequestContext } from '@/application/platform/request-context'
 import {
   assertEnterpriseScope,
@@ -121,12 +122,23 @@ export function enterpriseReviewCsv(report: EnterpriseReviewReport): string {
     ['currency', report.currency ?? ''],
     ['returnPosition', JSON.stringify(report.returnPosition)],
   ]
-  if (report.document) rows.push(['fixedDocument', JSON.stringify(report.document)])
-  else rows.push(['restriction', 'CURRENT_INPUT_ACCESS_RESTRICTED'])
+  if (report.document) {
+    if (report.document.format === 'ai-cost-dashboard/token-supply-chain-evaluation')
+      rows.push(
+        ...supplyChainReviewSummary(report.document).map(([label, value]) => [label, value]),
+      )
+    rows.push(['fixedDocument', JSON.stringify(report.document)])
+  } else rows.push(['restriction', 'CURRENT_INPUT_ACCESS_RESTRICTED'])
   return '\uFEFF' + rows.map((r) => r.map(reviewCsvCell).join(',')).join('\r\n') + '\r\n'
 }
 function printable(report: EnterpriseReviewReport) {
-  return `<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${escapeHtml(report.name)}</title></head><body><main><h1>${escapeHtml(report.name)}</h1><p>${escapeHtml(report.period.start)} — ${escapeHtml(report.period.end)}</p><p>고정 실행 ${escapeHtml(report.fixed.runId)} / ${escapeHtml(report.fixed.fingerprint)}</p><p>출력 정책 ${report.outputPolicy.version} · ${report.outputPolicy.projection} · 합성 의존 ${report.syntheticDependency ? '있음' : '없음'}</p><pre>${escapeHtml(JSON.stringify(report, null, 2))}</pre></main></body></html>`
+  const summary =
+    report.document?.format === 'ai-cost-dashboard/token-supply-chain-evaluation'
+      ? `<dl>${supplyChainReviewSummary(report.document)
+          .map(([label, value]) => `<dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd>`)
+          .join('')}</dl>`
+      : ''
+  return `<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${escapeHtml(report.name)}</title></head><body><main><h1>${escapeHtml(report.name)}</h1><p>${escapeHtml(report.period.start)} — ${escapeHtml(report.period.end)}</p><p>고정 실행 ${escapeHtml(report.fixed.runId)} / ${escapeHtml(report.fixed.fingerprint)}</p><p>출력 정책 ${report.outputPolicy.version} · ${report.outputPolicy.projection} · 합성 의존 ${report.syntheticDependency ? '있음' : '없음'}</p>${summary}<pre>${escapeHtml(JSON.stringify(report, null, 2))}</pre></main></body></html>`
 }
 /** 계산·최신 금액 조회 없이 고정 문서에서 허용된 보고를 만든다. GET 감사/공유/승인 사건을 저장하지 않는다. */
 export class ExportPortfolioReview {

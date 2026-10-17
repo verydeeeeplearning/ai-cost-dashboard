@@ -1,0 +1,26 @@
+검사 완료 (main, 리비전 fs-60a4037e4b9c04bc): FAIL 3, PASS 15
+  FAIL core-task:same-evaluation-review: 2단계 실패: Locator.wait_for: Timeout 5000ms exceeded.
+  FAIL core-task:authorized-notification-view: 2단계 실패: Locator.wait_for: Timeout 5000ms exceeded.
+  FAIL review.craft: 점수 26/40(65%), 기준 70%
+  [blocker] m-task-58be728258: 핵심 과업 'same-evaluation-review'이 2단계에서 멈춘다: Locator.wait_for: Timeout 5000ms exceeded.
+      수정 방향: 실패한 단계의 요소와 동작을 수정한다.
+  [blocker] m-task-e5ce963ea8: 핵심 과업 'authorized-notification-view'이 2단계에서 멈춘다: Locator.wait_for: Timeout 5000ms exceeded.
+      수정 방향: 실패한 단계의 요소와 동작을 수정한다.
+  [major] r-1: 비교 불가에서 먼저 확인할 근거와 다음 행동이 연결되지 않습니다.
+      수정 방향: clarify: 기존 point와 onDetails로 우선 근거를 엽니다.
+  [minor] r-2: 개별 안건 결정 검토와 전사 투자 승인 메뉴의 위치가 불명확합니다.
+      수정 방향: clarify: 기존 URL·승인 구분을 유지하며 현재 단계를 설명합니다.
+  [minor] r-3: 모바일 상단 반복 문맥과 작은 판단 본문 때문에 핵심 비교가 늦게 보입니다.
+      수정 방향: adapt: 의미를 보존하며 반복 문맥·간격을 줄이고 판단 본문을 키웁니다.
+  [minor] r-4: 그래프 행에서 근거를 여는 동작이 눈에 보이지 않습니다.
+      수정 방향: clarify: 기존 행 버튼의 비용/품질 근거 보기 문구를 표시합니다.
+  [minor] r-5: 320px 근거 패널의 닫기 버튼이 두 줄로 표시됩니다.
+      수정 방향: adapt: 닫기의 최소 폭·줄바꿈·터치 영역을 보완합니다.
+  캡처 entry@320: C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\src\presentation\.design-autopilot\runs\20261012-083515-8db2\evidence\ev-0028.png
+  캡처 entry@390: C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\src\presentation\.design-autopilot\runs\20261012-083515-8db2\evidence\ev-0030.png
+  캡처 entry@1440: C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\src\presentation\.design-autopilot\runs\20261012-083515-8db2\evidence\ev-0032.png
+  캡처 http://localhost:3198/enterprise/00000000-0000-4000-8000-000000000201/decision-cases/5729fec4-507f-8402-83ff-3d59b9ca7ec2/review?dataMode=demo&evaluationRunId=82a6ce61-029a-81ba-816d-f4dbb531f6e4&fingerprint=aee937e6bff17ee4d4c0126cae891e6a0c863448436b53b1d54cbb27be9bfe77@320: C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\src\presentation\.design-autopilot\runs\20261012-083515-8db2\evidence\ev-0034.png
+  캡처 http://localhost:3198/enterprise/00000000-0000-4000-8000-000000000201/decision-cases/5729fec4-507f-8402-83ff-3d59b9ca7ec2/review?dataMode=demo&evaluationRunId=82a6ce61-029a-81ba-816d-f4dbb531f6e4&fingerprint=aee937e6bff17ee4d4c0126cae891e6a0c863448436b53b1d54cbb27be9bfe77@390: C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\src\presentation\.design-autopilot\runs\20261012-083515-8db2\evidence\ev-0036.png
+  캡처 http://localhost:3198/enterprise/00000000-0000-4000-8000-000000000201/decision-cases/5729fec4-507f-8402-83ff-3d59b9ca7ec2/review?dataMode=demo&evaluationRunId=82a6ce61-029a-81ba-816d-f4dbb531f6e4&fingerprint=aee937e6bff17ee4d4c0126cae891e6a0c863448436b53b1d54cbb27be9bfe77@1440: C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\src\presentation\.design-autopilot\runs\20261012-083515-8db2\evidence\ev-0038.png
+  확인 필요 표시: synthetic = 합성 시연 데이터
+중대한 열린 문제: 3건

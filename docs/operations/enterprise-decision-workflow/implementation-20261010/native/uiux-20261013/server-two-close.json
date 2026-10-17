@@ -1,0 +1,67 @@
+{
+  "utc": "2026-10-14T12:20:58.142348+00:00",
+  "userScope": "실패한거 수정하고 종료하자",
+  "status": "source_fix_finished_runtime_recheck_not_run",
+  "changedFiles": [
+    "test/e2e/enterprise-ui-server/server.spec.ts"
+  ],
+  "ownedSourceCount": 183,
+  "sourceSha256": "9747ed807b00ac5f8963caa60cbb77051094e54b0642c7dc28d0351aac5ef07a",
+  "beforeBackup": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/server-two-before-779805b3-290d-4eee-bbf5-219e7ac2ff83/00.before",
+  "fixedCauses": [
+    "새로고침 뒤 복원된 실적 탭에서 TC 버튼을 찾던 순서",
+    "실제 tab인 TC 고정을 button으로 찾던 selector"
+  ],
+  "preserved": [
+    "원9개 제목과ID",
+    "기존 제한시간·skip",
+    "금액·정정·CAS·과거 개정·무쓰기·withdrawn·비회원404 기대값"
+  ],
+  "staticChecks": [
+    {
+      "name": "server-two-typecheck",
+      "result": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/run-1254b8a0-9e5f-4b8b-bb52-d7e354499584/server-two-typecheck-result.json",
+      "exitCode": 0,
+      "sourceMatch": true
+    },
+    {
+      "name": "server-two-eslint",
+      "result": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/run-edfee477-cde6-4c4d-94ca-cff92deec5ce/server-two-eslint-result.json",
+      "exitCode": 0,
+      "sourceMatch": true
+    },
+    {
+      "name": "server-two-format-check",
+      "result": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/run-63500ecb-27e5-4754-bb5b-9a10514432bd/server-two-format-check-result.json",
+      "exitCode": 0,
+      "sourceMatch": true
+    }
+  ],
+  "lastActualServerRun": {
+    "passed": 7,
+    "failed": 2,
+    "run": "0b2c19b7-67a7-4503-9c6d-91f1bb16cb2f"
+  },
+  "runtimeRecheck": {
+    "status": "not_run_preflight_budget",
+    "wrapper": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/quality-required-e2e-a93e3efc-6041-4997-ba3b-ff458a40a47c",
+    "totalBytes": 78993870208,
+    "reservationBytes": 1073741824,
+    "capBytes": 80000000000,
+    "overBudgetBytes": 67612032,
+    "testServerStarted": false
+  },
+  "cleanupAttempts": {
+    "automaticApprovalRejected": true,
+    "reason": "blocked by policy",
+    "commandsExecuted": false,
+    "generatedArchive": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/generated-eight-4ef6764e-24cf-4731-8fe0-4f1e9c493a03.json",
+    "allEightOriginalFilesIntact": true
+  },
+  "protected156Unchanged": true,
+  "sourceUnchangedDuringChecks": true,
+  "currentParentQaRunning": false,
+  "performanceExcluded": true,
+  "globalCompletionClaimed": false,
+  "commitPushDeployExecuted": false
+}

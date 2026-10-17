@@ -1,0 +1,25 @@
+UI_NEXT_CONFIG_INJECTED
+✓ Running next.config took 16ms
+
+  We detected TypeScript in your project and reconfigured your tsconfig.json file for you.
+  The following suggested values were added to your tsconfig.json. These values can be changed to fit your project's needs:
+
+  	- include was updated to add '.data/enterprise-test-runs/1c7a283e-fae5-406b-8443-486b89f07d8b/decision-next/types/**/*.ts'
+  	- include was updated to add '.data/enterprise-test-runs/1c7a283e-fae5-406b-8443-486b89f07d8b/decision-next/dev/types/**/*.ts'
+
+UI_NEXT_CONFIG_INJECTED
+READY http://127.0.0.1:3198 PID 73900
+○ Compiling /enterprise/[organizationId]/decision-cases/[caseId]/workspace ...
+ GET /enterprise/00000000-0000-4000-8000-000000000201/decision-cases/bbf3d720-22ee-81e7-8ab7-0f111dd9b0e6/workspace?dataMode=demo&evaluationRunId=902effa5-26f1-855d-8107-d498dd076a35 200 in 13.7s (next.js: 13.3s, application-code: 457ms)
+○ Compiling /api/me ...
+ GET /api/me 200 in 15.2s (next.js: 14.0s, proxy.ts: 225ms, application-code: 981ms)
+ GET /api/me 200 in 37ms (next.js: 11ms, proxy.ts: 10ms, application-code: 16ms)
+○ Compiling /api/organizations/[organizationId]/enterprise/views/decision-cases/[caseId] ...
+ GET /enterprise/00000000-0000-4000-8000-000000000201/decision-cases/bbf3d720-22ee-81e7-8ab7-0f111dd9b0e6/workspace?dataMode=demo&evaluationRunId=902effa5-26f1-855d-8107-d498dd076a35 200 in 280ms (next.js: 144ms, application-code: 136ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/decision-cases/bbf3d720-22ee-81e7-8ab7-0f111dd9b0e6?dataMode=demo&evaluationRunId=902effa5-26f1-855d-8107-d498dd076a35 200 in 11.8s (next.js: 8.3s, proxy.ts: 9ms, application-code: 3.5s)
+○ Compiling /api/organizations/[organizationId]/enterprise/decision-cases/[caseId]/review-requests ...
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/bbf3d720-22ee-81e7-8ab7-0f111dd9b0e6/review-requests?dataMode=demo&evaluationRunId=902effa5-26f1-855d-8107-d498dd076a35 200 in 16.8s (next.js: 13.5s, proxy.ts: 23ms, application-code: 3.3s)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/bbf3d720-22ee-81e7-8ab7-0f111dd9b0e6?dataMode=demo 200 in 16.8s (next.js: 13.5s, proxy.ts: 23ms, application-code: 3.3s)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/bbf3d720-22ee-81e7-8ab7-0f111dd9b0e6/analysis-jobs?dataMode=demo&evaluationRunId=902effa5-26f1-855d-8107-d498dd076a35 200 in 16.8s (next.js: 12.4s, proxy.ts: 23ms, application-code: 4.4s)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/decision-cases/bbf3d720-22ee-81e7-8ab7-0f111dd9b0e6/public-electricity?dataMode=demo&evaluationRunId=902effa5-26f1-855d-8107-d498dd076a35&fingerprint=904a497379fa5af0a668c8d0c71d329e277b6873d5da56421fab721d474be976&alternativeRevisionId=27161185-2ab4-8ae4-8347-876c680455c3 200 in 5.3s (next.js: 3.8s, proxy.ts: 8ms, application-code: 1489ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/bbf3d720-22ee-81e7-8ab7-0f111dd9b0e6/evaluations/902effa5-26f1-855d-8107-d498dd076a35/public-electricity/from-profile 403 in 4.7s (next.js: 3.8s, proxy.ts: 10ms, application-code: 874ms)

@@ -10,6 +10,31 @@ import {
 } from '../../support/enterprise-test-storage'
 
 describe('새 시험 디스크의 공유 상한과 원본 보존', () => {
+  it('DB 종료 뒤 같은 누적 루트와 상한을 독립 프로세스로 전량 확인하고 원본을 보존한다', async () => {
+    const root = await mkdtemp(join(tmpdir(), 'enterprise-storage-postflight-'))
+    const budget = new EnterpriseDiskFixtureBudget(randomUUID(), root, async () => 100 * 1024 ** 3)
+    const directory = await budget.reserve('closed-oracle')
+    const bytes = Buffer.alloc(42, 7),
+      path = join(directory, 'retained.bin')
+    await writeFile(path, bytes, { flag: 'wx' })
+    await budget.closed(directory, 'closed-oracle')
+    const receipt = (await readdir(budget.directory)).find((name) =>
+      name.startsWith('postflight-closed-'),
+    )
+    expect(receipt).toBeDefined()
+    const checked = JSON.parse(await readFile(join(budget.directory, receipt!), 'utf8'))
+    expect(checked).toMatchObject({
+      root,
+      maxTotalBytes: enterpriseDiskLimits.maxTotalBytes,
+      additionalBytes: 0,
+      guardParentPid: process.pid,
+      directory,
+      purpose: 'closed-oracle',
+    })
+    expect(checked.logicalBytes).toBeGreaterThan(42)
+    expect(checked.guardPid).not.toBe(process.pid)
+    expect(await readFile(path)).toEqual(bytes)
+  })
   it('이전 실행들이 누적 상한을 넘으면 새 실행 폴더도 만들지 않고 기존 bytes를 보존한다', async () => {
     const root = await mkdtemp(join(tmpdir(), 'enterprise-storage-total-')),
       previous = join(root, randomUUID())

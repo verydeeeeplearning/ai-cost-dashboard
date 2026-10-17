@@ -1,0 +1,60 @@
+{
+  "schema_version": "0.3",
+  "request": "계속 작업 진행하자",
+  "product": "ACP Token Supply Chain Optimizer의 기존 Enterprise 의사결정 화면과 공통 상단 도구를 검토하고 보완합니다.",
+  "users": [
+    {
+      "who": "기업 예산·사업 책임자, AI 투자 검토 담당자",
+      "it_skill": "보통",
+      "frequency": "고객 검증 전·검토 시 사용"
+    }
+  ],
+  "core_tasks": [
+    "같은 고정 평가의 비용·품질·미확인 조건을 확인한다",
+    "같은 평가로 결정 검토를 연다",
+    "현재 조직의 알림·도움말·표시 모드를 사용한다"
+  ],
+  "mode": "operate",
+  "locale": "ko-KR",
+  "tone_words": [
+    "ACP Cost Intelligence UI를 참고해서 디자인과 UI/UX를 고도화"
+  ],
+  "tone_notes": "기존 ACP 제품군 방향과 승인된 정보 순서를 유지하는 보완 작업입니다.",
+  "existing_assets": {
+    "brand_colors": [
+      "기존 승인된 ACP 토큰"
+    ],
+    "fonts": [
+      "기존 로컬 Pretendard"
+    ],
+    "design_system": "../../DESIGN.md",
+    "notes": "실제 Next 루트는 두 단계 위입니다. 실행 제어기의 스냅샷·코드 지문은 presentation 276개 파일 범위이며 전체 저장소 검증으로 확대하지 않습니다."
+  },
+  "facts": [
+    {
+      "fact": "브랜드·Enterprise 우선·ACP 연결 제품 관계·상단 네 기능은 사용자 확정입니다.",
+      "source": "대화의 이전 사용자 답변과 구현 지시"
+    },
+    {
+      "fact": "고객 자료는 합성 fixture이며 실제 CI·고객 연결은 보류입니다.",
+      "source": "AGENTS.md와 HANDOFF.md"
+    }
+  ],
+  "assumptions": [
+    {
+      "assumption": "기존 화면의 대비·정보 순서·도구 조작을 먼저 보완합니다.",
+      "why": "사용자가 기존 설계를 구현하도록 승인한 뒤 계속 진행을 지시했습니다.",
+      "risk": "낮음"
+    }
+  ],
+  "business_unknowns": [
+    "실제 고객 품질·비용·계약·ROI는 확보되지 않았습니다."
+  ],
+  "out_of_scope": [
+    "새 브랜드 방향 선택",
+    "계산·권한·URL·DB 변경",
+    "실제 고객/CI 연결",
+    "운영 변경·push·배포"
+  ],
+  "conflicts": []
+}

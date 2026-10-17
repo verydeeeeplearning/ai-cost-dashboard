@@ -1,0 +1,26 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |dom| test/unit/presentation/enterprise/decision-workspace-gpu.test.tsx (8 tests | 1 failed | 7 skipped) 27ms
+   × 새 평가에 이미 고정한 GPU 설정은 읽기용으로 복원하고 추가 저장을 허용하지 않습니다 25ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/decision-workspace-gpu.test.tsx > 새 평가에 이미 고정한 GPU 설정은 읽기용으로 복원하고 추가 저장을 허용하지 않습니다
+AssertionError: expected 0 to be greater than 0
+ ❯ test/unit/presentation/enterprise/decision-workspace-gpu.test.tsx:238:45
+    236|   const f = await setup(),
+    237|     api = new PlatformApiClient({ getToken: async () => null })
+    238|   expect(f.view.table[0]!.tcaInputs.length).toBeGreaterThan(0)
+       |                                             ^
+    239|   const view = {
+    240|     ...f.view,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 skipped (8)
+   Start at  11:41:06
+   Duration  5.43s (environment 47%, import 29%, setup 14%, transform 9%, tests 1%)
+

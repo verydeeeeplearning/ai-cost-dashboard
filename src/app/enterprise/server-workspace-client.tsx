@@ -2,11 +2,12 @@
 import { useEffect, useState } from 'react'
 import type { BusinessServiceListDto } from '@/application/enterprise/dtos/services'
 import { EnterpriseApiClient } from '@/infrastructure/api-client/enterprise-api-client'
-import { EnterpriseShell, enterpriseContextHref } from '@/presentation/enterprise/enterprise-shell'
+import { EnterpriseShell } from '@/presentation/enterprise/enterprise-shell'
+import { ServerNavigationGuard } from './server/server-navigation-guard'
+import { ServerCommandErrorView } from '@/presentation/enterprise/server-command-error-view'
 import { workspaceShellContext } from '@/app/enterprise/server/server-workspace-shell-context'
 import {
   ScreenAction,
-  ScreenLink,
   ScreenNotice,
   ScreenPanel,
   ScreenTable,
@@ -31,8 +32,8 @@ import {
   useServerInitialLoad,
 } from '@/app/enterprise/server/server-workspace-session'
 import { ServerDemoClient } from './server-demo-client'
+import { ServerReadableState } from '@/presentation/enterprise/server-readable-state'
 import styles from '@/presentation/enterprise/screens.module.css'
-import workspaceStyles from '@/presentation/enterprise/server-workspace.module.css'
 const services = new EnterpriseApiClient(serverWorkspaceApi)
 function Overview({ bootstrap: b }: { bootstrap: ServerWorkspaceBootstrap }) {
   const [list, setList] = useState<BusinessServiceListDto | null>(null),
@@ -45,8 +46,12 @@ function Overview({ bootstrap: b }: { bootstrap: ServerWorkspaceBootstrap }) {
   useServerInitialLoad(load, command.run)
   return (
     <ScreenPanel title="서버 업무 요약">
-      {command.error && <p role="alert">{command.error}</p>}
-      <ScreenAction unavailable={command.busy} onClick={() => void command.run(load)}>
+      <ServerCommandErrorView error={command.error} details={command.errorDetails} />
+      <ScreenAction
+        unavailable={command.busy}
+        unavailableReason="현재 서버 업무를 조회하고 있습니다."
+        onClick={() => void command.run(load)}
+      >
         현재 서버 업무 목록 조회
       </ScreenAction>
       {list && (
@@ -54,7 +59,9 @@ function Overview({ bootstrap: b }: { bootstrap: ServerWorkspaceBootstrap }) {
           {list.items.map((v) => (
             <tr key={v.service.id}>
               <th scope="row">{v.revision.name}</th>
-              <td>{v.revision.lifecycleState}</td>
+              <td>
+                <ServerReadableState kind="service" value={v.revision.lifecycleState} />
+              </td>
               <td>{v.revision.id}</td>
               <td>{v.service.generation}</td>
             </tr>
@@ -66,7 +73,9 @@ function Overview({ bootstrap: b }: { bootstrap: ServerWorkspaceBootstrap }) {
 }
 export function ServerWorkspaceClient({ screenId }: { screenId: ServerScreenId }) {
   const [bootstrap, setBootstrap] = useState<ServerWorkspaceBootstrap | null>(null),
-    [error, setError] = useState('')
+    [error, setError] = useState(''),
+    [dirty, setDirty] = useState(false),
+    [sessionKey, setSessionKey] = useState('')
   useEffect(() => {
     const controller = new AbortController()
     let active = true
@@ -83,6 +92,9 @@ export function ServerWorkspaceClient({ screenId }: { screenId: ServerScreenId }
           if (!r.ok) throw new Error('합성 고정 참조가 준비되지 않았습니다.')
           const b = (await r.json()) as ServerWorkspaceBootstrap
           controller.signal.throwIfAborted()
+          // UI 문맥의 세대입니다. 실제 고객 인증 세션을 의미하지 않습니다.
+          setSessionKey(crypto.randomUUID())
+          setDirty(false)
           setBootstrap(b)
         } catch (e) {
           if (!controller.signal.aborted)
@@ -113,11 +125,12 @@ export function ServerWorkspaceClient({ screenId }: { screenId: ServerScreenId }
       }
       dto={{
         title: serverScreenNames[screenId],
-        periodLabel: '합성 자료 · 로컬 서버 고정 개정',
+        periodLabel: '고정 개정',
         dataMode: 'demo',
         actions: { freeze: { reason: '화면별 서버 저장 버튼을 이용합니다.' } },
       }}
       navHrefs={{
+        analysis: '/enterprise/demo/analysis',
         home: '/enterprise/synthetic-server/screens/overview',
         case: '/enterprise/synthetic-server/screens/service',
         cost: '/enterprise/synthetic-server/screens/comparison',
@@ -129,22 +142,13 @@ export function ServerWorkspaceClient({ screenId }: { screenId: ServerScreenId }
     >
       <div className={styles.stack}>
         <ScreenNotice title="전용 로컬 서버 저장">
-          합성 자료를 실제 typed HTTP handler·격리 DB에 저장합니다. 고객 연동·실인증·운영 인수는
-          별도입니다.
+          검토 자료를 화면별 저장 기능으로 고정합니다. 고객 연동과 운영 인수는 별도입니다.
         </ScreenNotice>
-        <nav aria-label="서버 11개 화면" className={workspaceStyles.screenNav}>
-          {Object.entries(serverScreenNames).map(([id, label]) => (
-            <ScreenLink
-              key={id}
-              href={enterpriseContextHref(
-                `/enterprise/synthetic-server/screens/${id}`,
-                bootstrap ? workspaceShellContext(bootstrap) : undefined,
-              )}
-            >
-              {label}
-            </ScreenLink>
-          ))}
-        </nav>
+        <ServerNavigationGuard
+          screenId={screenId}
+          context={bootstrap ? workspaceShellContext(bootstrap) : undefined}
+          dirty={dirty}
+        />
         {error && <p role="alert">{error}</p>}
         {!bootstrap && !error && <p role="status">서버 고정 참조 확인 중</p>}
         {bootstrap && (
@@ -164,6 +168,8 @@ export function ServerWorkspaceClient({ screenId }: { screenId: ServerScreenId }
             {(screenId === 'resources' || screenId === 'contracts' || screenId === 'portfolio') && (
               <ServerInvestmentPanel
                 bootstrap={bootstrap}
+                sessionKey={sessionKey}
+                onDirtyChange={setDirty}
                 kind={
                   screenId === 'resources'
                     ? 'resource'

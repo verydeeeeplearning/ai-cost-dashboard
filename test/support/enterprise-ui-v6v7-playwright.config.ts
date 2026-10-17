@@ -1,6 +1,7 @@
+import { enterpriseUiOrigin, enterpriseUiOutputRoot } from './enterprise-ui-runtime-paths'
 import { resolve } from 'node:path'
 import { defineConfig } from '@playwright/test'
-const output = process.env.ENTERPRISE_UI_REPAIR_OUTPUT ?? 'output/enterprise-ui-v6v7/final'
+const output = enterpriseUiOutputRoot('output/enterprise-ui-v6v7/final')
 export default defineConfig({
   testDir: '../e2e/enterprise-ui-v6v7',
   outputDir: resolve(output, 'browser'),
@@ -9,7 +10,7 @@ export default defineConfig({
   timeout: 300000,
   reporter: [['list'], ['json', { outputFile: resolve(output, 'browser-results.json') }]],
   use: {
-    baseURL: 'http://127.0.0.1:3192',
+    baseURL: enterpriseUiOrigin(3192),
     locale: 'ko-KR',
     actionTimeout: 30000,
     navigationTimeout: 60000,

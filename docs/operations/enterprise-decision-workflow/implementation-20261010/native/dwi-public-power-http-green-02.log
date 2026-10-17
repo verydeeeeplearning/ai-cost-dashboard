@@ -1,0 +1,59 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/public-electricity.test.ts (1 test | 1 failed) 16986ms
+   × 고정 공개 HWPX와 시스템 전력 설정을 정상 API로 저장하고 부분 TCA·새 안건 평가로 소비합니다 9468ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/public-electricity.test.ts > 고정 공개 HWPX와 시스템 전력 설정을 정상 API로 저장하고 부분 TCA·새 안건 평가로 소비합니다
+PlatformError: INTEGRITY_VIOLATION
+ ❯ work src/application/enterprise/use-cases/public-electricity-costs.ts:239:29
+    237|         return this.output(input, prepared, workflow, tx)
+    238|       } catch (error) {
+    239|         throw Object.assign(new PlatformError('INTEGRITY_VIOLATION'), …
+       |                             ^
+    240|       }
+    241|     }
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/base.ts:514:24
+
+Caused by: ZodError: [
+  {
+    "code": "unrecognized_keys",
+    "keys": [
+      "caseId",
+      "evaluationRunId",
+      "evaluationFingerprint",
+      "alternativeRevisionId"
+    ],
+    "path": [],
+    "message": "Unrecognized keys: \"caseId\", \"evaluationRunId\", \"evaluationFingerprint\", \"alternativeRevisionId\""
+  }
+]
+ ❯ parseTcaRevision src/infrastructure/persistence/tca-ledger-schema.ts:332:17
+ ❯ DrizzleCostLedgerRepository.insertBoundaryRevision src/infrastructure/db/repositories/tca-ledger-store.ts:464:19
+ ❯ work src/application/enterprise/use-cases/public-electricity-costs.ts:151:30
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-JDT7TZ73.js:8:1744
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { _zod: { def: [ { code: 'unrecognized_keys', keys: [ 'caseId', 'evaluationRunId', 'evaluationFingerprint', 'alternativeRevisionId' ], path: [], message: 'Unrecognized keys: "caseId", "evaluationRunId", "evaluationFingerprint", "alternativeRevisionId"' } ], constr: 'Function<ZodError>', traits: { constructor: 'Function<Set>', has: 'Function<has>', add: 'Function<add>', delete: 'Function<delete>', clear: 'Function<clear>', entries: 'Function<entries>', forEach: 'Function<forEach>', size: 2, values: 'Function<values>', keys: 'Function<values>', union: 'Function<union>', intersection: 'Function<intersection>', difference: 'Function<difference>', symmetricDifference: 'Function<symmetricDifference>', isSubsetOf: 'Function<isSubsetOf>', isSupersetOf: 'Function<isSupersetOf>', isDisjointFrom: 'Function<isDisjointFrom>' }, message: '[
+  {
+    "code": "unrecognized_keys",
+    "keys": [
+      "caseId",
+      "evaluationRunId",
+      "evaluationFingerprint",
+      "alternativeRevisionId"
+    ],
+    "path": [],
+    "message": "Unrecognized keys: \"caseId\", \"evaluationRunId\", \"evaluationFingerprint\", \"alternativeRevisionId\""
+  }
+]' }, issues: [ { code: 'unrecognized_keys', keys: [ 'caseId', 'evaluationRunId', 'evaluationFingerprint', 'alternativeRevisionId' ], path: [], message: 'Unrecognized keys: "caseId", "evaluationRunId", "evaluationFingerprint", "alternativeRevisionId"' } ], format: 'Function<anonymous>', flatten: 'Function<anonymous>', addIssue: 'Function<anonymous>', addIssues: 'Function<anonymous>', isEmpty: false }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  04:18:47
+   Duration  26.82s (tests 64%, transform 28%, import 9%)
+

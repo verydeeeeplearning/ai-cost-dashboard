@@ -76,6 +76,9 @@ export class DrizzleDecisionWorkflowRepository implements DecisionWorkflowReposi
     )
     const row = rows.rows[0]
     if (!row) return null
+    return this.revision(row)
+  }
+  private revision(row: Record<string, unknown>) {
     const parsed = decisionWorkflowRevisionSchema.safeParse(row.payload)
     if (!parsed.success) throw new PlatformError('INTEGRITY_VIOLATION')
     const v = parsed.data
@@ -102,6 +105,45 @@ export class DrizzleDecisionWorkflowRepository implements DecisionWorkflowReposi
     )
       throw new PlatformError('INTEGRITY_VIOLATION')
     return v
+  }
+  async currentWorkItems(scope: EnterpriseScope) {
+    assertEnterpriseScope(scope)
+    const rows = await this.database.execute(sql`
+      select to_jsonb(e) as identity,to_jsonb(r) as revision
+      from enterprise_workflow_records e left join enterprise_workflow_revisions r
+        on r.id=e.current_revision_id and r.entity_id=e.id
+        and r.organization_id=e.organization_id and r.data_mode=e.data_mode
+      where e.organization_id=${scope.organizationId} and e.data_mode=${scope.dataMode}
+        and e.kind='work_item' and e.current_revision_id is not null order by e.id limit 501`)
+    if (rows.rows.length > 500)
+      throw new PlatformError('VALIDATION_REQUIRED', 'WORK_ITEM_LIST_LIMIT')
+    return rows.rows.map((row) => {
+      if (
+        !row.identity ||
+        typeof row.identity !== 'object' ||
+        Array.isArray(row.identity) ||
+        !row.revision ||
+        typeof row.revision !== 'object' ||
+        Array.isArray(row.revision)
+      )
+        throw new PlatformError('INTEGRITY_VIOLATION')
+      const identity = this.identity(Object.fromEntries(Object.entries(row.identity)))
+      const revision = this.revision(Object.fromEntries(Object.entries(row.revision)))
+      if (
+        identity.organizationId.toLowerCase() !== scope.organizationId.toLowerCase() ||
+        identity.dataMode !== scope.dataMode ||
+        revision.organizationId.toLowerCase() !== scope.organizationId.toLowerCase() ||
+        revision.dataMode !== scope.dataMode ||
+        identity.kind !== 'work_item' ||
+        revision.kind !== 'work_item' ||
+        revision.schemaVersion !== 1 ||
+        identity.currentRevisionId !== revision.id ||
+        identity.id !== revision.entityId ||
+        identity.generation !== revision.revisionNo
+      )
+        throw new PlatformError('INTEGRITY_VIOLATION')
+      return { identity, revision }
+    })
   }
   async list(scope: EnterpriseScope, query: Parameters<DecisionWorkflowRepository['list']>[1]) {
     assertEnterpriseScope(scope)

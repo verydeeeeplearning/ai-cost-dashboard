@@ -1,0 +1,48 @@
+
+Running 3 tests using 1 worker
+
+(node:306076) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 [chromium] › test\e2e\api-candidate.spec.ts:46:5 › 미분류 최신 모델의 수집 가격은 목록과 비교에 표시하고 적용일·계산 가격을 추정하지 않는다 (9.2s)
+(node:316548) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 2 [chromium] › test\e2e\api-candidate.spec.ts:145:5 › 개별 공급 가격·기준 변경 취소·고정 성능 채택이 보고서와 결과 2에 일치한다 (6.5s)
+  ok 3 [chromium] › test\e2e\api-candidate.spec.ts:198:5 › 부분 초안에 개별 API를 먼저 적용하고 최초 기준을 확인한 뒤 같은 가격으로 전체 계산한다 (6.7s)
+
+
+  1) [chromium] › test\e2e\api-candidate.spec.ts:46:5 › 미분류 최신 모델의 수집 가격은 목록과 비교에 표시하고 적용일·계산 가격을 추정하지 않는다 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByRole('table', { name: '모델별 성능과 비용' }).getByRole('row').filter({ has: getByRole('rowheader', { name: 'Browser Alpha', exact: true }) })
+    Expected substring: "$2"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" getByRole('table', { name: '모델별 성능과 비용' }).getByRole('row').filter({ has: getByRole('rowheader', { name: 'Browser Alpha', exact: true }) }) with timeout 5000ms
+      - waiting for getByRole('table', { name: '모델별 성능과 비용' }).getByRole('row').filter({ has: getByRole('rowheader', { name: 'Browser Alpha', exact: true }) })
+
+
+      137 |     .getByRole('row')
+      138 |     .filter({ has: page.getByRole('rowheader', { name: 'Browser Alpha', exact: true }) })
+    > 139 |   await expect(performance).toContainText('$2')
+          |                             ^
+      140 |   await expect(performance).toContainText('$10')
+      141 |   await expect(performance).toContainText('수집 가격')
+      142 |   await expect(performance).toContainText('계산 조건 확인 필요')
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\api-candidate.spec.ts:139:29
+
+    Error Context: output\token-supply-chain-final-quality-20261013\native\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\api\browser\api-candidate-미분류-최신-모델의-수-6a608-교에-표시하고-적용일·계산-가격을-추정하지-않는다-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\api\browser\api-candidate-미분류-최신-모델의-수-6a608-교에-표시하고-적용일·계산-가격을-추정하지-않는다-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\token-supply-chain-final-quality-20261013\native\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\api\browser\api-candidate-미분류-최신-모델의-수-6a608-교에-표시하고-적용일·계산-가격을-추정하지-않는다-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [chromium] › test\e2e\api-candidate.spec.ts:46:5 › 미분류 최신 모델의 수집 가격은 목록과 비교에 표시하고 적용일·계산 가격을 추정하지 않는다 
+  2 passed (25.1s)

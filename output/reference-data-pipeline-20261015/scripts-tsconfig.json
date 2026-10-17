@@ -1,0 +1,6 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": { "incremental": false },
+  "include": ["../../scripts/data-sync.mts", "../../scripts/verify-reference-pipeline-live.mts"],
+  "exclude": ["../../node_modules"]
+}

@@ -1,0 +1,54 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/infrastructure/enterprise/decision-model-cost-access.test.ts (6 tests | 1 failed) 22ms
+   ❯ 고정 v4 모델 원천의 현재 권리와 유한 부모 DAG (6)
+     × 보고는 별도 원천 목적을 전달하며 일반 읽기 cache로 보고 거부를 우회하지 않습니다 13ms
+ ❯ |node| test/unit/infrastructure/enterprise/published-decision-analysis-labor-inputs.test.ts (9 tests | 1 failed) 38ms
+   ❯ 고정 모델 공개 임금 입력의 같은 transaction 권리와 pin (9)
+     × 처리권만 회수하면 고정 읽기는 유지하며 pin이 변하지 않는다 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/infrastructure/enterprise/decision-model-cost-access.test.ts > 고정 v4 모델 원천의 현재 권리와 유한 부모 DAG > 보고는 별도 원천 목적을 전달하며 일반 읽기 cache로 보고 거부를 우회하지 않습니다
+AssertionError: expected PlatformError: MALFORMED_REQUEST { …(5) } to match object { code: 'EVIDENCE_ACCESS_REVOKED' }
+(5 matching properties omitted from actual)
+
+- Expected
++ Received
+
+- {
+-   "code": "EVIDENCE_ACCESS_REVOKED",
++ PlatformError {
++   "code": "MALFORMED_REQUEST",
+  }
+
+ ❯ test/unit/infrastructure/enterprise/decision-model-cost-access.test.ts:89:87
+     87|     await f.adapter.requireAccess(context,boundary,[source],'read')
+     88|     f.authorize.mockImplementation(async(_context,fixed,_tx,purpose)=>…
+     89|     await expect(f.adapter.requireAccess(context,boundary,[source],'in…
+       |                                                                                       ^
+     90|     f.authorize.mockResolvedValue(f.fixed)
+     91|     await f.adapter.requireAccess(context,boundary,[source],'internal_…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |node| test/unit/infrastructure/enterprise/published-decision-analysis-labor-inputs.test.ts > 고정 모델 공개 임금 입력의 같은 transaction 권리와 pin > 처리권만 회수하면 고정 읽기는 유지하며 pin이 변하지 않는다
+PlatformError: MALFORMED_REQUEST
+ ❯ PublishedDecisionAnalysisLaborInputs.read src/infrastructure/enterprise/published-decision-analysis-labor-inputs.ts:34:13
+     32|       new Set(input.selections.map((s) => s.alternativeRevisionId)).si…
+     33|     )
+     34|       throw new PlatformError('MALFORMED_REQUEST')
+       |             ^
+     35|     await tx.currentAccess.requireReadAccess({
+     36|       actor: context.actor,
+ ❯ test/unit/infrastructure/enterprise/published-decision-analysis-labor-inputs.test.ts:127:28
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 1 passed (3)
+      Tests  2 failed | 39 passed (41)
+   Start at  01:35:46
+   Duration  694ms (transform 67%, import 21%, tests 10%, worker 1%)
+

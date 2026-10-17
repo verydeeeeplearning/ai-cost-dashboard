@@ -6,6 +6,7 @@ import manifest from '@/infrastructure/import/archives/billing-csv-1/manifest.js
 import { ArchivedBillingCsvParser1 } from '@/infrastructure/import/archives/billing-csv-1/billing-csv-parser'
 import { Decimal } from '@/domain/value-objects/decimal'
 import type { BillingOriginalRecord } from '@/domain/enterprise/billing-scope-comparison'
+import { presentationBillingFixture } from './presentation-billing-inputs'
 export const BILLING_DEMO_FIXTURE_IDS = [
   'B-CASH-BASE',
   'B-CASH-CORRECTED',
@@ -23,7 +24,9 @@ const row = (
   tax = 'false',
 ) =>
   `enterprise-demo-account,2026-10-01,${end},cost,${source},invoiced_cost,${amount},USD,${component},synthetic-project,synthetic-workspace,synthetic-model,${tax},false,true,SERVER BUNDLED SYNTHETIC DEMO`
-export function billingDemoFixture(id: string) {
+export function billingDemoFixture(id: string, expectedOrganizationId?: string) {
+  if (id.startsWith('presentation-g06-v1:'))
+    return presentationBillingFixture(id, expectedOrganizationId).fixture
   if (!(BILLING_DEMO_FIXTURE_IDS as readonly string[]).includes(id))
     throw new PlatformError('VALIDATION_FAILED')
   const rows =

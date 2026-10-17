@@ -53,58 +53,74 @@ export function decisionCostChartBars(costs: readonly EnterpriseCostValueDto[]) 
 /** 고정 문서에 없는 추정 범위와 품질 측정값은 복원하지 않습니다. */
 export function decisionComparisonGraphs(
   record: StoredDecisionWorkflowEvaluation,
-  quality?: FixedDecisionServiceQualityView | null,
+  quality?: FixedDecisionServiceQualityView | readonly FixedDecisionServiceQualityView[] | null,
   modelCostOrigins: readonly DecisionModelCostOrigin[] = [],
 ) {
   const document = record.document
   const result = document.result
-  if (
-    quality &&
-    (quality.fixedSources.workflowEvaluationId !== record.id ||
-      quality.fixedSources.workflowFingerprint !== document.fingerprint ||
-      quality.result.alternativeRevisionId !==
-        result.inputManifest.caseInput.baselineAlternativeRevisionId)
-  )
-    throw new PlatformError('INTEGRITY_VIOLATION')
-  const points = result.alternativeResults.map((row) => ({
-    pointId: row.alternativeRevisionId,
-    evaluationRunId: record.id,
-    alternativeRevisionId: row.alternativeRevisionId,
-    modelCostOrigin:
-      modelCostOrigins.find(
-        (origin) => origin.alternativeRevisionId === row.alternativeRevisionId,
-      ) ?? null,
-    cost: row.totalCost,
-    costs: row.costs,
-    coverage: row.totalCostScope,
-    completeness: row.completeness,
-    comparability: row.comparability,
-    claimEligibility: row.claimEligibility,
-    scenarioRange: null,
-    scenarioRangeUnavailableReason: 'NOT_FIXED_IN_EVALUATION',
-    quality: {
-      value:
-        row.alternativeRevisionId === quality?.result.alternativeRevisionId
-          ? quality.result.value
-          : null,
-      numericEvidenceUnavailableReason:
-        row.alternativeRevisionId === quality?.result.alternativeRevisionId
-          ? quality.result.value === null
-            ? (quality.result.reasonCodes[0] ?? 'QUALITY_NOT_AVAILABLE')
-            : null
-          : 'NOT_FIXED_IN_EVALUATION',
-      measurement:
-        row.alternativeRevisionId === quality?.result.alternativeRevisionId ? quality.result : null,
-      sourceBasis:
-        row.alternativeRevisionId === quality?.result.alternativeRevisionId
-          ? quality.sourceBasis
-          : null,
-      constraintResults: row.constraintResults,
-    },
-    tcaInputs: result.inputManifest.tcaInputs.filter(
-      (input) => input.alternativeRevisionId === row.alternativeRevisionId,
-    ),
-  }))
+  const qualities = quality ? ('result' in quality ? [quality] : quality) : []
+  const byAlternative = new Map<string, FixedDecisionServiceQualityView>()
+  for (const value of qualities) {
+    const id = value.result.alternativeRevisionId
+    if (
+      byAlternative.has(id) ||
+      value.fixedSources.workflowEvaluationId !== record.id ||
+      value.fixedSources.workflowFingerprint !== document.fingerprint ||
+      !result.alternativeResults.some((row) => row.alternativeRevisionId === id) ||
+      !result.inputManifest.tcaInputs.some(
+        (ref) =>
+          ref.alternativeRevisionId === id &&
+          ref.runId === value.fixedSources.tcaEvaluationId &&
+          ref.fingerprint === value.fixedSources.tcaFingerprint,
+      )
+    )
+      throw new PlatformError('INTEGRITY_VIOLATION')
+    byAlternative.set(id, value)
+  }
+  const points = result.alternativeResults.map((row) => {
+    const quality = byAlternative.get(row.alternativeRevisionId)
+    return {
+      pointId: row.alternativeRevisionId,
+      evaluationRunId: record.id,
+      alternativeRevisionId: row.alternativeRevisionId,
+      modelCostOrigin:
+        modelCostOrigins.find(
+          (origin) => origin.alternativeRevisionId === row.alternativeRevisionId,
+        ) ?? null,
+      cost: row.totalCost,
+      costs: row.costs,
+      coverage: row.totalCostScope,
+      completeness: row.completeness,
+      comparability: row.comparability,
+      claimEligibility: row.claimEligibility,
+      scenarioRange: null,
+      scenarioRangeUnavailableReason: 'NOT_FIXED_IN_EVALUATION',
+      quality: {
+        value:
+          row.alternativeRevisionId === quality?.result.alternativeRevisionId
+            ? quality.result.value
+            : null,
+        numericEvidenceUnavailableReason:
+          row.alternativeRevisionId === quality?.result.alternativeRevisionId
+            ? quality.result.value === null
+              ? (quality.result.reasonCodes[0] ?? 'QUALITY_NOT_AVAILABLE')
+              : null
+            : 'NOT_FIXED_IN_EVALUATION',
+        measurement:
+          row.alternativeRevisionId === quality?.result.alternativeRevisionId
+            ? quality.result
+            : null,
+        sourceBasis:
+          row.alternativeRevisionId === quality?.result.alternativeRevisionId
+            ? quality.sourceBasis
+            : null,
+        constraintResults: row.constraintResults,
+      },
+      tcaInputs: result.inputManifest.tcaInputs.filter(
+        (input) => input.alternativeRevisionId === row.alternativeRevisionId,
+      ),
+    }
+  })
   return {
     format: 'ai-cost-dashboard/decision-comparison-graphs' as const,
     version: 1 as const,

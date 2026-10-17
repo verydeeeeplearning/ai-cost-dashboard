@@ -1,0 +1,31 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/integration/application/enterprise/hydrate-decision-service-quality.test.ts (4 tests | 1 failed) 13255ms
+   ❯ 계획 안건의 실제 고정 정량 품질 (1)
+     × 각 대안에 명시 고정한 SQL 원천만 읽고 이전 품질·분모·권한을 보존합니다 3777ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/integration/application/enterprise/hydrate-decision-service-quality.test.ts > 계획 안건의 실제 고정 정량 품질 > 각 대안에 명시 고정한 SQL 원천만 읽고 이전 품질·분모·권한을 보존합니다
+AssertionError: expected 'rejected' to be 'applied' // Object.is equality
+
+Expected: "applied"
+Received: "rejected"
+
+ ❯ test/integration/application/enterprise/hydrate-decision-service-quality.test.ts:194:39
+    192|         },
+    193|       })
+    194|       expect(ingested.receipt.status).toBe('applied')
+       |                                       ^
+    195|       expect(await reader.execute(updatedContext, f.bootstrap)).toEqua…
+    196|       await expect(reader.execute(updatedContext, {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  02:21:39
+   Duration  20.10s (tests 66%, transform 25%, import 9%)
+

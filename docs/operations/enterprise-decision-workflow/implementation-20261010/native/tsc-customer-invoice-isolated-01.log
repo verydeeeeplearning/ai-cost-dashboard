@@ -1,0 +1,28 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/db/enterprise/observation-commercial-coverage.test.ts (30 tests | 1 failed | 29 skipped) 61931ms
+   ❯ E06 상품·매출 누락 branch의 production 저장 계약 (30)
+     × 고객 invoice 입력 계약의 observed 분류는 할인·환불 후 인식액만 GET에 노출한다: 합성 자료 61929ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/db/enterprise/observation-commercial-coverage.test.ts > E06 상품·매출 누락 branch의 production 저장 계약 > 고객 invoice 입력 계약의 observed 분류는 할인·환불 후 인식액만 GET에 노출한다: 합성 자료
+Error: Test timed out in 30000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ test/integration/db/enterprise/observation-commercial-coverage.test.ts:379:3
+    377|     expect(await observationStoredState(f)).toEqual(rejected)
+    378|   })
+    379|   it('고객 invoice 입력 계약의 observed 분류는 할인·환불 후 인식액만 GET에 노출한다: 합성 자료', a…
+       |   ^
+    380|     await f.close()
+    381|     f = await createObservationCoverageFixture({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 29 skipped (30)
+   Start at  13:55:33
+   Duration  71.57s (tests 87%, transform 10%, import 3%)
+

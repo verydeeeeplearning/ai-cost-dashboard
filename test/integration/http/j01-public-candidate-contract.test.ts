@@ -353,7 +353,7 @@ describe('J01 기존 HTTP 계약의 실제 고정 공개 API 두 후보와 합�
     expect((await publicCall()).body).toEqual(response)
     expect((await read(saved)).status).toBe(200)
     const raw = await f.database.client.query<{ raw_hash: string; raw_bytes: Uint8Array }>(
-      'select raw_hash,raw_bytes from source_evidence where id=$1',
+      'select e.raw_hash,coalesce(e.raw_bytes,b.raw_bytes) as raw_bytes from source_evidence e left join source_evidence_blobs b on b.scope_key=e.scope_key and b.raw_hash=e.raw_blob_hash where e.id=$1',
       [fixed.rawId],
     )
     expect(raw.rows[0]!.raw_hash).toBe(J01_RAW_HASH)

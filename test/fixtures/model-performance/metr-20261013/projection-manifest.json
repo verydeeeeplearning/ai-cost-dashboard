@@ -1,0 +1,38 @@
+{
+  "algorithm": "yaml-json-preserve-scalars/1",
+  "purpose": "Official fixed source fixture and bounded reference only; no customer outcome, latency or redistribution authorization.",
+  "implementation": "project-yaml.cjs uses already installed js-yaml 4.3.2 for fixture preparation only; no runtime YAML dependency added.",
+  "priorProjection": "benchmark_results_1_0.json and benchmark_results_1_1.json preserve the initial native-number conversion attempt; current tests use .scalars.json only.",
+  "sources": [
+    {
+      "suite": "TH1.0",
+      "rawFile": "benchmark_results_1_0.yaml",
+      "rawHash": "f15fd2f13cd8d28f06f5430fabf21dcd1284193ec152bdedc34e11dcc525df66",
+      "projectionFile": "benchmark_results_1_0.scalars.json",
+      "projectionHash": "f33b867045233847e379da8466183c14d439fc99fa4fce54c9e3c2e737fa245f"
+    },
+    {
+      "suite": "TH1.1",
+      "rawFile": "benchmark_results_1_1.yaml",
+      "rawHash": "aae31902b0519a4da73e16643915e5e8aca13cd3315c3aac893ce3d6dfe92ad9",
+      "projectionFile": "benchmark_results_1_1.scalars.json",
+      "projectionHash": "a763861f102813d214292272d06cee9e07f4bb270ea6167f4cebbbefa7c2128e"
+    }
+  ],
+  "semantics": {
+    "unit": "min",
+    "basis": "human_task_length",
+    "successThresholds": ["0.5", "0.8"],
+    "confidenceLevelInYaml": null,
+    "evaluatedAtInYaml": null,
+    "derivationClassificationInYaml": null,
+    "lastActiveUpdate": "2026-09-08",
+    "unreliableAboveMinutes": "960",
+    "methodologySource": "https://arxiv.org/abs/2503.14499v4",
+    "methodologyLicense": "https://creativecommons.org/licenses/by/4.0/",
+    "dataRedistributionRights": "unconfirmed",
+    "licenseProbe": "https://github.com/METR/eval-analysis-public/blob/main/LICENSE returned 404 on 2026-10-13; README license pointer is not authorization.",
+    "officialStatusSource": "https://metr.org/time-horizons/",
+    "interpretation": "Logistic fitted external task-duration reference; no automatic customer QA, retry, labor saving, API latency or enterprise eligibility conversion. Above 960 minutes marks reliability limitation and does not prove a row is extrapolated."
+  }
+}

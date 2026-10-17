@@ -13,7 +13,7 @@ test('공개 화면 6개와 새 관리 화면·창을 해상도 5개에서 확�
   browser,
   baseURL,
 }) => {
-  const directory = resolve('captures/phase2b-7-final')
+  const directory = resolve(process.env.PLATFORM_TEST_CAPTURE_ROOT ?? 'captures', 'phase2b-7-final')
   await mkdir(directory, { recursive: true })
   const capture = async (target: Page, name: string) => {
     for (const [width, height] of [

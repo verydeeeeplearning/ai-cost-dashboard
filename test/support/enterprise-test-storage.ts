@@ -1,4 +1,6 @@
 import { randomUUID } from 'node:crypto'
+import { execFile } from 'node:child_process'
+import { promisify } from 'node:util'
 import { link, mkdir, open, readFile, statfs, writeFile } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
 import { PGlite } from '@electric-sql/pglite'
@@ -8,6 +10,7 @@ import {
   enterpriseTestStorageBytes,
   assertEnterpriseTestStorageBudget,
 } from './enterprise-test-storage-budget.mjs'
+const executePostflight = promisify(execFile)
 export {
   enterpriseDiskLimits,
   enterpriseTestStorageBytes,
@@ -138,7 +141,40 @@ export class EnterpriseDiskFixtureBudget {
         'TEST_STORAGE_SIZE: 단일 fixture 512MiB 상한을 초과했습니다. 자료는 보존합니다.',
       )
     }
-    await this.preflight()
+    // Next 종료 처리와 분리하되 동일한 전량 검사·루트·상한을 유지합니다.
+    const { stdout } = await executePostflight(
+      process.execPath,
+      [
+        // 시험 명령의 저장소 cwd를 사용해 ESM·CommonJS 수집 경로를 함께 지원합니다.
+        resolve('test/support/enterprise-test-storage-postflight.mjs'),
+        resolve(this.root),
+        String(this.maxTotalBytes),
+      ],
+      { windowsHide: true, timeout: 25_000, maxBuffer: 64 * 1024, encoding: 'utf8' },
+    )
+    const receipt: unknown = JSON.parse(stdout)
+    if (!receipt || typeof receipt !== 'object' || Array.isArray(receipt))
+      throw new Error('TEST_STORAGE_POSTFLIGHT: 전량 검사 결과가 없습니다.')
+    const checked = receipt as Record<string, unknown>
+    if (
+      checked.root !== resolve(this.root) ||
+      checked.maxTotalBytes !== this.maxTotalBytes ||
+      checked.additionalBytes !== 0 ||
+      typeof checked.logicalBytes !== 'number' ||
+      !Number.isSafeInteger(checked.logicalBytes) ||
+      checked.logicalBytes < 0 ||
+      checked.logicalBytes > this.maxTotalBytes ||
+      typeof checked.guardPid !== 'number' ||
+      !Number.isSafeInteger(checked.guardPid) ||
+      checked.guardPid <= 0 ||
+      checked.guardPid === process.pid ||
+      checked.guardParentPid !== process.pid ||
+      typeof checked.durationMs !== 'number' ||
+      !Number.isFinite(checked.durationMs) ||
+      checked.durationMs < 0
+    )
+      throw new Error('TEST_STORAGE_POSTFLIGHT: 같은 루트·상한·부모의 전량 검사가 아닙니다.')
+    await this.record('postflight-closed', { ...checked, directory, purpose })
   }
 }
 

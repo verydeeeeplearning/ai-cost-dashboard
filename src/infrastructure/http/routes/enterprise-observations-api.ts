@@ -41,6 +41,7 @@ const previewFields = measurementImportSchema.omit({
   createdBy: true,
   records: true,
   errors: true,
+  workloadResultMetadata: true,
 })
 const revenueFields = revenueImportSchema.omit({
   organizationId: true,
@@ -352,6 +353,27 @@ export function createEnterpriseObservationRoutes(d: EnterpriseObservationApiDep
               scope(c.params, q.dataMode),
               id(c.params, 'revisionId'),
               'dataset',
+            ),
+            headers: { 'Cache-Control': 'private, no-store' },
+          }
+        },
+      },
+      d,
+    ),
+    datasetHeadRead: defineRoute(
+      {
+        method: 'GET',
+        route: `${base}/measurement-dataset-heads/:datasetId`,
+        requires: ['database', 'auth'],
+        handle: async (c) => {
+          const q = query(c.request)
+          return {
+            status: 200,
+            body: await observations.readMeasurement(
+              { ...(await requestContext()), requestId: c.requestId },
+              scope(c.params, q.dataMode),
+              id(c.params, 'datasetId'),
+              'dataset_current',
             ),
             headers: { 'Cache-Control': 'private, no-store' },
           }

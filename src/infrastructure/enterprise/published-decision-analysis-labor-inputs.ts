@@ -27,9 +27,10 @@ export class PublishedDecisionAnalysisLaborInputs implements DecisionAnalysisLab
     assertEnterpriseScope(input.scope)
     assertEnterprisePeriod(input.period)
     if (
-      !['read', 'process'].includes(input.purpose) ||
-      input.selections.length > 16 ||
-      new Set(input.selections.map((s) => s.alternativeRevisionId)).size !== input.selections.length
+      !['read', 'process', 'internal_report'].includes(input.purpose) ||
+      input.selections.length > 64 ||
+      new Set(input.selections.map((s) => `${s.alternativeRevisionId}:${s.roleId}`)).size !==
+        input.selections.length
     )
       throw new PlatformError('MALFORMED_REQUEST')
     await tx.currentAccess.requireReadAccess({

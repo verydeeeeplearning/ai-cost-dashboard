@@ -44,7 +44,7 @@ export class DrizzleCostLedgerRepository extends DrizzleCostLedgerStore {
     scope: EnterpriseScope,
     input: Parameters<CostLedgerRepository['saveLedgerRevision']>[1],
   ) {
-    for (const line of input.revision.lines) await this.billing.verifyLine(line)
+    await this.billing.verifyLines(input.revision.lines)
     await this.validateEconomicEvents(input.revision)
     return super.saveLedgerRevision(scope, input)
   }

@@ -1,0 +1,308 @@
+{
+  "name": "tsc-style-write-02",
+  "command": [
+    "node",
+    "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+    "exec",
+    "prettier",
+    "--write",
+    "docs/design/token-supply-chain-optimization/acceptance.json",
+    "docs/design/token-supply-chain-optimization/document-validation-20261013.json",
+    "docs/design/token-supply-chain-optimization/scope-decisions.json",
+    "docs/design/token-supply-chain-optimization/source-contracts.json",
+    "docs/design/token-supply-chain-optimization/synthetic-scenarios.json",
+    "docs/design/token-supply-chain-optimization/ux-spec.json",
+    "docs/plans/token-supply-chain-optimization/implementation-ledger.json",
+    "docs/plans/token-supply-chain-optimization/plan-validation-20261013.json",
+    "docs/research/token-supply-chain-20261012/02b-inferencex-options-sample.json",
+    "docs/research/token-supply-chain-20261012/09-document-validation.json",
+    "docs/research/token-supply-chain-20261012/10-public-get-evidence.json",
+    "docs/research/token-supply-chain-20261012/14-workforce-agent-source-check.json",
+    "docs/research/token-supply-chain-20261012/16-document-validation-20261013.json",
+    "docs/research/token-supply-chain-20261012/aa-openapi-20261012.yaml",
+    "docs/research/token-supply-chain-20261012/inferencex-openapi-20261012.json",
+    "scripts/archive-token-supply-chain-format-pins.mjs",
+    "src/app/enterprise/[organizationId]/decision-cases/[caseId]/follow-up/page.tsx",
+    "src/app/enterprise/[organizationId]/decision-cases/[caseId]/review/page.tsx",
+    "src/app/enterprise/[organizationId]/decision-cases/[caseId]/workspace/page.tsx",
+    "src/app/enterprise/decision-followup-client.tsx",
+    "src/app/enterprise/decision-followup-page-client.tsx",
+    "src/app/enterprise/decision-review-client.tsx",
+    "src/app/enterprise/decision-review-page-client.tsx",
+    "src/app/enterprise/decision-workspace-client.tsx",
+    "src/app/enterprise/decision-workspace-review-requests.tsx",
+    "src/app/enterprise/public-analysis-client.tsx",
+    "src/app/enterprise/public-evidence-transfer.tsx",
+    "src/application/enterprise/dtos/decision-analysis-jobs.ts",
+    "src/application/enterprise/dtos/decision-review.ts",
+    "src/application/enterprise/dtos/portfolio-evaluation.ts",
+    "src/application/enterprise/mappers/portfolio-workflow-costs.ts",
+    "src/application/enterprise/mappers/supply-chain-review-summary.ts",
+    "src/application/enterprise/ports/decision-analysis-executor.ts",
+    "src/application/enterprise/ports/enterprise-evaluation-repository.ts",
+    "src/application/enterprise/ports/registered-public-selection-reader.ts",
+    "src/application/enterprise/registered-supply-chain-hydrator.ts",
+    "src/application/enterprise/registered-supply-chain-scenario-contract.ts",
+    "src/application/enterprise/registered-supply-chain-scenario-money.ts",
+    "src/application/enterprise/registered-supply-chain-scenarios.ts",
+    "src/application/enterprise/require-fixed-alternative-lineage.ts",
+    "src/application/enterprise/use-cases/decisions.ts",
+    "src/application/enterprise/use-cases/evaluate-portfolio.ts",
+    "src/application/enterprise/use-cases/evidence-transfers.ts",
+    "src/application/enterprise/use-cases/export-portfolio-review.ts",
+    "src/application/enterprise/use-cases/hydrate-decision-multi-axis-sensitivity.ts",
+    "src/application/enterprise/use-cases/investments.ts",
+    "src/application/enterprise/use-cases/manage-decision-execution.ts",
+    "src/application/enterprise/use-cases/manage-decision-review.ts",
+    "src/application/enterprise/use-cases/manage-decision-work-items.ts",
+    "src/application/enterprise/use-cases/manage-payment-classification.ts",
+    "src/application/enterprise/use-cases/observations.ts",
+    "src/application/enterprise/use-cases/read-decision-followup.ts",
+    "src/application/enterprise/use-cases/read-decision-home.ts",
+    "src/application/enterprise/use-cases/read-decision-review.ts",
+    "src/application/enterprise/use-cases/resolve-decision-analysis-job.ts",
+    "src/application/enterprise/use-cases/run-decision-analysis-job.ts",
+    "src/application/enterprise/workload-result-binding-access.ts",
+    "src/application/reference-data/model-performance-snapshot.ts",
+    "src/domain/enterprise/alternative.ts",
+    "src/domain/enterprise/analysis-job.ts",
+    "src/domain/enterprise/decision-case.ts",
+    "src/domain/enterprise/measurement-dataset.ts",
+    "src/domain/enterprise/public-evidence-selection.ts",
+    "src/domain/enterprise/workload-result-binding.ts",
+    "src/infrastructure/api-client/decision-followup-view-api-client.ts",
+    "src/infrastructure/api-client/decision-review-api-client.ts",
+    "src/infrastructure/api-client/decision-review-view-api-client.ts",
+    "src/infrastructure/api-client/decision-workspace-api-client.ts",
+    "src/infrastructure/api-client/enterprise-decision-api-client.ts",
+    "src/infrastructure/db/backup.ts",
+    "src/infrastructure/db/decision-followup-source-reader.ts",
+    "src/infrastructure/db/enterprise-observation-unit-of-work.ts",
+    "src/infrastructure/db/readonly-query-snapshot.ts",
+    "src/infrastructure/db/registered-public-selection-read-ports.ts",
+    "src/infrastructure/db/repositories/decision-analysis-job-repository.ts",
+    "src/infrastructure/db/repositories/decision-case-repository.ts",
+    "src/infrastructure/db/repositories/decision-monitor-store.ts",
+    "src/infrastructure/db/repositories/decision-work-item-reader.ts",
+    "src/infrastructure/db/repositories/decision-workflow-repository.ts",
+    "src/infrastructure/db/repositories/enterprise-evaluation-repository.ts",
+    "src/infrastructure/db/repositories/enterprise-measurement-repository.ts",
+    "src/infrastructure/db/repositories/enterprise-observation-repository.ts",
+    "src/infrastructure/db/repositories/enterprise-portfolio-repository.ts",
+    "src/infrastructure/db/repositories/enterprise-review-reader.ts",
+    "src/infrastructure/db/schema/enterprise-decisions.ts",
+    "src/infrastructure/enterprise/enterprise-review-pdf.ts",
+    "src/infrastructure/enterprise/project-registered-public-evidence.ts",
+    "src/infrastructure/enterprise/registered-public-selection-reader.ts",
+    "src/infrastructure/http/routes/enterprise-composition.ts",
+    "src/infrastructure/http/routes/enterprise-decision-analysis-jobs-api.ts",
+    "src/infrastructure/http/routes/enterprise-decision-followup-view-api.ts",
+    "src/infrastructure/http/routes/enterprise-decision-review-api.ts",
+    "src/infrastructure/http/routes/enterprise-decision-review-view-api.ts",
+    "src/infrastructure/http/routes/enterprise-decision-views-api.ts",
+    "src/infrastructure/http/routes/enterprise-decisions-api.ts",
+    "src/infrastructure/http/routes/enterprise-evidence-transfers-api.ts",
+    "src/infrastructure/http/routes/enterprise-supply-chain-analysis-api.ts",
+    "src/infrastructure/http/routes/model-performance-api.ts",
+    "src/infrastructure/persistence/decision-analysis-job-schema.ts",
+    "src/infrastructure/persistence/decision-case-schema.ts",
+    "src/infrastructure/persistence/enterprise-measurement-schema.ts",
+    "src/infrastructure/persistence/enterprise-review-schema.ts",
+    "src/infrastructure/persistence/public-evidence-selection-schema.ts",
+    "src/infrastructure/persistence/supply-chain-evaluation-schema.ts",
+    "src/infrastructure/persistence/token-supply-chain-schema.ts",
+    "src/infrastructure/persistence/workload-result-binding-schema.ts",
+    "src/infrastructure/reference-data/bundled-benchmarks.ts",
+    "src/infrastructure/reference-data/bundled-model-performance-documents.ts",
+    "src/infrastructure/reference-data/bundled-model-performance-projection.ts",
+    "src/infrastructure/reference-data/http-model-performance-repository.ts",
+    "src/presentation/components/hardware-comparison-screen.tsx",
+    "src/presentation/components/model-performance-screen.tsx",
+    "src/presentation/enterprise/decision-review-screen.tsx",
+    "src/presentation/enterprise/frozen-server-review-report.tsx",
+    "src/presentation/enterprise/supply-chain-followup-comparison.tsx",
+    "test/e2e/token-supply-chain-ui/flows.spec.ts",
+    "test/integration/db/enterprise/supply-chain-backup-restore.test.ts",
+    "test/integration/http/enterprise/supply-chain-decision-review.test.ts",
+    "test/performance/token-supply-chain-benchmarks.ts",
+    "test/support/token-supply-chain-ui-playwright.config.ts",
+    "test/unit/application/enterprise/decision-origin-provenance.test.ts",
+    "test/unit/application/enterprise/evidence-transfers.test.ts",
+    "test/unit/application/enterprise/hydrate-decision-multi-axis-artifact.test.ts",
+    "test/unit/application/enterprise/registered-supply-chain-money-access.test.ts",
+    "test/unit/application/enterprise/registered-workload-result.test.ts",
+    "test/unit/application/enterprise/supply-chain-decision-review.test.ts",
+    "test/unit/application/enterprise/workload-result-binding-access.test.ts",
+    "test/unit/infrastructure/api-client/decision-followup-view-api-client.test.ts",
+    "test/unit/infrastructure/db/enterprise-revision-fixed-proof-snapshot.test.ts",
+    "test/unit/infrastructure/db/readonly-query-snapshot.test.ts",
+    "test/unit/infrastructure/db/supply-chain-fixed-proof-snapshot.test.ts",
+    "test/unit/infrastructure/db/supply-chain-review-reader.test.ts",
+    "test/unit/infrastructure/db/work-item-joined-scan.test.ts",
+    "test/unit/infrastructure/enterprise/format-pins-replay.test.ts",
+    "test/unit/infrastructure/enterprise/public-evidence-transfer-persistence.test.ts",
+    "test/unit/infrastructure/enterprise/registered-public-selection-reader.test.ts",
+    "test/unit/infrastructure/enterprise/workload-result-binding-schema.test.ts",
+    "test/unit/infrastructure/http/enterprise-evidence-transfers-api.test.ts",
+    "test/unit/infrastructure/http/enterprise-supply-chain-workspace-api.test.ts",
+    "test/unit/infrastructure/ingestion/artificial-analysis-free.test.ts",
+    "test/unit/infrastructure/reference-data/bundled-model-performance-projection.test.ts",
+    "test/unit/presentation/components/hardware-comparison-screen.test.tsx",
+    "test/unit/presentation/components/model-performance-screen.test.tsx",
+    "test/unit/presentation/enterprise/decision-workspace-record.test.tsx",
+    "test/unit/presentation/enterprise/public-evidence-transfer.test.tsx",
+    "test/unit/presentation/enterprise/supply-chain-decision-review-consumer.test.tsx"
+  ],
+  "cwd": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration",
+  "utcStart": "2026-10-13T00:52:30Z",
+  "preflight": {
+    "utc": "2026-10-13T00:52:30Z",
+    "roots": [
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-shared-guard-20261010",
+        "bytes": 1164676
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/final-gates/a33848bb-50f7-4f93-b2e6-5d59c074afba",
+        "bytes": 19031653
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/enterprise-test-runs",
+        "bytes": 21304101282
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.omc/reviews",
+        "bytes": 1606
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/output/playwright",
+        "bytes": 7205901
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/.data/enterprise-test-runs",
+        "bytes": 2303252486
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/tca-lineage",
+        "bytes": 742883866
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/docs/operations/enterprise-ai-economics/ui-worker-canonical-browser-96ea1c00",
+        "bytes": 27828238
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/docs/operations/enterprise-ai-economics/ui-worker-counterfactual-shared-resource-browser",
+        "bytes": 6274112
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/canonical-browser/2c39ff7d-5502-4214-9302-f523389c2a76",
+        "bytes": 20866354
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/canonical-browser/a0f0bcc6-6e03-42ea-a460-a086ba0d898e",
+        "bytes": 188331
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/canonical-browser/b24a9579-8a81-48b7-8503-399a173d0516",
+        "bytes": 3658810
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/counterfactual-shared-resource/browser-connection",
+        "bytes": 100068426
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/user-preview/a4eca74e-185e-48d0-8038-80fb07e18fac",
+        "bytes": 11928836
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/user-preview/canonical-8d43a5b8-da99-4fed-8c67-c2a4b5de3033",
+        "bytes": 748208
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/user-preview/canonical-ready-2c6a19d2-3b4a-49b3-b811-38687dfaf7d2",
+        "bytes": 22053330
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/canonical-bridge-seed/native",
+        "bytes": 41337
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/canonical-ui-assembly/native",
+        "bytes": 28136
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/legacy-service-bridge/native",
+        "bytes": 184991
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/provider-input-consumers/native",
+        "bytes": 549224
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/provider-offerings-common/native",
+        "bytes": 172745
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/resume-20261010/native",
+        "bytes": 86723933
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-decision-workflow/implementation-20261010/native",
+        "bytes": 604491408
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/acp-ui-20261012",
+        "bytes": 586265
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/src/presentation/.design-autopilot",
+        "bytes": 32348563
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/src/presentation/.impeccable",
+        "bytes": 4924262
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/output/acp-break-ui-20261012",
+        "bytes": 5189383
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/acp-analysis-20261012",
+        "bytes": 1236619
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/integration-engine-archive",
+        "bytes": 16832946
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/output/enterprise-decision-implementation-20261010/dwi24-schema-drift-01",
+        "bytes": 2217903
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/output/enterprise-decision-implementation-20261010/dwi24-schema-drift-02",
+        "bytes": 1132110
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/output/enterprise-decision-implementation-20261010/dwi24-schema-drift-03",
+        "bytes": 53790936
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/output/enterprise-decision-implementation-20261010/dwi32-schema-drift-01",
+        "bytes": 2226385
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/output/enterprise-decision-implementation-20261010/i21-e5787-original-source",
+        "bytes": 12431
+      }
+    ],
+    "totalBytes": 25383945692,
+    "reservationBytes": 369098752,
+    "maxTotalBytes": 34359738368,
+    "freeBytes": 171215073280,
+    "minFreeBytes": 17179869184,
+    "cleanup": false,
+    "formalNodeGuardMeasurement": true
+  },
+  "reservationArithmeticalOnly": true,
+  "realCustomerAuthOrDB": false
+}

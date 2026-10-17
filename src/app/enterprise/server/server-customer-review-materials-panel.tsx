@@ -1,4 +1,5 @@
 'use client'
+import { ServerCommandErrorView } from '@/presentation/enterprise/server-command-error-view'
 import { useState } from 'react'
 import type { EconomicEvaluationRevision } from '@/domain/enterprise/economic-evaluation'
 import { EnterpriseObservationApiClient } from '@/infrastructure/api-client/enterprise-observation-api-client'
@@ -334,18 +335,26 @@ export function ServerCustomerReviewMaterialsPanel() {
         복사하지 않습니다. 제출하지 않은 요구는 유지하며 자료 제거는 명시적으로 선택합니다.
         미입수·합성 의존·not_approved를 보존합니다.
       </ScreenNotice>
-      {command.error && <p role="alert">{command.error}</p>}
+      <ServerCommandErrorView error={command.error} details={command.errorDetails} />
       {!!blockedFields.length && (
         <p data-testid="customer-material-blocked">
           새 평가에 필요한 미입수 typed 입력 {blockedFields.join(' / ')} · 금액 미생성
         </p>
       )}
-      <ScreenAction unavailable={command.busy} onClick={() => void command.run(load)}>
+      <ScreenAction
+        unavailable={command.busy}
+        unavailableReason={'요청을 처리하고 있습니다.'}
+        onClick={() => void command.run(load)}
+      >
         초기 입력서·고정 자료 다시 조회
       </ScreenAction>
       {!initial && <p>서버 초기 입력서 저장 후 다시 조회하면 자료를 연결할 수 있습니다.</p>}
       {pending && (
-        <ScreenAction unavailable={command.busy} onClick={() => void execute(pending)}>
+        <ScreenAction
+          unavailable={command.busy}
+          unavailableReason={'요청을 처리하고 있습니다.'}
+          onClick={() => void execute(pending)}
+        >
           같은 자료·평가 명령 재시도
         </ScreenAction>
       )}
@@ -357,6 +366,7 @@ export function ServerCustomerReviewMaterialsPanel() {
           </p>
           <ScreenAction
             unavailable={command.busy}
+            unavailableReason={'요청을 처리하고 있습니다.'}
             onClick={() =>
               void command.run(async (signal) => {
                 const { scope, review } = requireScope()
@@ -493,6 +503,13 @@ export function ServerCustomerReviewMaterialsPanel() {
               !Object.values(drafts).some((x) => x.mode !== 'keep') ||
               Object.values(drafts).some((x) => x.mode === 'replace' && !draftReferences(x)?.length)
             }
+            unavailableReason={
+              command.busy
+                ? '요청을 처리하고 있습니다.'
+                : !Object.values(drafts).some((x) => x.mode !== 'keep')
+                  ? '변경할 자료를 먼저 선택하세요.'
+                  : '교체할 자료의 고정 참조를 입력하세요.'
+            }
             onClick={() => setConfirm('material')}
           >
             자료 개정 저장 확인
@@ -510,11 +527,20 @@ export function ServerCustomerReviewMaterialsPanel() {
           </label>
           <ScreenAction
             unavailable={command.busy || !head.revisionId}
+            unavailableReason={
+              command.busy
+                ? '요청을 처리하고 있습니다.'
+                : '자료의 현재 고정 개정을 먼저 확인하세요.'
+            }
             onClick={() => setConfirm('evaluation')}
           >
             현재 자료로 새 평가 확인
           </ScreenAction>
-          <ScreenAction unavailable={command.busy} onClick={() => void readPast()}>
+          <ScreenAction
+            unavailable={command.busy}
+            unavailableReason={'요청을 처리하고 있습니다.'}
+            onClick={() => void readPast()}
+          >
             처음 고정 자료·평가 조회
           </ScreenAction>
         </>
@@ -622,6 +648,7 @@ export function ServerCustomerReviewMaterialsPanel() {
         <ScreenAction onClick={() => setConfirm(null)}>자료·평가 저장 취소</ScreenAction>
         <ScreenAction
           unavailable={command.busy}
+          unavailableReason={'요청을 처리하고 있습니다.'}
           onClick={() => (confirm === 'material' ? submit() : evaluate())}
         >
           {confirm === 'material' ? '고정 자료 개정 저장' : '새 평가 서버 고정'}

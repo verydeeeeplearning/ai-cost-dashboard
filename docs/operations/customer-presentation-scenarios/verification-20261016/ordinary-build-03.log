@@ -1,0 +1,19 @@
+PRESENTATION_BUILD {"runId":"565c5789-c3e4-4ed0-94d0-6e6bc11f631f","workspace":"C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\.data\\enterprise-test-runs\\565c5789-c3e4-4ed0-94d0-6e6bc11f631f\\build-workspace"}
+▲ Next.js 16.3.8 (webpack)
+⚠ Warning: Next.js inferred your workspace root, but it may not be correct.
+ We detected multiple lockfiles and selected the directory of C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\pnpm-lock.yaml as the root directory.
+ To silence this warning, set `outputFileTracingRoot` in your Next.js config, or consider removing one of the lockfiles if it's not needed.
+   See https://nextjs.org/docs/app/api-reference/config/next-config-js/output#caveats for more information.
+ Detected additional lockfiles: 
+   * C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\.data\enterprise-test-runs\565c5789-c3e4-4ed0-94d0-6e6bc11f631f\build-workspace\pnpm-lock.yaml
+
+✓ Running next.config.ts took 48ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 111s
+  Running TypeScript ...
+test/unit/infrastructure/enterprise/presentation-capacity-read.test.ts(10,17): error TS2352: Conversion of type '{ catalogKey: string; target: { kind: "resource"; entityId: string; revisionId: string; }; reads: { key: string; path: string; method: "GET"; view: "records"; title: string; }[]; }' to type 'PresentationCaseBinding' may be a mistake because neither type sufficiently overlaps with the other. If this was intentional, convert the expression to 'unknown' first.
+  Type '{ catalogKey: string; target: { kind: "resource"; entityId: string; revisionId: string; }; reads: { key: string; path: string; method: "GET"; view: "records"; title: string; }[]; }' is missing the following properties from type 'PresentationCaseBinding': serviceId, period
+Failed to type check.
+
+PRESENTATION_BUILD_RESULT {"runId":"565c5789-c3e4-4ed0-94d0-6e6bc11f631f","workspace":"C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\.data\\enterprise-test-runs\\565c5789-c3e4-4ed0-94d0-6e6bc11f631f\\build-workspace","code":1,"bytes":1727176231}

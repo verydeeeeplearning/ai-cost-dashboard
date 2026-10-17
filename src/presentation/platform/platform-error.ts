@@ -1,5 +1,5 @@
 import type { FieldIssue } from '@/application/errors'
-import { COPY } from '@/presentation/copy'
+import { COPY, REASON_LABELS } from '@/presentation/copy'
 import { UNEXPECTED_ERROR } from '@/presentation/view-models/screen-result'
 
 /** 2A 화면 오류처럼 코드, 문구, 입력 항목을 표시하되, 플랫폼 요청 ID도 보존한다. */
@@ -23,7 +23,7 @@ export function platformScreenError(error: unknown): PlatformScreenError {
     if (typeof api.code === 'string') {
       return {
         code: api.code,
-        message: api.message,
+        message: REASON_LABELS[api.message] ?? api.message,
         issues: Array.isArray(api.fieldErrors) ? api.fieldErrors.filter(isFieldIssue) : [],
         requestId: typeof api.requestId === 'string' ? api.requestId : null,
         retryable: api.retryable === true,

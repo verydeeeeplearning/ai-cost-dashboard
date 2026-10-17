@@ -1,0 +1,23 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/application/enterprise/decision-followup-comparison.test.ts (3 tests | 1 failed) 72ms
+   ❯ 고정 후속 비교 저장과 실제 관측 sample (3)
+     × 새 비교만 저장·감사·캡처하고 성공 재전송은 현재 권리만 다시 검사합니다 60ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/application/enterprise/decision-followup-comparison.test.ts > 고정 후속 비교 저장과 실제 관측 sample > 새 비교만 저장·감사·캡처하고 성공 재전송은 현재 권리만 다시 검사합니다
+PlatformError: INTEGRITY_VIOLATION
+ ❯ parseDecisionFollowupComparison src/infrastructure/persistence/decision-followup-schema.ts:60:19
+
+ ❯ test/unit/application/enterprise/decision-followup-comparison.test.ts:32:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 5 passed (6)
+   Start at  23:57:02
+   Duration  724ms (transform 60%, import 27%, tests 11%, worker 1%)
+

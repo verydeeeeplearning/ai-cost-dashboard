@@ -1,3 +1,4 @@
+import type { DecisionLaborPhase } from '@/domain/enterprise/decision-labor-phase'
 import type { EnterpriseScope } from '@/domain/enterprise/context'
 import type { EnterpriseCostValueDto, EnterpriseCostAmountDto } from './context'
 export interface DecisionModelLaborReference {
@@ -7,6 +8,7 @@ export interface DecisionModelLaborReference {
   readonly roleId: string
   readonly reason: string
   readonly employerBurden: 'unknown'
+  readonly phases?: readonly DecisionLaborPhase[]
 }
 
 export interface DecisionModelCostOrigin {
@@ -17,6 +19,7 @@ export interface DecisionModelCostOrigin {
   readonly missingFields: readonly string[]
   readonly purpose: 'conditional_operating_estimate'
   readonly laborReference?: DecisionModelLaborReference
+  readonly laborReferences?: readonly DecisionModelLaborReference[]
 }
 export interface DecisionModelCostPreview {
   readonly format: 'ai-cost-dashboard/decision-model-cost-preview'
@@ -36,6 +39,13 @@ export interface DecisionModelCostPreview {
       readonly missingFields: readonly string[]
       readonly eligible: boolean
       readonly laborReference?: DecisionModelLaborReference
+      readonly laborReferences?: readonly DecisionModelLaborReference[]
+      readonly roleLaborRows?: readonly {
+        readonly roleId: string
+        readonly phases: readonly DecisionLaborPhase[]
+        readonly minutes: string
+        readonly cost: EnterpriseCostValueDto
+      }[]
     }[]
   } | null
 }

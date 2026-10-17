@@ -1,0 +1,34 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/db/enterprise/billing-production-boundaries.test.ts (7 tests | 1 failed | 6 skipped) 5648ms
+   ❯ 정식0045 청구 매핑 저장 경계 (7)
+     × 청구 교체·current condition 신호·등록 감사가 모두 같은 transaction에서 rollback/commit한다 5646ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/db/enterprise/billing-production-boundaries.test.ts > 정식0045 청구 매핑 저장 경계 > 청구 교체·current condition 신호·등록 감사가 모두 같은 transaction에서 rollback/commit한다
+AssertionError: expected 19 to be 18 // Object.is equality
+
+- Expected
++ Received
+
+- 18
++ 19
+
+ ❯ test/integration/db/enterprise/billing-production-boundaries.test.ts:238:26
+    236|     const after = await snapshot()
+    237|     expect(after.signals).toBe(before.signals + 1)
+    238|     expect(after.audits).toBe(before.audits + 2)
+       |                          ^
+    239|     const row = (
+    240|       await f.database.db.execute(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 skipped (7)
+   Start at  14:17:47
+   Duration  17.30s (transform 51%, tests 33%, import 16%)
+

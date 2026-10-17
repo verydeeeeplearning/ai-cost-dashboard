@@ -1,0 +1,71 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/supply-chain-stored-artifact-read.test.ts (4 tests | 3 failed) 10023ms
+   ❯ 실제 보관 공급망 고정 문서의 현재 권리 읽기 (4)
+     × 직접 fixed GET은 old6e 원문을 현재 권리로 다시 조회합니다 41ms
+     × D03/D04 stored reader는 old6e를 읽으며 신규 process에는 사용하지 않습니다 34ms
+     × 현재 read 권리 회수는 403으로 거부하고 과거 원문을 덮어쓰지 않습니다 48ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/supply-chain-stored-artifact-read.test.ts > 실제 보관 공급망 고정 문서의 현재 권리 읽기 > 직접 fixed GET은 old6e 원문을 현재 권리로 다시 조회합니다
+AssertionError: {"code":"ENGINE_VERSION_UNAVAILABLE","message":"요청한 계산 엔진 버전으로 계산할 수 없다.","retryable":false,"requestId":"project-http-4"}: expected 422 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 422
+
+ ❯ test/integration/http/enterprise/supply-chain-stored-artifact-read.test.ts:82:60
+     80|   it('직접 fixed GET은 old6e 원문을 현재 권리로 다시 조회합니다', async () => {
+     81|     const response = await read()
+     82|     expect(response.status, JSON.stringify(response.body)).toBe(200)
+       |                                                            ^
+     83|     expect(JSON.stringify(response.body)).toBe(before)
+     84|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |db| test/integration/http/enterprise/supply-chain-stored-artifact-read.test.ts > 실제 보관 공급망 고정 문서의 현재 권리 읽기 > D03/D04 stored reader는 old6e를 읽으며 신규 process에는 사용하지 않습니다
+PlatformError: ENGINE_VERSION_UNAVAILABLE
+ ❯ ResolveSupplyChainAnalysisJob.sourceAccess src/application/enterprise/use-cases/resolve-supply-chain-analysis-job.ts:299:13
+    297|   ) {
+    298|     if (fixed.engineArtifactHash !== this.deps.engineArtifactHash)
+    299|       throw new PlatformError('ENGINE_VERSION_UNAVAILABLE')
+       |             ^
+    300|     const base = await this.deps.decisions.loadDraftInSnapshot(
+    301|       context,
+ ❯ ResolveSupplyChainAnalysisJob.requireStoredEvaluationAccess src/application/enterprise/use-cases/resolve-supply-chain-analysis-job.ts:363:17
+ ❯ EnterpriseDecisions.readSupplyChainEvaluationInSnapshot src/application/enterprise/use-cases/decisions.ts:1505:20
+ ❯ src/infrastructure/db/enterprise-unit-of-work.ts:441:18
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/base.ts:514:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |db| test/integration/http/enterprise/supply-chain-stored-artifact-read.test.ts > 실제 보관 공급망 고정 문서의 현재 권리 읽기 > 현재 read 권리 회수는 403으로 거부하고 과거 원문을 덮어쓰지 않습니다
+AssertionError: expected 422 to be 403 // Object.is equality
+
+- Expected
++ Received
+
+- 403
++ 422
+
+ ❯ test/integration/http/enterprise/supply-chain-stored-artifact-read.test.ts:109:29
+    107|       { revisionId: rights.id, generation: 1 })
+    108|     const response = await read()
+    109|     expect(response.status).toBe(403)
+       |                             ^
+    110|     expect(response.body).not.toHaveProperty('document')
+    111|     expect(JSON.stringify(await f.deps.unitOfWork.readSnapshot(tx => t…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 1 passed (4)
+   Start at  14:44:49
+   Duration  21.59s (tests 47%, transform 41%, import 12%)
+

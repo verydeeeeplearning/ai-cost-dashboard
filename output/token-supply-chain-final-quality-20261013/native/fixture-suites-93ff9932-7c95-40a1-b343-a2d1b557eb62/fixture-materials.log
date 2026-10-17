@@ -1,0 +1,147 @@
+
+Running 4 tests using 1 worker
+
+(node:71772) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 [chromium] › test\e2e\enterprise-ui-v6v7\customer-materials.spec.ts:141:5 › J08 부분 원장 교체·새 TC·과거 불변·응답유실·CAS 초안·현재권한·모바일 (46.2s)
+(node:50792) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  2 [chromium] › test\e2e\enterprise-ui-v6v7\customer-materials.spec.ts:457:5 › J08 품질 일부 제출과 명시 제거는 미입수·합성 의존·과거 평가를 보존한다 (32.3s)
+(node:98444) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 3 [chromium] › test\e2e\enterprise-ui-v6v7\customer-preparation.spec.ts:5:5 › J08 준비 계약만 실행: 빈 식별자·미입수·부분 mock 브라우저 기록 · 취소/반복/모바일 재방문 · 서버 복제 미실행 (9.7s)
+  x  4 [chromium] › test\e2e\enterprise-ui-v6v7\customer-review-server.spec.ts:50:5 › J08 초기 입력서만 실제 서버 저장·응답유실 같은UUID재시도·현재권한·재방문·mock분리·모바일 (5.3s)
+
+
+  1) [chromium] › test\e2e\enterprise-ui-v6v7\customer-materials.spec.ts:141:5 › J08 부분 원장 교체·새 TC·과거 불변·응답유실·CAS 초안·현재권한·모바일 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByRole('region', { name: '서버 초기 고객 입력서 저장', exact: true }).getByTestId('server-customer-review-initial')
+    Expected substring: "not_evaluated"
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" getByRole('region', { name: '서버 초기 고객 입력서 저장', exact: true }).getByTestId('server-customer-review-initial') with timeout 30000ms
+      - waiting for getByRole('region', { name: '서버 초기 고객 입력서 저장', exact: true }).getByTestId('server-customer-review-initial')
+
+
+      31 |   await initial.getByRole('button', { name: '새 서버 초기 입력서 저장 확인', exact: true }).click()
+      32 |   await page.getByRole('button', { name: '서버 초기 입력서 생성', exact: true }).click()
+    > 33 |   await expect(initial.getByTestId('server-customer-review-initial')).toContainText('not_evaluated')
+         |                                                                       ^
+      34 |   const p = page.getByRole('region', { name: '고정 자료 부분 교체·새 평가', exact: true })
+      35 |   await p.getByRole('button', { name: '초기 입력서·고정 자료 다시 조회', exact: true }).click()
+      36 |   await expect(p.getByLabel('자료 업무 ID', { exact: true })).not.toHaveValue('')
+        at create (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\enterprise-ui-v6v7\customer-materials.spec.ts:33:71)
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\enterprise-ui-v6v7\customer-materials.spec.ts:149:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\materials\browser\enterprise-ui-v6v7-custome-b3464-·과거-불변·응답유실·CAS-초안·현재권한·모바일-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\token-supply-chain-final-quality-20261013\native\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\materials\browser\enterprise-ui-v6v7-custome-b3464-·과거-불변·응답유실·CAS-초안·현재권한·모바일-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\materials\browser\enterprise-ui-v6v7-custome-b3464-·과거-불변·응답유실·CAS-초안·현재권한·모바일-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\token-supply-chain-final-quality-20261013\native\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\materials\browser\enterprise-ui-v6v7-custome-b3464-·과거-불변·응답유실·CAS-초안·현재권한·모바일-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [chromium] › test\e2e\enterprise-ui-v6v7\customer-materials.spec.ts:457:5 › J08 품질 일부 제출과 명시 제거는 미입수·합성 의존·과거 평가를 보존한다 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByRole('region', { name: '서버 초기 고객 입력서 저장', exact: true }).getByTestId('server-customer-review-initial')
+    Expected substring: "not_evaluated"
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" getByRole('region', { name: '서버 초기 고객 입력서 저장', exact: true }).getByTestId('server-customer-review-initial') with timeout 30000ms
+      - waiting for getByRole('region', { name: '서버 초기 고객 입력서 저장', exact: true }).getByTestId('server-customer-review-initial')
+
+
+      31 |   await initial.getByRole('button', { name: '새 서버 초기 입력서 저장 확인', exact: true }).click()
+      32 |   await page.getByRole('button', { name: '서버 초기 입력서 생성', exact: true }).click()
+    > 33 |   await expect(initial.getByTestId('server-customer-review-initial')).toContainText('not_evaluated')
+         |                                                                       ^
+      34 |   const p = page.getByRole('region', { name: '고정 자료 부분 교체·새 평가', exact: true })
+      35 |   await p.getByRole('button', { name: '초기 입력서·고정 자료 다시 조회', exact: true }).click()
+      36 |   await expect(p.getByLabel('자료 업무 ID', { exact: true })).not.toHaveValue('')
+        at create (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\enterprise-ui-v6v7\customer-materials.spec.ts:33:71)
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\enterprise-ui-v6v7\customer-materials.spec.ts:464:13
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\materials\browser\enterprise-ui-v6v7-custome-e61a6-시-제거는-미입수·합성-의존·과거-평가를-보존한다-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\token-supply-chain-final-quality-20261013\native\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\materials\browser\enterprise-ui-v6v7-custome-e61a6-시-제거는-미입수·합성-의존·과거-평가를-보존한다-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\materials\browser\enterprise-ui-v6v7-custome-e61a6-시-제거는-미입수·합성-의존·과거-평가를-보존한다-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\token-supply-chain-final-quality-20261013\native\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\materials\browser\enterprise-ui-v6v7-custome-e61a6-시-제거는-미입수·합성-의존·과거-평가를-보존한다-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [chromium] › test\e2e\enterprise-ui-v6v7\customer-review-server.spec.ts:50:5 › J08 초기 입력서만 실제 서버 저장·응답유실 같은UUID재시도·현재권한·재방문·mock분리·모바일 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 201
+    Received: 403
+
+      71 |   await page.route('**/enterprise/customer-reviews', async (route) => {
+      72 |     const response = await route.fetch()
+    > 73 |     expect(response.status()).toBe(201)
+         |                               ^
+      74 |     expect(response.headers()['x-ui-test-transport']).toBe('actual-next-http-webpack')
+      75 |     savedAfterLostAck = await response.json()
+      76 |     await route.fulfill({
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\enterprise-ui-v6v7\customer-review-server.spec.ts:73:31
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByRole('region', { name: '서버 초기 고객 입력서 저장', exact: true }).getByRole('alert')
+    Expected substring: "HTTP 503"
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" getByRole('region', { name: '서버 초기 고객 입력서 저장', exact: true }).getByRole('alert') with timeout 30000ms
+      - waiting for getByRole('region', { name: '서버 초기 고객 입력서 저장', exact: true }).getByRole('alert')
+      - Test ended.
+
+
+      88 |       el.click()
+      89 |     })
+    > 90 |   await expect(panel.getByRole('alert')).toContainText('HTTP 503')
+         |                                          ^
+      91 |   expect(network).toHaveLength(1)
+      92 |   const afterLostAck = await stats(request)
+      93 |   expect(afterLostAck.counts.customer_reviews).toBe(before.counts.customer_reviews + 1)
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\enterprise-ui-v6v7\customer-review-server.spec.ts:90:42
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\materials\browser\enterprise-ui-v6v7-custome-29058-UUID재시도·현재권한·재방문·mock분리·모바일-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\token-supply-chain-final-quality-20261013\native\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\materials\browser\enterprise-ui-v6v7-custome-29058-UUID재시도·현재권한·재방문·mock분리·모바일-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\materials\browser\enterprise-ui-v6v7-custome-29058-UUID재시도·현재권한·재방문·mock분리·모바일-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\token-supply-chain-final-quality-20261013\native\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\materials\browser\enterprise-ui-v6v7-custome-29058-UUID재시도·현재권한·재방문·mock분리·모바일-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3 failed
+    [chromium] › test\e2e\enterprise-ui-v6v7\customer-materials.spec.ts:141:5 › J08 부분 원장 교체·새 TC·과거 불변·응답유실·CAS 초안·현재권한·모바일 
+    [chromium] › test\e2e\enterprise-ui-v6v7\customer-materials.spec.ts:457:5 › J08 품질 일부 제출과 명시 제거는 미입수·합성 의존·과거 평가를 보존한다 
+    [chromium] › test\e2e\enterprise-ui-v6v7\customer-review-server.spec.ts:50:5 › J08 초기 입력서만 실제 서버 저장·응답유실 같은UUID재시도·현재권한·재방문·mock분리·모바일 
+  1 passed (1.6m)

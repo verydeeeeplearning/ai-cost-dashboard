@@ -1,0 +1,32 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/support/enterprise-test-storage.test.ts (6 tests | 1 failed) 82ms
+   ❯ 새 시험 디스크의 공유 상한과 원본 보존 (6)
+     × DB 종료 뒤 같은 누적 루트와 상한을 독립 프로세스로 전량 확인하고 원본을 보존한다 14ms
+     ✓ 이전 실행들이 누적 상한을 넘으면 새 실행 폴더도 만들지 않고 기존 bytes를 보존한다 9ms
+     ✓ 기존 누적량과 새 fixture의 최대 예약량을 함께 검사한다 4ms
+     ✓ 독립 budget들이 동시에 요청해도 합계8개만 예약하고 기존 manifest bytes를 유지한다 48ms
+     ✓ 여유가 부족하면 DB 경로를 만들지 않고 차단 이유만 새 manifest에 기록한다 4ms
+     ✓ 경로 이동 입력은 manifest나 DB 생성 전에 거부한다 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/support/enterprise-test-storage.test.ts > 새 시험 디스크의 공유 상한과 원본 보존 > DB 종료 뒤 같은 누적 루트와 상한을 독립 프로세스로 전량 확인하고 원본을 보존한다
+AssertionError: expected undefined to be defined
+ ❯ test/unit/support/enterprise-test-storage.test.ts:21:21
+     19|     await budget.closed(directory, 'closed-oracle')
+     20|     const receipt = (await readdir(budget.directory)).find((name) => n…
+     21|     expect(receipt).toBeDefined()
+       |                     ^
+     22|     const checked = JSON.parse(await readFile(join(budget.directory, r…
+     23|     expect(checked).toMatchObject({ root, maxTotalBytes: enterpriseDis…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Start at  05:30:53
+   Duration  340ms (tests 44%, transform 30%, import 24%, worker 3%)
+

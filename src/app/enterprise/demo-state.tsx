@@ -64,7 +64,7 @@ function errorValue(value: unknown) {
     ? { code: value.code, message: value.message }
     : {
         code: 'STORAGE_UNAVAILABLE',
-        message: '브라우저 시연 기록을 처리하지 못했습니다. 현재 입력을 유지합니다.',
+        message: '브라우저 기록을 처리하지 못했습니다. 현재 입력을 유지합니다.',
       }
 }
 function defaultDependencies(): DemoReviewDependencies {
@@ -216,7 +216,7 @@ function DemoScopeState({
       if (!active.current) return
       accept(value)
       const saved = value.reviews.find((item) => item.operationId === document.operationId)!
-      setMessage('이 브라우저에 시연 검토안을 저장했습니다. 서버 저장·투자 승인이 아닙니다.')
+      setMessage('이 브라우저에 검토안을 저장했습니다. 서버 저장·투자 승인이 아닙니다.')
       return saved
     } catch (caught) {
       if (active.current) setError(errorValue(caught))
@@ -262,7 +262,7 @@ function DemoScopeState({
       if (!active.current) return
       accept(value)
       setMessage(
-        '이 브라우저에 시연 선택 기록을 저장했습니다. 투자 승인·계약·지급은 실행하지 않았습니다.',
+        '이 브라우저에 선택 기록을 저장했습니다. 투자 승인·계약·지급은 실행하지 않았습니다.',
       )
     } catch (caught) {
       if (active.current) setError(errorValue(caught))
@@ -277,7 +277,7 @@ function DemoScopeState({
       if (active.current) {
         accept(value)
         setError(null)
-        setMessage('최신 시연 기록을 조회했습니다. 현재 편집 입력은 유지합니다.')
+        setMessage('최신 브라우저 기록을 조회했습니다. 현재 편집 입력은 유지합니다.')
       }
     } catch (caught) {
       if (active.current) setError(errorValue(caught))
@@ -296,7 +296,9 @@ function DemoScopeState({
       selectionCommand.current = null
       setError(null)
       latestDraft.current = ''
-      setMessage('오류 자료를 별도 보관하고 새 시연 기록을 시작했습니다. 현재 입력은 유지합니다.')
+      setMessage(
+        '오류 자료를 별도 보관하고 새 브라우저 기록을 시작했습니다. 현재 입력은 유지합니다.',
+      )
     } catch (caught) {
       if (active.current) setError(errorValue(caught))
     } finally {

@@ -1,0 +1,29 @@
+
+> ai-cost-dashboard@0.1.0 test C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> vitest run "test/unit/infrastructure/synthetic-company-role-policy.test.ts"
+
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/infrastructure/synthetic-company-role-policy.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/infrastructure/synthetic-company-role-policy.test.ts [ test/unit/infrastructure/synthetic-company-role-policy.test.ts ]
+Error: Cannot find package '@/infrastructure/enterprise/synthetic-company-declared-role-policy' imported from C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/unit/infrastructure/synthetic-company-role-policy.test.ts
+ ❯ test/unit/infrastructure/synthetic-company-role-policy.test.ts:2:1
+      1| import {describe,it,expect} from 'vitest'
+      2| import {syntheticCompanyDeclaredRolePolicy} from '@/infrastructure/ent…
+       | ^
+      3| describe('합성 회사의 명시 역할 정책', () => {
+      4|   it('두 역할의 명시 정책을 제공하고 단계명과 원천 숫자는 사용하지 않습니다', () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  02:09:49
+   Duration  203ms (worker 97%, environment 3%)
+
+ ELIFECYCLE  Test failed. See above for more details.

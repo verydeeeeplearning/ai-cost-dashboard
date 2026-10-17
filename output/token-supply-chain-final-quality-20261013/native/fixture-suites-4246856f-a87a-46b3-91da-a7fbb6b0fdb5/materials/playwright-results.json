@@ -1,0 +1,401 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\node_modules\\.pnpm\\@playwright+test@1.63.0\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--config",
+      "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\fixture-stage.config.ts"
+    ],
+    "configFile": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\fixture-stage.config.ts",
+    "rootDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/output/token-supply-chain-final-quality-20261013/native/fixture-suites-4246856f-a87a-46b3-91da-a7fbb6b0fdb5/materials/browser",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "enterprise-ui-v6v7/customer-materials.spec.ts",
+          "enterprise-ui-v6v7/customer-preparation.spec.ts",
+          "enterprise-ui-v6v7/customer-review-server.spec.ts"
+        ],
+        "timeout": 300000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-4246856f-a87a-46b3-91da-a7fbb6b0fdb5\\materials\\playwright-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "enterprise-ui-v6v7\\customer-materials.spec.ts",
+      "file": "enterprise-ui-v6v7/customer-materials.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "J08 부분 원장 교체·새 TC·과거 불변·응답유실·CAS 초안·현재권한·모바일",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 48980,
+                  "error": {
+                    "message": "TimeoutError: locator.selectOption: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('합성 구조 선택', { exact: true })\u001b[22m\n",
+                    "stack": "TimeoutError: locator.selectOption: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('합성 구조 선택', { exact: true })\u001b[22m\n\n    at create (C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\customer-materials.spec.ts:26:54)\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\customer-materials.spec.ts:149:9",
+                    "location": {
+                      "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\customer-materials.spec.ts",
+                      "column": 54,
+                      "line": 26
+                    },
+                    "snippet": "  24 | async function create(page: Page, fixture: 'PF-Q4' | 'OPS-MONTH') {\n  25 |   await page.goto('/enterprise/synthetic-server/prepare-customer-review')\n> 26 |   await page.getByLabel('합성 구조 선택', { exact: true }).selectOption(fixture)\n     |                                                      ^\n  27 |   const initial = page.getByRole('region', { name: '서버 초기 고객 입력서 저장', exact: true })\n  28 |   await expect(\n  29 |     initial.getByRole('button', { name: '새 서버 초기 입력서 저장 확인', exact: true }),"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\customer-materials.spec.ts",
+                        "column": 54,
+                        "line": 26
+                      },
+                      "message": "TimeoutError: locator.selectOption: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('합성 구조 선택', { exact: true })\u001b[22m\n\n\n  24 | async function create(page: Page, fixture: 'PF-Q4' | 'OPS-MONTH') {\n  25 |   await page.goto('/enterprise/synthetic-server/prepare-customer-review')\n> 26 |   await page.getByLabel('합성 구조 선택', { exact: true }).selectOption(fixture)\n     |                                                      ^\n  27 |   const initial = page.getByRole('region', { name: '서버 초기 고객 입력서 저장', exact: true })\n  28 |   await expect(\n  29 |     initial.getByRole('button', { name: '새 서버 초기 입력서 저장 확인', exact: true }),\n    at create (C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\customer-materials.spec.ts:26:54)\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\customer-materials.spec.ts:149:9"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-14T10:26:00.824Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-4246856f-a87a-46b3-91da-a7fbb6b0fdb5\\materials\\browser\\enterprise-ui-v6v7-custome-b3464-·과거-불변·응답유실·CAS-초안·현재권한·모바일-chromium\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-4246856f-a87a-46b3-91da-a7fbb6b0fdb5\\materials\\browser\\enterprise-ui-v6v7-custome-b3464-·과거-불변·응답유실·CAS-초안·현재권한·모바일-chromium\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-4246856f-a87a-46b3-91da-a7fbb6b0fdb5\\materials\\browser\\enterprise-ui-v6v7-custome-b3464-·과거-불변·응답유실·CAS-초안·현재권한·모바일-chromium\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\customer-materials.spec.ts",
+                    "column": 54,
+                    "line": 26
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "06aa90c9b5037fe14643-743aec248af8b17e7281",
+          "file": "enterprise-ui-v6v7/customer-materials.spec.ts",
+          "line": 141,
+          "column": 5
+        },
+        {
+          "title": "J08 품질 일부 제출과 명시 제거는 미입수·합성 의존·과거 평가를 보존한다",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 31552,
+                  "error": {
+                    "message": "TimeoutError: locator.selectOption: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('합성 구조 선택', { exact: true })\u001b[22m\n",
+                    "stack": "TimeoutError: locator.selectOption: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('합성 구조 선택', { exact: true })\u001b[22m\n\n    at create (C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\customer-materials.spec.ts:26:54)\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\customer-materials.spec.ts:464:13",
+                    "location": {
+                      "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\customer-materials.spec.ts",
+                      "column": 54,
+                      "line": 26
+                    },
+                    "snippet": "  24 | async function create(page: Page, fixture: 'PF-Q4' | 'OPS-MONTH') {\n  25 |   await page.goto('/enterprise/synthetic-server/prepare-customer-review')\n> 26 |   await page.getByLabel('합성 구조 선택', { exact: true }).selectOption(fixture)\n     |                                                      ^\n  27 |   const initial = page.getByRole('region', { name: '서버 초기 고객 입력서 저장', exact: true })\n  28 |   await expect(\n  29 |     initial.getByRole('button', { name: '새 서버 초기 입력서 저장 확인', exact: true }),"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\customer-materials.spec.ts",
+                        "column": 54,
+                        "line": 26
+                      },
+                      "message": "TimeoutError: locator.selectOption: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('합성 구조 선택', { exact: true })\u001b[22m\n\n\n  24 | async function create(page: Page, fixture: 'PF-Q4' | 'OPS-MONTH') {\n  25 |   await page.goto('/enterprise/synthetic-server/prepare-customer-review')\n> 26 |   await page.getByLabel('합성 구조 선택', { exact: true }).selectOption(fixture)\n     |                                                      ^\n  27 |   const initial = page.getByRole('region', { name: '서버 초기 고객 입력서 저장', exact: true })\n  28 |   await expect(\n  29 |     initial.getByRole('button', { name: '새 서버 초기 입력서 저장 확인', exact: true }),\n    at create (C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\customer-materials.spec.ts:26:54)\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\customer-materials.spec.ts:464:13"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-14T10:26:50.831Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-4246856f-a87a-46b3-91da-a7fbb6b0fdb5\\materials\\browser\\enterprise-ui-v6v7-custome-e61a6-시-제거는-미입수·합성-의존·과거-평가를-보존한다-chromium\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-4246856f-a87a-46b3-91da-a7fbb6b0fdb5\\materials\\browser\\enterprise-ui-v6v7-custome-e61a6-시-제거는-미입수·합성-의존·과거-평가를-보존한다-chromium\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-4246856f-a87a-46b3-91da-a7fbb6b0fdb5\\materials\\browser\\enterprise-ui-v6v7-custome-e61a6-시-제거는-미입수·합성-의존·과거-평가를-보존한다-chromium\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\customer-materials.spec.ts",
+                    "column": 54,
+                    "line": 26
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "06aa90c9b5037fe14643-fc7c566f0eae7789b411",
+          "file": "enterprise-ui-v6v7/customer-materials.spec.ts",
+          "line": 457,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "enterprise-ui-v6v7\\customer-preparation.spec.ts",
+      "file": "enterprise-ui-v6v7/customer-preparation.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "J08 준비 계약만 실행: 빈 식별자·미입수·부분 mock 브라우저 기록 · 취소/반복/모바일 재방문 · 서버 복제 미실행",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 31547,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeEnabled\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('button', { name: '새 빈 검토 입력서 준비 확인', exact: true })\nExpected: enabled\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeEnabled\" getByRole('button', { name: '새 빈 검토 입력서 준비 확인', exact: true }) with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: '새 빈 검토 입력서 준비 확인', exact: true })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeEnabled\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('button', { name: '새 빈 검토 입력서 준비 확인', exact: true })\nExpected: enabled\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeEnabled\" getByRole('button', { name: '새 빈 검토 입력서 준비 확인', exact: true }) with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: '새 빈 검토 입력서 준비 확인', exact: true })\u001b[22m\n\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\customer-preparation.spec.ts:25:25",
+                    "location": {
+                      "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\customer-preparation.spec.ts",
+                      "column": 25,
+                      "line": 25
+                    },
+                    "snippet": "  23 |     }, CUSTOMER_PREPARATION_STORAGE_KEY)\n  24 |   const prepare = page.getByRole('button', { name: '새 빈 검토 입력서 준비 확인', exact: true })\n> 25 |   await expect(prepare).toBeEnabled()\n     |                         ^\n  26 |   expect(await stored()).toBeNull()\n  27 |   await prepare.click()\n  28 |   await page.getByRole('button', { name: '입력서 기록 취소', exact: true }).click()"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\customer-preparation.spec.ts",
+                        "column": 25,
+                        "line": 25
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeEnabled\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('button', { name: '새 빈 검토 입력서 준비 확인', exact: true })\nExpected: enabled\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeEnabled\" getByRole('button', { name: '새 빈 검토 입력서 준비 확인', exact: true }) with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: '새 빈 검토 입력서 준비 확인', exact: true })\u001b[22m\n\n\n  23 |     }, CUSTOMER_PREPARATION_STORAGE_KEY)\n  24 |   const prepare = page.getByRole('button', { name: '새 빈 검토 입력서 준비 확인', exact: true })\n> 25 |   await expect(prepare).toBeEnabled()\n     |                         ^\n  26 |   expect(await stored()).toBeNull()\n  27 |   await prepare.click()\n  28 |   await page.getByRole('button', { name: '입력서 기록 취소', exact: true }).click()\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\customer-preparation.spec.ts:25:25"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-14T10:27:23.281Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-4246856f-a87a-46b3-91da-a7fbb6b0fdb5\\materials\\browser\\enterprise-ui-v6v7-custome-f61b1-·-취소-반복-모바일-재방문-·-서버-복제-미실행-chromium\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-4246856f-a87a-46b3-91da-a7fbb6b0fdb5\\materials\\browser\\enterprise-ui-v6v7-custome-f61b1-·-취소-반복-모바일-재방문-·-서버-복제-미실행-chromium\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-4246856f-a87a-46b3-91da-a7fbb6b0fdb5\\materials\\browser\\enterprise-ui-v6v7-custome-f61b1-·-취소-반복-모바일-재방문-·-서버-복제-미실행-chromium\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\customer-preparation.spec.ts",
+                    "column": 25,
+                    "line": 25
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "ea631b6a3e6ce63987dd-f0304c0be42f778e1aa3",
+          "file": "enterprise-ui-v6v7/customer-preparation.spec.ts",
+          "line": 5,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "enterprise-ui-v6v7\\customer-review-server.spec.ts",
+      "file": "enterprise-ui-v6v7/customer-review-server.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "J08 초기 입력서만 실제 서버 저장·응답유실 같은UUID재시도·현재권한·재방문·mock분리·모바일",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 31667,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeEnabled\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('region', { name: '서버 초기 고객 입력서 저장', exact: true }).getByRole('button', { name: '새 서버 초기 입력서 저장 확인', exact: true })\nExpected: enabled\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeEnabled\" getByRole('region', { name: '서버 초기 고객 입력서 저장', exact: true }).getByRole('button', { name: '새 서버 초기 입력서 저장 확인', exact: true }) with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('region', { name: '서버 초기 고객 입력서 저장', exact: true }).getByRole('button', { name: '새 서버 초기 입력서 저장 확인', exact: true })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeEnabled\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('region', { name: '서버 초기 고객 입력서 저장', exact: true }).getByRole('button', { name: '새 서버 초기 입력서 저장 확인', exact: true })\nExpected: enabled\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeEnabled\" getByRole('region', { name: '서버 초기 고객 입력서 저장', exact: true }).getByRole('button', { name: '새 서버 초기 입력서 저장 확인', exact: true }) with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('region', { name: '서버 초기 고객 입력서 저장', exact: true }).getByRole('button', { name: '새 서버 초기 입력서 저장 확인', exact: true })\u001b[22m\n\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\customer-review-server.spec.ts:66:22",
+                    "location": {
+                      "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\customer-review-server.spec.ts",
+                      "column": 22,
+                      "line": 66
+                    },
+                    "snippet": "  64 |   const panel = page.getByRole('region', { name: '서버 초기 고객 입력서 저장', exact: true }),\n  65 |     open = panel.getByRole('button', { name: '새 서버 초기 입력서 저장 확인', exact: true })\n> 66 |   await expect(open).toBeEnabled()\n     |                      ^\n  67 |   await open.click()\n  68 |   await page.getByRole('button', { name: '서버 초기 입력서 저장 취소', exact: true }).click()\n  69 |   expect((await stats(request)).counts).toEqual(before.counts)"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\customer-review-server.spec.ts",
+                        "column": 22,
+                        "line": 66
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeEnabled\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('region', { name: '서버 초기 고객 입력서 저장', exact: true }).getByRole('button', { name: '새 서버 초기 입력서 저장 확인', exact: true })\nExpected: enabled\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeEnabled\" getByRole('region', { name: '서버 초기 고객 입력서 저장', exact: true }).getByRole('button', { name: '새 서버 초기 입력서 저장 확인', exact: true }) with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('region', { name: '서버 초기 고객 입력서 저장', exact: true }).getByRole('button', { name: '새 서버 초기 입력서 저장 확인', exact: true })\u001b[22m\n\n\n  64 |   const panel = page.getByRole('region', { name: '서버 초기 고객 입력서 저장', exact: true }),\n  65 |     open = panel.getByRole('button', { name: '새 서버 초기 입력서 저장 확인', exact: true })\n> 66 |   await expect(open).toBeEnabled()\n     |                      ^\n  67 |   await open.click()\n  68 |   await page.getByRole('button', { name: '서버 초기 입력서 저장 취소', exact: true }).click()\n  69 |   expect((await stats(request)).counts).toEqual(before.counts)\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\customer-review-server.spec.ts:66:22"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-14T10:27:55.799Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-4246856f-a87a-46b3-91da-a7fbb6b0fdb5\\materials\\browser\\enterprise-ui-v6v7-custome-29058-UUID재시도·현재권한·재방문·mock분리·모바일-chromium\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-4246856f-a87a-46b3-91da-a7fbb6b0fdb5\\materials\\browser\\enterprise-ui-v6v7-custome-29058-UUID재시도·현재권한·재방문·mock분리·모바일-chromium\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-4246856f-a87a-46b3-91da-a7fbb6b0fdb5\\materials\\browser\\enterprise-ui-v6v7-custome-29058-UUID재시도·현재권한·재방문·mock분리·모바일-chromium\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\customer-review-server.spec.ts",
+                    "column": 22,
+                    "line": 66
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "449d5332f07e191517ce-e20837b34a05f630a418",
+          "file": "enterprise-ui-v6v7/customer-review-server.spec.ts",
+          "line": 50,
+          "column": 5
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-14T10:26:00.198Z",
+    "duration": 147829.457,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 4,
+    "flaky": 0
+  }
+}

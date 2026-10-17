@@ -1,4 +1,11 @@
+import { createSyntheticCompanyRolePhaseReadPorts } from '@/infrastructure/enterprise/synthetic-company-role-phase-read-ports'
+import { createDecisionCostScopeReadPorts } from '@/infrastructure/enterprise/decision-cost-scope-read-ports'
+import type { FixedDecisionRolePhaseBinding } from '@/application/enterprise/dtos/decision-role-phase-binding'
+import type { EnterprisePeriod, EnterpriseScope } from '@/domain/enterprise/context'
+import type { RequestContext } from '@/application/platform/request-context'
+import { createReadonlyQuerySnapshot } from './readonly-query-snapshot'
 import { DrizzleContractRecognitionPolicyRepository } from './repositories/contract-recognition-policy-repository'
+import { DrizzlePaymentClassificationRepository } from './repositories/payment-classification-repository'
 import { DrizzleLegacyPlanReplayReader } from './repositories/legacy-plan-replay-reader'
 import { DrizzleLegacyPlanProjectionRepository } from './repositories/legacy-plan-projection-repository'
 import 'server-only'
@@ -42,6 +49,7 @@ import { DrizzleDecisionServiceQualityBindingRepository } from './repositories/d
 import { DrizzleEnterpriseOperatingRepository } from './repositories/enterprise-operating-repository'
 import { DrizzlePublishedPublicEconomicBindingReader } from './repositories/published-public-economic-binding-reader'
 import { PublishedPublicEconomicRegistry } from '@/infrastructure/enterprise/published-public-economic-registry'
+import { ManifestPublicEconomicRegistry } from './repositories/manifest-public-economic-registry'
 import { DecisionModelCostAccess } from '@/infrastructure/enterprise/decision-model-cost-access'
 import { HydrateDecisionSensitivity } from '@/application/enterprise/use-cases/hydrate-decision-sensitivity'
 import { EnterpriseDecisions } from '@/application/enterprise/use-cases/decisions'
@@ -50,7 +58,13 @@ import { PublishedDecisionAnalysisLaborInputs } from '@/infrastructure/enterpris
 import { PublishedDecisionAnalysisPublicInputs } from '@/infrastructure/enterprise/published-decision-analysis-public-inputs'
 import { FixedEnterprisePublicObservationReader } from '@/infrastructure/enterprise/fixed-public-observation-reader'
 import { NodeSha256Hasher } from '@/infrastructure/hashing/node-sha256-hasher'
+import { createPublicElectricityCostAccess } from '@/infrastructure/enterprise/public-electricity-cost-access'
+import { createPublicSourceProfileReadPorts } from './public-source-profile-read-ports'
 import { CryptoIdGenerator } from '@/infrastructure/system/system-services'
+import { createPublicFixedFxReadPorts } from './public-fixed-fx-read-ports'
+import { createPublicGpuCostAccess } from '@/infrastructure/enterprise/public-gpu-cost-access'
+import { createRegisteredPublicSelectionReadPorts } from './registered-public-selection-read-ports'
+import { DrizzleOrganizationalUnitReferenceRepository } from './repositories/organizational-unit-reference-repository'
 
 function withDecisionModelAccess<T extends EnterpriseReadPorts>(
   ports: T,
@@ -76,11 +90,54 @@ function withDecisionModelAccess<T extends EnterpriseReadPorts>(
   return combined
 }
 
+export interface EnterpriseRolePhaseReadExtensions {
+  readonly readRolePhaseBindingInSnapshot: (
+    context: RequestContext,
+    pin: EnterpriseScope & {
+      serviceId: string
+      period: EnterprisePeriod
+      operatingRevisionId: string
+      operatingHash: string
+    },
+    tx: EnterpriseReadPorts,
+    purpose: 'read' | 'process' | 'internal_report',
+  ) => Promise<FixedDecisionRolePhaseBinding | null>
+}
+function withRolePhaseBindings<T extends EnterpriseReadPorts>(
+  ports: T,
+  extension?: EnterpriseRolePhaseReadExtensions,
+  db?: PlatformDatabase,
+): T {
+  const publicFixedFx = db ? createPublicFixedFxReadPorts(ports, db) : ports.publicFixedFx
+  const combined: T = {
+    ...ports,
+    ...(publicFixedFx ? { publicFixedFx } : {}),
+    publicGpuCostAccess: createPublicGpuCostAccess({
+      ...ports,
+      ...(publicFixedFx ? { publicFixedFx } : {}),
+    }),
+    publicElectricityCostAccess: createPublicElectricityCostAccess(ports),
+    costScopeBindings: createDecisionCostScopeReadPorts(ports, new NodeSha256Hasher()),
+    rolePhaseBindings: extension
+      ? {
+          read: (context, scope, input, purpose) =>
+            extension.readRolePhaseBindingInSnapshot(
+              context,
+              { ...scope, ...input },
+              ports,
+              purpose,
+            ),
+        }
+      : createSyntheticCompanyRolePhaseReadPorts(ports, new NodeSha256Hasher()),
+  }
+  return combined
+}
 /** 호출자가 연 transaction에 포트를 결합한다. 이 함수는 새 transaction을 열지 않는다. */
 export function createEnterpriseReadPorts(
   db: PlatformDatabase,
   now?: () => string,
   unitOfWork?: EnterpriseUnitOfWork,
+  rolePhaseExtension?: EnterpriseRolePhaseReadExtensions,
 ): EnterpriseReadPorts {
   const analysisModels = new DrizzleDecisionAnalysisModelRepository(db)
   const analysisJobs = new DrizzleDecisionAnalysisJobRepository(db)
@@ -104,11 +161,16 @@ export function createEnterpriseReadPorts(
   const investmentPlans = new DrizzleEnterpriseInvestmentPlanRepository(db, false, evidence)
   const budgetLinks = new DrizzleEnterpriseBudgetLinkRepository(db, false, evidence)
   const recognition = new DrizzleContractRecognitionPolicyRepository(db)
+  const paymentClassifications = new DrizzlePaymentClassificationRepository(db)
   const providers = new DrizzleProviderOfferingRepository(db)
   const common: EnterpriseReadPorts = {
+    organizationalUnits: new DrizzleOrganizationalUnitReferenceRepository(db),
+    registeredPublicSelections: createRegisteredPublicSelectionReadPorts(db),
+    publicSourceProfiles: createPublicSourceProfileReadPorts(db),
     qualityBindings: new DrizzleDecisionServiceQualityBindingRepository(db),
-    publicEconomicInputs: new PublishedPublicEconomicRegistry(
-      new DrizzlePublishedPublicEconomicBindingReader(db),
+    publicEconomicInputs: new ManifestPublicEconomicRegistry(
+      db,
+      new PublishedPublicEconomicRegistry(new DrizzlePublishedPublicEconomicBindingReader(db)),
     ),
     analysisModels: {
       getByEvaluation: analysisModels.getByEvaluation.bind(analysisModels),
@@ -158,6 +220,10 @@ export function createEnterpriseReadPorts(
       getFrozenInput: providers.getFrozenInput.bind(providers),
     },
     contractRecognitionPolicies: { getRevision: recognition.getRevision.bind(recognition) },
+    paymentClassifications: {
+      getById: paymentClassifications.getById.bind(paymentClassifications),
+      list: paymentClassifications.list.bind(paymentClassifications),
+    },
     supportCharges: {
       getPolicy: supportCharges.getPolicy.bind(supportCharges),
       getPolicyRevision: supportCharges.getPolicyRevision.bind(supportCharges),
@@ -171,6 +237,8 @@ export function createEnterpriseReadPorts(
         legacyPlanProjections.requiredAccessReferences.bind(legacyPlanProjections),
       requireCurrentProcessing:
         legacyPlanProjections.requireCurrentProcessing.bind(legacyPlanProjections),
+      requireCurrentReporting:
+        legacyPlanProjections.requireCurrentReporting.bind(legacyPlanProjections),
     },
     decisionTargets: new DrizzleDecisionTargetReader(db),
     tcaEvaluations: {
@@ -181,6 +249,8 @@ export function createEnterpriseReadPorts(
       getCapitalPlan: investmentPlans.getCapitalPlan.bind(investmentPlans),
       getConsumption: investmentPlans.getConsumption.bind(investmentPlans),
       getCapitalRevision: investmentPlans.getCapitalRevision.bind(investmentPlans),
+      getCapitalRevisionForProcessing:
+        investmentPlans.getCapitalRevisionForProcessing.bind(investmentPlans),
       getConsumptionRevision: investmentPlans.getConsumptionRevision.bind(investmentPlans),
     },
     resources: {
@@ -206,11 +276,15 @@ export function createEnterpriseReadPorts(
       getCurrentAuthorization: portfolios.getCurrentAuthorization.bind(portfolios),
     },
     budgetLinks: {
+      listCurrentProjectBaselines: budgetLinks.listCurrentProjectBaselines.bind(budgetLinks),
       listAllocationPayments: budgetLinks.listAllocationPayments.bind(budgetLinks),
       readFixedApprovedBaseline: budgetLinks.readFixedApprovedBaseline.bind(budgetLinks),
       listAuthorizationLinks: budgetLinks.listAuthorizationLinks.bind(budgetLinks),
     },
-    baselineMappings: { getMappingRevision: budgetLinks.getMappingRevision.bind(budgetLinks) },
+    baselineMappings: {
+      getMappingRevision: budgetLinks.getMappingRevision.bind(budgetLinks),
+      readMappingEvidenceTargets: budgetLinks.readMappingEvidenceTargets.bind(budgetLinks),
+    },
     evidence: {
       getSource: evidence.getSource.bind(evidence),
       getSourceRevision: evidence.getSourceRevision.bind(evidence),
@@ -256,7 +330,10 @@ export function createEnterpriseReadPorts(
       getById: evaluations.getById.bind(evaluations),
       getWorkflowById: evaluations.getWorkflowById.bind(evaluations),
       listWorkflowByCase: evaluations.listWorkflowByCase.bind(evaluations),
+      getSupplyChainById: evaluations.getSupplyChainById.bind(evaluations),
+      listSupplyChainByCase: evaluations.listSupplyChainByCase.bind(evaluations),
       listByCaseRevision: evaluations.listByCaseRevision.bind(evaluations),
+      listDecisionEvaluationOptions: evaluations.listDecisionEvaluationOptions.bind(evaluations),
       getDecisionRecord: evaluations.getDecisionRecord.bind(evaluations),
       getCurrentDecisionRecord: evaluations.getCurrentDecisionRecord.bind(evaluations),
     },
@@ -274,16 +351,20 @@ export function createEnterpriseReadPorts(
   }
   const operations = new DrizzleEnterpriseOperatingRepository(db, false, common, now)
   return withDecisionModelAccess(
-    {
-      ...common,
-      operations: {
-        getById: operations.getById.bind(operations),
-        getRevision: operations.getRevision.bind(operations),
-        list: operations.list.bind(operations),
-        listRevisions: operations.listRevisions.bind(operations),
-        validateSources: operations.validateSources.bind(operations),
+    withRolePhaseBindings(
+      {
+        ...common,
+        operations: {
+          getById: operations.getById.bind(operations),
+          getRevision: operations.getRevision.bind(operations),
+          list: operations.list.bind(operations),
+          listRevisions: operations.listRevisions.bind(operations),
+          validateSources: operations.validateSources.bind(operations),
+        },
       },
-    },
+      rolePhaseExtension,
+      db,
+    ),
     unitOfWork ?? new DrizzleEnterpriseUnitOfWork(db, now),
   )
 }
@@ -292,15 +373,20 @@ export function createEnterpriseTransactionalPorts(
   db: PlatformDatabase,
   now?: () => string,
   unitOfWork?: EnterpriseUnitOfWork,
+  rolePhaseExtension?: EnterpriseRolePhaseReadExtensions,
 ): EnterpriseTransactionalPorts {
   const resources = new DrizzleEnterpriseResourceRepository(db, true)
   const evidence = new DrizzleEnterpriseEvidenceRepository(db, true)
   const budgetLinks = new DrizzleEnterpriseBudgetLinkRepository(db, true, evidence)
   const supportCharges = new DrizzleSupportChargeRepository(db, true)
   const common: EnterpriseTransactionalPorts = {
+    organizationalUnits: new DrizzleOrganizationalUnitReferenceRepository(db, true),
+    registeredPublicSelections: createRegisteredPublicSelectionReadPorts(db, true),
+    publicSourceProfiles: createPublicSourceProfileReadPorts(db),
     qualityBindings: new DrizzleDecisionServiceQualityBindingRepository(db, true),
-    publicEconomicInputs: new PublishedPublicEconomicRegistry(
-      new DrizzlePublishedPublicEconomicBindingReader(db),
+    publicEconomicInputs: new ManifestPublicEconomicRegistry(
+      db,
+      new PublishedPublicEconomicRegistry(new DrizzlePublishedPublicEconomicBindingReader(db)),
     ),
     analysisModels: new DrizzleDecisionAnalysisModelRepository(db, true),
     analysisJobs: new DrizzleDecisionAnalysisJobRepository(db, true),
@@ -310,6 +396,7 @@ export function createEnterpriseTransactionalPorts(
     facts: new DrizzleDecisionFactRepository(db, true),
     workflow: new DrizzleDecisionWorkflowRepository(db, true),
     contractRecognitionPolicies: new DrizzleContractRecognitionPolicyRepository(db, true),
+    paymentClassifications: new DrizzlePaymentClassificationRepository(db, true),
     supportCharges,
     legacyPlanReplay: new DrizzleLegacyPlanReplayReader(db),
     legacyPlanProjections: new DrizzleLegacyPlanProjectionRepository(db, true),
@@ -336,7 +423,11 @@ export function createEnterpriseTransactionalPorts(
     idempotency: new DrizzleIdempotencyStore(db),
   }
   return withDecisionModelAccess(
-    { ...common, operations: new DrizzleEnterpriseOperatingRepository(db, true, common, now) },
+    withRolePhaseBindings(
+      { ...common, operations: new DrizzleEnterpriseOperatingRepository(db, true, common, now) },
+      rolePhaseExtension,
+      db,
+    ),
     unitOfWork ?? new DrizzleEnterpriseUnitOfWork(db, now),
   )
 }
@@ -346,14 +437,53 @@ export class DrizzleEnterpriseUnitOfWork implements EnterpriseUnitOfWork {
   constructor(
     private readonly database: PlatformDatabase,
     private readonly now?: () => string,
+    private readonly rolePhaseExtension?: EnterpriseRolePhaseReadExtensions,
   ) {}
+
+  /** 묶음 안의 중첩 조회만 같은 읽기 snapshot을 사용하며 다음 요청에는 재사용하지 않습니다. */
+  readGroup<T>(work: (unitOfWork: EnterpriseUnitOfWork) => Promise<T>): Promise<T> {
+    return this.retryTransaction(() =>
+      this.database.transaction(async (transaction) => {
+        const db = transaction as unknown as PlatformDatabase
+        await db.execute(sql`set transaction isolation level repeatable read read only`)
+        const snapshot = createReadonlyQuerySnapshot(db)
+        const rejectWrite = async (): Promise<never> => {
+          throw new Error('읽기 묶음에서 저장할 수 없습니다.')
+        }
+        let ports: EnterpriseReadPorts
+        const group: EnterpriseUnitOfWork = {
+          readSnapshot: (callback) => callback(ports),
+          run: rejectWrite,
+          writeSnapshot: rejectWrite,
+        }
+        ports = createEnterpriseReadPorts(
+          snapshot.database,
+          this.now,
+          group,
+          this.rolePhaseExtension,
+        )
+        try {
+          return await work(group)
+        } finally {
+          snapshot.close()
+        }
+      }),
+    )
+  }
 
   readSnapshot<T>(work: (tx: EnterpriseReadPorts) => Promise<T>): Promise<T> {
     return this.retryTransaction(() =>
       this.database.transaction(async (transaction) => {
         const db = transaction as unknown as PlatformDatabase
         await db.execute(sql`set transaction isolation level repeatable read read only`)
-        return work(createEnterpriseReadPorts(db, this.now, this))
+        const snapshot = createReadonlyQuerySnapshot(db)
+        try {
+          return await work(
+            createEnterpriseReadPorts(snapshot.database, this.now, this, this.rolePhaseExtension),
+          )
+        } finally {
+          snapshot.close()
+        }
       }),
     )
   }
@@ -363,7 +493,7 @@ export class DrizzleEnterpriseUnitOfWork implements EnterpriseUnitOfWork {
       this.database.transaction(async (transaction) => {
         const db = transaction as unknown as PlatformDatabase
         await db.execute(sql`set transaction isolation level repeatable read read write`)
-        return work(createEnterpriseTransactionalPorts(db, this.now, this))
+        return work(createEnterpriseTransactionalPorts(db, this.now, this, this.rolePhaseExtension))
       }),
     )
   }

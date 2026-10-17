@@ -12,6 +12,7 @@ import type {
   ModelPerformanceSettings,
   ModelPerformanceViewDto,
   ModelPerformanceWorkloadDto,
+  ModelPerformanceV3ViewDto,
   SelfHostPerformanceDto,
   TierInversionDto,
 } from '@/application/dtos/model-performance-view'
@@ -62,6 +63,7 @@ import { TOKENS_PER_MILLION } from '@/domain/value-objects/units'
 import { compareQualityTiers, meetsQualityTier } from '@/domain/value-objects/quality-tier'
 import { CompareHardware } from './compare-hardware'
 import { ListModelCatalog } from './list-model-catalog'
+import { modelPerformanceV3ViewOf } from '@/application/mappers/model-performance-v3'
 
 export interface CompareModelPerformanceDependencies extends ScenarioDependencies {
   readonly catalogs: ModelCatalogRepository
@@ -88,6 +90,39 @@ interface ScoredModel {
  */
 export class CompareModelPerformance {
   constructor(private readonly dependencies: CompareModelPerformanceDependencies) {}
+
+  /** 새 출처 지표는 읽기 DTO로 반환하며 구형 품질/비용 계산에 넣지 않습니다. */
+  executeVersioned(
+    input: ScenarioInput,
+    settings: ModelPerformanceSettings = {},
+  ): Promise<Result<ModelPerformanceViewDto | ModelPerformanceV3ViewDto>> {
+    return runUseCase(async () => {
+      const snapshot = this.dependencies.performance.getVersionedSnapshot
+        ? await this.dependencies.performance.getVersionedSnapshot(settings.snapshotId)
+        : await this.dependencies.performance.getSnapshot(settings.snapshotId)
+      if (snapshot.schemaVersion === 3) return modelPerformanceV3ViewOf(snapshot)
+      const result = await this.execute(input, settings)
+      if (!result.ok)
+        throw new ApplicationError(result.error.code, result.error.message, result.error.issues)
+      return result.value
+    })
+  }
+
+  executeDraftVersioned(
+    draft: DecisionDraft,
+    settings: ModelPerformanceSettings = {},
+  ): Promise<Result<ModelPerformanceViewDto | ModelPerformanceV3ViewDto>> {
+    return runUseCase(async () => {
+      const snapshot = this.dependencies.performance.getVersionedSnapshot
+        ? await this.dependencies.performance.getVersionedSnapshot(settings.snapshotId)
+        : await this.dependencies.performance.getSnapshot(settings.snapshotId)
+      if (snapshot.schemaVersion === 3) return modelPerformanceV3ViewOf(snapshot)
+      const result = await this.executeDraft(draft, settings)
+      if (!result.ok)
+        throw new ApplicationError(result.error.code, result.error.message, result.error.issues)
+      return result.value
+    })
+  }
 
   execute(
     input: ScenarioInput,

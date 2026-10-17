@@ -1,5 +1,9 @@
 import { createHash } from 'node:crypto'
-import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { sql } from 'drizzle-orm'
+import { PgDialect } from 'drizzle-orm/pg-core'
+import { createReadonlyQuerySnapshot } from '@/infrastructure/db/readonly-query-snapshot'
+import { EnterpriseMeasurementParser } from '@/infrastructure/enterprise/measurement-parser'
 import { DrizzleEnterpriseMeasurementRepository } from '@/infrastructure/db/repositories/enterprise-measurement-repository'
 import { DrizzleBusinessServiceRepository } from '@/infrastructure/db/repositories/business-service-repository'
 import { computeBusinessServiceRevisionHash } from '@/infrastructure/persistence/business-service-schema'
@@ -116,7 +120,20 @@ describe('측정·결과 정의의 typed 저장', () => {
       })
     })
   })
-  afterEach(async () => database?.close())
+  afterEach(async () => {
+    vi.restoreAllMocks()
+    await database?.close()
+  })
+  const readSnapshot = <T>(work: (repo: DrizzleEnterpriseMeasurementRepository) => Promise<T>) =>
+    database.db.transaction(async (tx) => {
+      await tx.execute(sql`set transaction isolation level repeatable read read only`)
+      const snapshot = createReadonlyQuerySnapshot(tx as unknown as PlatformDatabase)
+      try {
+        return await work(new DrizzleEnterpriseMeasurementRepository(snapshot.database))
+      } finally {
+        snapshot.close()
+      }
+    })
   const write = <T>(work: (repo: DrizzleEnterpriseMeasurementRepository) => Promise<T>) =>
     database.db.transaction((tx) =>
       work(new DrizzleEnterpriseMeasurementRepository(tx as unknown as PlatformDatabase, true)),
@@ -297,6 +314,10 @@ describe('측정·결과 정의의 typed 저장', () => {
   it('허용한 과거 저장 조건도 현재 이용권에서 회수되면 확정을 거부한다', async () => {
     await seedDefinition()
     await validate()
+    await readSnapshot(async (repo) => {
+      expect(await repo.getImport(scope, id)).not.toBeNull()
+      expect(await repo.getImport(scope, id)).not.toBeNull()
+    })
     const input = confirmation()
     const current = {
       ...input.currentRights,
@@ -360,4 +381,111 @@ describe('측정·결과 정의의 typed 저장', () => {
     )
     await expect(repo.previewImport(sourceImport(), raw())).rejects.toThrow('쓰기 트랜잭션')
   })
+  it('같은 읽기 snapshot에서 측정 원문 SELECT를 한 번만 실행합니다', async () => {
+    await seedDefinition()
+    await write((repo) => repo.previewImport(sourceImport(), raw()))
+    await database.db.transaction(async (tx) => {
+      await tx.execute(sql`set transaction isolation level repeatable read read only`)
+      const execute = vi.spyOn(tx, 'execute')
+      const snapshot = createReadonlyQuerySnapshot(tx as unknown as PlatformDatabase)
+      try {
+        const repo = new DrizzleEnterpriseMeasurementRepository(snapshot.database)
+        await Promise.all([
+          repo.getImport(scope, id),
+          repo.getImport(scope, id),
+          repo.getImport(scope, id),
+        ])
+        const dialect = new PgDialect()
+        expect(
+          execute.mock.calls.filter(([statement]) =>
+            dialect
+              .sqlToQuery(statement as import('drizzle-orm').SQL)
+              .sql.includes('from measurement_imports'),
+          ),
+        ).toHaveLength(1)
+      } finally {
+        snapshot.close()
+      }
+    })
+  })
+  it('같은 원문의 파싱·검증은 snapshot 안에서 공유하고 상태 변경 뒤 다시 검사합니다', async () => {
+    await seedDefinition()
+    await write((repo) => repo.previewImport(sourceImport(), raw()))
+    const parse = vi.spyOn(EnterpriseMeasurementParser.prototype, 'parse')
+    await readSnapshot(async (repo) => {
+      const [first, second] = await Promise.all([
+        repo.getImport(scope, id),
+        repo.getImport(sourceImport(), id),
+      ])
+      ;(first!.records as unknown[]).length = 0
+      expect(second!.records).toHaveLength(1)
+      expect((await repo.getImport(scope, id))!.records).toHaveLength(1)
+      expect(parse).toHaveBeenCalledTimes(1)
+    })
+    await validate()
+    parse.mockClear()
+    await readSnapshot(async (repo) => {
+      const first = await repo.getImport(scope, id)
+      expect(first).toMatchObject({ state: 'validated', generation: 1 })
+      expect(await repo.getImport(scope, id)).toEqual(first)
+      expect(parse).toHaveBeenCalledTimes(1)
+    })
+    parse.mockClear()
+    await write(async (repo) => {
+      await repo.getImport(scope, id)
+      await repo.getImport(scope, id)
+    })
+    expect(parse).toHaveBeenCalledTimes(2)
+  })
+  it.each(['bytes', 'records', 'rights', 'parser', 'state'] as const)(
+    '검증을 재사용한 뒤에도 새 snapshot의 %s 저장 응답 변조를 거부하고 복원 뒤 다시 읽습니다',
+    async (kind) => {
+      await seedDefinition()
+      const record = sourceImport()
+      await write((repo) => repo.previewImport(record, raw()))
+      await readSnapshot(async (repo) => {
+        await repo.getImport(scope, id)
+        await repo.getImport(scope, id)
+      })
+      const stored = (
+        await database.client.query('select * from measurement_imports where id=$1', [id])
+      ).rows[0]!
+      const payload =
+        kind === 'records'
+          ? { ...record, records: [] }
+          : kind === 'rights'
+            ? { ...record, rights: { ...record.rights, payloadHash: 'f'.repeat(64) } }
+            : kind === 'parser'
+              ? { ...record, parserVersion: 'unsupported/1' }
+              : record
+      // 실제 DB의 불변·전이 보호는 유지하고, 손상된 저장 응답 경계만 대역으로 재현합니다.
+      const corrupted = {
+        ...stored,
+        payload,
+        raw_bytes: kind === 'bytes' ? Buffer.from('tampered') : raw(),
+        state: kind === 'state' ? 'validated' : 'preview',
+      }
+      const adapter = {
+        execute: async (statement: import('drizzle-orm').SQL) =>
+          new PgDialect().sqlToQuery(statement).sql.includes('from measurement_imports')
+            ? { rows: [corrupted] }
+            : database.db.execute(statement),
+      } as unknown as PlatformDatabase
+      const snapshot = createReadonlyQuerySnapshot(adapter)
+      try {
+        const repo = new DrizzleEnterpriseMeasurementRepository(snapshot.database)
+        await expect(repo.getImport(scope, id)).rejects.toMatchObject({
+          code: 'INTEGRITY_VIOLATION',
+        })
+        await expect(repo.getImport(scope, id)).rejects.toMatchObject({
+          code: 'INTEGRITY_VIOLATION',
+        })
+      } finally {
+        snapshot.close()
+      }
+      await readSnapshot(async (repo) => {
+        expect(await repo.getImport(scope, id)).toEqual(record)
+      })
+    },
+  )
 })

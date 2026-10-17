@@ -13,6 +13,7 @@ import {
 import type { EnterpriseScope } from '@/domain/enterprise/context'
 import { enterpriseRevisionHash } from '../revision-hash'
 import { assertEnterpriseWriterEnabled, type EnterpriseCapabilities } from '../capabilities'
+import { supplyChainExecutionEligibleIds } from '../supply-chain-selection'
 import type {
   EnterpriseObservationUnitOfWork,
   ObservationReadPorts,
@@ -35,7 +36,8 @@ export class ManageDecisionExecution {
       ids: IdGenerator
       capabilities: EnterpriseCapabilities
       requestNow?: () => Date
-      decisions: Pick<EnterpriseDecisions, 'readDecisionEvaluationInSnapshot'>
+      decisions: Pick<EnterpriseDecisions, 'readDecisionEvaluationInSnapshot'> &
+        Partial<Pick<EnterpriseDecisions, 'readSupplyChainEvaluationInSnapshot'>>
     },
   ) {}
   private async access(
@@ -67,12 +69,23 @@ export class ManageDecisionExecution {
       !selection.selectedAlternativeRevisionId
     )
       throw new PlatformError('VALIDATION_REQUIRED')
-    const fixed = await this.deps.decisions.readDecisionEvaluationInSnapshot(
-      c,
-      { scope, caseId, evaluationRunId: selection.evaluationRunId },
-      tx,
-      purpose,
+    const input = { scope, caseId, evaluationRunId: selection.evaluationRunId }
+    const fixed =
+      selection.evaluationContractVersion === 'token-supply-chain/1'
+        ? await (() => {
+            if (!this.deps.decisions.readSupplyChainEvaluationInSnapshot)
+              throw new PlatformError('UNSUPPORTED_SCHEMA_VERSION')
+            return this.deps.decisions.readSupplyChainEvaluationInSnapshot(c, input, tx, purpose)
+          })()
+        : await this.deps.decisions.readDecisionEvaluationInSnapshot(c, input, tx, purpose)
+    if (
+      selection.evaluationContractVersion === 'token-supply-chain/1' &&
+      (fixed.document.format !== 'ai-cost-dashboard/token-supply-chain-evaluation' ||
+        !supplyChainExecutionEligibleIds(fixed.document.result).includes(
+          selection.selectedAlternativeRevisionId,
+        ))
     )
+      throw new PlatformError('VALIDATION_REQUIRED')
     const caseRevision = await tx.cases.getRevision(scope, selection.caseRevisionId)
     if (
       !caseRevision ||
@@ -99,7 +112,7 @@ export class ManageDecisionExecution {
       throw new PlatformError('NOT_FOUND')
     return { identity, revision }
   }
-  private async view(
+  async readInSnapshot(
     c: RequestContext,
     input: DecisionExecutionRef,
     tx: ObservationReadPorts,
@@ -140,36 +153,40 @@ export class ManageDecisionExecution {
     }
   }
   async read(c: RequestContext, input: DecisionExecutionRef) {
-    const first = await this.deps.unitOfWork.readSnapshot((tx) => this.view(c, input, tx))
+    const first = await this.deps.unitOfWork.readSnapshot((tx) => this.readInSnapshot(c, input, tx))
     const second = await this.deps.unitOfWork.readSnapshot((tx) =>
-      this.view({ ...c, now: this.deps.requestNow?.() ?? c.now }, input, tx),
+      this.readInSnapshot({ ...c, now: this.deps.requestNow?.() ?? c.now }, input, tx),
     )
     if (canonicalJson(first) !== canonicalJson(second))
       throw new PlatformError('FINGERPRINT_CHANGED')
     return second
   }
-  async list(c: RequestContext, input: { scope: EnterpriseScope; caseId: string }) {
-    const work = async (tx: ObservationReadPorts, c: RequestContext) => {
-      await this.access(c, input.scope, tx)
-      if (!(await tx.cases.getById(input.scope, input.caseId))) throw new PlatformError('NOT_FOUND')
-      const identities = await tx.workflow!.list(input.scope, { kind: 'execution_plan', limit: 99 })
-      if (identities.length === 99) throw new PlatformError('VALIDATION_REQUIRED')
-      const items: DecisionExecutionView[] = []
-      for (const row of identities) {
-        const revision = row.currentRevisionId
-          ? await tx.workflow!.getRevision(input.scope, row.currentRevisionId)
-          : null
-        const caseRevision = revision?.caseRevisionId
-          ? await tx.cases.getRevision(input.scope, revision.caseRevisionId)
-          : null
-        if (caseRevision?.entityId === input.caseId)
-          items.push(await this.view(c, { ...input, planId: row.id }, tx))
-      }
-      return { items }
+  async listInSnapshot(
+    c: RequestContext,
+    input: { scope: EnterpriseScope; caseId: string },
+    tx: ObservationReadPorts,
+  ) {
+    await this.access(c, input.scope, tx)
+    if (!(await tx.cases.getById(input.scope, input.caseId))) throw new PlatformError('NOT_FOUND')
+    const identities = await tx.workflow!.list(input.scope, { kind: 'execution_plan', limit: 99 })
+    if (identities.length === 99) throw new PlatformError('VALIDATION_REQUIRED')
+    const items: DecisionExecutionView[] = []
+    for (const row of identities) {
+      const revision = row.currentRevisionId
+        ? await tx.workflow!.getRevision(input.scope, row.currentRevisionId)
+        : null
+      const caseRevision = revision?.caseRevisionId
+        ? await tx.cases.getRevision(input.scope, revision.caseRevisionId)
+        : null
+      if (caseRevision?.entityId === input.caseId)
+        items.push(await this.readInSnapshot(c, { ...input, planId: row.id }, tx))
     }
-    const first = await this.deps.unitOfWork.readSnapshot((tx) => work(tx, c))
+    return { items }
+  }
+  async list(c: RequestContext, input: { scope: EnterpriseScope; caseId: string }) {
+    const first = await this.deps.unitOfWork.readSnapshot((tx) => this.listInSnapshot(c, input, tx))
     const second = await this.deps.unitOfWork.readSnapshot((tx) =>
-      work(tx, { ...c, now: this.deps.requestNow?.() ?? c.now }),
+      this.listInSnapshot({ ...c, now: this.deps.requestNow?.() ?? c.now }, input, tx),
     )
     if (canonicalJson(first) !== canonicalJson(second))
       throw new PlatformError('FINGERPRINT_CHANGED')
@@ -330,11 +347,17 @@ export class ManageDecisionExecution {
           evaluationRunId: selection.evaluationRunId,
           decisionRecordId: selection.id,
           syntheticDependency: fixed.document.result.syntheticDependency,
-          fields: { ...input.fields, state: 'planned', observationRevisionIds: [] },
+          fields: {
+            ...input.fields,
+            plannedStart: new Date(input.fields.plannedStart).toISOString(),
+            plannedEnd: new Date(input.fields.plannedEnd).toISOString(),
+            state: 'planned',
+            observationRevisionIds: [],
+          },
         },
         0,
       )
-      return this.view(c, { ...input, planId: id }, tx)
+      return this.readInSnapshot(c, { ...input, planId: id }, tx)
     }
     return transaction ? work(transaction) : this.deps.unitOfWork.writeSnapshot(work)
   }
@@ -355,7 +378,7 @@ export class ManageDecisionExecution {
       revision.id !== input.expectedRevisionId
     )
       throw new PlatformError('REVISION_CONFLICT')
-    const view = await this.view(c, input, tx)
+    const view = await this.readInSnapshot(c, input, tx)
     let fields = revision.fields
     if ('observation' in input) {
       if (
@@ -419,7 +442,7 @@ export class ManageDecisionExecution {
       },
       identity.generation,
     )
-    return this.view(c, input, tx)
+    return this.readInSnapshot(c, input, tx)
   }
   async transition(
     c: RequestContext,

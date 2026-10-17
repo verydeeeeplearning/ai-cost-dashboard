@@ -1,0 +1,187 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/public-electricity.test.ts (1 test | 1 failed) 37915ms
+   × 고정 공개 HWPX와 시스템 전력 설정을 정상 API로 저장하고 부분 TCA·새 안건 평가로 소비합니다 30463ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/public-electricity.test.ts > 고정 공개 HWPX와 시스템 전력 설정을 정상 API로 저장하고 부분 TCA·새 안건 평가로 소비합니다
+AssertionError: expected { …(14) } to match object { prepared: true, …(5) }
+(10 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "canCreateEvaluation": false,
+-   "cost": {
+-     "knownPartial": {
+-       "amount": "2309010",
+-       "currency": "KRW",
+-     },
+-     "missingFields": [
+-       "ADJUSTMENTS_UNCONFIRMED",
+-       "INVOICE_POLICY_UNCONFIRMED",
+-       "regionalApplicability",
+-     ],
+-     "reasonCode": "ELECTRICITY_REGION_UNCONFIRMED",
+-     "status": "unknown",
+-   },
+-   "evidence": {
+-     "profile": {
+-       "evidenceHash": "d8365d0c8d051bc22efd50410534aa38675dc3aae578a0101481233ddb664e2a",
+-       "ref": {
+-         "applicabilityRevisionId": "a8c78222-16be-834e-ad4b-bbd72d8673de",
+-         "dataMode": "demo",
+-         "dataType": "synthetic_fixture",
+-         "organizationId": "00000000-0000-4000-8000-000000000201",
+-         "revisionId": "54ba7c23-f93c-85ef-a1b5-ba0571174130",
+-         "scope": "organization",
+-       },
+-     },
+-     "tariff": {
+-       "evidenceHash": "4597b42278f00edfc1742db851010248dc9c43aee67c130c3849cc8ace01da66",
+-       "ref": {
+-         "applicabilityRevisionId": "2fc0906f-f055-81df-a867-a9235e771635",
+-         "dataType": "official_price",
+-         "revisionId": "45b1f339-c07a-80e7-afbb-ae61a9a98c29",
+-         "scope": "public",
+-       },
+-     },
+-   },
+-   "prepared": true,
+-   "reasonCode": "EXISTING_COSTS_REQUIRE_COMBINED_LEDGER",
+-   "source": {
+-     "adoption": {
+-       "reason": "합성 기업의 UTC 달력 한 달 청구주기·자체 설비 전력 시나리오에 2024-07-01 공개 참고 요금을 명시적으로 채택합니다. 현재 요금·지역 계약·실제 계량·현금 지급을 확정하지 않습니다.",
+-       "temporalPolicy": "historical_snapshot_reference",
+-     },
+-     "alternativeRevisionId": "82f51668-4b25-81a2-89f1-b6327bf5580a",
+-     "billingCycle": {
+-       "kind": "synthetic_utc_calendar_month",
+-       "period": {
+-         "end": "2026-10-01T00:00:00.000Z",
+-         "start": "2026-09-01T00:00:00.000Z",
+-         "timeZone": "Asia/Seoul",
+-       },
+-     },
+-     "caseId": "171b1469-4460-8b1b-86a9-b8e5797eae7d",
+-     "caseRevisionId": "b7d779a1-87d1-82ea-8f23-09273fde2203",
+-     "dataMode": "demo",
+-     "dataReferences": [
+-       {
+-         "kind": "public",
+-       },
+-       {
+-         "dataKind": "organization_reference",
+-         "kind": "organization",
+-         "organizationId": "00000000-0000-4000-8000-000000000201",
+-       },
+-     ],
+-     "evaluationFingerprint": "a26a8c998f11e5631c7104b802e8f17a6d709d8e54f1328ddbd5dffaaee60727",
+-     "evaluationRunId": "e5aaa153-9c64-870a-8fb0-e166a88bc24b",
+-     "format": "ai-cost-dashboard/synthetic-electricity-profile",
+-     "input": {
+-       "basicCharges": [
+-         {
+-           "allocationShare": "0.25",
+-           "billedMonths": "1",
+-           "billingDemandKw": "100",
+-           "contractPowerKw": "200",
+-           "id": "synthetic-company-basic-allocation/1",
+-           "period": {
+-             "end": "2026-10-01T00:00:00.000Z",
+-             "start": "2026-09-01T00:00:00.000Z",
+-             "timeZone": "Asia/Seoul",
+-           },
+-           "sourceRef": "document:synthetic-company-power-contract:1",
+-           "tariffId": "kepco-tariff-2024-07-01:general-a-i-high-a-option-i",
+-         },
+-       ],
+-       "calendar": {
+-         "contentHash": "7ebf61234650c97986a5d3a6c99ec3e69485f8b0b1a069b5feca803b68e4de3a",
+-         "holidays": [],
+-         "id": "synthetic-company-all-days-equal-rate/1",
+-         "period": {
+-           "end": "2026-10-01T00:00:00.000Z",
+-           "start": "2026-09-01T00:00:00.000Z",
+-           "timeZone": "Asia/Seoul",
+-         },
+-       },
+-       "energy": [
+-         {
+-           "boundary": "it",
+-           "distribution": "uniform_assumption",
+-           "id": "synthetic-company-it-energy/1",
+-           "period": {
+-             "end": "2026-10-01T00:00:00.000Z",
+-             "start": "2026-09-01T00:00:00.000Z",
+-             "timeZone": "Asia/Seoul",
+-           },
+-           "pue": "1.5",
+-           "reading": {
+-             "basis": "load_curve_estimate",
+-             "kind": "average_kw",
+-             "value": "20",
+-           },
+-           "sourceRef": "document:synthetic-company-energy:1",
+-         },
+-       ],
+-       "invoicePolicy": null,
+-       "period": {
+-         "end": "2026-10-01T00:00:00.000Z",
+-         "start": "2026-09-01T00:00:00.000Z",
+-         "timeZone": "Asia/Seoul",
+-       },
+-       "powerInSupplierPrice": "excluded",
+-       "profile": {
+-         "applicability": "assumed",
+-         "contractType": "general-a-I",
+-         "country": "KR",
+-         "option": "I",
+-         "region": "regional_applicability_unconfirmed",
+-         "voltage": "high-a",
+-       },
+-       "supply": "kepco_reference",
+-       "syntheticDependency": true,
+-     },
+-     "organizationId": "00000000-0000-4000-8000-000000000201",
+-     "period": {
+-       "end": "2026-10-01T00:00:00.000Z",
+-       "start": "2026-09-01T00:00:00.000Z",
+-       "timeZone": "Asia/Seoul",
+-     },
+-     "policyVersion": "synthetic-company-electricity/1",
+-     "serviceId": "f1ef8558-02b7-4ec8-b056-9a2e24ba2be5",
+-     "serviceRevisionId": "2c914e71-f81e-45e1-824f-6afc92b1c449",
+-     "syntheticDependency": true,
+-     "tariffReference": {
+-       "itemId": "general-a-i-high-a-option-i",
+-       "normalizedHash": "7ebf61234650c97986a5d3a6c99ec3e69485f8b0b1a069b5feca803b68e4de3a",
+-       "revisionId": "kepco-tariff-2024-07-01",
+-     },
+-     "version": 1,
+-   },
++   "cost": null,
++   "evidence": null,
++   "prepared": false,
++   "source": null,
+  }
+
+ ❯ test/integration/http/enterprise/public-electricity.test.ts:97:24
+     95|   })
+     96|   expect(nextGet.status).toBe(200)
+     97|   expect(nextGet.body).toMatchObject({
+       |                        ^
+     98|     prepared: true,
+     99|     source: result.profile,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  05:18:56
+   Duration  47.00s (tests 81%, transform 15%, import 4%)
+

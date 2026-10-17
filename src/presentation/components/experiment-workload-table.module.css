@@ -1,5 +1,6 @@
 .wrap {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 8px;
   min-width: 0;
 }
@@ -83,6 +84,9 @@
 }
 
 .note {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
   margin: 0;
   font-size: var(--text-sm);
   color: var(--muted);

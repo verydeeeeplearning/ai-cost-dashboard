@@ -1,0 +1,110 @@
+
+Running 2 tests using 1 worker
+
+(node:83420) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 test\e2e\uiux\finish-capture.spec.ts:3:5 › 독립 완성 검토에 현재 S·D02·X01 전체 페이지를 전달합니다 (27.1s)
+  x  2 test\e2e\uiux\mobile-target.spec.ts:3:5 › 모바일 전사 메뉴의 실제 누름 영역과 axe 상세를 대사합니다 (2.4s)
+
+
+  1) test\e2e\uiux\mobile-target.spec.ts:3:5 › 모바일 전사 메뉴의 실제 누름 영역과 axe 상세를 대사합니다 ──────────────────
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 66
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "description": "Ensure touch targets have sufficient size and space",
+    +     "help": "All touch targets must be 24px large, or leave sufficient space",
+    +     "helpUrl": "https://dequeuniversity.com/rules/axe/4.13/target-size?application=axeAPI",
+    +     "id": "target-size",
+    +     "impact": "serious",
+    +     "nodes": Array [
+    +       Object {
+    +         "all": Array [],
+    +         "any": Array [
+    +           Object {
+    +             "data": Object {
+    +               "height": 6,
+    +               "messageKey": "partiallyObscured",
+    +               "minSize": 24,
+    +               "width": 44,
+    +             },
+    +             "id": "target-size",
+    +             "impact": "serious",
+    +             "message": "Target has insufficient size because it is partially obscured (smallest space is 44px by 6px, should be at least 24px by 24px)",
+    +             "relatedNodes": Array [
+    +               Object {
+    +                 "html": "<a href=\"#main-content\" class=\"app-shell_skipLink__qEfOD\">본문으로 이동</a>",
+    +                 "target": Array [
+    +                   ".app-shell_skipLink__qEfOD",
+    +                 ],
+    +               },
+    +             ],
+    +           },
+    +           Object {
+    +             "data": Object {
+    +               "closestOffset": 6,
+    +               "minOffset": 24,
+    +             },
+    +             "id": "target-offset",
+    +             "impact": "serious",
+    +             "message": "Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 6px instead of at least 24px.",
+    +             "relatedNodes": Array [
+    +               Object {
+    +                 "html": "<a href=\"#main-content\" class=\"app-shell_skipLink__qEfOD\">본문으로 이동</a>",
+    +                 "target": Array [
+    +                   ".app-shell_skipLink__qEfOD",
+    +                 ],
+    +               },
+    +             ],
+    +           },
+    +         ],
+    +         "failureSummary": "Fix any of the following:
+    +   Target has insufficient size because it is partially obscured (smallest space is 44px by 6px, should be at least 24px by 24px)
+    +   Target has insufficient space to its closest neighbors. Safe clickable space has a diameter of 6px instead of at least 24px.",
+    +         "html": "<button class=\"enterprise-shell_mobileMenu__w1PTW\" type=\"button\" aria-expanded=\"false\" aria-controls=\"enterprise-navigation\" aria-label=\"전사 메뉴\">",
+    +         "impact": "serious",
+    +         "none": Array [],
+    +         "target": Array [
+    +           ".enterprise-shell_mobileMenu__w1PTW",
+    +         ],
+    +       },
+    +     ],
+    +     "tags": Array [
+    +       "cat.sensory-and-visual-cues",
+    +       "wcag22aa",
+    +       "wcag258",
+    +     ],
+    +   },
+    + ]
+
+      40 |     expect(rect!.height).toBeGreaterThanOrEqual(44)
+      41 |     expect(result.violations).toEqual([])
+    > 42 |     expect(afterTabs.result.violations).toEqual([])
+         |                                         ^
+      43 |   }
+      44 | })
+      45 |
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\uiux\mobile-target.spec.ts:42:41
+
+    attachment #3: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\playwright\540c7c2a-e19a-4c3d-a423-25d3ceefe486\uiux\browser\mobile-target-모바일-전사-메뉴의-실제-누름-영역과-axe-상세를-대사합니다\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\playwright\540c7c2a-e19a-4c3d-a423-25d3ceefe486\uiux\browser\mobile-target-모바일-전사-메뉴의-실제-누름-영역과-axe-상세를-대사합니다\error-context.md
+
+    attachment #5: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\playwright\540c7c2a-e19a-4c3d-a423-25d3ceefe486\uiux\browser\mobile-target-모바일-전사-메뉴의-실제-누름-영역과-axe-상세를-대사합니다\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\playwright\540c7c2a-e19a-4c3d-a423-25d3ceefe486\uiux\browser\mobile-target-모바일-전사-메뉴의-실제-누름-영역과-axe-상세를-대사합니다\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    test\e2e\uiux\mobile-target.spec.ts:3:5 › 모바일 전사 메뉴의 실제 누름 영역과 axe 상세를 대사합니다 ───────────────────
+  1 passed (30.9s)

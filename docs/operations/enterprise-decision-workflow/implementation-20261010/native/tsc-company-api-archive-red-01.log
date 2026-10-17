@@ -1,0 +1,50 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/application/enterprise/registered-supply-chain-scenarios.test.ts (12 tests | 1 failed) 20ms
+   ❯ 등록 선언안의 관측 근거와 계획 공급 구간 (12)
+     × 공개 가격이 없어도 고정 회사 API 대안·등록 결과·구성 hash를 대사하며 다른 타입·구성·누락 결과는 승격하지 않습니다 7ms
+ ❯ |node| test/unit/infrastructure/enterprise/decision-e6ea-replay.test.ts (2 tests | 1 failed) 37ms
+   × e6ea 고정 문서는 현재 엔진을 호출하지 않고 보관 원문으로 재현하고 변조를 거부합니다 20ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/application/enterprise/registered-supply-chain-scenarios.test.ts > 등록 선언안의 관측 근거와 계획 공급 구간 > 공개 가격이 없어도 고정 회사 API 대안·등록 결과·구성 hash를 대사하며 다른 타입·구성·누락 결과는 승격하지 않습니다
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/unit/application/enterprise/registered-supply-chain-scenarios.test.ts:67:56
+     65|     const registered = { alternative,declaration:{ ...declaration,supp…
+     66|       configurationHash:declaration.configuration.configurationHash }
+     67|     expect(isRegisteredCompanyApiScenario(registered)).toBe(true)
+       |                                                        ^
+     68|     for (const changed of [
+     69|       { ...registered,alternative:{ ...alternative,changeType:'self_ho…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |node| test/unit/infrastructure/enterprise/decision-e6ea-replay.test.ts > e6ea 고정 문서는 현재 엔진을 호출하지 않고 보관 원문으로 재현하고 변조를 거부합니다
+Error: 현재 엔진으로 과거 문서를 재현하면 안 됩니다.
+ ❯ test/unit/infrastructure/enterprise/decision-e6ea-replay.test.ts:9:49
+      7|
+      8| vi.mock('@/application/enterprise/decision-cost-graphs', () => ({
+      9|   createDecisionCostGraphs: vi.fn(() => { throw new Error('현재 엔진으로 과거 …
+       |                                                 ^
+     10| }))
+     11|
+ ❯ Module.reproduceDecisionCostGraphs src/infrastructure/enterprise/decision-analysis-engine-registry.ts:98:41
+ ❯ test/unit/infrastructure/enterprise/decision-e6ea-replay.test.ts:19:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  2 failed | 12 passed (14)
+   Start at  07:17:33
+   Duration  1.72s (transform 76%, import 19%, tests 4%, worker 1%)
+

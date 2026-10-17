@@ -1,3 +1,4 @@
+import { requireTcaLedgerReadAccess } from '@/application/tca/ledger-read-access'
 import { Decimal } from '@/domain/value-objects/decimal'
 import { createHash } from 'node:crypto'
 import { canonicalJson } from '@/application/mappers/canonical-json'
@@ -194,6 +195,18 @@ describe('server fixed legacy source producer HTTP', () => {
     expect(saved.status, await saved.clone().text()).toBe(201)
     const record = await saved.json(),
       after = await counts()
+    await deps.unitOfWork.readSnapshot(async (tx) => {
+      const ledger = await tx.costLedgers.getLedgerRevision(f.scope, record.revision.id)
+      const boundary = await tx.costLedgers.getBoundaryRevision(f.scope, ledger!.boundaryRevisionId)
+      await requireTcaLedgerReadAccess(
+        tx,
+        f.context,
+        boundary!,
+        ledger!,
+        deps.hasher,
+        'internal_report',
+      )
+    })
     expect(record.generation).toBe(1)
     expect(record.revision.lines).toHaveLength(a.lines.length)
     const replay = await post(

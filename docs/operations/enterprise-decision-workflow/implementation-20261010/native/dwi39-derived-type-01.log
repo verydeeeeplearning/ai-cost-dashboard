@@ -1,0 +1,15 @@
+
+> ai-cost-dashboard@0.1.0 typecheck C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> tsc --noEmit
+
+src/infrastructure/db/decision-followup-source-reader.ts(79,67): error TS2345: Argument of type '"read" | "process" | "internal_report"' is not assignable to parameter of type '"read" | "process"'.
+  Type '"internal_report"' is not assignable to type '"read" | "process"'.
+src/infrastructure/db/decision-followup-source-reader.ts(169,7): error TS2345: Argument of type '"read" | "process" | "internal_report"' is not assignable to parameter of type '"read" | "process" | undefined'.
+  Type '"internal_report"' is not assignable to type '"read" | "process" | undefined'.
+src/infrastructure/db/decision-followup-source-reader.ts(318,78): error TS2345: Argument of type '"read" | "process" | "internal_report"' is not assignable to parameter of type '"read" | "process" | undefined'.
+  Type '"internal_report"' is not assignable to type '"read" | "process" | undefined'.
+src/infrastructure/db/enterprise-observation-unit-of-work.ts(143,9): error TS2322: Type '"read" | "process" | "internal_report"' is not assignable to type '"read" | "process"'.
+  Type '"internal_report"' is not assignable to type '"read" | "process"'.
+src/infrastructure/db/enterprise-observation-unit-of-work.ts(313,85): error TS2345: Argument of type '"read" | "process" | "internal_report"' is not assignable to parameter of type '"read" | "process"'.
+  Type '"internal_report"' is not assignable to type '"read" | "process"'.
+ ELIFECYCLE  Command failed with exit code 2.

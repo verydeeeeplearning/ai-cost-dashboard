@@ -1,0 +1,15 @@
+{
+  "status": "조직 문맥 전달 소스 동결",
+  "red": "acp-ui-c-organization-red-02 조직명 미전달 assertion 실패",
+  "setupErrorPreserved": "red-01 EnterpriseIcon mock 누락은 RED근거에서 제외",
+  "green": "acp-ui-c-organization-green-01 7파일53건 PASS19.48초",
+  "format": "acp-ui-c-organization-format-01",
+  "scope": "권한 허용 분기의 현재 organization.name→optionalorganizationName→organizationLabel, scope/identityKey 유지",
+  "notRun": [
+    "브라우저",
+    "SQL",
+    "E2E",
+    "전체 빌드"
+  ],
+  "sharedSourceChanges": false
+}

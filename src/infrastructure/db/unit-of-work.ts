@@ -2,6 +2,8 @@ import type {
   BillingTransactionalPorts,
   UnitOfWork,
 } from '@/application/platform/ports/unit-of-work'
+import { DbPipelineStateStore } from './repositories/pipeline-state-store'
+import { DbPublishedManifestStore } from './repositories/published-manifest-store'
 import type { BillingConfirmationSignals } from '@/application/platform/ports/billing-confirmation-signals'
 import { DrizzleAuditLog } from './repositories/audit-log'
 import { DrizzleModelPerformancePublicationStore } from './repositories/model-performance-publication-store'
@@ -59,6 +61,8 @@ export function createPlatformTransactionalPorts(
   confirmationSignals?: BillingConfirmationSignals,
 ): BillingTransactionalPorts {
   return {
+    pipeline: new DbPipelineStateStore(db),
+    manifests: new DbPublishedManifestStore(db),
     ...(confirmationSignals ? { billingConfirmationSignals: confirmationSignals } : {}),
     webhookEvents: new DrizzleWebhookEventStore(db),
     users: new DrizzleUserRepository(db, true),

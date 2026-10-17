@@ -17,6 +17,7 @@ import type {
   UserRepository,
 } from '@/application/platform/ports/repositories'
 import { authorize } from '@/domain/platform/access/authorize'
+import { readBundledModelPerformanceProjection } from './bundled-model-performance-projection'
 
 /** 불변 내용과 발행 때 보존한 조회 근거로 JSON 원문을 복원한다. 가변 철회 상태는 별도로 조회한다. */
 export function modelPerformanceDocumentOf(publication: ModelPerformancePublication) {
@@ -57,11 +58,24 @@ export class PublishedModelPerformanceRepository implements ModelPerformanceRepo
       (row) => row.connectorType === 'epoch-model-performance',
     )
     if (first === undefined) return LATEST_MODEL_PERFORMANCE_SNAPSHOT_ID
-    if (first.snapshotId !== null) await this.getSnapshot(first.snapshotId)
+    if (first.snapshotId !== null) await this.getVersionedSnapshot(first.snapshotId)
     return first.snapshotId
   }
 
   async getSnapshot(
+    snapshotId?: string,
+    context?: { readonly organizationId: string; readonly actorUserId: string },
+  ) {
+    const snapshot = await this.getVersionedSnapshot(snapshotId, context)
+    if (snapshot.schemaVersion === 3)
+      throw new ApplicationError(
+        'REFERENCE_DATA_INVALID',
+        '형식3은 명시적인 버전별 읽기를 사용해야 합니다.',
+      )
+    return snapshot
+  }
+
+  async getVersionedSnapshot(
     snapshotId?: string,
     context?: { readonly organizationId: string; readonly actorUserId: string },
   ) {
@@ -110,6 +124,22 @@ export class PublishedModelPerformanceRepository implements ModelPerformanceRepo
         modelPerformanceDocumentOf(publication),
       )
       const head = await this.publications.head(found.scope, publication.sourceId)
+      if (parsed.schemaVersion === 3)
+        return deepFreeze({
+          ...parsed,
+          source: {
+            ...parsed.source,
+            current: head?.publicationId === publication.id && publication.withdrawal === null,
+            ...(publication.withdrawal === null
+              ? {}
+              : {
+                  withdrawal: {
+                    reason: publication.withdrawal.reason,
+                    withdrawnAt: publication.withdrawal.withdrawnAt.toISOString(),
+                  },
+                }),
+          },
+        })
       return deepFreeze({
         ...parsed,
         source: {
@@ -126,6 +156,8 @@ export class PublishedModelPerformanceRepository implements ModelPerformanceRepo
         },
       })
     }
+    const projection = await readBundledModelPerformanceProjection(id)
+    if (projection) return projection.snapshot
     const document = await loadBundledModelPerformanceDocument(id)
     if (document === null)
       throw new ApplicationError('MODEL_PERFORMANCE_SNAPSHOT_NOT_FOUND', '성능 스냅숏이 없다.')

@@ -137,7 +137,9 @@ describe('일일 수집(2C 4-6, UC19)', () => {
     // Assert
     expect(result.runs[0]).toMatchObject({ runId: 'old-partial', status: 'completed' })
     expect(connector.calls[0]).toBe('p2')
-    expect(result.runs).toHaveLength(3)
+    // 같은 출처의 미완료 실행을 끝내기 전에 새 날짜의 실행을 추가하지 않습니다.
+    expect(result.runs).toHaveLength(2)
+    expect(result.runs.filter((run) => run.sourceId === SOURCE.id)).toHaveLength(1)
   })
 
   it('남은 시간이 없으면 실행하지 않은 예약 실행을 pending으로 남기고, 다음 호출이 이어서 수집한다', async () => {

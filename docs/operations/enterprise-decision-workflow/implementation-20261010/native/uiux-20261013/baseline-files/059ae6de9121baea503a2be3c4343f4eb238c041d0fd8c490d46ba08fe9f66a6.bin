@@ -1,0 +1,85 @@
+.frame {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.hint {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+}
+
+.swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--swatch);
+}
+
+.frontierSwatch {
+  display: inline-block;
+  width: 18px;
+  height: 0;
+  border-top: 2px dashed var(--accent);
+}
+
+.selectedSwatch {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--ink);
+  background: var(--surface);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* 그래프는 1920×1080에서 첫 화면에 조건 띠, 결론, 그래프가 함께 보이도록 높이를 정한다. */
+.canvas {
+  width: 100%;
+  height: clamp(320px, 50vh, 540px);
+  min-width: 0;
+}
+
+.canvas[hidden] {
+  display: none;
+}
+
+.loading,
+.fallback {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+.fallback {
+  padding: 12px;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-sm);
+}

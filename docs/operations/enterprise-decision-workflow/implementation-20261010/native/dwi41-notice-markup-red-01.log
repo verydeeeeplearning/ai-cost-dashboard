@@ -1,0 +1,35 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |dom| test/unit/presentation/enterprise/screen-primitives.test.tsx (1 test | 1 failed) 27ms
+   × 안내 안의 문단과 목록을 브라우저가 다시 구성하지 않는 유효한 HTML로 제공합니다 26ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/screen-primitives.test.tsx > 안내 안의 문단과 목록을 브라우저가 다시 구성하지 않는 유효한 HTML로 제공합니다
+AssertionError: expected <p></p>
+<p></p>
+<p></p> to have a length of 1 but got 3
+
+- Expected
++ Received
+
+- 1
++ 3
+
+ ❯ test/unit/presentation/enterprise/screen-primitives.test.tsx:8:40
+      6|   const markup = renderToStaticMarkup(<ScreenNotice title="현재 비교 제한"><…
+      7|   const parsed = new DOMParser().parseFromString(markup, 'text/html')
+      8|   expect(parsed.querySelectorAll('p')).toHaveLength(1)
+       |                                        ^
+      9|   expect(parsed.querySelector('li')?.textContent).toBe('실행을 되돌렸습니다.')
+     10|   expect(parsed.querySelector('p')?.parentElement).toBe(parsed.querySe…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  00:42:03
+   Duration  1.67s (environment 60%, setup 16%, transform 12%, import 10%, tests 2%)
+

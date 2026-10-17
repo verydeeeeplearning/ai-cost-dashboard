@@ -287,4 +287,71 @@ describe('실제 공개 evidence writer와 수치 적용의 SQL 경계', () => {
     await expect(read(at, 'read')).rejects.toMatchObject({ code: 'FORBIDDEN' })
     expect((await registry.readInput(request))?.fixed.revisionId).toBe(request.revisionId)
   })
+  it('조건부 가격은 실제 출처·이용권을 확인하고 일반 요금 소비자의 오채택을 거부한다', async () => {
+    const index = plans.findIndex((plan) => plan.revisionId === 'claude-api-2026-10-16')
+    expect(index).toBeGreaterThanOrEqual(0)
+    const now = '2026-10-16T01:00:00.000Z'
+    const reader = new ReadPublicEconomicInputs({
+      reader: registry,
+      access: new ReadPublicEconomicAccess(uow),
+      clock: { now: () => now },
+    })
+    const selection = {
+      ...usage,
+      kind: 'api_price' as const,
+      conditions: {
+        model: 'claude-haiku-4-5',
+        dimension: 'cache_write',
+        batch: 'false',
+        cacheTtlSeconds: '300',
+      },
+    }
+    const result = await reader.execute(selection)
+    expect(result.items).toHaveLength(1)
+    expect(result.items[0]).toMatchObject({
+      inputStatus: 'available',
+      metadata: { sourceRevisionId: sourceIds[index], effectivePeriod: null },
+      input: { price: { rate: '1.25', conditions: { cacheTtlSeconds: 300 } } },
+    })
+    const adapter = new PublishedDecisionAnalysisPublicInputs(uow)
+    const read = (ids: string[]) =>
+      uow.readSnapshot((tx) =>
+        adapter.read(
+          { actor, requestId: randomUUID(), now: new Date(now) },
+          {
+            scope: { organizationId: ORG_ID, dataMode: 'demo' },
+            period,
+            temporalPolicy: 'snapshot_reference',
+            purpose: 'process',
+            priceIds: ids,
+            fxId: null,
+          },
+          tx,
+        ),
+      )
+    const prefix = 'claude-api-2026-10-16:claude-haiku-4-5'
+    const standard = await read([
+      `${prefix}:input_token:standard`,
+      `${prefix}:output_token:standard`,
+    ])
+    expect(standard.prices.map((row) => row.price.rate)).toEqual(['1', '5'])
+    expect(standard.sources[0]).toMatchObject({ publisher: 'Anthropic', effectivePeriod: null })
+    await expect(
+      read([`${prefix}:input_token:batch`, `${prefix}:output_token:standard`]),
+    ).rejects.toMatchObject({ code: 'VALIDATION_REQUIRED' })
+    await new ReviewEnterpriseSourceRights(deps).execute(
+      actor,
+      publicContext,
+      sourceIds[index]!,
+      {
+        ...plans[index]!.rights,
+        permissions: { ...plans[index]!.rights.permissions, process: 'denied' },
+      },
+      { revisionId: rightsIds[index]!, generation: 1 },
+    )
+    expect((await reader.execute(selection)).items[0]).toMatchObject({
+      input: null,
+      inputStatus: 'restricted',
+    })
+  })
 })

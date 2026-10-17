@@ -94,7 +94,9 @@ export class IngestionQueries {
         run.scope.kind === 'public',
       )
       const candidates = await tx.ingestion.listCandidates(run.id)
+      const pipelineExecution = await tx.pipeline?.find(run.id)
       return {
+        ...(pipelineExecution ? { pipelineExecution } : {}),
         id: run.id,
         sourceId: run.sourceId,
         scope: run.scope,

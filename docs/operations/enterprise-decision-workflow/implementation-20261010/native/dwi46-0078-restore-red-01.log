@@ -1,0 +1,51 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+stderr | test/integration/db/enterprise/decision-workflow-restore.test.ts > 추가 이행 전 0076의 고정 workflow·품질 원천을 기존 복원 명령으로 재현합니다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+stderr | test/integration/db/enterprise/decision-workflow-restore.test.ts > 추가 이행 전 0076의 고정 workflow·품질 원천을 기존 복원 명령으로 재현합니다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+ ❯ |db| test/integration/db/enterprise/decision-workflow-restore.test.ts (1 test | 1 failed) 17672ms
+   × 추가 이행 전 0076의 고정 workflow·품질 원천을 기존 복원 명령으로 재현합니다 17670ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/db/enterprise/decision-workflow-restore.test.ts > 추가 이행 전 0076의 고정 workflow·품질 원천을 기존 복원 명령으로 재현합니다
+AssertionError: expected [ 77, 78 ] to deeply equal [ 77 ]
+
+- Expected
++ Received
+
+  [
+    77,
++   78,
+  ]
+
+ ❯ test/integration/db/enterprise/decision-workflow-restore.test.ts:141:46
+    139|     )
+    140|     const newEntries = journal.entries.filter((row) => row.idx > 76)
+    141|     expect(newEntries.map((row) => row.idx)).toEqual([77])
+       |                                              ^
+    142|     const failedFolder = join(directory, 'interrupted-migrations')
+    143|     await mkdir(join(failedFolder, 'meta'), { recursive: true })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  10:58:31
+   Duration  26.18s (tests 68%, transform 23%, import 9%)
+

@@ -6,6 +6,7 @@ import type { EnterpriseRecognitionBasis } from '@/domain/enterprise/context'
 import type { EnterpriseCostValueDto } from './context'
 import type { DecisionEvaluationDocument } from './decision-evaluation'
 import type { DecisionWorkflowEvaluationDocument } from './decision-workflow-evaluation'
+import type { SupplyChainEvaluationDocument } from './supply-chain-evaluation'
 import type { ResultDocument3 } from '@/application/tca/documents'
 import type { CostBoundaryRevision } from '@/domain/tca/cost-boundary-revision'
 import type { CostLedgerRevision } from '@/domain/tca/cost-ledger'
@@ -49,7 +50,10 @@ export type PortfolioEvaluationDocument =
 export interface EvaluatePortfolioInput extends EvaluatePortfolioDomainInput {
   readonly decisionDocuments: readonly {
     readonly evaluationRunId: string
-    readonly document: DecisionEvaluationDocument | DecisionWorkflowEvaluationDocument
+    readonly document:
+      | DecisionEvaluationDocument
+      | DecisionWorkflowEvaluationDocument
+      | SupplyChainEvaluationDocument
   }[]
   readonly workflowTcaSources?: readonly {
     readonly runId: string

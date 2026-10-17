@@ -1,0 +1,45 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/public-gpu.test.ts (1 test | 1 failed) 7252ms
+   × 정상 회사 설정이 별도 클라우드 대안과 고정 공개 가격 후보를 만들고 GET은 저장하지 않습니다 913ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/public-gpu.test.ts > 정상 회사 설정이 별도 클라우드 대안과 고정 공개 가격 후보를 만들고 GET은 저장하지 않습니다
+ZodError: [
+  {
+    "code": "invalid_value",
+    "values": [
+      "measured",
+      "sampled",
+      "reported",
+      "estimated",
+      "unknown"
+    ],
+    "path": [
+      "obtainedBy"
+    ],
+    "message": "Invalid option: expected one of \"measured\"|\"sampled\"|\"reported\"|\"estimated\"|\"unknown\""
+  }
+]
+ ❯ DrizzleEnterpriseEvidenceRepository.insertEvidence src/infrastructure/db/repositories/enterprise-evidence-repository.ts:770:52
+    768|   async insertEvidence(revision: EnterpriseEvidenceRevision): Promise<…
+    769|     this.write()
+    770|     const value = enterpriseEvidenceRevisionSchema.parse(revision)
+       |                                                    ^
+    771|     const dependencies = await this.evidenceDependencies(value)
+    772|     if (value.captureRevisionId === value.id) throw new PlatformError(…
+ ❯ src/application/enterprise/use-cases/record-evidence.ts:107:28
+ ❯ prepareElectricityEvidence src/application/enterprise/prepare-electricity-evidence.ts:97:24
+ ❯ PreparePublicGpuReference.captureInSnapshot src/application/enterprise/use-cases/prepare-public-gpu-reference.ts:85:5
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/base.ts:514:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  07:05:54
+   Duration  15.47s (tests 47%, transform 40%, import 13%)
+

@@ -1,0 +1,60 @@
+/* 화면 제목은 본문에서 가장 큰 글자다. 화면 설명 버튼은 제목 옆에 두고, 연 설명은 제목 아래 한 단으로 표시한다. */
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin-bottom: 22px;
+}
+
+.title {
+  margin: 0;
+  font-size: var(--text-2xl);
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.toggle {
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  min-height: 30px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink-2);
+  cursor: pointer;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .toggle:hover {
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+}
+
+.toggle[aria-expanded='true'] {
+  background: var(--accent-weak);
+  border-color: transparent;
+  color: var(--accent-ink);
+}
+
+.description {
+  flex-basis: 100%;
+  max-width: 72ch;
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--text-base);
+}
+
+@media (max-width: 480px) {
+  .title {
+    font-size: var(--text-xl);
+  }
+
+  .toggle {
+    min-height: 44px;
+  }
+}

@@ -1,0 +1,1462 @@
+
+> ai-cost-dashboard@0.1.0 test:coverage C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> vitest run --coverage "--maxWorkers=2" "--reporter=default" "--reporter=json" "--outputFile=C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\reference-data-pipeline-20261015\\quality\\deb3b5d2-e058-4f5b-b049-25c21977da5b\\vitest.json" "--coverage.reportsDirectory=C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\reference-data-pipeline-20261015\\quality\\deb3b5d2-e058-4f5b-b049-25c21977da5b\\coverage"
+
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+      Coverage enabled with v8
+
+ ✓ |dom| test/unit/presentation/components/mix-matrix.test.tsx (43 tests) 5614ms
+   ✓ MixMatrix (14)
+     ✓ 업무를 행으로, 배포 방식을 열로 배치한다 333ms
+   ✓ MixMatrix 배분값 표시와 설명 (17)
+     ✓ 좌석형 대안의 셀은 누적 금액을 산정하지 못하면, 배분값을 표시하지 않는다(확인된 부분 금액이 $0인 미산정) 306ms
+     ✓ 좌석형 대안의 셀은 누적 금액을 산정하지 못하면, 배분값을 표시하지 않는다(부분 금액만 확인된 미산정) 375ms
+ ✓ |dom| test/unit/presentation/components/experiments-screen.test.tsx (40 tests) 11980ms
+   ✓ ExperimentsScreen (29)
+     ✓ 문맥 막대에서 원본 수요가 바뀌면 현재 실험 조작값을 유지하면서 새 수요로 미리보기를 계산한다 439ms
+     ✓ 백분율로 입력한 값을 비율로 기록하고, 계산한 실험의 기준 대비 차이를 표시한다 425ms
+     ✓ 입력 칸 하나에 속하지 않는 오류는 실험 카드에 표시한다 353ms
+     ✓ 여유율의 소수 자릿수가 계산 엔진의 상한(12자리)을 넘으면 자릿수를 안내한다 637ms
+     ✓ 상위 모델 비중은 현재 대안의 고정비를, 캐시와 배치 비중은 도입 전에 확인할 조건을 안내한다 351ms
+     ✓ 하위 대안과 여유율은 고르거나 입력한 값을 그대로 기록하고, 실험을 끄면 입력 칸을 숨긴다 555ms
+     ✓ GPU 운영 조건은 기준정보의 가동률과 여유율을 안내하고, 둘 중 하나 이상을 입력하게 한다 412ms
+     ✓ 백분율 입력 칸은 비율로 바꿔도 공유 링크 길이 제한을 넘지 않는 길이까지만 받고, 소수 10자리까지 입력하게 한다 1052ms
+     ✓ 다시 계산에서 유스케이스가 예외를 던지면 입력 오류가 아니라 이전 입력 기준 결과를 표시한다고 알린다 404ms
+   ✓ ExperimentsScreen 근거 보기 (6)
+     ✓ 지표의 기준 시나리오, 결합 차이, 실험 간 중복 효과에서 금액의 근거 보기를 연다 666ms
+     ✓ 실험 카드의 결과와 업무별 표의 행에서 근거 보기를 열고, 닫으면 연 버튼으로 초점을 돌려준다 519ms
+     ✓ 가동률을 바꾼 GPU 운영 조건 실험의 업무별 근거는 환산한 처리량을 계산값으로 표시하고, 환산 전 처리량과 두 가동률을 출처와 함께 표시한다 466ms
+     ✓ 효과 차트의 표 보기에서 실험별 차이 합계와 결합 결과의 근거 보기를 연다 890ms
+   ✓ ExperimentsScreen 예시 값 (4)
+     ✓ 예시 값을 바꾸면 예시 값 표지를 표시하지 않는다 495ms
+ ✓ |dom| test/unit/presentation/components/decision-summary-screen.test.tsx (43 tests) 11377ms
+   ✓ DecisionSummaryScreen (25)
+     ✓ 탭 없이 결론, 추천 조합, 절감 기회, 비교 조건, 전환 조건을 한 화면에 표시한다 653ms
+     ✓ 선택 조합 기준으로 보면, 결론 판에 추천 조합과의 관계를 한 줄로 표시하고, 결론과 필요 예산이 선택 조합 기준임을 밝힌다 338ms
+     ✓ 추천 조합을 적용하면 바꾸기 전 금액과 함께 변경을 알리고, 이전 선택으로 되돌릴 수 있다 403ms
+     ✓ 예산 입력을 열면 입력 칸으로 초점을 옮긴다 316ms
+     ✓ 발표 보기는 근거 영역을 숨기고, 검토 보기로 되돌리면 다시 표시한다 446ms
+     ✓ 계산한 뒤 다시 계산하지 못하면 이전 결과와 함께 실패를 알리고, 다시 계산하면 알림을 지운다 448ms
+     ✓ 기준안 대비 카드와 기간별 비용 표에서 합계의 근거 보기를 연다 493ms
+     ✓ 예산을 입력하면 예산을 포함한 시나리오로 바꾼다 537ms
+     ✓ 기간별 예산이 있으면 표에 예산 열을 두고, 예산 변경에서 예산을 지우면 예산 없는 시나리오로 바꾼다 476ms
+     ✓ 직원 1인당 월 비용의 근거 보기에서 산식과 기간별 단위 비용을 확인한다 312ms
+   ✓ DecisionSummaryScreen 추천 조합 기준 (10)
+     ✓ 도구 줄에는 표시 기준 분할 버튼만 두고, 시나리오를 바꾸는 버튼은 추천 조합 패널에 1개만 둔다 404ms
+     ✓ 선택 조합 기준으로 보기를 선택하면 선택 조합의 결론으로 바꾸고, 다시 추천 조합 기준으로 돌아갈 수 있다 346ms
+     ✓ 선택 조합 기준을 고른 뒤 추천 조합으로 바꾸고 되돌리면, 표시 기준도 선택 조합으로 되돌린다 482ms
+     ✓ 선택 조합 기준으로 발표 보기를 열면 승인 기준 금액을 따로 표시하지 않고, 업무별 목록을 승인 대상으로 표시한다 423ms
+ ✓ |dom| test/unit/presentation/components/context-bar.test.tsx (50 tests) 5100ms
+   ✓ ContextBar (23)
+     ✓ 방문자의 서버 저장 작업을 브라우저 저장 작업과 함께 표시한다 364ms
+   ✓ ContextBar 시나리오 저장·불러오기 (5)
+     ✓ 저장하거나 불러온 이름을 다음에 창을 열 때 이름 칸에 채운다 421ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-home-client.test.tsx (15 tests) 5104ms
+   ✓ 결정할 일의 서버 목록과 변경 (15)
+     ✓ 그래프 근거의 현재 조회가 거부되면 이전 금액과 작업도 지웁니다 805ms
+     ✓ 서버 필터를 요청하고 KST 기한을 기대 개정과 UTC로 저장한 뒤 서버에서 확인합니다 541ms
+     ✓ 500 응답 유실은 같은 body와 키를 재사용하고 다른 초안이나 중복 변경을 막습니다 535ms
+     ✓ 409 초안을 보존하며 명시 재조회 뒤 최신 CAS로만 저장합니다 683ms
+     ✓ POST 뒤 다른 개정이 보이면 무한 재시도 대신 충돌과 보존한 초안을 표시합니다 346ms
+     ✓ 보류는 미래 해제 시각을 포함하고 재개 상태는 별도 명령으로 저장합니다 370ms
+ ✓ |dom| test/unit/presentation/components/catalog-screen.test.tsx (30 tests) 5503ms
+   ✓ CatalogScreen 모델 목록 (15)
+     ✓ 목록 위에 가격 기준일과 검증 상태를 표시하고 수집 가격이 없으면 그 사실을 표시한다 396ms
+     ✓ 비교표 행에서 이 공급업체 가격으로 계산을 선택하고, 선택한 행을 현재 계산 가격으로 표시하며 해제할 수 있다(2D 7-5) 425ms
+   ✓ CatalogScreen 필터 (5)
+     ✓ 여러 필터를 함께 적용하고, 전체를 고르면 그 조건을 뺀다 334ms
+ ✓ |dom| test/unit/presentation/components/model-performance-screen.test.tsx (22 tests) 5262ms
+   ✓ ModelPerformanceScreen (22)
+     ✓ 실제 고정 METR v3를 같은 화면에서 읽고 duration을 기존 성능·원가 점수나 적용으로 바꾸지 않습니다 546ms
+     ✓ 다른 출처를 읽는 동안 옛 선택을 해제하고 이전 버튼을 다시 전달하지 않습니다 382ms
+     ✓ 후보 추가는 입력을 바꾸지 않고 구체 공급 가격 적용과 기준 취소는 같은 검증 경로를 사용한다 564ms
+     ✓ 검색 결과가 없으면 빈 좌표축 대신 이유를 표시하고 검색 초기화 뒤 같은 그래프를 복원한다 364ms
+     ✓ 검색·정렬은 다시 계산하거나 입력을 바꾸지 않고 필터 밖 현재 선택을 별도로 유지한다 368ms
+ ✓ |dom| test/unit/presentation/components/scenario-library.test.tsx (43 tests) 8503ms
+   ✓ ScenarioLibrary 목록 (4)
+     ✓ 저장한 시나리오를 최근에 저장한 순서로 이름과 저장 시각과 함께 표시한다 396ms
+     ✓ 브라우저 저장소를 사용할 수 없으면 목록 대신 사유를 알리고, 저장해도 사유를 알린다 329ms
+   ✓ ScenarioLibrary 저장 (15)
+     ✓ 다른 탭이 방금 저장한 항목을 삭제하면, 저장 성공 알림을 지운다 307ms
+     ✓ 바꾸기를 취소하거나 이름을 고치면 묻는 안내를 닫고 저장한 시나리오를 바꾸지 않는다 414ms
+     ✓ 저장한 뒤 빈 이름 오류를 거쳐 같은 이름으로 다시 저장하면 저장소를 다시 호출하지 않고 저장했다는 알림을 다시 표시한다 415ms
+     ✓ 저장한 항목을 삭제하거나 이름을 고치면 같은 시나리오도 다시 저장한다 600ms
+ ✓ |dom| test/unit/presentation/enterprise/server-investment-preview-invalidation.test.tsx (8 tests) 6145ms
+   ✓ 고정 후 이름 변경은 미리보기·열린 확인을 무효화하고 이전 평가만 명시적으로 출력합니다 1363ms
+   ✓ 고정 후 후보 변경은 미리보기·열린 확인을 무효화하고 이전 평가만 명시적으로 출력합니다 949ms
+   ✓ 고정 후 시작 시각 변경은 미리보기·열린 확인을 무효화하고 이전 평가만 명시적으로 출력합니다 679ms
+   ✓ 고정 후 준비 시각 변경은 미리보기·열린 확인을 무효화하고 이전 평가만 명시적으로 출력합니다 618ms
+   ✓ 조회 세대가 바뀐 뒤 늦은 미리보기 응답은 현재 미리보기·고정 확인을 복원하지 않습니다 419ms
+   ✓ 같은 조회 세대에서 후보 참조가 무효화되면 취소되지 않은 늦은 미리보기도 복원하지 않습니다 418ms
+   ✓ 조회 세대가 바뀐 뒤 늦은 고정 응답은 이전 조회 평가와 저장 참조를 바꾸지 않습니다 663ms
+   ✓ 다른 고정 대안으로 교체한 뒤 이전 자원 연결을 확인하지 않으면 저장을 막고 명시 해제 후에만 복구합니다 1032ms
+ ✓ |dom| test/unit/presentation/enterprise/demo-flow.test.tsx (17 tests) 5678ms
+   ✓ 승인한 전사 11개 화면의 데모 흐름 (17)
+     ✓ 전사 현황 화면은 고유 제목·자료 근거·전사 탐색과 본문을 제공한다 522ms
+     ✓ 운영 입력 변경은 실제 공수 재계산이며 불리한 조건도 남긴다 691ms
+     ✓ 비용 기준 전환은 현금을 기간 원가로 승격하지 않는다 360ms
+     ✓ 계약 전환 조건 미확인을 0원 절감으로 바꾸지 않는다 499ms
+     ✓ 고정 검토 이유 초안은 승인·저장 성공이 아니며 출력도 같은 조합을 사용한다 655ms
+     ✓ 상품 분모0과 잘못된 입력은 미산정·오류로 구분하고 이전 평가를 보존한다 605ms
+     ✓ 하위 화면 왕복은 현재 선택·검색을 유지하고 고정 예시를 자동 채택하지 않는다 619ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-analysis-graphs.test.tsx (13 tests) 6632ms
+   ✓ D02 고정 분석 그래프와 작업 상태 (13)
+     ✓ 실제 새 임금 문서는 고정한 축과 시나리오 범위를 그래프·표에서 표시합니다 872ms
+     ✓ 고정 모델의 조건부 대입을 그래프·표·현재 접근 상세에서 실제 원인과 구분합니다 1087ms
+     ✓ 실제 문서의 관측 부분합·전망 미확인·예산 0과 변화 기여·잔차를 표에도 그대로 표시합니다 545ms
+     ✓ 접근 검사 후 같은 원값과 고정 근거를 열고 Escape로 원래 버튼에 초점을 돌립니다 1058ms
+     ✓ 현재 접근이 거부되면 이전 문서의 상세를 열지 않습니다 926ms
+     ✓ 민감도 선은 증설 구간에서 끊고 미산정 대안은 0점이나 용량 밖 곡선으로 그리지 않습니다 563ms
+     ✓ 대상이 바뀐 뒤 늦은 접근 허용 응답으로 이전 근거를 다시 열지 않습니다 450ms
+     ✓ 민감도 SVG 지점에서 Enter로 근거를 열고 Escape로 같은 지점에 초점을 돌립니다 566ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-investment-commands.test.tsx (8 tests) 4233ms
+   ✓ 고정 투자 평가의 선택·한도 승인·예산 배정 명령 (8)
+     ✓ 추가 승인이 막혀도 저장된 승인 기준을 복원하고 기존 예산 연결을 오류로 설명하지 않습니다 555ms
+     ✓ 서버 후보를 고르고 선택·승인·예약·연결·해제를 각각 저장·재조회하며 정밀 금액을 보존합니다 2025ms
+     ✓ 409는 초안을 보존하고 명시 재조회 후 새 head로 저장합니다 534ms
+     ✓ 500 뒤에는 같은 본문·키를 재전송하고 권한 실패에서 부모 자료 삭제를 요청합니다 399ms
+     ✓ 저장 뒤 GET 실패는 부모의 비공개 자료를 지웁니다 352ms
+ ✓ |dom| test/unit/presentation/enterprise/demo-review-storage.test.tsx (8 tests) 3588ms
+   ✓ 시연 검토안의 브라우저 저장 화면 흐름 (8)
+     ✓ S08 고정본을 S09에서 조회하고 입력 변경·새로고침 이후에도 금액과 선택 기록을 보존한다 2201ms
+     ✓ 저장 후 손상 자료를 보관·복구하면 기존 세대를 초기화하고 현재 편집을 유지해 새 저장을 허용한다 452ms
+     ✓ 자료 범위를 바꾸면 이전 범위의 검토안과 금액을 새 화면에 표시하지 않는다 403ms
+ ✓ |dom| test/unit/presentation/components/report-screen.test.tsx (14 tests) 5808ms
+   ✓ ReportScreen (12)
+     ✓ JSON 파일을 내려받은 직후 다시 눌러도 1회만 생성하며, 1초 뒤에는 다시 내려받을 수 있다 1539ms
+     ✓ JSON 파일을 만드는 동안 버튼을 비활성 상태로 알리고 초점을 유지하며, 다시 눌러도 같은 파일을 두 번 만들지 않는다 1287ms
+     ✓ JSON 내보내기가 예외를 던지면 페이지를 새로 고친 뒤 다시 시도하도록 알린다 324ms
+   ✓ ReportScreen 근거 보기 (2)
+     ✓ 핵심 지표의 근거 보기를 누르면 근거 창을 열고, 닫으면 누른 버튼으로 초점을 돌려준다 484ms
+     ✓ 업무 행의 근거 보기를 누르면 그 업무에 배분한 기간별 금액의 근거를 연다 412ms
+ ✓ |dom| test/unit/presentation/components/crossover-screen.test.tsx (23 tests) 6556ms
+   ✓ CrossoverScreen (17)
+     ✓ 기본 설정으로 분석해 비교 결과 문장, 월 비용 순위, 처리량 출처 경고를 표시한다 683ms
+     ✓ GPU당 월 처리량을 바꾸면 그 처리량으로 다시 분석하고 전환 지점 문장을 갱신한다 520ms
+     ✓ 처리량 입력이 잘못되면 입력 칸에 오류를 표시하고 이전 입력 기준 결과임을 알린다 430ms
+     ✓ 자체 운영 대안과 운영 고정비를 바꾸면 그 값으로 분석하고 되돌릴 수 있다 743ms
+     ✓ 측정값 파일을 가져와 곡선을 적용하면 시나리오의 처리량을 측정값으로 바꾸고 출처를 표시한다 554ms
+     ✓ 분석 상태는 차트 제목 줄에, 분석 계산 실행 ID는 비교 결과 아래에 두어 조작 중에 차트와 조작판의 위치를 바꾸지 않는다 356ms
+   ✓ CrossoverScreen 문맥 막대의 표시 통화 (1)
+     ✓ 문맥 막대에서 바꾼 표시 통화를 반영하고, 화면에서 바꾼 분석 조작 값은 유지한다 438ms
+   ✓ CrossoverScreen 예상하지 못한 오류 (2)
+     ✓ 다시 계산에서 유스케이스가 예외를 던지면 입력 오류가 아니라 이전 입력 기준 결과를 표시한다고 알린다 537ms
+ ✓ |dom| test/unit/presentation/enterprise/shared-resource-native-panel.test.tsx (8 tests) 3424ms
+   ✓ 공유 배부 선택의 native 저장·새 TC controller (8)
+     ✓ 취소는 write0, 반복 확인은 write1이며 서버 fixed read 뒤의 원장만 새 TC로 고정한다 1171ms
+     ✓ TC restricted projection은 이전 TC 미리보기와 공유 비용을 함께 제거한다 307ms
+     ✓ 서버 CSV는 현재 고정 지문·full projection으로 요청하며 읽기 회수 뒤 파일 표시도 제거한다 1222ms
+ ✓ |dom| test/unit/presentation/platform/actuals.test.tsx (13 tests) 3810ms
+   ✓ 예산 대비 실적 화면(2C 7-9, Test 7.25) (13)
+     ✓ 조회 권한이 없으면 승인 없음이라고 단정하거나 전달된 이전 금액을 표시하지 않는다 311ms
+     ✓ 요약에 같은 범위의 예산·실적·차이·증감률·미배분을 표시하고, 기간 표와 내려받기가 같은 선택을 사용한다 434ms
+     ✓ 기간 대응이 없으면 Y1을 실제 연도로 바꾸지 않고, 예산 기간마다 날짜를 입력해 비용 범위·예산 금액과 함께 저장한다 2035ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-workspace-client.test.tsx (7 tests) 4212ms
+   ✓ 안건 화면의 요청·권한·재시도 (7)
+     ✓ 검토 요청 직접 링크는 고정 평가를 유지하고 기록 상세를 펼칩니다 904ms
+     ✓ 검토 요청 GET 409에서도 열린 그래프와 근거를 지웁니다 1113ms
+     ✓ 그래프와 상세 사이에 품질 정책이 바뀌면 다른 기준의 상세를 열지 않는다 454ms
+     ✓ 상세 조회에서 권한을 잃으면 이전 비용과 열린 근거를 지운다 596ms
+     ✓ 근거를 불러온 뒤 닫아도 원래 그래프 버튼으로 초점을 돌린다 557ms
+     ✓ 실패한 평가를 재시도할 때 같은 멱등 키를 사용하고 성공한 평가로 이동한다 355ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-supply-chain-workspace.test.tsx (15 tests) 2259ms
+   ✓ 공급망 비교·고정의 실제 화면 흐름 (15)
+     ✓ 현재 안건을 읽은 뒤 사용자가 분석·고정을 각각 실행합니다 574ms
+ ✓ |dom| test/unit/presentation/components/mix-builder.test.tsx (13 tests) 6057ms
+   ✓ MixBuilder (10)
+     ✓ 기본 시나리오의 조합 표와 선택 조합 합계를 표시한다 757ms
+     ✓ 수요 가정을 바꾸면 합계를 다시 계산한다 715ms
+     ✓ 열 머리글의 운영 준비 조건 버튼을 누르면 조건을 열고 닫는다 545ms
+     ✓ 다른 칸을 선택하면 합계를 다시 계산하고 바뀐 시나리오를 알린다 455ms
+     ✓ 입력 오류가 있으면 오류를 표시하고 이전 결과를 이전 입력 기준으로 표시한다 655ms
+     ✓ 근거 버튼을 누르면 칸의 근거 보기를 열고 닫는다 479ms
+     ✓ 선택 조합 합계의 근거 보기에서 대안별 기간 비용과 누적 산식을 확인한다 435ms
+   ✓ MixBuilder 예상하지 못한 오류 (2)
+     ✓ 다시 계산에서 유스케이스가 예외를 던지면 입력 오류가 아니라 이전 입력 기준 결과를 표시한다고 알린다 1050ms
+   ✓ MixBuilder 표시 통화 (1)
+     ✓ 문맥 막대에서 바꾼 표시 통화와 환율을 반영하고, 화면에서 바꾼 다른 입력은 유지한다 618ms
+ ✓ |dom| test/unit/presentation/state/scenario-store.test.tsx (27 tests) 3180ms
+   ✓ 새 검토의 초안 저장 상태 (4)
+     ✓ 저장 비교 응답을 기다리는 동안 바꾼 입력을 지연 응답으로 덮어쓰지 않는다 517ms
+   ✓ ScenarioStoreProvider (23)
+     ✓ 위치 관찰 전에 도착한 새 rev 주소는 이전 화면의 늦은 보기 기록으로 덮어쓰지 않는다 408ms
+ ✓ |dom| test/unit/presentation/platform/stored-report-client.test.tsx (12 tests) 4953ms
+   ✓ 고정 실행의 예산 승인 (12)
+     ✓ 고정 보고도 승인 충돌 뒤 지연 재조회에서 이전 승인 행동을 숨긴다 1309ms
+     ✓ 시나리오도 승인 충돌 뒤 지연 재조회에서 이전 승인 행동을 숨긴다 769ms
+     ✓ 승인 충돌 뒤 현재 승인을 다시 읽는 동안 이전 실행의 승인 버튼을 숨긴다 487ms
+     ✓ 예산 화면의 늦은 승인 응답도 계정을 바꾼 뒤 선택 예산을 덮어쓰지 않는다 434ms
+     ✓ 확인한 실행·기대 기준·사유로 재시도하고 응답의 예산 ID를 다음 행동에 전달한다 569ms
+     ✓ 기준 예산 충돌을 자동 재시도하지 않고 같은 실행을 다시 검토하게 한다 330ms
+     ✓ 계정을 전환하면 이전 계정의 늦은 승인 성공을 표시하지 않는다 395ms
+ ✓ |dom| test/unit/presentation/enterprise/server-investment-recovery.test.tsx (10 tests) 3284ms
+   ✓ 409 비교 조회의 연결 실패 뒤에도 초안과 비교 재시도를 유지합니다 694ms
+   ✓ 조합 고정 응답이 유실되면 원래 개정·미리보기 지문·요청 키로 다시 확인합니다 978ms
+ ✓ |dom| test/unit/presentation/enterprise/portfolio-screen.test.tsx (4 tests) 1481ms
+   ✓ 전사 투자 배분 합성 화면 (4)
+     ✓ 기본 조합의 제약과 합성 표시를 제공하고 서버 동작을 비활성화한다 428ms
+     ✓ 비교안을 불러오면 A·C·S의 계산 결과가 바뀌며 검색은 총액을 바꾸지 않는다 369ms
+     ✓ 근거 탭의 화살표 키 이동과 검색 결과가 없는 상태를 제공한다 536ms
+ ✓ |dom| test/unit/presentation/components/hardware-comparison-screen.test.tsx (31 tests) 4538ms
+   ✓ HardwareComparisonScreen 조건과 그래프 (12)
+     ✓ 선택 콜백이 없는 Main에는 새 검토 근거 버튼이 없습니다 448ms
+     ✓ 측정 출처 전환 중에는 이전 recipe 선택을 해제합니다 344ms
+   ✓ HardwareComparisonScreen 운영점 값 (10)
+     ✓ 가격 출처를 표시하고, 가격 항목 선택, 조직 견적 입력, 참고 추정가 적용을 조작 값으로 보낸다 382ms
+ ✓ |dom| test/unit/presentation/enterprise/billing-counterfactual-panel.test.tsx (2 tests) 3432ms
+   ✓ 청구 반사실 선택·저장 controller (2)
+     ✓ 재방문한 v2 선택을 복원하고 취소 write0·반복 확인 write1 및 현재read를 거쳐 CAS 저장한다 2295ms
+     ✓ 고정 실행 currentread 제한은 새 mapping write를 차단하고 선택 초안을 보존한다 1133ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-portfolio-screen.test.tsx (13 tests) 2719ms
+   ✓ 저장된 투자 조합 그래프 (13)
+     ✓ X01 선택 후보와 근거 상세는 같은 고정 안건·대안 이름을 표시합니다 921ms
+     ✓ 고정 제약과 선택 대안을 한국어로 설명하고 원문은 근거에 보존합니다 323ms
+ ✓ |dom| test/unit/presentation/enterprise/public-analysis-client.test.tsx (9 tests) 2319ms
+   ✓ Enterprise 공개 분석 진입 (9)
+     ✓ 이전 출처 화면의 뒤늦은 상태 기록은 전환 뒤 모델 설정을 덮지 않는다 750ms
+     ✓ Next 내부 상태가 있어도 출처 선택은 공개 자료 상태와 선택 칸을 함께 갱신한다 418ms
+     ✓ 공급 가격 탭이 실제 기준자료 모델·단가 표를 조회하고 고객 API를 호출하지 않는다 526ms
+ ✓ |dom| test/unit/presentation/components/condition-table.test.tsx (27 tests) 4645ms
+   ✓ ConditionTable (16)
+     ✓ 업무를 행으로 두고 조건과 수요 가정을 한 표에 표시한다 672ms
+     ✓ 직원 수를 바꾸면 바꾼 시나리오를 전달한다 527ms
+     ✓ 참여율 백분율을 비율로 바꿔 전달한다 325ms
+     ✓ 업무의 월 토큰 수요를 기간별로 함께 보여준다 382ms
+   ✓ ConditionTable 응답 속도 목표 (7)
+     ✓ 출력 토큰 수와 완료 시간을 입력하면 응답 속도 목표로 기록한다 310ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-workspace-analysis.test.tsx (7 tests) 2048ms
+   ✓ 저장된 분석의 화면 복원·권한 회수 (7)
+     ✓ 새 fx_rate 분석에는 서버 범위와 별도 정책 pin을 전달합니다 389ms
+     ✓ 새 화면에서 완료 결과를 읽고 근거 권한이 거부되면 금액과 상세를 지웁니다 302ms
+     ✓ 두 종류의 저장 결과를 함께 복원하고 근거를 열 때 둘 다 현재 권한을 확인합니다 937ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-supply-chain-comparison.test.tsx (11 tests) 2294ms
+   ✓ 서버 공급망 비교표·근거·다음 행동 (11)
+     ✓ 전체 TCA가 미확인이어도 등록 제공원가 5와 직접 공동 결과 2의 서버 단가 2.5를 표시합니다 309ms
+     ✓ 직접 공동 분모를 요청 수나 0 단가로 대체하지 않습니다: 0 311ms
+     ✓ 부분 자료는 확인된 부분합과 원 통화를 표시하고 미확인 제공원가·청구 대사를 0으로 채우지 않습니다 311ms
+ ✓ |dom| test/unit/presentation/enterprise/planning-panels.test.tsx (4 tests) 2534ms
+   ✓ 독립 계획 패널의 실제 조작 의미 (4)
+     ✓ 계약 조건 편집은 고정을 막고 미확인·취소는 저장하지 않는다 1010ms
+     ✓ 대체 경로와 품질 미확인을 표시하고 거부·대기량을 임의로 지우지 않는다 514ms
+     ✓ TC 미확인·0분모·유효값 경계를 유지하고 입력 취소는 저장 기록을 삭제하지 않는다 792ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-portfolio-client.test.tsx (5 tests) 2257ms
+   ✓ 저장된 투자 조합 조회 세션 (5)
+     ✓ 목록 다음 페이지에서도 고정 선택을 보존하고 명시 선택을 URL에 전달합니다 964ms
+     ✓ 미선택 목록을 읽고 선택 ID와 같은 지문으로 고정 평가를 조회하며 해제를 지원한다 395ms
+     ✓ 근거를 열기 전에 현재 권리를 조회하고 실패하면 이전 금액과 drawer를 제거한다 591ms
+ ✓ |dom| test/unit/presentation/enterprise/tca-lineage-panel.test.tsx (8 tests) 1876ms
+   ✓ 금액→고정 비용 근거 drawer (8)
+     ✓ 선택 행의 금액·담당·포함·정책을 보여주고 닫기 action은 같은 금액 버튼으로 복귀한다 634ms
+     ✓ 원천 목표와 초점을 일치시키며 근거로 돌아가기는 같은 source 버튼을 복원한다 337ms
+ ✓ |dom| test/unit/presentation/enterprise/ui-workspace.test.tsx (11 tests) 1379ms
+   ✓ 실적 화면 저장과 상태 경계 (11)
+     ✓ 미리보기와 취소는 저장하지 않고 잘못된 행의 확정은 비활성이다 1278ms
+ ✓ |dom| test/unit/presentation/enterprise/server-decision-preview.test.tsx (5 tests) 2102ms
+   ✓ DWI-27 사용자가 본 미리보기의 고정 검토 (5)
+     ✓ 실제 평가 금액과 제약을 표시하고 고정 후 같은 결과를 현재 권한으로 재조회합니다 538ms
+     ✓ stale 충돌에서도 이전 미리보기와 검토 이유를 보존하고 명시적 재미리보기 전 고정을 막습니다 367ms
+     ✓ 미리보기와 다른 지문의 저장 응답은 일치 완료나 검토 기록으로 표시하지 않습니다 340ms
+     ✓ 500 응답 뒤에는 본 미리보기와 같은 명령 키·본문으로만 재시도합니다 505ms
+     ✓ 저장 뒤 현재 조회 권한이 거부되면 미리보기 금액과 고정 완료 표시를 제거합니다 349ms
+ ✓ |dom| test/unit/presentation/platform/billing-import.test.tsx (6 tests) 2596ms
+   ✓ 조직 설정의 실적 자료 탭(2C 7-9, Test 7.25) (6)
+     ✓ 청구 연결은 공급업체·계정·수집 범위·마지막 성공을 표시하고, 키 입력란 없이 기간을 정해 수집한다 809ms
+     ✓ CSV 파일을 공급업체와 함께 올려 미리보기 배치를 만들고, 배치 목록은 상태·기간·합계를 표시한다 489ms
+     ✓ 배치 상세는 행 문제를 표시하고, 오류가 있으면 전체 확정 대신 정상 행만 확정하며, 반려에는 사유가 필요하다 560ms
+     ✓ 미배분 외부 차원을 정확한 프로젝트와 적용 시작일로 매핑하고, 기존 매핑은 프로젝트 이름과 적용 기간을 표시한다 493ms
+ ✓ |dom| test/unit/presentation/enterprise/tca-lineage-csv.test.tsx (4 tests) 1459ms
+   ✓ TC CSV download와 기존 결과 제거 조립 (4)
+     ✓ 서버 CSV bytes의 Blob/filename을 내려받고 URL을 정리한다 548ms
+     ✓ 다운로드 뒤 접근 회수는 이전 파일/금액을 없애고 full을 비활성화한다 366ms
+     ✓ 항상 mount된 leaf callback은 기존 ServerTcaPanel의 금액과 CSV를 같은 요청에서 제거한다 314ms
+ ✓ |dom| test/unit/presentation/enterprise/tca-ledger-allocation-policy.test.tsx (2 tests) 1400ms
+   ✓ TC 원장 편집의 배부 정책 선택 (2)
+     ✓ 고정 배부 개정 ID를 다음 저장에만 전달하고 비우면 null로 보존한다 1276ms
+ ✓ |dom| test/unit/presentation/components/reference-pipeline.test.tsx (3 tests) 1494ms
+   ✓ 자료 파이프라인 상태 (3)
+     ✓ 후처리가 아직 기록되지 않은 수집 실행도 관리 화면에서 재시도한다 560ms
+     ✓ 초기 환율은 원문·관측값을 확인한 검토 사유와 같은 digest로 반영한다 649ms
+ ✓ |dom| test/unit/presentation/enterprise/portfolio-result-detail.test.tsx (11 tests) 1288ms
+   ✓ S 조합 결과의 업무 설명과 접힌 원문 (10)
+     ✓ 기본으로 접힌 원문을 열면 상태·비용 범위·사유·제약 ID를 정확히 확인합니다 328ms
+ ✓ |dom| test/unit/presentation/enterprise/billing-counterfactual-editor.test.tsx (2 tests) 963ms
+   ✓ 반사실 선택 폼 (2)
+     ✓ 선택하지 않으면 기존 매핑을 유지하고 재현·7단계 금액을 자동 생성하지 않는다 956ms
+ ✓ |dom| test/unit/presentation/enterprise/server-customer-public-references.test.tsx (3 tests) 1251ms
+   ✓ 초기 고객 입력서 공개 참조의 실제 DOM 조작 (3)
+     ✓ 취소는 요청하지 않고 응답유실·재방문 재시도는 같은 refs/body/key, 선택 변경은 새 key를 사용한다 804ms
+     ✓ 잘못된 공개 참조 초안은 보존하며 저장을 막고 실제 bundle 출처와 미확인 권리를 표시한다 315ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-workspace-review-requests.test.tsx (9 tests) 1330ms
+   ✓ 고정 평가 검토 요청 (9)
+     ✓ 저장 뒤에는 기존 요청의 행동만 표시하고 새 작성 전환 때 입력을 초기화합니다 523ms
+ ✓ |dom| test/unit/presentation/enterprise/main-ui-reuse.test.tsx (8 tests) 1395ms
+   ✓ 전사 화면의 Main 공통 탭 연결 (8)
+     ✓ 서버 검토 탭은 연결 오류를 유지하면서 선택한 화면을 주소와 세션에 기록합니다 410ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-review-client.test.tsx (5 tests) 1394ms
+   ✓ 투자 정책 URL만 바뀌면 같은 평가의 검토 내용과 조회를 유지합니다 544ms
+   ✓ 고정 평가 링크를 유지하고 권한 재조회 실패 때 금액과 검토 내용을 지웁니다 453ms
+ ✓ |dom| test/unit/presentation/enterprise/public-evidence-transfer.test.tsx (9 tests) 1270ms
+   ✓ 현재 안건의 공개 근거 전달 (9)
+     ✓ 공개 선택만으로 요청하지 않고 명시 preview는 4축 미확인과 원값0을 보존합니다 316ms
+ ✓ |dom| test/unit/presentation/enterprise/server-provider-input-panel.test.tsx (5 tests) 826ms
+   ✓ 공급 생성 API의 실제 identity 응답 뒤 상세를 다시 읽고 미평가 상태를 표시합니다 328ms
+ ✓ |dom| test/unit/presentation/components/report-view.test.tsx (20 tests) 2508ms
+   ✓ ReportView (14)
+     ✓ 근거 버튼이 있는 행 머리글의 이름에는 업무 이름만 포함한다 330ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-synthetic-sync.test.tsx (4 tests) 1367ms
+   ✓ 새로 고정한 합성 사용료 계획은 부분 범위와 선언·채택일을 표시하고 재조회 시 지웁니다 778ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-workspace-record.test.tsx (9 tests) 1351ms
+   ✓ 고정 평가의 검토 기록 화면 (9)
+     ✓ 새 고정 문서의 조건 미확인은 선택할 수 없고 명시 버전으로 보류를 저장합니다 534ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-commercial-screen.test.tsx (7 tests) 1390ms
+   ✓ G10과 표에 같은 원통화 가정 값을 표시하고 feed는 선택 버튼으로 저장한다 508ms
+ ✓ |dom| test/unit/presentation/components/throughput-import.test.tsx (16 tests) 1795ms
+   ✓ ThroughputImport (16)
+     ✓ 가져오기 유스케이스가 예외를 던지면 읽는 중 상태에 남지 않고 새로 고침을 안내한다 332ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-workspace-labor.test.tsx (6 tests) 1000ms
+   ✓ 공개 임금의 명시 선택 (6)
+     ✓ 역할 대응을 서버 설정에서 받아 역할별 임금 근거를 숫자 재입력 없이 고정합니다 403ms
+ ✓ |dom| test/unit/presentation/platform/organization-exchange-rates.test.tsx (4 tests) 1652ms
+   ✓ 조직 설정의 환율 탭(2C 6-4, Task 6.11) (4)
+     ✓ 수동 기준 추가는 양수 값, 오늘 이전의 기준일, 사유를 확인한 뒤에만 전달한다 1056ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-workspace-gpu.test.tsx (8 tests) 1091ms
+   ✓ 클라우드 대안이 없으면 회사 설정으로 별도 대안을 준비하고 기존 자체 설비를 바꾸지 않습니다 328ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-workspace-screen.test.tsx (11 tests) 1106ms
+   ✓ 안건 검토의 고정 그래프 화면 (11)
+     ✓ 표시 순서의 첫 비교 제한을 정확한 대안의 읽기 근거로 연결합니다 358ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-review-screen.test.tsx (5 tests) 1492ms
+   ✓ 각 대안의 현금 근거 영역에 해당 대안의 제목을 눈에 보이게 표시합니다 695ms
+   ✓ 지급과 기간 원가를 분리하고 사건별 고정 근거를 표에서 제공합니다 435ms
+ ✓ |dom| test/unit/presentation/server-contract-transition-panel.test.tsx (4 tests) 1846ms
+   ✓ 네 지표가 같은 preview packet에서 갱신되는 전환 panel (4)
+     ✓ 최초 비교 후 전환 시점 수정 시 이전 금액을 지우고 네 지표를 함께 다시 받는다 842ms
+     ✓ 서버 권한 오류는 네 이전 값 모두 제거하고 입력을 보존한다 411ms
+     ✓ 시점 수정 후 예약 요청도 취소할 수 있고 이전 결과를 되살리지 않는다 466ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-followup-screen.test.tsx (7 tests) 1473ms
+   ✓ 저장 비교를 다시 열면 합성 계획의 선언·채택 시각과 부분 범위를 함께 표시합니다 357ms
+   ✓ 선택만 있고 실행 증거가 없으면 성과 완료로 표시하지 않습니다 355ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-followup-client.test.tsx (4 tests) 1366ms
+   ✓ 같은 선택과 평가 링크를 복원하고 현재 권한을 잃으면 이전 상태를 지웁니다 1028ms
+ ✓ |dom| test/unit/presentation/components/budget-editor.test.tsx (5 tests) 1339ms
+   ✓ BudgetEditor (5)
+     ✓ 누적 예산을 입력해 적용한다. 자릿수 구분 쉼표는 지운다 556ms
+     ✓ 기간별 예산을 입력해 적용한다 496ms
+ ✓ |dom| test/unit/presentation/platform/actuals-page-client.test.tsx (7 tests) 1936ms
+   ✓ 실적과 모델 변경의 권한·선택 분리 (7)
+     ✓ 같은 조건 재조회 실패는 이전 결과를 표시하되 권한 오류의 금액은 숨긴다: 503 812ms
+     ✓ 같은 조건 재조회 실패는 이전 결과를 표시하되 권한 오류의 금액은 숨긴다: 403 325ms
+ ✓ |dom| test/unit/presentation/enterprise/screen-primitives.test.tsx (9 tests) 1389ms
+   ✓ 비활성 행동의 실제 사유를 title 없이 읽고 버튼과 연결합니다: 전환 시점을 선택하세요. 532ms
+   ✓ 전환 날짜 없는 실제 계약 화면은 날짜 선택 사유를 보여 줍니다 334ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-workspace-electricity.test.tsx (6 tests) 1165ms
+   ✓ 회사 설정만 전송하고 실패 후 같은 멱등 키로 재시도해 새 평가를 엽니다 676ms
+ ✓ |dom| test/unit/presentation/enterprise/demo-screens.test.tsx (3 tests) 935ms
+   ✓ 전사 현황과 업무 상세의 합성 진입 (3)
+     ✓ 투자 묶음과 별도 확인 항목의 금액을 구분하고 필터를 복원 가능한 callback으로 전달한다 760ms
+ ✓ |dom| test/unit/presentation/components/option-conditions-drawer.test.tsx (13 tests) 2143ms
+   ✓ OptionConditionsDrawer (4)
+     ✓ 필요 인력, 도입 기간, 약정 기간을 값과 원본 위치로 보여주고, 값이 없으면 미확인으로 표시한다 463ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-macro-investment.test.tsx (7 tests) 861ms
+   ✓ 고정 현금흐름이 없으면 투자 금액을 만들지 않고 서버 정책 선택만 전달합니다 430ms
+ ✓ |dom| test/unit/presentation/enterprise/portfolio-choice-selector.test.tsx (5 tests) 839ms
+   ✓ 이름으로 고정 후보 선택 (5)
+     ✓ 평가 선택을 해제할 때 이전 고정 이름이 다시 표시되지 않습니다 354ms
+ ✓ |dom| test/unit/presentation/components/kpi-strip.test.tsx (16 tests) 1758ms
+   ✓ KpiStrip (16)
+     ✓ 필요 예산, 기준안 대비, 직원 1인당 월 비용, 요청 1건당 비용, 예산 대비 지표를 표시한다 406ms
+ ✓ |dom| test/unit/presentation/reference-selection.test.tsx (9 tests) 1363ms
+   ✓ 기준정보 버전 선택(3-3) (9)
+     ✓ 새 견적의 기본 버전이 바뀌어도 시나리오의 버전 ID를 그대로 유지하고 새 버전이 있다고 알린다 395ms
+ ✓ |dom| test/unit/presentation/state/current-data-watch.test.tsx (10 tests) 755ms
+ ✓ |dom| test/unit/presentation/enterprise/supply-chain-followup-value-boundary.test.tsx (4 tests) 549ms
+   ✓ 기존 등록 공수·재배치·잠재 가치는 현금이나 매출로 합산하지 않고 그대로 읽습니다 329ms
+ ✓ |dom| test/unit/presentation/enterprise/supply-chain-decision-review-consumer.test.tsx (5 tests) 675ms
+   ✓ 새 고정 원값과 전체 TCA·현금 미확인 사유를 기존 검토·예산 화면에 함께 표시한다 325ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-home-review.test.tsx (1 test) 1012ms
+   ✓ 홈의 검토 요청 작업 연결 (1)
+     ✓ 일반 변경 폼 대신 현재 접근 가능한 고정 안건의 검토 요청을 엽니다 1009ms
+ ✓ |dom| test/unit/presentation/components/nav-rail.test.tsx (22 tests) 1995ms
+   ✓ NavRail (18)
+     ✓ 전사 합성 시연으로 이동할 때 현재 입력과 프로젝트 문맥을 전달하지 않는다 420ms
+ ✓ |dom| test/unit/presentation/components/period-cost-chart.test.tsx (9 tests) 1711ms
+   ✓ PeriodCostChart (7)
+     ✓ 기간별 막대를 선택 대안별로 쌓고, 표 보기는 같은 값을 보여준다 599ms
+ ✓ |dom| test/unit/presentation/platform/change-set-detail.test.tsx (12 tests) 2084ms
+   ✓ 가격 변경 세트 상세 (12)
+     ✓ 신규 모델을 가격 행으로 해석하지 않고 미확인 등급과 원문 근거를 표시한다 497ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-home-trend.test.tsx (2 tests) 740ms
+   ✓ 홈에서 고정 비용 추이 재사용 (2)
+     ✓ 실제 G01만 표시하고 분석 시작·G02·G05 패널을 만들지 않습니다 496ms
+ ✓ |dom| test/unit/presentation/components/evidence-drawer.test.tsx (11 tests) 1878ms
+   ✓ EvidenceDrawer (7)
+     ✓ 금액을 계산한 산식을 계산 순서대로 보여준다 424ms
+ ✓ |dom| test/unit/presentation/platform/exchange-rates-client.test.tsx (2 tests) 1035ms
+   ✓ 조직 환율 탭 연결(2C 6-4) (2)
+     ✓ 공개 ECB 개정(L1)과 조직 환율(L2)을 읽고, 기본 환율 변경은 L4에 예상 정책과 함께 요청한 뒤 다시 읽는다 401ms
+     ✓ 수동 기준 추가는 L3에 USD→KRW 방향으로 요청하고, 공개 환율 조회 실패는 조직 자료만으로 표시한다 631ms
+ ✓ |dom| test/unit/presentation/components/side-drawer.test.tsx (11 tests) 1388ms
+   ✓ SideDrawer (11)
+     ✓ 창 밖 초점에서 Shift+Tab을 누르면, 창의 마지막 요소로 초점을 옮긴다 430ms
+ ✓ |dom| test/unit/presentation/components/workloads-screen.test.tsx (6 tests) 2228ms
+   ✓ 업무·조건의 빈 초안 입력 (6)
+     ✓ 모든 선택이 있어도 기준은 자동 생성하지 않고 확인을 취소하면 초안을 보존한다 827ms
+     ✓ 선택한 업무 수요가 준비되면 기준 조합 없이 후보 링크를 제공하고 응답 목표 오류가 생기면 닫는다 405ms
+     ✓ 필수 입력 확인은 첫 오류로 초점을 옮기고 견적 방식 변경을 취소하면 기존 입력을 유지한다 315ms
+     ✓ 백분율·유효한 0·응답 목표 한쪽 누락을 유지하며 보기 전환은 초안을 바꾸지 않는다 361ms
+ ✓ |dom| test/unit/presentation/enterprise/tca-lineage-canonical-restore.test.tsx (5 tests) 800ms
+   ✓ 정식 TC 화면의 현재 권한 조회와 재방문 (5)
+     ✓ 이전에 확인한 같은 ID를 현재 권한으로 복원하고 부모의 새 미리보기를 유지합니다 400ms
+ ✓ |dom| test/unit/presentation/platform/stored-report.test.tsx (3 tests) 1585ms
+   ✓ 저장한 보고서 (2)
+     ✓ 고정 실행은 같은 저장 금액의 임원 요약으로 시작하고 내부 링크와 전체 보고를 제공한다 884ms
+     ✓ 저장 문서의 금액과 계산 기준을 표시하고, 근거 버튼을 표시하지 않는다 380ms
+   ✓ 저장한 보고서 하드웨어 대안 (1)
+     ✓ 저장 보고서와 공개 링크는 브라우저 보고서와 같은 규칙으로 하드웨어 대안의 출처와 전환 조건을 표시한다 317ms
+ ✓ |dom| test/unit/presentation/enterprise/server-navigation-guard.test.tsx (4 tests) 690ms
+   ✓ S 투자 편집 중 명시적인 화면 이동 (4)
+     ✓ 수정하지 않았다면 추가 확인 없이 기존 링크 이동을 허용합니다 318ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-supply-chain-expired-lease.test.tsx (5 tests) 711ms
+   ✓ 공급망 running 작업의 만료 lease 복구 (5)
+     ✓ 만료 running은 같은 작업의 서버 run을 호출해 완료하고 새 접수를 추가하지 않습니다 461ms
+ ✓ |dom| test/unit/presentation/enterprise/server-customer-economic-result.test.tsx (4 tests) 934ms
+   ✓ 고객 자료 평가의 native Economic 조회 연결 · HTTP/DB는 mocked (4)
+     ✓ 재방문은 customer 고정 run을 조회하고 현재 read 403 뒤 보호 결과·보고 대상을 지우며 재조회로만 복원한다 752ms
+ ✓ |dom| test/unit/presentation/platform/use-platform-organization.test.tsx (14 tests) 774ms
+ ✓ |dom| test/unit/presentation/state/saved-scenario-store.test.tsx (2 tests) 962ms
+   ✓ 저장한 개정본의 화면 상태 (2)
+     ✓ 개정본은 rev 주소로 기록하고, 입력 변경을 보관하며, 되돌리면 저장됨이다 819ms
+ ✓ |dom| test/unit/presentation/enterprise/portfolio-choice-editor-recovery.test.tsx (2 tests) 1235ms
+   ✓ 한 후보의 평가 403은 같은 조직의 다른 후보 안건 이름·선택·다음 목록도 함께 제거합니다 1030ms
+ ✓ |dom| test/unit/presentation/platform/ingestion-runs.test.tsx (6 tests) 1988ms
+   ✓ 수집 실행 상태 화면 (6)
+     ✓ 성능 곡선 후보는 측정점 수, 최대 응답 속도, 측정일을 표시한다 860ms
+ ✓ |dom| test/unit/presentation/enterprise/supply-chain-followup-comparison.test.tsx (4 tests) 856ms
+   ✓ server 원값의 0과 미확인 단위원가·현금을 구분하고 인과 효과를 주장하지 않습니다 588ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-workspace-model-costs.test.tsx (3 tests) 662ms
+   ✓ 모델 대안 비용의 검토·저장 화면 (3)
+     ✓ 이미 저장한 평가에서도 새로 고정한 모델을 검토하고 후속 평가로 이동합니다 476ms
+ ✓ |dom| test/unit/presentation/platform/budget-screen.test.tsx (11 tests) 1909ms
+   ✓ 승인 예산 화면 (11)
+     ✓ 비교할 수 없으면, 차단 사유를 표시하고 금액 표를 표시하지 않는다 405ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-sensitivity-axis-controls.test.tsx (2 tests) 947ms
+   ✓ 서버의 범위를 읽고 회사 정책을 준비한 뒤 고정한 축만 분석에 전달합니다 790ms
+ ✓ |dom| test/unit/presentation/fx-selector.test.tsx (12 tests) 1554ms
+   ✓ 환율 선택 화면(2C 6-4) (7)
+     ✓ 기준정보 환율과 ECB·조직 수동 기준을 방향·값·기준일과 함께 선택지로 표시한다 509ms
+ ✓ |dom| test/unit/presentation/platform/catalog-management.test.tsx (9 tests) 1672ms
+   ✓ 가격 관리 목록 (9)
+     ✓ 모델 자료 조회 실패를 표시하고 재시도 성공 뒤 성능 검토를 다시 연다 720ms
+ ✓ |dom| test/unit/presentation/platform/comparisons.test.tsx (16 tests) 1334ms
+   ✓ 가격 변경 알림(3-6) (7)
+     ✓ 바뀐 대안과 중단 대안, 가격 외 변경을 구분하고, 중단 대안이 있으면 복제를 막는다 343ms
+ ✓ |dom| test/unit/presentation/components/crossover-chart.test.tsx (9 tests) 1137ms
+ ✓ |dom| test/unit/presentation/platform/save-dialogs.test.tsx (3 tests) 970ms
+   ✓ 서버 저장 창과 작업 문맥 (3)
+     ✓ 새 개정 저장 창은 바뀐 입력을 표시하고, 메모와 가정을 전달한다 701ms
+ ✓ |dom| test/unit/presentation/platform/public-economic-preparation.test.tsx (6 tests) 994ms
+   ✓ 환율 계산 근거는 원래 공개 근거와 수집 기록을 함께 확인하고 실제 거래 환율로 표시하지 않습니다 340ms
+ ✓ |dom| test/unit/presentation/enterprise/acp-decision-hierarchy.test.tsx (3 tests) 654ms
+   ✓ 고정 검토의 선택 이유를 비용 상세 전에 읽고 승인과 적용을 구분합니다 514ms
+ ✓ |dom| test/unit/presentation/components/experiment-save-controls.test.tsx (2 tests) 1103ms
+   ✓ 저장 후 명시 채택의 화면 흐름 (2)
+     ✓ 첫 개정 저장만 성공하면 그 개정을 유지하고 같은 키로 채택만 재시도한다 803ms
+ ✓ |dom| test/unit/presentation/platform/account-client.test.tsx (6 tests) 1442ms
+   ✓ AccountClient (3)
+     ✓ 내 조직과 초대를 조회하고, 초대 수락 후 새 조직 선택을 반영한다 579ms
+   ✓ ManagementNavRail (3)
+     ✓ 계정 전환 중에는 이전 관리자의 역할 링크와 조직 이름을 표시하지 않는다 337ms
+ ✓ |dom| test/unit/presentation/enterprise/server-product-provider-reference.test.tsx (2 tests) 400ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-header-tools.test.tsx (2 tests) 398ms
+ ✓ |dom| test/unit/presentation/platform/project-list.test.tsx (3 tests) 679ms
+ ✓ |dom| test/unit/presentation/enterprise/customer-mutation.test.tsx (2 tests) 512ms
+   ✓ 고객 명령의 멱등 키·본문·범위 (2)
+     ✓ 실패한 동일 동작은 같은 키·본문으로 재시도하며 입력 변경은 새 키다 417ms
+ ✓ |dom| test/unit/presentation/enterprise/canonical-tca-lineage-mount.test.tsx (3 tests) 564ms
+   ✓ 정식 TC 근거 패널 조립 (3)
+     ✓ 부모 요청이 시작되면 진행 중 조회를 abort하고 늦은 금액을 채택하지 않는다 358ms
+ ✓ |dom| test/unit/presentation/state/saved-scenario-services.test.tsx (11 tests) 872ms
+ ✓ |dom| test/unit/presentation/enterprise/enterprise-analysis-navigation.test.tsx (2 tests) 734ms
+   ✓ Enterprise 공개 분석 진입점 (2)
+     ✓ 허용된 분석 주소를 연결하고 고객의 미연결 승인 메뉴는 유지합니다 502ms
+ ✓ |dom| test/unit/presentation/components/model-performance-metr-reference-slot.test.tsx (4 tests) 1111ms
+   ✓ 입력 변경 뒤 현재 읽기가 거부되면 이전 성공 응답이 나중에 와도 제한 표시를 덮지 않습니다 498ms
+ ✓ |dom| test/unit/presentation/enterprise/public-analysis-links.test.tsx (2 tests) 439ms
+   ✓ 공개 분석의 업무 조건 링크와 Main 호환성 (2)
+     ✓ 업무 입력 링크를 지정한 공간 안에 유지한다: undefined 358ms
+ ✓ |dom| test/unit/presentation/enterprise/enterprise-shell-comparison.test.tsx (4 tests) 342ms
+ ✓ |dom| test/unit/presentation/enterprise/portfolio-choice-options.test.tsx (5 tests) 492ms
+ ✓ |dom| test/unit/presentation/platform/organization-settings.test.tsx (7 tests) 1466ms
+   ✓ OrganizationSettings (7)
+     ✓ 화살표 키로 공개 링크를 포함한 탭 5개를 이동한다 381ms
+     ✓ 역할 변경 창에 권한 설명을 표시하고, 마지막 관리자 역할 제거를 막는다 323ms
+ ✓ |dom| test/unit/presentation/enterprise/server-readable-states.test.tsx (6 tests) 588ms
+   ✓ S 화면의 업무·계약·비용 상태 설명 (6)
+     ✓ 실제 계약 초안 편집기에서도 가정 설명과 기술 원문을 구분하고 통화·기간을 보존합니다 376ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-review-page.test.tsx (25 tests) 515ms
+   ✓ 결정 검토 페이지의 고정 평가 진입 경계 (25)
+     ✓ 로그인 설정이 없으면 연결 안내만 표시합니다 413ms
+ ✓ |dom| test/unit/presentation/enterprise/server-screen-navigation.test.tsx (3 tests) 573ms
+   ✓ S 화면의 명시적 이동 (3)
+     ✓ 업무·운영·검토 그룹이 각각 해당 목적지를 보존합니다 346ms
+ ✓ |dom| test/unit/presentation/components/report-brief.test.tsx (11 tests) 1281ms
+   ✓ reportBrief (7)
+     ✓ 민감도 확인이 없어도 미검증 가격은 현재·저장 요약의 확인 목록에서 빠지지 않는다 452ms
+ ✓ |dom| test/unit/presentation/components/experiment-effect-chart.test.tsx (6 tests) 745ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-portfolio-page.test.tsx (8 tests) 325ms
+   ✓ 투자 조합 검토 페이지 진입 (8)
+     ✓ 로그인 미설정과 고객 연결 보류 안내를 유지합니다 305ms
+ ✓ |dom| test/unit/presentation/platform/catalog-management-client.test.tsx (6 tests) 1480ms
+   ✓ 가격 관리 API 연결 (6)
+     ✓ 공개 가격 범위로 목록을 읽고, 선택한 후보로 공개 변경 세트를 만든 뒤 상세로 이동한다 613ms
+     ✓ 수집 실행과 재개는 I2·I5를 요청하고, 결과를 받으면 출처 목록을 다시 읽는다 315ms
+ ✓ |dom| test/unit/presentation/platform/platform-roles.test.tsx (6 tests) 1526ms
+   ✓ 플랫폼 가격 발행자 역할 관리 (6)
+     ✓ 관리자가 아니면 사용자 조회와 변경 버튼을 제공하지 않는다 371ms
+     ✓ 정확한 이메일로 조회하고 사유·확인을 거친 부여 결과를 표에 반영한다 498ms
+ ✓ |dom| test/unit/presentation/platform/scenario-page.test.tsx (3 tests) 1736ms
+   ✓ 시나리오 개정 이력 (3)
+     ✓ 같은 개정에 여러 실행이 있으면 각각 고정 보고서로 이동한다 1077ms
+     ✓ 미산정 실행의 승인 버튼은 비활성화하고, 이유를 표시한다 404ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-home-page.test.tsx (2 tests) 788ms
+   ✓ 검토 홈 진입과 고객 연결 보류 (2)
+     ✓ 로그인 환경이 없으면 연결 안내를 표시하고 작업을 만들지 않는다 709ms
+ ✓ |dom| test/unit/presentation/components/metr-time-horizon-reference.test.tsx (4 tests) 770ms
+   ✓ 전문가 과제 길이·성공 수준·scaffold·CI·방법론·갱신 종료와 권리 미확인을 각각 표시합니다 330ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-workspace-page.test.tsx (9 tests) 412ms
+   ✓ 안건 검토 URL과 고객 연결 보류 (9)
+     ✓ 기존 로그인 환경이 없으면 보호 API를 여는 client 대신 연결 안내를 표시한다 364ms
+ ✓ |dom| test/unit/presentation/enterprise/billing-variance-detail.test.tsx (3 tests) 343ms
+   ✓ 서버 반사실 기여와 잔차 표시 (3)
+     ✓ 20−12+5.4+1.6의 서버 결과를 고정7단계 순서로 표시하고 미산정 뒤 요인을 0으로 만들지 않는다 310ms
+ ✓ |dom| test/unit/presentation/components/mix-summary.test.tsx (7 tests) 1457ms
+   ✓ MixSummary (7)
+     ✓ 기간별 선택 조합과 기준안의 금액을 표로 보여준다 448ms
+     ✓ 합계 옆의 근거 버튼을 누르면 어떤 합계의 근거인지 알린다 341ms
+ ✓ |dom| test/unit/presentation/enterprise/server-tca-panel.test.tsx (2 tests) 651ms
+   ✓ 서버 TC 현재 접근 projection (2)
+     ✓ 역할 회수 projection은 과거 금액·이름·근거를 즉시 제거한다 596ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-portfolio-page-client.test.tsx (2 tests) 584ms
+   ✓ 투자 조합 페이지 인증 문맥과 주소 (2)
+     ✓ session·actor·조직·권한을 조회 identity에 포함하고 권한 회수 시 client를 제거합니다 415ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-commercial-page.test.tsx (6 tests) 575ms
+   ✓ 로그인 설정 전에는 보호 API 대신 연결 안내를 제공합니다 504ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-followup-page.test.tsx (6 tests) 567ms
+   ✓ 로그인 구성 전에는 보호된 API를 열지 않고 연결 안내를 제공합니다 495ms
+ ✓ |dom| test/unit/presentation/enterprise/request-boundary.test.tsx (2 tests) 357ms
+ ✓ |dom| test/unit/presentation/components/nav-rail-client.test.tsx (5 tests) 844ms
+   ✓ 실적 메뉴의 프로젝트 문맥 (5)
+     ✓ 프로젝트 없는 검토의 인증 설정 false는 프로젝트 선택으로 이동한다 440ms
+ ✓ |dom| test/unit/presentation/platform/audit-log.test.tsx (5 tests) 784ms
+   ✓ AuditLog (2)
+     ✓ 삭제된 행위자를 삭제된 사용자로 표시한다 342ms
+   ✓ AuditLogClient (3)
+     ✓ 다음 50개를 커서로 읽고, 조건을 바꾸면 첫 페이지부터 다시 불러온다 311ms
+ ✓ |dom| test/unit/presentation/enterprise/server-command-error-view.test.tsx (3 tests) 617ms
+   ✓ 업무 오류를 먼저 읽고 원문 code·HTTP·requestId는 접힌 상세에 보존합니다 420ms
+ ✓ |dom| test/unit/presentation/platform/project-detail.test.tsx (2 tests) 926ms
+   ✓ 프로젝트 상세 (2)
+     ✓ 결과 상태는 문구와 기호를 표시하고, 보관 상태는 저장을 막는다 675ms
+ ✓ |dom| test/unit/presentation/platform/privacy-notice.test.tsx (5 tests) 1158ms
+   ✓ PrivacyNotice (5)
+     ✓ 정보, 목적, 위탁과 국외 이전, 삭제, 쿠키, 문의 절을 표시한다 712ms
+ ✓ |dom| test/unit/presentation/platform/account-screen.test.tsx (4 tests) 796ms
+   ✓ 내 계정 화면 (4)
+     ✓ 소속 조직 표에 조직, 종류, 역할, 가입 시각, 현재 조직 선택을 표시한다 479ms
+ ✓ |dom| test/unit/presentation/enterprise/shared-resource-allocation-detail.test.tsx (2 tests) 318ms
+ ✓ |dom| test/unit/presentation/enterprise/route-shell.test.tsx (5 tests) 392ms
+   ✓ 경로별 화면 틀 (5)
+     ✓ 기존 경로 /의 화면 틀을 유지합니다 321ms
+ ✓ |dom| test/unit/presentation/platform/benchmark-tab.test.tsx (3 tests) 697ms
+   ✓ 가격 관리의 성능 탭(2C 5-6) (3)
+     ✓ 발행한 성능 곡선의 조건, 측정일, 측정점, 최대 응답 속도, 실행과 원문 근거를 표시한다 451ms
+ ✓ |dom| test/unit/presentation/platform/platform-roles-client.test.tsx (3 tests) 792ms
+   ✓ 플랫폼 역할 API 연결과 사용자 변경 (3)
+     ✓ 정확한 이메일과 커서를 사용하며 제한 인자를 받지 않는 R1에 limit를 보내지 않는다 526ms
+ ✓ |dom| test/unit/presentation/acp-header-tools.test.tsx (8 tests) 648ms
+   ✓ ACP 공통 헤더 (8)
+     ✓ 문맥 변경은 열린 자료를 닫고 늦은 이전 응답을 숨깁니다 377ms
+ ✓ |dom| test/unit/presentation/platform/model-data-review.test.tsx (5 tests) 598ms
+ ✓ |dom| test/unit/presentation/components/comparability-checklist.test.tsx (4 tests) 662ms
+   ✓ ComparabilityChecklist (4)
+     ✓ 가격 검증 상태를 첫 항목으로 점검하고, 비교 조건과 결론 표시 조건을 항목별로 점검한다 387ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-csv-download.test.tsx (2 tests) 312ms
+ ✓ |dom| test/unit/presentation/enterprise/server-economic-evaluation-result.test.tsx (2 tests) 305ms
+ ✓ |dom| test/unit/presentation/components/assumption-list.test.tsx (3 tests) 522ms
+   ✓ AssumptionList (3)
+     ✓ 확인이 필요한 가정을 변화 폭이 큰 순서로 표에 보여준다 408ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-baseline-notice.test.tsx (2 tests) 287ms
+ ✓ |dom| test/unit/presentation/components/page-header.test.tsx (2 tests) 468ms
+   ✓ PageHeader (2)
+     ✓ 화면 제목을 한 줄로 표시하고, 설명은 화면 설명 버튼을 누를 때 표시한다 332ms
+ ✓ |dom| test/unit/presentation/components/review-home.test.tsx (4 tests) 701ms
+   ✓ 검토 홈의 시작 전 상태 (4)
+     ✓ 비용 카드를 만들지 않고 신규·계속·고정 결과 선택과 별도 예시 진입을 제공한다 506ms
+ ✓ |dom| test/unit/presentation/platform/public-links-panel.test.tsx (2 tests) 690ms
+   ✓ 공개 링크 관리 (2)
+     ✓ 안내 확인 뒤 발급하고, 창을 닫으면 주소를 다시 표시하지 않는다 553ms
+ ✓ |dom| test/unit/presentation/components/decision-card.test.tsx (3 tests) 626ms
+   ✓ DecisionCard (3)
+     ✓ 결론 표시 조건을 충족하면 결론 상태, 결론 문장, 업무별 선택을 표시한다 448ms
+ ✓ |dom| test/unit/presentation/components/experiment-totals.test.tsx (5 tests) 552ms
+   ✓ ExperimentTotals (5)
+     ✓ 계산한 실험이 없으면 결합 결과 대신 안내를 표시한다 335ms
+ ✓ |dom| test/unit/presentation/components/term-tooltip.test.tsx (2 tests) 377ms
+ ✓ |dom| test/unit/presentation/components/scenario-gate.test.tsx (9 tests) 452ms
+   ✓ ScenarioGate (7)
+     ✓ 빈 초안은 계산 화면을 호출하지 않고 업무 입력과 명시적인 예시 보기를 제공한다 306ms
+ ✓ |dom| test/unit/presentation/components/decision-policy-evidence.test.tsx (2 tests) 509ms
+   ✓ 채택 규칙과 고정 처리 분기의 표시 (2)
+     ✓ 라우팅을 모델 하나로 요약하지 않고 실제 비중·비용과 최종 규칙을 표시한다 429ms
+ ✓ |dom| test/unit/presentation/components/sensitivity-chart.test.tsx (5 tests) 303ms
+ ✓ |dom| test/unit/presentation/platform/organization-settings-client.test.tsx (2 tests) 672ms
+   ✓ OrganizationSettingsClient (2)
+     ✓ 현재 조직의 구성원과 초대를 조회하고, 그 조직에 초대를 만든다 628ms
+ ✓ |dom| test/unit/presentation/state/screen-query.test.tsx (2 tests) 318ms
+ ✓ |dom| test/unit/presentation/components/scroll-region.test.tsx (17 tests) 620ms
+ ✓ |dom| test/unit/presentation/vendor-price-table.test.tsx (4 tests) 450ms
+   ✓ 공급업체별 가격 비교표(2D 6-3) (4)
+     ✓ 공급업체별 행에 조건, 입력·출력·혼합 단가, 확인일과 신선도를 표시한다 334ms
+ ✓ |dom| test/unit/presentation/components/evidence-subjects.test.tsx (1 test) 369ms
+   ✓ 근거 입력 이름 (1)
+     ✓ 기간·업무 ID와 모델 구성의 파생 ID를 기간·업무 이름으로 표시한다 367ms
+ ✓ |dom| test/unit/presentation/enterprise/supply-chain-review-output.test.tsx (2 tests) 98ms
+ ✓ |dom| test/unit/presentation/components/evidence-button.test.tsx (4 tests) 201ms
+ ✓ |dom| test/unit/presentation/components/chart-theme.test.tsx (2 tests) 233ms
+ ✓ |dom| test/unit/presentation/components/app-shell.test.tsx (2 tests) 206ms
+ ✓ |dom| test/unit/presentation/platform/auth-area.test.tsx (4 tests) 218ms
+ ✓ |dom| test/unit/presentation/components/view-mode-toggle.test.tsx (1 test) 340ms
+   ✓ ViewModeToggle (1)
+     ✓ 현재 보기를 aria-pressed로 표시하고 다른 보기를 선택하면 전달한다 337ms
+ ✓ |dom| test/unit/presentation/components/tipping-point-card.test.tsx (11 tests) 335ms
+ ✓ |dom| test/unit/presentation/components/throughput-source-banner.test.tsx (3 tests) 314ms
+ ✓ |dom| test/unit/presentation/components/not-found-screen.test.tsx (1 test) 283ms
+ ✓ |dom| test/unit/presentation/components/use-element-width.test.tsx (4 tests) 252ms
+ ✓ |dom| test/unit/presentation/platform/shared-revision.test.tsx (2 tests) 277ms
+ ✓ |dom| test/unit/presentation/components/dashboard-grid.test.tsx (3 tests) 153ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-organization-context.test.tsx (1 test) 77ms
+ ✓ |dom| test/unit/presentation/components/presentation-summary.test.tsx (2 tests) 132ms
+ ✓ |dom| test/unit/presentation/enterprise/server-workspace-command-error.test.tsx (8 tests) 42ms
+ ✓ |dom| test/unit/presentation/components/cost-value-cell.test.tsx (10 tests) 78ms
+ ✓ |dom| test/unit/presentation/enterprise/supply-chain-decision-review-page.test.tsx (2 tests) 40ms
+ ✓ |dom| test/unit/presentation/components/hardware-page.test.tsx (3 tests) 82ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-workflow-routing.test.tsx (7 tests) 17ms
+ ✓ |node| test/unit/infrastructure/db/catalog-no-delete.test.ts (2 tests) 1390ms
+   ✓ 가격 발행 자료의 삭제 경로 (2)
+     ✓ 애플리케이션 코드에 발행·수집 테이블을 삭제하거나 비우는 SQL이 없다 1104ms
+ ✓ |dom| test/unit/presentation/components/chart-theme-adapters.test.tsx (3 tests) 51ms
+ ✓ |node| test/integration/enterprise/lineage-fixed-records-reopen.test.ts (1 test) 59068ms
+   ✓ 한정된 새 디스크에서 원장 head·출처 정정 후 닫고 열어도 고정 TC와 근거를 strict 복원한다 59066ms
+stderr | test/integration/enterprise/tca-evidence-retention-fixed-record.test.ts > 원문 보존 만료와 고정 TC Result3의 실제 교차 복원 > 원문 bytes를 제거해도 원장·TC·전체 고정 사슬 JSON/hash/fingerprint와 암호화 복원을 유지한다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+ ✓ |node| test/integration/enterprise/tca-evidence-retention-fixed-record.test.ts (1 test) 50270ms
+   ✓ 원문 보존 만료와 고정 TC Result3의 실제 교차 복원 (1)
+     ✓ 원문 bytes를 제거해도 원장·TC·전체 고정 사슬 JSON/hash/fingerprint와 암호화 복원을 유지한다 50267ms
+ ✓ |node| test/integration/graft.test.ts (2 tests) 16920ms
+   ✓ 최초 조회는 제한한 범위의 캐시를 생성하고 JSON 출력 형식을 유지한다 8665ms
+   ✓ 구조 그래프는 필요한 언어만 분석하고 보관·비밀·초기 자료를 제외한다 8047ms
+ ✓ |node| test/integration/infrastructure/epoch-snapshot-cli.test.ts (1 test) 8800ms
+   ✓ 형식 2 Epoch 파일 생성 CLI (1)
+     ✓ 저장한 ZIP과 고정 대응으로 생성하고 같은 경로의 기존 파일은 덮어쓰지 않는다 8798ms
+ ✓ |node| test/unit/application/platform/calculation/result-table.test.ts (9 tests) 6914ms
+   ✓ 저장 결과 문서의 CSV 표 (9)
+     ✓ 전사 기본의 표는 2A 내보내기와 모든 셀이 같다 1344ms
+     ✓ 원화 표시와 기간별 예산의 표는 2A 내보내기와 모든 셀이 같다 1242ms
+     ✓ 미산정 단가의 표는 2A 내보내기와 모든 셀이 같다 1020ms
+     ✓ GPU 공유 비용 배분의 표는 2A 내보내기와 모든 셀이 같다 791ms
+     ✓ 실험 설정의 표는 2A 내보내기와 모든 셀이 같다 622ms
+     ✓ 형식 4 하드웨어 대안 시나리오의 표는 하드웨어 출처 열까지 2A 내보내기와 모든 셀이 같다 947ms
+     ✓ 형식 5에서 환율 개정을 선택한 시나리오의 표는 적용 환율·기준일·출처·개정 열을 추가하고, 2A 내보내기와 모든 셀이 같다 631ms
+ ✓ |node| test/integration/infrastructure/release-compiler.test.ts (14 tests) 2515ms
+   ✓ 대표 영향 계산 (2)
+     ✓ 기본 예시 시나리오의 변경 전후 누적 금액을 계산하고, 계산에 반영하지 못한 변경 항목이 있으면 불완전으로 표시한다 1053ms
+     ✓ 변경 항목이 모두 계산 가격 선택에 연결되고 금액을 계산하면 완전한 영향이다 1310ms
+ ✓ |node| test/unit/presentation/styles/minimum-font-size.test.ts (2 tests) 5067ms
+   ✓ 최소 글자 크기 (2)
+     ✓ 스타일 파일의 글자 크기는 13px 이상이다 1267ms
+     ✓ 차트 설정의 글자 크기는 13px 이상이다 3796ms
+ ✓ |node| test/integration/infrastructure/container.test.ts (21 tests) 5341ms
+   ✓ createContainer (10)
+     ✓ 조립한 유스케이스로 조합, 결론, 전환 지점, 내보내기를 같은 계산 실행 ID로 계산한다 939ms
+     ✓ 보고서와 JSON 내보내기를 실제 기준정보로 만들고, 요약 화면과 같은 계산 실행 ID와 누적 금액을 사용한다 2352ms
+   ✓ createContainer 모델 목록 (9)
+     ✓ 모델 성능 비교는 기본 시나리오의 첫 업무로 모델 24개를 Epoch AI 지수와 대표 단가로 비교하고, 대응하지 않은 모델 10개를 따로 반환한다 411ms
+     ✓ 비교 화면의 B200을 리서치 업무에 적용하면, 공개 온디맨드 중앙값 가격과 운영점의 MTP 곡선을 저장하고, 요약을 다시 계산한다 981ms
+ ✓ |node| test/unit/application/tca/tca-public-tail-consumer.test.ts (7 tests) 3084ms
+   ✓ TC 고정 공개 p99 소비 (7)
+     ✓ 11a 보관 실행 묶음은 Money를 자기 클래스에 복원하고 실제 고정 p99 문서 전체를 재현한다 475ms
+     ✓ 실제 단위 미기록 p99·공개 권리 미확인·원시행을 고정하고 공동 분모와 비용을 바꾸지 않는다 328ms
+     ✓ 한도 개정은 새 입력·결과·지문을 만들고 과거 공개 기술 참고를 변경하지 않는다 312ms
+     ✓ 다른 모델·행·정규 hash와 미입수 source를 거부한다 936ms
+     ✓ 합성 명시 p99의 한도 변경은 violated→satisfied이며 합성 의존과 고객 품질 미확인을 유지한다 420ms
+     ✓ caller의 raw row·통과율·평균 대체·미등록 필드를 strict parser가 받지 않는다 464ms
+ ✓ |node| test/unit/application/platform/calculation/calculate-revision.test.ts (8 tests) 1277ms
+   ✓ CalculateRevision (8)
+     ✓ 미산정 기간 합계가 있으면 incomplete다 880ms
+ ✓ |node| test/unit/infrastructure/ingestion/scrapling-fetch.test.ts (11 tests) 1657ms
+   ✓ HTML 가격표의 Scrapling 호출(2D 7-7) (11)
+     ✓ CoreWeave 기본 수집은 내부 함수의 원문을 기존 가격 파서로 전달한다 1634ms
+ ✓ |node| test/unit/application/platform/comparisons/price-refresh.test.ts (14 tests) 812ms
+ ✓ |node| test/integration/infrastructure/sha256-hasher.test.ts (5 tests) 834ms
+   ✓ Sha256Hasher (5)
+     ✓ 한글을 포함한 임의 문자열의 해시가 Node.js의 SHA-256과 같다 824ms
+ ✓ |node| test/unit/application/platform/use-cases/scenarios/scenarios.test.ts (12 tests) 873ms
+ ✓ |node| test/unit/application/platform/use-cases/budgets/budgets.test.ts (18 tests) 961ms
+ ✓ |node| test/unit/application/platform/use-cases/calculations/calculations.test.ts (13 tests) 913ms
+ ✓ |node| test/unit/application/use-cases/compose-decision-summary.test.ts (47 tests) 1761ms
+   ✓ ComposeDecisionSummary (23)
+     ✓ 현재 워크북 릴리스의 결론 3개는 모두 가격 검증 사유를 가진다 642ms
+ ✓ |node| test/unit/infrastructure/enterprise/format-pins-replay.test.ts (8 tests) 655ms
+ ✓ |node| test/unit/application/platform/use-cases/budgets/adopt-optimization-experiment.test.ts (10 tests) 696ms
+ ✓ |node| test/unit/infrastructure/enterprise/public-economic-inputs.test.ts (8 tests) 1299ms
+   ✓ 고정 공개 자료의 항목 발견과 계산 입력 (8)
+     ✓ 전체 GPU 목록은 월만 있는 날짜를 임의의 일자로 바꾸지 않고 조회한다 318ms
+ ✓ |node| test/unit/presentation/view-models/report-view.test.ts (25 tests) 528ms
+ ✓ |node| test/unit/application/platform/use-cases/sharing/sharing.test.ts (15 tests) 606ms
+ ✓ |node| test/unit/infrastructure/enterprise/synthetic-decision-fact-feed.test.ts (8 tests) 954ms
+   ✓ 같은 입력 포트의 합성 기업 원천 공급 (8)
+     ✓ 기존 통합 원천과 품질 추가 원천이 같은 계약으로 필요한 사실을 공급한다 365ms
+ ✓ |node| test/unit/infrastructure/persistence/tca-63f660-archive.test.ts (9 tests) 827ms
+   ✓ 63f66 TC 원문 보존과 독립 재현 (9)
+     ✓ old63 공개 p99 원문·권리 미확인·공동분모 비승격을 그대로 읽는다 561ms
+ ✓ |node| test/unit/infrastructure/persistence/legacy-projection-78258-preservation.test.ts (10 tests) 328ms
+ ✓ |node| test/unit/application/platform/calculation/decision-comparison-basis.test.ts (5 tests) 1043ms
+   ✓ 비교 근거 2의 수요·모델·가격·가정 분리 (5)
+     ✓ 가격 개정만 바꾸면 원본 수요·선택 해시는 같고 가격 해시만 달라진다 316ms
+ ✓ |node| test/integration/infrastructure/http-reference-data-repository.test.ts (11 tests) 2359ms
+   ✓ HTTP 기준정보 저장소(3-2) (11)
+     ✓ 기존 불변 원문과 별도로 수집 가격을 읽고 원문 해시·범위·발행 참조를 검사한다 320ms
+     ✓ 발행 대응의 외부 ID는 표시 자료로 읽고 다른 모델 ID나 잘못된 형식은 거부한다 432ms
+     ✓ 모델 개정 표시는 manifest의 ID와 payload 해시가 모두 맞을 때만 읽는다 350ms
+     ✓ 파싱한 버전은 최대 개수까지만 보관하고, 오래된 버전은 다시 조회한다 375ms
+ ✓ |node| test/unit/application/platform/comparisons/create-stored-comparison.test.ts (8 tests) 1071ms
+ ✓ |node| test/unit/application/platform/revision-writer.test.ts (27 tests) 417ms
+ ✓ |node| test/unit/infrastructure/persistence/support-consumer-archive-replay.test.ts (5 tests) 366ms
+ ✓ |node| test/integration/infrastructure/result-document-schema.test.ts (9 tests) 488ms
+ ✓ |node| test/unit/infrastructure/persistence/decision-reconciliation-archives.test.ts (7 tests) 1003ms
+   ✓ 청구 대사 원천 추가 전 고정 엔진 보관 (7)
+     ✓ aed0b3의 selected 계획을 실제 보관 엔진으로 재현하고 원본을 보존한다 636ms
+ ✓ |node| test/unit/domain/enterprise/investment-cash-flow.test.ts (23 tests) 1290ms
+ ✓ |node| test/unit/application/platform/calculation/decision-result-version.test.ts (4 tests) 899ms
+   ✓ 신규 의미의 엔진 2와 결과 형식 2 (4)
+     ✓ 구체 가격 입력은 별도 엔진·결과 2로 계산하고 서버와 브라우저 JSON이 같다 339ms
+ ✓ |node| test/unit/infrastructure/persistence/recovered-price-archives.test.ts (4 tests) 568ms
+   ✓ 가격 선택 분리 전 두 엔진의 고정 원본 복구 (4)
+     ✓ b93의 selected 계획을 별도 보관 엔진과 registry로 재현한다 363ms
+ ✓ |node| test/unit/application/use-cases/export-result-json.test.ts (30 tests) 2043ms
+ ✓ |node| test/unit/infrastructure/persistence/decision-fact-source-archives.test.ts (7 tests) 415ms
+ ✓ |node| test/unit/infrastructure/enterprise/browser-demo-review-repository.test.ts (12 tests) 350ms
+ ✓ |node| test/unit/presentation/view-models/statement-text.test.ts (12 tests) 343ms
+ ✓ |node| test/integration/infrastructure/ingestion/connector-contracts.test.ts (27 tests) 370ms
+ ✓ |node| test/unit/infrastructure/db/backup.test.ts (2 tests) 476ms
+   ✓ 백업 인증 암호화 (2)
+     ✓ 같은 내용도 서로 다른 암호화 파일로 만들고, 올바른 암호만 복호화한다 322ms
+ ✓ |node| test/unit/application/scenario/recommended-mix.test.ts (7 tests) 962ms
+   ✓ searchRecommendedMix (5)
+     ✓ 워크북 기본 시나리오에서는 리서치·의사결정 업무만 Open API · Balanced로 바꾸고, 조합 화면의 선택 시 차이와 같은 금액을 줄인다 867ms
+ ✓ |node| test/unit/infrastructure/decision-analysis-archive.test.ts (3 tests) 502ms
+   ✓ b03f analysis 원본과 독립 보관 실행 (3)
+     ✓ live Money를 보관 엔진으로 변환해 G05 문서를 재현한다 429ms
+ ✓ |node| test/unit/application/scenario/throughput-selections.test.ts (7 tests) 833ms
+ ✓ |node| test/unit/infrastructure/enterprise/decision-feed-poll.test.ts (6 tests) 3614ms
+   ✓ 제한된 로컬 자동 수집 호출기 (6)
+     ✓ 설치된 tsx 명령으로 시작하고 잘못된 설정에서 네트워크 호출 전에 종료한다 3553ms
+ ✓ |node| test/unit/application/platform/comparisons/price-updates.test.ts (6 tests) 348ms
+ ✓ |node| test/unit/infrastructure/decision-multi-axis-document.test.ts (3 tests) 289ms
+ ✓ |node| test/unit/domain/enterprise/decision-sensitivity-breakpoints.test.ts (7 tests) 632ms
+ ✓ |node| test/integration/infrastructure/enterprise-legacy-baseline.test.ts (10 tests) 374ms
+ ✓ |node| test/unit/infrastructure/enterprise-document-registry.test.ts (4 tests) 373ms
+ ✓ |node| test/unit/infrastructure/enterprise/synthetic-company-observation-feed.test.ts (2 tests) 378ms
+ ✓ |node| test/unit/application/tca/legacy-plan-replay.test.ts (13 tests) 813ms
+ ✓ |node| test/unit/application/platform/use-cases/imports/import-browser-scenarios.test.ts (8 tests) 479ms
+ ✓ |node| test/unit/infrastructure/db/decision-fact-batch.test.ts (8 tests) 524ms
+   ✓ 빈 목록은 읽지 않고 501개의 서로 다른 identity는 500개씩 범위를 나눠 조회합니다 435ms
+ ✓ |node| test/integration/infrastructure/json-reference-data-repository.test.ts (88 tests) 587ms
+ ✓ |node| test/unit/infrastructure/db/repositories/readonly-analysis-job-result.test.ts (7 tests) 304ms
+ ✓ |node| test/unit/presentation/view-models/summary-evidence.test.ts (7 tests) 256ms
+ ✓ |node| test/unit/infrastructure/db/tca-ledger-fact-batch.test.ts (7 tests) 262ms
+ ✓ |node| test/unit/presentation/view-models/crossover-text.test.ts (16 tests) 208ms
+ ✓ |node| test/integration/infrastructure/ingestion/inference-connectors.test.ts (24 tests) 224ms
+ ✓ |node| test/unit/application/enterprise/public-tail-latency-consumer.test.ts (3 tests) 531ms
+ ✓ |node| test/unit/application/scenario/adopted-mix-evaluation.test.ts (9 tests) 925ms
+   ✓ 채택 규칙의 원본 기반 공통 평가 (9)
+     ✓ 계획의 1400→720→504→252달러 표본을 실제 조합 가격으로 계산하고 반복 보고·JSON·CSV에 보존한다 712ms
+ ✓ |node| test/unit/application/use-cases/adopted-result-export.test.ts (8 tests) 768ms
+ ✓ |node| test/unit/application/platform/catalog/fx-selection.test.ts (12 tests) 452ms
+ ✓ |node| test/unit/application/tca/evaluate-tca.test.ts (11 tests) 506ms
+ ✓ |node| test/unit/infrastructure/persistence/decision-sensitivity-job-result.test.ts (1 test) 251ms
+ ✓ |node| test/unit/infrastructure/ingestion/metr/normalize.test.ts (10 tests) 297ms
+ ✓ |node| test/integration/infrastructure/current-data.test.ts (9 tests) 219ms
+ ✓ |node| test/unit/presentation/view-models/experiment-effect-chart.test.ts (11 tests) 144ms
+ ✓ |node| test/unit/infrastructure/enterprise/public-observations.test.ts (3 tests) 237ms
+ ✓ |node| test/unit/infrastructure/enterprise/published-labor-inputs.test.ts (3 tests) 268ms
+ ✓ |node| test/integration/infrastructure/ingestion/gpu-rental-connectors.test.ts (16 tests) 176ms
+ ✓ |node| test/unit/infrastructure/persistence/decision-fact-schema.test.ts (8 tests) 287ms
+ ✓ |node| test/unit/application/platform/benchmarks/hardware-options.test.ts (3 tests) 213ms
+ ✓ |node| test/unit/infrastructure/enterprise/public-economic-registry.test.ts (4 tests) 287ms
+ ✓ |node| test/unit/application/platform/use-cases/identity/get-current-user.test.ts (5 tests) 57ms
+ ✓ |node| test/unit/infrastructure/ingestion/artificial-analysis-free.test.ts (15 tests) 238ms
+ ✓ |node| test/unit/application/enterprise/customer-review-materials.test.ts (88 tests) 423ms
+ ✓ |node| test/unit/infrastructure/db/backup-native.test.ts (4 tests) 168ms
+ ✓ |node| test/unit/application/scenario/model-performance-references.test.ts (18 tests) 405ms
+ ✓ |node| test/unit/infrastructure/persistence/tca-engine-artifact-registry.test.ts (8 tests) 190ms
+ ✓ |node| test/unit/application/use-cases/build-report.test.ts (9 tests) 317ms
+ ✓ |node| test/unit/infrastructure/persistence/tca-95fe-engine-replay.test.ts (7 tests) 138ms
+ ✓ |node| test/unit/infrastructure/shared-resource-ledgers-api.test.ts (6 tests) 128ms
+ ✓ |node| test/unit/infrastructure/config/server-container-hardware.test.ts (1 test) 120ms
+ ✓ |node| test/unit/application/use-cases/build-deployment-mix.test.ts (30 tests) 302ms
+ ✓ |node| test/integration/infrastructure/release-benchmark-snapshots.test.ts (5 tests) 248ms
+ ✓ |node| test/integration/infrastructure/json-result-exporter.test.ts (3 tests) 157ms
+ ✓ |node| test/unit/application/use-cases/preview-price-impact.test.ts (7 tests) 378ms
+ ✓ |node| test/unit/application/platform/use-cases/organizations/invitation-actions.test.ts (26 tests) 51ms
+ ✓ |node| test/unit/application/use-cases/run-optimization-experiments.test.ts (33 tests) 356ms
+ ✓ |node| test/unit/application/use-cases/apply-api-candidate.test.ts (21 tests) 276ms
+ ✓ |node| test/unit/application/use-cases/analyze-crossover.test.ts (33 tests) 263ms
+ ✓ |node| test/unit/infrastructure/ingestion/source-http-client.test.ts (43 tests) 135ms
+ ✓ |node| test/unit/presentation/enterprise/public-analysis-services.test.ts (23 tests) 158ms
+ ✓ |node| test/unit/infrastructure/reference-data/data-sync.test.ts (8 tests) 1162ms
+   ✓ 공개 발행 자료의 로컬 동기화 (8)
+     ✓ 서버가 권리를 거부한 뒤에는 통신이 끊겨도 이전 파일 사용을 제한하고 재확인 뒤 복구한다 509ms
+ ✓ |node| test/unit/infrastructure/persistence/token-supply-chain-job-schema.test.ts (3 tests) 237ms
+ ✓ |node| test/unit/infrastructure/persistence/tca-979-engine-replay.test.ts (7 tests) 182ms
+ ✓ |node| test/unit/infrastructure/enterprise/portfolio-v1-archive.test.ts (1 test) 114ms
+ ✓ |node| test/unit/infrastructure/contract-transition-api.test.ts (6 tests) 119ms
+ ✓ |node| test/integration/infrastructure/bundled-benchmark-snapshot.test.ts (5 tests) 238ms
+ ✓ |node| test/unit/infrastructure/enterprise/supply-chain-6e7e61-archive.test.ts (6 tests) 88ms
+ ✓ |node| test/unit/infrastructure/db/supply-chain-fixed-proof-snapshot.test.ts (2 tests) 140ms
+ ✓ |node| test/unit/application/tca/project-support-charge.test.ts (5 tests) 259ms
+ ✓ |node| test/unit/application/use-cases/compare-model-performance.test.ts (21 tests) 114ms
+ ✓ |node| test/integration/infrastructure/v5-legacy-reader-matrix.test.ts (12 tests) 427ms
+ ✓ |node| test/unit/infrastructure/ingestion/inferencex-connector.test.ts (15 tests) 102ms
+ ✓ |node| test/unit/presentation/view-models/experiment-evidence.test.ts (8 tests) 116ms
+ ✓ |node| test/unit/infrastructure/db/decision-case-child-batch.test.ts (12 tests) 146ms
+ ✓ |node| test/unit/infrastructure/ingestion/epoch-connector.test.ts (7 tests) 150ms
+ ✓ |node| test/integration/infrastructure/http-benchmark-repository.test.ts (3 tests) 330ms
+ ✓ |node| test/unit/domain/tca/support-charge.test.ts (33 tests) 437ms
+ ✓ |node| test/unit/infrastructure/reference-data/bundled-model-performance-projection.test.ts (6 tests) 190ms
+ ✓ |node| test/integration/enterprise/lineage-fixed-records.test.ts (13 tests) 345783ms
+   ✓ E02와 실제 원장·TC Result3 고정 기록의 교차검증 (13)
+     ✓ STRICT: 고정 근거가 연결된 원장과 TC Result3를 실제 저장하고 source 정정 후에도 복원한다 32526ms
+     ✓ STRICT: 연결된 과거 TC를 복원하면서 withdraw 이후 다른 inputHash의 신규 실행 저장을 거부한다 26098ms
+     ✓ STRICT: 연결된 과거 TC를 복원하면서 read 이후 다른 inputHash의 신규 실행 저장을 거부한다 27615ms
+     ✓ STRICT: 연결된 과거 TC를 복원하면서 process 이후 다른 inputHash의 신규 실행 저장을 거부한다 27138ms
+     ✓ STRICT: 연결된 과거 TC를 복원하면서 expired 이후 다른 inputHash의 신규 실행 저장을 거부한다 24921ms
+     ✓ STRICT: 처리 권리 head 교체는 과거 capture rights를 보존하고 오래된 새 실행만 거부한다 26068ms
+     ✓ STRICT: 해시를 자체 일관되게 다시 만든 원문 지문 위조도 저장된 서버 binding 대사에서 거부한다 24402ms
+     ✓ CONTROL: 근거 미연결 원장·실제 500만 원 TC 기록과 별도 binding은 양쪽 head 변경 뒤 불변이다 24308ms
+     ✓ CONTROL: 철회는 별도 고정 기록을 바꾸지 않고 원문과 신규 수집을 차단한다 30857ms
+     ✓ CONTROL: 현재 read 권리 회수는 과거 binding의 allowed를 재작성하지 않고 원문을 거부한다 26822ms
+     ✓ CONTROL: process 회수는 허용된 원문 읽기와 새 처리 거부를 구분하고 캡처 쓰기를 원자적으로 되돌린다 24698ms
+     ✓ CONTROL: 권리 유효기간 종료 이후에도 별도 저장 원장·TC·binding은 불변이다 25716ms
+     ✓ PUBLIC: 내부 source 정정·권리 변경은 실제 고정 공개154행의 선택64·제외90 및 hash를 바꾸지 않는다 24610ms
+ ✓ |node| test/integration/infrastructure/api-price-selection-json.test.ts (9 tests) 104ms
+ ✓ |node| test/unit/infrastructure/db/repositories/supply-chain-evaluation-repository.test.ts (8 tests) 84ms
+ ✓ |node| test/unit/application/use-cases/adopted-optimization-preview.test.ts (10 tests) 185ms
+ ✓ |node| test/integration/infrastructure/reference-csv-parser.test.ts (14 tests) 139ms
+ ✓ |node| test/unit/domain/enterprise/korean-electricity-cost.test.ts (17 tests) 154ms
+ ✓ |node| test/unit/application/mappers/result-document.test.ts (6 tests) 155ms
+ ✓ |node| test/unit/presentation/view-models/period-cost-chart.test.ts (11 tests) 88ms
+ ✓ |node| test/integration/infrastructure/node-sha256-hasher.test.ts (7 tests) 378ms
+   ✓ 서버 SHA-256 호환성 (7)
+     ✓ 패딩 블록 경계와 큰 고정 문서에서도 기존 브라우저 해시와 같다 368ms
+ ✓ |node| test/integration/infrastructure/model-catalog-v2.test.ts (15 tests) 110ms
+ ✓ |node| test/integration/infrastructure/gpu-price-catalog.test.ts (14 tests) 116ms
+ ✓ |node| test/unit/infrastructure/enterprise/registered-public-selection-reader.test.ts (6 tests) 112ms
+ ✓ |node| test/integration/infrastructure/json-benchmark-repository.test.ts (16 tests) 129ms
+ ✓ |node| test/unit/application/scenario/adopted-policy-limits.test.ts (10 tests) 182ms
+ ✓ |node| test/integration/infrastructure/reference-release-v3.test.ts (11 tests) 121ms
+ ✓ |node| test/integration/infrastructure/inferencex-tail-public-fixed.test.ts (3 tests) 160ms
+ ✓ |node| test/unit/infrastructure/enterprise/public-evidence.test.ts (3 tests) 190ms
+ ✓ |node| test/unit/infrastructure/reference-data/model-performance-snapshot-schema.test.ts (18 tests) 109ms
+ ✓ |node| test/unit/infrastructure/api-client/enterprise-ui-final-contracts.test.ts (7 tests) 120ms
+ ✓ |node| test/unit/infrastructure/http/provider-offerings-api.test.ts (4 tests) 109ms
+ ✓ |node| test/unit/infrastructure/reference-data/pinned-metr-time-horizon-reader.test.ts (4 tests) 158ms
+ ✓ |node| test/unit/application/enterprise/portfolio-evaluation.test.ts (4 tests) 184ms
+ ✓ |node| test/unit/application/use-cases/apply-hardware-option.test.ts (20 tests) 212ms
+ ✓ |node| test/unit/infrastructure/db/supply-chain-review-reader.test.ts (4 tests) 125ms
+ ✓ |node| test/integration/infrastructure/decision-scenario-contract.test.ts (18 tests) 99ms
+ ✓ |node| test/unit/application/enterprise/read-registered-supply-chain-observation.test.ts (5 tests) 137ms
+ ✓ |node| test/unit/application/enterprise/supply-chain-analysis-job.test.ts (12 tests) 222ms
+ ✓ |node| test/integration/infrastructure/ingestion/aggregator-feeds.test.ts (7 tests) 66ms
+ ✓ |node| test/unit/infrastructure/http/route-mutation.test.ts (23 tests) 107ms
+ ✓ |node| test/unit/infrastructure/persistence/supply-chain-goodput-schema.test.ts (2 tests) 74ms
+ ✓ |node| test/unit/domain/enterprise/discount-factor.test.ts (9 tests) 212ms
+ ✓ |node| test/unit/infrastructure/ingestion/azure-prices-connector.test.ts (25 tests) 69ms
+ ✓ |node| test/unit/infrastructure/persistence/tca-ledger-schema.test.ts (3 tests) 171ms
+ ✓ |node| test/integration/infrastructure/url-share-state-codec.test.ts (42 tests) 135ms
+ ✓ |node| test/unit/infrastructure/persistence/provider-offering.test.ts (7 tests) 65ms
+ ✓ |node| test/integration/infrastructure/json-model-catalog-repository.test.ts (18 tests) 155ms
+ ✓ |node| test/unit/infrastructure/enterprise/workload-result-binding-schema.test.ts (3 tests) 90ms
+ ✓ |node| test/unit/infrastructure/enterprise/decision-fx-reference.test.ts (2 tests) 79ms
+ ✓ |node| test/unit/application/enterprise/decision-followup-comparison.test.ts (7 tests) 126ms
+ ✓ |node| test/unit/infrastructure/ingestion/inferencex-source-connector.test.ts (6 tests) 80ms
+ ✓ |node| test/unit/application/use-cases/compare-hardware.test.ts (47 tests) 138ms
+ ✓ |node| test/unit/infrastructure/persistence/evidence-gap-storage-integrity.test.ts (19 tests) 63ms
+ ✓ |node| test/unit/domain/tca/ledger.test.ts (24 tests) 150ms
+ ✓ |node| test/unit/application/enterprise/hydrate-decision-multi-axis-artifact.test.ts (3 tests) 119ms
+ ✓ |node| test/unit/infrastructure/enterprise/decision-case-schema.test.ts (2 tests) 56ms
+ ✓ |node| test/unit/infrastructure/enterprise/decision-f22c-replay.test.ts (2 tests) 52ms
+ ✓ |node| test/unit/infrastructure/db/supply-chain-monitor-reference.test.ts (2 tests) 70ms
+ ✓ |node| test/unit/infrastructure/enterprise/portfolio-e5787-replay.test.ts (2 tests) 51ms
+ ✓ |node| test/unit/application/enterprise/supply-chain-decision-review.test.ts (6 tests) 142ms
+ ✓ |node| test/unit/application/enterprise/decision-model-cost-projection.test.ts (5 tests) 108ms
+ ✓ |node| test/unit/infrastructure/db/tca-decision-fact-validation-dedup.test.ts (5 tests) 43ms
+ ✓ |node| test/unit/domain/enterprise/decision-multi-axis-sensitivity.test.ts (7 tests) 151ms
+ ✓ |node| test/unit/application/enterprise/supply-chain-review-output.test.ts (5 tests) 141ms
+ ✓ |node| test/unit/infrastructure/ingestion/ecb-fx-connector.test.ts (12 tests) 47ms
+ ✓ |node| test/unit/infrastructure/billing/anthropic-billing-connector.test.ts (4 tests) 49ms
+ ✓ |node| test/unit/application/platform/ingestion/execute-run.test.ts (22 tests) 51ms
+ ✓ |node| test/unit/infrastructure/ingestion/official-price-page.test.ts (15 tests) 58ms
+ ✓ |node| test/unit/presentation/view-models/totals-evidence.test.ts (3 tests) 71ms
+ ✓ |node| test/integration/infrastructure/model-catalog-v3.test.ts (7 tests) 89ms
+ ✓ |node| test/unit/infrastructure/ingestion/openrouter-connector.test.ts (15 tests) 56ms
+ ✓ |node| test/unit/infrastructure/db/readonly-supply-chain-proof.test.ts (5 tests) 74ms
+ ✓ |node| test/unit/application/enterprise/read-supply-chain-followup.test.ts (5 tests) 110ms
+ ✓ |node| test/unit/infrastructure/enterprise/published-decision-analysis-labor-inputs.test.ts (9 tests) 60ms
+ ✓ |node| test/unit/support/enterprise-test-storage.test.ts (5 tests) 98ms
+ ✓ |node| test/unit/infrastructure/enterprise/browser-demo-planning-repository.test.ts (5 tests) 64ms
+ ✓ |node| test/unit/infrastructure/api-client/decision-followup-view-api-client.test.ts (2 tests) 59ms
+ ✓ |node| test/integration/infrastructure/gpu-price-selection-json.test.ts (2 tests) 65ms
+ ✓ |node| test/unit/infrastructure/enterprise/public-evidence-transfer-persistence.test.ts (1 test) 51ms
+ ✓ |node| test/unit/domain/enterprise/supply-chain-contract-cash.test.ts (8 tests) 94ms
+ ✓ |node| test/unit/infrastructure/db/enterprise-revision-fixed-proof-snapshot.test.ts (6 tests) 52ms
+ ✓ |node| test/unit/infrastructure/reference-data/http-exchange-rate-reader.test.ts (3 tests) 55ms
+ ✓ |node| test/unit/application/enterprise/demo-tc-detail.test.ts (3 tests) 107ms
+ ✓ |node| test/unit/application/use-cases/adopt-improvements.test.ts (20 tests) 108ms
+ ✓ |node| test/unit/presentation/copy.test.ts (13 tests) 94ms
+ ✓ |node| test/unit/infrastructure/db/repositories/decision-analysis-job-repository.test.ts (1 test) 51ms
+ ✓ |node| test/unit/application/providers/provider-offerings.test.ts (13 tests) 79ms
+ ✓ |node| test/unit/infrastructure/db/readonly-repository-hydration.test.ts (3 tests) 61ms
+ ✓ |node| test/unit/infrastructure/api-client/platform-api-client.test.ts (12 tests) 39ms
+ ✓ |node| test/unit/infrastructure/http/route.test.ts (23 tests) 51ms
+ ✓ |node| test/unit/application/enterprise/read-decision-followup.test.ts (9 tests) 93ms
+ ✓ |node| test/unit/application/enterprise/read-decision-model-api-drivers.test.ts (4 tests) 67ms
+ ✓ |node| test/unit/domain/enterprise/customer-review-materials.test.ts (40 tests) 80ms
+ ✓ |node| test/unit/presentation/view-models/mix-matrix.test.ts (6 tests) 53ms
+ ✓ |node| test/unit/infrastructure/http/enterprise-evidence-transfers-api.test.ts (4 tests) 43ms
+ ✓ |node| test/unit/infrastructure/enterprise/evaluation-schema.test.ts (2 tests) 50ms
+ ✓ |node| test/unit/infrastructure/api-client/enterprise-review-export-api-client.test.ts (10 tests) 46ms
+ ✓ |node| test/unit/application/use-cases/calculate-scenario.test.ts (35 tests) 97ms
+ ✓ |node| test/unit/infrastructure/enterprise/decision-e6ea-replay.test.ts (2 tests) 57ms
+ ✓ |node| test/unit/infrastructure/enterprise/observation-parser.test.ts (5 tests) 50ms
+ ✓ |node| test/unit/infrastructure/db/readonly-service-measurement-proof.test.ts (3 tests) 48ms
+ ✓ |node| test/unit/infrastructure/ingestion/inferencex-tail-adapter.test.ts (36 tests) 57ms
+ ✓ |node| test/unit/infrastructure/enterprise/aws-public-gpu-economic.test.ts (6 tests) 53ms
+ ✓ |node| test/unit/infrastructure/enterprise/economic-reader.test.ts (3 tests) 49ms
+ ✓ |node| test/unit/infrastructure/persistence/decision-fact-coverage.test.ts (3 tests) 54ms
+ ✓ |node| test/unit/presentation/view-models/format.test.ts (54 tests) 45ms
+ ✓ |node| test/unit/infrastructure/db/readonly-fact-hydration.test.ts (3 tests) 56ms
+ ✓ |node| test/integration/infrastructure/json-model-performance-repository.test.ts (7 tests) 69ms
+ ✓ |node| test/unit/domain/services/self-host-cost.test.ts (40 tests) 118ms
+ ✓ |node| test/unit/application/enterprise/presentation-cases.test.ts (11 tests) 86ms
+ ✓ |node| test/unit/presentation/view-models/catalog-view.test.ts (24 tests) 50ms
+ ✓ |node| test/unit/infrastructure/api-client/investment-command-options-api-client.test.ts (3 tests) 42ms
+ ✓ |node| test/unit/infrastructure/billing/openai-billing-connector.test.ts (4 tests) 53ms
+ ✓ |node| test/unit/presentation/view-models/hardware-curve-chart.test.ts (12 tests) 54ms
+ ✓ |node| test/unit/application/enterprise/resolve-supply-chain-analysis-job.test.ts (5 tests) 98ms
+ ✓ |node| test/integration/infrastructure/tail-latency-public-fixed.test.ts (3 tests) 29ms
+ ✓ |node| test/unit/infrastructure/decision-work-signal-v3.test.ts (3 tests) 77ms
+ ✓ |node| test/unit/infrastructure/api-client/enterprise-review-share-api-client.test.ts (5 tests) 61ms
+ ✓ |node| test/unit/infrastructure/enterprise/ecos-base-rate-reference.test.ts (1 test) 28ms
+ ✓ |node| test/unit/application/shared-resource-ledgers.test.ts (26 tests) 84ms
+ ✓ |node| test/unit/domain/enterprise/supply-chain-followup.test.ts (24 tests) 106ms
+ ✓ |node| test/unit/application/j01-public-candidate-contract.test.ts (4 tests) 80ms
+ ✓ |node| test/unit/infrastructure/enterprise/workload-mapping-schema.test.ts (3 tests) 44ms
+ ✓ |node| test/unit/presentation/view-models/crossover-chart.test.ts (19 tests) 39ms
+ ✓ |node| test/unit/infrastructure/enterprise/service-outcomes-supply-chain-schema.test.ts (4 tests) 54ms
+ ✓ |node| test/unit/application/enterprise/supply-chain-fixed-result-integrity.test.ts (5 tests) 72ms
+ ✓ |node| test/unit/application/scenario/prepare-scenario.test.ts (32 tests) 84ms
+ ✓ |node| test/unit/infrastructure/api-client/enterprise-tca-api-client.test.ts (2 tests) 45ms
+ ✓ |node| test/unit/infrastructure/enterprise/investment-schema.test.ts (3 tests) 58ms
+ ✓ |node| test/unit/application/platform/revision-input-hash.test.ts (4 tests) 27ms
+ ✓ |node| test/unit/infrastructure/enterprise/moel-published-labor-reference.test.ts (5 tests) 40ms
+ ✓ |node| test/unit/infrastructure/api-client/enterprise-derived-csv-api-client.test.ts (3 tests) 34ms
+ ✓ |node| test/unit/application/enterprise/investment-command-options.test.ts (11 tests) 81ms
+ ✓ |node| test/unit/infrastructure/ingestion/artificial-analysis-cross-check.test.ts (4 tests) 30ms
+ ✓ |node| test/unit/infrastructure/enterprise/context-schema.test.ts (17 tests) 43ms
+ ✓ |node| test/unit/application/enterprise/supply-chain-portfolio-reference.test.ts (3 tests) 67ms
+ ✓ |node| test/unit/infrastructure/persistence/decision-workflow-schema.test.ts (6 tests) 39ms
+ ✓ |node| test/unit/infrastructure/performance-query-counter.test.ts (6 tests) 23ms
+ ✓ |node| test/unit/infrastructure/db/readonly-decision-graph.test.ts (5 tests) 37ms
+ ✓ |node| test/integration/infrastructure/local-storage-scenario-repository.test.ts (17 tests) 32ms
+ ✓ |node| test/unit/application/enterprise/supply-chain-comparison.test.ts (12 tests) 74ms
+ ✓ |node| test/unit/infrastructure/reference-data/release-content-hash.test.ts (2 tests) 103ms
+ ✓ |node| test/integration/infrastructure/release-gpu-price-catalogs.test.ts (6 tests) 78ms
+ ✓ |node| test/unit/infrastructure/ingestion/epoch-versioned-snapshot.test.ts (5 tests) 80ms
+ ✓ |node| test/unit/domain/enterprise/acceptance-tail-unit-contracts.test.ts (2 tests) 94ms
+ ✓ |node| test/unit/domain/enterprise/decision-workflow-evaluation.test.ts (9 tests) 99ms
+ ✓ |node| test/unit/application/enterprise/decision-review-view.test.ts (4 tests) 93ms
+ ✓ |node| test/unit/infrastructure/auth/clerk-key-diagnostics.test.ts (5 tests) 38ms
+ ✓ |node| test/unit/domain/enterprise/portfolio-boundaries.test.ts (17 tests) 66ms
+ ✓ |node| test/unit/application/enterprise/freeze-supply-chain-evaluation.test.ts (3 tests) 62ms
+ ✓ |node| test/unit/application/enterprise/read-supply-chain-home.test.ts (2 tests) 129ms
+ ✓ |node| test/unit/application/use-cases/release-fetch.test.ts (5 tests) 96ms
+ ✓ |node| test/unit/infrastructure/db/work-item-joined-scan.test.ts (4 tests) 42ms
+ ✓ |node| test/integration/infrastructure/benchmark-snapshot.test.ts (5 tests) 66ms
+ ✓ |node| test/unit/domain/enterprise/decision-provider-unit-cost.test.ts (19 tests) 88ms
+ ✓ |node| test/unit/infrastructure/enterprise/historical-kepco-public-reference.test.ts (2 tests) 11ms
+ ✓ |node| test/unit/infrastructure/http/enterprise-supply-chain-workspace-api.test.ts (3 tests) 43ms
+ ✓ |node| test/unit/infrastructure/persistence/evidence-retention-boundaries.test.ts (7 tests) 31ms
+ ✓ |node| test/unit/infrastructure/enterprise/decision-analysis-consumer.test.ts (4 tests) 44ms
+ ✓ |node| test/unit/application/enterprise/observations-gap-demo-commands.test.ts (46 tests) 87ms
+ ✓ |node| test/integration/infrastructure/http-model-performance-repository.test.ts (5 tests) 45ms
+ ✓ |node| test/unit/domain/services/crossover.test.ts (45 tests) 75ms
+ ✓ |node| test/unit/domain/tca/recognition.test.ts (9 tests) 114ms
+ ✓ |node| test/unit/application/scenario/scenario-model.test.ts (42 tests) 139ms
+ ✓ |node| test/unit/infrastructure/api-client/enterprise-ui-baseline-mapping-create-api-client.test.ts (2 tests) 77ms
+ ✓ |node| test/unit/infrastructure/enterprise/presentation-cases-api.test.ts (3 tests) 62ms
+ ✓ |node| test/unit/infrastructure/api-client/enterprise-api-client.test.ts (2 tests) 35ms
+ ✓ |node| test/unit/domain/contract-transition-timeline.test.ts (15 tests) 147ms
+ ✓ |node| test/unit/infrastructure/api-client/decision-portfolio-api-client.test.ts (2 tests) 44ms
+ ✓ |node| test/unit/domain/tca/unit-charge-cost-line.test.ts (8 tests) 163ms
+ ✓ |node| test/unit/infrastructure/api-client/enterprise-ui-portfolio-state-api-client.test.ts (3 tests) 44ms
+ ✓ |node| test/unit/domain/enterprise/context.test.ts (33 tests) 69ms
+ ✓ |node| test/unit/domain/enterprise/supply-chain-capacity.test.ts (46 tests) 52ms
+ ✓ |node| test/unit/infrastructure/api-client/enterprise-post-file-client.test.ts (4 tests) 36ms
+ ✓ |node| test/unit/infrastructure/enterprise/decision-service-quality-binding-schema.test.ts (3 tests) 36ms
+ ✓ |node| test/unit/infrastructure/api-client/enterprise-observation-api-client.test.ts (4 tests) 31ms
+ ✓ |node| test/unit/application/enterprise/supply-chain-followup.test.ts (6 tests) 57ms
+ ✓ |node| test/unit/infrastructure/api-client/enterprise-investment-workflows-api-client.test.ts (2 tests) 33ms
+ ✓ |node| test/unit/application/enterprise/decision-fact-observation.test.ts (3 tests) 51ms
+ ✓ |node| test/integration/infrastructure/reference-selection-codecs.test.ts (10 tests) 36ms
+ ✓ |node| test/unit/presentation/enterprise/j08-commercial-materials.test.ts (2 tests) 33ms
+ ✓ |node| test/unit/presentation/enterprise/decision-review-api-client.test.ts (2 tests) 32ms
+ ✓ |node| test/unit/infrastructure/api-client/enterprise-ui-baseline-mapping-api-client.test.ts (2 tests) 29ms
+ ✓ |node| test/unit/presentation/view-models/experiment-text.test.ts (10 tests) 23ms
+ ✓ |node| test/unit/domain/tca/charge-units.test.ts (70 tests) 60ms
+ ✓ |node| test/unit/infrastructure/db/readonly-query-snapshot.test.ts (11 tests) 32ms
+ ✓ |node| test/unit/domain/enterprise/portfolio-workflow-costs.test.ts (10 tests) 48ms
+ ✓ |node| test/unit/infrastructure/api-client/enterprise-decision-api-client.test.ts (2 tests) 29ms
+ ✓ |node| test/unit/infrastructure/api-client/supply-chain-workspace-api-client.test.ts (1 test) 36ms
+ ✓ |node| test/unit/application/contract-transition-preview.test.ts (4 tests) 65ms
+ ✓ |node| test/unit/domain/enterprise/shared-resource-portfolio.test.ts (11 tests) 69ms
+ ✓ |node| test/unit/domain/enterprise/token-supply-chain-cost.test.ts (22 tests) 50ms
+ ✓ |node| test/unit/presentation/view-models/model-scatter-chart.test.ts (7 tests) 29ms
+ ✓ |node| test/unit/presentation/view-models/hardware-report.test.ts (4 tests) 28ms
+ ✓ |node| test/unit/application/platform/use-cases/projects/projects.test.ts (9 tests) 28ms
+ ✓ |node| test/unit/infrastructure/ingestion/epoch-build-snapshot.test.ts (7 tests) 24ms
+ ✓ |node| test/unit/infrastructure/parsers/scenario-input-parser.test.ts (4 tests) 24ms
+ ✓ |node| test/unit/application/enterprise/demo-portfolio.test.ts (3 tests) 40ms
+ ✓ |node| test/unit/presentation/view-models/tipping-text.test.ts (9 tests) 26ms
+ ✓ |node| test/integration/infrastructure/scenario-schema.test.ts (13 tests) 27ms
+ ✓ |node| test/unit/infrastructure/ingestion/epoch-zip-csv.test.ts (8 tests) 10ms
+ ✓ |node| test/unit/application/ports/source-connector-contract.test.ts (4 tests) 35ms
+ ✓ |node| test/unit/domain/enterprise/decision-cost-drivers.test.ts (12 tests) 52ms
+ ✓ |node| test/unit/infrastructure/enterprise/provider-commercial-input-contract.test.ts (1 test) 30ms
+ ✓ |node| test/unit/application/enterprise/read-supply-chain-evaluation.test.ts (1 test) 34ms
+ ✓ |node| test/unit/infrastructure/enterprise/kepco-public-electricity-leaf.test.ts (4 tests) 20ms
+ ✓ |node| test/unit/application/enterprise/registered-workload-result.test.ts (9 tests) 57ms
+ ✓ |node| test/unit/application/enterprise/workload-result-binding-access.test.ts (5 tests) 38ms
+ ✓ |node| test/unit/application/enterprise/decision-service-quality.test.ts (13 tests) 42ms
+ ✓ |node| test/unit/application/enterprise/customer-review-clone.test.ts (33 tests) 52ms
+ ✓ |node| test/unit/application/platform/model-source-health.test.ts (7 tests) 29ms
+ ✓ |node| test/unit/application/scenario/scenario-validation.test.ts (80 tests) 47ms
+ ✓ |node| test/unit/domain/services/api-price-revision-cost.test.ts (21 tests) 47ms
+ ✓ |node| test/unit/domain/enterprise/decision-estimation-policy.test.ts (13 tests) 36ms
+ ✓ |node| test/unit/application/enterprise/read-decision-service-inputs.test.ts (7 tests) 40ms
+ ✓ |node| test/unit/domain/services/hardware-comparison.test.ts (13 tests) 39ms
+ ✓ |node| test/unit/application/use-cases/export-result-csv.test.ts (10 tests) 42ms
+ ✓ |node| test/unit/domain/services/experiment.test.ts (50 tests) 46ms
+ ✓ |node| test/unit/application/enterprise/evaluate-decision-estimation.test.ts (6 tests) 49ms
+ ✓ |node| test/unit/application/enterprise/evidence-command-conflicts.test.ts (29 tests) 44ms
+ ✓ |node| test/unit/application/enterprise/decision-value-attribution.test.ts (5 tests) 58ms
+ ✓ |node| test/unit/infrastructure/db/readonly-evidence-source-batch.test.ts (9 tests) 26ms
+ ✓ |node| test/unit/domain/enterprise/observation-economics.test.ts (18 tests) 46ms
+ ✓ |node| test/unit/presentation/view-models/hardware-conclusion.test.ts (4 tests) 25ms
+ ✓ |node| test/unit/application/platform/evidence-gap-audit-display.test.ts (9 tests) 20ms
+ ✓ |node| test/unit/infrastructure/billing-counterfactual-schema.test.ts (3 tests) 23ms
+ ✓ |node| test/unit/application/enterprise/decision-commercial-view.test.ts (14 tests) 61ms
+ ✓ |node| test/unit/application/scenario/concrete-api-options.test.ts (11 tests) 58ms
+ ✓ |node| test/unit/domain/enterprise/acceptance-independent-oracles.test.ts (8 tests) 54ms
+ ✓ |node| test/unit/infrastructure/http/platform-composition.test.ts (1 test) 36ms
+ ✓ |node| test/unit/infrastructure/ingestion/aws-pricing-connector.test.ts (21 tests) 28ms
+ ✓ |node| test/unit/domain/services/evidence-coverage.test.ts (2 tests) 49ms
+ ✓ |node| test/unit/domain/enterprise/labor-and-fx-reference.test.ts (16 tests) 42ms
+ ✓ |node| test/unit/application/enterprise/evaluate-decision-provider-cost.test.ts (3 tests) 40ms
+ ✓ |node| test/unit/application/enterprise/demo-economics.test.ts (3 tests) 45ms
+ ✓ |node| test/unit/application/enterprise/consume-decision-monitor-samples.test.ts (12 tests) 53ms
+ ✓ |node| test/unit/application/use-cases/list-model-catalog.test.ts (30 tests) 57ms
+ ✓ |node| test/unit/infrastructure/api-client/enterprise-ui-public-price-candidates.test.ts (6 tests) 22ms
+ ✓ |node| test/unit/domain/enterprise/observation-input-coverage.test.ts (29 tests) 46ms
+ ✓ |node| test/unit/application/enterprise/demo-observations.test.ts (3 tests) 41ms
+ ✓ |node| test/unit/application/use-cases/list-model-catalog-v2.test.ts (18 tests) 58ms
+ ✓ |node| test/unit/infrastructure/db/billing-line-batch.test.ts (10 tests) 21ms
+ ✓ |node| test/unit/infrastructure/enterprise/business-service-schema.test.ts (4 tests) 39ms
+ ✓ |node| test/unit/application/enterprise/decision-view-contracts.test.ts (20 tests) 43ms
+ ✓ |node| test/unit/application/enterprise/evaluate-decision-reference-costs.test.ts (4 tests) 44ms
+ ✓ |node| test/unit/application/platform/use-cases/organizations/membership-actions.test.ts (12 tests) 22ms
+ ✓ |node| test/unit/domain/enterprise/measurement.test.ts (10 tests) 32ms
+ ✓ |node| test/unit/domain/enterprise/commercial-contract.test.ts (3 tests) 30ms
+ ✓ |node| test/unit/domain/services/mix.test.ts (36 tests) 35ms
+ ✓ |node| test/unit/application/enterprise/registered-supply-chain-money-access.test.ts (7 tests) 33ms
+ ✓ |node| test/unit/application/tca/fixed-economic-events.test.ts (7 tests) 41ms
+ ✓ |node| test/unit/domain/enterprise/decision-fact-observation.test.ts (14 tests) 36ms
+ ✓ |node| test/unit/application/enterprise/evidence-rights-guards.test.ts (39 tests) 41ms
+ ✓ |node| test/integration/infrastructure/billing-csv-parser.test.ts (5 tests) 53ms
+ ✓ |node| test/unit/application/platform/use-cases/identity/ensure-current-user.test.ts (9 tests) 22ms
+ ✓ |node| test/unit/presentation/enterprise/decision-period-label.test.ts (2 tests) 24ms
+ ✓ |node| test/unit/application/enterprise/portfolio-workflow-source.test.ts (1 test) 44ms
+ ✓ |node| test/unit/domain/enterprise/decision-evaluation.test.ts (11 tests) 43ms
+ ✓ |node| test/unit/domain/enterprise/acceptance-variable-cost.test.ts (1 test) 39ms
+ ✓ |node| test/unit/application/enterprise/demo-planning.test.ts (5 tests) 37ms
+ ✓ |node| test/unit/domain/enterprise/decision-feed-allocation.test.ts (10 tests) 40ms
+ ✓ |node| test/unit/application/enterprise/decision-comparison-qualities.test.ts (2 tests) 43ms
+ ✓ |node| test/unit/domain/enterprise/public-economic-reference.test.ts (11 tests) 35ms
+ ✓ |node| test/unit/domain/enterprise/billing-scope-contract.test.ts (24 tests) 38ms
+ ✓ |node| test/unit/infrastructure/reference-data/manifest-reader.test.ts (4 tests) 24ms
+ ✓ |node| test/unit/infrastructure/enterprise/decision-model-cost-access.test.ts (6 tests) 28ms
+ ✓ |node| test/unit/infrastructure/persistence/support-consumer-archive-integrity.test.ts (8 tests) 27ms
+ ✓ |node| test/unit/application/enterprise/registered-supply-chain-scenario-read.test.ts (6 tests) 54ms
+ ✓ |node| test/unit/application/tca/decision-fact-access.test.ts (19 tests) 54ms
+ ✓ |node| test/unit/infrastructure/db/readonly-query-priming.test.ts (9 tests) 23ms
+ ✓ |node| test/unit/presentation/view-models/model-performance-table.test.ts (2 tests) 27ms
+ ✓ |node| test/unit/application/platform/audit-recorder.test.ts (15 tests) 19ms
+ ✓ |node| test/unit/presentation/copy-rules.test.ts (2 tests) 45ms
+ ✓ |node| test/unit/domain/enterprise/decision-cost-reconciliation.test.ts (10 tests) 45ms
+ ✓ |node| test/unit/presentation/components/hardware-curve-chart-option.test.ts (7 tests) 37ms
+ ✓ |node| test/unit/domain/shared-resource-allocation.test.ts (16 tests) 35ms
+ ✓ |node| test/unit/application/platform/ingestion/run-daily-collection.test.ts (8 tests) 32ms
+ ✓ |node| test/unit/domain/enterprise/provider-support-scope.test.ts (9 tests) 45ms
+ ✓ |node| test/unit/application/enterprise/decision-cost-graphs.test.ts (4 tests) 33ms
+ ✓ |node| test/unit/domain/enterprise/decision-readiness-fixed-contract.test.ts (4 tests) 33ms
+ ✓ |node| test/unit/application/scenario/vendor-price-selection.test.ts (4 tests) 24ms
+ ✓ |node| test/unit/application/enterprise/decision-origin-provenance.test.ts (3 tests) 40ms
+ ✓ |node| test/unit/domain/enterprise/decision-followup-cohort.test.ts (5 tests) 38ms
+ ✓ |node| test/unit/domain/enterprise/payment-classification.test.ts (5 tests) 32ms
+ ✓ |node| test/unit/infrastructure/enterprise-ui-runtime-paths.test.ts (8 tests) 17ms
+ ✓ |node| test/unit/domain/enterprise/contract-consumption.test.ts (5 tests) 29ms
+ ✓ |node| test/unit/application/enterprise/supply-chain-domestic-costs.test.ts (11 tests) 33ms
+ ✓ |node| test/unit/domain/enterprise/operating-revisions.test.ts (5 tests) 31ms
+ ✓ |node| test/unit/application/tca/public-price-source.test.ts (6 tests) 41ms
+ ✓ |node| test/unit/domain/enterprise/decision-role-labor.test.ts (3 tests) 28ms
+ ✓ |node| test/unit/application/platform/publication/validation.test.ts (11 tests) 17ms
+ ✓ |node| test/unit/domain/services/gpu-sizing.test.ts (53 tests) 37ms
+ ✓ |node| test/unit/application/enterprise/evaluate-decision.test.ts (3 tests) 32ms
+ ✓ |node| test/unit/infrastructure/enterprise/presentation-catalog.test.ts (12 tests) 28ms
+ ✓ |node| test/unit/domain/enterprise/operating-model.test.ts (5 tests) 26ms
+ ✓ |node| test/unit/infrastructure/enterprise/published-public-economic.test.ts (5 tests) 17ms
+ ✓ |node| test/unit/infrastructure/db/decision-work-item-batch.test.ts (3 tests) 18ms
+ ✓ |node| test/unit/infrastructure/persistence/tca-979-engine-integrity.test.ts (4 tests) 10ms
+ ✓ |node| test/unit/domain/enterprise/capital-plan.test.ts (4 tests) 30ms
+ ✓ |node| test/unit/domain/value-objects/decimal.test.ts (69 tests) 35ms
+ ✓ |node| test/unit/infrastructure/enterprise/presentation-operating-inputs.test.ts (10 tests) 36ms
+ ✓ |node| test/unit/domain/enterprise/decision-followup-redeployment.test.ts (2 tests) 28ms
+ ✓ |node| test/unit/application/platform/ingestion/ingestion-runs.test.ts (15 tests) 22ms
+ ✓ |node| test/unit/application/platform/idempotency.test.ts (8 tests) 14ms
+ ✓ |node| test/unit/presentation/enterprise/billing-native-ledger.test.ts (4 tests) 17ms
+ ✓ |node| test/unit/domain/enterprise/workload-supply-chain-requirement.test.ts (4 tests) 28ms
+ ✓ |node| test/unit/application/use-cases/save-scenario.test.ts (10 tests) 30ms
+ ✓ |node| test/unit/domain/goodput/training-progress.test.ts (4 tests) 25ms
+ ✓ |node| test/unit/application/enterprise/supply-chain-selection.test.ts (1 test) 28ms
+ ✓ |node| test/unit/support/enterprise-test-storage-byte-count.test.ts (7 tests) 43ms
+ ✓ |node| test/unit/application/enterprise/evidence-gap-manifest.test.ts (11 tests) 25ms
+ ✓ |node| test/unit/domain/enterprise/decision-work-signal.test.ts (7 tests) 32ms
+ ✓ |node| test/unit/domain/platform/access/authorize.property.test.ts (3 tests) 29ms
+ ✓ |node| test/unit/domain/platform/budgets/forecast-comparison.test.ts (13 tests) 29ms
+ ✓ |node| test/unit/infrastructure/persistence/support-charge-policy-schema.test.ts (13 tests) 20ms
+ ✓ |node| test/unit/infrastructure/config/platform-config.test.ts (35 tests) 15ms
+ ✓ |node| test/unit/domain/enterprise/decision-macro-reference.test.ts (5 tests) 32ms
+ ✓ |node| test/unit/domain/enterprise/business-service.test.ts (3 tests) 29ms
+ ✓ |node| test/unit/domain/platform/access/authorize.test.ts (269 tests) 27ms
+ ✓ |node| test/unit/domain/enterprise/contract-cash-schedule.test.ts (5 tests) 29ms
+ ✓ |node| test/unit/infrastructure/enterprise/aws-price-list-gpu.test.ts (2 tests) 17ms
+ ✓ |node| test/unit/application/platform/ingestion/fx-ingestion.test.ts (4 tests) 14ms
+ ✓ |node| test/unit/domain/enterprise/service-workload-binding.test.ts (3 tests) 26ms
+ ✓ |node| test/unit/application/enterprise/project-fixed-macro-investment.test.ts (2 tests) 25ms
+ ✓ |node| test/unit/application/scenario/experiment-settings.test.ts (32 tests) 29ms
+ ✓ |node| test/unit/application/platform/operating-audit-contract.test.ts (5 tests) 14ms
+ ✓ |node| test/unit/application/platform/catalog/normalize-price-record.test.ts (20 tests) 16ms
+ ✓ |node| test/unit/application/use-cases/set-decision-baseline.test.ts (2 tests) 30ms
+ ✓ |node| test/unit/application/platform/workload-mapping-audit-contract.test.ts (4 tests) 15ms
+ ✓ |node| test/unit/domain/enterprise/observation-commercial-tiers.test.ts (4 tests) 25ms
+ ✓ |node| test/unit/domain/enterprise/billing-scope-counterfactual.test.ts (4 tests) 32ms
+ ✓ |node| test/unit/domain/entities/deployment-option.test.ts (67 tests) 31ms
+ ✓ |node| test/unit/application/enterprise/registered-supply-chain-scenarios.test.ts (13 tests) 27ms
+ ✓ |node| test/unit/domain/enterprise/workload-mapping.test.ts (4 tests) 30ms
+ ✓ |node| test/unit/domain/enterprise/alternative.test.ts (3 tests) 29ms
+ ✓ |node| test/integration/infrastructure/throughput-csv-parser.test.ts (12 tests) 32ms
+ ✓ |node| test/unit/infrastructure/api-client/enterprise-tca-lineage-api-client.test.ts (8 tests) 20ms
+ ✓ |node| test/unit/domain/enterprise/sensitivity.test.ts (3 tests) 28ms
+ ✓ |node| test/unit/domain/services/gpu-price-revision-cost.test.ts (16 tests) 33ms
+ ✓ |node| test/unit/domain/enterprise/demand-policy.test.ts (5 tests) 32ms
+ ✓ |node| test/unit/domain/tca/legacy-plan-source-rows.test.ts (9 tests) 35ms
+ ✓ |node| test/unit/domain/enterprise/decision-value-followup.test.ts (3 tests) 40ms
+ ✓ |node| test/unit/domain/goodput/joint-rate.test.ts (5 tests) 31ms
+ ✓ |node| test/unit/application/platform/ingestion/throughput-ingestion.test.ts (4 tests) 24ms
+ ✓ |node| test/unit/domain/enterprise/operating-time.test.ts (13 tests) 34ms
+ ✓ |node| test/unit/application/enterprise/demo-investment-panels.test.ts (1 test) 36ms
+ ✓ |node| test/unit/domain/enterprise/registered-supply-chain-observation.test.ts (4 tests) 24ms
+ ✓ |node| test/unit/application/platform/use-cases/platform-roles/roles.test.ts (7 tests) 18ms
+ ✓ |node| test/unit/infrastructure/api-client/enterprise-tca-lineage-export.test.ts (5 tests) 19ms
+ ✓ |node| test/unit/domain/platform/organizations/last-admin.test.ts (5 tests) 43ms
+ ✓ |node| test/unit/application/reference-data/release-gpu-prices.test.ts (12 tests) 28ms
+ ✓ |node| test/integration/infrastructure/json-candidate-model-repository.test.ts (4 tests) 19ms
+ ✓ |node| test/unit/application/enterprise/manage-decision-sensitivity-axes.test.ts (4 tests) 40ms
+ ✓ |node| test/unit/domain/enterprise/decision-case.test.ts (2 tests) 29ms
+ ✓ |node| test/unit/application/enterprise/evaluate-decision-electricity-cost.test.ts (3 tests) 31ms
+ ✓ |node| test/unit/application/use-cases/list-model-catalog-vendor-prices.test.ts (5 tests) 33ms
+ ✓ |node| test/unit/infrastructure/persistence/customer-review-schema.test.ts (4 tests) 18ms
+ ✓ |node| test/unit/application/enterprise/decision-target-reference-guards.test.ts (25 tests) 40ms
+ ✓ |node| test/unit/infrastructure/api-client/enterprise-shared-resource-api-client.test.ts (2 tests) 13ms
+ ✓ |node| test/unit/domain/enterprise/redeployment-plan.test.ts (6 tests) 28ms
+ ✓ |node| test/unit/application/platform/catalog/normalize-model-rows.test.ts (5 tests) 12ms
+ ✓ |node| test/unit/application/enterprise/prepare-synthetic-cloud-gpu-alternative.test.ts (2 tests) 27ms
+ ✓ |node| test/unit/application/platform/catalog/read-evidence.test.ts (6 tests) 13ms
+ ✓ |node| test/unit/application/platform/observation-audit-contract.test.ts (8 tests) 12ms
+ ✓ |node| test/unit/application/platform/ingestion/scheduled-checks.test.ts (7 tests) 17ms
+ ✓ |node| test/unit/infrastructure/db/errors.test.ts (30 tests) 11ms
+ ✓ |node| test/unit/infrastructure/persistence/legacy-projection-archive-integrity.test.ts (4 tests) 12ms
+ ✓ |node| test/unit/infrastructure/api-client/decision-review-view-api-client.test.ts (9 tests) 8ms
+ ✓ |node| test/unit/infrastructure/db/client.test.ts (5 tests) 10ms
+ ✓ |node| test/unit/application/enterprise/evidence-transfers.test.ts (8 tests) 24ms
+ ✓ |node| test/unit/application/enterprise/read-decision-home.test.ts (7 tests) 12ms
+ ✓ |node| test/unit/infrastructure/db/readonly-fixed-proof-snapshot.test.ts (4 tests) 12ms
+ ✓ |node| test/unit/infrastructure/db/deploy.test.ts (13 tests) 12ms
+ ✓ |node| test/unit/application/scenario/prepare-scenario-golden.test.ts (2 tests) 19ms
+ ✓ |node| test/unit/infrastructure/persistence/enterprise-evidence-schema.test.ts (3 tests) 17ms
+ ✓ |node| test/unit/presentation/view-models/percent.test.ts (23 tests) 9ms
+ ✓ |node| test/unit/infrastructure/fixed-public-ecb-connector.test.ts (3 tests) 10ms
+ ✓ |node| test/unit/infrastructure/persistence/enterprise-ui-customer-preparation.test.ts (3 tests) 11ms
+ ✓ |node| test/unit/infrastructure/billing/connection-registry.test.ts (5 tests) 10ms
+ ✓ |node| test/unit/application/platform/catalog/normalize-benchmark-rows.test.ts (6 tests) 13ms
+ ✓ |node| test/unit/domain/platform/catalog/price-revision.test.ts (56 tests) 21ms
+ ✓ |node| test/unit/domain/services/shared-infrastructure.test.ts (23 tests) 18ms
+ ✓ |node| test/unit/application/platform/comparisons/comparison-mappers.test.ts (11 tests) 10ms
+ ✓ |node| test/unit/domain/services/api-cost.test.ts (32 tests) 22ms
+ ✓ |node| test/unit/application/platform/use-cases/projects/activity.test.ts (3 tests) 11ms
+ ✓ |node| test/unit/infrastructure/api-client/decision-evaluation-options-api-client.test.ts (7 tests) 9ms
+ ✓ |node| test/unit/domain/enterprise/decision-fact-lineage.test.ts (9 tests) 23ms
+ ✓ |node| test/unit/application/enterprise/decision-view-access.test.ts (21 tests) 23ms
+ ✓ |node| test/unit/application/platform/catalog/normalize-price-record-extras.test.ts (10 tests) 10ms
+ ✓ |node| test/unit/application/enterprise/evidence-gap-current-access.test.ts (16 tests) 18ms
+ ✓ |node| test/integration/infrastructure/system-services.test.ts (5 tests) 11ms
+ ✓ |node| test/unit/application/use-cases/reference-versions.test.ts (6 tests) 20ms
+ ✓ |node| test/unit/application/use-cases/import-throughput-measurements.test.ts (12 tests) 30ms
+ ✓ |node| test/unit/domain/enterprise/evidence-rights-boundaries.test.ts (22 tests) 22ms
+ ✓ |node| test/unit/application/platform/enterprise-audit-extensions.test.ts (35 tests) 17ms
+ ✓ |node| test/unit/application/enterprise/review-work-items.test.ts (6 tests) 21ms
+ ✓ |node| test/unit/application/use-cases/load-scenario.test.ts (4 tests) 33ms
+ ✓ |node| test/unit/domain/goodput/tail-latency.test.ts (57 tests) 24ms
+ ✓ |node| test/unit/application/enterprise/evidence-manifest.test.ts (6 tests) 22ms
+ ✓ |node| test/unit/application/enterprise/decision-feed-profile.test.ts (12 tests) 16ms
+ ✓ |node| test/unit/presentation/view-models/experiment-edits.test.ts (12 tests) 10ms
+ ✓ |node| test/unit/infrastructure/api-client/enterprise-ui-customer-review-api-client.test.ts (2 tests) 8ms
+ ✓ |node| test/unit/infrastructure/system/crypto-token-generator.test.ts (1 test) 10ms
+ ✓ |node| test/unit/presentation/enterprise/billing-counterfactual-draft.test.ts (4 tests) 7ms
+ ✓ |node| test/unit/app/fx-options.test.ts (4 tests) 18ms
+ ✓ |node| test/unit/application/platform/billing/normalize-billing-rows.test.ts (5 tests) 15ms
+ ✓ |node| test/unit/infrastructure/enterprise/document-extraction.test.ts (4 tests) 18ms
+ ✓ |node| test/unit/domain/platform/catalog/resolve-price.test.ts (32 tests) 21ms
+ ✓ |node| test/unit/application/use-cases/read-decision-workloads.test.ts (3 tests) 25ms
+ ✓ |node| test/unit/application/platform/catalog/load-reference-release.test.ts (7 tests) 9ms
+ ✓ |node| test/unit/application/enterprise/evidence-fixed-view.test.ts (7 tests) 25ms
+ ✓ |node| test/unit/domain/value-objects/cost-value.test.ts (22 tests) 15ms
+ ✓ |node| test/unit/application/platform/publication/classify-candidates.test.ts (10 tests) 27ms
+ ✓ |node| test/unit/domain/platform/audit/audit-action.test.ts (2 tests) 20ms
+ ✓ |node| test/unit/application/enterprise/registered-supply-chain-scenario-money.test.ts (5 tests) 23ms
+ ✓ |node| test/unit/application/platform/benchmarks/benchmark-queries.test.ts (4 tests) 11ms
+ ✓ |node| test/unit/application/platform/access-guard.test.ts (8 tests) 13ms
+ ✓ |node| test/unit/presentation/enterprise/server-review-output-navigation.test.ts (4 tests) 14ms
+ ✓ |node| test/unit/application/platform/user-lock-order.test.ts (1 test) 13ms
+ ✓ |node| test/unit/application/enterprise/decision-model-api-drivers.test.ts (3 tests) 21ms
+ ✓ |node| test/unit/application/use-cases/list-model-price-observations.test.ts (3 tests) 23ms
+ ✓ |node| test/unit/infrastructure/persistence/tca-95fe-archive-integrity.test.ts (4 tests) 14ms
+ ✓ |node| test/unit/presentation/enterprise/portfolio-choice-draft.test.ts (8 tests) 12ms
+ ✓ |node| test/unit/domain/enterprise/lineage.test.ts (16 tests) 15ms
+ ✓ |node| test/unit/infrastructure/persistence/tca-archive-integrity.test.ts (4 tests) 13ms
+ ✓ |node| test/unit/application/enterprise/evidence-reference-access.test.ts (8 tests) 26ms
+ ✓ |node| test/unit/application/platform/user-ref.test.ts (1 test) 10ms
+ ✓ |node| test/unit/domain/platform/billing/budget-actuals.test.ts (6 tests) 23ms
+ ✓ |node| test/unit/presentation/state/initial-review.test.ts (2 tests) 27ms
+ ✓ |node| test/unit/presentation/enterprise/billing-counterfactual-selection.test.ts (3 tests) 14ms
+ ✓ |node| test/unit/application/scenario/decision-draft.test.ts (6 tests) 19ms
+ ✓ |node| test/unit/domain/services/demand.test.ts (22 tests) 18ms
+ ✓ |node| test/unit/domain/enterprise/historical-electricity-reference.test.ts (3 tests) 16ms
+ ✓ |node| test/unit/application/enterprise/enterprise-reviews.test.ts (10 tests) 15ms
+ ✓ |node| test/unit/presentation/view-models/scenario-edits.test.ts (7 tests) 9ms
+ ✓ |node| test/unit/infrastructure/ingestion/scheduled-groups.test.ts (3 tests) 7ms
+ ✓ |node| test/unit/domain/enterprise/customer-review.test.ts (28 tests) 17ms
+ ✓ |node| test/unit/presentation/enterprise/decision-home-date-time.test.ts (3 tests) 7ms
+ ✓ |node| test/unit/infrastructure/enterprise/decision-feed-sync-run-repository.test.ts (2 tests) 8ms
+ ✓ |node| test/unit/application/platform/platform-errors.test.ts (3 tests) 9ms
+ ✓ |node| test/unit/application/platform/use-cases/health/get-platform-health.test.ts (6 tests) 9ms
+ ✓ |node| test/unit/application/enterprise/evidence-lifecycle.test.ts (4 tests) 13ms
+ ✓ |node| test/unit/domain/platform/comparisons/comparison.test.ts (22 tests) 19ms
+ ✓ |node| test/unit/application/enterprise/observations-gap-throughput-dates.test.ts (7 tests) 12ms
+ ✓ |node| test/unit/domain/enterprise/supply-chain-decision-record.test.ts (3 tests) 14ms
+ ✓ |node| test/unit/domain/enterprise/decision-readiness.test.ts (27 tests) 12ms
+ ✓ |node| test/unit/presentation/view-models/models-screen-state.test.ts (5 tests) 9ms
+ ✓ |node| test/unit/infrastructure/api-client/decision-commercial-api-client.test.ts (2 tests) 9ms
+ ✓ |node| test/unit/domain/policies/eligibility.test.ts (19 tests) 16ms
+ ✓ |node| test/unit/infrastructure/db/migration-order.test.ts (2 tests) 8ms
+ ✓ |node| test/unit/infrastructure/api-client/enterprise-ui-billing-scope-api-client.test.ts (2 tests) 8ms
+ ✓ |node| test/unit/infrastructure/ingestion/registered-source-connectors.test.ts (2 tests) 7ms
+ ✓ |node| test/unit/application/platform/publication/publish-and-withdraw.test.ts (6 tests) 8ms
+ ✓ |node| test/unit/application/use-cases/switch-workload-set.test.ts (7 tests) 17ms
+ ✓ |node| test/unit/application/enterprise/decision-evaluation-options.test.ts (10 tests) 15ms
+ ✓ |node| test/unit/domain/services/seat-price-selection.test.ts (7 tests) 15ms
+ ✓ |node| test/unit/domain/services/seat-cost.test.ts (16 tests) 14ms
+ ✓ |node| test/unit/application/enterprise/registered-supply-chain-hydrator.test.ts (3 tests) 18ms
+ ✓ |node| test/integration/infrastructure/csv-result-exporter.test.ts (9 tests) 8ms
+ ✓ |node| test/unit/application/enterprise/decision-application-coverage.test.ts (2 tests) 15ms
+ ✓ |node| test/unit/infrastructure/enterprise/synthetic-company-macro-policy.test.ts (2 tests) 6ms
+ ✓ |node| test/unit/domain/reference-data/pipeline-policy.test.ts (5 tests) 10ms
+ ✓ |node| test/unit/infrastructure/api-client/decision-macro-api-client.test.ts (2 tests) 8ms
+ ✓ |node| test/unit/domain/enterprise/source-rights.test.ts (15 tests) 15ms
+ ✓ |node| test/unit/presentation/view-models/summary-basis.test.ts (6 tests) 8ms
+ ✓ |node| test/unit/domain/policies/change-classification.test.ts (17 tests) 13ms
+ ✓ |node| test/unit/application/use-cases/compare-vendor-prices.test.ts (11 tests) 15ms
+ ✓ |node| test/unit/infrastructure/api-client/enterprise-ui-customer-material-api-client.test.ts (2 tests) 8ms
+ ✓ |node| test/unit/presentation/view-models/hardware-screen-state.test.ts (6 tests) 9ms
+ ✓ |node| test/unit/application/enterprise/consume-decision-analysis-jobs.test.ts (4 tests) 14ms
+ ✓ |node| test/unit/domain/entities/workload.test.ts (15 tests) 9ms
+ ✓ |node| test/unit/application/enterprise/read-decision-macro-investment-history.test.ts (3 tests) 21ms
+ ✓ |node| test/unit/application/enterprise/evidence-review.test.ts (3 tests) 15ms
+ ✓ |node| test/unit/domain/platform/publication/catalog-model-changes.test.ts (23 tests) 13ms
+ ✓ |node| test/unit/presentation/view-models/vendor-price-selection.test.ts (3 tests) 13ms
+ ✓ |node| test/unit/infrastructure/ingestion/source-units.test.ts (6 tests) 9ms
+ ✓ |node| test/unit/presentation/enterprise/customer-review-public-reference-draft.test.ts (2 tests) 10ms
+ ✓ |node| test/unit/application/enterprise/decision-monitor-source-continuity.test.ts (4 tests) 15ms
+ ✓ |node| test/unit/application/platform/publication/approvals.test.ts (7 tests) 9ms
+ ✓ |node| test/unit/infrastructure/db/page-cursor.test.ts (3 tests) 11ms
+ ✓ |node| test/unit/application/platform/ingestion/ingestion-queries.test.ts (3 tests) 13ms
+ ✓ |node| test/unit/application/use-cases/create-default-scenario.test.ts (6 tests) 17ms
+ ✓ |node| test/unit/infrastructure/api-client/enterprise-ui-counterfactual-mapping.test.ts (1 test) 7ms
+ ✓ |node| test/unit/presentation/view-models/screen-result.test.ts (4 tests) 8ms
+ ✓ |node| test/unit/application/use-cases/cross-check-aggregators.test.ts (10 tests) 11ms
+ ✓ |node| test/unit/presentation/enterprise/supply-chain-decision-summary.test.ts (5 tests) 8ms
+ ✓ |node| test/unit/application/enterprise/decision-derived-clock.test.ts (1 test) 15ms
+ ✓ |node| test/unit/domain/services/gpu-price-selection.test.ts (23 tests) 17ms
+ ✓ |node| test/unit/application/tca/ledger-report-access.test.ts (1 test) 16ms
+ ✓ |node| test/unit/infrastructure/api-client/decision-sensitivity-axes-api-client.test.ts (1 test) 8ms
+ ✓ |node| test/unit/domain/enterprise/decision-review-request.test.ts (3 tests) 12ms
+ ✓ |node| test/unit/presentation/enterprise/decision-notifications.test.ts (3 tests) 11ms
+ ✓ |node| test/unit/application/reference-data/scope-release.test.ts (5 tests) 11ms
+ ✓ |node| test/unit/domain/goodput/throughput.test.ts (9 tests) 12ms
+ ✓ |node| test/unit/infrastructure/api-client/public-gpu-api-client.test.ts (1 test) 10ms
+ ✓ |node| test/unit/application/enterprise/decision-service-quality-binding-replay.test.ts (3 tests) 15ms
+ ✓ |node| test/unit/application/enterprise/access.test.ts (17 tests) 14ms
+ ✓ |node| test/unit/application/enterprise/decision-monitor-current-access.test.ts (1 test) 16ms
+ ✓ |node| test/unit/application/enterprise/read-followup-csv.test.ts (4 tests) 18ms
+ ✓ |node| test/unit/presentation/view-models/token-units.test.ts (8 tests) 8ms
+ ✓ |node| test/unit/domain/services/unit-cost.test.ts (18 tests) 16ms
+ ✓ |node| test/unit/presentation/enterprise/shared-resource-native-selection.test.ts (3 tests) 9ms
+ ✓ |node| test/unit/application/enterprise/synthetic-company-settings-compatibility.test.ts (3 tests) 14ms
+ ✓ |node| test/unit/application/enterprise/read-decision-analysis-status.test.ts (5 tests) 13ms
+ ✓ |node| test/unit/application/enterprise/require-fixed-alternative-lineage.test.ts (3 tests) 15ms
+ ✓ |node| test/unit/domain/policies/decision-gate.test.ts (17 tests) 14ms
+ ✓ |node| test/unit/presentation/enterprise/billing-observation-links.test.ts (3 tests) 11ms
+ ✓ |node| test/unit/application/enterprise/evidence-fixtures.test.ts (3 tests) 18ms
+ ✓ |node| test/unit/domain/services/model-performance.test.ts (11 tests) 9ms
+ ✓ |node| test/unit/application/enterprise/register-synthetic-decision-monitors.test.ts (3 tests) 11ms
+ ✓ |node| test/unit/application/enterprise/resolve-decision-cost-model-access.test.ts (3 tests) 16ms
+ ✓ |node| test/unit/application/reference-data/throughput-auto-classification.test.ts (2 tests) 5ms
+ ✓ |node| test/unit/application/tca/decision-cost-scope-access.test.ts (4 tests) 9ms
+ ✓ |node| test/unit/domain/value-objects/throughput-curve.test.ts (19 tests) 14ms
+ ✓ |node| test/unit/domain/platform/catalog/model-mapping.test.ts (12 tests) 6ms
+ ✓ |node| test/unit/infrastructure/config/server-container-auth.test.ts (2 tests) 5ms
+ ✓ |node| test/unit/domain/platform/benchmarks/throughput-selection.test.ts (3 tests) 9ms
+ ✓ |node| test/unit/infrastructure/db/readonly-fixed-proof-clone.test.ts (1 test) 7ms
+ ✓ |node| test/unit/domain/platform/organizations/invitation.test.ts (5 tests) 7ms
+ ✓ |node| test/unit/domain/value-objects/evidence.test.ts (11 tests) 8ms
+ ✓ |node| test/unit/domain/services/recurring-cost.test.ts (8 tests) 9ms
+ ✓ |node| test/unit/presentation/view-models/assumption-range.test.ts (4 tests) 5ms
+ ✓ |node| test/unit/application/use-cases/resolve-current-data-bundle.test.ts (4 tests) 9ms
+ ✓ |node| test/unit/domain/services/dominance.test.ts (11 tests) 9ms
+ ✓ |node| test/unit/application/enterprise/read-decision-fact-impacts.test.ts (1 test) 9ms
+ ✓ |node| test/unit/domain/value-objects/money.test.ts (18 tests) 8ms
+ ✓ |node| test/unit/domain/value-objects/token-volume.test.ts (11 tests) 8ms
+ ✓ |node| test/unit/domain/platform/budgets/budget-baseline.test.ts (10 tests) 8ms
+ ✓ |node| test/unit/domain/enterprise/observation-billing.test.ts (2 tests) 10ms
+ ✓ |node| test/unit/domain/enterprise/revision.test.ts (21 tests) 8ms
+ ✓ |node| test/unit/domain/value-objects/vendor-price-key.test.ts (10 tests) 7ms
+ ✓ |node| test/unit/infrastructure/synthetic-company-role-policy.test.ts (2 tests) 5ms
+ ✓ |node| test/unit/domain/platform/billing/actual-record.test.ts (6 tests) 9ms
+ ✓ |node| test/unit/infrastructure/billing/billing-api-support.test.ts (1 test) 5ms
+ ✓ |node| test/unit/infrastructure/auth/authorized-parties.test.ts (3 tests) 5ms
+ ✓ |node| test/unit/presentation/view-models/decimal-text.test.ts (4 tests) 4ms
+ ✓ |node| test/unit/domain/services/budget-comparison.test.ts (7 tests) 7ms
+ ✓ |node| test/unit/presentation/components/model-scatter-chart-option.test.ts (3 tests) 8ms
+ ✓ |node| test/unit/application/enterprise/prepare-public-economic-sources.test.ts (2 tests) 9ms
+ ✓ |node| test/unit/domain/services/decision-statement.test.ts (10 tests) 9ms
+ ✓ |node| test/unit/domain/goodput/energy-boundary.test.ts (5 tests) 11ms
+ ✓ |node| test/unit/domain/enterprise/decision-axis-estimation-policy.test.ts (2 tests) 10ms
+ ✓ |node| test/unit/application/enterprise/prepared-commercial-feed.test.ts (1 test) 7ms
+ ✓ |node| test/unit/domain/value-objects/gpu-hardware.test.ts (9 tests) 10ms
+ ✓ |node| test/unit/domain/policies/auto-publish-policy.test.ts (12 tests) 6ms
+ ✓ |node| test/unit/domain/platform/benchmarks/throughput-revision.test.ts (4 tests) 10ms
+ ✓ |node| test/unit/domain/policies/comparability.test.ts (9 tests) 13ms
+ ✓ |node| test/unit/domain/services/baseline-comparison.test.ts (8 tests) 10ms
+ ✓ |node| test/unit/domain/reference-data/fx-observations.test.ts (2 tests) 6ms
+ ✓ |node| test/unit/domain/services/sensitivity.test.ts (5 tests) 7ms
+ ✓ |node| test/unit/application/enterprise/decision-value-effect-origin.test.ts (2 tests) 7ms
+ ✓ |node| test/unit/domain/platform/access/required-permission.test.ts (2 tests) 8ms
+ ✓ |node| test/unit/domain/providers/provider-offering.test.ts (5 tests) 10ms
+ ✓ |node| test/unit/domain/platform/organizations/organization.test.ts (3 tests) 10ms
+ ✓ |node| test/unit/domain/value-objects/exchange-rate.test.ts (9 tests) 11ms
+ ✓ |node| test/unit/domain/services/tco.test.ts (5 tests) 9ms
+ ✓ |node| test/unit/domain/platform/projects/scenario.test.ts (3 tests) 8ms
+ ✓ |node| test/unit/domain/platform/benchmarks/length-match.test.ts (8 tests) 8ms
+ ✓ |node| test/unit/domain/enterprise/decision-monitor-continuity.test.ts (4 tests) 11ms
+ ✓ |node| test/unit/application/enterprise/decision-rich-fixed-core.test.ts (3 tests) 9ms
+ ✓ |node| test/unit/domain/platform/budgets/baseline-snapshot.test.ts (4 tests) 9ms
+ ✓ |node| test/unit/domain/platform/quotas.test.ts (9 tests) 8ms
+ ✓ |node| test/unit/domain/platform/benchmarks/benchmark-group.test.ts (4 tests) 11ms
+ ✓ |node| test/unit/domain/services/throughput.test.ts (7 tests) 12ms
+ ✓ |node| test/unit/domain/platform/billing/project-mapping.test.ts (3 tests) 13ms
+ ✓ |node| test/unit/application/enterprise/registered-supply-chain-endpoint-policy.test.ts (9 tests) 12ms
+ ✓ |node| test/unit/domain/enterprise/decision-application-coverage.test.ts (3 tests) 10ms
+ ✓ |node| test/unit/application/use-cases/list-scenarios.test.ts (2 tests) 13ms
+ ✓ |node| test/unit/application/mappers/money-display.test.ts (6 tests) 12ms
+ ✓ |node| test/unit/domain/services/model-catalog.test.ts (14 tests) 12ms
+ ✓ |node| test/unit/application/enterprise/project-public-gpu-profile.test.ts (2 tests) 9ms
+ ✓ |node| test/unit/domain/platform/catalog/model-data-health.test.ts (6 tests) 11ms
+ ✓ |node| test/unit/domain/platform/benchmarks/curve-choice.test.ts (9 tests) 10ms
+ ✓ |node| test/unit/domain/enterprise/investment-allocation-oracles.test.ts (1 test) 11ms
+ ✓ |node| test/unit/domain/platform/billing/dataset-replacement.test.ts (3 tests) 6ms
+ ✓ |node| test/unit/presentation/platform/platform-error.test.ts (3 tests) 12ms
+ ✓ |node| test/unit/domain/platform/projects/project.test.ts (2 tests) 10ms
+ ✓ |node| test/unit/domain/services/price-freshness.test.ts (11 tests) 8ms
+ ✓ |node| test/unit/domain/enterprise/decision-execution-plan.test.ts (2 tests) 6ms
+ ✓ |node| test/unit/domain/billing-counterfactual.test.ts (8 tests) 6ms
+ ✓ |node| test/unit/presentation/view-models/gpu-price-source.test.ts (4 tests) 10ms
+ ✓ |node| test/unit/application/scenario/crossover-basis.test.ts (3 tests) 6ms
+ ✓ |node| test/unit/application/enterprise/decision-audit-contract.test.ts (3 tests) 5ms
+ ✓ |node| test/unit/domain/platform/catalog/catalog-permissions.test.ts (9 tests) 6ms
+ ✓ |node| test/unit/app/proxy-matcher.test.ts (3 tests) 7ms
+ ✓ |node| test/unit/application/mappers/actuals-export.test.ts (1 test) 8ms
+ ✓ |node| test/unit/domain/value-objects/response-target.test.ts (9 tests) 6ms
+ ✓ |node| test/unit/application/reference-data/benchmark-snapshot.test.ts (2 tests) 8ms
+ ✓ |node| test/unit/application/use-cases/delete-scenario.test.ts (2 tests) 7ms
+ ✓ |node| test/unit/domain/value-objects/quality-tier.test.ts (12 tests) 7ms
+ ✓ |node| test/unit/domain/platform/benchmarks/model-performance-score.test.ts (9 tests) 8ms
+ ✓ |node| test/unit/presentation/view-models/user-label.test.ts (1 test) 7ms
+ ✓ |node| test/unit/domain/platform/sharing/public-link.test.ts (2 tests) 9ms
+ ✓ |node| test/unit/domain/platform/projects/scenario-input-diff.test.ts (3 tests) 9ms
+ ✓ |node| test/unit/domain/services/currency-conversion.test.ts (3 tests) 11ms
+ ✓ |node| test/unit/domain/value-objects/pricing-condition.test.ts (5 tests) 9ms
+ ✓ |node| test/unit/domain/enterprise/decision-record.test.ts (2 tests) 11ms
+ ✓ |node| test/unit/application/enterprise/decision-portfolio-view.test.ts (5 tests) 7ms
+ ✓ |node| test/unit/application/enterprise/revision-hash.test.ts (2 tests) 11ms
+ ✓ |node| test/unit/domain/enterprise/decision-work-item.test.ts (3 tests) 10ms
+ ✓ |node| test/unit/domain/platform/organizations/membership.test.ts (4 tests) 8ms
+ ✓ |node| test/unit/domain/value-objects/cost-boundary.test.ts (3 tests) 10ms
+ ✓ |node| test/unit/application/mappers/mix-dto.test.ts (1 test) 7ms
+ ✓ |node| test/unit/application/enterprise/capabilities.test.ts (2 tests) 8ms
+ ✓ |node| test/unit/domain/platform/calculations/completeness.test.ts (2 tests) 6ms
+ ✓ |node| test/unit/domain/shared/missing-reasons.test.ts (2 tests) 8ms
+ ✓ |node| test/unit/domain/shared/integer-search.test.ts (4 tests) 6ms
+ ✓ |node| test/unit/domain/enterprise/decision-synthetic-measurement-eligibility.test.ts (1 test) 5ms
+ ✓ |node| test/unit/presentation/platform/redirect.test.ts (2 tests) 6ms
+ ✓ |node| test/unit/presentation/enterprise/server-persistent-command-key.test.ts (1 test) 14ms
+SUCCESS: The process with PID 235364 (child process of PID 309124) has been terminated.
+SUCCESS: The process with PID 290156 (child process of PID 309124) has been terminated.
+SUCCESS: The process with PID 309124 (child process of PID 321844) has been terminated.
+SUCCESS: The process with PID 321844 (child process of PID 322004) has been terminated.
+SUCCESS: The process with PID 322004 (child process of PID 302360) has been terminated.

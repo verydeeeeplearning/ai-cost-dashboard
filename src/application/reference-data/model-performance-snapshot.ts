@@ -68,6 +68,25 @@ export interface ModelPerformanceScore {
   readonly high?: Decimal
 }
 
+/** AA의 모델 가격 참조와 median이며 체결 단가·청구·SLO 측정이 아닙니다. */
+export interface ModelPerformanceReferenceValues {
+  readonly pricing: {
+    readonly currency: 'USD'
+    readonly unit: 'USD/1M tokens'
+    readonly inputTokens: Decimal | null
+    readonly outputTokens: Decimal | null
+    readonly cacheReadTokens: Decimal | null
+    readonly cacheWriteTokens: Decimal | null
+  } | null
+  readonly performance: {
+    readonly statistic: 'median'
+    readonly outputTokensPerSecond: Decimal | null
+    readonly timeToFirstTokenSeconds: Decimal | null
+    readonly timeToFirstAnswerTokenSeconds: Decimal | null
+    readonly endToEndSeconds: Decimal | null
+  } | null
+}
+
 export interface ModelPerformanceRecord {
   readonly subject: ModelPerformanceSubject
   /** 출처의 모델 이름이다. 예를 들어 Kimi K2.5다. */
@@ -79,6 +98,7 @@ export interface ModelPerformanceRecord {
   readonly modelRevisionId?: string
   readonly modelAliasId?: string
   readonly scores: readonly ModelPerformanceScore[]
+  readonly referenceValues?: ModelPerformanceReferenceValues
 }
 
 /** not_mapped는 대응표에서 대응하지 않은 모델이고, source_missing은 대응한 모델 이름이 출처 자료에 없는 경우다. */
@@ -92,6 +112,11 @@ export interface ModelPerformanceExclusion {
 
 /** 성능 자료의 출처다. 화면은 citation과 license로 출처 표시 의무(CC BY 4.0)를 이행한다. */
 export interface ModelPerformanceSource {
+  /** 고정 번들 읽기 투영이며 원수집 rawHash와 별도입니다. */
+  readonly referenceProjection?: {
+    readonly hashBasis: 'normalized_document/1'
+    readonly originalRequestHash: string
+  }
   readonly current?: boolean
   readonly withdrawal?: { readonly reason: string; readonly withdrawnAt: string }
   readonly key?: string

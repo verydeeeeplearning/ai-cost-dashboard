@@ -1,0 +1,35 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |dom| test/unit/presentation/enterprise/decision-analysis-graphs.test.tsx (12 tests | 1 failed) 2125ms
+   ❯ D02 고정 분석 그래프와 작업 상태 (12)
+     × 새 축 문서는 이전 모델의 월 수요 단위 대신 고정한 환율 축과 시나리오 범위를 표시합니다 556ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/decision-analysis-graphs.test.tsx > D02 고정 분석 그래프와 작업 상태 > 새 축 문서는 이전 모델의 월 수요 단위 대신 고정한 환율 축과 시나리오 범위를 표시합니다
+TypeError: Reduce of empty array with no initial value
+ ❯ decisionSensitivityPlot src/application/enterprise/mappers/decision-analysis-chart.ts:130:20
+    128|       Decimal.parse(s.max),
+    129|     ]),
+    130|     qMin = qValues.reduce((a, v) => (v.compare(a) < 0 ? v : a)),
+       |                    ^
+    131|     qMax = qValues.reduce((a, v) => (v.compare(a) > 0 ? v : a))
+    132|   const x = (value: string) =>
+ ❯ SensitivityGraph src/presentation/enterprise/decision-analysis-graphs.tsx:597:12
+ ❯ Object.react_stack_bottom_frame node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:28571:20
+ ❯ renderWithHooks node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:8030:22
+ ❯ updateFunctionComponent node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:10569:19
+ ❯ beginWork node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:12205:18
+ ❯ runWithFiberInDEV node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:1048:13
+ ❯ performUnitOfWork node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:19176:22
+ ❯ workLoopSync node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:19004:41
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 11 passed (12)
+   Start at  07:12:12
+   Duration  4.57s (tests 48%, environment 24%, transform 16%, setup 7%, import 4%)
+

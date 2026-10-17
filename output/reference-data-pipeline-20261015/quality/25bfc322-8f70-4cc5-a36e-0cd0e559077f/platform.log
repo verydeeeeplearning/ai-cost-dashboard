@@ -1,0 +1,22 @@
+
+> ai-cost-dashboard@0.1.0 test:e2e:platform C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> playwright test --config playwright.platform.config.ts "--output=C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\reference-data-pipeline-20261015\\quality\\25bfc322-8f70-4cc5-a36e-0cd0e559077f\\platform"
+
+Error: 플랫폼 E2E 환경 변수 이름이 누락됐다: NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY, CLERK_SECRET_KEY, PLATFORM_TEST_ADMIN_EMAIL, PLATFORM_TEST_EDITOR_EMAIL, PLATFORM_TEST_APPROVER_EMAIL, PLATFORM_TEST_VIEWER_EMAIL, PLATFORM_TEST_OTHER_EDITOR_EMAIL
+    at Object.<anonymous> (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\playwright.platform.config.ts:18:9)
+    at Module._compile (node:internal/modules/cjs/loader:1706:14)
+    at Object.<anonymous> (node:internal/modules/cjs/loader:1839:10)
+    at Module.load (node:internal/modules/cjs/loader:1441:32)
+    at Function._load (node:internal/modules/cjs/loader:1263:12)
+    at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:237:24)
+    at Module.require (node:internal/modules/cjs/loader:1463:12)
+    at require (node:internal/modules/helpers:147:16)
+    at requireOrImport (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\node_modules\.pnpm\playwright@1.63.0\node_modules\playwright\lib\common\index.js:1083:18)
+    at loadUserConfig (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\node_modules\.pnpm\playwright@1.63.0\node_modules\playwright\lib\common\index.js:1268:52)
+    at loadConfig (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\node_modules\.pnpm\playwright@1.63.0\node_modules\playwright\lib\common\index.js:1275:28)
+    at processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at Object.loadConfigFromFile (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\node_modules\.pnpm\playwright@1.63.0\node_modules\playwright\lib\common\index.js:1490:10)
+    at runTests (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\node_modules\.pnpm\playwright@1.63.0\node_modules\playwright\lib\cli\testActions.js:46:18)
+    at _Command.<anonymous> (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\node_modules\.pnpm\playwright@1.63.0\node_modules\playwright\lib\program.js:55:7)
+ ELIFECYCLE  Command failed with exit code 1.

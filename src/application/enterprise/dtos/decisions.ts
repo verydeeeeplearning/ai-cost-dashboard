@@ -1,4 +1,8 @@
 import type { DecisionReadiness } from '@/domain/enterprise/decision-readiness'
+import type { WorkloadResultBinding } from '@/domain/enterprise/workload-result-binding'
+import type { PublicEvidenceTransfer } from '@/domain/enterprise/public-evidence-selection'
+import type { EnterpriseProvenance } from '@/domain/enterprise/revision'
+import type { AppliedEffectRef } from '@/domain/enterprise/operating-model'
 import type { EnterpriseCostValueDto } from './context'
 import type {
   DecisionCase,
@@ -46,6 +50,17 @@ export type DecisionOutcomeInputDto =
   | Exclude<OutcomeDenominator, { readonly status: 'calculated' }>
 
 export interface DecisionCandidateInputDto {
+  /** N02 내부에서만 채우며 구형 HTTP의 자유 입력으로 받지 않습니다. */
+  readonly publicEvidenceTransfer?: PublicEvidenceTransfer
+  readonly serverResolvedOrigin?: {
+    readonly syntheticDependency: boolean
+    readonly outcomeConfidence: 'assumed' | 'observed' | null
+    readonly costLineProvenances: readonly (readonly EnterpriseProvenance[])[]
+    readonly economicEventIds: readonly (readonly string[])[]
+    readonly appliedEffectRefs: readonly (readonly AppliedEffectRef[])[]
+  }
+  /** 명시 N02 계약의 서버 resolver가 검증한 내부 참조입니다. 구형 HTTP는 받지 않습니다. */
+  readonly workloadResultBindings?: readonly WorkloadResultBinding[]
   readonly key: string
   readonly alternativeId?: string
   readonly name: string
@@ -54,6 +69,7 @@ export interface DecisionCandidateInputDto {
   readonly costCoverage: AlternativeRevision['costCoverage']
   readonly missingCostFields: readonly string[]
   readonly qualityRatio: string | null
+  readonly responseTime?: AlternativeRevision['responseTime']
   readonly outcome: DecisionOutcomeInputDto
   readonly components: readonly DecisionComponentInputDto[]
   readonly assumptions: AlternativeRevision['assumptions']

@@ -1,0 +1,58 @@
+.content {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px;
+}
+.controls label {
+  display: grid;
+  gap: 6px;
+}
+.controls select {
+  font: inherit;
+  font-size: 16px;
+  min-height: 44px;
+  padding: 8px;
+  max-width: 100%;
+}
+.controls button {
+  min-height: 44px;
+}
+.report {
+  min-width: 0;
+}
+.report dl {
+  display: grid;
+  grid-template-columns: minmax(100px, 1fr) minmax(0, 3fr);
+  gap: 8px 16px;
+}
+.report dt {
+  font-weight: 700;
+}
+.report dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.report pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  font-size: 13px;
+}
+@media (max-width: 480px) {
+  .controls {
+    display: grid;
+  }
+  .report dl {
+    grid-template-columns: 1fr;
+  }
+  .report dd {
+    margin-bottom: 8px;
+  }
+}

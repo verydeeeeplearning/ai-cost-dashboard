@@ -1,0 +1,77 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ × |dom| test/unit/presentation/enterprise/server-workspace-command-error.test.tsx > S 명령 오류와 원래 재전송 정책 > clear에 같은 원본 오류를 전달해 권리 회수와 충돌 보존을 구분하게 합니다 21ms
+   → expected "vi.fn()" to be called once with arguments: [ …(1) ]
+
+Received:
+
+  1st vi.fn() call:
+
+- [
+-   PlatformApiError {
+-     "message": "요청을 처리하지 못했다. 페이지를 새로 고친 뒤 다시 시도한다.",
+-     "code": "REVISION_CONFLICT",
+-     "status": 409,
+-     "retryable": false,
+-     "requestId": null,
+-     "fieldErrors": [],
+-     "details": null,
+-     "name": "PlatformApiError",
+-   },
+- ]
++ []
+
+
+Number of calls: 1
+
+ ↓ |dom| test/unit/presentation/enterprise/server-workspace-command-error.test.tsx > S 명령 오류와 원래 재전송 정책 > HTTP 401를 업무문장과 기술근거로 나누고 기존 clear를 유지합니다
+ ↓ |dom| test/unit/presentation/enterprise/server-workspace-command-error.test.tsx > S 명령 오류와 원래 재전송 정책 > HTTP 403를 업무문장과 기술근거로 나누고 기존 clear를 유지합니다
+ ↓ |dom| test/unit/presentation/enterprise/server-workspace-command-error.test.tsx > S 명령 오류와 원래 재전송 정책 > HTTP 409를 업무문장과 기술근거로 나누고 기존 clear를 유지합니다
+ ↓ |dom| test/unit/presentation/enterprise/server-workspace-command-error.test.tsx > S 명령 오류와 원래 재전송 정책 > HTTP 422를 업무문장과 기술근거로 나누고 기존 clear를 유지합니다
+ ↓ |dom| test/unit/presentation/enterprise/server-workspace-command-error.test.tsx > S 명령 오류와 원래 재전송 정책 > HTTP 500를 업무문장과 기술근거로 나누고 기존 clear를 유지합니다
+ ↓ |dom| test/unit/presentation/enterprise/server-workspace-command-error.test.tsx > S 명령 오류와 원래 재전송 정책 > 응답 유실은 결과 미확정으로 표시하며 같은 요청의 키와 본문을 재사용합니다
+ ↓ |dom| test/unit/presentation/enterprise/server-workspace-command-error.test.tsx > S 명령 오류와 원래 재전송 정책 > 언마운트 뒤 늦은 실패는 clear와 오류표시를 실행하지 않습니다
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/server-workspace-command-error.test.tsx > S 명령 오류와 원래 재전송 정책 > clear에 같은 원본 오류를 전달해 권리 회수와 충돌 보존을 구분하게 합니다
+AssertionError: expected "vi.fn()" to be called once with arguments: [ …(1) ]
+
+Received:
+
+  1st vi.fn() call:
+
+- [
+-   PlatformApiError {
+-     "message": "요청을 처리하지 못했다. 페이지를 새로 고친 뒤 다시 시도한다.",
+-     "code": "REVISION_CONFLICT",
+-     "status": 409,
+-     "retryable": false,
+-     "requestId": null,
+-     "fieldErrors": [],
+-     "details": null,
+-     "name": "PlatformApiError",
+-   },
+- ]
++ []
+
+
+Number of calls: 1
+
+ ❯ test/unit/presentation/enterprise/server-workspace-command-error.test.tsx:12:19
+     10|     const { result } = renderHook(() => useServerCommand(clear))
+     11|     await act(async () => { await result.current.run(async () => { thr…
+     12|     expect(clear).toHaveBeenCalledExactlyOnceWith(error)
+       |                   ^
+     13|   })
+     14|   it.each([
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 skipped (8)
+   Start at  23:30:24
+   Duration  1.57s (environment 71%, setup 20%, transform 6%, tests 2%, import 1%, worker 1%)
+

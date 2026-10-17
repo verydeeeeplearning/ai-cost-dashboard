@@ -1,0 +1,842 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |dom| test/unit/presentation/enterprise/decision-review-screen.test.tsx (5 tests | 1 failed) 649ms
+   × 각 대안의 현금 근거 영역에 해당 대안의 제목을 눈에 보이게 표시합니다 361ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/decision-review-screen.test.tsx > 각 대안의 현금 근거 영역에 해당 대안의 제목을 눈에 보이게 표시합니다
+TestingLibraryElementError: Unable to find an accessible element with the role "heading" and name "현행 상담 지원"
+
+Here are the accessible roles:
+
+  region:
+
+  Name "현행 상담 지원 지급 분류 가로 스크롤":
+  [36m<div[39m
+    [33maria-label[39m=[32m"현행 상담 지원 지급 분류 가로 스크롤"[39m
+    [33mclass[39m=[32m"_tableScroll_ab6d17"[39m
+    [33mrole[39m=[32m"region"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  table:
+
+  Name "현행 상담 지원 지급 분류":
+  [36m<table[39m
+    [33maria-label[39m=[32m"현행 상담 지원 지급 분류"[39m
+    [33mclass[39m=[32m"_table_ab6d17"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  rowgroup:
+
+  Name "":
+  [36m<thead />[39m
+
+  Name "":
+  [36m<tbody />[39m
+
+  --------------------------------------------------
+  row:
+
+  Name "평가기간 내 분류 고정 지급액 미분류 지급 사건":
+  [36m<tr />[39m
+
+  Name "초기 지급 미산정초기 지급 분류에 필요한 자료가 부족합니다. 2건":
+  [36m<tr />[39m
+
+  Name "자본 지급 미산정자본 지급 분류에 필요한 자료가 부족합니다. 2건":
+  [36m<tr />[39m
+
+  --------------------------------------------------
+  columnheader:
+
+  Name "평가기간 내 분류":
+  [36m<th[39m
+    [33mscope[39m=[32m"col"[39m
+  [36m/>[39m
+
+  Name "고정 지급액":
+  [36m<th[39m
+    [33mscope[39m=[32m"col"[39m
+  [36m/>[39m
+
+  Name "미분류 지급 사건":
+  [36m<th[39m
+    [33mscope[39m=[32m"col"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  rowheader:
+
+  Name "초기 지급":
+  [36m<th[39m
+    [33mdata-label[39m=[32m"평가기간 내 분류"[39m
+    [33mscope[39m=[32m"row"[39m
+  [36m/>[39m
+
+  Name "자본 지급":
+  [36m<th[39m
+    [33mdata-label[39m=[32m"평가기간 내 분류"[39m
+    [33mscope[39m=[32m"row"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  cell:
+
+  Name "미산정초기 지급 분류에 필요한 자료가 부족합니다.":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"고정 지급액"[39m
+  [36m/>[39m
+
+  Name "2건":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"미분류 지급 사건"[39m
+  [36m/>[39m
+
+  Name "미산정자본 지급 분류에 필요한 자료가 부족합니다.":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"고정 지급액"[39m
+  [36m/>[39m
+
+  Name "2건":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"미분류 지급 사건"[39m
+  [36m/>[39m
+
+  --------------------------------------------------figure:
+
+  Name "G06 고정 지급 일정 · 현행 상담 지원":
+  [36m<figure[39m
+    [33maria-label[39m=[32m"G06 고정 지급 일정 · 현행 상담 지원"[39m
+    [33mclass[39m=[32m"_figure_546195"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  heading:
+
+  Name "G06 고정 지급 일정 · 현행 상담 지원":
+  [36m<h3[39m
+    [33mclass[39m=[32m"_title_546195"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  group:
+
+  Name "현행 상담 지원 지급 일정 표시 방식":
+  [36m<span[39m
+    [33maria-label[39m=[32m"현행 상담 지원 지급 일정 표시 방식"[39m
+    [33mclass[39m=[32m"_toggle_546195"[39m
+    [33mrole[39m=[32m"group"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  button:
+
+  Name "그래프로 보기":
+  [36m<button[39m
+    [33maria-pressed[39m=[32m"true"[39m
+    [33mclass[39m=[32m"_toggleButton_546195"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "표로 보기":
+  [36m<button[39m
+    [33maria-pressed[39m=[32m"false"[39m
+    [33mclass[39m=[32m"_toggleButton_546195"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  [36m<p />[39m
+
+  --------------------------------------------------
+  strong:
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  --------------------------------------------------paragraph:
+
+  Name "":
+  [36m<p />[39m
+
+  --------------------------------------------------region:
+
+  Name "현행 상담 지원 유지·전환 비교 가로 스크롤":
+  [36m<div[39m
+    [33maria-label[39m=[32m"현행 상담 지원 유지·전환 비교 가로 스크롤"[39m
+    [33mclass[39m=[32m"_tableScroll_ab6d17"[39m
+    [33mrole[39m=[32m"region"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  table:
+
+  Name "현행 상담 지원 유지·전환 비교":
+  [36m<table[39m
+    [33maria-label[39m=[32m"현행 상담 지원 유지·전환 비교"[39m
+    [33mclass[39m=[32m"_table_ab6d17"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  rowgroup:
+
+  Name "":
+  [36m<thead />[39m
+
+  Name "":
+  [36m<tbody />[39m
+
+  --------------------------------------------------
+  row:
+
+  Name "기준 유지 전환 증분":
+  [36m<tr />[39m
+
+  Name "잔여 현금 지출 ₩300만 ₩610만 +₩310만":
+  [36m<tr />[39m
+
+  Name "잔여 기간 원가 ₩300만 ₩610만 +₩310만":
+  [36m<tr />[39m
+
+  Name "기준일 이전 기지급 0 KRW 0 KRW 비용·잔여 현금과 합산하지 않음":
+  [36m<tr />[39m
+
+  Name "전체 계약의 미지급 의무 · 확인 0 KRW 0 KRW 지급 일정과 중복 합산하지 않음":
+  [36m<tr />[39m
+
+  Name "전체 계약의 미지급 의무 · 가정 1,000,000 KRW 2,100,000 KRW 확정 의무로 표시하지 않음":
+  [36m<tr />[39m
+
+  --------------------------------------------------
+  columnheader:
+
+  Name "기준":
+  [36m<th[39m
+    [33mscope[39m=[32m"col"[39m
+  [36m/>[39m
+
+  Name "유지":
+  [36m<th[39m
+    [33mscope[39m=[32m"col"[39m
+  [36m/>[39m
+
+  Name "전환":
+  [36m<th[39m
+    [33mscope[39m=[32m"col"[39m
+  [36m/>[39m
+
+  Name "증분":
+  [36m<th[39m
+    [33mscope[39m=[32m"col"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  rowheader:
+
+  Name "잔여 현금 지출":
+  [36m<th[39m
+    [33mdata-label[39m=[32m"기준"[39m
+    [33mscope[39m=[32m"row"[39m
+  [36m/>[39m
+
+  Name "잔여 기간 원가":
+  [36m<th[39m
+    [33mdata-label[39m=[32m"기준"[39m
+    [33mscope[39m=[32m"row"[39m
+  [36m/>[39m
+
+  Name "기준일 이전 기지급":
+  [36m<th[39m
+    [33mdata-label[39m=[32m"기준"[39m
+    [33mscope[39m=[32m"row"[39m
+  [36m/>[39m
+
+  Name "전체 계약의 미지급 의무 · 확인":
+  [36m<th[39m
+    [33mdata-label[39m=[32m"기준"[39m
+    [33mscope[39m=[32m"row"[39m
+  [36m/>[39m
+
+  Name "전체 계약의 미지급 의무 · 가정":
+  [36m<th[39m
+    [33mdata-label[39m=[32m"기준"[39m
+    [33mscope[39m=[32m"row"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  cell:
+
+  Name "₩300만":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"유지"[39m
+  [36m/>[39m
+
+  Name "₩610만":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"전환"[39m
+  [36m/>[39m
+
+  Name "+₩310만":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"증분"[39m
+  [36m/>[39m
+
+  Name "₩300만":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"유지"[39m
+  [36m/>[39m
+
+  Name "₩610만":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"전환"[39m
+  [36m/>[39m
+
+  Name "+₩310만":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"증분"[39m
+  [36m/>[39m
+
+  Name "0 KRW":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"유지"[39m
+  [36m/>[39m
+
+  Name "0 KRW":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"전환"[39m
+  [36m/>[39m
+
+  Name "비용·잔여 현금과 합산하지 않음":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"증분"[39m
+  [36m/>[39m
+
+  Name "0 KRW":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"유지"[39m
+  [36m/>[39m
+
+  Name "0 KRW":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"전환"[39m
+  [36m/>[39m
+
+  Name "지급 일정과 중복 합산하지 않음":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"증분"[39m
+  [36m/>[39m
+
+  Name "1,000,000 KRW":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"유지"[39m
+  [36m/>[39m
+
+  Name "2,100,000 KRW":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"전환"[39m
+  [36m/>[39m
+
+  Name "확정 의무로 표시하지 않음":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"증분"[39m
+  [36m/>[39m
+
+  --------------------------------------------------paragraph:
+
+  Name "":
+  [36m<p />[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<section[39m
+  [33maria-label[39m=[32m"현행 상담 지원 현금 근거"[39m
+[36m>[39m
+  [36m<div[39m
+    [33maria-label[39m=[32m"현행 상담 지원 지급 분류 가로 스크롤"[39m
+    [33mclass[39m=[32m"_tableScroll_ab6d17"[39m
+    [33mrole[39m=[32m"region"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m>[39m
+    [36m<table[39m
+      [33maria-label[39m=[32m"현행 상담 지원 지급 분류"[39m
+      [33mclass[39m=[32m"_table_ab6d17"[39m
+    [36m>[39m
+      [36m<thead>[39m
+        [36m<tr>[39m
+          [36m<th[39m
+            [33mscope[39m=[32m"col"[39m
+          [36m>[39m
+            [0m평가기간 내 분류[0m
+          [36m</th>[39m
+          [36m<th[39m
+            [33mscope[39m=[32m"col"[39m
+          [36m>[39m
+            [0m고정 지급액[0m
+          [36m</th>[39m
+          [36m<th[39m
+            [33mscope[39m=[32m"col"[39m
+          [36m>[39m
+            [0m미분류 지급 사건[0m
+          [36m</th>[39m
+        [36m</tr>[39m
+      [36m</thead>[39m
+      [36m<tbody>[39m
+        [36m<tr>[39m
+          [36m<th[39m
+            [33mdata-label[39m=[32m"평가기간 내 분류"[39m
+            [33mscope[39m=[32m"row"[39m
+          [36m>[39m
+            [0m초기 지급[0m
+          [36m</th>[39m
+          [36m<td[39m
+            [33mdata-label[39m=[32m"고정 지급액"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"_value_331e76"[39m
+              [33mdata-status[39m=[32m"unknown"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"_state_331e76"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"_icon_331e76"[39m
+                  [33mdata-icon[39m=[32m"unknown"[39m
+                [36m>[39m
+                  [36m<svg[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mclass[39m=[32m"_icon_a9a990"[39m
+                    [33mfocusable[39m=[32m"false"[39m
+                    [33mviewBox[39m=[32m"0 0 16 16"[39m
+                  [36m>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"M8 1.9a6.1 6.1 0 1 0 0 12.2A6.1 6.1 0 0 0 8 1.9Z M6.3 6.4a1.8 1.8 0 1 1 2.4 1.7c-.5.2-.7.6-.7 1.1v.3 M8 11.4v.1"[39m
+                    [36m/>[39m
+                  [36m</svg>[39m
+                [36m</span>[39m
+                [36m<span>[39m
+                  [0m미산정[0m
+                [36m</span>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"_reason_331e76"[39m
+              [36m>[39m
+                [0m초기 지급 분류에 필요한 자료가 부족합니다.[0m
+              [36m</span>[39m
+            [36m</span>[39m
+          [36m</td>[39m
+          [36m<td[39m
+            [33mdata-label[39m=[32m"미분류 지급 사건"[39m
+          [36m>[39m
+            [0m2건[0m
+          [36m</td>[39m
+        [36m</tr>[39m
+        [36m<tr>[39m
+          [36m<th[39m
+            [33mdata-label[39m=[32m"평가기간 내 분류"[39m
+            [33mscope[39m=[32m"row"[39m
+          [36m>[39m
+            [0m자본 지급[0m
+          [36m</th>[39m
+          [36m<td[39m
+            [33mdata-label[39m=[32m"고정 지급액"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"_value_331e76"[39m
+              [33mdata-status[39m=[32m"unknown"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"_state_331e76"[39m
+              [36m>[39m
+                [36m<span[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mclass[39m=[32m"_icon_331e76"[39m
+                  [33mdata-icon[39m=[32m"unknown"[39m
+                [36m>[39m
+                  [36m<svg[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mclass[39m=[32m"_icon_a9a990"[39m
+                    [33mfocusable[39m=[32m"false"[39m
+                    [33mviewBox[39m=[32m"0 0 16 16"[39m
+                  [36m>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"M8 1.9a6.1 6.1 0 1 0 0 12.2A6.1 6.1 0 0 0 8 1.9Z M6.3 6.4a1.8 1.8 0 1 1 2.4 1.7c-.5.2-.7.6-.7 1.1v.3 M8 11.4v.1"[39m
+                    [36m/>[39m
+                  [36m</svg>[39m
+                [36m</span>[39m
+                [36m<span>[39m
+                  [0m미산정[0m
+                [36m</span>[39m
+              [36m</span>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"_reason_331e76"[39m
+              [36m>[39m
+                [0m자본 지급 분류에 필요한 자료가 부족합니다.[0m
+              [36m</span>[39m
+            [36m</span>[39m
+          [36m</td>[39m
+          [36m<td[39m
+            [33mdata-label[39m=[32m"미분류 지급 사건"[39m
+          [36m>[39m
+            [0m2건[0m
+          [36m</td>[39m
+        [36m</tr>[39m
+      [36m</tbody>[39m
+    [36m</table>[39m
+  [36m</div>[39m
+  [36m<figure[39m
+    [33maria-label[39m=[32m"G06 고정 지급 일정 · 현행 상담 지원"[39m
+    [33mclass[39m=[32m"_figure_546195"[39m
+  [36m>[39m
+    [36m<figcaption[39m
+      [33mclass[39m=[32m"_caption_546195"[39m
+    [36m>[39m
+      [36m<h3[39m
+        [33mclass[39m=[32m"_title_546195"[39m
+      [36m>[39m
+        [0mG06 고정 지급 일정 · 현행 상담 지원[0m
+      [36m</h3>[39m
+      [36m<span[39m
+        [33maria-label[39m=[32m"현행 상담 지원 지급 일정 표시 방식"[39m
+        [33mclass[39m=[32m"_toggle_546195"[39m
+        [33mrole[39m=[32m"group"[39m
+      [36m>[39m
+        [36m<button[39m
+          [33maria-pressed[39m=[32m"true"[39m
+          [33mclass[39m=[32m"_toggleButton_546195"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m그래프로 보기[0m
+        [36m</button>[39m
+        [36m<button[39m
+          [33maria-pressed[39m=[32m"false"[39m
+          [33mclass[39m=[32m"_toggleButton_546195"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m표로 보기[0m
+        [36m</button>[39m
+      [36m</span>[39m
+    [36m</figcaption>[39m
+    [36m<p>[39m
+      [0m고정 계약의 사건별 일정 · [0m
+      [0mUTC[0m
+      [0m. 음수는 유출, 양수는 유입입니다. 막대는 금액의 크기를 나타냅니다.[0m
+    [36m</p>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"_plot_66c41f"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"_plotRow_66c41f"[39m
+      [36m>[39m
+        [36m<span>[39m
+          [0m2026. 01. 01.[0m
+          [36m<br />[39m
+          [0m합성 계약[0m
+          [36m<br />[39m
+          [0m지급 기록[0m
+          [0m ·[0m
+          [0m [0m
+          [0m가정[0m
+          [36m<br />[39m
+          [0m단계 미확인 · 성격 미확인[0m
+        [36m</span>[39m
+        [36m<div[39m
+          [33maria-hidden[39m=[32m"true"[39m
+          [33mclass[39m=[32m"_track_66c41f"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"_partial_66c41f"[39m
+            [33mstyle[39m=[32m"width: 100%;"[39m
+          [36m/>[39m
+        [36m</div>[39m
+        [36m<strong>[39m
+          [0m-2,000,000 KRW[0m
+        [36m</strong>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"_plotRow_66c41f"[39m
+      [36m>[39m
+        [36m<span>[39m
+          [0m2026. 02. 01.[0m
+          [36m<br />[39m
+          [0m합성 계약[0m
+          [36m<br />[39m
+          [0m지급 예정[0m
+          [0m ·[0m
+          [0m [0m
+          [0m가정[0m
+          [36m<br />[39m
+          [0m단계 미확인 · 성격 미확인[0m
+        [36m</span>[39m
+        [36m<div[39m
+          [33maria-hidden[39m=[32m"true"[39m
+          [33mclass[39m=[32m"_track_66c41f"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"_partial_66c41f"[39m
+            [33mstyle[39m=[32m"width: 50%;"[39m
+          [36m/>[39m
+        [36m</div>[39m
+        [36m<strong>[39m
+          [0m-1,000,000 KRW[0m
+        [36m</strong>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</figure>[39m
+  [36m<p>[39m
+    [0m비교 기준일: [0m
+    [0m2026. 01. 01.[0m
+    [0m · 기지급·잔여 의무·중복 운영을 구분합니다.[0m
+  [36m</p>[39m
+  [36m<div[39m
+    [33maria-label[39m=[32m"현행 상담 지원 유지·전환 비교 가로 스크롤"[39m
+    [33mclass[39m=[32m"_tableScroll_ab6d17"[39m
+    [33mrole[39m=[32m"region"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m>[39m
+    [36m<table[39m
+      [33maria-label[39m=[32m"현행 상담 지원 유지·전환 비교"[39m
+      [33mclass[39m=[32m"_table_ab6d17"[39m
+    [36m>[39m
+      [36m<thead>[39m
+        [36m<tr>[39m
+          [36m<th[39m
+            [33mscope[39m=[32m"col"[39m
+          [36m>[39m
+            [0m기준[0m
+          [36m</th>[39m
+          [36m<th[39m
+            [33mscope[39m=[32m"col"[39m
+          [36m>[39m
+            [0m유지[0m
+          [36m</th>[39m
+          [36m<th[39m
+            [33mscope[39m=[32m"col"[39m
+          [36m>[39m
+            [0m전환[0m
+          [36m</th>[39m
+          [36m<th[39m
+            [33mscope[39m=[32m"col"[39m
+          [36m>[39m
+            [0m증분[0m
+          [36m</th>[39m
+        [36m</tr>[39m
+      [36m</thead>[39m
+      [36m<tbody>[39m
+        [36m<tr>[39m
+          [36m<th[39m
+            [33mdata-label[39m=[32m"기준"[39m
+            [33mscope[39m=[32m"row"[39m
+          [36m>[39m
+            [0m잔여 현금 지출[0m
+          [36m</th>[39m
+          [36m<td[39m
+            [33mdata-label[39m=[32m"유지"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"_value_331e76"[39m
+              [33mdata-status[39m=[32m"calculated"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"_amount_331e76"[39m
+                [33mtitle[39m=[32m"₩3,000,000"[39m
+              [36m>[39m
+                [0m₩300만[0m
+              [36m</span>[39m
+            [36m</span>[39m
+          [36m</td>[39m
+          [36m<td[39m
+            [33mdata-label[39m=[32m"전환"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"_value_331e76"[39m
+              [33mdata-status[39m=[32m"calculated"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"_amount_331e76"[39m
+                [33mtitle[39m=[32m"₩6,100,000"[39m
+              [36m>[39m
+                [0m₩610만[0m
+              [36m</span>[39m
+            [36m</span>[39m
+          [36m</td>[39m
+          [36m<td[39m
+            [33mdata-label[39m=[32m"증분"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"_value_331e76"[39m
+              [33mdata-status[39m=[32m"calculated"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"_amount_331e76"[39m
+                [33mtitle[39m=[32m"₩3,100,000"[39m
+              [36m>[39m
+                [0m+₩310만[0m
+              [36m</span>[39m
+            [36m</span>[39m
+          [36m</td>[39m
+        [36m</tr>[39m
+        [36m<tr>[39m
+          [36m<th[39m
+            [33mdata-label[39m=[32m"기준"[39m
+            [33mscope[39m=[32m"row"[39m
+          [36m>[39m
+            [0m잔여 기간 원가[0m
+          [36m</th>[39m
+          [36m<td[39m
+            [33mdata-label[39m=[32m"유지"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"_value_331e76"[39m
+              [33mdata-status[39m=[32m"calculated"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"_amount_331e76"[39m
+                [33mtitle[39m=[32m"₩3,000,000"[39m
+              [36m>[39m
+                [0m₩300만[0m
+              [36m</span>[39m
+            [36m</span>[39m
+          [36m</td>[39m
+          [36m<td[39m
+            [33mdata-label[39m=[32m"전환"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"_value_331e76"[39m
+              [33mdata-status[39m=[32m"calculated"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"_amount_331e76"[39m
+                [33mtitle[39m=[32m"₩6,100,000"[39m
+              [36m>[39m
+                [0m₩610만[0m
+              [36m</span>[39m
+            [36m</span>[39m
+          [36m</td>[39m
+          [36m<td[39m
+            [33mdata-label[39m=[32m"증분"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"_value_331e76"[39m
+              [33mdata-status[39m=[32m"calculated"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"_amount_331e76"[39m
+                [33mtitle[39m=[32m"₩3,100,000"[39m
+              [36m>[39m
+                [0m+₩310만[0m
+              [36m</span>[39m
+            [36m</span>[39m
+          [36m</td>[39m
+        [36m</tr>[39m
+        [36m<tr>[39m
+          [36m<th[39m
+            [33mdata-label[39m=[32m"기준"[39m
+            [33mscope[39m=[32m"row"[39m
+          [36m>[39m
+            [0m기준일 이전 기지급[0m
+          [36m</th>[39m
+          [36m<td[39m
+            [33mdata-label[39m=[32m"유지"[39m
+          [36m>[39m
+            [0m0 KRW[0m
+          [36m</td>[39m
+          [36m<td[39m
+            [33mdata-label[39m=[32m"전환"[39m
+          [36m>[39m
+            [0m0 KRW[0m
+          [36m</td>[39m
+          [36m<td[39m
+            [33mdata-label[39m=[32m"증분"[39m
+          [36m>[39m
+            [0m비용·잔여 현금과 합산하지 않음[0m
+          [36m</td>[39m
+        [36m</tr>[39m
+        [36m<tr>[39m
+          [36m<th[39m
+            [33mdata-label[39m=[32m"기준"[39m
+            [33mscope[39m=[32m"row"[39m
+          [36m>[39m
+            [0m전체 계약의 미지급 의무 · 확인[0m
+          [36m</th>[39m
+          [36m<td[39m
+            [33mdata-label[39m=[32m"유지"[39m
+          [36m>[39m
+            [0m0 KRW[0m
+          [36m</td>[39m
+          [36m<td[39m
+            [33mdata-label[39m=[32m"전환"[39m
+          [36m>[39m
+            [0m0 KRW[0m
+          [36m</td>[39m
+          [36m<td[39m
+            [33mdata-label[39m=[32m"증분"[39m
+          [36m>[39m
+            [0m지급 일정과 중복 합산하지 않음[0m
+          [36m</td>[39m
+        [36m</tr>[39m
+        [36m<tr>[39m
+          [36m<th[39m
+            [33mdata-label[39m=[32m"기준"[39m
+            [33mscope[39m=[32m"row"[39m
+          [36m>[39m
+            [0m전체 계약의 미지급 의무 · 가정[0m
+          [36m</th>[39m
+          [36m<td[39m
+            [33mdata-label[39m=[32m"유지"[39m
+          [36m>[39m
+            [0m1,000,000 KRW[0m
+          [36m</td>[39m
+          [36m<td[39m
+            [33mdata-label[39m=[32m"전환"[39m
+          [36m>[39m
+            [0m2,100,000 KRW[0m
+          [36m</td>[39m
+          [36m<td[39m
+            [33mdata-label[39m=[32m"증분"[39m
+          [36m>[39m
+            [0m확정 의무로 표시하지 않음[0m
+          [36m</td>[39m
+        [36m</tr>[39m
+      [36m</tbody>[39m
+    [36m</table>[39m
+  [36m</div>[39m
+  [36m<p>[39m
+    [0m고정 계약 기간의 중복: [0m
+    [0m1,416[0m
+    [0m시간 · 실제 동시 운영 실측이 아닙니다.[0m
+  [36m</p>[39m
+[36m</section>[39m
+ ❯ Object.getElementError node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ test/unit/presentation/enterprise/decision-review-screen.test.tsx:23:23
+     21|     const section = screen.getByRole('region', { name: `${alternative.…
+     22|     expect(
+     23|       within(section).getByRole('heading', { name: alternative.name, l…
+       |                       ^
+     24|     ).toBeVisible()
+     25|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  18:14:28
+   Duration  24.73s (environment 73%, setup 15%, import 5%, transform 3%, tests 3%)
+

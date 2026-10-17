@@ -34,7 +34,7 @@ test('저장한 개정본의 실험을 복제하면, 원본 개정과 입력은 
     .getByRole('checkbox', { name: /컨텍스트/ })
     .first()
     .click()
-  const directory = resolve('captures/phase2b-6-4')
+  const directory = resolve(process.env.PLATFORM_TEST_CAPTURE_ROOT ?? 'captures', 'phase2b-6-4')
   await mkdir(directory, { recursive: true })
   for (const [width, height] of [
     [2560, 1440],

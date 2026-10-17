@@ -1,4 +1,5 @@
 'use client'
+import { ServerCommandErrorView } from '@/presentation/enterprise/server-command-error-view'
 import { useEffect, useState } from 'react'
 import type { EnterpriseScope } from '@/domain/enterprise/context'
 import type { EnterpriseReviewExportReceipt } from '@/application/enterprise/ports/enterprise-review-export'
@@ -115,33 +116,58 @@ export function ServerReviewSharePanel({
           이 링크는 접근 권한을 부여하지 않습니다. 작성자가 취소하면 공유 링크의 원본 다운로드가
           중단됩니다. 저장 출력과 고정 실행은 유지됩니다.
         </ScreenNotice>
-        {command.error && <p role="alert">{command.error}</p>}
+        <ServerCommandErrorView error={command.error} details={command.errorDetails} />
         <div className={styles.controls}>
           {receipt && (
-            <ScreenAction unavailable={command.busy} onClick={() => setDialog('create')}>
+            <ScreenAction
+              unavailable={command.busy}
+              unavailableReason={'요청을 처리하고 있습니다.'}
+              onClick={() => setDialog('create')}
+            >
               공유 참조 만들기
             </ScreenAction>
           )}
           <ScreenAction
             unavailable={command.busy || !shareId}
+            unavailableReason={
+              command.busy ? '요청을 처리하고 있습니다.' : '고정 공유 참조를 먼저 조회하세요.'
+            }
             onClick={() => void command.run(load)}
           >
             공유 상태 다시 조회
           </ScreenAction>
           <ScreenAction
             unavailable={command.busy || !view?.receipt || !!view.share.revokedAt}
+            unavailableReason={
+              command.busy
+                ? '요청을 처리하고 있습니다.'
+                : !view?.receipt
+                  ? '저장 출력의 고정 receipt를 먼저 조회하세요.'
+                  : '취소한 공유 참조입니다. 현재 공유 상태를 확인하세요.'
+            }
             onClick={download}
           >
             공유 원본 다운로드
           </ScreenAction>
           <ScreenAction
             unavailable={command.busy || !shareId || !!view?.share.revokedAt}
+            unavailableReason={
+              command.busy
+                ? '요청을 처리하고 있습니다.'
+                : !shareId
+                  ? '고정 공유 참조를 먼저 조회하세요.'
+                  : '취소한 공유 참조입니다. 현재 공유 상태를 확인하세요.'
+            }
             onClick={() => setDialog('revoke')}
           >
             공유 참조 취소
           </ScreenAction>
           {command.error && (
-            <ScreenAction unavailable={command.busy} onClick={command.retry}>
+            <ScreenAction
+              unavailable={command.busy}
+              unavailableReason={'요청을 처리하고 있습니다.'}
+              onClick={command.retry}
+            >
               같은 공유 요청 다시 시도
             </ScreenAction>
           )}
@@ -191,6 +217,7 @@ export function ServerReviewSharePanel({
           <ScreenAction onClick={() => setDialog(null)}>공유 변경 돌아가기</ScreenAction>
           <ScreenAction
             unavailable={command.busy}
+            unavailableReason={'요청을 처리하고 있습니다.'}
             onClick={() => {
               const action = dialog
               setDialog(null)

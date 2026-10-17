@@ -35,7 +35,19 @@ export interface DecisionServiceInputSnapshot extends EnterpriseScope {
   readonly createdBy: string
   readonly payloadHash: string
 }
+export interface DecisionServiceInputSnapshotWithReferences {
+  readonly snapshot: DecisionServiceInputSnapshot
+  readonly references: readonly EnterpriseDataReference[]
+}
 export interface DecisionServiceInputSnapshotReader {
+  getByBoundaryWithReferences?(
+    scope: EnterpriseScope,
+    boundaryRevisionId: string,
+  ): Promise<DecisionServiceInputSnapshotWithReferences | null>
+  getByLedgerWithReferences?(
+    scope: EnterpriseScope,
+    ledgerRevisionId: string,
+  ): Promise<DecisionServiceInputSnapshotWithReferences | null>
   getByBoundary(
     scope: EnterpriseScope,
     boundaryRevisionId: string,
@@ -50,4 +62,21 @@ export interface DecisionServiceInputSnapshotReader {
 }
 export interface DecisionServiceInputSnapshotRepository extends DecisionServiceInputSnapshotReader {
   insert(snapshot: DecisionServiceInputSnapshot): Promise<void>
+}
+
+/** 단일 조회에서 고정 입력과 참조를 함께 검증합니다. 현재 권리는 호출자가 매번 확인합니다. */
+export async function readDecisionInputWithReferences(
+  reader: DecisionServiceInputSnapshotReader,
+  scope: EnterpriseScope,
+  target: { readonly boundaryRevisionId: string } | { readonly ledgerRevisionId: string },
+): Promise<DecisionServiceInputSnapshotWithReferences | null> {
+  if ('boundaryRevisionId' in target && reader.getByBoundaryWithReferences)
+    return reader.getByBoundaryWithReferences(scope, target.boundaryRevisionId)
+  if ('ledgerRevisionId' in target && reader.getByLedgerWithReferences)
+    return reader.getByLedgerWithReferences(scope, target.ledgerRevisionId)
+  const snapshot =
+    'boundaryRevisionId' in target
+      ? await reader.getByBoundary(scope, target.boundaryRevisionId)
+      : await reader.getByLedger(scope, target.ledgerRevisionId)
+  return snapshot ? { snapshot, references: await reader.requiredReferences(snapshot) } : null
 }

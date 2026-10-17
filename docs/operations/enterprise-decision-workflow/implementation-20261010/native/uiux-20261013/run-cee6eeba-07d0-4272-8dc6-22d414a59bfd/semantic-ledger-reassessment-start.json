@@ -1,0 +1,183 @@
+{
+  "name": "semantic-ledger-reassessment",
+  "command": [
+    "node",
+    "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+    "exec",
+    "python",
+    "-c",
+    "import csv,hashlib,io,json,os,re,uuid\nfrom datetime import datetime,timezone\nfrom pathlib import Path\nroot=Path.cwd().resolve()\ne=root/'docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013'\nplan=root/'docs/plans/uiux-diagnostic-improvements'\nreview=e/'acceptance-semantic-review-20261014.md'\nreview_rel=review.relative_to(root).as_posix()\nreview_sha=hashlib.sha256(review.read_bytes()).hexdigest()\nassert review_sha=='80a87baafd8d1d59fb23e2cb7b2f14623cee466a2b93a64194b3b9da6a3e1fd1'\nreasons={\n'UXA-010':'\ub3d9\ub960 21\uac1c \uc774\uc0c1\uacfc \uc138 \ud3c9\uac00 \ud615\uc2dd\uc774 \ud568\uaed8 \uc788\ub294 \ubaa9\ub85d\uc758 \ub05d\uae4c\uc9c0 \uc870\ud68c\ub97c \uc9c1\uc811 \uac80\uc99d\ud574\uc57c \ud569\ub2c8\ub2e4.',\n'UXA-019':'\uc800\uc7a5 \uc804\uc5d0 \ub3c5\ub9bd\uc801\uc73c\ub85c \ucde8\ub4dd\ud55c caseRevisionId\ub97c \ud3ec\ud568\ud55c \ub124 \ucc38\uc870\uc640 \uc800\uc7a5 \uc7ac\uc870\ud68c\uac00 \ud544\uc694\ud569\ub2c8\ub2e4.',\n'UXA-035':'\uc11c\ub85c \ub2e4\ub978 \uace0\uc815 \uc774\ub984\uacfc \uc11c\ubc84 \uc0dd\uc131 \uc9c0\ubb38\uc744 \uac00\uc9c4 \ub450 \ud3c9\uac00\uc758 \uc0c1\uc138\ub97c \uad6c\ubcc4\ud558\ub294 \uac80\uc99d\uc774 \ud544\uc694\ud569\ub2c8\ub2e4.',\n'UXA-041':'\ub450 \ub300\uc548\uc758 \uc774\ub984\ubcc4 \uc0c1\uc138\uc640 \uc2e4\uc81c \uc218\uc2e0 \uc11c\ubc84 projectionHash\ub97c \uc9c1\uc811 \ub300\uc870\ud574\uc57c \ud569\ub2c8\ub2e4.',\n'UXA-048':'\ube44\ud65c\uc131 \ud589\ub3d9\uc758 \ub208\uc5d0 \ubcf4\uc774\ub294 \uc774\uc720\ub97c \ud0a4\ubcf4\ub4dc\uc640 \ud130\uce58\ub85c \uc77d\ub294 \ub300\ud45c \uad00\ucc30\uc774 \ud544\uc694\ud569\ub2c8\ub2e4.',\n'UXA-063':'Main\uc758 Dark \uc0c1\ud0dc\uc5d0\uc11c\ub3c4 \uacf5\ud1b5 \ud589\ub3d9\uacfc \ub808\uc774\uc544\uc6c3\uc744 \uc9c1\uc811 \ud655\uc778\ud574\uc57c \ud569\ub2c8\ub2e4.',\n'UXA-064':'workflow \uc870\ud569 \uc800\uc7a5\u00b7\uace0\uc815\u00b7\uad8c\ub9ac \ubc18\ub840\uc758 \uc2e4\uc81c \uc644\ub8cc \ub85c\uadf8\ub97c \uc5f0\uacb0\ud574\uc57c \ud569\ub2c8\ub2e4.',\n'UXA-067':'\ud604\uc7ac \ub3d9\uacb0 \uc18c\uc2a4\uc758 J01-J10 \uc804\uccb4 \uc644\ub8cc \uacb0\uacfc\uc640 \ubcf4\uac15\ud55c \uc9c1\uc811 assertion\uc774 \ud544\uc694\ud569\ub2c8\ub2e4.',\n'UXA-068':'\ud6c4\uc18d \ud45c\uc2dc\u00b7\uadf8\ub9ac\ub4dc\u00b7fixture \uc218\uc815 \ub4a4 \ud604\uc7ac \uc18c\uc2a4\uc758 \ud654\uba74 \ud589\ub82c\uacfc \ud655\ub300\ub97c \uc7ac\uac80\uc99d\ud574\uc57c \ud569\ub2c8\ub2e4.',\n'UXA-077':'\uc9c4\ud589 \uc911 coverage\uc758 \uace0\uc815 \ucd9c\ub825 \uc138 \uacf3 \ubcf5\uc6d0\uacfc \ubcf4\ud638 \ud30c\uc77c156\uac1c \ucd5c\uc885 \ub300\uc0ac\ub97c \uae30\ub2e4\ub9bd\ub2c8\ub2e4.',\n}\nobserved=set(re.findall(r'^### (UXA-\\d+) .* \u2014 partial$',review.read_text(encoding='utf-8'),re.M))\nassert observed==set(reasons)\npaths=[plan/'acceptance.json',plan/'task-ledger.json',plan/'traceability.csv',plan/'04-task-cards.md']\nassert all(p.resolve().is_relative_to(root) and p.is_file() for p in paths)\noriginal={p:p.read_bytes() for p in paths}\na=json.loads(original[paths[0]])\nt=json.loads(original[paths[1]])\nassert len(a['criteria'])==78 and len(t['tasks'])==26\nassert sum(x['status']=='verified_local' for x in a['criteria'])==70\nassert sum(x['status']=='verified_local' for x in t['tasks'])==21\nnow=datetime.now(timezone.utc).isoformat()\nchanged_tasks={}\nfor item in a['criteria']:\n if item['id'] not in reasons: continue\n assert item['status']=='verified_local'\n item.setdefault('verificationReassessments',[]).append({\n  'utc':now,'previousStatus':item['status'],'currentStatus':'in_progress',\n  'review':review_rel,'reviewSha256':review_sha,'classification':'partial',\n  'reason':reasons[item['id']],'historicalEvidencePreserved':True,\n })\n item['status']='in_progress'\n if review_rel not in item.setdefault('evidence',[]): item['evidence'].append(review_rel)\n changed_tasks.setdefault(item['taskId'],[]).append(item['id'])\na['wholeQualityPassed']=False\nfor task in t['tasks']:\n if task['id'] not in changed_tasks: continue\n affected=changed_tasks[task['id']]\n if task['status']=='verified_local': task['status']='in_progress'\n note='2026-10-14 \ub3c5\ub9bd \uc758\ubbf8 \uac10\uc0ac \uc774\ud6c4 '+', '.join(affected)+'\uc758 \uc9c1\uc811 \uac80\uc99d \ub610\ub294 \ucd5c\uc885 \uacb0\uacfc\uac00 \ub354 \ud544\uc694\ud569\ub2c8\ub2e4. \uae30\uc874 \uc99d\uac70\ub294 \ud574\ub2f9 \uc2dc\uc810\uc758 \uc774\ub825\uc73c\ub85c \ubcf4\uc874\ud569\ub2c8\ub2e4.'\n task['notes']=task.get('notes','')+' '+note\n if review_rel not in task.setdefault('evidence',[]): task['evidence'].append(review_rel)\nreader=csv.DictReader(io.StringIO(original[paths[2]].decode('utf-8-sig')))\ncolumns=reader.fieldnames\nrows=list(reader)\nassert len(rows)==78 and len({r['\uc218\uc6a9\uae30\uc900'] for r in rows})==78\nstates={x['id']:x['status'] for x in a['criteria']}\nfor row in rows:\n if row['\uc218\uc6a9\uae30\uc900'] in reasons: row['\uc0c1\ud0dc']=states[row['\uc218\uc6a9\uae30\uc900']]\ncsv_out=io.StringIO(newline='')\nwriter=csv.DictWriter(csv_out,fieldnames=columns,lineterminator='\\r\\n')\nwriter.writeheader()\nwriter.writerows(rows)\ncards=original[paths[3]].decode('utf-8')\nfor task in t['tasks']:\n if task['id'] not in changed_tasks: continue\n pattern=rf'(## {task[\"id\"]} .*?)(?=\\n## UXP-|\\Z)'\n m=re.search(pattern,cards,re.S)\n assert m,task['id']\n block=m.group(1)\n block=re.sub(r'- \\[[ x]\\] (\ub85c\uceec \uc218\uc6a9 \ud655\uc778|\uc644\ub8cc) \u00b7',r'- [ ] \\1 \u00b7',block,count=1)\n note=' 2026-10-14 \ub3c5\ub9bd \uac10\uc0ac: '+' '.join(reasons[c] for c in changed_tasks[task['id']])\n block,n=re.subn(r'(\\*\\*Notes & Learnings:\\*\\*[^\\n]*)',lambda x:x.group(1)+note,block,count=1)\n assert n==1,task['id']\n cards=cards[:m.start()]+block+cards[m.end():]\nupdates={\n paths[0]:(json.dumps(a,ensure_ascii=False,indent=2)+'\\n').encode('utf-8'),\n paths[1]:(json.dumps(t,ensure_ascii=False,indent=2)+'\\n').encode('utf-8'),\n paths[2]:csv_out.getvalue().encode('utf-8'),\n paths[3]:cards.encode('utf-8'),\n}\nold_a=json.loads(original[paths[0]])\nold_t=json.loads(original[paths[1]])\nmutable={'status','evidence','verificationReassessments'}\nassert [{k:v for k,v in x.items() if k not in mutable} for x in old_a['criteria']]==[{k:v for k,v in x.items() if k not in mutable} for x in a['criteria']]\nmutable_t={'status','evidence','notes'}\nassert [{k:v for k,v in x.items() if k not in mutable_t} for x in old_t['tasks']]==[{k:v for k,v in x.items() if k not in mutable_t} for x in t['tasks']]\nassert sum(x['status']=='verified_local' for x in a['criteria'])==60\nassert sum(x['status']=='verified_local' for x in t['tasks'])==14\nrun=e/('semantic-reassessment-'+str(uuid.uuid4()))\nrun.mkdir()\nstaged={}\nrecords=[]\nfor i,p in enumerate(paths):\n backup=run/(str(i)+'.before')\n backup.write_bytes(original[p])\n assert backup.read_bytes()==original[p]\n temp=run/(str(i)+'.staged')\n temp.write_bytes(updates[p])\n assert temp.read_bytes()==updates[p]\n staged[p]=temp\n records.append({'path':p.relative_to(root).as_posix(),'beforeSha256':hashlib.sha256(original[p]).hexdigest(),'afterSha256':hashlib.sha256(updates[p]).hexdigest(),'backup':backup.relative_to(root).as_posix()})\nassert all(p.read_bytes()==original[p] for p in paths)\ncommitted=[]\ntry:\n for p in paths:\n  assert p.read_bytes()==original[p],str(p)\n  os.replace(staged[p],p)\n  committed.append(p)\n  assert p.read_bytes()==updates[p],str(p)\nexcept BaseException:\n for i,p in enumerate(reversed(committed)):\n  if p.read_bytes()!=updates[p]: raise RuntimeError('\ub3d9\uc2dc \ubcc0\uacbd\uc774 \uc788\uc5b4 \uc774 \ud30c\uc77c\uc744 \uc790\ub3d9 \ubcf5\uc6d0\ud558\uc9c0 \uc54a\uc2b5\ub2c8\ub2e4: '+str(p))\n  temp=run/('rollback-'+str(i))\n  temp.write_bytes(original[p])\n  os.replace(temp,p)\n raise\nrecord={'utc':now,'review':review_rel,'reviewSha256':review_sha,'demotedCriteria':list(reasons),'affectedTasks':changed_tasks,'criteriaVerifiedLocal':60,'tasksVerifiedLocal':14,'criteriaTotal':78,'tasksTotal':26,'criteriaConditionsUnchanged':True,'taskConditionsUnchanged':True,'historicalEvidencePreserved':True,'wholeQualityPassed':False,'files':records}\n(run/'receipt.json').write_text(json.dumps(record,ensure_ascii=False,indent=2),encoding='utf-8')\nprint(json.dumps({'receipt':(run/'receipt.json').relative_to(root).as_posix(),'criteriaVerifiedLocal':60,'tasksVerifiedLocal':14,'conditionsUnchanged':True,'wholeQualityPassed':False},ensure_ascii=False))\n"
+  ],
+  "cwd": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration",
+  "utcStart": "2026-10-14T05:09:50Z",
+  "preflight": {
+    "utc": "2026-10-14T05:09:50Z",
+    "roots": [
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-shared-guard-20261010",
+        "bytes": 1164676
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/captures",
+        "bytes": 29835507
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/final-gates/a33848bb-50f7-4f93-b2e6-5d59c074afba",
+        "bytes": 19031653
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/enterprise-test-runs",
+        "bytes": 53885837598
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/integration-engine-archive",
+        "bytes": 17847223
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.omc/reviews",
+        "bytes": 1606
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/output/acp-break-ui-20261012",
+        "bytes": 5189383
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/output/enterprise-ui-server",
+        "bytes": 19840908
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/output/enterprise-ui-v6v7",
+        "bytes": 25119025
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/output/playwright",
+        "bytes": 582502416
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/output/supply-chain-6e7e61-preservation-20261013",
+        "bytes": 1792669
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/output/token-supply-chain-final-quality-20261013",
+        "bytes": 1794567776
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/.data/enterprise-test-runs",
+        "bytes": 2303252486
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/acp-analysis-20261012",
+        "bytes": 1236619
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/acp-ui-20261012",
+        "bytes": 586265
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/output/enterprise-decision-implementation-20261010/dwi24-schema-drift-01",
+        "bytes": 2217903
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/output/enterprise-decision-implementation-20261010/dwi24-schema-drift-02",
+        "bytes": 1132110
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/output/enterprise-decision-implementation-20261010/dwi24-schema-drift-03",
+        "bytes": 53790936
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/output/enterprise-decision-implementation-20261010/dwi32-schema-drift-01",
+        "bytes": 2226385
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/output/enterprise-decision-implementation-20261010/i21-e5787-original-source",
+        "bytes": 12431
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/src/presentation/.design-autopilot",
+        "bytes": 78136863
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/src/presentation/.impeccable",
+        "bytes": 7215048
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/tca-lineage",
+        "bytes": 742883866
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/docs/operations/enterprise-ai-economics/ui-worker-canonical-browser-96ea1c00",
+        "bytes": 27828238
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/docs/operations/enterprise-ai-economics/ui-worker-counterfactual-shared-resource-browser",
+        "bytes": 6274112
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/canonical-browser/2c39ff7d-5502-4214-9302-f523389c2a76",
+        "bytes": 20866354
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/canonical-browser/a0f0bcc6-6e03-42ea-a460-a086ba0d898e",
+        "bytes": 188331
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/canonical-browser/b24a9579-8a81-48b7-8503-399a173d0516",
+        "bytes": 3658810
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/counterfactual-shared-resource/browser-connection",
+        "bytes": 100068426
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/user-preview/a4eca74e-185e-48d0-8038-80fb07e18fac",
+        "bytes": 11928836
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/user-preview/canonical-8d43a5b8-da99-4fed-8c67-c2a4b5de3033",
+        "bytes": 748208
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/user-preview/canonical-ready-2c6a19d2-3b4a-49b3-b811-38687dfaf7d2",
+        "bytes": 22053330
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/canonical-bridge-seed/native",
+        "bytes": 41337
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/canonical-ui-assembly/native",
+        "bytes": 28136
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/legacy-service-bridge/native",
+        "bytes": 184991
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/provider-input-consumers/native",
+        "bytes": 549224
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/provider-offerings-common/native",
+        "bytes": 172745
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/resume-20261010/native",
+        "bytes": 86723933
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-decision-workflow/implementation-20261010/native",
+        "bytes": 700169952
+      }
+    ],
+    "totalBytes": 60556906315,
+    "reservationBytes": 369098752,
+    "maxTotalBytes": 80000000000,
+    "freeBytes": 120471257088,
+    "minFreeBytes": 17179869184,
+    "cleanup": false,
+    "formalNodeGuardMeasurement": true
+  },
+  "reservationArithmeticalOnly": true,
+  "realCustomerAuthOrDB": false
+}

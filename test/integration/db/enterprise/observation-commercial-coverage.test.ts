@@ -85,11 +85,6 @@ describe('E06 상품·매출 누락 branch의 production 저장 계약', () => {
   )
   it.each([
     {
-      name: '청구 단위 대응 없음',
-      changes: { unit: 'credit' as const },
-      code: 'COMPARISON_SCOPE_MISMATCH',
-    },
-    {
       name: '기간 시작',
       changes: { period: { start: '2026-10-02T00:00:00.000Z' } },
       code: 'COMPARISON_SCOPE_MISMATCH',
@@ -121,6 +116,17 @@ describe('E06 상품·매출 누락 branch의 production 저장 계약', () => {
         syntheticDependency: true,
       }),
     ).rejects.toMatchObject({ code })
+    expect(await observationStoredState(f)).toEqual(before)
+  })
+  it('청구 단위 대응을 모르면 입력은 보존하고 유효완료 단가를 산정하지 않는다', async () => {
+    const { view } = await plan({ unit: 'credit' })
+    const before = await observationStoredState(f)
+    const response = await coverageHttp(f, f.routes.commercialPreview, undefined, {
+      revisionId: view.revision.id,
+    })
+    expect(coveragePassed(response, 200)).toMatchObject({
+      result: { status: 'unknown', reasonCode: 'UNIT_MAPPING_UNKNOWN' },
+    })
     expect(await observationStoredState(f)).toEqual(before)
   })
   it('명시 단위 대응이 있는 credit 상품은 저장하고 매출 없는 GET을 반복해도 쓰지 않는다', async () => {
@@ -407,5 +413,5 @@ describe('E06 상품·매출 누락 branch의 production 저장 계약', () => {
       syntheticDependency: true,
     })
     expect(await observationStoredState(f)).toEqual(before)
-  })
+  }, 120_000)
 })

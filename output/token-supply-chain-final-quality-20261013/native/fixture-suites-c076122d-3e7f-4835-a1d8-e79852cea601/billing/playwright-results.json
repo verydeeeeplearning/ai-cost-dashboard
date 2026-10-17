@@ -1,0 +1,244 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\node_modules\\.pnpm\\@playwright+test@1.63.0\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--config",
+      "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\fixture-stage.config.ts"
+    ],
+    "configFile": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\fixture-stage.config.ts",
+    "rootDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/output/token-supply-chain-final-quality-20261013/native/fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601/billing/browser",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "enterprise-ui-v6v7/billing-measurement-regression.spec.ts",
+          "enterprise-ui-v6v7/billing-scope.spec.ts"
+        ],
+        "timeout": 300000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\\billing\\playwright-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "enterprise-ui-v6v7\\billing-measurement-regression.spec.ts",
+      "file": "enterprise-ui-v6v7/billing-measurement-regression.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "J07 기존 공수·품질 actual Next 저장·정정·재방문과 합성 계획",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 44819,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeEnabled\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('button', { name: '실적·경제성', exact: true })\nExpected: enabled\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeEnabled\" getByRole('button', { name: '실적·경제성', exact: true }) with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: '실적·경제성', exact: true })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeEnabled\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('button', { name: '실적·경제성', exact: true })\nExpected: enabled\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeEnabled\" getByRole('button', { name: '실적·경제성', exact: true }) with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: '실적·경제성', exact: true })\u001b[22m\n\n    at click (C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\repair-flows.ts:4:24)\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\billing-measurement-regression.spec.ts:36:14",
+                    "location": {
+                      "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\repair-flows.ts",
+                      "column": 24,
+                      "line": 4
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39menterprise-ui-v6v7\\repair-flows.ts:4\n\n  2 | export async function click(page: Page, name: string) {\n  3 |   const button = page.getByRole('button', { name, exact: true })\n> 4 |   await expect(button).toBeEnabled()\n    |                        ^\n  5 |   await button.click()\n  6 | }\n  7 | async function categoryScope(page: Page, included: string[]) {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\repair-flows.ts",
+                        "column": 24,
+                        "line": 4
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeEnabled\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('button', { name: '실적·경제성', exact: true })\nExpected: enabled\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeEnabled\" getByRole('button', { name: '실적·경제성', exact: true }) with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: '실적·경제성', exact: true })\u001b[22m\n\n\n   at enterprise-ui-v6v7\\repair-flows.ts:4\n\n  2 | export async function click(page: Page, name: string) {\n  3 |   const button = page.getByRole('button', { name, exact: true })\n> 4 |   await expect(button).toBeEnabled()\n    |                        ^\n  5 |   await button.click()\n  6 | }\n  7 | async function categoryScope(page: Page, included: string[]) {\n    at click (C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\repair-flows.ts:4:24)\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\billing-measurement-regression.spec.ts:36:14"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-14T02:36:15.077Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\\billing\\browser\\enterprise-ui-v6v7-billing-a5ea6-ctual-Next-저장·정정·재방문과-합성-계획-chromium\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\\billing\\browser\\enterprise-ui-v6v7-billing-a5ea6-ctual-Next-저장·정정·재방문과-합성-계획-chromium\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\\billing\\browser\\enterprise-ui-v6v7-billing-a5ea6-ctual-Next-저장·정정·재방문과-합성-계획-chromium\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\repair-flows.ts",
+                    "column": 24,
+                    "line": 4
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "15c1cfc7fafe532d2571-4c23f46176a58ccc70a0",
+          "file": "enterprise-ui-v6v7/billing-measurement-regression.spec.ts",
+          "line": 34,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "enterprise-ui-v6v7\\billing-scope.spec.ts",
+      "file": "enterprise-ui-v6v7/billing-scope.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "J07 청구 서버 import·명시정정·mapping CAS·현재head 비교·과거보존·재방문·모바일",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 38431,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('region', { name: '합성 청구 · 제한범위 비교', exact: true }).getByTestId('billing-import')\nExpected substring: \u001b[32m\"previewed\"\u001b[39m\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('region', { name: '합성 청구 · 제한범위 비교', exact: true }).getByTestId('billing-import') with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('region', { name: '합성 청구 · 제한범위 비교', exact: true }).getByTestId('billing-import')\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('region', { name: '합성 청구 · 제한범위 비교', exact: true }).getByTestId('billing-import')\nExpected substring: \u001b[32m\"previewed\"\u001b[39m\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('region', { name: '합성 청구 · 제한범위 비교', exact: true }).getByTestId('billing-import') with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('region', { name: '합성 청구 · 제한범위 비교', exact: true }).getByTestId('billing-import')\u001b[22m\n\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\billing-scope.spec.ts:87:53",
+                    "location": {
+                      "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\billing-scope.spec.ts",
+                      "column": 53,
+                      "line": 87
+                    },
+                    "snippet": "  85 |     el.click()\n  86 |   })\n> 87 |   await expect(panel.getByTestId('billing-import')).toContainText('previewed')\n     |                                                     ^\n  88 |   expect(network.filter((n) => n.path.endsWith('billing-demo-imports'))).toHaveLength(1)\n  89 |   const initialImport = await page.evaluate(() =>\n  90 |     sessionStorage.getItem('enterprise-server-ref:billingImport'),"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\billing-scope.spec.ts",
+                        "column": 53,
+                        "line": 87
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('region', { name: '합성 청구 · 제한범위 비교', exact: true }).getByTestId('billing-import')\nExpected substring: \u001b[32m\"previewed\"\u001b[39m\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('region', { name: '합성 청구 · 제한범위 비교', exact: true }).getByTestId('billing-import') with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('region', { name: '합성 청구 · 제한범위 비교', exact: true }).getByTestId('billing-import')\u001b[22m\n\n\n  85 |     el.click()\n  86 |   })\n> 87 |   await expect(panel.getByTestId('billing-import')).toContainText('previewed')\n     |                                                     ^\n  88 |   expect(network.filter((n) => n.path.endsWith('billing-demo-imports'))).toHaveLength(1)\n  89 |   const initialImport = await page.evaluate(() =>\n  90 |     sessionStorage.getItem('enterprise-server-ref:billingImport'),\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\billing-scope.spec.ts:87:53"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-14T02:37:00.933Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\\billing\\browser\\enterprise-ui-v6v7-billing-75e33--CAS·현재head-비교·과거보존·재방문·모바일-chromium\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\\billing\\browser\\enterprise-ui-v6v7-billing-75e33--CAS·현재head-비교·과거보존·재방문·모바일-chromium\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\\billing\\browser\\enterprise-ui-v6v7-billing-75e33--CAS·현재head-비교·과거보존·재방문·모바일-chromium\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\billing-scope.spec.ts",
+                    "column": 53,
+                    "line": 87
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "4fd47987e1aea1f3adcc-5a712b587ba9e7496cb6",
+          "file": "enterprise-ui-v6v7/billing-scope.spec.ts",
+          "line": 53,
+          "column": 5
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-14T02:36:14.552Z",
+    "duration": 85371.204,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}

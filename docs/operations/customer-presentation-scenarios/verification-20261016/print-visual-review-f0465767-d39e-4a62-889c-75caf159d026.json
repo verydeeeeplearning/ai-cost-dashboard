@@ -1,0 +1,49 @@
+{
+  "reviewed": true,
+  "passed": true,
+  "compiledBuild": "53fb0322-69fe-481a-9faa-888498101bdd",
+  "source": "docs/operations/customer-presentation-scenarios/verification-20261016/print-verification-56c50cfc-2b9c-4380-86a8-d50a589d303f.json",
+  "images": [
+    {
+      "path": "output/pdf/presentation-288b0c19-f49b-4693-b75a-efaf92e9c230/CS-A03-page-1.png",
+      "sha256": "e0390e29bf56d86a9470599707dd752eaa035d7189c6d17d918de46612e4caa5"
+    },
+    {
+      "path": "output/pdf/presentation-288b0c19-f49b-4693-b75a-efaf92e9c230/CS-A03-page-2.png",
+      "sha256": "e880a3236919776877f50366b94b9c64624b964f0bbf92f51d16461e82e4f08b"
+    },
+    {
+      "path": "output/pdf/presentation-288b0c19-f49b-4693-b75a-efaf92e9c230/CS-I01-page-1.png",
+      "sha256": "6d8a6e779d6ee90b223f55c1c57eb91f06631ab3cc340f1f5d960ab305d955d3"
+    },
+    {
+      "path": "output/pdf/presentation-288b0c19-f49b-4693-b75a-efaf92e9c230/CS-I01-page-2.png",
+      "sha256": "28bd5f74e38c61e7f27d6d4a5b5f948887f627bb288cfe6f844aa50de8c041c6"
+    },
+    {
+      "path": "output/pdf/presentation-288b0c19-f49b-4693-b75a-efaf92e9c230/CS-H03-page-1.png",
+      "sha256": "50f9bc46784ddca9b1e8b8fbb01aaa737eaa14523c136d7319d76ec533265c97"
+    },
+    {
+      "path": "output/pdf/presentation-288b0c19-f49b-4693-b75a-efaf92e9c230/CS-H03-page-21.png",
+      "sha256": "9b605784994838401884e7000f3751eea36975d2291dfe17e4dfb5bbb2dda756"
+    },
+    {
+      "path": "output/pdf/presentation-288b0c19-f49b-4693-b75a-efaf92e9c230/CS-H05-page-1.png",
+      "sha256": "628e01e99c4a2a6835c61fb547958f6f96b202368865b6e71dbcddc9cc085a18"
+    },
+    {
+      "path": "output/pdf/presentation-288b0c19-f49b-4693-b75a-efaf92e9c230/CS-H05-page-3.png",
+      "sha256": "7fc546032d8904b45a8bad39dd6eecd09920156efe0da4d57e1c8f2d3a24adde"
+    }
+  ],
+  "observations": [
+    "선택한8개PNG를view_image로직접확인했습니다. 모든PDF페이지의육안검사를뜻하지않습니다.",
+    "4사례첫페이지모두본문이시작하며제목만있는큰빈페이지가없습니다.",
+    "A03날짜가가로문장으로읽히고120USD/525USD가각대안아래에표시됩니다.",
+    "I01의280000/130000및미확인관측매출을읽을수있습니다.",
+    "H03고유결과950및현재측정내역1/63표시를읽을수있습니다. 전체내역을한번에인쇄한것으로확대하지않습니다.",
+    "H05의400건부분표본과SAMPLE_SCOPE_INCOMPLETE가보존돼있습니다.",
+    "독립텍스트대사는4PDF전체의기대값과화면·printDOM을비교했고오류0입니다."
+  ]
+}

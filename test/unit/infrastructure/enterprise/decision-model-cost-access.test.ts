@@ -82,6 +82,21 @@ function setup(models = [model()]) {
   }
 }
 describe('고정 v4 모델 원천의 현재 권리와 유한 부모 DAG', () => {
+  it('보고는 별도 원천 목적을 전달하며 일반 읽기 cache로 보고 거부를 우회하지 않습니다', async () => {
+    const f = setup(),
+      source = line(f.fixed)
+    await f.adapter.requireAccess(context, boundary, [source], 'read')
+    f.authorize.mockImplementation(async (_context, fixed, _tx, purpose) => {
+      if (purpose === 'internal_report') throw new PlatformError('EVIDENCE_ACCESS_REVOKED')
+      return fixed
+    })
+    await expect(
+      f.adapter.requireAccess(context, boundary, [source], 'internal_report'),
+    ).rejects.toMatchObject({ code: 'EVIDENCE_ACCESS_REVOKED' })
+    f.authorize.mockResolvedValue(f.fixed)
+    await f.adapter.requireAccess(context, boundary, [source], 'internal_report')
+    expect(f.authorize).toHaveBeenLastCalledWith(context, f.fixed, f.tx, 'internal_report')
+  })
   it('동일 snapshot의 중복 모델 검사는 재사용하고 actor/purpose/새 snapshot은 분리한다', async () => {
     const f = setup(),
       source = line(f.fixed)

@@ -225,6 +225,21 @@ export function ReferenceVersionField({
         <span id={`${id}-version-hint`} className={styles.srOnly}>
           {hint}
         </span>
+        {watch.latest?.offline ? (
+          <span className={styles.versionStatus} role="status">
+            오프라인 · 마지막 동기화 {watch.latest.syncedAt?.slice(0, 10) ?? '확인 필요'}
+          </span>
+        ) : null}
+        {watch.latest?.source === 'fallback' && !watch.latest.offline ? (
+          <span className={styles.versionStatus} role="status">
+            현재 자료를 확인하지 못했습니다. 기존 계산은 유지합니다.
+          </span>
+        ) : null}
+        {watch.changed && published === scenario.releaseId ? (
+          <span className={styles.versionStatus} role="status">
+            새 공개 자료가 있습니다. 새 평가에서 적용할 수 있습니다.
+          </span>
+        ) : null}
         {published === undefined || published === scenario.releaseId ? null : (
           <button
             type="button"

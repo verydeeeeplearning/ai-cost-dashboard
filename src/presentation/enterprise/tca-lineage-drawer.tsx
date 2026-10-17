@@ -126,7 +126,7 @@ export function TcaLineageDrawer({
                   · {row.includedInTotal ? '총비용 포함' : '총비용 제외'}
                 </p>
                 <p>
-                  출처 {l.origin} · {l.evidenceLevel} · 책임 역할 {l.ownerRole} · 합성 의존{' '}
+                  출처 {l.origin} · {l.evidenceLevel} · 책임 역할 {l.ownerRole} · 예시 입력 의존{' '}
                   {l.provenance.syntheticDependency ? '있음' : '없음'}
                 </p>
                 <p>

@@ -1,0 +1,86 @@
+
+Running 2 tests using 1 worker
+
+(node:312924) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 [chromium] › test\e2e\enterprise-ui-v6v7\billing-measurement-regression.spec.ts:34:5 › J07 기존 공수·품질 actual Next 저장·정정·재방문과 합성 계획 (19.3s)
+(node:329916) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  2 [chromium] › test\e2e\enterprise-ui-v6v7\billing-scope.spec.ts:53:5 › J07 청구 서버 import·명시정정·mapping CAS·현재head 비교·과거보존·재방문·모바일 (1.9m)
+
+
+  1) [chromium] › test\e2e\enterprise-ui-v6v7\billing-measurement-regression.spec.ts:34:5 › J07 기존 공수·품질 actual Next 저장·정정·재방문과 합성 계획 
+
+    Error: locator.selectOption: Error: strict mode violation: getByLabel('실적 종류') resolved to 2 elements:
+        1) <select aria-label="청구 업무 실적 종류">…</select> aka getByLabel('청구 업무 실적 종류')
+        2) <select>…</select> aka getByLabel('실적 종류결과 완료품질 · 공동 판정공수 · 원단위 시간청구 · 위의 고정 CSV 경로 이용')
+
+    Call log:
+      - waiting for getByLabel('실적 종류')
+
+
+      39 |     .click()
+      40 |   for (const kind of ['labor', 'quality']) {
+    > 41 |     await page.getByLabel('실적 종류').selectOption(kind)
+         |                                    ^
+      42 |     await page.getByLabel('실적 코호트 ID').fill(`${kind}-${randomUUID()}`)
+      43 |     await click(page, '같은 종류의 합성 실적 예시 불러오기')
+      44 |     await click(page, '서버 실적 미리보기 저장')
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\enterprise-ui-v6v7\billing-measurement-regression.spec.ts:41:36
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-4246856f-a87a-46b3-91da-a7fbb6b0fdb5\billing\browser\enterprise-ui-v6v7-billing-a5ea6-ctual-Next-저장·정정·재방문과-합성-계획-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\token-supply-chain-final-quality-20261013\native\fixture-suites-4246856f-a87a-46b3-91da-a7fbb6b0fdb5\billing\browser\enterprise-ui-v6v7-billing-a5ea6-ctual-Next-저장·정정·재방문과-합성-계획-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-4246856f-a87a-46b3-91da-a7fbb6b0fdb5\billing\browser\enterprise-ui-v6v7-billing-a5ea6-ctual-Next-저장·정정·재방문과-합성-계획-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\token-supply-chain-final-quality-20261013\native\fixture-suites-4246856f-a87a-46b3-91da-a7fbb6b0fdb5\billing\browser\enterprise-ui-v6v7-billing-a5ea6-ctual-Next-저장·정정·재방문과-합성-계획-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [chromium] › test\e2e\enterprise-ui-v6v7\billing-scope.spec.ts:53:5 › J07 청구 서버 import·명시정정·mapping CAS·현재head 비교·과거보존·재방문·모바일 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByRole('region', { name: '합성 청구 · 제한범위 비교', exact: true }).getByRole('alert')
+    Expected substring: "HTTP 409"
+    Received string:    "다른 변경이 있습니다. 표시 결과를 초기화했습니다. 최신 내용을 다시 조회하고 남은 입력과 비교하세요."
+    Timeout: 30000ms
+
+    Call log:
+      - Expect "toContainText" getByRole('region', { name: '합성 청구 · 제한범위 비교', exact: true }).getByRole('alert') with timeout 30000ms
+      - waiting for getByRole('region', { name: '합성 청구 · 제한범위 비교', exact: true }).getByRole('alert')
+        57 × locator resolved to <p role="alert">다른 변경이 있습니다. 표시 결과를 초기화했습니다. 최신 내용을 다시 조회하고 남은 입력…</p>
+           - unexpected value "다른 변경이 있습니다. 표시 결과를 초기화했습니다. 최신 내용을 다시 조회하고 남은 입력과 비교하세요."
+
+
+      146 |   await panel.getByRole('button', { name: '청구 확정·정정 확인', exact: true }).click()
+      147 |   await save.click()
+    > 148 |   await expect(panel.getByRole('alert')).toContainText('HTTP 409')
+          |                                          ^
+      149 |   expect((await stats(request)).counts.review_signals).toBe(countsAfterBase.review_signals)
+      150 |   await panel.getByRole('button', { name: '현재 권한으로 청구 다시 조회', exact: true }).click()
+      151 |   await expect(panel.getByTestId('billing-import')).toContainText('previewed')
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\enterprise-ui-v6v7\billing-scope.spec.ts:148:42
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-4246856f-a87a-46b3-91da-a7fbb6b0fdb5\billing\browser\enterprise-ui-v6v7-billing-75e33--CAS·현재head-비교·과거보존·재방문·모바일-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\token-supply-chain-final-quality-20261013\native\fixture-suites-4246856f-a87a-46b3-91da-a7fbb6b0fdb5\billing\browser\enterprise-ui-v6v7-billing-75e33--CAS·현재head-비교·과거보존·재방문·모바일-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-4246856f-a87a-46b3-91da-a7fbb6b0fdb5\billing\browser\enterprise-ui-v6v7-billing-75e33--CAS·현재head-비교·과거보존·재방문·모바일-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\token-supply-chain-final-quality-20261013\native\fixture-suites-4246856f-a87a-46b3-91da-a7fbb6b0fdb5\billing\browser\enterprise-ui-v6v7-billing-75e33--CAS·현재head-비교·과거보존·재방문·모바일-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [chromium] › test\e2e\enterprise-ui-v6v7\billing-measurement-regression.spec.ts:34:5 › J07 기존 공수·품질 actual Next 저장·정정·재방문과 합성 계획 
+    [chromium] › test\e2e\enterprise-ui-v6v7\billing-scope.spec.ts:53:5 › J07 청구 서버 import·명시정정·mapping CAS·현재head 비교·과거보존·재방문·모바일 

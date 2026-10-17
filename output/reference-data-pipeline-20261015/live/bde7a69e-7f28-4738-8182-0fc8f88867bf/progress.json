@@ -1,0 +1,156 @@
+{
+  "verificationId": "bde7a69e-7f28-4738-8182-0fc8f88867bf",
+  "boundary": "real-public-ecb-fetch-local-memory-pglite-synthetic-catalog-and-identity-no-production-writes",
+  "startedAt": "2026-10-15T14:13:08.679Z",
+  "stage": "calculation",
+  "syntheticCatalogReleaseId": "pub-20261015-ae2d68f55010",
+  "runId": "7154ccba-7de1-4bbf-bc8e-989fdadf5903",
+  "collected": {
+    "runId": "7154ccba-7de1-4bbf-bc8e-989fdadf5903",
+    "sourceId": "8ffd190e-aa9d-4f6a-b461-6344d0ba0f0d",
+    "status": "completed",
+    "pageCount": 1,
+    "recordCount": 11,
+    "lastErrorCode": null
+  },
+  "evidence": [
+    {
+      "safeResponseMetadata": {
+        "etag": "W/\"cffcdc3bdf8cd1e1de338f6ce91ecd7c\"",
+        "status": 200,
+        "contentType": "application/json; charset=utf-8"
+      },
+      "id": "4b7b6841-b626-4b0a-97dd-b7ef00cf3ab8",
+      "sourceId": "8ffd190e-aa9d-4f6a-b461-6344d0ba0f0d",
+      "runId": "7154ccba-7de1-4bbf-bc8e-989fdadf5903",
+      "scope": {
+        "kind": "public"
+      },
+      "sourceUrl": "https://api.frankfurter.dev/v2/rates",
+      "pageIndex": 0,
+      "rawHash": "83e4f600be64b8ddf0959e84327184fc0e971ec989f97ba16717ba66edf0acd3",
+      "byteLength": 704,
+      "contentType": "application/json",
+      "observedAt": "2026-10-15T14:13:10.514Z",
+      "parserVersion": "frankfurter-ecb/1"
+    }
+  ],
+  "beforeReview": {
+    "runId": "7154ccba-7de1-4bbf-bc8e-989fdadf5903",
+    "stage": "collection",
+    "reason": "INITIAL_FX_REVIEW_REQUIRED",
+    "status": "held",
+    "sourceId": "8ffd190e-aa9d-4f6a-b461-6344d0ba0f0d",
+    "releaseId": null,
+    "updatedAt": "2026-10-15T14:13:10.609Z",
+    "snapshotId": null,
+    "verifiedAt": null,
+    "changeSetId": null,
+    "publishedAt": null,
+    "changeSetRevisionId": null,
+    "consecutiveFailures": 0
+  },
+  "execution": {
+    "runId": "7154ccba-7de1-4bbf-bc8e-989fdadf5903",
+    "stage": "complete",
+    "reason": null,
+    "status": "completed",
+    "sourceId": "8ffd190e-aa9d-4f6a-b461-6344d0ba0f0d",
+    "releaseId": null,
+    "updatedAt": "2026-10-15T14:13:10.888Z",
+    "snapshotId": "dd5f9129-9498-4097-8e9e-22777bc3f913",
+    "verifiedAt": "2026-10-15T14:13:08.679Z",
+    "changeSetId": null,
+    "publishedAt": "2026-10-15T14:13:08.679Z",
+    "changeSetRevisionId": null,
+    "consecutiveFailures": 0
+  },
+  "input": {
+    "schemaVersion": 5,
+    "releaseId": "pub-20261015-ae2d68f55010",
+    "workloadSetId": "enterprise",
+    "pricingCondition": "reserved_1_year",
+    "periods": [
+      {
+        "periodId": "Y1",
+        "employees": "6000"
+      },
+      {
+        "periodId": "Y2",
+        "employees": "30000"
+      },
+      {
+        "periodId": "Y3",
+        "employees": "90000"
+      }
+    ],
+    "workloads": [
+      {
+        "workloadId": "productivity",
+        "requiredTier": "basic",
+        "dataRequirement": "any",
+        "participationRates": {
+          "Y1": "0.8",
+          "Y2": "0.8",
+          "Y3": "0.8"
+        }
+      },
+      {
+        "workloadId": "data-analysis",
+        "requiredTier": "balanced",
+        "dataRequirement": "any",
+        "participationRates": {
+          "Y1": "0.5",
+          "Y2": "0.5",
+          "Y3": "0.5"
+        }
+      },
+      {
+        "workloadId": "research",
+        "requiredTier": "balanced",
+        "dataRequirement": "any",
+        "participationRates": {
+          "Y1": "0.3",
+          "Y2": "0.3",
+          "Y3": "0.3"
+        }
+      },
+      {
+        "workloadId": "agentic",
+        "requiredTier": "flagship",
+        "dataRequirement": "any",
+        "participationRates": {
+          "Y1": "0.02",
+          "Y2": "0.03",
+          "Y3": "0.03"
+        }
+      }
+    ],
+    "selection": {
+      "agentic": "open-api-flagship",
+      "research": "neocloud-a100",
+      "productivity": "open-api-basic",
+      "data-analysis": "open-api-balanced"
+    },
+    "baselineSelection": {
+      "agentic": "closed-api-flagship",
+      "research": "closed-api-balanced",
+      "productivity": "closed-api-basic",
+      "data-analysis": "closed-api-balanced"
+    },
+    "references": {
+      "publicReleaseId": "pub-20261015-ae2d68f55010",
+      "contractReleaseId": null,
+      "contractPolicy": "public_only",
+      "valuationDate": "2026-10-15",
+      "exchangeRateRevisionId": "d55afdde-d4cc-477c-92f8-0ad90f302cd6",
+      "throughputSelections": [],
+      "exchangeRate": {
+        "rate": "1345.9",
+        "asOf": "2026-10-15",
+        "provider": "ECB"
+      }
+    },
+    "displayCurrency": "KRW"
+  }
+}

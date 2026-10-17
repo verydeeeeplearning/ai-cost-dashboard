@@ -25,7 +25,12 @@ export const DAILY_COLLECTION_CONCURRENCY = 2
 const UNFINISHED_LIMIT = 20
 
 export type DailyRunOutcome =
-  'executed' | 'already_completed' | 'in_progress' | 'not_started' | 'error'
+  | 'executed'
+  | 'post_processing_only'
+  | 'already_completed'
+  | 'in_progress'
+  | 'not_started'
+  | 'error'
 
 export interface DailyCollectionDto {
   /** 예약 실행의 UTC 날짜(YYYY-MM-DD)다. */
@@ -41,6 +46,10 @@ export interface DailyCollectionOptions {
 }
 
 export interface RunDailyCollectionDependencies {
+  readonly pipeline?: {
+    shouldCollect(source: CatalogSourceRecord): Promise<boolean>
+    pendingRuns(): Promise<readonly IngestionRunDto[]>
+  }
   readonly unitOfWork: UnitOfWork<IngestionTransactionalPorts>
   readonly connectors: SourceConnectorResolver
   readonly create: Pick<CreateIngestionRun, 'execute'>
@@ -74,15 +83,23 @@ export class RunDailyCollection {
       unfinished: await tx.ingestion.listUnfinishedRuns('scheduled', startedAt, UNFINISHED_LIMIT),
     }))
     const include = options.include ?? (() => true)
-    const collectable = sources.filter(
+    const eligible = sources.filter(
       (source) =>
         scheduledSource(source) && include(source) && collectProblemOf(source, connectors) === null,
     )
+    const collectable: typeof eligible = []
+    for (const source of eligible)
+      if (!this.dependencies.pipeline || (await this.dependencies.pipeline.shouldCollect(source)))
+        collectable.push(source)
     const collectableIds = new Set(collectable.map((source) => source.id))
     const queue: IngestionRunDto[] = unfinished
       .filter((run) => collectableIds.has(run.sourceId))
       .map((run: IngestionRunRecord) => ingestionRunDto(run))
+    for (const pending of (await this.dependencies.pipeline?.pendingRuns()) ?? [])
+      if (collectableIds.has(pending.sourceId) && !queue.some((run) => run.runId === pending.runId))
+        queue.push(pending)
     for (const source of collectable) {
+      if (queue.some((run) => run.sourceId === source.id)) continue
       const run = await create.execute(context, {
         sourceId: source.id,
         slot: date,
@@ -108,13 +125,17 @@ export class RunDailyCollection {
     run: IngestionRunDto,
     deadline: Date,
   ): Promise<IngestionRunDto & { readonly outcome: DailyRunOutcome }> {
-    if (run.status === 'completed') return { ...run, outcome: 'already_completed' }
+    if (run.status === 'completed' && !this.dependencies.pipeline)
+      return { ...run, outcome: 'already_completed' }
     const now = new Date(this.dependencies.clock.now())
     if (now.getTime() + INGESTION_PAGE_RESERVE_MS > deadline.getTime())
       return { ...run, outcome: 'not_started' }
     try {
       const result = await this.dependencies.executor.execute(context, run.runId, { deadline })
-      return { ...result, outcome: 'executed' }
+      return {
+        ...result,
+        outcome: run.status === 'completed' ? 'post_processing_only' : 'executed',
+      }
     } catch (error) {
       if (error instanceof PlatformError && error.code === 'INGESTION_RUN_IN_PROGRESS')
         return { ...run, outcome: 'in_progress' }

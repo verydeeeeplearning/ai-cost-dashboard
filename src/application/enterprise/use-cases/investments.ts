@@ -1,4 +1,5 @@
 import { evidenceTargets, requireEvidenceReferenceAccess } from '../evidence-reference-access'
+import { projectPortfolioChoiceDisplays } from '../mappers/portfolio-choice-display'
 import { resolveDecisionTargetReferences } from '../decision-target-access'
 import type { Hasher } from '@/application/ports/hasher'
 import type { IdGenerator } from '@/application/ports/id-generator'
@@ -61,6 +62,7 @@ import type { StoredPortfolioEvaluation } from '../ports/portfolio-repository'
 import { investmentToJson } from '../dtos/investment-json'
 import { evaluatePortfolioReview } from './evaluate-portfolio'
 import { EnterpriseDecisions } from './decisions'
+import type { SupplyChainComparisonHydrator } from '../ports/supply-chain-comparison-hydrator'
 import type { EvaluatePortfolioInput } from '../dtos/portfolio-evaluation'
 
 type Fields<T> = Omit<T, keyof EnterpriseScope | keyof EnterpriseRevision>
@@ -121,6 +123,7 @@ export class EnterpriseInvestments {
       readonly hasher: Hasher
       readonly ids: IdGenerator
       readonly capabilities: EnterpriseCapabilities
+      readonly supplyChainHydrator?: SupplyChainComparisonHydrator
     },
   ) {}
   private write<T>(
@@ -422,7 +425,15 @@ export class EnterpriseInvestments {
       await tx.currentAccess.requireReadAccess(
         this.request(context, input.scope, action, references),
       )
-      return { identity, revision }
+      const choiceDisplays =
+        kind === 'portfolio'
+          ? await projectPortfolioChoiceDisplays(
+              input.scope,
+              (revision as PortfolioRevision).choices,
+              tx,
+            )
+          : undefined
+      return { identity, revision, ...(choiceDisplays === undefined ? {} : { choiceDisplays }) }
     })
     await this.dependencies.unitOfWork.readSnapshot(async (tx) => {
       await tx.currentAccess.requireReadAccess(
@@ -437,6 +448,13 @@ export class EnterpriseInvestments {
         if (fresh.revision.payloadHash !== value.revision.payloadHash)
           throw new PlatformError('FINGERPRINT_CHANGED')
         await this.loadPortfolioInputs(tx, context, fresh.revision, 'enterprise.read')
+        const displays = await projectPortfolioChoiceDisplays(
+          input.scope,
+          fresh.revision.choices,
+          tx,
+        )
+        if (canonicalJson(displays) !== canonicalJson(value.choiceDisplays))
+          throw new PlatformError('STALE_REVISION')
       }
     })
     return value
@@ -463,7 +481,9 @@ export class EnterpriseInvestments {
       )
       const evaluation = present(
         (await tx.evaluations.getById(portfolio, choice.evaluationRunId)) ??
-          (await tx.evaluations.getWorkflowById(portfolio, choice.evaluationRunId)),
+          (await tx.evaluations.getWorkflowById(portfolio, choice.evaluationRunId)) ??
+          (await tx.evaluations.getSupplyChainById?.(portfolio, choice.evaluationRunId)) ??
+          null,
       )
       if (
         !same(alternative.caseRevisionId, choice.caseRevisionId) ||
@@ -472,6 +492,26 @@ export class EnterpriseInvestments {
       )
         throw new PlatformError('FINGERPRINT_CHANGED')
       const owner = present(await tx.cases.getRevision(portfolio, choice.caseRevisionId))
+      if (evaluation.document.format === 'ai-cost-dashboard/token-supply-chain-evaluation') {
+        const checked = await new EnterpriseDecisions(
+          this.dependencies,
+        ).readSupplyChainEvaluationInSnapshot(
+          context,
+          {
+            scope: { organizationId: portfolio.organizationId, dataMode: portfolio.dataMode },
+            caseId: owner.entityId,
+            evaluationRunId: evaluation.id,
+          },
+          tx,
+          purpose,
+        )
+        if (
+          checked.id !== evaluation.id ||
+          checked.caseRevisionId !== evaluation.caseRevisionId ||
+          canonicalJson(checked.document) !== canonicalJson(evaluation.document)
+        )
+          throw new PlatformError('FINGERPRINT_CHANGED')
+      }
       if (evaluation.document.format === 'ai-cost-dashboard/decision-workflow-evaluation') {
         await new EnterpriseDecisions(this.dependencies).readWorkflowEvaluationInSnapshot(
           context,
@@ -703,9 +743,10 @@ export class EnterpriseInvestments {
       fingerprint: string
     },
     tx: EnterpriseReadPorts,
+    action: PlatformAction = 'enterprise.read',
   ) {
-    await tx.currentAccess.requireReadAccess(this.request(context, input.scope, 'enterprise.read'))
-    return (await this.fixed(tx, context, input, 'enterprise.read')).evaluation
+    await tx.currentAccess.requireReadAccess(this.request(context, input.scope, action))
+    return (await this.fixed(tx, context, input, action)).evaluation
   }
   private async fixed(
     tx: EnterpriseReadPorts,
@@ -723,12 +764,12 @@ export class EnterpriseInvestments {
     )
     if (evaluation.document.fingerprint !== input.fingerprint)
       throw new PlatformError('FINGERPRINT_CHANGED')
-    const { revision } = await this.target(tx, {
+    const { identity, revision } = await this.target(tx, {
       ...input,
       revisionId: evaluation.portfolioRevisionId,
     })
     const loaded = await this.loadPortfolioInputs(tx, context, revision, action)
-    return { evaluation, revision, references: loaded.references }
+    return { evaluation, identity, revision, references: loaded.references }
   }
   async decide(
     context: RequestContext,
@@ -908,6 +949,12 @@ export class EnterpriseInvestments {
       await tx.currentAccess.requireWriteAccess(
         this.request(context, input.scope, 'portfolio.approve', fixed.references),
       )
+      if (
+        input.command !== 'release' &&
+        (fixed.identity.archivedAt !== null ||
+          !same(fixed.identity.currentRevisionId, fixed.revision.id))
+      )
+        throw new PlatformError('STALE_REVISION')
       const current = await tx.budgetLinks.lockCurrentAllocationLink(
         input.scope,
         input.allocationId,
@@ -955,6 +1002,14 @@ export class EnterpriseInvestments {
           mapping.budgetBasis !== baseline.budgetBasis
         )
           throw new PlatformError('STALE_REVISION')
+        await requireEvidenceReferenceAccess(
+          tx,
+          context,
+          input.scope,
+          mapping.evidence,
+          (await tx.baselineMappings.readMappingEvidenceTargets?.(input.scope, mapping.id)) ?? [],
+          'process',
+        )
         const linked = linkReservedBudget(
           authorization,
           current,
@@ -1203,6 +1258,7 @@ export class EnterpriseInvestments {
       portfolioId: string
       expectedAuthorizationId: string
       command: string
+      periodMappingRevisionId?: string
     },
     tx: EnterpriseTransactionalPorts,
   ) {
@@ -1219,8 +1275,21 @@ export class EnterpriseInvestments {
       tx,
       'portfolio.approve',
     )
-    if (input.command === 'link')
+    if (input.command === 'link') {
       await tx.currentAccess.requireWriteAccess(this.request(context, input.scope, 'project.read'))
+      if (!input.periodMappingRevisionId) throw new PlatformError('VALIDATION_REQUIRED')
+      const mapping = present(
+        await tx.baselineMappings.getMappingRevision(input.scope, input.periodMappingRevisionId),
+      )
+      await requireEvidenceReferenceAccess(
+        tx,
+        context,
+        input.scope,
+        mapping.evidence,
+        (await tx.baselineMappings.readMappingEvidenceTargets?.(input.scope, mapping.id)) ?? [],
+        'process',
+      )
+    }
   }
   async reviseAllocation(
     context: RequestContext,
@@ -1352,7 +1421,7 @@ export class EnterpriseInvestments {
     context: RequestContext,
     input: { scope: EnterpriseScope; revisionId: string },
   ) {
-    const result = await this.dependencies.unitOfWork.readSnapshot(async (tx) => {
+    const value = await this.dependencies.unitOfWork.readSnapshot(async (tx) => {
       await tx.currentAccess.requireReadAccess(this.request(context, input.scope, 'project.read'))
       const revision = present(
         await tx.baselineMappings.getMappingRevision(input.scope, input.revisionId),
@@ -1373,11 +1442,11 @@ export class EnterpriseInvestments {
           context,
           input.scope,
           'project.read',
-          evidenceReferences(input.scope, result.evidence),
+          evidenceReferences(input.scope, value.evidence),
         ),
       ),
     )
-    return result
+    return value
   }
   async authorizeResourceReplay(
     context: RequestContext,

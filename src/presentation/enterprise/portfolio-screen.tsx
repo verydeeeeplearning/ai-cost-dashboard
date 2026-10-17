@@ -227,7 +227,7 @@ export function PortfolioScreen({
                 type="button"
                 disabled
                 className={styles.columns}
-                title="이 시연은 모든 항목을 표시합니다."
+                title="모든 항목을 표시합니다."
               >
                 표시 항목
                 <EnterpriseIcon name="chevron" />
@@ -347,13 +347,9 @@ export function PortfolioScreen({
               className={styles.save}
               disabled={!onSaveReview || !canSaveReview || saving}
               onClick={onSaveReview}
-              title={
-                onSaveReview ? '이 브라우저의 합성 시연에만 저장합니다.' : dto.actions.save.reason
-              }
+              title={onSaveReview ? '이 브라우저에 검토안을 저장합니다.' : dto.actions.save.reason}
             >
-              {onSaveReview
-                ? '+ 선택한 항목으로 시연 검토안 저장'
-                : '+ 선택한 항목으로 새 대안 저장'}
+              {onSaveReview ? '+ 선택한 항목으로 검토안 저장' : '+ 선택한 항목으로 새 대안 저장'}
             </button>
             <span>
               {selected.length}개 항목 선택됨 (
@@ -377,7 +373,7 @@ export function PortfolioScreen({
                 {over ? '예산 한도 초과' : '예산 한도 확인'}
               </h3>
               {!selectedEvidence.selected && (
-                <p className={styles.evidenceEmpty}>선택 조합에서 제외된 후보의 합성 근거입니다.</p>
+                <p className={styles.evidenceEmpty}>선택 조합에서 제외된 후보의 근거입니다.</p>
               )}
               <p>
                 현재 선택안은 예산을{' '}
@@ -434,7 +430,7 @@ export function PortfolioScreen({
                 {selectedEvidence.name}
               </h3>
               <PlatformTabs
-                label="합성 근거 자료 종류"
+                label="근거 자료 종류"
                 items={[
                   { id: 'cost', label: `원가·계약 근거 (${selectedEvidence.evidenceCount})` },
                   { id: 'quality', label: `품질 자료 (${qualityEvidenceCount})` },
@@ -451,7 +447,7 @@ export function PortfolioScreen({
               >
                 <table
                   className={styles.evidenceTable}
-                  aria-label={`${selectedEvidence.name} 합성 근거 자료`}
+                  aria-label={`${selectedEvidence.name} 근거 자료`}
                 >
                   <thead>
                     <tr>
@@ -481,7 +477,7 @@ export function PortfolioScreen({
                 </table>
                 {evidence.length === 0 && (
                   <p className={styles.evidenceEmpty}>
-                    이 합성 과제에는 미리보기 자료가 연결되지 않았습니다.
+                    이 과제에는 미리보기 자료가 연결되지 않았습니다.
                   </p>
                 )}
               </div>

@@ -1,0 +1,469 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |dom| test/unit/presentation/enterprise/public-evidence-transfer.test.tsx (8 tests | 8 failed) 6508ms
+   ❯ 현재 안건의 공개 근거 전달 (8)
+     × 공개 선택만으로 요청하지 않고 명시 preview는 4축 미확인과 원값0을 보존합니다 117ms
+     × 명시 저장은 고정 preview와 기대 개정만 보내며 성공 개정을 부모에 전달합니다 1072ms
+     × 출처 선택이 바뀌면 이전 preview 응답을 버리고 요청을 취소합니다 50ms
+     × 권한 회수는 이전 화면을 비우고 늦은 저장 성공을 현재 부모에 전달하지 않습니다 1068ms
+     × 409는 공개 선택과 조회 내용을 보존하고 현재 안건 재확인을 요청합니다 1047ms
+     × 완료 미확인 재시도는 같은 저장 본문과 멱등 키를 사용합니다 1052ms
+     × 같은 동작의 중복 클릭은 저장 한 번으로 제한합니다 1066ms
+     × 권한을 다시 얻어도 이전 권한의 preview를 캐시로 복원하지 않습니다 1035ms
+ ❯ |dom| test/unit/presentation/enterprise/decision-supply-chain-comparison.test.tsx (3 tests | 1 failed) 348ms
+   ❯ 서버 공급망 비교표·근거·다음 행동 (3)
+     × 같은 표에서 실제 0원·미확인 비용·분리 조건을 읽고 미확인 품질을 0%로 만들지 않습니다 236ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/decision-supply-chain-comparison.test.tsx > 서버 공급망 비교표·근거·다음 행동 > 같은 표에서 실제 0원·미확인 비용·분리 조건을 읽고 미확인 품질을 0%로 만들지 않습니다
+TestingLibraryElementError: Unable to find an element with the text: 0원. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<tr>[39m
+  [36m<th[39m
+    [33mdata-label[39m=[32m"대안·판정"[39m
+    [33mscope[39m=[32m"row"[39m
+  [36m>[39m
+    [0m확인된 기준안[0m
+    [36m<div>[39m
+      [0m필수 조건 미충족[0m
+    [36m</div>[39m
+  [36m</th>[39m
+  [36m<td[39m
+    [33mdata-confirm[39m=[32m"대안 원가"[39m
+    [33mdata-label[39m=[32m"원가·포함 범위"[39m
+  [36m>[39m
+    [36m<span[39m
+      [33mclass[39m=[32m"_value_331e76"[39m
+      [33mdata-status[39m=[32m"calculated"[39m
+    [36m>[39m
+      [36m<span[39m
+        [33mclass[39m=[32m"_amount_331e76"[39m
+        [33mtitle[39m=[32m"₩0"[39m
+      [36m>[39m
+        [0m₩0[0m
+      [36m</span>[39m
+    [36m</span>[39m
+    [36m<div>[39m
+      [0m전체 TCA 범위[0m
+    [36m</div>[39m
+  [36m</td>[39m
+  [36m<td[39m
+    [33mdata-confirm[39m=[32m"동일 모집단 공동 결과"[39m
+    [33mdata-label[39m=[32m"공동 결과·단가"[39m
+  [36m>[39m
+    [36m<div>[39m
+      [0m등록 결과 미확인[0m
+    [36m</div>[39m
+    [36m<div>[39m
+      [0m동등 결과 단가 미확인[0m
+    [36m</div>[39m
+  [36m</td>[39m
+  [36m<td[39m
+    [33mdata-label[39m=[32m"품질"[39m
+  [36m>[39m
+    [36m<div>[39m
+      [0m미충족[0m
+    [36m</div>[39m
+  [36m</td>[39m
+  [36m<td[39m
+    [33mdata-label[39m=[32m"SLO"[39m
+  [36m/>[39m
+  [36m<td[39m
+    [33mdata-label[39m=[32m"능력·언어"[39m
+  [36m/>[39m
+  [36m<td[39m
+    [33mdata-label[39m=[32m"정책"[39m
+  [36m/>[39m
+  [36m<td[39m
+    [33mdata-label[39m=[32m"근거"[39m
+  [36m>[39m
+    [36m<button[39m
+      [33mclass[39m=[32m"_button_ab6d17"[39m
+      [33mtype[39m=[32m"button"[39m
+    [36m>[39m
+      [0m조건과 근거 보기[0m
+    [36m</button>[39m
+  [36m</td>[39m
+[36m</tr>[39m
+ ❯ Object.getElementError node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ test/unit/presentation/enterprise/decision-supply-chain-comparison.test.tsx:33:29
+     31|     const table = screen.getByRole('table', { name: '같은 업무의 공급망 대안 비교'…
+     32|     const baseline = within(table).getByRole('row', { name: /확인된 기준안/ …
+     33|     expect(within(baseline).getByText('0원')).toBeInTheDocument()
+       |                             ^
+     34|     expect(within(baseline).getByText('필수 조건 미충족')).toBeInTheDocument()
+     35|     const candidate = within(table).getByRole('row', { name: /미확인 후보/ …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/public-evidence-transfer.test.tsx > 현재 안건의 공개 근거 전달 > 공개 선택만으로 요청하지 않고 명시 preview는 4축 미확인과 원값0을 보존합니다
+Error: expect(element).toBeDisabled()
+
+Received element is not disabled:
+  <button
+  type="button"
+/>
+ ❯ test/unit/presentation/enterprise/public-evidence-transfer.test.tsx:50:26
+     48|     expect(f.previewEvidenceTransfer).not.toHaveBeenCalled()
+     49|     expect(f.saveEvidenceTransfer).not.toHaveBeenCalled()
+     50|     expect(saveButton()).toBeDisabled()
+       |                          ^
+     51|     await readPreview()
+     52|     expect(f.previewEvidenceTransfer).toHaveBeenCalledWith(scope,uid(3…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/public-evidence-transfer.test.tsx > 현재 안건의 공개 근거 전달 > 명시 저장은 고정 preview와 기대 개정만 보내며 성공 개정을 부모에 전달합니다
+TestingLibraryElementError: Unable to find an element with the text: 고정 공개 후보. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<section[39m
+      [33maria-label[39m=[32m"회사 검토 후보 전달"[39m
+    [36m>[39m
+      [36m<button[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [0m회사 조건 미리보기[0m
+      [36m</button>[39m
+      [36m<button[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [0m대안 초안 저장[0m
+      [36m</button>[39m
+    [36m</section>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<section[39m
+      [33maria-label[39m=[32m"회사 검토 후보 전달"[39m
+    [36m>[39m
+      [36m<button[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [0m회사 조건 미리보기[0m
+      [36m</button>[39m
+      [36m<button[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [0m대안 초안 저장[0m
+      [36m</button>[39m
+    [36m</section>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ readPreview test/unit/presentation/enterprise/public-evidence-transfer.test.tsx:42:16
+     40| async function readPreview() {
+     41|   await userEvent.click(previewButton())
+     42|   await screen.findByText('고정 공개 후보')
+       |                ^
+     43| }
+     44|
+ ❯ test/unit/presentation/enterprise/public-evidence-transfer.test.tsx:60:74
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/public-evidence-transfer.test.tsx > 현재 안건의 공개 근거 전달 > 출처 선택이 바뀌면 이전 preview 응답을 버리고 요청을 취소합니다
+TypeError: Cannot read properties of undefined (reading '3')
+ ❯ test/unit/presentation/enterprise/public-evidence-transfer.test.tsx:72:59
+     70|     f.previewEvidenceTransfer.mockImplementation(()=>new Promise(resol…
+     71|     const ui = render(<PublicEvidenceTransfer {...f.props}/>); await u…
+     72|     const signal = f.previewEvidenceTransfer.mock.calls[0]![3]!
+       |                                                           ^
+     73|     ui.rerender(<PublicEvidenceTransfer {...f.props} selection={{kind:…
+     74|       modelKey:'model',scenarioId:'8k/1k',precision:'FP8',hardwareId:'…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/public-evidence-transfer.test.tsx > 현재 안건의 공개 근거 전달 > 권한 회수는 이전 화면을 비우고 늦은 저장 성공을 현재 부모에 전달하지 않습니다
+TestingLibraryElementError: Unable to find an element with the text: 고정 공개 후보. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<section[39m
+      [33maria-label[39m=[32m"회사 검토 후보 전달"[39m
+    [36m>[39m
+      [36m<button[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [0m회사 조건 미리보기[0m
+      [36m</button>[39m
+      [36m<button[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [0m대안 초안 저장[0m
+      [36m</button>[39m
+    [36m</section>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<section[39m
+      [33maria-label[39m=[32m"회사 검토 후보 전달"[39m
+    [36m>[39m
+      [36m<button[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [0m회사 조건 미리보기[0m
+      [36m</button>[39m
+      [36m<button[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [0m대안 초안 저장[0m
+      [36m</button>[39m
+    [36m</section>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ readPreview test/unit/presentation/enterprise/public-evidence-transfer.test.tsx:42:16
+     40| async function readPreview() {
+     41|   await userEvent.click(previewButton())
+     42|   await screen.findByText('고정 공개 후보')
+       |                ^
+     43| }
+     44|
+ ❯ test/unit/presentation/enterprise/public-evidence-transfer.test.tsx:83:64
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/9]⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/public-evidence-transfer.test.tsx > 현재 안건의 공개 근거 전달 > 409는 공개 선택과 조회 내용을 보존하고 현재 안건 재확인을 요청합니다
+TestingLibraryElementError: Unable to find an element with the text: 고정 공개 후보. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<section[39m
+      [33maria-label[39m=[32m"회사 검토 후보 전달"[39m
+    [36m>[39m
+      [36m<button[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [0m회사 조건 미리보기[0m
+      [36m</button>[39m
+      [36m<button[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [0m대안 초안 저장[0m
+      [36m</button>[39m
+    [36m</section>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<section[39m
+      [33maria-label[39m=[32m"회사 검토 후보 전달"[39m
+    [36m>[39m
+      [36m<button[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [0m회사 조건 미리보기[0m
+      [36m</button>[39m
+      [36m<button[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [0m대안 초안 저장[0m
+      [36m</button>[39m
+    [36m</section>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ readPreview test/unit/presentation/enterprise/public-evidence-transfer.test.tsx:42:16
+     40| async function readPreview() {
+     41|   await userEvent.click(previewButton())
+     42|   await screen.findByText('고정 공개 후보')
+       |                ^
+     43| }
+     44|
+ ❯ test/unit/presentation/enterprise/public-evidence-transfer.test.tsx:94:53
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/9]⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/public-evidence-transfer.test.tsx > 현재 안건의 공개 근거 전달 > 완료 미확인 재시도는 같은 저장 본문과 멱등 키를 사용합니다
+TestingLibraryElementError: Unable to find an element with the text: 고정 공개 후보. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<section[39m
+      [33maria-label[39m=[32m"회사 검토 후보 전달"[39m
+    [36m>[39m
+      [36m<button[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [0m회사 조건 미리보기[0m
+      [36m</button>[39m
+      [36m<button[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [0m대안 초안 저장[0m
+      [36m</button>[39m
+    [36m</section>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<section[39m
+      [33maria-label[39m=[32m"회사 검토 후보 전달"[39m
+    [36m>[39m
+      [36m<button[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [0m회사 조건 미리보기[0m
+      [36m</button>[39m
+      [36m<button[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [0m대안 초안 저장[0m
+      [36m</button>[39m
+    [36m</section>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ readPreview test/unit/presentation/enterprise/public-evidence-transfer.test.tsx:42:16
+     40| async function readPreview() {
+     41|   await userEvent.click(previewButton())
+     42|   await screen.findByText('고정 공개 후보')
+       |                ^
+     43| }
+     44|
+ ❯ test/unit/presentation/enterprise/public-evidence-transfer.test.tsx:105:53
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/9]⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/public-evidence-transfer.test.tsx > 현재 안건의 공개 근거 전달 > 같은 동작의 중복 클릭은 저장 한 번으로 제한합니다
+TestingLibraryElementError: Unable to find an element with the text: 고정 공개 후보. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<section[39m
+      [33maria-label[39m=[32m"회사 검토 후보 전달"[39m
+    [36m>[39m
+      [36m<button[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [0m회사 조건 미리보기[0m
+      [36m</button>[39m
+      [36m<button[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [0m대안 초안 저장[0m
+      [36m</button>[39m
+    [36m</section>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<section[39m
+      [33maria-label[39m=[32m"회사 검토 후보 전달"[39m
+    [36m>[39m
+      [36m<button[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [0m회사 조건 미리보기[0m
+      [36m</button>[39m
+      [36m<button[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [0m대안 초안 저장[0m
+      [36m</button>[39m
+    [36m</section>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ readPreview test/unit/presentation/enterprise/public-evidence-transfer.test.tsx:42:16
+     40| async function readPreview() {
+     41|   await userEvent.click(previewButton())
+     42|   await screen.findByText('고정 공개 후보')
+       |                ^
+     43| }
+     44|
+ ❯ test/unit/presentation/enterprise/public-evidence-transfer.test.tsx:115:53
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/9]⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/public-evidence-transfer.test.tsx > 현재 안건의 공개 근거 전달 > 권한을 다시 얻어도 이전 권한의 preview를 캐시로 복원하지 않습니다
+TestingLibraryElementError: Unable to find an element with the text: 고정 공개 후보. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<section[39m
+      [33maria-label[39m=[32m"회사 검토 후보 전달"[39m
+    [36m>[39m
+      [36m<button[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [0m회사 조건 미리보기[0m
+      [36m</button>[39m
+      [36m<button[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [0m대안 초안 저장[0m
+      [36m</button>[39m
+    [36m</section>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<section[39m
+      [33maria-label[39m=[32m"회사 검토 후보 전달"[39m
+    [36m>[39m
+      [36m<button[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [0m회사 조건 미리보기[0m
+      [36m</button>[39m
+      [36m<button[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [0m대안 초안 저장[0m
+      [36m</button>[39m
+    [36m</section>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ readPreview test/unit/presentation/enterprise/public-evidence-transfer.test.tsx:42:16
+     40| async function readPreview() {
+     41|   await userEvent.click(previewButton())
+     42|   await screen.findByText('고정 공개 후보')
+       |                ^
+     43| }
+     44|
+ ❯ test/unit/presentation/enterprise/public-evidence-transfer.test.tsx:122:85
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/9]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  9 failed | 2 passed (11)
+   Start at  05:02:39
+   Duration  10.66s (tests 66%, environment 21%, setup 6%, transform 5%, import 3%)
+

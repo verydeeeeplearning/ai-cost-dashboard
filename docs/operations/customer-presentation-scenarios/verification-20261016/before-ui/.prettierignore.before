@@ -1,0 +1,340 @@
+graft/
+src/infrastructure/tca/archives/tca-c613be.mjs
+src/infrastructure/tca/archives/tca-c613be.json
+src/infrastructure/tca/archives/legacy-projection-789f16.mjs
+src/infrastructure/tca/archives/legacy-projection-789f16.json
+src/infrastructure/enterprise/archives/decision-analysis-f411.mjs
+src/infrastructure/enterprise/archives/decision-analysis-f411.json
+.graft/
+# 디자인 도구(Design Autopilot, Impeccable)의 작업 기록과 결정 자료다.
+.design-autopilot/
+.impeccable/
+# generated and vendored
+# 비활성 검토·복원 원문을 자동 서식 검사·수정에서 제외한다.
+_DELETE_REVIEW/
+.data/
+.playwright-mcp/
+.next/
+.next-platform/
+.playwright-cli/
+output/playwright/
+output/enterprise-local-shares/
+output/enterprise-ui-exports/
+out/
+coverage/
+captures/
+playwright-report/
+test-results/
+test-results-platform/
+node_modules/
+pnpm-lock.yaml
+# drizzle-kit이 생성하고, 갱신하는 마이그레이션 기록(journal, snapshot)
+drizzle/meta/
+next-env.d.ts
+
+# source material and authored documents
+sources/
+source-cells.json
+source-review.json
+reviewed-sources.json
+*.md
+
+# 수집 커넥터 계약 시험의 실제 공개 응답이다. 원문 바이트를 유지한다(2D 7-1).
+test/support/ingestion/
+
+# 고정 METR 원문과 별도 숫자·날짜 투영의 출처 해시를 유지합니다.
+test/fixtures/model-performance/metr-20261013/
+src/infrastructure/reference-data/model-benchmarks/metr/2026-10-13-pinned.json
+
+# 원문 복원 stage와 guard·coverage 원기록은 실행 당시 bytes를 유지합니다.
+output/legacy-projection-78258-preservation-20261013/
+output/token-supply-chain-final-quality-20261013/native/
+# 기존 비밀값 가림 실행기의 config 경로만 바꾼 검증용 사본입니다.
+output/token-supply-chain-final-quality-20261013/platform-runner.mjs
+
+# TCA 설계의 고정 원문·독립 시안·검토 증거는 원본 바이트를 유지한다.
+docs/design/tca-clustermax/
+
+# 병렬 작업 도구의 실행 상태는 제품 서식 검사 대상이 아니다.
+.omx/
+
+# 브라우저 runner/HTTP snapshot의 원본 바이트와 기록된 SHA256을 보존한다.
+docs/operations/enterprise-ai-economics/ui-integration/browser-results.json
+docs/operations/enterprise-ai-economics/ui-integration/evidence-manifest.json
+docs/operations/enterprise-ai-economics/ui-integration/final-stats.json
+docs/operations/enterprise-ai-economics/ui-integration/evidence/*.json
+docs/operations/enterprise-ai-economics/ui-worker/evidence/browser-results.json
+docs/operations/enterprise-ai-economics/ui-worker-followup/evidence/browser-results.json
+docs/operations/enterprise-ai-economics/ui-worker-server/evidence/*.json
+# generator가 정확한 바이트를 대사하는 고정 상수이며 check:static에서 검사한다.
+src/application/tca/engine-artifact.ts
+docs/operations/enterprise-ai-economics/full-regression/font-evidence/demo-browser-results.json
+
+# 고정 생성 아카이브는 source/bundle SHA 검사가 정확 바이트를 검증한다.
+src/infrastructure/tca/archives/tca-a57e3c.mjs
+
+# 로컬 규모 계측 원문은 아래 manifest가 raw bytes SHA256을 대사한다.
+docs/operations/enterprise-ai-economics/performance/*.json
+docs/operations/enterprise-ai-economics/performance/server-browser-evidence/**/*.json
+docs/operations/enterprise-ai-economics/performance/server-browser-evidence/browser/.last-run.json
+
+# E06 native coverage·시험 원문은 source SHA·V8 위치·hit count를 보존한다.
+# source-price/verification.json의 6개 raw artifact SHA256으로 Git bytes를 검증한다.
+docs/operations/enterprise-ai-economics/observations-coverage/baseline-coverage-summary.json
+docs/operations/enterprise-ai-economics/observations-coverage/coverage-evidence.json
+docs/operations/enterprise-ai-economics/observations-coverage/fixture-calendar-trial-tests.json
+docs/operations/enterprise-ai-economics/observations-coverage/native-selected-branches.json
+docs/operations/enterprise-ai-economics/observations-coverage/owning-coverage-summary.json
+docs/operations/enterprise-ai-economics/observations-coverage/owning-tests.json
+
+# UI 최종 runner·HTTP·검증 manifest 원문은 owner의 SHA256 정책으로 별도 대사한다.
+# 텍스트는 CRLF→LF, PNG/PDF는 raw bytes이며 제품 소스는 계속 서식을 검사한다.
+docs/operations/enterprise-ai-economics/ui-worker-server-final/evidence/**/*.json
+docs/operations/enterprise-ai-economics/ui-worker-server-final/evidence-manifest.json
+docs/operations/enterprise-ai-economics/ui-worker-server-final/progress.json
+docs/operations/enterprise-ai-economics/ui-worker-server-final/verification-results.json
+
+# 전체 V8 summary 원문은 coverage-after-leafs의 raw SHA와 native 분기를 보존한다.
+docs/operations/enterprise-ai-economics/full-regression/coverage-after-leafs/coverage-summary.json
+
+# 실제 P01 PDF parser/원본문서 JSON bytes와 검증 hash를 보존한다.
+docs/operations/enterprise-ai-economics/pf-q4-p01-server/evidence/original-report.json
+docs/operations/enterprise-ai-economics/pf-q4-p01-server/evidence/original-parsed.json
+docs/operations/enterprise-ai-economics/pf-q4-p01-server/evidence/after-head-revision-report.json
+docs/operations/enterprise-ai-economics/pf-q4-p01-server/evidence/after-head-revision-parsed.json
+
+# 실제 저장 receipt와 build 명령 원문은 durable-review-exports/manifest.json의 raw SHA로 검증한다.
+docs/operations/enterprise-ai-economics/durable-review-exports/artifacts/stored-receipt.json
+docs/operations/enterprise-ai-economics/durable-review-exports/build-command.json
+
+# UI와 공유 native 결과의 원본 bytes는 각 evidence manifest의 SHA256으로 검사한다.
+docs/operations/enterprise-ai-economics/ui-worker-exports/*.json
+docs/operations/enterprise-ai-economics/ui-worker-exports/evidence/**/*.json
+docs/operations/enterprise-ai-economics/local-review-share-browser/*.json
+docs/operations/enterprise-ai-economics/local-review-share-browser/evidence/**/*.json
+
+# native 전체 회귀 원문은 raw SHA를 보존한다.
+docs/operations/enterprise-ai-economics/full-regression/999283e-native-coverage/*.json
+
+# Native V1/V2 and current-rights proof bytes are verified by artifact manifests.
+docs/operations/enterprise-ai-economics/evidence-acceptance-v1-v2/evidence/
+docs/operations/enterprise-ai-economics/current-rights-write-guard/*.json
+
+docs/operations/enterprise-ai-economics/v5-integration-verification/*.json
+# 95fe 실행 묶음은 독립 archive SHA로 정확 바이트를 검증한다.
+src/infrastructure/tca/archives/tca-95fe79.mjs
+
+# Source projection identity is verified by its generator.
+src/application/tca/legacy-plan-projection-artifact.ts
+
+docs/operations/enterprise-ai-economics/legacy-plan-projection/*.json
+
+docs/operations/enterprise-ai-economics/legacy-plan-ledger-api/*.json
+
+docs/operations/enterprise-ai-economics/evidence-acceptance-v1-v2-followup/evidence/
+
+docs/operations/enterprise-ai-economics/decision-source-rights-repair/*.json
+
+# 새 보관 원문·실행 bundle의 정확 bytes는 archive verifier로 검증한다.
+src/infrastructure/tca/archives/tca-979377.mjs
+src/infrastructure/tca/archives/legacy-projection-92e21d.mjs
+
+docs/operations/enterprise-ai-economics/engine-preservation-979-92/*.json
+
+docs/operations/enterprise-ai-economics/fixed-review-evaluation-target/*.json
+docs/operations/enterprise-ai-economics/engine-preservation-953-aaa/native/
+docs/operations/enterprise-ai-economics/evidence-d4-reverify/evidence/
+docs/operations/enterprise-ai-economics/ui-worker-v6v7-shell-followup/evidence/
+docs/operations/enterprise-ai-economics/public-evidence-reference-boundary/native/
+docs/operations/enterprise-ai-economics/ui-common-context-csv/native/
+docs/operations/enterprise-ai-economics/next-route-entry-composition/native/
+docs/operations/enterprise-ai-economics/evidence-contract-correction/evidence/
+docs/operations/enterprise-ai-economics/public-evidence-http-contract/native/
+docs/operations/enterprise-ai-economics/billing-confirmation-atomic-hook/native/
+docs/operations/enterprise-ai-economics/public-tail-latency-consumer/native/
+docs/operations/enterprise-ai-economics/portfolio-state-composition/native/
+docs/operations/enterprise-ai-economics/portfolio-state-read/*.json
+docs/operations/enterprise-ai-economics/public-tail-latency-api/native/
+docs/operations/enterprise-ai-economics/evidence-retention-consumer/native/
+docs/operations/enterprise-ai-economics/ui-portfolio-state-integration/native/
+docs/operations/enterprise-ai-economics/tca-public-tail-consumer/native/
+src/infrastructure/tca/archives/tca-11a0b9.mjs
+src/infrastructure/tca/archives/tca-11a0b9.json
+src/infrastructure/tca/archives/tca-a9065b.mjs
+src/infrastructure/tca/archives/tca-a9065b.json
+src/infrastructure/tca/archives/legacy-projection-7bf631.mjs
+src/infrastructure/tca/archives/legacy-projection-7bf631.json
+src/infrastructure/tca/archives/legacy-projection-b93c41.mjs
+src/infrastructure/tca/archives/legacy-projection-b93c41.json
+docs/operations/enterprise-ai-economics/unit-charge-production/native/**
+docs/operations/enterprise-ai-economics/next-route-context-contract/native/**
+
+# Exact preserved native artifacts; code and authored schema remain checked.
+docs/operations/enterprise-ai-economics/**/artifacts/**
+docs/operations/enterprise-ai-economics/**/evidence/**
+docs/operations/enterprise-ai-economics/**/native/**
+docs/operations/enterprise-ai-economics/billing-scope/production/native-manifest.json
+docs/operations/enterprise-ai-economics/billing-scope/test-results.json
+docs/operations/enterprise-ai-economics/customer-review-clone/checks.json
+docs/operations/enterprise-ai-economics/customer-review-clone/green-expanded.json
+docs/operations/enterprise-ai-economics/customer-review-clone/green.json
+docs/operations/enterprise-ai-economics/customer-review-clone/owning.json
+docs/operations/enterprise-ai-economics/customer-review-clone/red.json
+docs/operations/enterprise-ai-economics/customer-review-clone/regression.json
+docs/operations/enterprise-ai-economics/customer-review-materials-leaf/baseline-regression.json
+docs/operations/enterprise-ai-economics/customer-review-materials-leaf/green-expanded.json
+docs/operations/enterprise-ai-economics/customer-review-materials-leaf/green-initial.json
+docs/operations/enterprise-ai-economics/customer-review-materials-leaf/green-second.json
+docs/operations/enterprise-ai-economics/customer-review-materials-leaf/owning-final.json
+docs/operations/enterprise-ai-economics/customer-review-materials-leaf/owning.json
+docs/operations/enterprise-ai-economics/customer-review-materials-leaf/red.json
+docs/operations/enterprise-ai-economics/customer-review-materials-leaf/regression-initial.json
+docs/operations/enterprise-ai-economics/customer-review-materials-leaf/regression.json
+docs/operations/enterprise-ai-economics/customer-review-production/source-manifest.json
+docs/operations/enterprise-ai-economics/decision-readiness-consumer/manifest.json
+docs/operations/enterprise-ai-economics/engine-preservation-953-aaa/artifact-manifest.json
+docs/operations/enterprise-ai-economics/full-regression/4100210-native-red/command.json
+docs/operations/enterprise-ai-economics/full-regression/4100210-native-red/css-repair-results.json
+docs/operations/enterprise-ai-economics/full-regression/4100210-native-red/evidence-manifest.json
+docs/operations/enterprise-ai-economics/full-regression/4100210-native-red/source-verification.json
+docs/operations/enterprise-ai-economics/public-evidence-reference-boundary/artifact-manifest.json
+docs/operations/enterprise-ai-economics/repairs/j01-public-candidates/contract-response.json
+docs/operations/enterprise-ai-economics/support-charge-consumer/source-manifest.json
+docs/operations/enterprise-ai-economics/t08-charge-units/checks-initial.json
+docs/operations/enterprise-ai-economics/t08-charge-units/checks.json
+docs/operations/enterprise-ai-economics/t08-charge-units/green-initial.json
+docs/operations/enterprise-ai-economics/t08-charge-units/owning.json
+docs/operations/enterprise-ai-economics/t08-charge-units/red.json
+docs/operations/enterprise-ai-economics/t08-charge-units/regression.json
+docs/operations/enterprise-ai-economics/ui-common-context-csv/acceptance-summary.json
+docs/operations/enterprise-ai-economics/ui-common-context-csv/artifact-manifest.json
+docs/operations/enterprise-ai-economics/ui-worker-v6v7-followup/artifact-manifest.json
+docs/operations/enterprise-ai-economics/ui-worker-v6v7-followup/browser-results-summary.json
+docs/operations/enterprise-ai-economics/ui-worker-v6v7-followup/criterion-results.json
+docs/operations/enterprise-ai-economics/ui-worker-v6v7-followup/journey-results.json
+docs/operations/enterprise-ai-economics/ui-worker-v6v7-followup/prior-report-preservation.json
+docs/operations/enterprise-ai-economics/ui-worker-v6v7-followup/remaining-dependencies.json
+docs/operations/enterprise-ai-economics/ui-worker-v6v7-followup/source-manifest.json
+docs/operations/enterprise-ai-economics/ui-worker-v6v7-followup/verification-results.json
+docs/operations/enterprise-ai-economics/ui-worker-v6v7-mapping-read-followup/verification-results.json
+docs/operations/enterprise-ai-economics/ui-worker-v6v7-portfolio-state-followup/verification-results.json
+docs/operations/enterprise-ai-economics/ui-worker-v6v7-repair/parent-checkpoint-manifest.json
+docs/operations/enterprise-ai-economics/ui-worker-v6v7-repair/server-journal.json
+docs/operations/enterprise-ai-economics/ui-worker-v6v7-shell-followup/artifact-manifest.json
+docs/operations/enterprise-ai-economics/ui-worker-v6v7-shell-followup/browser-results-summary.json
+docs/operations/enterprise-ai-economics/ui-worker-v6v7-shell-followup/context-query-projection.json
+docs/operations/enterprise-ai-economics/ui-worker-v6v7-shell-followup/criterion-results.json
+docs/operations/enterprise-ai-economics/ui-worker-v6v7-shell-followup/journey-results.json
+docs/operations/enterprise-ai-economics/ui-worker-v6v7-shell-followup/prior-report-preservation.json
+docs/operations/enterprise-ai-economics/ui-worker-v6v7-shell-followup/remaining-dependencies.json
+docs/operations/enterprise-ai-economics/ui-worker-v6v7-shell-followup/source-manifest.json
+docs/operations/enterprise-ai-economics/ui-worker-v6v7-shell-followup/status-summary.json
+docs/operations/enterprise-ai-economics/ui-worker-v6v7-shell-followup/verification-results.json
+src/infrastructure/import/archives/billing-csv-1/manifest.json
+src/infrastructure/tca/archives/legacy-projection-aaa49a.mjs
+src/infrastructure/tca/archives/tca-953320.mjs
+docs/operations/enterprise-ai-economics/full-regression/test-storage-mitigation/native/**
+# J07/J08 native 브라우저·서버·원본 JSON은 worker manifest의 bytes를 보존한다.
+docs/operations/enterprise-ai-economics/ui-worker-j07-billing/evidence/**
+docs/operations/enterprise-ai-economics/ui-worker-j08-materials/evidence/**
+
+docs/operations/enterprise-ai-economics/ui-worker-j07-j08-full-followup/evidence/**
+docs/operations/enterprise-ai-economics/billing-scope/ledger-materialization/native/**
+# 최초 whole 실패·수리 실행의 원본 bytes는 별도 manifest로 대사합니다.
+docs/operations/enterprise-ai-economics/repairs/final-quality-oracles-20261009/native/**
+# 수신한 UI98개 원본은 committed Git bytes와 manifest를 직접 대사합니다.
+docs/operations/enterprise-ai-economics/ui-worker-counterfactual-shared-resource-connected/evidence/**
+
+# 수신한 UI 원본 manifest는 committed bytes를 보존한다.
+docs/operations/enterprise-ai-economics/ui-worker-tca-lineage/evidence-manifest.json
+docs/operations/enterprise-ai-economics/ui-worker-counterfactual-shared-resource-browser/evidence-manifest.json
+docs/operations/enterprise-ai-economics/provider-offerings-leaf-20261009/artifacts/**
+
+# 공급 소비의 원래 실행 로그·JSON 증거를 bytes 그대로 보존한다.
+src/infrastructure/tca/archives/tca-5aca7d.mjs
+src/infrastructure/tca/archives/tca-5aca7d.json
+src/infrastructure/tca/archives/legacy-projection-735568.mjs
+src/infrastructure/tca/archives/legacy-projection-735568.json
+src/infrastructure/tca/archives/tca-e2b887.mjs
+src/infrastructure/tca/archives/tca-e2b887.json
+src/infrastructure/tca/archives/legacy-projection-aed0b3.mjs
+src/infrastructure/tca/archives/legacy-projection-aed0b3.json
+src/infrastructure/enterprise/archives/decision-analysis-b03f.mjs
+src/infrastructure/enterprise/archives/decision-analysis-b03f.json
+docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi21-browser-analysis/**
+docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi21-browser-analysis-final/**
+docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi21-browser-analysis-verified/**
+docs/operations/enterprise-ai-economics/provider-input-consumers/native/**
+
+# 재개 전후의 RED/GREEN 원본 출력과 저장 감시 기록을 보존합니다.
+docs/operations/enterprise-decision-workflow/implementation-20261010/native/**
+docs/operations/enterprise-ai-economics/canonical-bridge-seed/native/**
+docs/operations/enterprise-ai-economics/resume-20261010/native/**
+docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi23-browser/**
+docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi23-browser-review/**
+docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi23-browser-review-final/**
+docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi23-browser-verified/**
+docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi23-browser-theme/**
+docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi17-browser-reconciliation/**
+
+# 인수인계에서 고정한 원본 증거·수신 manifest의 바이트를 보존합니다.
+docs/handoff/handoff-state-20261009.json
+docs/operations/enterprise-ai-economics/canonical-ui-assembly/proof-manifest.json
+docs/operations/enterprise-ai-economics/legacy-service-bridge/proof-manifest.json
+docs/operations/enterprise-ai-economics/provider-input-consumers/proof-manifest.json
+docs/operations/enterprise-ai-economics/provider-offerings-common/proof-manifest.json
+docs/operations/enterprise-ai-economics/ui-worker-canonical-connections/raw/**
+docs/operations/enterprise-ai-economics/ui-worker-recognition-canonical-receipt/raw/**
+docs/operations/enterprise-ai-economics/ui-worker-counterfactual-shared-resource-browser/verification-results.json
+docs/operations/enterprise-ai-economics/ui-worker-tca-lineage/pending-ee-ux08-assembly.json
+docs/operations/enterprise-ai-economics/ui-worker-tca-lineage/pending-ee-ux08-patch-check.json
+
+# 72a3는 변경 전 원문과 실행 묶음을 archive verifier로 대사합니다.
+src/infrastructure/enterprise/archives/decision-analysis-72a3.mjs
+src/infrastructure/enterprise/archives/decision-analysis-72a3.json
+
+src/infrastructure/enterprise/archives/decision-analysis-2bfe.mjs
+src/infrastructure/enterprise/archives/decision-analysis-2bfe.json
+src/infrastructure/tca/archives/tca-b37661.mjs
+src/infrastructure/tca/archives/tca-b37661.json
+src/infrastructure/tca/archives/legacy-projection-47ffee.mjs
+src/infrastructure/tca/archives/legacy-projection-47ffee.json
+src/infrastructure/enterprise/archives/enterprise-portfolio-v1.mjs
+src/infrastructure/enterprise/archives/enterprise-portfolio-v1.json
+# 생성기가 원문 바이트를 대사하는 portfolio manifest입니다.
+src/application/enterprise/portfolio-engine-artifact.json
+
+# 저장한 실행 증거·검증 도구·복원 사본은 원래 바이트와 기록된 SHA256을 보존합니다.
+docs/operations/enterprise-decision-workflow/implementation-20261010/**/*.json
+docs/operations/enterprise-decision-workflow/full-delivery-20261011/*.json
+docs/handoff/20261011-pause/*.json
+docs/operations/enterprise-decision-workflow/plan-20261010/validation.json
+docs/operations/enterprise-decision-workflow/plan-detail-20261010/validation.json
+docs/operations/enterprise-decision-workflow/plan-execution-detail-20261010/*.json
+output/
+
+# 고정 공개 원문과 생성 계산 아카이브는 parser·artifact 검사로 검증합니다.
+src/infrastructure/reference-data/public-economic/**/*.json
+src/infrastructure/enterprise/archives/
+src/infrastructure/tca/archives/
+src/infrastructure/import/archives/
+src/application/enterprise/decision-multi-axis-engine-artifact.json
+
+# ACP UI 변경 전 원문·SHA와 검증 원문은 기록한 바이트를 보존합니다.
+docs/operations/acp-ui-20261012/
+docs/operations/acp-analysis-20261012/
+# 이전 Main E2E의 잘못된 출력 경로에 남은 원문도 삭제·재서식하지 않습니다.
+undefined/shell-context/mobile.json
+
+# 공급망 구현 전에 보존한 원문·bundle은 SHA 검증을 따릅니다.
+src/infrastructure/enterprise/archives/decision-analysis-e6ea.mjs
+src/infrastructure/enterprise/archives/decision-analysis-e6ea.json
+src/infrastructure/enterprise/archives/decision-workflow-f22c.mjs
+src/infrastructure/enterprise/archives/decision-workflow-f22c.json
+src/infrastructure/enterprise/archives/enterprise-portfolio-e5787.mjs
+src/infrastructure/enterprise/archives/enterprise-portfolio-e5787.json
+src/infrastructure/enterprise/archives/decision-multi-axis-26e4.mjs
+src/infrastructure/enterprise/archives/decision-multi-axis-26e4.json
+
+# 과거 6e7e61 계산의 캡처 원문은 기록한 바이트를 보존합니다.
+test/support/fixtures/supply-chain-6e7e61-replay.json

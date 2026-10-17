@@ -1,0 +1,216 @@
+/* 발표 보기다. 회의실 화면에서 읽을 수 있도록 결론과 금액을 큰 글자로 표시한다. */
+.slide {
+  display: grid;
+  gap: clamp(20px, 2.4vw, 40px);
+  align-content: start;
+  min-width: 0;
+  padding: clamp(20px, 2.6vw, 48px);
+  border: 1px solid var(--line);
+  border-radius: var(--card-radius);
+  box-shadow: var(--shadow-1);
+  background: var(--surface);
+}
+
+.slide:fullscreen {
+  align-content: center;
+  padding: 5vh 6vw;
+  border: 0;
+  border-radius: 0;
+  overflow: auto;
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.example {
+  padding: 2px 12px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: var(--text-md);
+  font-weight: 800;
+}
+
+.label {
+  margin: 0;
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.fullscreen {
+  padding: 6px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--text-md);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .fullscreen:hover {
+    background: var(--surface-2);
+  }
+}
+
+.fullscreen:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.slide:fullscreen .fullscreen {
+  display: none;
+}
+
+.conclusion {
+  display: grid;
+  gap: 10px;
+}
+
+.status {
+  justify-self: start;
+  padding: 2px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.basis {
+  margin: 0;
+  font-size: clamp(16px, 1.25vw, 24px);
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--accent-ink);
+}
+
+.caveat {
+  margin: 0;
+  font-size: clamp(16px, 1.25vw, 24px);
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.headline {
+  margin: 0;
+  font-size: clamp(22px, 2vw, 36px);
+  line-height: 1.4;
+  font-weight: 700;
+}
+
+/* 승인 대상, 필요 예산과 범위, 결론이 달라지는 조건의 3구역이다. 좁은 화면에서는 세로로 쌓는다. */
+.zones {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px clamp(20px, 2.4vw, 40px);
+  align-items: start;
+}
+
+.zone {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  align-content: start;
+}
+
+.targets {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: clamp(16px, 1.25vw, 24px);
+  line-height: 1.45;
+}
+
+.workload {
+  color: var(--muted);
+}
+
+/* 승인 기준 금액이다. 추천 조합의 필요 예산과 같은 크기로 병기해, 회의에서 두 금액을 구분할 수 있게 한다. */
+.approval {
+  display: grid;
+  gap: 4px;
+  margin-top: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.range {
+  margin: 0;
+  font-size: clamp(15px, 1.1vw, 20px);
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+/* 기준안 대비 차이는 실적과 연결하지 않은 예상 비용 차이이므로, 필요 예산보다 작은 보조 값으로 표시한다. */
+.difference {
+  display: grid;
+  gap: 2px;
+  margin-top: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.differenceValue {
+  margin: 0;
+  font-size: clamp(18px, 1.5vw, 28px);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.figure {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  padding: clamp(14px, 1.4vw, 24px);
+  border-radius: 10px;
+  background: var(--surface-2);
+}
+
+.figureLabel {
+  margin: 0;
+  font-size: clamp(15px, 1.1vw, 20px);
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+.value {
+  margin: 0;
+  font-size: clamp(32px, 3.4vw, 60px);
+  line-height: 1.15;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.note {
+  margin: 0;
+  font-size: clamp(13px, 0.9vw, 16px);
+  color: var(--muted);
+}
+
+.list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-left: 24px;
+  font-size: clamp(16px, 1.25vw, 24px);
+  line-height: 1.5;
+}

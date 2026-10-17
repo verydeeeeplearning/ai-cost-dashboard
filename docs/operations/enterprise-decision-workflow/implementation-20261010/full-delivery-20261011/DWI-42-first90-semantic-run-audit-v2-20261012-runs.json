@@ -1,0 +1,575 @@
+{
+  "createdAt": "2026-10-12T03:45:28.994617+00:00",
+  "runResults": [
+    {
+      "name": "dwi-public-gpu-native-http-green-19",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "pnpm",
+        "exec",
+        "vitest",
+        "run",
+        "test/integration/http/enterprise/public-gpu.test.ts"
+      ],
+      "utcStart": "2026-10-12T01:47:15Z",
+      "utcEnd": "2026-10-12T01:48:52Z",
+      "exitCode": 0,
+      "guardStopped": false,
+      "seconds": 96.92983913421631,
+      "testSummary": [
+        "Test Files  1 passed (1)",
+        "Tests  1 passed (1)"
+      ],
+      "resultSha256": "ab33e26fd7c3f6c7e7408aed4fa4f31ace8b6e2aa6ba51b65532cb2f29f45c83",
+      "logSha256": "68e169ad58df737faad0071873facb17bb003470f8a76726f3b639794b59c69c",
+      "limit": "이 명령에 포함된 시험의 assertion 범위입니다. UI·성능·전체수용PASS로 확대하지 않습니다.",
+      "currentDeclaredTestNames": [
+        "test/integration/http/enterprise/public-gpu.test.ts: 정상 회사 설정이 별도 클라우드 대안과 고정 공개 가격 후보를 만들고 GET은 저장하지 않습니다"
+      ],
+      "testNameBinding": "현재 소스의 이름입니다. 과거 result 자체는 test별 소스 SHA를 보관하지 않습니다."
+    },
+    {
+      "name": "dwi-public-gpu-alias-unit-final-01",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "pnpm",
+        "exec",
+        "vitest",
+        "run",
+        "test/unit/application/enterprise/require-fixed-alternative-lineage.test.ts",
+        "test/unit/application/enterprise/prepare-synthetic-cloud-gpu-alternative.test.ts",
+        "test/unit/infrastructure/fixed-public-ecb-connector.test.ts"
+      ],
+      "utcStart": "2026-10-12T01:41:24Z",
+      "utcEnd": "2026-10-12T01:41:35Z",
+      "exitCode": 0,
+      "guardStopped": false,
+      "seconds": 11.503137350082397,
+      "testSummary": [
+        "Test Files  3 passed (3)",
+        "Tests  8 passed (8)"
+      ],
+      "resultSha256": "3e04910e63fea0db6bc59be47856693f7df4e218a2010a33e5ce24e0a0c1dfe2",
+      "logSha256": "af4e9a4a4651047b6d5f313c5ecd8c89bfd2430b0c6947899b878d5926222f34",
+      "limit": "이 명령에 포함된 시험의 assertion 범위입니다. UI·성능·전체수용PASS로 확대하지 않습니다.",
+      "currentDeclaredTestNames": [
+        "test/unit/application/enterprise/require-fixed-alternative-lineage.test.ts: 정상 개정에서 사건 UUID가 다시 고정되어도 같은 비용과 원천 관계를 보존합니다",
+        "test/unit/application/enterprise/require-fixed-alternative-lineage.test.ts: 같은 대안의 금액이 바뀌면 원래 전력 설정을 재사용하지 않습니다",
+        "test/unit/application/enterprise/require-fixed-alternative-lineage.test.ts: 사건 포함 관계가 바뀌면 원래 전력 설정을 재사용하지 않습니다",
+        "test/unit/application/enterprise/prepare-synthetic-cloud-gpu-alternative.test.ts: GPU 준비 재응답은 원래 평가의 원천 사용 권한 회수를 다시 검사합니다",
+        "test/unit/application/enterprise/prepare-synthetic-cloud-gpu-alternative.test.ts: GPU 준비 재응답은 HTTP Request를 평가 읽기에 전달하지 않고 원래 fingerprint를 확인합니다",
+        "test/unit/infrastructure/fixed-public-ecb-connector.test.ts: 고정 ECB 교차 환율은 원래 두 인용·기준일·반올림 정책을 보존해 기존 정상 정규화로 전달합니다",
+        "test/unit/infrastructure/fixed-public-ecb-connector.test.ts: 고정 한 페이지는 임의 커서로 새 환율을 만들지 않습니다",
+        "test/unit/infrastructure/fixed-public-ecb-connector.test.ts: 고정 공개 환율은 공통 수동 수집이 가능하고 예약 수집에서 제외합니다"
+      ],
+      "testNameBinding": "현재 소스의 이름입니다. 과거 result 자체는 test별 소스 SHA를 보관하지 않습니다."
+    },
+    {
+      "name": "dwi-public-power-http-green-04",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "pnpm",
+        "exec",
+        "vitest",
+        "run",
+        "test/integration/http/enterprise/public-electricity.test.ts"
+      ],
+      "utcStart": "2026-10-11T19:38:03Z",
+      "utcEnd": "2026-10-11T19:38:54Z",
+      "exitCode": 0,
+      "guardStopped": false,
+      "seconds": 50.755637407302856,
+      "testSummary": [
+        "Test Files  1 passed (1)",
+        "Tests  1 passed (1)"
+      ],
+      "resultSha256": "996fa076cab12530ca5950546e509bc7e7a08dcfad8d3248d85ebb8a76da9aa1",
+      "logSha256": "b53bbe1eeb0ee86d22ebf059ad65377e4c581e0022c0c9e5334dd0b302dbb492",
+      "limit": "이 명령에 포함된 시험의 assertion 범위입니다. UI·성능·전체수용PASS로 확대하지 않습니다.",
+      "currentDeclaredTestNames": [
+        "test/integration/http/enterprise/public-electricity.test.ts: 고정 공개 HWPX와 시스템 전력 설정을 정상 API로 저장하고 부분 TCA·새 안건 평가로 소비합니다"
+      ],
+      "testNameBinding": "현재 소스의 이름입니다. 과거 result 자체는 test별 소스 SHA를 보관하지 않습니다."
+    },
+    {
+      "name": "dwi-public-power-followup-green-01",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "pnpm",
+        "exec",
+        "vitest",
+        "run",
+        "test/integration/http/enterprise/public-electricity.test.ts"
+      ],
+      "utcStart": "2026-10-11T20:24:28Z",
+      "utcEnd": "2026-10-11T20:25:31Z",
+      "exitCode": 0,
+      "guardStopped": false,
+      "seconds": 63.032612323760986,
+      "testSummary": [
+        "Test Files  1 passed (1)",
+        "Tests  1 passed (1)"
+      ],
+      "resultSha256": "06aee9a12b0edf77254596ee3d6646ee2d900f0f32ddff9fddff926f2df31a8e",
+      "logSha256": "729faadc7e7a5b90aeaa8b2eb0458a2cd73c3cdb7d0f8e498143da1d7fc52006",
+      "limit": "이 명령에 포함된 시험의 assertion 범위입니다. UI·성능·전체수용PASS로 확대하지 않습니다.",
+      "currentDeclaredTestNames": [
+        "test/integration/http/enterprise/public-electricity.test.ts: 고정 공개 HWPX와 시스템 전력 설정을 정상 API로 저장하고 부분 TCA·새 안건 평가로 소비합니다"
+      ],
+      "testNameBinding": "현재 소스의 이름입니다. 과거 result 자체는 test별 소스 SHA를 보관하지 않습니다."
+    },
+    {
+      "name": "dwi-public-macro-company-http-green-03",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "pnpm",
+        "exec",
+        "vitest",
+        "run",
+        "test/integration/http/enterprise/public-macro.test.ts"
+      ],
+      "utcStart": "2026-10-11T21:16:57Z",
+      "utcEnd": "2026-10-11T21:17:47Z",
+      "exitCode": 0,
+      "guardStopped": false,
+      "seconds": 50.209344148635864,
+      "testSummary": [
+        "Test Files  1 passed (1)",
+        "Tests  1 passed (1)"
+      ],
+      "resultSha256": "71fa5669ff1eb15db100a627b2853bb0aaab248cbd8953a9bdfec52c8cf5ab0f",
+      "logSha256": "1bda1e3a90be9536fb42e9ac03d10e844873f75277f69866e153596d1ba2cae3",
+      "limit": "이 명령에 포함된 시험의 assertion 범위입니다. UI·성능·전체수용PASS로 확대하지 않습니다.",
+      "currentDeclaredTestNames": [
+        "test/integration/http/enterprise/public-macro.test.ts: 정상 ECOS capture와 명시 고정 현금흐름 정책을 읽고 새 평가에서도 이전 정책 선택을 보존합니다"
+      ],
+      "testNameBinding": "현재 소스의 이름입니다. 과거 result 자체는 test별 소스 SHA를 보관하지 않습니다."
+    },
+    {
+      "name": "dwi-public-macro-history-http-green-01",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "pnpm",
+        "exec",
+        "vitest",
+        "run",
+        "test/integration/http/enterprise/public-macro.test.ts"
+      ],
+      "utcStart": "2026-10-12T03:07:50Z",
+      "utcEnd": "2026-10-12T03:09:02Z",
+      "exitCode": 0,
+      "guardStopped": false,
+      "seconds": 72.07087206840515,
+      "testSummary": [
+        "Test Files  1 passed (1)",
+        "Tests  1 passed (1)"
+      ],
+      "resultSha256": "4726b834137e09dd5c13d16390a47f2cd5241677792d7c0753b75ecbe45d35b8",
+      "logSha256": "586a66ca8358f59ce7319d40ebcfae6f787891321eb03e3075144a53536610ce",
+      "limit": "이 명령에 포함된 시험의 assertion 범위입니다. UI·성능·전체수용PASS로 확대하지 않습니다.",
+      "currentDeclaredTestNames": [
+        "test/integration/http/enterprise/public-macro.test.ts: 정상 ECOS capture와 명시 고정 현금흐름 정책을 읽고 새 평가에서도 이전 정책 선택을 보존합니다"
+      ],
+      "testNameBinding": "현재 소스의 이름입니다. 과거 result 자체는 test별 소스 SHA를 보관하지 않습니다."
+    },
+    {
+      "name": "dwi-public-macro-history-unit-green-01",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "pnpm",
+        "exec",
+        "vitest",
+        "run",
+        "test/unit/application/enterprise/read-decision-macro-investment-history.test.ts",
+        "test/unit/application/enterprise/project-fixed-macro-investment.test.ts"
+      ],
+      "utcStart": "2026-10-12T03:00:44Z",
+      "utcEnd": "2026-10-12T03:00:56Z",
+      "exitCode": 0,
+      "guardStopped": false,
+      "seconds": 11.704093933105469,
+      "testSummary": [
+        "Test Files  2 passed (2)",
+        "Tests  5 passed (5)"
+      ],
+      "resultSha256": "ae54ff64bc25565b256a9e9a98dfe903bce0a4bdc4c0370844a8f1077113f966",
+      "logSha256": "7968af1b173dd23143d4b17273e213f0aadc83e4f0ff811915fc93d4b718383c",
+      "limit": "이 명령에 포함된 시험의 assertion 범위입니다. UI·성능·전체수용PASS로 확대하지 않습니다.",
+      "currentDeclaredTestNames": [
+        "test/unit/application/enterprise/read-decision-macro-investment-history.test.ts: 현재 안건이 새 개정이어도 정확한 과거 평가의 정책 읽기를 현재 권한으로 수행합니다",
+        "test/unit/application/enterprise/read-decision-macro-investment-history.test.ts: 현재 안건이 바뀐 과거 평가로 회사 정책을 새로 저장하지 않습니다",
+        "test/unit/application/enterprise/read-decision-macro-investment-history.test.ts: 현재 안건이 보관됐으면 과거 정책을 읽기 전에도 거부합니다",
+        "test/unit/application/enterprise/project-fixed-macro-investment.test.ts: 연%를 명시 채택한 기존 연 할인 엔진에 연결하고 근거를 보존합니다",
+        "test/unit/application/enterprise/project-fixed-macro-investment.test.ts: 기간 내 현금 없음·누락 운영범위·기존 할인율 충돌을 0 NPV로 채우지 않습니다"
+      ],
+      "testNameBinding": "현재 소스의 이름입니다. 과거 result 자체는 test별 소스 SHA를 보관하지 않습니다."
+    },
+    {
+      "name": "dwi-public-bootstrap-http-green-01",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "pnpm",
+        "exec",
+        "vitest",
+        "run",
+        "test/integration/http/enterprise/public-macro.test.ts"
+      ],
+      "utcStart": "2026-10-11T21:52:46Z",
+      "utcEnd": "2026-10-11T21:53:36Z",
+      "exitCode": 0,
+      "guardStopped": false,
+      "seconds": 50.392333984375,
+      "testSummary": [
+        "Test Files  1 passed (1)",
+        "Tests  1 passed (1)"
+      ],
+      "resultSha256": "b06c89c38155891e1c0fb5b9a4bf22d6e6088e8ee2de3d7b0052e4b04c174333",
+      "logSha256": "f9b87bab8559348e5262f2d1d53854e13014a5991d92d2cbc92fb217c9dd73cd",
+      "limit": "이 명령에 포함된 시험의 assertion 범위입니다. UI·성능·전체수용PASS로 확대하지 않습니다.",
+      "currentDeclaredTestNames": [
+        "test/integration/http/enterprise/public-macro.test.ts: 정상 ECOS capture와 명시 고정 현금흐름 정책을 읽고 새 평가에서도 이전 정책 선택을 보존합니다"
+      ],
+      "testNameBinding": "현재 소스의 이름입니다. 과거 result 자체는 test별 소스 SHA를 보관하지 않습니다."
+    },
+    {
+      "name": "dwi-public-bootstrap-preserve-green-01",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "pnpm",
+        "exec",
+        "vitest",
+        "run",
+        "test/unit/application/enterprise/prepare-public-economic-sources.test.ts"
+      ],
+      "utcStart": "2026-10-11T21:33:53Z",
+      "utcEnd": "2026-10-11T21:34:03Z",
+      "exitCode": 0,
+      "guardStopped": false,
+      "seconds": 9.8484525680542,
+      "testSummary": [
+        "Test Files  1 passed (1)",
+        "Tests  2 passed (2)"
+      ],
+      "resultSha256": "e9c20baaa8c6834c39dfce9d26bbba38e383b1f053a86df3890ec193c3d35f71",
+      "logSha256": "9765c691002eadbb64dd53dc20617100bd96c76016204a454b579762196a1053",
+      "limit": "이 명령에 포함된 시험의 assertion 범위입니다. UI·성능·전체수용PASS로 확대하지 않습니다.",
+      "currentDeclaredTestNames": [
+        "test/unit/application/enterprise/prepare-public-economic-sources.test.ts: 철회·권리 회수된 기존 고정 source도 정상 최초 등록 명령에서 덮어쓰지 않습니다",
+        "test/unit/application/enterprise/prepare-public-economic-sources.test.ts: 같은 marker에 다른 출처가 등록됐으면 새 값으로 덮지 않고 거절합니다"
+      ],
+      "testNameBinding": "현재 소스의 이름입니다. 과거 result 자체는 test별 소스 SHA를 보관하지 않습니다."
+    },
+    {
+      "name": "enterprise-ui-regression-dom-01",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "--project",
+        "dom"
+      ],
+      "utcStart": "2026-10-11T17:43:26Z",
+      "utcEnd": "2026-10-11T17:44:44Z",
+      "exitCode": 0,
+      "guardStopped": false,
+      "seconds": 78.0812292098999,
+      "testSummary": [
+        "Test Files  148 passed (148)",
+        "Tests  1196 passed (1196)"
+      ],
+      "resultSha256": "a4af1e7b56e91ace2e3193944346a3bcbf64f6bc2ce7fadd9b78fb832fb915a2",
+      "logSha256": "0350f5704d790b0e3782d1e770832690ad3bbfb0dcc5e9631defc3c3075227d5",
+      "limit": "이 명령에 포함된 시험의 assertion 범위입니다. UI·성능·전체수용PASS로 확대하지 않습니다.",
+      "currentDeclaredTestNames": [],
+      "testNameBinding": "현재 소스의 이름입니다. 과거 result 자체는 test별 소스 SHA를 보관하지 않습니다."
+    },
+    {
+      "name": "dwi20-real-point-manifest-ui-green-01",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "--project",
+        "dom",
+        "test/unit/presentation/enterprise/decision-analysis-graphs.test.tsx"
+      ],
+      "utcStart": "2026-10-11T22:35:30Z",
+      "utcEnd": "2026-10-11T22:35:40Z",
+      "exitCode": 0,
+      "guardStopped": false,
+      "seconds": 10.217261552810669,
+      "testSummary": [
+        "Test Files  1 passed (1)",
+        "Tests  13 passed (13)"
+      ],
+      "resultSha256": "dae99e498e3c06b4640f314c38769458379bfda7083c8a05a1d4f3e02dba9d05",
+      "logSha256": "5fb669647215e6afb238e2dad2b079f0da57e6b97fa915d9d450c8e15cfa2345",
+      "limit": "이 명령에 포함된 시험의 assertion 범위입니다. UI·성능·전체수용PASS로 확대하지 않습니다.",
+      "currentDeclaredTestNames": [
+        "test/unit/presentation/enterprise/decision-analysis-graphs.test.tsx: 실제 새 임금 문서는 고정한 축과 시나리오 범위를 그래프·표에서 표시합니다",
+        "test/unit/presentation/enterprise/decision-analysis-graphs.test.tsx: 실제 단일 조합 receipt는 빈 연속 구간에서도 라벨과 독립점으로 표시합니다",
+        "test/unit/presentation/enterprise/decision-analysis-graphs.test.tsx: 고정 모델의 조건부 대입을 그래프·표·현재 접근 상세에서 실제 원인과 구분합니다",
+        "test/unit/presentation/enterprise/decision-analysis-graphs.test.tsx: 실제 문서의 관측 부분합·전망 미확인·예산 0과 변화 기여·잔차를 표에도 그대로 표시합니다",
+        "test/unit/presentation/enterprise/decision-analysis-graphs.test.tsx: 접근 검사 후 같은 원값과 고정 근거를 열고 Escape로 원래 버튼에 초점을 돌립니다",
+        "test/unit/presentation/enterprise/decision-analysis-graphs.test.tsx: 현재 접근이 거부되면 이전 문서의 상세를 열지 않습니다",
+        "test/unit/presentation/enterprise/decision-analysis-graphs.test.tsx: 민감도 선은 증설 구간에서 끊고 미산정 대안은 0점이나 용량 밖 곡선으로 그리지 않습니다",
+        "test/unit/presentation/enterprise/decision-analysis-graphs.test.tsx: 총액 부분합과 비교 범위 불일치에서 완전한 변화·0원 잔차를 만들지 않습니다",
+        "test/unit/presentation/enterprise/decision-analysis-graphs.test.tsx: 대기·계산·실패·취소 상태를 실제 작업 상태로 표시하고 시작 기능을 구분합니다",
+        "test/unit/presentation/enterprise/decision-analysis-graphs.test.tsx: 대상이 바뀐 뒤 늦은 접근 허용 응답으로 이전 근거를 다시 열지 않습니다",
+        "test/unit/presentation/enterprise/decision-analysis-graphs.test.tsx: 관측 기준 시각이 없는 숫자는 전체 관측 비용으로 표시하지 않습니다",
+        "test/unit/presentation/enterprise/decision-analysis-graphs.test.tsx: 민감도 SVG 지점에서 Enter로 근거를 열고 Escape로 같은 지점에 초점을 돌립니다",
+        "test/unit/presentation/enterprise/decision-analysis-graphs.test.tsx: 고정 기간의 시간대로 날짜를 환산하고 ISO 원값은 접힌 근거에 보존합니다"
+      ],
+      "testNameBinding": "현재 소스의 이름입니다. 과거 result 자체는 test별 소스 SHA를 보관하지 않습니다."
+    },
+    {
+      "name": "dwi12-workspace-react-key-green-01",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/unit/presentation/enterprise/decision-workspace-client.test.tsx"
+      ],
+      "utcStart": "2026-10-12T02:17:23Z",
+      "utcEnd": "2026-10-12T02:17:34Z",
+      "exitCode": 0,
+      "guardStopped": false,
+      "seconds": 11.468218088150024,
+      "testSummary": [
+        "Test Files  1 passed (1)",
+        "Tests  6 passed (6)"
+      ],
+      "resultSha256": "058055451db7339e5dbf989e297ad65ada2aae4a91437550ee130da49fbd105a",
+      "logSha256": "a9084a7026c30d5d5196922462c44ced915410fc9c6bf25be1b0a0b52ce79e17",
+      "limit": "이 명령에 포함된 시험의 assertion 범위입니다. UI·성능·전체수용PASS로 확대하지 않습니다.",
+      "currentDeclaredTestNames": [
+        "test/unit/presentation/enterprise/decision-workspace-client.test.tsx: 검토 요청 GET 409에서도 열린 그래프와 근거를 지웁니다",
+        "test/unit/presentation/enterprise/decision-workspace-client.test.tsx: 그래프와 상세 사이에 품질 정책이 바뀌면 다른 기준의 상세를 열지 않는다",
+        "test/unit/presentation/enterprise/decision-workspace-client.test.tsx: 상세 조회에서 권한을 잃으면 이전 비용과 열린 근거를 지운다",
+        "test/unit/presentation/enterprise/decision-workspace-client.test.tsx: 근거를 불러온 뒤 닫아도 원래 그래프 버튼으로 초점을 돌린다",
+        "test/unit/presentation/enterprise/decision-workspace-client.test.tsx: 실패한 평가를 재시도할 때 같은 멱등 키를 사용하고 성공한 평가로 이동한다",
+        "test/unit/presentation/enterprise/decision-workspace-client.test.tsx: 세션 전환 전에 시작한 응답은 다음 세션의 화면에 표시하지 않는다"
+      ],
+      "testNameBinding": "현재 소스의 이름입니다. 과거 result 자체는 test별 소스 SHA를 보관하지 않습니다."
+    },
+    {
+      "name": "dwi12-fixed-gpu-profile-display-green-01",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/unit/presentation/enterprise/decision-workspace-gpu.test.tsx",
+        "--project",
+        "dom",
+        "--maxWorkers",
+        "1"
+      ],
+      "utcStart": "2026-10-12T02:50:28Z",
+      "utcEnd": "2026-10-12T02:50:39Z",
+      "exitCode": 0,
+      "guardStopped": false,
+      "seconds": 10.840709209442139,
+      "testSummary": [
+        "Test Files  1 passed (1)",
+        "Tests  8 passed (8)"
+      ],
+      "resultSha256": "47b341f6178564d2bb8501a7e446ddff07c2a82822b5d9c954e2d10cac0179a9",
+      "logSha256": "3a1a7aea4fc6237e451573835817233a31b32bbbe04e2eef2df94385b13da63c",
+      "limit": "이 명령에 포함된 시험의 assertion 범위입니다. UI·성능·전체수용PASS로 확대하지 않습니다.",
+      "currentDeclaredTestNames": [
+        "test/unit/presentation/enterprise/decision-workspace-gpu.test.tsx: 클라우드 대안이 없으면 회사 설정으로 별도 대안을 준비하고 기존 자체 설비를 바꾸지 않습니다",
+        "test/unit/presentation/enterprise/decision-workspace-gpu.test.tsx: 서버가 제시한 클라우드 설정만 저장하고 인스턴스 시간을 GPU 시간으로 바꾸지 않습니다",
+        "test/unit/presentation/enterprise/decision-workspace-gpu.test.tsx: 후보를 표시한 뒤 현재 권리를 잃으면 이전 공개 금액을 지웁니다",
+        "test/unit/presentation/enterprise/decision-workspace-gpu.test.tsx: 기존 관리형 대안이 있어도 회사 GPU 대안은 별도로 준비할 수 있습니다",
+        "test/unit/presentation/enterprise/decision-workspace-gpu.test.tsx: 회사 대안을 준비한 뒤 기존 관리형 대안보다 고정 회사 GPU 대안을 먼저 표시합니다",
+        "test/unit/presentation/enterprise/decision-workspace-gpu.test.tsx: 새 평가에 이미 고정한 GPU 설정은 읽기용으로 복원하고 추가 저장을 허용하지 않습니다",
+        "test/unit/presentation/enterprise/decision-workspace-gpu.test.tsx: 공개 GPU 임대를 자체 설비로 바꾼 응답은 저장 후보로 표시하지 않습니다",
+        "test/unit/presentation/enterprise/decision-workspace-gpu.test.tsx: GPU 평가 저장 중 화면을 떠나면 늦은 결과로 다른 화면을 이동하지 않습니다"
+      ],
+      "testNameBinding": "현재 소스의 이름입니다. 과거 result 자체는 test별 소스 SHA를 보관하지 않습니다."
+    },
+    {
+      "name": "dwi-next-tests-final-01",
+      "command": [
+        "node",
+        "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "exec",
+        "vitest",
+        "run",
+        "test/integration/application/enterprise/decision-portfolio-view.test.ts",
+        "test/integration/application/enterprise/decision-portfolio-workflow-view.test.ts",
+        "test/integration/db/enterprise/decision-workflow-storage.test.ts",
+        "test/integration/db/enterprise/observation-workflows.test.ts",
+        "test/integration/http/enterprise-observations.test.ts",
+        "test/integration/http/enterprise/decision-execution-plans.test.ts",
+        "test/integration/http/enterprise/decision-review-requests.test.ts",
+        "test/integration/http/enterprise/decision-review-view.test.ts",
+        "test/integration/http/enterprise/investment-authorization-api.test.ts",
+        "test/integration/http/enterprise/investment-baseline-mapping-api.test.ts",
+        "test/integration/http/enterprise/provider-to-authorization.test.ts",
+        "test/unit/application/enterprise/decision-review-view.test.ts",
+        "test/unit/domain/enterprise/decision-execution-plan.test.ts",
+        "test/unit/domain/platform/audit/audit-action.test.ts",
+        "test/unit/infrastructure/api-client/decision-review-view-api-client.test.ts",
+        "test/unit/infrastructure/enterprise/observation-parser.test.ts",
+        "test/unit/infrastructure/persistence/decision-workflow-schema.test.ts",
+        "test/unit/presentation/enterprise/decision-portfolio-client.test.tsx",
+        "test/unit/presentation/enterprise/decision-review-client.test.tsx",
+        "test/unit/presentation/enterprise/decision-review-page.test.tsx",
+        "test/unit/presentation/enterprise/decision-review-screen.test.tsx",
+        "test/unit/presentation/enterprise/decision-workspace-client.test.tsx",
+        "test/unit/presentation/enterprise/decision-workspace-page.test.tsx",
+        "test/unit/presentation/enterprise/decision-workspace-record.test.tsx",
+        "test/unit/presentation/enterprise/decision-workspace-review-requests.test.tsx",
+        "--maxWorkers=1",
+        "--no-file-parallelism",
+        "--reporter=default",
+        "--reporter=json",
+        "--outputFile=docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi-next-tests-final-01-tests.json"
+      ],
+      "utcStart": "2026-10-11T08:40:38Z",
+      "utcEnd": "2026-10-11T08:45:33Z",
+      "exitCode": 0,
+      "guardStopped": false,
+      "seconds": 295.11951899528503,
+      "testSummary": [
+        "Test Files  25 passed (25)",
+        "Tests  117 passed (117)"
+      ],
+      "resultSha256": "591eb895b57441957f6d5b35ea0d9e24449965bdc7f86323ff514abe44eb86df",
+      "logSha256": "3a66c7a16e9de3c47727a3d0247ab9ba9415d6621b986805956112df57edb5f6",
+      "limit": "이 명령에 포함된 시험의 assertion 범위입니다. UI·성능·전체수용PASS로 확대하지 않습니다.",
+      "currentDeclaredTestNames": [
+        "test/integration/application/enterprise/decision-portfolio-view.test.ts: 평가를 임의로 선택하지 않고 저장 목록과 현재 선택을 별도로 제공합니다",
+        "test/integration/application/enterprise/decision-portfolio-view.test.ts: 지정한 원문 비용과 미확인 역할·용량을 보존하며 GET으로 쓰지 않습니다",
+        "test/integration/application/enterprise/decision-portfolio-view.test.ts: 명시 비교만 제공하고 다른 mode와 잘못된 fingerprint를 거부합니다",
+        "test/integration/application/enterprise/decision-portfolio-view.test.ts: GET factory가 명시 평가를 반환하고 중복 query를 거부합니다",
+        "test/integration/application/enterprise/decision-portfolio-view.test.ts: 첫 snapshot 뒤 실제 membership을 회수하면 응답 전체를 거부합니다",
+        "test/integration/application/enterprise/decision-portfolio-workflow-view.test.ts: E1 부분 원가와 처리권 회수 후 읽기를 보존하고 응답 직전 공개 읽기권 회수를 거부합니다",
+        "test/integration/db/enterprise/decision-workflow-storage.test.ts: 동일 조직·mode에서만 읽으며 읽기 포트에는 쓰기가 없다",
+        "test/integration/db/enterprise/decision-workflow-storage.test.ts: 개정과 head를 함께 저장하며 stale CAS는 이력을 추가하지 않는다",
+        "test/integration/db/enterprise/decision-workflow-storage.test.ts: 중복 자연키와 거짓 고정 안건 참조를 DB에서 거부한다",
+        "test/integration/db/enterprise/decision-workflow-storage.test.ts: 같은 natural key를 다른 조직에 저장해도 서로 조회되지 않는다",
+        "test/integration/db/enterprise/decision-workflow-storage.test.ts: 감사 실패 시 업무 개정과 멱등 완료가 모두 rollback된다",
+        "test/integration/db/enterprise/decision-workflow-storage.test.ts: SQL 직접 수정·삭제·truncate와 잘못된 hash 삽입을 차단한다",
+        "test/integration/db/enterprise/decision-workflow-storage.test.ts: 업무 개정·감사·멱등 성공 응답을 같은 transaction에서 확정한다",
+        "test/integration/db/enterprise/decision-workflow-storage.test.ts: 동률 시각의 목록을 ID cursor로 중복 없이 조회한다",
+        "test/integration/db/enterprise/observation-workflows.test.ts: 미리보기 재수입은 동일 ID이며 실적은 미확정이다",
+        "test/integration/db/enterprise/observation-workflows.test.ts: 확정·대체는 새 개정이며 과거 해시·원문은 보존한다",
+        "test/integration/db/enterprise/observation-workflows.test.ts: 권리 회수·stale generation·재확정을 차단한다",
+        "test/integration/db/enterprise/observation-workflows.test.ts: 감사 실패 시 수입·head가 rollback된다",
+        "test/integration/db/enterprise/observation-workflows.test.ts: open cohort와 부분범위의 완료 분모는 unknown이다",
+        "test/integration/db/enterprise/observation-workflows.test.ts: 관측 head CAS·불변 DB trigger·조직/mode 격리를 확인한다",
+        "test/integration/db/enterprise/observation-workflows.test.ts: 같은 조건/대상/원인 신호는 한 번 기록하고 해결은 새 평가가 필요하다",
+        "test/integration/db/enterprise/observation-workflows.test.ts: 비민감 가치 초안은 분리되고 합성 finance 확정은 거부된다",
+        "test/integration/db/enterprise/observation-workflows.test.ts: 저장 payload와 typed 행 대사로 tamper를 거부한다",
+        "test/integration/db/enterprise/observation-workflows.test.ts: 합성 CSV160000/154800분을 원문 hash와 실제 DB dataset에 보존한다",
+        "test/integration/db/enterprise/observation-workflows.test.ts: 공동 품질 관측의 주변 통과율을 곱하지 않는다",
+        "test/integration/http/enterprise-observations.test.ts: 실적 읽기 없는 editor의 비민감 가치 초안은 저장·반복 응답이 동일하다",
+        "test/integration/http/enterprise-observations.test.ts: 반복 preview는 같은 응답이며 권리 회수 후 replay는403이다",
+        "test/integration/http/enterprise-observations.test.ts: 미리보기 이후 DB 권한 회수는 confirm을 차단한다",
+        "test/integration/http/enterprise-observations.test.ts: 추가 body 필드·중복 query·Same-Origin 위반은 거부한다",
+        "test/integration/http/enterprise-observations.test.ts: GET 읽기는 private no-store이며 감사/자료 변경이 없다",
+        "test/integration/http/enterprise-observations.test.ts: 감사 실패가 HTTP에서도 rollback되며 민감 원문을 로그로 내보내지 않는다",
+        "test/integration/http/enterprise/decision-execution-plans.test.ts: 고정 선택과 계획·적용 증거를 분리하고 충돌·정정·재전송을 보존합니다",
+        "test/integration/http/enterprise/decision-review-requests.test.ts: draft·제출·검토를 불변 저장하고 CAS·재전송·현재권리와 감사 rollback을 확인합니다",
+        "test/integration/http/enterprise/decision-review-view.test.ts: 같은 고정 평가의 선납 지급·기간 원가·의무를 분리하고 GET에서 쓰지 않습니다",
+        "test/integration/http/enterprise/investment-authorization-api.test.ts: 보류·검증 요청은 승인하지 않고 현재 선택만 명시적 한도로 승인한다",
+        "test/integration/http/enterprise/investment-authorization-api.test.ts: 4억 예약의 분할·정확한 기존 기준선 연결은 중복 한도를 쓰지 않으며 해제 후에만 승인을 교체한다",
+        "test/integration/http/enterprise/investment-baseline-mapping-api.test.ts: 승인 원본 해시·선택기간을 대사하고 명시 매핑은 예산 승인·투자 한도를 바꾸지 않는다",
+        "test/integration/http/enterprise/provider-to-authorization.test.ts: 양수 한도·배정·현재 권한·해제 후 재배정과 rollback을 SQL/HTTP로 확인합니다",
+        "test/unit/application/enterprise/decision-review-view.test.ts: 실제 고정 지급과 기간 원가·잔여 의무를 서로 더하지 않고 유지합니다",
+        "test/unit/application/enterprise/decision-review-view.test.ts: 다른 고정 지문과 응답 직전 권한 회수는 결과를 반환하지 않습니다",
+        "test/unit/application/enterprise/decision-review-view.test.ts: 추가 조회 뒤 마지막 snapshot에서 현재 시각을 다시 받아 만료 권리를 차단합니다",
+        "test/unit/application/enterprise/decision-review-view.test.ts: 명시 clock이 없어도 새 현재 시각으로 만료 권리를 재검사합니다",
+        "test/unit/domain/enterprise/decision-execution-plan.test.ts: 승인·기한 경과나 일부 적용만으로 적용·완료를 만들지 않습니다",
+        "test/unit/domain/enterprise/decision-execution-plan.test.ts: 실패·롤백·관측 종료는 별도 최신 증거가 필요합니다",
+        "test/unit/domain/platform/audit/audit-action.test.ts: 계획의 모든 동작에 대상 종류와 details 항목이 정의되어 있다",
+        "test/unit/domain/platform/audit/audit-action.test.ts: 개정 ID가 필요한 동작을 계획의 표와 같이 표시한다",
+        "test/unit/infrastructure/api-client/decision-review-view-api-client.test.ts: 같은 조직·안건·고정 평가·지문과 취소 신호를 GET에 전달합니다",
+        "test/unit/infrastructure/api-client/decision-review-view-api-client.test.ts: 정의되지 않은 자료 모드는 서버에 전달하지 않습니다",
+        "test/unit/infrastructure/enterprise/observation-parser.test.ts: 160000/154800 원량과 두 phase를 보존한다",
+        "test/unit/infrastructure/enterprise/observation-parser.test.ts: 수식 행을 실행하지 않고 행 오류로 보존한다",
+        "test/unit/infrastructure/enterprise/observation-parser.test.ts: 필수 열·잘못된 자료 종류·파일 한도·압축을 거부한다",
+        "test/unit/infrastructure/enterprise/observation-parser.test.ts: RFC4180 인용 쉼표·줄바꿈을 보존하고 잘못 닫힌 인용을 거부한다",
+        "test/unit/infrastructure/enterprise/observation-parser.test.ts: 문서 지시문을 숫자나 정책으로 해석하지 않는다",
+        "test/unit/infrastructure/persistence/decision-workflow-schema.test.ts: 현재 work item 형식과 hash를 JSON 왕복에서 보존한다",
+        "test/unit/infrastructure/persistence/decision-workflow-schema.test.ts: 상태·payload 필드를 자유 JSON으로 받아들이지 않는다",
+        "test/unit/infrastructure/persistence/decision-workflow-schema.test.ts: head·부모·개정 번호의 일치를 검사한다",
+        "test/unit/infrastructure/persistence/decision-workflow-schema.test.ts: 고정 평가가 없는 검토 요청과 결정 없는 실행 계획은 거부한다",
+        "test/unit/infrastructure/persistence/decision-workflow-schema.test.ts: 분석 작업은 실행 상태와 lease·완료 참조가 일치해야 한다",
+        "test/unit/infrastructure/persistence/decision-workflow-schema.test.ts: UUID와 시각 표기가 달라도 정규화한 같은 입력의 hash를 사용한다",
+        "test/unit/presentation/enterprise/decision-portfolio-client.test.tsx: 목록 다음 페이지에서도 고정 선택을 보존하고 명시 선택을 URL에 전달합니다",
+        "test/unit/presentation/enterprise/decision-portfolio-client.test.tsx: 미선택 목록을 읽고 선택 ID와 같은 지문으로 고정 평가를 조회하며 해제를 지원한다",
+        "test/unit/presentation/enterprise/decision-portfolio-client.test.tsx: 근거를 열기 전에 현재 권리를 조회하고 실패하면 이전 금액과 drawer를 제거한다",
+        "test/unit/presentation/enterprise/decision-portfolio-client.test.tsx: 같은 평가 ID라도 다른 원천 지문이면 금액을 표시하지 않는다",
+        "test/unit/presentation/enterprise/decision-portfolio-client.test.tsx: session 전환 후 이전 조회의 늦은 응답을 버린다",
+        "test/unit/presentation/enterprise/decision-review-client.test.tsx: 투자 정책 URL만 바뀌면 같은 평가의 검토 내용과 조회를 유지합니다",
+        "test/unit/presentation/enterprise/decision-review-client.test.tsx: 고정 평가 링크를 유지하고 권한 재조회 실패 때 금액과 검토 내용을 지웁니다",
+        "test/unit/presentation/enterprise/decision-review-client.test.tsx: 같은 평가 ID의 다른 지문은 표시하지 않습니다",
+        "test/unit/presentation/enterprise/decision-review-client.test.tsx: 저장된 지급 분류를 명시 선택하고 같은 평가의 URL 문맥으로 전달합니다",
+        "test/unit/presentation/enterprise/decision-review-client.test.tsx: 명시한 분류 대신 다른 분류가 반환되면 이전 지급 금액을 남기지 않습니다",
+        "test/unit/presentation/enterprise/decision-review-page.test.tsx: 로그인 설정이 없으면 연결 안내만 표시합니다",
+        "test/unit/presentation/enterprise/decision-review-page.test.tsx: 고객 자료는 연결 보류 화면을 표시하고 검토 client를 만들지 않습니다",
+        "test/unit/presentation/enterprise/decision-review-page.test.tsx: 정확한 고정 평가를 복원하고 조직·안건·평가 ID를 정규화합니다",
+        "test/unit/presentation/enterprise/decision-review-page.test.tsx: 명시 투자 정책과 대안을 같은 평가의 조회 문맥으로 복원합니다",
+        "test/unit/presentation/enterprise/decision-review-screen.test.tsx: 지급과 기간 원가를 분리하고 사건별 고정 근거를 표에서 제공합니다",
+        "test/unit/presentation/enterprise/decision-review-screen.test.tsx: 통화가 다른 지급은 환산한 듯한 막대 비교 없이 표로만 제공합니다",
+        "test/unit/presentation/enterprise/decision-review-screen.test.tsx: 초기 단계와 자본 성격의 같은 지급액을 합산하지 않고 독립적으로 표시합니다",
+        "test/unit/presentation/enterprise/decision-review-screen.test.tsx: 지급 자료가 없으면 미분류 건수를 0으로 표시하거나 빈 그래프를 만들지 않습니다",
+        "test/unit/presentation/enterprise/decision-workspace-client.test.tsx: 검토 요청 GET 409에서도 열린 그래프와 근거를 지웁니다",
+        "test/unit/presentation/enterprise/decision-workspace-client.test.tsx: 그래프와 상세 사이에 품질 정책이 바뀌면 다른 기준의 상세를 열지 않는다",
+        "test/unit/presentation/enterprise/decision-workspace-client.test.tsx: 상세 조회에서 권한을 잃으면 이전 비용과 열린 근거를 지운다",
+        "test/unit/presentation/enterprise/decision-workspace-client.test.tsx: 근거를 불러온 뒤 닫아도 원래 그래프 버튼으로 초점을 돌린다",
+        "test/unit/presentation/enterprise/decision-workspace-client.test.tsx: 실패한 평가를 재시도할 때 같은 멱등 키를 사용하고 성공한 평가로 이동한다",
+        "test/unit/presentation/enterprise/decision-workspace-client.test.tsx: 세션 전환 전에 시작한 응답은 다음 세션의 화면에 표시하지 않는다",
+        "test/unit/presentation/enterprise/decision-workspace-page.test.tsx: 기존 로그인 환경이 없으면 보호 API를 여는 client 대신 연결 안내를 표시한다",
+        "test/unit/presentation/enterprise/decision-workspace-page.test.tsx: 고객 mode는 기존 연결 보류 화면을 유지하고 중복 평가 query를 거부한다",
+        "test/unit/presentation/enterprise/decision-workspace-record.test.tsx: 선택을 고정 평가와 현재 기록에 저장하고 서버 기록을 다시 엽니다",
+        "test/unit/presentation/enterprise/decision-workspace-record.test.tsx: 충돌한 초안을 보존하고 현재 기록을 다시 확인한 뒤에만 새 CAS로 저장합니다",
+        "test/unit/presentation/enterprise/decision-workspace-record.test.tsx: 미확정 저장은 같은 body와 키로만 재확인하고 중복 새 저장을 막습니다",
+        "test/unit/presentation/enterprise/decision-workspace-record.test.tsx: 새 고정 평가로 전환하면 늦은 이전 응답을 표시하지 않습니다",
+        "test/unit/presentation/enterprise/decision-workspace-record.test.tsx: 고정 개정과 현재 안건이 다르거나 별도 기록 권한이 없으면 저장하지 않습니다",
+        "test/unit/presentation/enterprise/decision-workspace-record.test.tsx: 저장 응답 뒤 근거 조회 권한이 회수되면 응답과 초안을 표시하지 않습니다",
+        "test/unit/presentation/enterprise/decision-workspace-review-requests.test.tsx: 저장 뒤에는 기존 요청의 행동만 표시하고 새 작성 전환 때 입력을 초기화합니다",
+        "test/unit/presentation/enterprise/decision-workspace-review-requests.test.tsx: StrictMode의 초기 cleanup 뒤에도 조회를 다시 시작하고 입력을 엽니다",
+        "test/unit/presentation/enterprise/decision-workspace-review-requests.test.tsx: 대체 초안을 제출할 때는 이전 요청의 기대 head를 보냅니다",
+        "test/unit/presentation/enterprise/decision-workspace-review-requests.test.tsx: 다른 평가의 저장 응답에서는 내용과 초안을 지우고 재전송하지 않습니다",
+        "test/unit/presentation/enterprise/decision-workspace-review-requests.test.tsx: 고정 평가와 활성 담당자만 전송하고 최신 상세를 다시 엽니다",
+        "test/unit/presentation/enterprise/decision-workspace-review-requests.test.tsx: 미확정 저장은 초안을 잠그고 같은 키와 본문으로 재전송합니다",
+        "test/unit/presentation/enterprise/decision-workspace-review-requests.test.tsx: 409에서는 사유를 보존하고 권한이 없어진 GET에서는 초안을 지웁니다"
+      ],
+      "testNameBinding": "현재 소스의 이름입니다. 과거 result 자체는 test별 소스 SHA를 보관하지 않습니다."
+    }
+  ],
+  "criterionCount": 90,
+  "partialPlanCount": 31,
+  "allCriterionStatus": "pending",
+  "allCandidateState": "not_run"
+}

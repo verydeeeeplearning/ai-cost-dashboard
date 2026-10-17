@@ -61,7 +61,7 @@ export function EconomicsScreen({ dto }: { readonly dto: CashPlanScreenDto }) {
                           className={styles.link}
                           onClick={() => setEvidence(true)}
                         >
-                          원가·계약 근거 (합성)
+                          원가·계약 근거
                         </button>
                       </td>
                     </tr>
@@ -70,7 +70,7 @@ export function EconomicsScreen({ dto }: { readonly dto: CashPlanScreenDto }) {
                     <th scope="row">직접 현금 합계</th>
                     <td>알려진 부분합</td>
                     <td className={styles.number}>{amount(dto.directCash.amount)}원</td>
-                    <td>합성 계획</td>
+                    <td>비용 계획</td>
                   </tr>
                   <tr>
                     <th scope="row">공유 기반 S</th>
@@ -90,7 +90,7 @@ export function EconomicsScreen({ dto }: { readonly dto: CashPlanScreenDto }) {
               </ScreenNotice>
             )}
             {evidence && (
-              <ScreenNotice title="합성 원가 근거 미리보기">
+              <ScreenNotice title="원가 근거 미리보기">
                 초기 설정 2,000,000원과 분기 서비스 3,000,000원은 설계에 명시한 가상 계획입니다.
                 고객 견적서·체결 계약이 아닙니다.
                 <button className={styles.link} type="button" onClick={() => setEvidence(false)}>
@@ -109,7 +109,7 @@ export function EconomicsScreen({ dto }: { readonly dto: CashPlanScreenDto }) {
                   <th scope="row">{row.month}</th>
                   <td>{row.detail}</td>
                   <td className={styles.number}>{amount(row.cash.amount)}원</td>
-                  <td>합성 가정</td>
+                  <td>예시 입력</td>
                 </tr>
               ))}
             </ScreenTable>

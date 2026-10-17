@@ -1,0 +1,24 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/presentation/enterprise/decision-period-label.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/presentation/enterprise/decision-period-label.test.ts [ test/unit/presentation/enterprise/decision-period-label.test.ts ]
+Error: Cannot find package '@/presentation/enterprise/decision-period-label' imported from C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/unit/presentation/enterprise/decision-period-label.test.ts
+ ❯ test/unit/presentation/enterprise/decision-period-label.test.ts:2:1
+      1| import { expect, it } from 'vitest'
+      2| import { decisionPeriodLabel } from '@/presentation/enterprise/decisio…
+       | ^
+      3|
+      4| it('UTC 관측 시각을 기간 시간대에 맞게 표시하고 종료 제외를 보존합니다', () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  16:00:53
+   Duration  701ms (worker 99%, environment 1%)
+

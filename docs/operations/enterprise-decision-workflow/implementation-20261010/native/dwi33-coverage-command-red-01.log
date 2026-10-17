@@ -1,0 +1,25 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/application/enterprise/decision-application-coverage.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/application/enterprise/decision-application-coverage.test.ts [ test/unit/application/enterprise/decision-application-coverage.test.ts ]
+Error: Cannot find package '@/application/enterprise/use-cases/record-decision-application-coverage' imported from C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/unit/application/enterprise/decision-application-coverage.test.ts
+ ❯ test/unit/application/enterprise/decision-application-coverage.test.ts:3:1
+      1| import { createHash } from 'node:crypto'
+      2| import { describe, expect, it, vi } from 'vitest'
+      3| import { RecordDecisionApplicationCoverage } from '@/application/enter…
+       | ^
+      4| import type { DecisionApplicationCoverageFeedEntry } from '@/applicati…
+      5| import type { DecisionApplicationCoverageDocument } from '@/domain/ent…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  00:03:57
+   Duration  189ms (worker 96%, environment 4%)
+

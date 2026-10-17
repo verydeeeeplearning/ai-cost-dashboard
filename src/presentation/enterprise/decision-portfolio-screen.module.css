@@ -24,6 +24,12 @@
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
+.selectionText {
+  display: block;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
 .plot {
   display: grid;
   gap: 16px;

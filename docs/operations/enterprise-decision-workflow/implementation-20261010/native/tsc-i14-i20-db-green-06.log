@@ -1,0 +1,62 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/token-supply-chain-demo-journey.test.ts (2 tests | 2 failed) 7288ms
+   ❯ 세 업무의 등록 공급망 시연 저장 (2)
+     × 한 DB의 세 실제 안건이 등록→job→고정→선택→적용→후속 원천을 고정 ID로 이어갑니다 5313ms
+     × 고정 예상과 적용 뒤 등록한 관측을 구분하며 실제 고객·현금 절감 확인으로 표시하지 않습니다 1972ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/token-supply-chain-demo-journey.test.ts > 세 업무의 등록 공급망 시연 저장 > 한 DB의 세 실제 안건이 등록→job→고정→선택→적용→후속 원천을 고정 ID로 이어갑니다
+AssertionError: {"code":"INTERNAL_ERROR","message":"작업을 완료하지 못했다. 문제가 계속되면, 관리자에게 요청 ID를 전달한다.","retryable":false,"requestId":"project-http-2"}
+
+500 !== 202
+
+
+- Expected
++ Received
+
+- 202
++ 500
+
+ ❯ createTokenSupplyChainDemoJourney test/support/token-supply-chain-demo-journey.ts:235:14
+    233|       const queued = await callRoute(routes.supplyChainAnalyses,fixtur…
+    234|         dataMode:'demo',contractVersion:'token-supply-chain/1',expecte…
+    235|       assert.equal(queued.status,202,JSON.stringify(queued.body))
+       |              ^
+    236|       const job = queued.body as { jobId:string }
+    237|       const completed = await analysis.jobs.run(context(),scope,job.jo…
+ ❯ test/integration/http/enterprise/token-supply-chain-demo-journey.test.ts:8:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |db| test/integration/http/enterprise/token-supply-chain-demo-journey.test.ts > 세 업무의 등록 공급망 시연 저장 > 고정 예상과 적용 뒤 등록한 관측을 구분하며 실제 고객·현금 절감 확인으로 표시하지 않습니다
+AssertionError: {"code":"INTERNAL_ERROR","message":"작업을 완료하지 못했다. 문제가 계속되면, 관리자에게 요청 ID를 전달한다.","retryable":false,"requestId":"project-http-2"}
+
+500 !== 202
+
+
+- Expected
++ Received
+
+- 202
++ 500
+
+ ❯ createTokenSupplyChainDemoJourney test/support/token-supply-chain-demo-journey.ts:235:14
+    233|       const queued = await callRoute(routes.supplyChainAnalyses,fixtur…
+    234|         dataMode:'demo',contractVersion:'token-supply-chain/1',expecte…
+    235|       assert.equal(queued.status,202,JSON.stringify(queued.body))
+       |              ^
+    236|       const job = queued.body as { jobId:string }
+    237|       const completed = await analysis.jobs.run(context(),scope,job.jo…
+ ❯ test/integration/http/enterprise/token-supply-chain-demo-journey.test.ts:29:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 1 passed (3)
+   Start at  07:41:48
+   Duration  29.50s (tests 60%, transform 26%, import 13%)
+

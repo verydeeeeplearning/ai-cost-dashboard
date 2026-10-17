@@ -1,3 +1,4 @@
+import { enterpriseUiOutputRoot } from '../../support/enterprise-ui-runtime-paths'
 import { test, expect } from '@playwright/test'
 import { mkdir, writeFile } from 'node:fs/promises'
 const headers = { Authorization: 'Bearer synthetic-session' },
@@ -110,7 +111,7 @@ test('UX09 actual TCP producer: empty·explicit mapping·preview cancel·single 
     await request.get(`${base}/legacy-plan-projections/${projection}?dataMode=demo`, { headers })
   ).json()
   expect(read).toEqual(proof)
-  const output = `${process.env.ENTERPRISE_UI_REPAIR_OUTPUT}/source-adoption`
+  const output = `${enterpriseUiOutputRoot('output/enterprise-ui-v6v7/final')}/source-adoption`
   await mkdir(output, { recursive: true })
   await page.screenshot({ path: `${output}/revisit-390.png`, fullPage: true })
   await writeFile(

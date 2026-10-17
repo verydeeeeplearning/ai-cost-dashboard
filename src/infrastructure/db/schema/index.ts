@@ -24,6 +24,7 @@ export {
 export {
   ingestionRuns,
   sourceEvidence,
+  sourceEvidenceBlobs,
   stagedRecords,
   catalogChangeSets,
   catalogChangeSetRevisions,
@@ -197,3 +198,8 @@ export * from './enterprise-service-quality-bindings'
 export * from './enterprise-work-signals'
 
 export * from './enterprise-work-items'
+export * from './payment-classifications'
+export * from './decision-followup'
+export * from './decision-monitors'
+export * from './reference-pipeline'
+export * from './organizational-unit-references'

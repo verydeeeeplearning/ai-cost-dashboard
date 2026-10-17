@@ -17,6 +17,14 @@ import type { StoredPortfolioEvaluation } from '../ports/portfolio-repository'
 import type { PortfolioEvaluationDocument } from './portfolio-evaluation'
 import type { ResourceUsageSource } from '@/domain/enterprise/resource-usage-source'
 
+export interface DecisionPortfolioEvaluationDisplay {
+  readonly portfolioName: string
+  readonly portfolioRevisionNo: number
+  readonly period: PortfolioRevision['period']
+  readonly currency: string
+  readonly selectedChoiceCount: number
+}
+
 export type DecisionPortfolioJson<T> = T extends Money
   ? { readonly amount: string; readonly currency: string }
   : T extends Decimal
@@ -31,8 +39,14 @@ export interface DecisionPortfolioEvaluationView {
   readonly portfolioRevisionId: string
   readonly createdAt: string
   readonly document: PortfolioEvaluationDocument
+  readonly display: DecisionPortfolioEvaluationDisplay
   readonly choices: readonly (PortfolioRevision['choices'][number] & {
     readonly selected: boolean
+    readonly display: {
+      readonly caseId: string
+      readonly caseName: string
+      readonly alternativeName: string
+    }
   })[]
   readonly g08: {
     readonly period: PortfolioRevision['period']
@@ -57,10 +71,10 @@ export interface DecisionPortfolioView extends EnterpriseScope {
     readonly revision: DecisionPortfolioJson<PortfolioRevision>
   }
   readonly evaluations: {
-    readonly items: readonly Pick<
+    readonly items: readonly (Pick<
       StoredPortfolioEvaluation,
       'id' | 'portfolioRevisionId' | 'createdAt' | 'document'
-    >[]
+    > & { readonly display: DecisionPortfolioEvaluationDisplay })[]
     readonly nextCursor: string | null
   }
   readonly evaluation: DecisionPortfolioEvaluationView | null

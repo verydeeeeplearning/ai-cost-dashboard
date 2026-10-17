@@ -1,5 +1,6 @@
 'use client'
 
+import { usePresentationNavigation } from './presentation-navigation-context'
 import { useState, type ReactNode } from 'react'
 import type {
   DecisionWorkspaceDto,
@@ -22,6 +23,7 @@ import {
 } from './screen-primitives'
 import chart from '@/presentation/components/period-cost-chart.module.css'
 import styles from './decision-workspace.module.css'
+import acp from './acp-decision-review.module.css'
 import { tcaCategoryNames } from './tca-ledger-editor'
 
 const moneyOf = (cost: EnterpriseCostValueDto) =>
@@ -35,7 +37,12 @@ const exactMoney = (cost: EnterpriseCostValueDto) => {
   return money ? `${formatScreenAmount(money.amount)} ${money.currency}` : null
 }
 const constraintText = { satisfied: '충족', violated: '미충족', undetermined: '미확인' } as const
-const constraintNames = { quality: '품질', budget: '예산', human_minutes: '공수' } as const
+const constraintNames = {
+  quality: '품질',
+  budget: '예산',
+  human_minutes: '공수',
+  response_time_ms: '응답시간',
+} as const
 const comparisonReasons: Readonly<Record<string, string>> = {
   PERIOD_DIFFERENT: '평가 기간이 안건과 다릅니다.',
   BASELINE_PERIOD_DIFFERENT: '기준안의 평가 기간이 안건과 다릅니다.',
@@ -97,8 +104,7 @@ function QualityMeasurement({
         {formatScreenAmount(measured.counts.jointPassed)}건 통과
       </small>
       <small>
-        누락 {formatScreenAmount(measured.counts.missing)}건 ·{' '}
-        {measured.syntheticDependency ? '합성 시연' : '측정 자료'} ·{' '}
+        누락 {formatScreenAmount(measured.counts.missing)}건 · 품질 자료 ·{' '}
         {measured.sampleMethod === 'full_population' ? '전체 조사' : '표본'}
       </small>
     </span>
@@ -184,6 +190,7 @@ function QualityFigure({
                   )}
                 </span>
                 <QualityMeasurement point={point} id={`quality-${point.pointId}`} />
+                <span className={styles.evidenceAction}>품질 근거 보기</span>
               </button>
             )
           })}
@@ -215,6 +222,9 @@ export function DecisionWorkspaceScreen({
   const { bars, signed, zero } = decisionCostChartBars(view.table.map((p) => p.cost))
   const evaluate = view.actions.find((a) => a.actionId === 'evaluate_automatic')
   const ranked = Boolean(view.summary.fullTcaRanking?.length)
+  const firstComparisonLimit = view.table.find(
+    (point) => !point.claimEligibility.directCostComparison,
+  )
   const period = view.comparisonScope.period
   const collectionTime = view.freshness.dataThrough
     ? new Intl.DateTimeFormat('sv-SE', {
@@ -228,17 +238,14 @@ export function DecisionWorkspaceScreen({
       }).format(new Date(view.freshness.dataThrough))
     : null
   return (
-    <div className={styles.workspace}>
+    <div className={acp.surface}>
       <div className={styles.context}>
         <span>
           {period.start.slice(0, 10)} ~ {period.end.slice(0, 10)} · 종료 시점 제외 ·{' '}
-          {period.timeZone}
-        </span>
-        <span>
-          {view.comparisonScope.currency} ·{' '}
+          {period.timeZone} · {view.comparisonScope.currency} ·{' '}
           {view.comparisonScope.costBasis === 'cash' ? '현금 지출' : '기간 원가'}
         </span>
-        <strong>{view.syntheticDependency ? '합성 시연 자료' : '고정 평가'}</strong>
+        <strong>고정 평가</strong>
       </div>
       <div className={styles.heading}>
         <p>{view.decisionCase.revision.purpose}</p>
@@ -256,15 +263,26 @@ export function DecisionWorkspaceScreen({
         }
         warning={!ranked}
       >
-        비용의 확인된 부분과 빠진 범위를 구분합니다. 품질과 선택 조건을 확인하기 전에는 비용만으로
-        대안을 선택하지 않습니다.
+        확인된 부분과 빠진 비용을 구분하며, 품질·선택 조건 확인 전에는 비용만으로 선택하지 않습니다.
+        {!ranked && firstComparisonLimit && (
+          <div className={styles.nextEvidence}>
+            <span>
+              확인할 비교 제한 · {name(firstComparisonLimit.alternativeRevisionId)} ·{' '}
+              {comparisonReasons[firstComparisonLimit.comparability.differences[0] ?? ''] ??
+                '현재 비용과 기준안의 근거로 직접 비교할 수 없습니다.'}
+            </span>
+            <ScreenAction onClick={() => onDetails('G03', firstComparisonLimit.pointId)}>
+              {name(firstComparisonLimit.alternativeRevisionId)} 비교 제한의 비용 근거 보기
+            </ScreenAction>
+          </div>
+        )}
       </ScreenNotice>
       {view.freshness.headChanged && (
         <ScreenNotice title="안건이 변경된 뒤의 과거 평가입니다." warning>
           이 화면은 당시의 고정 조건을 유지합니다. 현재 안건에서 새 평가를 만들어 비교하세요.
         </ScreenNotice>
       )}
-      <div className={styles.columns}>
+      <div className={acp.analysis}>
         <ScreenPanel title="대안별 비용과 확인 범위" id="decision-comparison">
           <figure className={chart.figure}>
             <figcaption className={chart.caption}>
@@ -341,6 +359,7 @@ export function DecisionWorkspaceScreen({
                           <ComparisonLimit point={point} />
                         </small>
                       </span>
+                      <span className={styles.evidenceAction}>비용 근거 보기</span>
                     </button>
                   )
                 })}
@@ -378,7 +397,6 @@ export function DecisionWorkspaceScreen({
               </ScreenTable>
             )}
           </figure>
-          {modelCosts}
         </ScreenPanel>
         <ScreenPanel title="선택 전에 확인할 품질·제약 조건">
           {view.table.some((point) => point.quality.value !== null) ? (
@@ -437,7 +455,18 @@ export function DecisionWorkspaceScreen({
         </p>
         <p>다른 대안의 자동 계산과 비용 범위·품질 근거를 연결한 뒤 비교 범위를 넓힙니다.</p>
       </ScreenPanel>
-      {analysis}
+      {analysis && (
+        <details className={acp.disclosure}>
+          <summary>비용 변화·선택이 바뀌는 조건</summary>
+          <div className={acp.content}>{analysis}</div>
+        </details>
+      )}
+      {modelCosts && (
+        <details className={acp.disclosure}>
+          <summary>공개 자료·임금·GPU·전력 설정</summary>
+          <div className={acp.content}>{modelCosts}</div>
+        </details>
+      )}
     </div>
   )
 }
@@ -453,6 +482,7 @@ export function DecisionWorkspaceDetail({
   readonly onClose: () => void
   readonly constraints?: DecisionCaseViewDto['revision']['constraints']
 }) {
+  const presentation = usePresentationNavigation()
   return (
     <SideDrawer
       title={
@@ -481,8 +511,8 @@ export function DecisionWorkspaceDetail({
             </ScreenNotice>
           )}
           <p>
-            {detail.syntheticDependency
-              ? '합성 시연의 고정 평가입니다.'
+            {detail.syntheticDependency && presentation?.discloseInputOrigin !== false
+              ? '예시 입력의 고정 평가입니다.'
               : '고정 평가의 근거입니다.'}
           </p>
           <CostValueCell
@@ -537,7 +567,9 @@ export function DecisionWorkspaceDetail({
                               ? ` ${detail.comparisonScope.currency}`
                               : constraint.kind === 'human_minutes'
                                 ? '분'
-                                : ''}{' '}
+                                : constraint.kind === 'response_time_ms'
+                                  ? `ms · ${constraint.statistic}`
+                                  : ''}{' '}
                             {constraint.operator === 'gte' ? '이상' : '이하'}
                             {constraint.kind === 'budget'
                               ? constraint.costScope === 'direct_only'

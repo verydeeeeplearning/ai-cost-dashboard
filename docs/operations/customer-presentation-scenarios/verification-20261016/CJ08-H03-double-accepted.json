@@ -1,0 +1,73 @@
+{
+  "case": "CS-H03",
+  "calls": [
+    {
+      "name": "서버 실적 미리보기 저장",
+      "status": 201,
+      "request": {
+        "bytes": 784516,
+        "sha256": "4f614e39588d3b8749cd1232051265423d04e233fb480209ecf8000a7e7bc6f9"
+      },
+      "importId": "a949fae2-7f51-4e4f-9f75-0e6ce2f737da",
+      "state": "preview",
+      "errors": [],
+      "recordCount": 1250,
+      "firstTwo": [
+        {
+          "sourceRecordKey": "CS-H03:0:1",
+          "serviceId": "989dabd0-57d2-4264-b3d7-c25c4b59f6d6",
+          "definitionRevisionId": "0b2c52de-501f-4805-abac-895452f83476",
+          "populationId": "828ed404-1d8e-46c2-ae1e-8bdd94d52d64:U07:2026-09:h03",
+          "period": {
+            "start": "2026-09-01T00:00:00+09:00",
+            "end": "2026-10-01T00:00:00+09:00",
+            "timeZone": "Asia/Seoul"
+          },
+          "occurredAt": "2026-09-20T10:00:00+09:00",
+          "kind": "outcome",
+          "evaluationStage": "joint_quality_slo",
+          "outcomeId": "CS-H03:0",
+          "attemptNo": 1,
+          "status": "accepted",
+          "qualityPassed": true,
+          "sloPassed": true,
+          "jointBasis": "direct_joint",
+          "acceptedDraft": null
+        },
+        {
+          "sourceRecordKey": "CS-H03:0:2",
+          "serviceId": "989dabd0-57d2-4264-b3d7-c25c4b59f6d6",
+          "definitionRevisionId": "0b2c52de-501f-4805-abac-895452f83476",
+          "populationId": "828ed404-1d8e-46c2-ae1e-8bdd94d52d64:U07:2026-09:h03",
+          "period": {
+            "start": "2026-09-01T00:00:00+09:00",
+            "end": "2026-10-01T00:00:00+09:00",
+            "timeZone": "Asia/Seoul"
+          },
+          "occurredAt": "2026-09-20T10:01:00+09:00",
+          "kind": "outcome",
+          "evaluationStage": "joint_quality_slo",
+          "outcomeId": "CS-H03:0",
+          "attemptNo": 2,
+          "status": "accepted",
+          "qualityPassed": true,
+          "sloPassed": true,
+          "jointBasis": "direct_joint",
+          "acceptedDraft": null
+        }
+      ],
+      "sourceHash": "53d9521d53cc7855f53f9bc6cada524676403790e22f7e0a1adce88cf2422050",
+      "validationHash": null
+    },
+    {
+      "name": "서버 실적 검증",
+      "status": 200,
+      "request": {
+        "bytes": 101,
+        "sha256": "a8975d436be9568b5c458eacc9927e4f276e2df83361776fc9989f0f39c6c276"
+      },
+      "errors": [],
+      "validationHash": "79b9ff760ee084df855c48611d4b2bf08bd3fadd7de1af324c8a546add0664d5"
+    }
+  ]
+}

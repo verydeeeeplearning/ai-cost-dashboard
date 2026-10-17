@@ -204,6 +204,24 @@ export class ProviderInputConsumers {
       priceScope: 'provider_price_subtotal' as const,
     }
   }
+  async previewInSnapshot(
+    c: RequestContext,
+    input: ProviderCostSelection,
+    tx: ObservationReadPorts,
+  ) {
+    const fixed = await this.prepare(c, input, tx)
+    return {
+      boundary: fixed.boundary,
+      line: fixed.line,
+      total: fixed.total,
+      providerInput: fixed.fixed.input,
+      offering: fixed.fixed.offering,
+      price: fixed.fixed.price,
+      previewFingerprint: fixed.fingerprint,
+      syntheticDependency: true as const,
+      priceScope: 'provider_price_subtotal' as const,
+    }
+  }
   async authorizeReplay(
     c: RequestContext,
     input: ProviderCostSelection,

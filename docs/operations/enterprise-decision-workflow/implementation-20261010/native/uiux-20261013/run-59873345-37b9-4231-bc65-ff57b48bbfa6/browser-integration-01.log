@@ -1,0 +1,96 @@
+
+Running 5 tests using 1 worker
+
+(node:98568) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 test\e2e\uiux\integration.spec.ts:3:5 › J01 네 후보를 이름으로 선택해 저장·고정하고 원참조로 다시 읽습니다 (50.9s)
+(node:55204) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 2 test\e2e\uiux\integration.spec.ts:92:5 › J02 같은 시각 평가 25개를 실제 다음 목록으로 중복 없이 탐색합니다 (10.2s)
+  x  3 test\e2e\uiux\integration.spec.ts:136:5 › J04 실제 Next에서 저장된 S 후보와 X01 이름·고정 참조를 복원합니다 (1.2m)
+(node:78268) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 4 test\e2e\uiux\integration.spec.ts:162:5 › J07 실제 Next D02에서 먼저 판단 조건을 읽고 같은 대안의 근거를 엽니다 (30.2s)
+  ok 5 test\e2e\uiux\integration.spec.ts:187:5 › J05 J06 모바일 메뉴와 미저장 취소가 입력·초점과 명령을 보존합니다 (23.0s)
+
+
+  1) test\e2e\uiux\integration.spec.ts:3:5 › J01 네 후보를 이름으로 선택해 저장·고정하고 원참조로 다시 읽습니다 ───────────────
+
+    Error: expect(locator).toBeEnabled() failed
+
+    Locator:  getByLabel('안건 선택 · 후보 1', { exact: true })
+    Expected: enabled
+    Received: disabled
+    Timeout:  30000ms
+
+    Call log:
+      - Expect "toBeEnabled" getByLabel('안건 선택 · 후보 1', { exact: true }) with timeout 30000ms
+      - waiting for getByLabel('안건 선택 · 후보 1', { exact: true })
+        62 × locator resolved to <select disabled aria-label="안건 선택 · 후보 1">…</select>
+           - unexpected value "disabled"
+
+
+      24 |     await page.getByRole('button', { name: '후보 추가', exact: true }).click()
+      25 |     const caseSelect = page.getByLabel(`안건 선택 · 후보 ${index}`, { exact: true })
+    > 26 |     await expect(caseSelect).toBeEnabled()
+         |                              ^
+      27 |     await caseSelect.selectOption(fixture.syntheticEdge.caseId)
+      28 |     const evaluationSelect = page.getByLabel(`고정 평가 선택 · 후보 ${index}`, { exact: true })
+      29 |     await expect(evaluationSelect).toBeEnabled()
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\uiux\integration.spec.ts:26:30
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\playwright\59873345-37b9-4231-bc65-ff57b48bbfa6\uiux\browser\integration-J01-네-후보를-이름으로-선택해-저장·고정하고-원참조로-다시-읽습니다\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\playwright\59873345-37b9-4231-bc65-ff57b48bbfa6\uiux\browser\integration-J01-네-후보를-이름으로-선택해-저장·고정하고-원참조로-다시-읽습니다\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\playwright\59873345-37b9-4231-bc65-ff57b48bbfa6\uiux\browser\integration-J01-네-후보를-이름으로-선택해-저장·고정하고-원참조로-다시-읽습니다\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\playwright\59873345-37b9-4231-bc65-ff57b48bbfa6\uiux\browser\integration-J01-네-후보를-이름으로-선택해-저장·고정하고-원참조로-다시-읽습니다\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) test\e2e\uiux\integration.spec.ts:136:5 › J04 실제 Next에서 저장된 S 후보와 X01 이름·고정 참조를 복원합니다 ─────────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('비용 기준별 계획 총액', { exact: true }).first()
+    Expected: visible
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByText('비용 기준별 계획 총액', { exact: true }).first() with timeout 30000ms
+      - waiting for getByText('비용 기준별 계획 총액', { exact: true }).first()
+
+
+      154 |   await page.screenshot({ path: testInfo.outputPath('s-restored.png'), fullPage: true })
+      155 |   await page.goto(fixture.s.x01Path)
+    > 156 |   await expect(page.getByText('비용 기준별 계획 총액', { exact: true }).first()).toBeVisible()
+          |                                                                         ^
+      157 |   await expect(page.getByText('공유 자원과 역할 시간', { exact: true }).first()).toBeVisible()
+      158 |   expect(page.url()).toContain('fingerprint=')
+      159 |   await page.screenshot({ path: testInfo.outputPath('x01-fixed.png'), fullPage: true })
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\uiux\integration.spec.ts:156:73
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\playwright\59873345-37b9-4231-bc65-ff57b48bbfa6\uiux\browser\integration-J04-실제-Next에서-저장된-S-후보와-X01-이름·고정-참조를-복원합니다\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\playwright\59873345-37b9-4231-bc65-ff57b48bbfa6\uiux\browser\integration-J04-실제-Next에서-저장된-S-후보와-X01-이름·고정-참조를-복원합니다\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\playwright\59873345-37b9-4231-bc65-ff57b48bbfa6\uiux\browser\integration-J04-실제-Next에서-저장된-S-후보와-X01-이름·고정-참조를-복원합니다\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\playwright\59873345-37b9-4231-bc65-ff57b48bbfa6\uiux\browser\integration-J04-실제-Next에서-저장된-S-후보와-X01-이름·고정-참조를-복원합니다\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    test\e2e\uiux\integration.spec.ts:3:5 › J01 네 후보를 이름으로 선택해 저장·고정하고 원참조로 다시 읽습니다 ────────────────
+    test\e2e\uiux\integration.spec.ts:136:5 › J04 실제 Next에서 저장된 S 후보와 X01 이름·고정 참조를 복원합니다 ──────────
+  3 passed (3.1m)

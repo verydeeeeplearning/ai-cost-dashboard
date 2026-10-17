@@ -12,6 +12,10 @@ import type { EvaluateEconomicValue } from '@/application/enterprise/use-cases/e
 import { enterpriseId, enterpriseCancellation } from './enterprise-path'
 import { enterpriseLeafPath } from './enterprise-tca-api-client'
 import { PlatformApiClient } from './platform-api-client'
+import type { summarizeOutcomeMeasurements } from '@/domain/enterprise/measurement'
+export type MeasurementDatasetReadView = MeasurementDatasetViewDto & {
+  readonly outcome: ReturnType<typeof summarizeOutcomeMeasurements>
+}
 type Confirm = Omit<Parameters<Observations['confirmMeasurement']>[1], 'scope' | 'importId'>
 export class EnterpriseObservationApiClient {
   constructor(private readonly api: PlatformApiClient) {}
@@ -97,12 +101,23 @@ export class EnterpriseObservationApiClient {
     scope: EnterpriseScopeDto,
     revisionId: string,
     signal?: AbortSignal,
-  ): Promise<MeasurementDatasetViewDto> {
-    const view = await this.api.request<Omit<MeasurementDatasetViewDto, 'generation'>>(
+  ): Promise<MeasurementDatasetReadView> {
+    const view = await this.api.request<Omit<MeasurementDatasetReadView, 'generation'>>(
       `${enterpriseLeafPath(scope, 'measurement-datasets')}/${enterpriseId(revisionId)}?dataMode=${scope.dataMode}`,
       enterpriseCancellation(signal),
     )
     // GET는 고정 개정 번호를 반환합니다. 그 번호를 다음 정정 CAS generation으로 사용합니다.
+    return { ...view, generation: view.revision.revisionNo }
+  }
+  async readDatasetHead(
+    scope: EnterpriseScopeDto,
+    datasetId: string,
+    signal?: AbortSignal,
+  ): Promise<MeasurementDatasetReadView> {
+    const view = await this.api.request<Omit<MeasurementDatasetReadView, 'generation'>>(
+      `${enterpriseLeafPath(scope, 'measurement-dataset-heads')}/${enterpriseId(datasetId)}?dataMode=${scope.dataMode}`,
+      enterpriseCancellation(signal),
+    )
     return { ...view, generation: view.revision.revisionNo }
   }
   evaluateEconomic(

@@ -1,0 +1,27 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/application/enterprise/decision-value-attribution.test.ts (5 tests | 1 failed) 32ms
+   ❯ 고정 원천 가치의 대표 귀속 명령 (5)
+     × 귀속의 원래 검토를 보존하고 현재 반려 개정은 별도로 표시합니다 22ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/application/enterprise/decision-value-attribution.test.ts > 고정 원천 가치의 대표 귀속 명령 > 귀속의 원래 검토를 보존하고 현재 반려 개정은 별도로 표시합니다
+TypeError: f.service.listInSnapshot is not a function
+ ❯ test/unit/application/enterprise/decision-value-attribution.test.ts:189:32
+    187|     const current={...f.claim,id:followupId(699),revisionNo:2,parentRe…
+    188|     f.sources.hydrate.mockResolvedValue({comparison:f.comparison,claim…
+    189|     const view=await f.service.listInSnapshot(f.context,f.f.scope,{cas…
+       |                                ^
+    190|     expect(view.items[0]).toMatchObject({document:{id:document.id},cla…
+    191|     expect(view.items[0]?.currentRestrictions).toContain('VALUE_CLAIM_…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  00:43:28
+   Duration  357ms (transform 64%, import 19%, tests 14%, worker 3%)
+

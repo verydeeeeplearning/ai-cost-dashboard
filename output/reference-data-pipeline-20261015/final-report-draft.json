@@ -1,0 +1,79 @@
+{
+  "focusedRegression": {
+    "runId": "fc91743f-28a1-4bef-a5fa-7adbf61026ff",
+    "files": 30,
+    "passed": 200,
+    "failed": 0,
+    "rawPipelineUnchanged": true,
+    "pipelineImplementationFilesUnchanged": true
+  },
+  "productionBuild": {
+    "runId": "19b76e93-e7f6-4d77-9cc9-161bd96854cf",
+    "status": "passed",
+    "exitCode": 0,
+    "pipelineUnchanged": true,
+    "settingsRestored": true,
+    "buildRecord": "output/token-supply-chain-final-quality-20261013/native/19b76e93-e7f6-4d77-9cc9-161bd96854cf/build-ready.json"
+  },
+  "static": {
+    "runId": "c033603a-cdbc-42b5-8191-aa76fdde446b",
+    "exitCode": 0
+  },
+  "architecture": {
+    "runId": "e7faf40b-0874-435f-95a9-8079203a2b5d",
+    "exitCode": 0
+  },
+  "database": {
+    "runId": "9041caed-e69f-411f-a2c2-2110dfc878fc",
+    "exitCode": 0,
+    "boundary": "local combined journal through 0086; pipeline migrations 0081-0084; no production migration"
+  },
+  "audit": {
+    "runId": "a50a23a1-c2ec-4317-9c37-5dd8dd21cdfa",
+    "exitCode": 0,
+    "result": "No known vulnerabilities found"
+  },
+  "graft": {
+    "runId": "45bfe1e2-3316-4726-9473-afec4d5622b1",
+    "exitCode": 0,
+    "files": 4120,
+    "nodes": 29774,
+    "edges": 94745
+  },
+  "latestUiAndLoader": {
+    "runId": "491d9d6d-c168-4a7f-805a-6460ca600736",
+    "files": 8,
+    "passed": 41,
+    "failed": 0,
+    "scope": "CSV identity binding, current metadata, drawer rights/focus, unchanged original masking, CJS Playwright collection, storage protections"
+  },
+  "coverageTimeoutReplay": {
+    "runId": "8b1b2e2c-16e3-4319-9fb3-0b8f561769a9",
+    "files": 5,
+    "passed": 5,
+    "filtered": 10,
+    "limitsChanged": false,
+    "coverageEnabled": false,
+    "fullCoveragePassed": false
+  },
+  "coverageRemainingContracts": {
+    "runId": "1fb8bade-6e3b-40bb-907d-f32386e02b5b",
+    "failed": 2,
+    "filtered": 29,
+    "resolved": false,
+    "cases": [
+      "credit-unit missing-mapping commercial draft accepted; old test expects rejection",
+      "derived commercial GET403 after internal_report denied; old test expects200"
+    ],
+    "boundary": "outside pipeline implementation; tests and production rights guards not weakened"
+  },
+  "currentActions": {
+    "productionCollection": false,
+    "productionPublication": false,
+    "productionMigration": false,
+    "environmentChanged": false,
+    "push": false,
+    "deployment": false,
+    "customerConnection": false
+  }
+}

@@ -1,0 +1,19 @@
+PRINT_EDIT_LINK {"output":"C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\customer-presentation-scenarios\\verification-20261016\\print-edit-link-9f058d00-f5c7-45f9-b77d-05ba5c69de4b.json","success":false,"error":"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n0 !== 1\n"}
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+0 !== 1
+
+    at file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/support/presentation-print-edit-link.mjs:53:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 0,
+  expected: 1,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.20.0

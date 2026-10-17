@@ -97,6 +97,9 @@ export function measurementValidationPayload(v: MeasurementImport) {
     completeness: v.completeness,
     records: v.records,
     errors: v.errors,
+    ...(v.workloadResultMetadata !== undefined
+      ? { workloadResultMetadata: v.workloadResultMetadata }
+      : {}),
   }
 }
 const ref = (
@@ -366,6 +369,9 @@ export class Observations {
         supersedesRevisionId: input.expectedRevisionId,
         completeness: record.completeness,
         records: record.records,
+        ...(record.workloadResultMetadata !== undefined
+          ? { workloadResultMetadata: record.workloadResultMetadata }
+          : {}),
       }
       const fixed = {
         ...revision,
@@ -568,8 +574,6 @@ export class Observations {
         )
           throw new PlatformError('NOT_FOUND')
         if (
-          (fields.fields.unit !== 'effective_completion' &&
-            !fields.fields.outcomeUnitsPerBillingUnit) ||
           def.period.start !== fields.fields.period.start ||
           def.period.end !== fields.fields.period.end ||
           def.period.timeZone !== fields.fields.period.timeZone
@@ -785,7 +789,7 @@ export class Observations {
     c: RequestContext,
     scope: EnterpriseScope,
     id: string,
-    kind: 'import' | 'dataset',
+    kind: 'import' | 'dataset' | 'dataset_current',
   ) {
     return this.readCurrent(
       c,
@@ -803,7 +807,10 @@ export class Observations {
             syntheticDependency: value.provenance.syntheticDependency,
           }
         }
-        const revision = await tx.measurements.getDatasetRevision(scope, id)
+        const revision =
+          kind === 'dataset_current'
+            ? await tx.measurements.currentDataset(scope, id)
+            : await tx.measurements.getDatasetRevision(scope, id)
         if (!revision) throw new PlatformError('NOT_FOUND')
         const source = await tx.measurements.getImport(scope, revision.sourceImportId)
         if (!source) throw new PlatformError('INTEGRITY_VIOLATION')
@@ -827,6 +834,7 @@ export class Observations {
     action: PlatformAction,
     refs: readonly EnterpriseDataReference[],
     work: (tx: ObservationReadPorts) => Promise<T>,
+    verifyCurrent?: (tx: ObservationReadPorts) => Promise<void>,
   ): Promise<T> {
     assertEnterpriseScope(scope)
     const request = {
@@ -855,10 +863,98 @@ export class Observations {
         used.set(canonicalJson(reference), reference)
       return result
     })
-    await this.dependencies.unitOfWork.readSnapshot((tx) =>
-      tx.currentAccess.requireReadAccess({ ...request, references: [...used.values()] }),
-    )
+    await this.dependencies.unitOfWork.readSnapshot(async (tx) => {
+      await tx.currentAccess.requireReadAccess({ ...request, references: [...used.values()] })
+      await verifyCurrent?.(tx)
+    })
     return value
+  }
+  private async commercialSources(
+    c: RequestContext,
+    scope: EnterpriseScope,
+    revisionId: string,
+    revenueRevisionId: string | undefined,
+    tx: ObservationReadPorts,
+  ) {
+    const plan = await tx.observations.getRevision(scope, 'commercial_plan', revisionId)
+    if (!plan || plan.recordKind !== 'commercial_plan') throw new PlatformError('NOT_FOUND')
+    if (plan.fields.providerInput) {
+      const fixed = await readProviderInput(
+        tx,
+        scope,
+        plan.fields.providerInput,
+        'process',
+        c.now.toISOString(),
+      )
+      await tx.currentAccess.requireReadAccess({
+        actor: c.actor,
+        organizationId: scope.organizationId,
+        action: 'enterprise.read',
+        references: fixed.references,
+      })
+    }
+    if (!revenueRevisionId) return { plan, dataset: null }
+    const dataset = await tx.observations.getRevision(scope, 'revenue_dataset', revenueRevisionId)
+    if (!dataset || dataset.recordKind !== 'revenue_dataset') throw new PlatformError('NOT_FOUND')
+    const revenueSource = await tx.observations.getRevenueImport(scope, dataset.sourceImportId)
+    if (!revenueSource) throw new PlatformError('INTEGRITY_VIOLATION')
+    const rights = await tx.observationRights.current(
+      scope,
+      revenueSource.sourceRevisionId,
+      'process',
+    )
+    if (
+      !(['read', 'process', 'internal_report'] as const).every(
+        (use) => decideEnterpriseSourceUse(rights, use, c.now.toISOString()).allowed,
+      )
+    )
+      throw new PlatformError('EVIDENCE_ACCESS_REVOKED')
+    return { plan, dataset }
+  }
+  async commercialPreviewInSnapshot(
+    c: RequestContext,
+    scope: EnterpriseScope,
+    revisionId: string,
+    revenueRevisionId: string | undefined,
+    recognitionPolicy: 'cash_received' | 'service_period',
+    tx: ObservationReadPorts,
+  ) {
+    const { plan, dataset } = await this.commercialSources(
+      c,
+      scope,
+      revisionId,
+      revenueRevisionId,
+      tx,
+    )
+    const result = evaluateCommercialPlan(plan.fields)
+    if (!dataset)
+      return {
+        planRevisionId: plan.id,
+        result,
+        syntheticDependency: plan.syntheticDependency,
+        revenue: { status: 'unknown' as const, reasonCode: 'REVENUE_MISSING' },
+      }
+    const revenue =
+      dataset.serviceId !== plan.serviceId ||
+      dataset.definitionRevisionId !== plan.definitionRevisionId ||
+      dataset.segmentRevisionId !== plan.segmentRevisionId
+        ? { status: 'unknown' as const, reasonCode: 'REVENUE_DEFINITION_MISMATCH' }
+        : summarizeRevenue(dataset, {
+            period: plan.fields.period,
+            currency: plan.fields.currency,
+            unit: plan.fields.unit,
+            recognitionPolicy,
+          })
+    return {
+      planRevisionId: plan.id,
+      result: {
+        ...result,
+        observedRevenue:
+          revenue.status === 'calculated' && revenue.basis === 'observed' ? revenue.revenue : null,
+      },
+      syntheticDependency: plan.syntheticDependency || dataset.syntheticDependency,
+      revenue: { ...revenue, datasetRevisionId: dataset.id, payloadHash: dataset.payloadHash },
+    }
   }
   async commercialPreview(
     c: RequestContext,
@@ -872,65 +968,17 @@ export class Observations {
       scope,
       'enterprise.read',
       [ref(scope, 'measurement'), ...(revenueRevisionId ? [ref(scope, 'billing')] : [])],
-      async (tx) => {
-        const plan = await tx.observations.getRevision(scope, 'commercial_plan', revisionId)
-        if (!plan || plan.recordKind !== 'commercial_plan') throw new PlatformError('NOT_FOUND')
-        if (plan.fields.providerInput) {
-          const fixed = await readProviderInput(
-            tx,
-            scope,
-            plan.fields.providerInput,
-            'process',
-            c.now.toISOString(),
-          )
-          await tx.currentAccess.requireReadAccess({
-            actor: c.actor,
-            organizationId: scope.organizationId,
-            action: 'enterprise.read',
-            references: fixed.references,
-          })
-        }
-        const result = evaluateCommercialPlan(plan.fields)
-        if (!revenueRevisionId)
-          return {
-            planRevisionId: plan.id,
-            result,
-            syntheticDependency: plan.syntheticDependency,
-            revenue: { status: 'unknown' as const, reasonCode: 'REVENUE_MISSING' },
-          }
-        const dataset = await tx.observations.getRevision(
+      (tx) =>
+        this.commercialPreviewInSnapshot(
+          c,
           scope,
-          'revenue_dataset',
+          revisionId,
           revenueRevisionId,
-        )
-        if (!dataset || dataset.recordKind !== 'revenue_dataset')
-          throw new PlatformError('NOT_FOUND')
-        const revenueSource = await tx.observations.getRevenueImport(scope, dataset.sourceImportId)
-        if (!revenueSource) throw new PlatformError('INTEGRITY_VIOLATION')
-        await this.readableSource(tx, c, scope, revenueSource.sourceRevisionId)
-        const revenue =
-          dataset.serviceId !== plan.serviceId ||
-          dataset.definitionRevisionId !== plan.definitionRevisionId ||
-          dataset.segmentRevisionId !== plan.segmentRevisionId
-            ? { status: 'unknown' as const, reasonCode: 'REVENUE_DEFINITION_MISMATCH' }
-            : summarizeRevenue(dataset, {
-                period: plan.fields.period,
-                currency: plan.fields.currency,
-                unit: plan.fields.unit,
-                recognitionPolicy,
-              })
-        return {
-          planRevisionId: plan.id,
-          result: {
-            ...result,
-            observedRevenue:
-              revenue.status === 'calculated' && revenue.basis === 'observed'
-                ? revenue.revenue
-                : null,
-          },
-          syntheticDependency: plan.syntheticDependency || dataset.syntheticDependency,
-          revenue: { ...revenue, datasetRevisionId: dataset.id, payloadHash: dataset.payloadHash },
-        }
+          recognitionPolicy,
+          tx,
+        ),
+      async (tx) => {
+        await this.commercialSources(c, scope, revisionId, revenueRevisionId, tx)
       },
     )
   }

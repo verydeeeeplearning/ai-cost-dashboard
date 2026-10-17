@@ -2,8 +2,25 @@ import { test, expect, type APIRequestContext, type Page } from '@playwright/tes
 import { createHash, randomUUID } from 'node:crypto'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import type { EnterpriseReviewExportReceipt } from '@/application/enterprise/ports/enterprise-review-export'
-const headers = { Authorization: 'Bearer synthetic-session', Origin: 'http://127.0.0.1:3196' }
-const output = 'output/enterprise-local-shares/evidence'
+import {
+  enterpriseUiOrigin,
+  enterpriseUiArtifactPath,
+} from '../../support/enterprise-ui-runtime-paths'
+const origin = enterpriseUiOrigin(3196)
+const headers = { Authorization: 'Bearer synthetic-session', Origin: origin }
+const output = enterpriseUiArtifactPath('output/enterprise-local-shares/evidence')
+const permissionMessage =
+  '현재 권한으로 이 자료를 확인할 수 없습니다. 제한된 표시를 초기화했습니다. 현재 조회 권한을 다시 확인하세요.'
+const serverFailureMessage =
+  '서버 오류로 처리 결과를 확인하지 못했습니다. 표시 결과를 초기화했습니다. 현재 기록을 조회하고 필요한 경우 같은 요청으로 다시 확인하세요.'
+async function expectCommandError(page: Page, status: number, message: string) {
+  const alert = page.locator('p[role=alert]').filter({ hasText: message })
+  await expect(alert).toHaveText(message)
+  const details = alert.locator('..').locator('details')
+  if ((await details.getAttribute('open')) === null) await details.locator('summary').click()
+  await expect(details).toContainText(new RegExp(`\\bHTTP ${status}\\b`))
+  await details.locator('summary').click()
+}
 async function stats(request: APIRequestContext) {
   return (await request.get('/__ui-fixture/stats', { headers })).json()
 }
@@ -104,7 +121,7 @@ test('공유 생성·취소·반복 클릭과 원본 파일 보존을 실제 브
   await expect(page.getByTestId('review-share-state')).toContainText('취소되었습니다')
   await expect(page.getByRole('button', { name: '공유 원본 다운로드', exact: true })).toBeDisabled()
   const after = await stats(request),
-    shareId = new URL(href, 'http://127.0.0.1:3196').searchParams.get('shareId')!,
+    shareId = new URL(href, origin).searchParams.get('shareId')!,
     base = `/api/organizations/${receipt.organizationId}/enterprise/review-shares/${shareId}`
   expect(after.counts.share_events - created.counts.share_events).toBe(1)
   expect(after.counts.audit - created.counts.audit).toBe(1)
@@ -146,13 +163,13 @@ test('링크는 인증을 부여하지 않으며 현재 권리 회수 뒤 작성
     href = await create(page)
   await page.goto(href)
   await expect(page.getByTestId('share-file-metadata')).toBeVisible()
-  const id = new URL(href, 'http://127.0.0.1:3196').searchParams.get('shareId')!,
+  const id = new URL(href, origin).searchParams.get('shareId')!,
     base = `/api/organizations/${receipt.organizationId}/enterprise/review-shares/${id}`
   expect((await request.get(`${base}?dataMode=demo`)).status()).toBe(401)
   const before = await stats(request)
   await control(request, { permissions: { internal_report: 'denied' } })
   await page.getByRole('button', { name: '공유 상태 다시 조회', exact: true }).click()
-  await expect(page.locator('p[role=alert]')).toContainText('403')
+  await expectCommandError(page, 403, permissionMessage)
   await expect(page.getByTestId('share-file-metadata')).toHaveCount(0)
   await expect(page.getByRole('button', { name: '공유 원본 다운로드', exact: true })).toBeDisabled()
   expect((await request.get(`${base}/download?dataMode=demo`, { headers })).status()).toBe(403)
@@ -171,7 +188,7 @@ test('공유 감사 실패는 전체 rollback하며 같은 명령 재시도가 �
   await control(request, { auditFailure: true })
   await page.getByRole('button', { name: '공유 참조 만들기', exact: true }).click()
   await page.getByRole('button', { name: '공유 생성 확인', exact: true }).click()
-  await expect(page.locator('p[role=alert]')).toContainText('500')
+  await expectCommandError(page, 500, serverFailureMessage)
   expect((await stats(request)).counts).toEqual(before.counts)
   await control(request, { auditFailure: false })
   await page.getByRole('button', { name: '같은 공유 요청 다시 시도', exact: true }).click()
@@ -186,7 +203,7 @@ test('공유 감사 실패는 전체 rollback하며 같은 명령 재시도가 �
   await control(request, { auditFailure: true })
   await page.getByRole('button', { name: '공유 참조 취소', exact: true }).click()
   await page.getByRole('button', { name: '공유 취소 확인', exact: true }).click()
-  await expect(page.locator('p[role=alert]')).toContainText('500')
+  await expectCommandError(page, 500, serverFailureMessage)
   expect((await stats(request)).counts).toEqual(created.counts)
   await control(request, { auditFailure: false })
   await page.getByRole('button', { name: '같은 공유 요청 다시 시도', exact: true }).click()
@@ -218,7 +235,11 @@ test('320px에서 대화상자 취소·재방문과 현재 조직 자격 회수�
   const before = await stats(request)
   await control(request, { memberStatus: 'removed' })
   await page.getByRole('button', { name: '공유 상태 다시 조회', exact: true }).click()
-  await expect(page.locator('p[role=alert]')).toContainText('404')
+  await expectCommandError(
+    page,
+    404,
+    '요청을 처리하지 못했습니다. 표시 결과를 초기화했습니다. 현재 권한과 기록을 다시 확인하세요.',
+  )
   await expect(page.getByTestId('share-file-metadata')).toHaveCount(0)
   expect((await stats(request)).counts).toEqual(before.counts)
   await snapshot(page, request, '05-mobile-membership', { overflow, before: before.counts })

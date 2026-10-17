@@ -1,0 +1,56 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/application/enterprise/decision-commercial-view.test.ts (3 tests | 3 failed) 6ms
+   ❯ 고정 상품의 수요 민감도와 기여 제한 (3)
+     × 같은 상품 산술로 수요0과 원가·지원비를 계산하고 가정 매출을 유지한다 4ms
+     × 지원비가 미확인이고 포함되지 않았으면 기여를 0원으로 확정하지 않는다 1ms
+     × 미확인 단위 대응·품질과 불완전 원가를 숨기지 않는다 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/application/enterprise/decision-commercial-view.test.ts > 고정 상품의 수요 민감도와 기여 제한 > 같은 상품 산술로 수요0과 원가·지원비를 계산하고 가정 매출을 유지한다
+Error: Not implemented
+ ❯ commercialSensitivity src/application/enterprise/use-cases/read-decision-commercial-plan.ts:3:9
+      1| import type { CommercialPlanFields } from '@/domain/enterprise/service…
+      2| export function commercialSensitivity(_fields: CommercialPlanFields) {
+      3|   throw new Error('Not implemented')
+       |         ^
+      4| }
+      5|
+ ❯ test/unit/application/enterprise/decision-commercial-view.test.ts:12:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |node| test/unit/application/enterprise/decision-commercial-view.test.ts > 고정 상품의 수요 민감도와 기여 제한 > 지원비가 미확인이고 포함되지 않았으면 기여를 0원으로 확정하지 않는다
+Error: Not implemented
+ ❯ commercialSensitivity src/application/enterprise/use-cases/read-decision-commercial-plan.ts:3:9
+      1| import type { CommercialPlanFields } from '@/domain/enterprise/service…
+      2| export function commercialSensitivity(_fields: CommercialPlanFields) {
+      3|   throw new Error('Not implemented')
+       |         ^
+      4| }
+      5|
+ ❯ test/unit/application/enterprise/decision-commercial-view.test.ts:18:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |node| test/unit/application/enterprise/decision-commercial-view.test.ts > 고정 상품의 수요 민감도와 기여 제한 > 미확인 단위 대응·품질과 불완전 원가를 숨기지 않는다
+Error: Not implemented
+ ❯ commercialSensitivity src/application/enterprise/use-cases/read-decision-commercial-plan.ts:3:9
+      1| import type { CommercialPlanFields } from '@/domain/enterprise/service…
+      2| export function commercialSensitivity(_fields: CommercialPlanFields) {
+      3|   throw new Error('Not implemented')
+       |         ^
+      4| }
+      5|
+ ❯ test/unit/application/enterprise/decision-commercial-view.test.ts:21:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed (3)
+   Start at  23:58:29
+   Duration  188ms (transform 50%, import 29%, tests 12%, worker 9%)
+

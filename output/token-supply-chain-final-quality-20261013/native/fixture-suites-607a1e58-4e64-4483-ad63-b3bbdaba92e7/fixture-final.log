@@ -1,0 +1,51 @@
+
+Running 6 tests using 1 worker
+
+(node:8540) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 [chromium] › test\e2e\enterprise-ui-final\screens.spec.ts:55:5 › 업무 정의·요구 조건·활성화·작업량 매핑의 실제 저장과 정정 (56.7s)
+  ok 2 [chromium] › test\e2e\enterprise-ui-final\screens.spec.ts:99:5 › 운영 공수·수요·재투입의 실제 저장과 정정 (5.3s)
+  x  3 [chromium] › test\e2e\enterprise-ui-final\screens.spec.ts:125:5 › 자원·대안·조합·TC·상품의 실제 고정 저장 (16.6s)
+(node:315760) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 4 [chromium] › test\e2e\enterprise-ui-final\screens.spec.ts:223:5 › 현재 권리 회수·복원과 서버 실패는 화면 결과를 지우고 입력을 유지한다 (6.3s)
+  ok 5 [chromium] › test\e2e\enterprise-ui-final\screens.spec.ts:261:5 › 11개 실제 서버 화면의 320px 모바일·뒤로가기 (23.8s)
+  ok 6 [chromium] › test\e2e\enterprise-ui-final\screens.spec.ts:295:5 › 가정 계약 strict 서버 저장·정정 계약 (3.7s)
+
+
+  1) [chromium] › test\e2e\enterprise-ui-final\screens.spec.ts:125:5 › 자원·대안·조합·TC·상품의 실제 고정 저장 ────
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 404
+
+       at enterprise-ui-v6v7\current-ui-flows.ts:97
+
+       95 |       { headers },
+       96 |     )
+    >  97 |     expect(response.status(), await response.text()).toBe(200)
+          |                                                      ^
+       98 |     const options = (await response.json()) as DecisionEvaluationOptionsDto
+       99 |     const fixed = options.items.find((row) => row.evaluationRunId === choice.evaluationRunId)
+      100 |     expect(fixed?.evaluationFingerprint).toBe(choice.evaluationFingerprint)
+        at completePortfolioChoices (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\enterprise-ui-v6v7\current-ui-flows.ts:97:54)
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\enterprise-ui-final\screens.spec.ts:160:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-607a1e58-4e64-4483-ad63-b3bbdaba92e7\final\browser\enterprise-ui-final-screens-자원·대안·조합·TC·상품의-실제-고정-저장-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\token-supply-chain-final-quality-20261013\native\fixture-suites-607a1e58-4e64-4483-ad63-b3bbdaba92e7\final\browser\enterprise-ui-final-screens-자원·대안·조합·TC·상품의-실제-고정-저장-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-607a1e58-4e64-4483-ad63-b3bbdaba92e7\final\browser\enterprise-ui-final-screens-자원·대안·조합·TC·상품의-실제-고정-저장-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\token-supply-chain-final-quality-20261013\native\fixture-suites-607a1e58-4e64-4483-ad63-b3bbdaba92e7\final\browser\enterprise-ui-final-screens-자원·대안·조합·TC·상품의-실제-고정-저장-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [chromium] › test\e2e\enterprise-ui-final\screens.spec.ts:125:5 › 자원·대안·조합·TC·상품의 실제 고정 저장 ─────
+  5 passed (1.9m)

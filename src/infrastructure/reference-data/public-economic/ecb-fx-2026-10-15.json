@@ -1,0 +1,48 @@
+{
+  "revisionId": "ecb-fx-2026-10-15",
+  "kind": "exchange_rate",
+  "publisher": "European Central Bank",
+  "sourceLocation": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
+  "retrievedAt": "2026-10-15T22:34:00.149Z",
+  "observedAt": "2026-10-15",
+  "publishedAt": "2026-10-15",
+  "effectivePeriod": null,
+  "unit": "KRW/USD",
+  "currency": "KRW",
+  "quotesAgainstEUR": {
+    "USD": "1.1208",
+    "KRW": "1508.48"
+  },
+  "crossReference": {
+    "itemId": "USD-KRW",
+    "from": "USD",
+    "to": "KRW",
+    "baseUnits": "112080",
+    "quoteAmount": "150848000",
+    "derivation": "EUR quotes multiplied by 100000; USD to KRW ratio remains exact."
+  },
+  "excludedCostComponents": [
+    "transaction_or_settlement_rate",
+    "spread_and_bank_fees",
+    "future_exchange_rate"
+  ],
+  "license": {
+    "evidenceLocation": "https://www.ecb.europa.eu/services/using-our-site/disclaimer/html/index.en.html",
+    "licenseLocation": "https://www.ecb.europa.eu/services/using-our-site/disclaimer/html/index.en.html",
+    "name": "ECB free-use copyright policy",
+    "attribution": "European Central Bank, euro foreign exchange reference rates, 15 October 2026. USD/KRW is derived from the published EUR quotes. The original information is available free of charge from the ECB website.",
+    "restrictions": [
+      "Reproduce accurately and cite ECB; identify the derived cross rate explicitly.",
+      "For sold documents disclose free availability before payment and at each access.",
+      "Commercial links must open the ECB page in the full browser window; no embedded frame.",
+      "Information reference only; ECB discourages use for transactions."
+    ]
+  },
+  "rawCapture": {
+    "sourceLocation": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
+    "contentType": "text/xml",
+    "sha256": "7916554da9262b7b328e60aebe05e80d21ba2bfde257a8b6179c8c34277475d4",
+    "encoding": "utf-8",
+    "bytesBase64": "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPGdlc21lczpFbnZlbG9wZSB4bWxuczpnZXNtZXM9Imh0dHA6Ly93d3cuZ2VzbWVzLm9yZy94bWwvMjAwMi0wOC0wMSIgeG1sbnM9Imh0dHA6Ly93d3cuZWNiLmludC92b2NhYnVsYXJ5LzIwMDItMDgtMDEvZXVyb2Z4cmVmIj4KCTxnZXNtZXM6c3ViamVjdD5SZWZlcmVuY2UgcmF0ZXM8L2dlc21lczpzdWJqZWN0PgoJPGdlc21lczpTZW5kZXI+CgkJPGdlc21lczpuYW1lPkV1cm9wZWFuIENlbnRyYWwgQmFuazwvZ2VzbWVzOm5hbWU+Cgk8L2dlc21lczpTZW5kZXI+Cgk8Q3ViZT4KCQk8Q3ViZSB0aW1lPScyMDI2LTEwLTE1Jz4KCQkJPEN1YmUgY3VycmVuY3k9J1VTRCcgcmF0ZT0nMS4xMjA4Jy8+CgkJCTxDdWJlIGN1cnJlbmN5PSdKUFknIHJhdGU9JzE3Ny4wNicvPgoJCQk8Q3ViZSBjdXJyZW5jeT0nQ1pLJyByYXRlPScyNC4zNTMnLz4KCQkJPEN1YmUgY3VycmVuY3k9J0RLSycgcmF0ZT0nNy40NzUwJy8+CgkJCTxDdWJlIGN1cnJlbmN5PSdHQlAnIHJhdGU9JzAuODQ2MTAnLz4KCQkJPEN1YmUgY3VycmVuY3k9J0hVRicgcmF0ZT0nMzYzLjYwJy8+CgkJCTxDdWJlIGN1cnJlbmN5PSdQTE4nIHJhdGU9JzQuMzcwMCcvPgoJCQk8Q3ViZSBjdXJyZW5jeT0nUk9OJyByYXRlPSc1LjMzMzcnLz4KCQkJPEN1YmUgY3VycmVuY3k9J1NFSycgcmF0ZT0nMTEuMTc2NScvPgoJCQk8Q3ViZSBjdXJyZW5jeT0nQ0hGJyByYXRlPScwLjkzMDUnLz4KCQkJPEN1YmUgY3VycmVuY3k9J0lTSycgcmF0ZT0nMTM2LjQwJy8+CgkJCTxDdWJlIGN1cnJlbmN5PSdOT0snIHJhdGU9JzEwLjY1MjAnLz4KCQkJPEN1YmUgY3VycmVuY3k9J1RSWScgcmF0ZT0nNTUuMzg3MycvPgoJCQk8Q3ViZSBjdXJyZW5jeT0nQVVEJyByYXRlPScxLjYyMTgnLz4KCQkJPEN1YmUgY3VycmVuY3k9J0JSTCcgcmF0ZT0nNS42Njc5Jy8+CgkJCTxDdWJlIGN1cnJlbmN5PSdDQUQnIHJhdGU9JzEuNTkyMycvPgoJCQk8Q3ViZSBjdXJyZW5jeT0nQ05ZJyByYXRlPSc3LjQ5OTMnLz4KCQkJPEN1YmUgY3VycmVuY3k9J0hLRCcgcmF0ZT0nOC43OTUzJy8+CgkJCTxDdWJlIGN1cnJlbmN5PSdJRFInIHJhdGU9JzIwMTEyLjI1Jy8+CgkJCTxDdWJlIGN1cnJlbmN5PSdJTFMnIHJhdGU9JzMuNDc2OScvPgoJCQk8Q3ViZSBjdXJyZW5jeT0nSU5SJyByYXRlPScxMDYuNTQwOCcvPgoJCQk8Q3ViZSBjdXJyZW5jeT0nS1JXJyByYXRlPScxNTA4LjQ4Jy8+CgkJCTxDdWJlIGN1cnJlbmN5PSdNWE4nIHJhdGU9JzIwLjc1OTYnLz4KCQkJPEN1YmUgY3VycmVuY3k9J01ZUicgcmF0ZT0nNC41NzU3Jy8+CgkJCTxDdWJlIGN1cnJlbmN5PSdOWkQnIHJhdGU9JzIuMDAxMicvPgoJCQk8Q3ViZSBjdXJyZW5jeT0nUEhQJyByYXRlPSc3MC42OTMnLz4KCQkJPEN1YmUgY3VycmVuY3k9J1NHRCcgcmF0ZT0nMS40Mzc5Jy8+CgkJCTxDdWJlIGN1cnJlbmN5PSdUSEInIHJhdGU9JzM3LjU5MicvPgoJCQk8Q3ViZSBjdXJyZW5jeT0nWkFSJyByYXRlPScxOC41NTY5Jy8+CgkJPC9DdWJlPgoJPC9DdWJlPgo8L2dlc21lczpFbnZlbG9wZT4="
+  }
+}

@@ -1,0 +1,9 @@
+
+> ai-cost-dashboard@0.1.0 typecheck C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> tsc --noEmit
+
+test/unit/application/enterprise/read-supply-chain-home.test.ts(64,19): error TS2322: Type 'Mock<(<T>(work: (ports: ObservationReadPorts) => Promise<T>) => Promise<T>)>' is not assignable to type '<T>(work: (tx: ObservationReadPorts) => Promise<T>) => Promise<T>'.
+  Type 'Promise<unknown>' is not assignable to type 'Promise<T>'.
+    Type 'unknown' is not assignable to type 'T'.
+      'T' could be instantiated with an arbitrary type which could be unrelated to 'unknown'.
+ ELIFECYCLE  Command failed with exit code 2.

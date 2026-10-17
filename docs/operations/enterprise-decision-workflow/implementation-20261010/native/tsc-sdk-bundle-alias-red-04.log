@@ -1,0 +1,120 @@
+TAP version 13
+# Subtest: 검증한 SDK constants 모듈의 두 process 출력형만 허용합니다
+ok 1 - 검증한 SDK constants 모듈의 두 process 출력형만 허용합니다
+  ---
+  duration_ms: 14.7198
+  type: 'test'
+  ...
+# Subtest: 앱·서버 import의 동일 이름과 별칭은 SDK 예외로 숨기지 않습니다
+ok 2 - 앱·서버 import의 동일 이름과 별칭은 SDK 예외로 숨기지 않습니다
+  ---
+  duration_ms: 1.1713
+  type: 'test'
+  ...
+# Subtest: 앱 Client Component의 SDK 모양·별칭·문자열도 금지합니다
+ok 3 - 앱 Client Component의 SDK 모양·별칭·문자열도 금지합니다
+  ---
+  duration_ms: 0.4483
+  type: 'test'
+  ...
+# Subtest: 무관한 문자열과 SDK metadata만 흉내 낸 모듈은 거부합니다
+ok 4 - 무관한 문자열과 SDK metadata만 흉내 낸 모듈은 거부합니다
+  ---
+  duration_ms: 2.7341
+  type: 'test'
+  ...
+# Subtest: SDK 안팎의 두 번째 같은 이름은 단일 참조 예외를 받지 않습니다
+ok 5 - SDK 안팎의 두 번째 같은 이름은 단일 참조 예외를 받지 않습니다
+  ---
+  duration_ms: 0.2198
+  type: 'test'
+  ...
+# Subtest: SDK 참조와 함께 있어도 다른 금지 이름과 실제 합성 비밀 값은 거부합니다
+ok 6 - SDK 참조와 함께 있어도 다른 금지 이름과 실제 합성 비밀 값은 거부합니다
+  ---
+  duration_ms: 1.2521
+  type: 'test'
+  ...
+# Subtest: 환경과 무관한 로컬 const의 브라우저 저장 키 namespace는 허용합니다
+ok 7 - 환경과 무관한 로컬 const의 브라우저 저장 키 namespace는 허용합니다
+  ---
+  duration_ms: 1.0279
+  type: 'test'
+  ...
+# Subtest: 로컬 키와 이름이 같아도 env·private import·문자열·shadow 입력은 거부합니다
+ok 8 - 로컬 키와 이름이 같아도 env·private import·문자열·shadow 입력은 거부합니다
+  ---
+  duration_ms: 1.1483
+  type: 'test'
+  ...
+# Subtest: 로컬 namespace와 동명인 private import의 별칭 propertyName을 숨기지 않습니다
+not ok 9 - 로컬 namespace와 동명인 private import의 별칭 propertyName을 숨기지 않습니다
+  ---
+  duration_ms: 1.4596
+  type: 'test'
+  location: 'C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\unit\\scripts\\check-client-bundle.test.mjs:87:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + []
+    - [
+    -   'BACKUP_DATABASE_URL'
+    - ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'BACKUP_DATABASE_URL'
+  actual:
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/unit/scripts/check-client-bundle.test.mjs:90:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: 로컬 namespace와 동명인 process.env 구조분해의 별칭 propertyName을 숨기지 않습니다
+not ok 10 - 로컬 namespace와 동명인 process.env 구조분해의 별칭 propertyName을 숨기지 않습니다
+  ---
+  duration_ms: 1.0248
+  type: 'test'
+  location: 'C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\unit\\scripts\\check-client-bundle.test.mjs:92:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + []
+    - [
+    -   'BACKUP_DATABASE_URL'
+    - ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'BACKUP_DATABASE_URL'
+  actual:
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/unit/scripts/check-client-bundle.test.mjs:95:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 8
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 778.4952

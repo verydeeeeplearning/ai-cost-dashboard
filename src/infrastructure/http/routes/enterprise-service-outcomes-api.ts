@@ -12,6 +12,7 @@ import {
 import {
   outcomeDefinitionRevisionSchema,
   workloadRequirementRevisionSchema,
+  workloadSupplyChainRequirementSchema,
 } from '@/infrastructure/persistence/enterprise-measurement-schema'
 import { PlatformError } from '@/application/platform/platform-errors'
 import { defineMutationRoute, defineRoute, type RouteParams } from '../route'
@@ -31,8 +32,10 @@ const metadata = {
 export const outcomeDefinitionFieldsSchema = z
   .strictObject(outcomeDefinitionRevisionSchema.shape)
   .omit(metadata)
-export const requirementFieldsSchema = workloadRequirementRevisionSchema.omit(metadata)
-const body = z.discriminatedUnion('kind', [
+export const requirementFieldsSchema = workloadRequirementRevisionSchema
+  .omit(metadata)
+  .omit({ supplyChain: true })
+const legacyBody = z.discriminatedUnion('kind', [
   z.strictObject({
     dataMode: mode,
     kind: z.literal('outcome_definition'),
@@ -46,6 +49,17 @@ const body = z.discriminatedUnion('kind', [
     parentRevisionId: uuid.nullable(),
   }),
 ])
+export const serviceOutcomeSaveBodySchema = z.union([
+  legacyBody,
+  z.strictObject({
+    dataMode: mode,
+    kind: z.literal('requirement'),
+    contractVersion: z.literal('token-supply-chain/1'),
+    fields: requirementFieldsSchema.extend({ supplyChain: workloadSupplyChainRequirementSchema }),
+    parentRevisionId: uuid.nullable(),
+  }),
+])
+const body = serviceOutcomeSaveBodySchema
 const readQuery = z.strictObject({
   dataMode: mode,
   kind: z.enum(['outcome_definition', 'requirement']),

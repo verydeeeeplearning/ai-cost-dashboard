@@ -1,0 +1,40 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ × |node| test/unit/presentation/enterprise/portfolio-choice-draft.test.ts > 투자 후보 임시 편집 > 저장 후보의 평가를 바꾸면 이전 고정 이름과 권리 확인 표지를 함께 비웁니다 6ms
+   → expected true to be false // Object.is equality
+ ✓ |node| test/unit/presentation/enterprise/portfolio-choice-draft.test.ts > 투자 후보 임시 편집 > 품질 제약이 참조하는 후보는 제약을 수정하기 전에 제거하지 않습니다 0ms
+ ✓ |node| test/unit/presentation/enterprise/portfolio-choice-draft.test.ts > 투자 후보 임시 편집 > 응답의 잘못된 UUID는 저장 후보로 변환하지 않습니다 1ms
+ ✓ |node| test/unit/presentation/enterprise/portfolio-choice-draft.test.ts > 투자 후보 임시 편집 > 현재 권리로 확인한 동일 네 참조 표시만 목록 밖 저장 후보로 복원합니다 1ms
+ ✓ |node| test/unit/presentation/enterprise/portfolio-choice-draft.test.ts > 투자 후보 임시 편집 > 빈 후보는 평가 참조를 만들어 내거나 저장 후보로 변환하지 않습니다 0ms
+ ✓ |node| test/unit/presentation/enterprise/portfolio-choice-draft.test.ts > 투자 후보 임시 편집 > 대안이 하나여도 평가 선택만으로 저장 참조가 완성되지 않습니다 1ms
+ ✓ |node| test/unit/presentation/enterprise/portfolio-choice-draft.test.ts > 투자 후보 임시 편집 > 평가를 바꾸면 대안을 비우고 기존 자원 참조를 재확인하게 합니다 0ms
+ ✓ |node| test/unit/presentation/enterprise/portfolio-choice-draft.test.ts > 투자 후보 임시 편집 > 다른 후보가 의존하는 후보는 관계를 해제하기 전까지 제거하지 않습니다 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/presentation/enterprise/portfolio-choice-draft.test.ts > 투자 후보 임시 편집 > 저장 후보의 평가를 바꾸면 이전 고정 이름과 권리 확인 표지를 함께 비웁니다
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ test/unit/presentation/enterprise/portfolio-choice-draft.test.ts:42:40
+     40|     const changed = selectPortfolioEvaluation(previous, option)
+     41|     expect(changed.alternativeRevisionId).toBeNull()
+     42|     expect(changed.originalAuthorized).toBe(false)
+       |                                        ^
+     43|     expect(changed.frozenCaseName).toBeUndefined()
+     44|     expect(changed.frozenAlternativeName).toBeUndefined()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Start at  00:20:00
+   Duration  227ms (transform 56%, import 24%, tests 14%, worker 6%)
+

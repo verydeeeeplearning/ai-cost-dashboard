@@ -1,0 +1,85 @@
+{
+  "stage": "disabled",
+  "hostname": "localhost",
+  "origin": "http://localhost:3308",
+  "exitCode": 1,
+  "ready": true,
+  "transportVerified": false,
+  "expectedIds": [
+    "65537a74e7d63bb7aadd6e11f54c40bd1727df9352b982c3643c71fc922552a9",
+    "45a433de28e93aaca94c657e6ed8fde6d550f1b543471989ff155830040bf689",
+    "8891aa763b980825bff99d48ecc65b9dd4083bc6e3e78091e55ae2c99c62d099"
+  ],
+  "selectedFile": null,
+  "stageExpectedIds": [
+    "65537a74e7d63bb7aadd6e11f54c40bd1727df9352b982c3643c71fc922552a9",
+    "45a433de28e93aaca94c657e6ed8fde6d550f1b543471989ff155830040bf689",
+    "8891aa763b980825bff99d48ecc65b9dd4083bc6e3e78091e55ae2c99c62d099"
+  ],
+  "requiredCount": 380,
+  "preflight": {
+    "registeredDatabase": true,
+    "counts": {
+      "billing_native_ledgers": 0,
+      "billing_heads": 0,
+      "billing_imports": 0,
+      "billing_admissions": 0,
+      "billing_mapping_revisions": 0,
+      "review_signals": 0,
+      "customer_materials": 0,
+      "customer_evaluations": 0,
+      "customer_material_commands": 0,
+      "customer_reviews": 0,
+      "receipts": 0,
+      "artifacts": 0,
+      "shares": 0,
+      "share_events": 0,
+      "tca": 2,
+      "imports": 4,
+      "datasets": 4,
+      "economic": 0,
+      "revenue_imports": 1,
+      "revenue_datasets": 1,
+      "baselines": 0,
+      "audit": 54,
+      "completed_keys": 2
+    },
+    "durable": false,
+    "dataDirectory": null
+  },
+  "nativeProof": {
+    "enabled": true,
+    "hostname": "localhost",
+    "origin": "http://localhost:3308",
+    "injection": "test-only DB resolver and synthetic actor; production route/composition/factory unchanged",
+    "containerReads": 0,
+    "databaseReads": 0,
+    "actualNextRequests": 6
+  },
+  "bundler": {
+    "requested": "webpack",
+    "owningWebpackFlag": "1",
+    "inheritedOtherBundler": false
+  },
+  "failure": "실제 Next handler·동일 SQL·container 전송 증거가 부족합니다.",
+  "serverExitCode": 0,
+  "serverSignalCode": null,
+  "serverPid": 291328,
+  "serverParentPid": 320636,
+  "owner": {
+    "pid": 291328,
+    "ppid": 320636,
+    "utc": "2026-10-15T20:03:03.684Z",
+    "entry": "enterprise-ui-next-http-entry.ts",
+    "hostname": "localhost",
+    "port": 3308,
+    "origin": "http://localhost:3308",
+    "tsconfigPath": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\support\\enterprise-ui-server-tsconfig.json",
+    "owningWebpackFlag": "1",
+    "filesystemThreadpoolSize": "32",
+    "heapSizeLimitBytes": 6492782592
+  },
+  "shutdownPhases": null,
+  "existingPorts3192And3193": "untouched",
+  "customerIntegration": "held"
+}

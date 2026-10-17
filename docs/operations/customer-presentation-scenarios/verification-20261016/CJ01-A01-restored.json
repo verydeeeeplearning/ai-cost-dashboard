@@ -1,0 +1,2149 @@
+{
+  "case": "CS-A01",
+  "record": {
+    "decisionCase": {
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "dataMode": "demo",
+      "id": "b2b759bc-76e4-8114-8432-ae7f846f1614",
+      "currentRevisionId": "f6ec4e19-5c48-8cc7-83b1-0159defce5de",
+      "generation": 1,
+      "createdAt": "2026-10-16T13:55:02.949Z",
+      "updatedAt": "2026-10-16T13:55:02.949Z",
+      "createdBy": "00000000-0000-4000-8000-000000000101",
+      "archivedAt": null
+    },
+    "revision": {
+      "id": "f6ec4e19-5c48-8cc7-83b1-0159defce5de",
+      "entityId": "b2b759bc-76e4-8114-8432-ae7f846f1614",
+      "revisionNo": 1,
+      "parentRevisionId": null,
+      "schemaVersion": 1,
+      "payloadHash": "7aec29df4e4cdd244910a9c574533654a0bb58d8b160f12716da9b494f8738ef",
+      "createdAt": "2026-10-16T13:55:02.949Z",
+      "createdBy": "00000000-0000-4000-8000-000000000101",
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "dataMode": "demo",
+      "name": "소량 문의의 API 비교",
+      "purpose": "월 2,000건; 입력 3,000·출력 500토큰; 같은 지역·처리 모드의 공개 고정 후보 2개",
+      "decisionType": "operating_model",
+      "ownerRole": "업무·비용 검토",
+      "state": "reviewing",
+      "targets": [
+        {
+          "organizationId": "00000000-0000-4000-8000-000000000201",
+          "dataMode": "demo",
+          "type": "service",
+          "serviceId": "f59f2042-946e-42fb-b5b1-2c96aa2d4d46",
+          "serviceRevisionId": "efa93a03-9591-4ade-ae00-9f25707c581a"
+        }
+      ],
+      "baselineAlternativeRevisionId": "87eb6a0a-2724-87ca-8fc0-cee2e27b1c9e",
+      "alternativeRevisionIds": [
+        "87eb6a0a-2724-87ca-8fc0-cee2e27b1c9e",
+        "a0b18e81-4a98-8a34-8fa0-c15cd9032c4d"
+      ],
+      "period": {
+        "start": "2026-10-01T00:00:00+09:00",
+        "end": "2026-11-01T00:00:00+09:00",
+        "timeZone": "Asia/Seoul"
+      },
+      "currency": "USD",
+      "costBasis": "period_cost",
+      "outcomeDefinitionRevisionId": null,
+      "requirementRevisionId": null,
+      "costBoundaryRevisionId": null,
+      "deadline": null,
+      "reviewPolicyRevisionId": null,
+      "constraints": []
+    },
+    "alternatives": [
+      {
+        "id": "87eb6a0a-2724-87ca-8fc0-cee2e27b1c9e",
+        "entityId": "598ec929-2205-8a14-8756-b94ac9491201",
+        "revisionNo": 1,
+        "parentRevisionId": null,
+        "schemaVersion": 1,
+        "payloadHash": "70f1f55e4d3949b2f6ea61c2d1f6d9e8ed38e6de7ad531898d7c0a001405c9e6",
+        "createdAt": "2026-10-16T13:55:02.949Z",
+        "createdBy": "00000000-0000-4000-8000-000000000101",
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "dataMode": "demo",
+        "caseRevisionId": "f6ec4e19-5c48-8cc7-83b1-0159defce5de",
+        "name": "기준 모델 · 입력 3000토큰",
+        "changeType": "api",
+        "period": {
+          "start": "2026-10-01T00:00:00+09:00",
+          "end": "2026-11-01T00:00:00+09:00",
+          "timeZone": "Asia/Seoul"
+        },
+        "currency": "USD",
+        "outcomeDefinitionRevisionId": null,
+        "requirementRevisionId": null,
+        "costCoverage": "direct_only",
+        "missingCostFields": [],
+        "qualityRatio": null,
+        "outcome": {
+          "status": "unknown",
+          "reasonCode": "CUSTOMER_QUALITY_NOT_MEASURED"
+        },
+        "components": [
+          {
+            "id": "ef845b86-aca6-81de-8c46-84dcb743e24c",
+            "target": {
+              "organizationId": "00000000-0000-4000-8000-000000000201",
+              "dataMode": "demo",
+              "type": "service",
+              "serviceId": "f59f2042-946e-42fb-b5b1-2c96aa2d4d46",
+              "serviceRevisionId": "efa93a03-9591-4ade-ae00-9f25707c581a"
+            },
+            "execution": null,
+            "period": {
+              "start": "2026-10-01T00:00:00+09:00",
+              "end": "2026-11-01T00:00:00+09:00",
+              "timeZone": "Asia/Seoul"
+            },
+            "humanMinutes": null,
+            "appliedEffectRefs": [],
+            "costLines": [
+              {
+                "id": "1c356ae6-a1f9-8f6b-8783-e0522f876774",
+                "economicEventId": "1d47ecae-ffd2-8c9b-8601-abc6f0d1ac03",
+                "sourceLineKey": "CS-A01:before:api-tokens",
+                "recognitionBasis": "period_cost",
+                "period": {
+                  "start": "2026-10-01T00:00:00+09:00",
+                  "end": "2026-11-01T00:00:00+09:00",
+                  "timeZone": "Asia/Seoul"
+                },
+                "inclusion": "included",
+                "exclusionReason": null,
+                "includedInEconomicEventId": null,
+                "cost": {
+                  "status": "calculated",
+                  "value": {
+                    "amount": "16.5",
+                    "currency": "USD"
+                  }
+                },
+                "provenance": {
+                  "sourceKind": "synthetic_fixture",
+                  "syntheticDependency": true
+                }
+              }
+            ]
+          }
+        ],
+        "assumptions": [
+          {
+            "field": "manual_inputs",
+            "statement": "사용자가 입력한 비용·공수 가정입니다."
+          },
+          {
+            "field": "apiBillingScope",
+            "statement": "고정 공개 단가와 계획 사용량의 토큰 비용입니다. 구축·인력·운영·품질·실제 청구·전체 TCA를 포함하지 않습니다."
+          },
+          {
+            "field": "executionConditions",
+            "statement": "모델 문맥 적합성과 업무 품질·응답시간은 이 가격 계산으로 확인하지 않습니다."
+          },
+          {
+            "field": "apiInput.baselineModel",
+            "statement": "claude-haiku-4-5"
+          },
+          {
+            "field": "apiInput.comparisonModel",
+            "statement": "claude-sonnet-4-6"
+          },
+          {
+            "field": "apiInput.requests",
+            "statement": "3000"
+          },
+          {
+            "field": "apiInput.baselineInputTokens",
+            "statement": "3000"
+          },
+          {
+            "field": "apiInput.comparisonInputTokens",
+            "statement": "6000"
+          },
+          {
+            "field": "apiInput.outputTokens",
+            "statement": "500"
+          },
+          {
+            "field": "apiInput.cache",
+            "statement": "false"
+          },
+          {
+            "field": "apiInput.batch",
+            "statement": "false"
+          },
+          {
+            "field": "apiInput.catalogKey",
+            "statement": "CS-A01"
+          },
+          {
+            "field": "apiInput.sessionId",
+            "statement": "828ed404-1d8e-46c2-ae1e-8bdd94d52d64"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "organization",
+            "organizationId": "00000000-0000-4000-8000-000000000201",
+            "dataMode": "demo",
+            "dataType": "user_assumption",
+            "revisionId": "40911b8a-e6a5-47ed-b900-f585455af22f",
+            "applicabilityRevisionId": "f79a90b8-4f35-42c1-9e48-7ca4579816e0"
+          },
+          {
+            "scope": "public",
+            "dataType": "official_price",
+            "revisionId": "c91e2753-27ac-853f-a080-7a190ad4cd19",
+            "applicabilityRevisionId": "4d72090d-0664-4edc-bf4c-489f9120f402"
+          },
+          {
+            "scope": "public",
+            "dataType": "official_price",
+            "revisionId": "f5ddacba-3b13-8f70-a2cd-9442823e3dc7",
+            "applicabilityRevisionId": "6a7af61b-6e6b-4efc-9ba7-082a0d5da4b6"
+          }
+        ],
+        "syntheticDependency": true
+      },
+      {
+        "id": "a0b18e81-4a98-8a34-8fa0-c15cd9032c4d",
+        "entityId": "271b06e4-a095-879e-8c04-a19a92200830",
+        "revisionNo": 1,
+        "parentRevisionId": null,
+        "schemaVersion": 1,
+        "payloadHash": "0e83b3e2f10905e4505e3b64f0e40ca91c72c1303b678e5316abd476ee421806",
+        "createdAt": "2026-10-16T13:55:02.949Z",
+        "createdBy": "00000000-0000-4000-8000-000000000101",
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "dataMode": "demo",
+        "caseRevisionId": "f6ec4e19-5c48-8cc7-83b1-0159defce5de",
+        "name": "변경 모델 · 입력 6000토큰",
+        "changeType": "api",
+        "period": {
+          "start": "2026-10-01T00:00:00+09:00",
+          "end": "2026-11-01T00:00:00+09:00",
+          "timeZone": "Asia/Seoul"
+        },
+        "currency": "USD",
+        "outcomeDefinitionRevisionId": null,
+        "requirementRevisionId": null,
+        "costCoverage": "direct_only",
+        "missingCostFields": [],
+        "qualityRatio": null,
+        "outcome": {
+          "status": "unknown",
+          "reasonCode": "CUSTOMER_QUALITY_NOT_MEASURED"
+        },
+        "components": [
+          {
+            "id": "3722c94a-4028-842d-87d8-786ceb4afb1d",
+            "target": {
+              "organizationId": "00000000-0000-4000-8000-000000000201",
+              "dataMode": "demo",
+              "type": "service",
+              "serviceId": "f59f2042-946e-42fb-b5b1-2c96aa2d4d46",
+              "serviceRevisionId": "efa93a03-9591-4ade-ae00-9f25707c581a"
+            },
+            "execution": null,
+            "period": {
+              "start": "2026-10-01T00:00:00+09:00",
+              "end": "2026-11-01T00:00:00+09:00",
+              "timeZone": "Asia/Seoul"
+            },
+            "humanMinutes": null,
+            "appliedEffectRefs": [],
+            "costLines": [
+              {
+                "id": "dbb0ec81-fbce-8cb8-8372-3fa6716ec4a7",
+                "economicEventId": "af8dc32b-c75c-8dfe-85fa-d01c73e9af4c",
+                "sourceLineKey": "CS-A01:after:api-tokens",
+                "recognitionBasis": "period_cost",
+                "period": {
+                  "start": "2026-10-01T00:00:00+09:00",
+                  "end": "2026-11-01T00:00:00+09:00",
+                  "timeZone": "Asia/Seoul"
+                },
+                "inclusion": "included",
+                "exclusionReason": null,
+                "includedInEconomicEventId": null,
+                "cost": {
+                  "status": "calculated",
+                  "value": {
+                    "amount": "76.5",
+                    "currency": "USD"
+                  }
+                },
+                "provenance": {
+                  "sourceKind": "synthetic_fixture",
+                  "syntheticDependency": true
+                }
+              }
+            ]
+          }
+        ],
+        "assumptions": [
+          {
+            "field": "manual_inputs",
+            "statement": "사용자가 입력한 비용·공수 가정입니다."
+          },
+          {
+            "field": "apiBillingScope",
+            "statement": "고정 공개 단가와 계획 사용량의 토큰 비용입니다. 구축·인력·운영·품질·실제 청구·전체 TCA를 포함하지 않습니다."
+          },
+          {
+            "field": "executionConditions",
+            "statement": "모델 문맥 적합성과 업무 품질·응답시간은 이 가격 계산으로 확인하지 않습니다."
+          },
+          {
+            "field": "apiInput.baselineModel",
+            "statement": "claude-haiku-4-5"
+          },
+          {
+            "field": "apiInput.comparisonModel",
+            "statement": "claude-sonnet-4-6"
+          },
+          {
+            "field": "apiInput.requests",
+            "statement": "3000"
+          },
+          {
+            "field": "apiInput.baselineInputTokens",
+            "statement": "3000"
+          },
+          {
+            "field": "apiInput.comparisonInputTokens",
+            "statement": "6000"
+          },
+          {
+            "field": "apiInput.outputTokens",
+            "statement": "500"
+          },
+          {
+            "field": "apiInput.cache",
+            "statement": "false"
+          },
+          {
+            "field": "apiInput.batch",
+            "statement": "false"
+          },
+          {
+            "field": "apiInput.catalogKey",
+            "statement": "CS-A01"
+          },
+          {
+            "field": "apiInput.sessionId",
+            "statement": "828ed404-1d8e-46c2-ae1e-8bdd94d52d64"
+          }
+        ],
+        "evidence": [
+          {
+            "scope": "organization",
+            "organizationId": "00000000-0000-4000-8000-000000000201",
+            "dataMode": "demo",
+            "dataType": "user_assumption",
+            "revisionId": "d7f882af-0fa9-4f12-b1e3-1b234c0ebff6",
+            "applicabilityRevisionId": "bba9715f-aad3-491c-bb76-4136bf097cd6"
+          },
+          {
+            "scope": "public",
+            "dataType": "official_price",
+            "revisionId": "50ec3571-0a89-878a-a3af-64673a9280d2",
+            "applicabilityRevisionId": "f548ad3a-be6e-4f85-bcbf-3b426c7152f2"
+          },
+          {
+            "scope": "public",
+            "dataType": "official_price",
+            "revisionId": "696d1c2f-d655-8d28-ae8a-e811e2e1764d",
+            "applicabilityRevisionId": "8986b52f-eea1-4be4-8d54-7d1dac6144f1"
+          }
+        ],
+        "syntheticDependency": true
+      }
+    ],
+    "currentDecisionRecordId": null,
+    "readiness": {
+      "scope": "baseline_selection",
+      "draftDisposition": "preserve",
+      "status": "ready",
+      "reasonCode": null,
+      "baselineAlternativeRevisionId": "87eb6a0a-2724-87ca-8fc0-cee2e27b1c9e",
+      "nextInput": null,
+      "fixedEvaluation": {
+        "status": "baseline_ready",
+        "reasonCode": null
+      }
+    }
+  },
+  "fixed": {
+    "format": "ai-cost-dashboard/decision-view",
+    "version": 1,
+    "viewKind": "workspace",
+    "context": {
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "dataMode": "demo",
+      "caseRevisionId": "f6ec4e19-5c48-8cc7-83b1-0159defce5de",
+      "evaluationRunId": "c503f55a-8240-853a-8cf5-8ac94cf3d3d0",
+      "caseId": "b2b759bc-76e4-8114-8432-ae7f846f1614"
+    },
+    "basis": {
+      "kind": "frozen",
+      "createdAt": "2026-10-16T13:55:03.995Z",
+      "fingerprint": "484decaf59205c57aea414bee104438207ce9f8556ab15b77205b9a64971e5dc",
+      "inputManifestHash": "cef2cc3f46b7dd704c70d839651014033cf1b5546a76cf2c7da0ce22b5f0e927",
+      "resultHash": "26f3d71c00e694df3a102724056bc2bec0c60c9578c064ff86d848710f3cb307",
+      "engineVersion": "decision-workflow/1",
+      "engineArtifactHash": "806e41dbe5d8a600e9790114b5e655f128e253785f6c8743da3240c87cfb9757",
+      "inputManifest": {
+        "engineVersion": "decision-workflow/1",
+        "engineArtifactHash": "806e41dbe5d8a600e9790114b5e655f128e253785f6c8743da3240c87cfb9757",
+        "caseInput": {
+          "engineVersion": "enterprise-decision-1.0.0",
+          "caseRevisionId": "f6ec4e19-5c48-8cc7-83b1-0159defce5de",
+          "casePayloadHash": "7aec29df4e4cdd244910a9c574533654a0bb58d8b160f12716da9b494f8738ef",
+          "baselineAlternativeRevisionId": "87eb6a0a-2724-87ca-8fc0-cee2e27b1c9e",
+          "alternativeRevisions": [
+            {
+              "id": "87eb6a0a-2724-87ca-8fc0-cee2e27b1c9e",
+              "payloadHash": "70f1f55e4d3949b2f6ea61c2d1f6d9e8ed38e6de7ad531898d7c0a001405c9e6",
+              "components": [
+                {
+                  "id": "ef845b86-aca6-81de-8c46-84dcb743e24c",
+                  "target": {
+                    "organizationId": "00000000-0000-4000-8000-000000000201",
+                    "dataMode": "demo",
+                    "type": "service",
+                    "serviceId": "f59f2042-946e-42fb-b5b1-2c96aa2d4d46",
+                    "serviceRevisionId": "efa93a03-9591-4ade-ae00-9f25707c581a"
+                  },
+                  "execution": null,
+                  "economicEventIds": [
+                    "1d47ecae-ffd2-8c9b-8601-abc6f0d1ac03"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "a0b18e81-4a98-8a34-8fa0-c15cd9032c4d",
+              "payloadHash": "0e83b3e2f10905e4505e3b64f0e40ca91c72c1303b678e5316abd476ee421806",
+              "components": [
+                {
+                  "id": "3722c94a-4028-842d-87d8-786ceb4afb1d",
+                  "target": {
+                    "organizationId": "00000000-0000-4000-8000-000000000201",
+                    "dataMode": "demo",
+                    "type": "service",
+                    "serviceId": "f59f2042-946e-42fb-b5b1-2c96aa2d4d46",
+                    "serviceRevisionId": "efa93a03-9591-4ade-ae00-9f25707c581a"
+                  },
+                  "execution": null,
+                  "economicEventIds": [
+                    "af8dc32b-c75c-8dfe-85fa-d01c73e9af4c"
+                  ]
+                }
+              ]
+            }
+          ],
+          "outcomeDefinitionRevisionId": null,
+          "requirementRevisionId": null,
+          "costBoundaryRevisionId": null,
+          "reviewPolicyRevisionId": null
+        },
+        "comparisonScope": {
+          "period": {
+            "start": "2026-10-01T00:00:00+09:00",
+            "end": "2026-11-01T00:00:00+09:00",
+            "timeZone": "Asia/Seoul"
+          },
+          "currency": "USD",
+          "costBasis": "period_cost",
+          "outcomeDefinitionRevisionId": null,
+          "requirementRevisionId": null
+        },
+        "tcaInputs": [
+          {
+            "alternativeRevisionId": "87eb6a0a-2724-87ca-8fc0-cee2e27b1c9e",
+            "runId": "754d6f8c-368e-4329-b7d1-bbb2fc86db86",
+            "fingerprint": "eecac41605c8ab21d548f021f84b16f798e78868171af2d969098dc0a14c3563",
+            "inputHash": "fe3e2274227f656df4fed8ce9d2b9c7de037115a9032b66680d5f6d03d6f5d17",
+            "resultHash": "5842d87e86deeb383371b807833700e11ac6bed571f9ca09c25765edb70ce514",
+            "engineVersion": "tca-1.0.0",
+            "engineArtifactHash": "0b237b632bc8876c29f00a04b24ca050aa880f721f4a5c3c54af7191614a7721",
+            "policyVersion": "tca-recognition/1",
+            "boundaryRevisionId": "7e49f8c1-e6f5-4af9-8c7a-199e330a80fd",
+            "boundaryHash": "a88aa0f02e0db0e9176ac47b6014ae3f34fd8a3d327a8a1b6bad6403b4a2ad9b"
+          },
+          {
+            "alternativeRevisionId": "a0b18e81-4a98-8a34-8fa0-c15cd9032c4d",
+            "runId": "39f76842-681d-4304-aa6e-6ba6725172eb",
+            "fingerprint": "7de67c37bf595505e4d5165f45674d6e3927f59addc4d8802b66591d28224379",
+            "inputHash": "d6e6dc9c5ffcd191e4a6e0fa513be0bff41c666eb71ea8bbf6a64d581ccc840e",
+            "resultHash": "59dc760f98437cbfce254b675231eb15d91c831e9d9a15af153f719c30c75b34",
+            "engineVersion": "tca-1.0.0",
+            "engineArtifactHash": "0b237b632bc8876c29f00a04b24ca050aa880f721f4a5c3c54af7191614a7721",
+            "policyVersion": "tca-recognition/1",
+            "boundaryRevisionId": "3e107fcc-fee0-4aba-9f8e-0cf951579b32",
+            "boundaryHash": "a4041cb0e2556ff0cba72a0a0cffe3f36db794b72fa11a81ddd10895a36efee8"
+          }
+        ]
+      }
+    },
+    "comparisonScope": {
+      "period": {
+        "start": "2026-10-01T00:00:00+09:00",
+        "end": "2026-11-01T00:00:00+09:00",
+        "timeZone": "Asia/Seoul"
+      },
+      "currency": "USD",
+      "costBasis": "period_cost",
+      "outcomeDefinitionRevisionId": null,
+      "requirementRevisionId": null
+    },
+    "syntheticDependency": true,
+    "decisionCase": {
+      "decisionCase": {
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "dataMode": "demo",
+        "id": "b2b759bc-76e4-8114-8432-ae7f846f1614",
+        "currentRevisionId": "f6ec4e19-5c48-8cc7-83b1-0159defce5de",
+        "generation": 1,
+        "createdAt": "2026-10-16T13:55:02.949Z",
+        "updatedAt": "2026-10-16T13:55:02.949Z",
+        "createdBy": "00000000-0000-4000-8000-000000000101",
+        "archivedAt": null
+      },
+      "revision": {
+        "id": "f6ec4e19-5c48-8cc7-83b1-0159defce5de",
+        "entityId": "b2b759bc-76e4-8114-8432-ae7f846f1614",
+        "revisionNo": 1,
+        "parentRevisionId": null,
+        "schemaVersion": 1,
+        "payloadHash": "7aec29df4e4cdd244910a9c574533654a0bb58d8b160f12716da9b494f8738ef",
+        "createdAt": "2026-10-16T13:55:02.949Z",
+        "createdBy": "00000000-0000-4000-8000-000000000101",
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "dataMode": "demo",
+        "name": "소량 문의의 API 비교",
+        "purpose": "월 2,000건; 입력 3,000·출력 500토큰; 같은 지역·처리 모드의 공개 고정 후보 2개",
+        "decisionType": "operating_model",
+        "ownerRole": "업무·비용 검토",
+        "state": "reviewing",
+        "targets": [
+          {
+            "organizationId": "00000000-0000-4000-8000-000000000201",
+            "dataMode": "demo",
+            "type": "service",
+            "serviceId": "f59f2042-946e-42fb-b5b1-2c96aa2d4d46",
+            "serviceRevisionId": "efa93a03-9591-4ade-ae00-9f25707c581a"
+          }
+        ],
+        "baselineAlternativeRevisionId": "87eb6a0a-2724-87ca-8fc0-cee2e27b1c9e",
+        "alternativeRevisionIds": [
+          "87eb6a0a-2724-87ca-8fc0-cee2e27b1c9e",
+          "a0b18e81-4a98-8a34-8fa0-c15cd9032c4d"
+        ],
+        "period": {
+          "start": "2026-10-01T00:00:00+09:00",
+          "end": "2026-11-01T00:00:00+09:00",
+          "timeZone": "Asia/Seoul"
+        },
+        "currency": "USD",
+        "costBasis": "period_cost",
+        "outcomeDefinitionRevisionId": null,
+        "requirementRevisionId": null,
+        "costBoundaryRevisionId": null,
+        "deadline": null,
+        "reviewPolicyRevisionId": null,
+        "constraints": []
+      },
+      "alternatives": [
+        {
+          "id": "87eb6a0a-2724-87ca-8fc0-cee2e27b1c9e",
+          "entityId": "598ec929-2205-8a14-8756-b94ac9491201",
+          "revisionNo": 1,
+          "parentRevisionId": null,
+          "schemaVersion": 1,
+          "payloadHash": "70f1f55e4d3949b2f6ea61c2d1f6d9e8ed38e6de7ad531898d7c0a001405c9e6",
+          "createdAt": "2026-10-16T13:55:02.949Z",
+          "createdBy": "00000000-0000-4000-8000-000000000101",
+          "organizationId": "00000000-0000-4000-8000-000000000201",
+          "dataMode": "demo",
+          "caseRevisionId": "f6ec4e19-5c48-8cc7-83b1-0159defce5de",
+          "name": "기준 모델 · 입력 3000토큰",
+          "changeType": "api",
+          "period": {
+            "start": "2026-10-01T00:00:00+09:00",
+            "end": "2026-11-01T00:00:00+09:00",
+            "timeZone": "Asia/Seoul"
+          },
+          "currency": "USD",
+          "outcomeDefinitionRevisionId": null,
+          "requirementRevisionId": null,
+          "costCoverage": "direct_only",
+          "missingCostFields": [],
+          "qualityRatio": null,
+          "outcome": {
+            "status": "unknown",
+            "reasonCode": "CUSTOMER_QUALITY_NOT_MEASURED"
+          },
+          "components": [
+            {
+              "id": "ef845b86-aca6-81de-8c46-84dcb743e24c",
+              "target": {
+                "organizationId": "00000000-0000-4000-8000-000000000201",
+                "dataMode": "demo",
+                "type": "service",
+                "serviceId": "f59f2042-946e-42fb-b5b1-2c96aa2d4d46",
+                "serviceRevisionId": "efa93a03-9591-4ade-ae00-9f25707c581a"
+              },
+              "execution": null,
+              "period": {
+                "start": "2026-10-01T00:00:00+09:00",
+                "end": "2026-11-01T00:00:00+09:00",
+                "timeZone": "Asia/Seoul"
+              },
+              "humanMinutes": null,
+              "appliedEffectRefs": [],
+              "costLines": [
+                {
+                  "id": "1c356ae6-a1f9-8f6b-8783-e0522f876774",
+                  "economicEventId": "1d47ecae-ffd2-8c9b-8601-abc6f0d1ac03",
+                  "sourceLineKey": "CS-A01:before:api-tokens",
+                  "recognitionBasis": "period_cost",
+                  "period": {
+                    "start": "2026-10-01T00:00:00+09:00",
+                    "end": "2026-11-01T00:00:00+09:00",
+                    "timeZone": "Asia/Seoul"
+                  },
+                  "inclusion": "included",
+                  "exclusionReason": null,
+                  "includedInEconomicEventId": null,
+                  "cost": {
+                    "status": "calculated",
+                    "value": {
+                      "amount": "16.5",
+                      "currency": "USD"
+                    }
+                  },
+                  "provenance": {
+                    "sourceKind": "synthetic_fixture",
+                    "syntheticDependency": true
+                  }
+                }
+              ]
+            }
+          ],
+          "assumptions": [
+            {
+              "field": "manual_inputs",
+              "statement": "사용자가 입력한 비용·공수 가정입니다."
+            },
+            {
+              "field": "apiBillingScope",
+              "statement": "고정 공개 단가와 계획 사용량의 토큰 비용입니다. 구축·인력·운영·품질·실제 청구·전체 TCA를 포함하지 않습니다."
+            },
+            {
+              "field": "executionConditions",
+              "statement": "모델 문맥 적합성과 업무 품질·응답시간은 이 가격 계산으로 확인하지 않습니다."
+            },
+            {
+              "field": "apiInput.baselineModel",
+              "statement": "claude-haiku-4-5"
+            },
+            {
+              "field": "apiInput.comparisonModel",
+              "statement": "claude-sonnet-4-6"
+            },
+            {
+              "field": "apiInput.requests",
+              "statement": "3000"
+            },
+            {
+              "field": "apiInput.baselineInputTokens",
+              "statement": "3000"
+            },
+            {
+              "field": "apiInput.comparisonInputTokens",
+              "statement": "6000"
+            },
+            {
+              "field": "apiInput.outputTokens",
+              "statement": "500"
+            },
+            {
+              "field": "apiInput.cache",
+              "statement": "false"
+            },
+            {
+              "field": "apiInput.batch",
+              "statement": "false"
+            },
+            {
+              "field": "apiInput.catalogKey",
+              "statement": "CS-A01"
+            },
+            {
+              "field": "apiInput.sessionId",
+              "statement": "828ed404-1d8e-46c2-ae1e-8bdd94d52d64"
+            }
+          ],
+          "evidence": [
+            {
+              "scope": "organization",
+              "organizationId": "00000000-0000-4000-8000-000000000201",
+              "dataMode": "demo",
+              "dataType": "user_assumption",
+              "revisionId": "40911b8a-e6a5-47ed-b900-f585455af22f",
+              "applicabilityRevisionId": "f79a90b8-4f35-42c1-9e48-7ca4579816e0"
+            },
+            {
+              "scope": "public",
+              "dataType": "official_price",
+              "revisionId": "c91e2753-27ac-853f-a080-7a190ad4cd19",
+              "applicabilityRevisionId": "4d72090d-0664-4edc-bf4c-489f9120f402"
+            },
+            {
+              "scope": "public",
+              "dataType": "official_price",
+              "revisionId": "f5ddacba-3b13-8f70-a2cd-9442823e3dc7",
+              "applicabilityRevisionId": "6a7af61b-6e6b-4efc-9ba7-082a0d5da4b6"
+            }
+          ],
+          "syntheticDependency": true
+        },
+        {
+          "id": "a0b18e81-4a98-8a34-8fa0-c15cd9032c4d",
+          "entityId": "271b06e4-a095-879e-8c04-a19a92200830",
+          "revisionNo": 1,
+          "parentRevisionId": null,
+          "schemaVersion": 1,
+          "payloadHash": "0e83b3e2f10905e4505e3b64f0e40ca91c72c1303b678e5316abd476ee421806",
+          "createdAt": "2026-10-16T13:55:02.949Z",
+          "createdBy": "00000000-0000-4000-8000-000000000101",
+          "organizationId": "00000000-0000-4000-8000-000000000201",
+          "dataMode": "demo",
+          "caseRevisionId": "f6ec4e19-5c48-8cc7-83b1-0159defce5de",
+          "name": "변경 모델 · 입력 6000토큰",
+          "changeType": "api",
+          "period": {
+            "start": "2026-10-01T00:00:00+09:00",
+            "end": "2026-11-01T00:00:00+09:00",
+            "timeZone": "Asia/Seoul"
+          },
+          "currency": "USD",
+          "outcomeDefinitionRevisionId": null,
+          "requirementRevisionId": null,
+          "costCoverage": "direct_only",
+          "missingCostFields": [],
+          "qualityRatio": null,
+          "outcome": {
+            "status": "unknown",
+            "reasonCode": "CUSTOMER_QUALITY_NOT_MEASURED"
+          },
+          "components": [
+            {
+              "id": "3722c94a-4028-842d-87d8-786ceb4afb1d",
+              "target": {
+                "organizationId": "00000000-0000-4000-8000-000000000201",
+                "dataMode": "demo",
+                "type": "service",
+                "serviceId": "f59f2042-946e-42fb-b5b1-2c96aa2d4d46",
+                "serviceRevisionId": "efa93a03-9591-4ade-ae00-9f25707c581a"
+              },
+              "execution": null,
+              "period": {
+                "start": "2026-10-01T00:00:00+09:00",
+                "end": "2026-11-01T00:00:00+09:00",
+                "timeZone": "Asia/Seoul"
+              },
+              "humanMinutes": null,
+              "appliedEffectRefs": [],
+              "costLines": [
+                {
+                  "id": "dbb0ec81-fbce-8cb8-8372-3fa6716ec4a7",
+                  "economicEventId": "af8dc32b-c75c-8dfe-85fa-d01c73e9af4c",
+                  "sourceLineKey": "CS-A01:after:api-tokens",
+                  "recognitionBasis": "period_cost",
+                  "period": {
+                    "start": "2026-10-01T00:00:00+09:00",
+                    "end": "2026-11-01T00:00:00+09:00",
+                    "timeZone": "Asia/Seoul"
+                  },
+                  "inclusion": "included",
+                  "exclusionReason": null,
+                  "includedInEconomicEventId": null,
+                  "cost": {
+                    "status": "calculated",
+                    "value": {
+                      "amount": "76.5",
+                      "currency": "USD"
+                    }
+                  },
+                  "provenance": {
+                    "sourceKind": "synthetic_fixture",
+                    "syntheticDependency": true
+                  }
+                }
+              ]
+            }
+          ],
+          "assumptions": [
+            {
+              "field": "manual_inputs",
+              "statement": "사용자가 입력한 비용·공수 가정입니다."
+            },
+            {
+              "field": "apiBillingScope",
+              "statement": "고정 공개 단가와 계획 사용량의 토큰 비용입니다. 구축·인력·운영·품질·실제 청구·전체 TCA를 포함하지 않습니다."
+            },
+            {
+              "field": "executionConditions",
+              "statement": "모델 문맥 적합성과 업무 품질·응답시간은 이 가격 계산으로 확인하지 않습니다."
+            },
+            {
+              "field": "apiInput.baselineModel",
+              "statement": "claude-haiku-4-5"
+            },
+            {
+              "field": "apiInput.comparisonModel",
+              "statement": "claude-sonnet-4-6"
+            },
+            {
+              "field": "apiInput.requests",
+              "statement": "3000"
+            },
+            {
+              "field": "apiInput.baselineInputTokens",
+              "statement": "3000"
+            },
+            {
+              "field": "apiInput.comparisonInputTokens",
+              "statement": "6000"
+            },
+            {
+              "field": "apiInput.outputTokens",
+              "statement": "500"
+            },
+            {
+              "field": "apiInput.cache",
+              "statement": "false"
+            },
+            {
+              "field": "apiInput.batch",
+              "statement": "false"
+            },
+            {
+              "field": "apiInput.catalogKey",
+              "statement": "CS-A01"
+            },
+            {
+              "field": "apiInput.sessionId",
+              "statement": "828ed404-1d8e-46c2-ae1e-8bdd94d52d64"
+            }
+          ],
+          "evidence": [
+            {
+              "scope": "organization",
+              "organizationId": "00000000-0000-4000-8000-000000000201",
+              "dataMode": "demo",
+              "dataType": "user_assumption",
+              "revisionId": "d7f882af-0fa9-4f12-b1e3-1b234c0ebff6",
+              "applicabilityRevisionId": "bba9715f-aad3-491c-bb76-4136bf097cd6"
+            },
+            {
+              "scope": "public",
+              "dataType": "official_price",
+              "revisionId": "50ec3571-0a89-878a-a3af-64673a9280d2",
+              "applicabilityRevisionId": "f548ad3a-be6e-4f85-bcbf-3b426c7152f2"
+            },
+            {
+              "scope": "public",
+              "dataType": "official_price",
+              "revisionId": "696d1c2f-d655-8d28-ae8a-e811e2e1764d",
+              "applicabilityRevisionId": "8986b52f-eea1-4be4-8d54-7d1dac6144f1"
+            }
+          ],
+          "syntheticDependency": true
+        }
+      ],
+      "currentDecisionRecordId": null,
+      "readiness": {
+        "scope": "baseline_selection",
+        "draftDisposition": "preserve",
+        "status": "ready",
+        "reasonCode": null,
+        "baselineAlternativeRevisionId": "87eb6a0a-2724-87ca-8fc0-cee2e27b1c9e",
+        "nextInput": null,
+        "fixedEvaluation": {
+          "status": "baseline_ready",
+          "reasonCode": null
+        }
+      }
+    },
+    "availability": "partial",
+    "freshness": {
+      "generatedAt": "2026-10-16T13:59:19.500Z",
+      "evaluationCreatedAt": "2026-10-16T13:55:03.995Z",
+      "currentCaseRevisionId": "f6ec4e19-5c48-8cc7-83b1-0159defce5de",
+      "headChanged": false,
+      "dataThrough": null,
+      "sourceStatus": "not_checked",
+      "sourceCount": null,
+      "hasMore": null,
+      "collectionBasis": null,
+      "reasonCodes": [
+        "FIXED_INPUT_SNAPSHOT_NOT_STORED"
+      ]
+    },
+    "summary": {
+      "baselineAlternativeRevisionId": "87eb6a0a-2724-87ca-8fc0-cee2e27b1c9e",
+      "fullTcaRanking": null,
+      "selectionRecommended": false
+    },
+    "charts": [
+      {
+        "graphId": "G01",
+        "status": "not_available",
+        "reasonCode": "GRAPH_NOT_IMPLEMENTED"
+      },
+      {
+        "graphId": "G02",
+        "status": "not_available",
+        "reasonCode": "GRAPH_NOT_IMPLEMENTED"
+      },
+      {
+        "graphId": "G03",
+        "status": "available",
+        "payload": {
+          "graphId": "G03",
+          "axis": {
+            "unit": "USD",
+            "includeZero": true
+          },
+          "points": [
+            {
+              "pointId": "87eb6a0a-2724-87ca-8fc0-cee2e27b1c9e",
+              "evaluationRunId": "c503f55a-8240-853a-8cf5-8ac94cf3d3d0",
+              "alternativeRevisionId": "87eb6a0a-2724-87ca-8fc0-cee2e27b1c9e",
+              "modelCostOrigin": null,
+              "cost": {
+                "status": "calculated",
+                "value": {
+                  "amount": "16.5",
+                  "currency": "USD"
+                }
+              },
+              "costs": {
+                "cash": {
+                  "status": "unknown",
+                  "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                  "missingFields": [
+                    "cash"
+                  ]
+                },
+                "period_cost": {
+                  "status": "calculated",
+                  "value": {
+                    "amount": "16.5",
+                    "currency": "USD"
+                  }
+                },
+                "commitment": {
+                  "status": "unknown",
+                  "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                  "missingFields": [
+                    "commitment"
+                  ]
+                },
+                "incremental": {
+                  "status": "unknown",
+                  "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                  "missingFields": [
+                    "incremental"
+                  ]
+                },
+                "avoidable": {
+                  "status": "unknown",
+                  "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                  "missingFields": [
+                    "avoidable"
+                  ]
+                }
+              },
+              "coverage": "direct_only",
+              "completeness": {
+                "status": "partial",
+                "missingFields": [
+                  "humanMinutes",
+                  "outcome"
+                ]
+              },
+              "comparability": {
+                "status": "different",
+                "differences": [
+                  "COMPARISON_SCOPE_UNCONFIRMED"
+                ]
+              },
+              "claimEligibility": {
+                "directCostComparison": false,
+                "fullTca": false,
+                "realizedRoi": false
+              },
+              "scenarioRange": null,
+              "scenarioRangeUnavailableReason": "NOT_FIXED_IN_EVALUATION",
+              "quality": {
+                "value": null,
+                "numericEvidenceUnavailableReason": "DEFINITION_NOT_FIXED",
+                "measurement": {
+                  "alternativeRevisionId": "87eb6a0a-2724-87ca-8fc0-cee2e27b1c9e",
+                  "status": "unknown",
+                  "value": null,
+                  "metric": "joint_quality_slo_pass_rate",
+                  "scope": "measured_subset",
+                  "reasonCodes": [
+                    "DEFINITION_NOT_FIXED"
+                  ],
+                  "syntheticDependency": false,
+                  "confidence": "unknown",
+                  "counts": null,
+                  "sampleMethod": null,
+                  "populationOutcome": "not_derived",
+                  "constraintAssessment": "not_derived",
+                  "manifest": {
+                    "policyVersion": "decision-service-quality/1",
+                    "binding": null,
+                    "serviceId": "f59f2042-946e-42fb-b5b1-2c96aa2d4d46",
+                    "serviceRevisionId": "",
+                    "period": {
+                      "start": "2026-10-01T00:00:00+09:00",
+                      "end": "2026-11-01T00:00:00+09:00",
+                      "timeZone": "Asia/Seoul"
+                    },
+                    "inputSnapshotHash": null,
+                    "facts": []
+                  }
+                },
+                "sourceBasis": null,
+                "constraintResults": []
+              },
+              "tcaInputs": [
+                {
+                  "alternativeRevisionId": "87eb6a0a-2724-87ca-8fc0-cee2e27b1c9e",
+                  "runId": "754d6f8c-368e-4329-b7d1-bbb2fc86db86",
+                  "fingerprint": "eecac41605c8ab21d548f021f84b16f798e78868171af2d969098dc0a14c3563",
+                  "inputHash": "fe3e2274227f656df4fed8ce9d2b9c7de037115a9032b66680d5f6d03d6f5d17",
+                  "resultHash": "5842d87e86deeb383371b807833700e11ac6bed571f9ca09c25765edb70ce514",
+                  "engineVersion": "tca-1.0.0",
+                  "engineArtifactHash": "0b237b632bc8876c29f00a04b24ca050aa880f721f4a5c3c54af7191614a7721",
+                  "policyVersion": "tca-recognition/1",
+                  "boundaryRevisionId": "7e49f8c1-e6f5-4af9-8c7a-199e330a80fd",
+                  "boundaryHash": "a88aa0f02e0db0e9176ac47b6014ae3f34fd8a3d327a8a1b6bad6403b4a2ad9b"
+                }
+              ]
+            },
+            {
+              "pointId": "a0b18e81-4a98-8a34-8fa0-c15cd9032c4d",
+              "evaluationRunId": "c503f55a-8240-853a-8cf5-8ac94cf3d3d0",
+              "alternativeRevisionId": "a0b18e81-4a98-8a34-8fa0-c15cd9032c4d",
+              "modelCostOrigin": null,
+              "cost": {
+                "status": "calculated",
+                "value": {
+                  "amount": "76.5",
+                  "currency": "USD"
+                }
+              },
+              "costs": {
+                "cash": {
+                  "status": "unknown",
+                  "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                  "missingFields": [
+                    "cash"
+                  ]
+                },
+                "period_cost": {
+                  "status": "calculated",
+                  "value": {
+                    "amount": "76.5",
+                    "currency": "USD"
+                  }
+                },
+                "commitment": {
+                  "status": "unknown",
+                  "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                  "missingFields": [
+                    "commitment"
+                  ]
+                },
+                "incremental": {
+                  "status": "unknown",
+                  "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                  "missingFields": [
+                    "incremental"
+                  ]
+                },
+                "avoidable": {
+                  "status": "unknown",
+                  "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                  "missingFields": [
+                    "avoidable"
+                  ]
+                }
+              },
+              "coverage": "direct_only",
+              "completeness": {
+                "status": "partial",
+                "missingFields": [
+                  "humanMinutes",
+                  "outcome"
+                ]
+              },
+              "comparability": {
+                "status": "different",
+                "differences": [
+                  "COMPARISON_SCOPE_UNCONFIRMED"
+                ]
+              },
+              "claimEligibility": {
+                "directCostComparison": false,
+                "fullTca": false,
+                "realizedRoi": false
+              },
+              "scenarioRange": null,
+              "scenarioRangeUnavailableReason": "NOT_FIXED_IN_EVALUATION",
+              "quality": {
+                "value": null,
+                "numericEvidenceUnavailableReason": "DEFINITION_NOT_FIXED",
+                "measurement": {
+                  "alternativeRevisionId": "a0b18e81-4a98-8a34-8fa0-c15cd9032c4d",
+                  "status": "unknown",
+                  "value": null,
+                  "metric": "joint_quality_slo_pass_rate",
+                  "scope": "measured_subset",
+                  "reasonCodes": [
+                    "DEFINITION_NOT_FIXED"
+                  ],
+                  "syntheticDependency": false,
+                  "confidence": "unknown",
+                  "counts": null,
+                  "sampleMethod": null,
+                  "populationOutcome": "not_derived",
+                  "constraintAssessment": "not_derived",
+                  "manifest": {
+                    "policyVersion": "decision-service-quality/1",
+                    "binding": null,
+                    "serviceId": "f59f2042-946e-42fb-b5b1-2c96aa2d4d46",
+                    "serviceRevisionId": "",
+                    "period": {
+                      "start": "2026-10-01T00:00:00+09:00",
+                      "end": "2026-11-01T00:00:00+09:00",
+                      "timeZone": "Asia/Seoul"
+                    },
+                    "inputSnapshotHash": null,
+                    "facts": []
+                  }
+                },
+                "sourceBasis": null,
+                "constraintResults": []
+              },
+              "tcaInputs": [
+                {
+                  "alternativeRevisionId": "a0b18e81-4a98-8a34-8fa0-c15cd9032c4d",
+                  "runId": "39f76842-681d-4304-aa6e-6ba6725172eb",
+                  "fingerprint": "7de67c37bf595505e4d5165f45674d6e3927f59addc4d8802b66591d28224379",
+                  "inputHash": "d6e6dc9c5ffcd191e4a6e0fa513be0bff41c666eb71ea8bbf6a64d581ccc840e",
+                  "resultHash": "59dc760f98437cbfce254b675231eb15d91c831e9d9a15af153f719c30c75b34",
+                  "engineVersion": "tca-1.0.0",
+                  "engineArtifactHash": "0b237b632bc8876c29f00a04b24ca050aa880f721f4a5c3c54af7191614a7721",
+                  "policyVersion": "tca-recognition/1",
+                  "boundaryRevisionId": "3e107fcc-fee0-4aba-9f8e-0cf951579b32",
+                  "boundaryHash": "a4041cb0e2556ff0cba72a0a0cffe3f36db794b72fa11a81ddd10895a36efee8"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "graphId": "G04",
+        "status": "available",
+        "payload": {
+          "graphId": "G04",
+          "axis": {
+            "unit": "percent",
+            "includeZero": true
+          },
+          "points": [
+            {
+              "pointId": "87eb6a0a-2724-87ca-8fc0-cee2e27b1c9e",
+              "evaluationRunId": "c503f55a-8240-853a-8cf5-8ac94cf3d3d0",
+              "alternativeRevisionId": "87eb6a0a-2724-87ca-8fc0-cee2e27b1c9e",
+              "modelCostOrigin": null,
+              "cost": {
+                "status": "calculated",
+                "value": {
+                  "amount": "16.5",
+                  "currency": "USD"
+                }
+              },
+              "costs": {
+                "cash": {
+                  "status": "unknown",
+                  "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                  "missingFields": [
+                    "cash"
+                  ]
+                },
+                "period_cost": {
+                  "status": "calculated",
+                  "value": {
+                    "amount": "16.5",
+                    "currency": "USD"
+                  }
+                },
+                "commitment": {
+                  "status": "unknown",
+                  "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                  "missingFields": [
+                    "commitment"
+                  ]
+                },
+                "incremental": {
+                  "status": "unknown",
+                  "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                  "missingFields": [
+                    "incremental"
+                  ]
+                },
+                "avoidable": {
+                  "status": "unknown",
+                  "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                  "missingFields": [
+                    "avoidable"
+                  ]
+                }
+              },
+              "coverage": "direct_only",
+              "completeness": {
+                "status": "partial",
+                "missingFields": [
+                  "humanMinutes",
+                  "outcome"
+                ]
+              },
+              "comparability": {
+                "status": "different",
+                "differences": [
+                  "COMPARISON_SCOPE_UNCONFIRMED"
+                ]
+              },
+              "claimEligibility": {
+                "directCostComparison": false,
+                "fullTca": false,
+                "realizedRoi": false
+              },
+              "scenarioRange": null,
+              "scenarioRangeUnavailableReason": "NOT_FIXED_IN_EVALUATION",
+              "quality": {
+                "value": null,
+                "numericEvidenceUnavailableReason": "DEFINITION_NOT_FIXED",
+                "measurement": {
+                  "alternativeRevisionId": "87eb6a0a-2724-87ca-8fc0-cee2e27b1c9e",
+                  "status": "unknown",
+                  "value": null,
+                  "metric": "joint_quality_slo_pass_rate",
+                  "scope": "measured_subset",
+                  "reasonCodes": [
+                    "DEFINITION_NOT_FIXED"
+                  ],
+                  "syntheticDependency": false,
+                  "confidence": "unknown",
+                  "counts": null,
+                  "sampleMethod": null,
+                  "populationOutcome": "not_derived",
+                  "constraintAssessment": "not_derived",
+                  "manifest": {
+                    "policyVersion": "decision-service-quality/1",
+                    "binding": null,
+                    "serviceId": "f59f2042-946e-42fb-b5b1-2c96aa2d4d46",
+                    "serviceRevisionId": "",
+                    "period": {
+                      "start": "2026-10-01T00:00:00+09:00",
+                      "end": "2026-11-01T00:00:00+09:00",
+                      "timeZone": "Asia/Seoul"
+                    },
+                    "inputSnapshotHash": null,
+                    "facts": []
+                  }
+                },
+                "sourceBasis": null,
+                "constraintResults": []
+              },
+              "tcaInputs": [
+                {
+                  "alternativeRevisionId": "87eb6a0a-2724-87ca-8fc0-cee2e27b1c9e",
+                  "runId": "754d6f8c-368e-4329-b7d1-bbb2fc86db86",
+                  "fingerprint": "eecac41605c8ab21d548f021f84b16f798e78868171af2d969098dc0a14c3563",
+                  "inputHash": "fe3e2274227f656df4fed8ce9d2b9c7de037115a9032b66680d5f6d03d6f5d17",
+                  "resultHash": "5842d87e86deeb383371b807833700e11ac6bed571f9ca09c25765edb70ce514",
+                  "engineVersion": "tca-1.0.0",
+                  "engineArtifactHash": "0b237b632bc8876c29f00a04b24ca050aa880f721f4a5c3c54af7191614a7721",
+                  "policyVersion": "tca-recognition/1",
+                  "boundaryRevisionId": "7e49f8c1-e6f5-4af9-8c7a-199e330a80fd",
+                  "boundaryHash": "a88aa0f02e0db0e9176ac47b6014ae3f34fd8a3d327a8a1b6bad6403b4a2ad9b"
+                }
+              ]
+            },
+            {
+              "pointId": "a0b18e81-4a98-8a34-8fa0-c15cd9032c4d",
+              "evaluationRunId": "c503f55a-8240-853a-8cf5-8ac94cf3d3d0",
+              "alternativeRevisionId": "a0b18e81-4a98-8a34-8fa0-c15cd9032c4d",
+              "modelCostOrigin": null,
+              "cost": {
+                "status": "calculated",
+                "value": {
+                  "amount": "76.5",
+                  "currency": "USD"
+                }
+              },
+              "costs": {
+                "cash": {
+                  "status": "unknown",
+                  "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                  "missingFields": [
+                    "cash"
+                  ]
+                },
+                "period_cost": {
+                  "status": "calculated",
+                  "value": {
+                    "amount": "76.5",
+                    "currency": "USD"
+                  }
+                },
+                "commitment": {
+                  "status": "unknown",
+                  "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                  "missingFields": [
+                    "commitment"
+                  ]
+                },
+                "incremental": {
+                  "status": "unknown",
+                  "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                  "missingFields": [
+                    "incremental"
+                  ]
+                },
+                "avoidable": {
+                  "status": "unknown",
+                  "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                  "missingFields": [
+                    "avoidable"
+                  ]
+                }
+              },
+              "coverage": "direct_only",
+              "completeness": {
+                "status": "partial",
+                "missingFields": [
+                  "humanMinutes",
+                  "outcome"
+                ]
+              },
+              "comparability": {
+                "status": "different",
+                "differences": [
+                  "COMPARISON_SCOPE_UNCONFIRMED"
+                ]
+              },
+              "claimEligibility": {
+                "directCostComparison": false,
+                "fullTca": false,
+                "realizedRoi": false
+              },
+              "scenarioRange": null,
+              "scenarioRangeUnavailableReason": "NOT_FIXED_IN_EVALUATION",
+              "quality": {
+                "value": null,
+                "numericEvidenceUnavailableReason": "DEFINITION_NOT_FIXED",
+                "measurement": {
+                  "alternativeRevisionId": "a0b18e81-4a98-8a34-8fa0-c15cd9032c4d",
+                  "status": "unknown",
+                  "value": null,
+                  "metric": "joint_quality_slo_pass_rate",
+                  "scope": "measured_subset",
+                  "reasonCodes": [
+                    "DEFINITION_NOT_FIXED"
+                  ],
+                  "syntheticDependency": false,
+                  "confidence": "unknown",
+                  "counts": null,
+                  "sampleMethod": null,
+                  "populationOutcome": "not_derived",
+                  "constraintAssessment": "not_derived",
+                  "manifest": {
+                    "policyVersion": "decision-service-quality/1",
+                    "binding": null,
+                    "serviceId": "f59f2042-946e-42fb-b5b1-2c96aa2d4d46",
+                    "serviceRevisionId": "",
+                    "period": {
+                      "start": "2026-10-01T00:00:00+09:00",
+                      "end": "2026-11-01T00:00:00+09:00",
+                      "timeZone": "Asia/Seoul"
+                    },
+                    "inputSnapshotHash": null,
+                    "facts": []
+                  }
+                },
+                "sourceBasis": null,
+                "constraintResults": []
+              },
+              "tcaInputs": [
+                {
+                  "alternativeRevisionId": "a0b18e81-4a98-8a34-8fa0-c15cd9032c4d",
+                  "runId": "39f76842-681d-4304-aa6e-6ba6725172eb",
+                  "fingerprint": "7de67c37bf595505e4d5165f45674d6e3927f59addc4d8802b66591d28224379",
+                  "inputHash": "d6e6dc9c5ffcd191e4a6e0fa513be0bff41c666eb71ea8bbf6a64d581ccc840e",
+                  "resultHash": "59dc760f98437cbfce254b675231eb15d91c831e9d9a15af153f719c30c75b34",
+                  "engineVersion": "tca-1.0.0",
+                  "engineArtifactHash": "0b237b632bc8876c29f00a04b24ca050aa880f721f4a5c3c54af7191614a7721",
+                  "policyVersion": "tca-recognition/1",
+                  "boundaryRevisionId": "3e107fcc-fee0-4aba-9f8e-0cf951579b32",
+                  "boundaryHash": "a4041cb0e2556ff0cba72a0a0cffe3f36db794b72fa11a81ddd10895a36efee8"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "graphId": "G05",
+        "status": "not_available",
+        "reasonCode": "GRAPH_NOT_IMPLEMENTED"
+      }
+    ],
+    "table": [
+      {
+        "pointId": "87eb6a0a-2724-87ca-8fc0-cee2e27b1c9e",
+        "evaluationRunId": "c503f55a-8240-853a-8cf5-8ac94cf3d3d0",
+        "alternativeRevisionId": "87eb6a0a-2724-87ca-8fc0-cee2e27b1c9e",
+        "modelCostOrigin": null,
+        "cost": {
+          "status": "calculated",
+          "value": {
+            "amount": "16.5",
+            "currency": "USD"
+          }
+        },
+        "costs": {
+          "cash": {
+            "status": "unknown",
+            "reasonCode": "COST_SCOPE_UNCONFIRMED",
+            "missingFields": [
+              "cash"
+            ]
+          },
+          "period_cost": {
+            "status": "calculated",
+            "value": {
+              "amount": "16.5",
+              "currency": "USD"
+            }
+          },
+          "commitment": {
+            "status": "unknown",
+            "reasonCode": "COST_SCOPE_UNCONFIRMED",
+            "missingFields": [
+              "commitment"
+            ]
+          },
+          "incremental": {
+            "status": "unknown",
+            "reasonCode": "COST_SCOPE_UNCONFIRMED",
+            "missingFields": [
+              "incremental"
+            ]
+          },
+          "avoidable": {
+            "status": "unknown",
+            "reasonCode": "COST_SCOPE_UNCONFIRMED",
+            "missingFields": [
+              "avoidable"
+            ]
+          }
+        },
+        "coverage": "direct_only",
+        "completeness": {
+          "status": "partial",
+          "missingFields": [
+            "humanMinutes",
+            "outcome"
+          ]
+        },
+        "comparability": {
+          "status": "different",
+          "differences": [
+            "COMPARISON_SCOPE_UNCONFIRMED"
+          ]
+        },
+        "claimEligibility": {
+          "directCostComparison": false,
+          "fullTca": false,
+          "realizedRoi": false
+        },
+        "scenarioRange": null,
+        "scenarioRangeUnavailableReason": "NOT_FIXED_IN_EVALUATION",
+        "quality": {
+          "value": null,
+          "numericEvidenceUnavailableReason": "DEFINITION_NOT_FIXED",
+          "measurement": {
+            "alternativeRevisionId": "87eb6a0a-2724-87ca-8fc0-cee2e27b1c9e",
+            "status": "unknown",
+            "value": null,
+            "metric": "joint_quality_slo_pass_rate",
+            "scope": "measured_subset",
+            "reasonCodes": [
+              "DEFINITION_NOT_FIXED"
+            ],
+            "syntheticDependency": false,
+            "confidence": "unknown",
+            "counts": null,
+            "sampleMethod": null,
+            "populationOutcome": "not_derived",
+            "constraintAssessment": "not_derived",
+            "manifest": {
+              "policyVersion": "decision-service-quality/1",
+              "binding": null,
+              "serviceId": "f59f2042-946e-42fb-b5b1-2c96aa2d4d46",
+              "serviceRevisionId": "",
+              "period": {
+                "start": "2026-10-01T00:00:00+09:00",
+                "end": "2026-11-01T00:00:00+09:00",
+                "timeZone": "Asia/Seoul"
+              },
+              "inputSnapshotHash": null,
+              "facts": []
+            }
+          },
+          "sourceBasis": null,
+          "constraintResults": []
+        },
+        "tcaInputs": [
+          {
+            "alternativeRevisionId": "87eb6a0a-2724-87ca-8fc0-cee2e27b1c9e",
+            "runId": "754d6f8c-368e-4329-b7d1-bbb2fc86db86",
+            "fingerprint": "eecac41605c8ab21d548f021f84b16f798e78868171af2d969098dc0a14c3563",
+            "inputHash": "fe3e2274227f656df4fed8ce9d2b9c7de037115a9032b66680d5f6d03d6f5d17",
+            "resultHash": "5842d87e86deeb383371b807833700e11ac6bed571f9ca09c25765edb70ce514",
+            "engineVersion": "tca-1.0.0",
+            "engineArtifactHash": "0b237b632bc8876c29f00a04b24ca050aa880f721f4a5c3c54af7191614a7721",
+            "policyVersion": "tca-recognition/1",
+            "boundaryRevisionId": "7e49f8c1-e6f5-4af9-8c7a-199e330a80fd",
+            "boundaryHash": "a88aa0f02e0db0e9176ac47b6014ae3f34fd8a3d327a8a1b6bad6403b4a2ad9b"
+          }
+        ]
+      },
+      {
+        "pointId": "a0b18e81-4a98-8a34-8fa0-c15cd9032c4d",
+        "evaluationRunId": "c503f55a-8240-853a-8cf5-8ac94cf3d3d0",
+        "alternativeRevisionId": "a0b18e81-4a98-8a34-8fa0-c15cd9032c4d",
+        "modelCostOrigin": null,
+        "cost": {
+          "status": "calculated",
+          "value": {
+            "amount": "76.5",
+            "currency": "USD"
+          }
+        },
+        "costs": {
+          "cash": {
+            "status": "unknown",
+            "reasonCode": "COST_SCOPE_UNCONFIRMED",
+            "missingFields": [
+              "cash"
+            ]
+          },
+          "period_cost": {
+            "status": "calculated",
+            "value": {
+              "amount": "76.5",
+              "currency": "USD"
+            }
+          },
+          "commitment": {
+            "status": "unknown",
+            "reasonCode": "COST_SCOPE_UNCONFIRMED",
+            "missingFields": [
+              "commitment"
+            ]
+          },
+          "incremental": {
+            "status": "unknown",
+            "reasonCode": "COST_SCOPE_UNCONFIRMED",
+            "missingFields": [
+              "incremental"
+            ]
+          },
+          "avoidable": {
+            "status": "unknown",
+            "reasonCode": "COST_SCOPE_UNCONFIRMED",
+            "missingFields": [
+              "avoidable"
+            ]
+          }
+        },
+        "coverage": "direct_only",
+        "completeness": {
+          "status": "partial",
+          "missingFields": [
+            "humanMinutes",
+            "outcome"
+          ]
+        },
+        "comparability": {
+          "status": "different",
+          "differences": [
+            "COMPARISON_SCOPE_UNCONFIRMED"
+          ]
+        },
+        "claimEligibility": {
+          "directCostComparison": false,
+          "fullTca": false,
+          "realizedRoi": false
+        },
+        "scenarioRange": null,
+        "scenarioRangeUnavailableReason": "NOT_FIXED_IN_EVALUATION",
+        "quality": {
+          "value": null,
+          "numericEvidenceUnavailableReason": "DEFINITION_NOT_FIXED",
+          "measurement": {
+            "alternativeRevisionId": "a0b18e81-4a98-8a34-8fa0-c15cd9032c4d",
+            "status": "unknown",
+            "value": null,
+            "metric": "joint_quality_slo_pass_rate",
+            "scope": "measured_subset",
+            "reasonCodes": [
+              "DEFINITION_NOT_FIXED"
+            ],
+            "syntheticDependency": false,
+            "confidence": "unknown",
+            "counts": null,
+            "sampleMethod": null,
+            "populationOutcome": "not_derived",
+            "constraintAssessment": "not_derived",
+            "manifest": {
+              "policyVersion": "decision-service-quality/1",
+              "binding": null,
+              "serviceId": "f59f2042-946e-42fb-b5b1-2c96aa2d4d46",
+              "serviceRevisionId": "",
+              "period": {
+                "start": "2026-10-01T00:00:00+09:00",
+                "end": "2026-11-01T00:00:00+09:00",
+                "timeZone": "Asia/Seoul"
+              },
+              "inputSnapshotHash": null,
+              "facts": []
+            }
+          },
+          "sourceBasis": null,
+          "constraintResults": []
+        },
+        "tcaInputs": [
+          {
+            "alternativeRevisionId": "a0b18e81-4a98-8a34-8fa0-c15cd9032c4d",
+            "runId": "39f76842-681d-4304-aa6e-6ba6725172eb",
+            "fingerprint": "7de67c37bf595505e4d5165f45674d6e3927f59addc4d8802b66591d28224379",
+            "inputHash": "d6e6dc9c5ffcd191e4a6e0fa513be0bff41c666eb71ea8bbf6a64d581ccc840e",
+            "resultHash": "59dc760f98437cbfce254b675231eb15d91c831e9d9a15af153f719c30c75b34",
+            "engineVersion": "tca-1.0.0",
+            "engineArtifactHash": "0b237b632bc8876c29f00a04b24ca050aa880f721f4a5c3c54af7191614a7721",
+            "policyVersion": "tca-recognition/1",
+            "boundaryRevisionId": "3e107fcc-fee0-4aba-9f8e-0cf951579b32",
+            "boundaryHash": "a4041cb0e2556ff0cba72a0a0cffe3f36db794b72fa11a81ddd10895a36efee8"
+          }
+        ]
+      }
+    ],
+    "modelCostOrigins": [],
+    "evidenceNeeds": [
+      {
+        "alternativeRevisionId": "87eb6a0a-2724-87ca-8fc0-cee2e27b1c9e",
+        "missingCostFields": [
+          "humanMinutes",
+          "outcome"
+        ],
+        "costReasonCode": null,
+        "comparisonDifferences": [
+          "COMPARISON_SCOPE_UNCONFIRMED"
+        ],
+        "undeterminedRequiredConstraintIds": [],
+        "numericQualityReasonCode": "DEFINITION_NOT_FIXED",
+        "scenarioRangeReasonCode": "NOT_FIXED_IN_EVALUATION"
+      },
+      {
+        "alternativeRevisionId": "a0b18e81-4a98-8a34-8fa0-c15cd9032c4d",
+        "missingCostFields": [
+          "humanMinutes",
+          "outcome"
+        ],
+        "costReasonCode": null,
+        "comparisonDifferences": [
+          "COMPARISON_SCOPE_UNCONFIRMED"
+        ],
+        "undeterminedRequiredConstraintIds": [],
+        "numericQualityReasonCode": "DEFINITION_NOT_FIXED",
+        "scenarioRangeReasonCode": "NOT_FIXED_IN_EVALUATION"
+      }
+    ],
+    "actions": [
+      {
+        "actionId": "read_graph_details",
+        "available": true,
+        "reasonCodes": [],
+        "requiresMutationRecheck": false
+      },
+      {
+        "actionId": "evaluate_automatic",
+        "available": false,
+        "reasonCodes": [
+          "AUTOMATIC_BASELINE_SCOPE_UNSUPPORTED"
+        ],
+        "requiresMutationRecheck": true
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "value": "3000",
+      "checked": false
+    },
+    {
+      "value": "3000",
+      "checked": false
+    },
+    {
+      "value": "6000",
+      "checked": false
+    },
+    {
+      "value": "500",
+      "checked": false
+    },
+    {
+      "value": "on",
+      "checked": false
+    },
+    {
+      "value": "on",
+      "checked": false
+    }
+  ],
+  "text": "후보\t계획 토큰 비용\t비용 범위\n기준 모델 · 입력 3000토큰\t16.5 USD\t직접 API 비용 범위\n변경 모델 · 입력 6000토큰\t76.5 USD\t직접 API 비용 범위\n\n고정 비교 지문 484decaf59205c57aea414bee104438207ce9f8556ab15b77205b9a64971e5dc",
+  "readOnlyCountsUnchanged": true,
+  "before": {
+    "actual_period_mappings": "0",
+    "audit_events": "1695",
+    "billing_connections": "0",
+    "billing_dataset_heads": "1",
+    "billing_imports": "1",
+    "billing_ledger_materializations": "1",
+    "billing_project_mappings": "0",
+    "billing_records": "1",
+    "budget_baselines": "1",
+    "business_service_outcome_definitions": "12",
+    "business_service_requirements": "12",
+    "business_service_revisions": "24",
+    "business_services": "12",
+    "calculation_runs": "1",
+    "catalog_approvals": "0",
+    "catalog_change_set_candidates": "0",
+    "catalog_change_set_revisions": "0",
+    "catalog_change_sets": "0",
+    "catalog_release_heads": "1",
+    "catalog_release_items": "1",
+    "catalog_release_manifests": "1",
+    "catalog_release_withdrawals": "0",
+    "catalog_sources": "3",
+    "comparison_runs": "0",
+    "comparisons": "0",
+    "customer_review_evaluation_links": "0",
+    "customer_review_material_commands": "0",
+    "customer_review_material_heads": "0",
+    "customer_review_material_revisions": "0",
+    "customer_review_native_runs": "0",
+    "enterprise_allocation_cash_refs": "0",
+    "enterprise_analysis_job_results": "0",
+    "enterprise_analysis_models": "0",
+    "enterprise_applicability_revisions": "139",
+    "enterprise_baseline_mapping_revisions": "1",
+    "enterprise_baseline_mapping_sources": "1",
+    "enterprise_baseline_mappings": "1",
+    "enterprise_billing_admissions": "1",
+    "enterprise_billing_mapping_revisions": "1",
+    "enterprise_billing_mappings": "1",
+    "enterprise_budget_allocations": "1",
+    "enterprise_budget_links": "2",
+    "enterprise_capital_plan_revisions": "2",
+    "enterprise_capital_plans": "2",
+    "enterprise_commercial_cash_events": "55",
+    "enterprise_commercial_contract_revisions": "18",
+    "enterprise_commercial_contracts": "8",
+    "enterprise_commercial_source_refs": "19",
+    "enterprise_contract_consumption_event_claims": "1",
+    "enterprise_contract_consumption_revisions": "1",
+    "enterprise_contract_consumptions": "1",
+    "enterprise_contract_recognition_policy_revisions": "8",
+    "enterprise_customer_review_creations": "0",
+    "enterprise_decision_alternative_components": "59",
+    "enterprise_decision_alternative_cost_refs": "88",
+    "enterprise_decision_alternative_revisions": "59",
+    "enterprise_decision_alternatives": "59",
+    "enterprise_decision_application_coverages": "5",
+    "enterprise_decision_case_alternatives": "59",
+    "enterprise_decision_case_external_targets": "1",
+    "enterprise_decision_case_revisions": "29",
+    "enterprise_decision_case_service_targets": "28",
+    "enterprise_decision_cases": "29",
+    "enterprise_decision_component_external_targets": "2",
+    "enterprise_decision_evaluation_alternatives": "58",
+    "enterprise_decision_evaluation_tca_inputs": "17",
+    "enterprise_decision_evaluations": "28",
+    "enterprise_decision_followup_comparisons": "7",
+    "enterprise_decision_input_snapshots": "0",
+    "enterprise_decision_monitor_samples": "0",
+    "enterprise_decision_monitors": "0",
+    "enterprise_decision_records": "11",
+    "enterprise_decision_run_classification_refs": "0",
+    "enterprise_decision_value_attributions": "0",
+    "enterprise_decision_value_effect_owners": "0",
+    "enterprise_evidence_capture_revisions": "116",
+    "enterprise_evidence_raw_blobs": "116",
+    "enterprise_evidence_raw_expiry_events": "0",
+    "enterprise_evidence_retention_heads": "0",
+    "enterprise_evidence_retention_policy_revisions": "0",
+    "enterprise_evidence_revisions": "116",
+    "enterprise_evidence_rights_revisions": "115",
+    "enterprise_evidence_source_controls": "114",
+    "enterprise_evidence_source_revisions": "114",
+    "enterprise_evidence_source_states": "114",
+    "enterprise_evidence_sources": "114",
+    "enterprise_fact_batches": "5",
+    "enterprise_fact_checkpoints": "5",
+    "enterprise_fact_records": "5",
+    "enterprise_feed_mapping_revisions": "0",
+    "enterprise_feed_sync_runs": "0",
+    "enterprise_operating_records": "15",
+    "enterprise_operating_revisions": "20",
+    "enterprise_organizational_unit_references": "8",
+    "enterprise_payment_classifications": "0",
+    "enterprise_portfolio_authorization_heads": "7",
+    "enterprise_portfolio_authorizations": "1",
+    "enterprise_portfolio_choices": "32",
+    "enterprise_portfolio_decisions": "1",
+    "enterprise_portfolio_dependencies": "14",
+    "enterprise_portfolio_evaluations": "9",
+    "enterprise_portfolio_resource_refs": "7",
+    "enterprise_portfolio_revisions": "10",
+    "enterprise_portfolio_usage_refs": "0",
+    "enterprise_portfolios": "7",
+    "enterprise_redeployment_events": "1",
+    "enterprise_resource_allocation_recipients": "25",
+    "enterprise_resource_allocation_revisions": "11",
+    "enterprise_resource_allocation_sources": "6",
+    "enterprise_resource_allocations": "6",
+    "enterprise_resource_cost_lines": "7",
+    "enterprise_resource_pool_revisions": "6",
+    "enterprise_resource_pools": "6",
+    "enterprise_resource_usage_identities": "4",
+    "enterprise_resource_usage_revisions": "4",
+    "enterprise_resource_usage_source_refs": "4",
+    "enterprise_resource_usage_sources": "4",
+    "enterprise_review_export_artifacts": "0",
+    "enterprise_review_export_receipts": "0",
+    "enterprise_review_share_events": "0",
+    "enterprise_review_shares": "0",
+    "enterprise_service_quality_binding_states": "0",
+    "enterprise_service_quality_bindings": "0",
+    "enterprise_work_item_commands": "3",
+    "enterprise_work_signal_revisions": "5",
+    "enterprise_workflow_records": "16",
+    "enterprise_workflow_revisions": "40",
+    "idempotency_keys": "1645",
+    "ingestion_runs": "4",
+    "invitations": "0",
+    "measurement_dataset_revisions": "155",
+    "measurement_datasets": "81",
+    "measurement_imports": "155",
+    "memberships": "3",
+    "model_aliases": "0",
+    "model_catalogs": "1",
+    "model_performance_heads": "0",
+    "model_performance_publications": "0",
+    "model_performance_withdrawals": "0",
+    "observation_economic_value_revisions": "0",
+    "observation_entities": "17",
+    "observation_revenue_imports": "2",
+    "observation_revisions": "21",
+    "organization_fx_policies": "0",
+    "organization_usage": "2",
+    "organizations": "2",
+    "outcome_definition_revisions": "58",
+    "pipeline_executions": "0",
+    "platform_roles": "1",
+    "project_workload_mappings": "0",
+    "project_workload_registration_revisions": "0",
+    "project_workloads": "0",
+    "projects": "1",
+    "provider_application_heads": "0",
+    "provider_application_revisions": "0",
+    "provider_frozen_inputs": "0",
+    "provider_offering_revisions": "0",
+    "provider_offerings": "0",
+    "provider_price_revisions": "0",
+    "public_links": "0",
+    "published_data_head": "0",
+    "published_data_manifests": "0",
+    "reference_pipeline_events": "0",
+    "reference_releases": "1",
+    "reference_revision_evidence": "2",
+    "reference_revisions": "3",
+    "scenario_revisions": "1",
+    "scenarios": "1",
+    "scheduled_checks": "0",
+    "service_workload_allocations": "0",
+    "service_workload_binding_revisions": "0",
+    "service_workload_bindings": "0",
+    "source_evidence": "4",
+    "source_evidence_blobs": "3",
+    "source_pipeline_policies": "0",
+    "staged_records": "3",
+    "tca_boundary_revisions": "109",
+    "tca_boundary_workloads": "0",
+    "tca_cost_line_revisions": "159",
+    "tca_cost_line_workloads": "0",
+    "tca_evaluations": "105",
+    "tca_ledger_lines": "159",
+    "tca_ledger_revisions": "110",
+    "tca_ledgers": "104",
+    "tca_legacy_plan_projections": "0",
+    "tca_legacy_projection_classifications": "0",
+    "tca_legacy_projection_rows": "0",
+    "tca_support_charge_base_lines": "0",
+    "tca_support_charge_calculations": "0",
+    "tca_support_charge_dependencies": "0",
+    "tca_support_charge_policies": "0",
+    "tca_support_charge_policy_revisions": "0",
+    "users": "2",
+    "webhook_events": "0",
+    "workload_requirement_revisions": "57",
+    "workload_split_allocations": "0",
+    "workload_split_policies": "0",
+    "workload_split_policy_revisions": "0"
+  },
+  "after": {
+    "actual_period_mappings": "0",
+    "audit_events": "1695",
+    "billing_connections": "0",
+    "billing_dataset_heads": "1",
+    "billing_imports": "1",
+    "billing_ledger_materializations": "1",
+    "billing_project_mappings": "0",
+    "billing_records": "1",
+    "budget_baselines": "1",
+    "business_service_outcome_definitions": "12",
+    "business_service_requirements": "12",
+    "business_service_revisions": "24",
+    "business_services": "12",
+    "calculation_runs": "1",
+    "catalog_approvals": "0",
+    "catalog_change_set_candidates": "0",
+    "catalog_change_set_revisions": "0",
+    "catalog_change_sets": "0",
+    "catalog_release_heads": "1",
+    "catalog_release_items": "1",
+    "catalog_release_manifests": "1",
+    "catalog_release_withdrawals": "0",
+    "catalog_sources": "3",
+    "comparison_runs": "0",
+    "comparisons": "0",
+    "customer_review_evaluation_links": "0",
+    "customer_review_material_commands": "0",
+    "customer_review_material_heads": "0",
+    "customer_review_material_revisions": "0",
+    "customer_review_native_runs": "0",
+    "enterprise_allocation_cash_refs": "0",
+    "enterprise_analysis_job_results": "0",
+    "enterprise_analysis_models": "0",
+    "enterprise_applicability_revisions": "139",
+    "enterprise_baseline_mapping_revisions": "1",
+    "enterprise_baseline_mapping_sources": "1",
+    "enterprise_baseline_mappings": "1",
+    "enterprise_billing_admissions": "1",
+    "enterprise_billing_mapping_revisions": "1",
+    "enterprise_billing_mappings": "1",
+    "enterprise_budget_allocations": "1",
+    "enterprise_budget_links": "2",
+    "enterprise_capital_plan_revisions": "2",
+    "enterprise_capital_plans": "2",
+    "enterprise_commercial_cash_events": "55",
+    "enterprise_commercial_contract_revisions": "18",
+    "enterprise_commercial_contracts": "8",
+    "enterprise_commercial_source_refs": "19",
+    "enterprise_contract_consumption_event_claims": "1",
+    "enterprise_contract_consumption_revisions": "1",
+    "enterprise_contract_consumptions": "1",
+    "enterprise_contract_recognition_policy_revisions": "8",
+    "enterprise_customer_review_creations": "0",
+    "enterprise_decision_alternative_components": "59",
+    "enterprise_decision_alternative_cost_refs": "88",
+    "enterprise_decision_alternative_revisions": "59",
+    "enterprise_decision_alternatives": "59",
+    "enterprise_decision_application_coverages": "5",
+    "enterprise_decision_case_alternatives": "59",
+    "enterprise_decision_case_external_targets": "1",
+    "enterprise_decision_case_revisions": "29",
+    "enterprise_decision_case_service_targets": "28",
+    "enterprise_decision_cases": "29",
+    "enterprise_decision_component_external_targets": "2",
+    "enterprise_decision_evaluation_alternatives": "58",
+    "enterprise_decision_evaluation_tca_inputs": "17",
+    "enterprise_decision_evaluations": "28",
+    "enterprise_decision_followup_comparisons": "7",
+    "enterprise_decision_input_snapshots": "0",
+    "enterprise_decision_monitor_samples": "0",
+    "enterprise_decision_monitors": "0",
+    "enterprise_decision_records": "11",
+    "enterprise_decision_run_classification_refs": "0",
+    "enterprise_decision_value_attributions": "0",
+    "enterprise_decision_value_effect_owners": "0",
+    "enterprise_evidence_capture_revisions": "116",
+    "enterprise_evidence_raw_blobs": "116",
+    "enterprise_evidence_raw_expiry_events": "0",
+    "enterprise_evidence_retention_heads": "0",
+    "enterprise_evidence_retention_policy_revisions": "0",
+    "enterprise_evidence_revisions": "116",
+    "enterprise_evidence_rights_revisions": "115",
+    "enterprise_evidence_source_controls": "114",
+    "enterprise_evidence_source_revisions": "114",
+    "enterprise_evidence_source_states": "114",
+    "enterprise_evidence_sources": "114",
+    "enterprise_fact_batches": "5",
+    "enterprise_fact_checkpoints": "5",
+    "enterprise_fact_records": "5",
+    "enterprise_feed_mapping_revisions": "0",
+    "enterprise_feed_sync_runs": "0",
+    "enterprise_operating_records": "15",
+    "enterprise_operating_revisions": "20",
+    "enterprise_organizational_unit_references": "8",
+    "enterprise_payment_classifications": "0",
+    "enterprise_portfolio_authorization_heads": "7",
+    "enterprise_portfolio_authorizations": "1",
+    "enterprise_portfolio_choices": "32",
+    "enterprise_portfolio_decisions": "1",
+    "enterprise_portfolio_dependencies": "14",
+    "enterprise_portfolio_evaluations": "9",
+    "enterprise_portfolio_resource_refs": "7",
+    "enterprise_portfolio_revisions": "10",
+    "enterprise_portfolio_usage_refs": "0",
+    "enterprise_portfolios": "7",
+    "enterprise_redeployment_events": "1",
+    "enterprise_resource_allocation_recipients": "25",
+    "enterprise_resource_allocation_revisions": "11",
+    "enterprise_resource_allocation_sources": "6",
+    "enterprise_resource_allocations": "6",
+    "enterprise_resource_cost_lines": "7",
+    "enterprise_resource_pool_revisions": "6",
+    "enterprise_resource_pools": "6",
+    "enterprise_resource_usage_identities": "4",
+    "enterprise_resource_usage_revisions": "4",
+    "enterprise_resource_usage_source_refs": "4",
+    "enterprise_resource_usage_sources": "4",
+    "enterprise_review_export_artifacts": "0",
+    "enterprise_review_export_receipts": "0",
+    "enterprise_review_share_events": "0",
+    "enterprise_review_shares": "0",
+    "enterprise_service_quality_binding_states": "0",
+    "enterprise_service_quality_bindings": "0",
+    "enterprise_work_item_commands": "3",
+    "enterprise_work_signal_revisions": "5",
+    "enterprise_workflow_records": "16",
+    "enterprise_workflow_revisions": "40",
+    "idempotency_keys": "1645",
+    "ingestion_runs": "4",
+    "invitations": "0",
+    "measurement_dataset_revisions": "155",
+    "measurement_datasets": "81",
+    "measurement_imports": "155",
+    "memberships": "3",
+    "model_aliases": "0",
+    "model_catalogs": "1",
+    "model_performance_heads": "0",
+    "model_performance_publications": "0",
+    "model_performance_withdrawals": "0",
+    "observation_economic_value_revisions": "0",
+    "observation_entities": "17",
+    "observation_revenue_imports": "2",
+    "observation_revisions": "21",
+    "organization_fx_policies": "0",
+    "organization_usage": "2",
+    "organizations": "2",
+    "outcome_definition_revisions": "58",
+    "pipeline_executions": "0",
+    "platform_roles": "1",
+    "project_workload_mappings": "0",
+    "project_workload_registration_revisions": "0",
+    "project_workloads": "0",
+    "projects": "1",
+    "provider_application_heads": "0",
+    "provider_application_revisions": "0",
+    "provider_frozen_inputs": "0",
+    "provider_offering_revisions": "0",
+    "provider_offerings": "0",
+    "provider_price_revisions": "0",
+    "public_links": "0",
+    "published_data_head": "0",
+    "published_data_manifests": "0",
+    "reference_pipeline_events": "0",
+    "reference_releases": "1",
+    "reference_revision_evidence": "2",
+    "reference_revisions": "3",
+    "scenario_revisions": "1",
+    "scenarios": "1",
+    "scheduled_checks": "0",
+    "service_workload_allocations": "0",
+    "service_workload_binding_revisions": "0",
+    "service_workload_bindings": "0",
+    "source_evidence": "4",
+    "source_evidence_blobs": "3",
+    "source_pipeline_policies": "0",
+    "staged_records": "3",
+    "tca_boundary_revisions": "109",
+    "tca_boundary_workloads": "0",
+    "tca_cost_line_revisions": "159",
+    "tca_cost_line_workloads": "0",
+    "tca_evaluations": "105",
+    "tca_ledger_lines": "159",
+    "tca_ledger_revisions": "110",
+    "tca_ledgers": "104",
+    "tca_legacy_plan_projections": "0",
+    "tca_legacy_projection_classifications": "0",
+    "tca_legacy_projection_rows": "0",
+    "tca_support_charge_base_lines": "0",
+    "tca_support_charge_calculations": "0",
+    "tca_support_charge_dependencies": "0",
+    "tca_support_charge_policies": "0",
+    "tca_support_charge_policy_revisions": "0",
+    "users": "2",
+    "webhook_events": "0",
+    "workload_requirement_revisions": "57",
+    "workload_split_allocations": "0",
+    "workload_split_policies": "0",
+    "workload_split_policy_revisions": "0"
+  }
+}

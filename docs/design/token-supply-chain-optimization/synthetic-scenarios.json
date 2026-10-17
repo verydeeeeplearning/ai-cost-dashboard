@@ -1,0 +1,237 @@
+{
+  "schemaVersion": "tso-design-oracles/2",
+  "status": "design_fixtures_not_runtime_feed",
+  "asOf": "2026-10-13",
+  "seed": "tsc-company-a-20261013-v1",
+  "fixedClock": "2026-10-13T00:00:00Z",
+  "timezone": "Asia/Seoul",
+  "context": {
+    "organizationId": "10000000-0000-4000-8000-000000000001",
+    "dataMode": "demo",
+    "adapterKind": "synthetic",
+    "sourceKind": "synthetic_fixture",
+    "syntheticDependency": true
+  },
+  "publicReferencePolicy": "Only actual verified fixed revisions with access rights. Oracle prices and measurements are synthetic and must never be labeled as public AA/METR/KEPCO values.",
+  "scope": "Independent small numeric examples. Not customer observations, current prices, complete TCA, runtime contracts or execution receipts.",
+  "oracles": [
+    {
+      "id": "V01",
+      "currency": "USD",
+      "recognitionBasis": "net_billed_component",
+      "populationId": "fixture-joint-4",
+      "tasks": [
+        {
+          "rootTaskId": "task-01",
+          "completed": true,
+          "qualityPass": true,
+          "sloPass": true,
+          "accepted": true
+        },
+        {
+          "rootTaskId": "task-02",
+          "completed": true,
+          "qualityPass": true,
+          "sloPass": true,
+          "accepted": true
+        },
+        {
+          "rootTaskId": "task-03",
+          "completed": true,
+          "qualityPass": true,
+          "sloPass": false,
+          "accepted": false
+        },
+        {
+          "rootTaskId": "task-04",
+          "completed": true,
+          "qualityPass": false,
+          "sloPass": true,
+          "accepted": false
+        }
+      ],
+      "costEvents": [
+        {
+          "economicEventKey": "initial-cohort-billing",
+          "amount": "4",
+          "kind": "usage"
+        },
+        {
+          "economicEventKey": "fallback-billing",
+          "amount": "1.5",
+          "kind": "usage"
+        },
+        {
+          "economicEventKey": "credit",
+          "amount": "-0.5",
+          "kind": "credit"
+        }
+      ],
+      "reconciliationObservation": {
+        "coversEventKeys": ["initial-cohort-billing", "fallback-billing"],
+        "source": "gateway",
+        "amount": "5.5",
+        "addToBilledTotal": false
+      },
+      "expected": {
+        "completed": "4",
+        "qualityPassed": "3",
+        "sloPassed": "3",
+        "directJointAccepted": "2",
+        "gross": "5.5",
+        "netBilled": "5",
+        "qualifiedComponentUnitCost": "2.5",
+        "fullTcaAvailable": false
+      }
+    },
+    {
+      "id": "V02",
+      "currency": "USD",
+      "tokenSemantics": {
+        "cachedInput": "subset_of_input",
+        "reasoningOutput": "subset_of_output",
+        "allAttemptsIncluded": true
+      },
+      "inputTotal": "100000",
+      "cachedRead": "80000",
+      "outputTotal": "20000",
+      "reasoningOutput": "10000",
+      "ratesPerMillion": {
+        "uncachedInput": "2",
+        "cachedRead": "0.2",
+        "output": "8"
+      },
+      "expected": {
+        "uncachedInput": "20000",
+        "inputCost": "0.04",
+        "cacheCost": "0.016",
+        "outputCost": "0.16",
+        "total": "0.216",
+        "displayAtTwoDecimals": "0.22"
+      }
+    },
+    {
+      "id": "V03",
+      "currency": "USD",
+      "netBilled": "5",
+      "directJointAccepted": "0",
+      "expected": {
+        "unitCost": null,
+        "reason": "ZERO_ACCEPTED_DENOMINATOR"
+      }
+    },
+    {
+      "id": "V04",
+      "measurementKind": "synthetic_qualified_capacity_not_public_benchmark",
+      "periodHours": "1",
+      "demandPerHour": "160",
+      "qualifiedCapacityPerReplicaHour": "100",
+      "physicalChipsPerReplica": "8",
+      "resourceBoundary": "whole_replica_prefill_plus_decode",
+      "rentalUsdPerReplicaHour": "20",
+      "rentalIncludesPower": true,
+      "gpuKwPerReplica": "6",
+      "hostKwPerReplica": "1",
+      "pue": "1.2",
+      "syntheticEnergyKrwPerKwh": "100",
+      "missingTariffItems": ["basic_charge", "fuel_adjustment", "climate_charge", "VAT", "fund"],
+      "expected": {
+        "replicas": "2",
+        "physicalChips": "16",
+        "rentalUsd": "40",
+        "itKwTotal": "14",
+        "facilityKwhTotal": "16.8",
+        "energyComponentKrw": "1680",
+        "fullElectricityBill": null,
+        "fullElectricityBillAvailability": "partial",
+        "addEnergyComponentToRental": false
+      }
+    },
+    {
+      "id": "V05",
+      "currency": "synthetic_same_currency",
+      "completeCostScope": true,
+      "candidates": [
+        {
+          "id": "A",
+          "cost": "5",
+          "quality": "pass",
+          "slo": "fail",
+          "policy": "pass",
+          "expectedFeasibility": "fail",
+          "expectedSelectionStatus": "excluded"
+        },
+        {
+          "id": "B",
+          "cost": "7",
+          "quality": "pass",
+          "slo": "pass",
+          "policy": "pass",
+          "expectedFeasibility": "pass",
+          "expectedSelectionStatus": "eligible"
+        },
+        {
+          "id": "C",
+          "cost": "6",
+          "quality": "pass",
+          "slo": "pass",
+          "policy": "unknown",
+          "expectedFeasibility": "unknown",
+          "expectedSelectionStatus": "pending_validation"
+        }
+      ],
+      "expected": {
+        "eligibleCandidateIds": ["B"],
+        "unknownAnalysisPacketMayFreeze": true,
+        "unknownCandidateMayBeCertifiedEligible": false,
+        "unknownMayBeOperationalRecommendation": false
+      }
+    }
+  ],
+  "calculationExamplesRef": "04-decision-calculation-spec.md#16-독립-합성-수치-예제와-예상-결과",
+  "journeyIds": [
+    "J01",
+    "J02",
+    "J03",
+    "J04",
+    "J05",
+    "J06",
+    "J07",
+    "J08",
+    "J09",
+    "J10",
+    "J11",
+    "J12",
+    "J13",
+    "J14",
+    "J15",
+    "J16"
+  ],
+  "verificationBoundary": {
+    "customerConnection": false,
+    "paidEvaluationExecution": false,
+    "productTests": false,
+    "build": false,
+    "browserE2e": false,
+    "productionOperation": false
+  },
+  "scopeRevision": 2,
+  "workloadIds": ["support", "policy_rag", "product_content"],
+  "retiredAddedWorkload": "developer_agent",
+  "activeCalculationExampleIds": [
+    "E01",
+    "E02",
+    "E03",
+    "E04",
+    "E06",
+    "E07",
+    "E08",
+    "E09",
+    "E10",
+    "E11",
+    "E12"
+  ],
+  "retiredCalculationExampleIds": ["E05", "E13"],
+  "scopeAuthority": "scope-decisions.json",
+  "journeyScope": "Registered alternatives/results, common costs, declared supply comparisons and existing portfolio only; no DAG/curve/validation/scheduler/optimizer workbench."
+}

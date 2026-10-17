@@ -1,4 +1,5 @@
 import 'server-only'
+import { memoReadonlyFixedProof } from '../readonly-query-snapshot'
 import { sql } from 'drizzle-orm'
 import type { BusinessServiceRepository } from '@/application/enterprise/ports/business-service-repository'
 import { canonicalJson } from '@/application/mappers/canonical-json'
@@ -25,6 +26,7 @@ import { DrizzleWorkloadSplitPolicyRepository } from './workload-split-policy-re
 import { fixedWorkloadScenarioInput } from './workload-mapping-support'
 import type { PlatformDatabase } from './platform-database'
 import { DrizzleEnterpriseMeasurementRepository } from './enterprise-measurement-repository'
+import { DrizzleOrganizationalUnitReferenceRepository } from './organizational-unit-reference-repository'
 
 type Row = Record<string, unknown>
 const iso = (value: unknown) => new Date(value as Date | string).toISOString()
@@ -56,6 +58,19 @@ export class DrizzleBusinessServiceRepository implements BusinessServiceReposito
     })
   }
   private async serviceRevision(row: Row): Promise<BusinessServiceRevision> {
+    return memoReadonlyFixedProof(
+      this.database,
+      'service',
+      {
+        kind: 'business_service/1',
+        organizationId: row.organization_id,
+        dataMode: row.data_mode,
+        row,
+      },
+      () => this.serviceRevisionProof(row),
+    )
+  }
+  private async serviceRevisionProof(row: Row): Promise<BusinessServiceRevision> {
     const result = businessServiceRevisionSchema.safeParse(row.payload)
     if (!result.success) throw new PlatformError('INTEGRITY_VIOLATION')
     const revision = result.data
@@ -76,6 +91,13 @@ export class DrizzleBusinessServiceRepository implements BusinessServiceReposito
     writing: boolean,
   ): Promise<void> {
     const failure = () => new PlatformError(writing ? 'NOT_FOUND' : 'INTEGRITY_VIOLATION')
+    if (revision.organizationalUnitId !== null) {
+      const unit = await new DrizzleOrganizationalUnitReferenceRepository(this.database).getById(
+        revision,
+        revision.organizationalUnitId,
+      )
+      if (!unit) throw failure()
+    }
     if (
       revision.outcomeDefinitionRevisionIds.length === 0 &&
       revision.requirementRevisionId === null
@@ -213,10 +235,10 @@ export class DrizzleBusinessServiceRepository implements BusinessServiceReposito
       throw new PlatformError('VALIDATION_FAILED')
     if (computeBusinessServiceRevisionHash(revision) !== revision.payloadHash)
       throw new PlatformError('INTEGRITY_VIOLATION')
-    if (revision.operatingModelRevisionId !== null || revision.organizationalUnitId !== null)
+    if (revision.operatingModelRevisionId !== null)
       throw new PlatformError(
         'UNSUPPORTED_SCHEMA_VERSION',
-        '운영 모델과 조직 단위 개정의 검증 저장소가 아직 준비되지 않았습니다.',
+        '운영 모델 개정의 검증 저장소가 아직 준비되지 않았습니다.',
       )
     await this.serviceReferences(revision, true)
     if (row.archived_at !== null) throw new PlatformError('VALIDATION_FAILED')

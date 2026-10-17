@@ -1,0 +1,18 @@
+import { renderToStaticMarkup } from 'react-dom/server'
+import { expect, it } from 'vitest'
+import { ScreenNotice } from '@/presentation/enterprise/screen-primitives'
+
+it('안내 안의 문단과 목록을 브라우저가 다시 구성하지 않는 유효한 HTML로 제공합니다', () => {
+  const markup = renderToStaticMarkup(
+    <ScreenNotice title="현재 비교 제한">
+      <p>저장 당시의 비교입니다.</p>
+      <ul>
+        <li>실행을 되돌렸습니다.</li>
+      </ul>
+    </ScreenNotice>,
+  )
+  const parsed = new DOMParser().parseFromString(markup, 'text/html')
+  expect(parsed.querySelectorAll('p')).toHaveLength(1)
+  expect(parsed.querySelector('li')?.textContent).toBe('실행을 되돌렸습니다.')
+  expect(parsed.querySelector('p')?.parentElement).toBe(parsed.querySelector('ul')?.parentElement)
+})

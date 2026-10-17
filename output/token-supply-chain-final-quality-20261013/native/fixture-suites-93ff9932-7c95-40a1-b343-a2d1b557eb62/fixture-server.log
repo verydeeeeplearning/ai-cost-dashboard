@@ -1,0 +1,227 @@
+
+Running 9 tests using 1 worker
+
+(node:46220) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 [chromium] › test\e2e\enterprise-ui-server\server.spec.ts:74:5 › TC 실제 HTTP·DB 저장·취소·반복 클릭·재방문·CSV와 화면 고정 지문 (26.8s)
+(node:61088) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 2 [chromium] › test\e2e\enterprise-ui-server\server.spec.ts:125:5 › TC 현재 역할·read 회수 금액 제거와 제한 메타 CSV (4.1s)
+  ok 3 [chromium] › test\e2e\enterprise-ui-server\server.spec.ts:154:5 › TC cached 전체 CSV는 서버 current 역할을 다시 확인하고 지문 불일치는409 (2.3s)
+  ok 4 [chromium] › test\e2e\enterprise-ui-server\server.spec.ts:173:5 › TC process 회수 성공 replay의 계약403 확인 (802ms)
+  x  5 [chromium] › test\e2e\enterprise-ui-server\server.spec.ts:200:5 › 실적 실제 preview·validate·cancel·confirm·CAS 정정과 과거 개정 보존 (3.0m)
+(node:67792) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  6 [chromium] › test\e2e\enterprise-ui-server\server.spec.ts:256:5 › Economic1 동일 명령 replay·process 회수403·복원 후 고정 동일 결과 (3.0m)
+(node:77264) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  7 [chromium] › test\e2e\enterprise-ui-server\server.spec.ts:302:5 › 서버503·감사실패 rollback 뒤 같은 키 재시도와 입력 보존 (1.8s)
+(node:69712) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  8 [chromium] › test\e2e\enterprise-ui-server\server.spec.ts:333:5 › 실적 current read403은 화면 결과를 제거하고 복원 후 같은 개정을 다시 읽는다 (408ms)
+(node:80320) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  9 [chromium] › test\e2e\enterprise-ui-server\server.spec.ts:363:5 › TC withdrawn 과거 고정 조회와 비회원404 (403ms)
+
+
+  1) [chromium] › test\e2e\enterprise-ui-server\server.spec.ts:74:5 › TC 실제 HTTP·DB 저장·취소·반복 클릭·재방문·CSV와 화면 고정 지문 
+
+    Error: expect(page).toHaveURL(expected) failed
+
+    Expected pattern: /\/enterprise\/demo$/
+    Received string:  "http://127.0.0.1:3308/enterprise/synthetic-server?tcaRun=8cd44232-1c53-44a6-b250-6a5344db10cd"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toHaveURL" with timeout 5000ms
+        14 × locator resolved to <html lang="ko" data-theme="light" class="__variable_fde3a9">…</html>
+           - unexpected value "http://127.0.0.1:3308/enterprise/synthetic-server?tcaRun=8cd44232-1c53-44a6-b250-6a5344db10cd"
+
+
+      117 |   await expect(page.getByTestId('tca-fingerprint')).toHaveText(fingerprint)
+      118 |   await page.getByRole('link', { name: '11개 합성 시연 화면 열기' }).click()
+    > 119 |   await expect(page).toHaveURL(/\/enterprise\/demo$/)
+          |                      ^
+      120 |   await page.waitForLoadState('networkidle')
+      121 |   await page.goBack()
+      122 |   await expect(page.getByTestId('tca-fingerprint')).toHaveText(fingerprint)
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\enterprise-ui-server\server.spec.ts:119:22
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\server\browser\enterprise-ui-server-serve-03e69-·취소·반복-클릭·재방문·CSV와-화면-고정-지문-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\token-supply-chain-final-quality-20261013\native\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\server\browser\enterprise-ui-server-serve-03e69-·취소·반복-클릭·재방문·CSV와-화면-고정-지문-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\server\browser\enterprise-ui-server-serve-03e69-·취소·반복-클릭·재방문·CSV와-화면-고정-지문-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\token-supply-chain-final-quality-20261013\native\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\server\browser\enterprise-ui-server-serve-03e69-·취소·반복-클릭·재방문·CSV와-화면-고정-지문-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [chromium] › test\e2e\enterprise-ui-server\server.spec.ts:200:5 › 실적 실제 preview·validate·cancel·confirm·CAS 정정과 과거 개정 보존 
+
+    Test timeout of 180000ms exceeded.
+
+    Error: locator.click: Test timeout of 180000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: '실적·경제성', exact: true })
+
+
+      204 |   await page.setViewportSize({ width: 390, height: 844 })
+      205 |   await ready(page)
+    > 206 |   await page.getByRole('button', { name: '실적·경제성', exact: true }).click()
+          |                                                                   ^
+      207 |   await upload(page, request, 'ui-measurement-one')
+      208 |   await previewValidate(page)
+      209 |   const before = (await stats(request)).counts
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\enterprise-ui-server\server.spec.ts:206:67
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\server\browser\enterprise-ui-server-serve-8b602-el·confirm·CAS-정정과-과거-개정-보존-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\token-supply-chain-final-quality-20261013\native\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\server\browser\enterprise-ui-server-serve-8b602-el·confirm·CAS-정정과-과거-개정-보존-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\server\browser\enterprise-ui-server-serve-8b602-el·confirm·CAS-정정과-과거-개정-보존-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\token-supply-chain-final-quality-20261013\native\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\server\browser\enterprise-ui-server-serve-8b602-el·confirm·CAS-정정과-과거-개정-보존-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [chromium] › test\e2e\enterprise-ui-server\server.spec.ts:256:5 › Economic1 동일 명령 replay·process 회수403·복원 후 고정 동일 결과 
+
+    Test timeout of 180000ms exceeded.
+
+    Error: locator.click: Test timeout of 180000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: '실적·경제성', exact: true })
+
+
+      259 | }) => {
+      260 |   await ready(page)
+    > 261 |   await page.getByRole('button', { name: '실적·경제성', exact: true }).click()
+          |                                                                   ^
+      262 |   await upload(page, request, 'ui-economic-one')
+      263 |   await previewValidate(page)
+      264 |   await confirm(page)
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\enterprise-ui-server\server.spec.ts:261:67
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\server\browser\enterprise-ui-server-serve-b5d89-process-회수403·복원-후-고정-동일-결과-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\token-supply-chain-final-quality-20261013\native\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\server\browser\enterprise-ui-server-serve-b5d89-process-회수403·복원-후-고정-동일-결과-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\server\browser\enterprise-ui-server-serve-b5d89-process-회수403·복원-후-고정-동일-결과-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\token-supply-chain-final-quality-20261013\native\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\server\browser\enterprise-ui-server-serve-b5d89-process-회수403·복원-후-고정-동일-결과-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [chromium] › test\e2e\enterprise-ui-server\server.spec.ts:302:5 › 서버503·감사실패 rollback 뒤 같은 키 재시도와 입력 보존 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('main').getByRole('alert')
+    Expected substring: "503"
+    Error: strict mode violation: locator('main').getByRole('alert') resolved to 2 elements:
+        1) <p role="alert" class="screens_error__t28zh">SYNTHETIC_SERVER_FAILURE · HTTP 503 · 요청 없음 · 입력을…</p> aka getByText('SYNTHETIC_SERVER_FAILURE ·')
+        2) <div role="alert" aria-busy="false" data-enterprise-state="K09">…</div> aka getByRole('region', { name: '서버 상태 복구' }).getByRole('alert')
+
+    Call log:
+      - Expect "toContainText" locator('main').getByRole('alert') with timeout 5000ms
+      - waiting for locator('main').getByRole('alert')
+
+
+      305 |   await control(request, { failure: true })
+      306 |   await page.getByRole('button', { name: '서버 TC 미리보기', exact: true }).click()
+    > 307 |   await expect(page.locator('main').getByRole('alert')).toContainText('503')
+          |                                                         ^
+      308 |   await expect(page.getByLabel('TC 검토 이름')).toHaveValue('UI-failure-retry')
+      309 |   await control(request, { failure: false })
+      310 |   await page.getByRole('button', { name: '같은 서버 요청 재시도', exact: true }).click()
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\enterprise-ui-server\server.spec.ts:307:57
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\server\browser\enterprise-ui-server-serve-db325--rollback-뒤-같은-키-재시도와-입력-보존-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\token-supply-chain-final-quality-20261013\native\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\server\browser\enterprise-ui-server-serve-db325--rollback-뒤-같은-키-재시도와-입력-보존-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\server\browser\enterprise-ui-server-serve-db325--rollback-뒤-같은-키-재시도와-입력-보존-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\token-supply-chain-final-quality-20261013\native\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\server\browser\enterprise-ui-server-serve-db325--rollback-뒤-같은-키-재시도와-입력-보존-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [chromium] › test\e2e\enterprise-ui-server\server.spec.ts:333:5 › 실적 current read403은 화면 결과를 제거하고 복원 후 같은 개정을 다시 읽는다 
+
+    TypeError: Cannot read properties of undefined (reading 'path')
+
+      341 |           e.path.includes('/measurement-datasets/') && e.status === 200,
+      342 |       )
+    > 343 |       .at(-1)
+          |              ^
+      344 |       .path.split('/')
+      345 |       .at(-1)
+      346 |   await ready(page, root + '?datasetRevision=' + datasetId)
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\enterprise-ui-server\server.spec.ts:343:14
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\server\browser\enterprise-ui-server-serve-1d2ad-결과를-제거하고-복원-후-같은-개정을-다시-읽는다-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\token-supply-chain-final-quality-20261013\native\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\server\browser\enterprise-ui-server-serve-1d2ad-결과를-제거하고-복원-후-같은-개정을-다시-읽는다-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\server\browser\enterprise-ui-server-serve-1d2ad-결과를-제거하고-복원-후-같은-개정을-다시-읽는다-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\token-supply-chain-final-quality-20261013\native\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\server\browser\enterprise-ui-server-serve-1d2ad-결과를-제거하고-복원-후-같은-개정을-다시-읽는다-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) [chromium] › test\e2e\enterprise-ui-server\server.spec.ts:363:5 › TC withdrawn 과거 고정 조회와 비회원404 
+
+    TypeError: Cannot read properties of undefined (reading 'path')
+
+      369 |           e.path.includes('/measurement-datasets/') && e.status === 200,
+      370 |       )
+    > 371 |       .at(-1)
+          |              ^
+      372 |       .path.split('/')
+      373 |       .at(-1),
+      374 |     economicId = s.journal
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\enterprise-ui-server\server.spec.ts:371:14
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\server\browser\enterprise-ui-server-server-TC-withdrawn-과거-고정-조회와-비회원404-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\token-supply-chain-final-quality-20261013\native\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\server\browser\enterprise-ui-server-server-TC-withdrawn-과거-고정-조회와-비회원404-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\server\browser\enterprise-ui-server-server-TC-withdrawn-과거-고정-조회와-비회원404-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\token-supply-chain-final-quality-20261013\native\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\server\browser\enterprise-ui-server-server-TC-withdrawn-과거-고정-조회와-비회원404-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6 failed
+    [chromium] › test\e2e\enterprise-ui-server\server.spec.ts:74:5 › TC 실제 HTTP·DB 저장·취소·반복 클릭·재방문·CSV와 화면 고정 지문 
+    [chromium] › test\e2e\enterprise-ui-server\server.spec.ts:200:5 › 실적 실제 preview·validate·cancel·confirm·CAS 정정과 과거 개정 보존 
+    [chromium] › test\e2e\enterprise-ui-server\server.spec.ts:256:5 › Economic1 동일 명령 replay·process 회수403·복원 후 고정 동일 결과 
+    [chromium] › test\e2e\enterprise-ui-server\server.spec.ts:302:5 › 서버503·감사실패 rollback 뒤 같은 키 재시도와 입력 보존 
+    [chromium] › test\e2e\enterprise-ui-server\server.spec.ts:333:5 › 실적 current read403은 화면 결과를 제거하고 복원 후 같은 개정을 다시 읽는다 
+    [chromium] › test\e2e\enterprise-ui-server\server.spec.ts:363:5 › TC withdrawn 과거 고정 조회와 비회원404 
+  3 passed (6.7m)

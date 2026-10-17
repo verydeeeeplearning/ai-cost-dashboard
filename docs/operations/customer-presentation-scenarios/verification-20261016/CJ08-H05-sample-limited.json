@@ -1,0 +1,201 @@
+{
+  "case": "CS-H05",
+  "H03Restored": {
+    "status": "accepted",
+    "outcome": "고정 실적의 공동 통과 결과: 950건"
+  },
+  "calls": [
+    {
+      "name": "서버 실적 미리보기 저장",
+      "status": 201,
+      "value": {
+        "import": {
+          "organizationId": "00000000-0000-4000-8000-000000000201",
+          "dataMode": "demo",
+          "serviceId": "3089b0e7-9a91-4aee-b091-2ddcd1e264dc",
+          "definitionRevisionId": "ca5b8b32-7563-4068-9aa9-26a320af4ba6",
+          "measurementKind": "quality",
+          "sourceHash": "5e36a04621c4d1b460ff0e2037259922eb8b6edfc19e8066697ff4191955751b",
+          "mappingRevisionId": "fd66faed-edc4-8040-a8c8-6a7ad7ca2210",
+          "period": {
+            "start": "2026-09-01T00:00:00+09:00",
+            "end": "2026-10-01T00:00:00+09:00",
+            "timeZone": "Asia/Seoul"
+          },
+          "populationId": "828ed404-1d8e-46c2-ae1e-8bdd94d52d64:U10:2026-09:h05-a",
+          "unit": "item",
+          "cohort": {
+            "cohortId": "828ed404-1d8e-46c2-ae1e-8bdd94d52d64:U10:2026-09:h05-a",
+            "basis": "cohort_complete",
+            "closed": true,
+            "observedUntil": "2026-10-01T00:00:00+09:00",
+            "expectedPopulationCount": "1000"
+          },
+          "datumBasis": "assumed",
+          "provenance": {
+            "sourceKind": "user_assumption",
+            "syntheticDependency": true
+          },
+          "completeness": {
+            "kind": "complete"
+          },
+          "records": [
+            {
+              "sourceRecordKey": "CS-H05:h05-a:quality",
+              "serviceId": "3089b0e7-9a91-4aee-b091-2ddcd1e264dc",
+              "definitionRevisionId": "ca5b8b32-7563-4068-9aa9-26a320af4ba6",
+              "populationId": "828ed404-1d8e-46c2-ae1e-8bdd94d52d64:U10:2026-09:h05-a",
+              "period": {
+                "start": "2026-09-01T00:00:00+09:00",
+                "end": "2026-10-01T00:00:00+09:00",
+                "timeZone": "Asia/Seoul"
+              },
+              "occurredAt": "2026-09-30T17:00:00+09:00",
+              "kind": "quality",
+              "evaluationStage": "joint_quality_slo",
+              "populationCount": "1000",
+              "eligibleCount": "400",
+              "missingCount": "0",
+              "qualityPassedCount": "390",
+              "sloPassedCount": "400",
+              "jointPassedCount": "390",
+              "jointBasis": "direct_joint",
+              "sampleMethod": "sampled"
+            }
+          ],
+          "id": "1499e71a-6518-497c-a74b-b3e6e9bbfad9",
+          "sourceRevisionId": "73bc33a7-5d7d-4eba-abfc-0efb4c88df6f",
+          "parserVersion": "enterprise-measurement-json/1",
+          "capture": {
+            "mode": "stored",
+            "sourceLocation": "업무 실적 입력",
+            "storageLocation": "measurement-import:1499e71a-6518-497c-a74b-b3e6e9bbfad9",
+            "bodyStored": true,
+            "rawBytesHash": "5e36a04621c4d1b460ff0e2037259922eb8b6edfc19e8066697ff4191955751b",
+            "capturedAt": "2026-10-16T17:37:32.997Z",
+            "mimeType": "application/json",
+            "encoding": "utf-8",
+            "byteLength": 624
+          },
+          "rights": {
+            "id": "da2fe40e-a23c-43e9-b52b-6fee8264a054",
+            "entityId": "3c12eb68-5aee-4e0e-8cf2-0dacef953d80",
+            "revisionNo": 1,
+            "parentRevisionId": null,
+            "schemaVersion": 1,
+            "payloadHash": "b3c8c50e637099e324bd9095886b10c7591670a873aee7ae1dd733ce0dcbdeec",
+            "createdAt": "2026-10-16T04:53:21.968Z",
+            "createdBy": "00000000-0000-4000-8000-000000000101",
+            "sourceKind": "user_assumption",
+            "sourceRevisionId": "73bc33a7-5d7d-4eba-abfc-0efb4c88df6f",
+            "checkedAt": "2026-10-16T04:53:21.968Z",
+            "evidenceLocation": "document:presentation:200b1feda1cc5a8dc4954b4b2c9db471",
+            "permissions": {
+              "read": "allowed",
+              "store": "allowed",
+              "process": "allowed",
+              "internal_report": "allowed",
+              "external_report": "allowed",
+              "redistribute": "allowed"
+            },
+            "validFrom": null,
+            "validUntil": null,
+            "attribution": "한빛서비스 계획 입력",
+            "restrictions": [
+              "자체 작성한 계획 입력에만 적용합니다. 외부 자료나 실제 고객 원문 이용권을 포함하지 않습니다."
+            ]
+          },
+          "state": "preview",
+          "generation": 0,
+          "validationHash": null,
+          "createdAt": "2026-10-16T17:37:32.997Z",
+          "createdBy": "00000000-0000-4000-8000-000000000101",
+          "errors": []
+        },
+        "outcomeConfirmed": false,
+        "syntheticDependency": true
+      }
+    },
+    {
+      "name": "서버 실적 검증",
+      "status": 200,
+      "value": {
+        "importId": "1499e71a-6518-497c-a74b-b3e6e9bbfad9",
+        "generation": 1,
+        "validationHash": "fd28a47b871413530c834947ff6facb8663962ed9b579a25fd7fd45712fa5b7c"
+      }
+    }
+  ],
+  "confirmStatus": 201,
+  "confirmed": {
+    "revision": {
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "dataMode": "demo",
+      "id": "85d09a2f-df02-4977-98d7-e65908d738e8",
+      "entityId": "e8cbd72b-7031-4fb6-9cb2-376e832eb028",
+      "revisionNo": 2,
+      "parentRevisionId": "31e5e54a-8124-448e-8479-4fc5ffeceae1",
+      "schemaVersion": 1,
+      "payloadHash": "3661a609aba709b778a0a0e161037fce7d2c1b6198054f28e61b3cd2480bf1cb",
+      "createdBy": "00000000-0000-4000-8000-000000000101",
+      "createdAt": "2026-10-16T17:37:33.163Z",
+      "serviceId": "3089b0e7-9a91-4aee-b091-2ddcd1e264dc",
+      "definitionRevisionId": "ca5b8b32-7563-4068-9aa9-26a320af4ba6",
+      "sourceImportId": "1499e71a-6518-497c-a74b-b3e6e9bbfad9",
+      "sourceHash": "5e36a04621c4d1b460ff0e2037259922eb8b6edfc19e8066697ff4191955751b",
+      "mappingRevisionId": "fd66faed-edc4-8040-a8c8-6a7ad7ca2210",
+      "measurementKind": "quality",
+      "period": {
+        "start": "2026-09-01T00:00:00+09:00",
+        "end": "2026-10-01T00:00:00+09:00",
+        "timeZone": "Asia/Seoul"
+      },
+      "populationId": "828ed404-1d8e-46c2-ae1e-8bdd94d52d64:U10:2026-09:h05-a",
+      "unit": "item",
+      "cohort": {
+        "cohortId": "828ed404-1d8e-46c2-ae1e-8bdd94d52d64:U10:2026-09:h05-a",
+        "basis": "cohort_complete",
+        "closed": true,
+        "observedUntil": "2026-10-01T00:00:00+09:00",
+        "expectedPopulationCount": "1000"
+      },
+      "datumBasis": "assumed",
+      "provenance": {
+        "sourceKind": "user_assumption",
+        "syntheticDependency": true
+      },
+      "supersedesRevisionId": "31e5e54a-8124-448e-8479-4fc5ffeceae1",
+      "completeness": {
+        "kind": "complete"
+      },
+      "records": [
+        {
+          "sourceRecordKey": "CS-H05:h05-a:quality",
+          "serviceId": "3089b0e7-9a91-4aee-b091-2ddcd1e264dc",
+          "definitionRevisionId": "ca5b8b32-7563-4068-9aa9-26a320af4ba6",
+          "populationId": "828ed404-1d8e-46c2-ae1e-8bdd94d52d64:U10:2026-09:h05-a",
+          "period": {
+            "start": "2026-09-01T00:00:00+09:00",
+            "end": "2026-10-01T00:00:00+09:00",
+            "timeZone": "Asia/Seoul"
+          },
+          "occurredAt": "2026-09-30T17:00:00+09:00",
+          "kind": "quality",
+          "evaluationStage": "joint_quality_slo",
+          "populationCount": "1000",
+          "eligibleCount": "400",
+          "missingCount": "0",
+          "qualityPassedCount": "390",
+          "sloPassedCount": "400",
+          "jointPassedCount": "390",
+          "jointBasis": "direct_joint",
+          "sampleMethod": "sampled"
+        }
+      ]
+    },
+    "generation": 2,
+    "syntheticDependency": true
+  },
+  "outcome": "고정 실적의 공동 통과 결과: 미확인 · SAMPLE_SCOPE_INCOMPLETE",
+  "url": "http://localhost:56632/enterprise/presentation?organizationId=00000000-0000-4000-8000-000000000201&dataMode=demo&presentationSession=828ed404-1d8e-46c2-ae1e-8bdd94d52d64&dataset=enterprise-presentation%2F2026-10-v1&presentationCase=CS-H05&edit=1&measurementImport=1499e71a-6518-497c-a74b-b3e6e9bbfad9&measurementDatasetRevision=85d09a2f-df02-4977-98d7-e65908d738e8"
+}

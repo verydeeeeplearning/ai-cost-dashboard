@@ -27,6 +27,10 @@ import type { EnterpriseUnitOfWork } from '../ports/enterprise-unit-of-work'
 import type { DecisionServiceInputEntry } from '../dtos/decision-service-inputs'
 import { decisionFactDataReferences } from '../decision-fact-access'
 import type { CostLineRevision } from '@/domain/tca/cost-line'
+import type { DecisionAnalysisPublicInputs } from '../ports/decision-analysis-public-inputs'
+import { readDecisionModelApiDriverBasis } from '../read-decision-model-api-drivers'
+import type { HydrateDecisionSensitivity } from './hydrate-decision-sensitivity'
+import { pairDecisionModelApiDrivers } from '../decision-model-api-drivers'
 
 export const DECISION_COST_GRAPH_HYDRATION_POLICY = 'decision-cost-graph-hydration/1' as const
 export interface DecisionCostGraphSelection {
@@ -39,6 +43,9 @@ interface Dependencies {
   readonly unitOfWork: EnterpriseUnitOfWork
   readonly hasher: Hasher
   readonly workflowReader: Pick<EnterpriseDecisions, 'readWorkflowEvaluation'>
+  readonly modelReferences?: Pick<HydrateDecisionSensitivity, 'requireFixedAccess'>
+  readonly publicReferences?: DecisionAnalysisPublicInputs
+  readonly requestNow?: () => Date
 }
 const factKey = (ref: { sourceId: string; sourceRecordKey: string; sourceRevision: string }) =>
   canonicalJson([ref.sourceId, ref.sourceRecordKey, ref.sourceRevision])
@@ -390,6 +397,20 @@ export class HydrateDecisionCostGraphs {
         mappings: [...mappings.values()].sort((a, b) => compareText(a.id, b.id)),
         reconciliation,
       }
+      const apiDriverBasis = await readDecisionModelApiDriverBasis({
+        context,
+        boundary,
+        ledger: ledger!,
+        tx,
+        hasher: this.deps.hasher,
+        reference: {
+          evaluationRunId: workflow.id,
+          evaluationFingerprint: workflow.document.fingerprint,
+          caseRevision: revision!,
+        },
+        ...(this.deps.modelReferences ? { modelReferences: this.deps.modelReferences } : {}),
+        ...(this.deps.publicReferences ? { publicReferences: this.deps.publicReferences } : {}),
+      })
       return {
         basis,
         amount,
@@ -397,6 +418,7 @@ export class HydrateDecisionCostGraphs {
         trend,
         reasons,
         fixed,
+        apiDriverBasis,
         syntheticDependency:
           tca.document.result.syntheticDependency || (snapshot?.syntheticDependency ?? false),
       }
@@ -407,11 +429,20 @@ export class HydrateDecisionCostGraphs {
     const before = selection.comparisonEvaluationRunId
       ? await this.source(context, selection, selection.comparisonEvaluationRunId)
       : null
+    const driverGroups = pairDecisionModelApiDrivers(
+      before?.apiDriverBasis ?? null,
+      after.apiDriverBasis,
+    )
     const reasons = [
       ...after.reasons,
       ...(before?.reasons ?? []),
       ...(!before ? ['COMPARISON_EVALUATION_REQUIRED'] : []),
     ]
+    if (driverGroups.length) {
+      for (let index = reasons.length - 1; index >= 0; index--)
+        if (reasons[index] === 'API_DRIVER_STRUCTURE_UNAVAILABLE') reasons.splice(index, 1)
+      reasons.push('CACHE_NOT_IN_FIXED_MODEL', 'FIXED_MODEL_API_CONDITIONAL_COUNTERFACTUAL')
+    }
     const samePeriod = !before || sameEnterprisePeriod(before.basis.period, after.basis.period)
     const overlap =
       before && Date.parse(before.basis.period.end) > Date.parse(after.basis.period.start)
@@ -437,7 +468,7 @@ export class HydrateDecisionCostGraphs {
         currency: after.basis.currency,
         opening: before?.amount ?? { amount: null, complete: false },
         closing: after.amount,
-        groups: [],
+        groups: driverGroups,
       },
     }
     const graphs = await createDecisionCostGraphs(graphInput, this.deps.hasher)
@@ -447,6 +478,9 @@ export class HydrateDecisionCostGraphs {
       selection,
       fixedSources,
       graphInput,
+      ...(driverGroups.length
+        ? { apiDriverSources: [before!.apiDriverBasis, after.apiDriverBasis] }
+        : {}),
     }
     const inputManifestHash = await this.deps.hasher.sha256Hex(canonicalJson(inputManifest))
     const result = {
@@ -456,6 +490,9 @@ export class HydrateDecisionCostGraphs {
       selection,
       fixedSources,
       graphInput,
+      ...(driverGroups.length
+        ? { apiDriverSources: [before!.apiDriverBasis, after.apiDriverBasis] }
+        : {}),
       graphs,
       reasons: [...new Set(reasons)].sort(),
       inputManifestHash,
@@ -495,7 +532,10 @@ export class HydrateDecisionCostGraphs {
       now: new Date(context.now),
     }
     const result = await this.hydrate(request, normalized),
-      checked = await this.hydrate(request, normalized)
+      checked = await this.hydrate(
+        { ...request, now: this.deps.requestNow?.() ?? new Date() },
+        normalized,
+      )
     if (result.fingerprint !== checked.fingerprint) integrity()
     return checked
   }

@@ -1,0 +1,183 @@
+{
+  "reviewRole": "independent-code-review-pass2",
+  "recommendation": "REQUEST CHANGES",
+  "reviewedAt": "2026-10-14",
+  "readOnlyProduct": true,
+  "executedTests": false,
+  "executedBuild": false,
+  "executedServer": false,
+  "scope": {
+    "manifest": "review-scope.json",
+    "manifestSha256": "e2a187238bbb67d1ed47b739a5bfaf47c8bf77f9f4747827efadc271536497e9",
+    "manifestFileCount": 127,
+    "hashCheckedFileCount": 127,
+    "hashMismatches": [],
+    "detailedReviewedFiles": [
+      {
+        "path": "src/app/enterprise/server/server-investment-panel.tsx",
+        "sha256": "6f6dbdc40cc9d512841f6cc115cc335cb52ae8bdc816f58c8d14c014db567258"
+      },
+      {
+        "path": "src/app/enterprise/server/use-portfolio-choice-options.ts",
+        "sha256": "2c71c1482c80b2d8085cd9c4fed6a82e0278837f16d383ce85fda3cccc410136"
+      },
+      {
+        "path": "src/app/enterprise/server/portfolio-choice-editor.tsx",
+        "sha256": "a9213e1c70d257a6eb2a28216343870cccddb20278899f579154cd932f358ab0"
+      },
+      {
+        "path": "src/app/enterprise/server/server-workspace-session.ts",
+        "sha256": "b9f3f00e89ed0f2f910edb0d7a13ea39ce9f216b77dcdd9240fa38218f4546f4"
+      },
+      {
+        "path": "src/presentation/enterprise/portfolio-choice-selector.tsx",
+        "sha256": "316c940d31e427b7a3facc7479f3fd7b8fc72a2e5f32bf02bf5338a73cc19431"
+      },
+      {
+        "path": "src/application/enterprise/use-cases/investments.ts",
+        "sha256": "c308837f07ac73a9734289ab5b5b34f2d69ee7e6d16e4e95ac814c6dc9dbd2d5"
+      },
+      {
+        "path": "src/application/enterprise/mappers/portfolio-choice-display.ts",
+        "sha256": "0a31651175cd04b5b1ce4c469a780206e02da519eaba615b7f0329d10153f9fb"
+      },
+      {
+        "path": "test/e2e/uiux/recovery.spec.ts",
+        "sha256": "2bbd4f0ab86e221bf1048c029ec3163d3c2c7829d1cc7c8a3c5cd75f0261e6bb"
+      },
+      {
+        "path": "test/e2e/uiux/native-zoom.spec.ts",
+        "sha256": "62cf1243e3a786a40e06a7339fddcb36bcf758069d4aff4c05931a9e54357df6"
+      },
+      {
+        "path": "test/unit/presentation/enterprise/server-investment-recovery.test.tsx",
+        "sha256": "a810d16bccfa82fe8bd13f9308d5601b31136dfcd4b9bacc65940c48c663ad35"
+      },
+      {
+        "path": "test/unit/presentation/enterprise/portfolio-choice-options.test.tsx",
+        "sha256": "add6954a818b6076a548ee040155c27e0fe599612d0fd7977a5c9589f23faff3"
+      },
+      {
+        "path": "test/unit/presentation/enterprise/portfolio-choice-editor-recovery.test.tsx",
+        "sha256": "8d0627ce8c36852e7e611966fbf48449db3b147bdde4be096cf3b482f4553756"
+      },
+      {
+        "path": "test/unit/presentation/enterprise/portfolio-result-detail.test.tsx",
+        "sha256": "96639c1d5ac03316d6b381508fcd96e77e24952754d0634eb0fd09c3df3053a4"
+      }
+    ],
+    "contextOnlyFiles": [
+      {
+        "path": "src/infrastructure/api-client/enterprise-investment-api-client.ts",
+        "sha256": "58585748aef3bf2b73d3e87ce08d5a9d2ce183ef24610b3fcea1c27f4e4c87f1",
+        "reason": "기존 호출 계약 확인이며 UIX 변경 주장에 포함하지 않습니다."
+      }
+    ],
+    "baselineComparison": "server-investment-panel.tsx의 baselineCopy와 현재 저장·복구 흐름을 비교했습니다. 전체 dirty는 변경 범위로 취급하지 않았습니다.",
+    "coverageMeaning": "127개는 manifest 해시 대사 수입니다. 상세 읽기는 나열한 13개와 기존 API 클라이언트에 한정합니다.",
+    "lateTestChanges": "부모가 두 경계의 추가 RED 시험을 작성하도록 지시했다고 통지했습니다. 보고서의 시험 해시는 manifest 시점이며 후속 추가·실행은 이번 검토 증거가 아닙니다.",
+    "acknowledgedLateHashChanges": [
+      {
+        "path": "test/unit/presentation/enterprise/server-investment-recovery.test.tsx",
+        "sha256AtFinalCheck": "b3110dc304a30f1d5af5feace2867ebc60a5e842f9ad851074dcae474aaf1a52",
+        "reason": "부모가 허용한 후속 RED 작성 중의 변경입니다. 상세 읽기 목록은 이전 manifest 시점 해시를 보존합니다. 제품 panel 해시는 그대로입니다."
+      }
+    ]
+  },
+  "priorFindings": [
+    {
+      "id": "CR-01",
+      "status": "fixed-in-source-at-reviewed-snapshot",
+      "evidence": "401/403에 hook cache·cursor·caseId 초기화, editor 조직단위 모든 후보 참조·이름 제거와 panel denied/권리 재조회 경계를 확인했습니다. hook·editor 반례 코드가 있습니다."
+    },
+    {
+      "id": "CR-02",
+      "status": "fixed-in-source-happy-recovery-path",
+      "evidence": "write network/5xx에서 uncertain으로 잠그고 command.retry가 원 closure·key를 다시 사용합니다. 생성·고정 재시도 단위시험과 실제 저장 후 응답유실 E2E의 본문/키·사건수 assertion을 읽었습니다. CR-06 경계는 남습니다."
+    },
+    {
+      "id": "CR-03",
+      "status": "fixed-in-source-rejected-write-path",
+      "evidence": "POST422 뒤 edited가 input 복구를 해제하고 기존 view identity/CAS를 유지해 새 본문/key로 revise합니다. 단위·E2E 반례 코드가 있습니다. 후속 GET422를 같은 의미로 처리하는 CR-06은 남습니다."
+    },
+    {
+      "id": "CR-04",
+      "status": "fixed-in-source-at-reviewed-snapshot",
+      "evidence": "row→editor→panel이 함수형 후보별 갱신을 전달합니다. 동시 실패 두 후보 초기화·한 후보만 복원 후 다른 참조 저장 금지 단위시험을 읽었습니다."
+    }
+  ],
+  "severityCounts": {
+    "CRITICAL": 0,
+    "HIGH": 1,
+    "MEDIUM": 1,
+    "LOW": 0
+  },
+  "findings": [
+    {
+      "id": "CR-06",
+      "severity": "HIGH",
+      "classification": "new-ui-write-receipt-state-regression",
+      "title": "조합 저장 성공 뒤 표시 조회 422가 다음 저장을 새 생성 또는 이전 CAS 개정으로 보냅니다",
+      "location": {
+        "path": "src/app/enterprise/server/server-investment-panel.tsx",
+        "line": 295
+      },
+      "supportingLocations": [
+        {
+          "path": "src/app/enterprise/server/server-investment-panel.tsx",
+          "line": 162
+        },
+        {
+          "path": "src/app/enterprise/server/server-investment-panel.tsx",
+          "line": 137
+        },
+        {
+          "path": "src/app/enterprise/server/server-investment-panel.tsx",
+          "line": 277
+        }
+      ],
+      "reproduction": "참조가 없는 조합에서 create가201 identity A·revision R을 반환한 뒤 추가 api.read가422/400으로 실패하도록 합니다. rememberServerRef는 A를 저장하지만 setView는 실행되지 않습니다. 이름을 수정하면 recovery=input이 none으로 풀리고 다음 save는 view=null이므로 새 key로 create를 다시 호출합니다. 기존 조합 revise 성공 뒤 같은 실패가 나면 view는 이전 revision/generation을 유지하여 다음 save가 오래된 CAS로 revise합니다.",
+      "impact": "조회 실패를 저장 거절로 오해하여 이미 저장된 조합과 별도 조합을 중복 생성할 수 있습니다. 개정에서는 성공한 저장의 새 CAS를 잃어 불필요한409와 잘못된 복구를 만듭니다.",
+      "repair": "POST 성공의 identity/revision/generation을 별도 receipt로 즉시 보존하고 표시 GET 실패를 입력 오류와 분리합니다. 권리검사 전 choiceDisplays를 임의 복원하지 않으면서 추가 GET만 재시도하거나 명시적 조회 복구로 전환합니다. 조회 실패 후 새 create나 이전 CAS revise를 허용하지 않습니다.",
+      "verification": "create201→GET422→필드 수정에서 두 번째 create가 발생하지 않고 같은 identity를 유지하는 시험, revise201→GET422에서 새 revision/generation 보존 시험을 추가합니다. 후속 조회만 실패한 경우 POST 재전송·중복 사건이 없어야 합니다.",
+      "evidenceType": "source-state-transition; reviewer did not execute",
+      "status": "open-at-reviewed-snapshot"
+    },
+    {
+      "id": "CR-05",
+      "severity": "MEDIUM",
+      "classification": "new-ui-conflict-draft-loss-regression",
+      "title": "409 최신 비교 조회가 실패하면 일반 재조회로 초안을 덮을 수 있습니다",
+      "location": {
+        "path": "src/app/enterprise/server/server-investment-panel.tsx",
+        "line": 175
+      },
+      "supportingLocations": [
+        {
+          "path": "src/app/enterprise/server/server-investment-panel.tsx",
+          "line": 333
+        },
+        {
+          "path": "src/app/enterprise/server/server-investment-panel.tsx",
+          "line": 510
+        },
+        {
+          "path": "src/app/enterprise/server/server-investment-panel.tsx",
+          "line": 234
+        }
+      ],
+      "reproduction": "초안 X로 revise하여409를 받고 최신 개정과 비교를 누릅니다. compareLatest GET에 network/5xx를 반환하면 lastOperation=read이므로 recovery가 conflict에서 read로 바뀝니다. 최신 비교 행동은 사라지고 일반 현재 권한으로 다시 조회가 활성화됩니다. 이를 누르고 GET이 성공하면 load의 setName/setDraft/restoreChoices가 서버 최신 값으로 초안 X를 덮고 dirty도false로 바뀝니다.",
+      "impact": "충돌 복구 중 일시적인 조회 실패만으로 초안 보존·명시적 기준 적용 경계가 사라집니다. 사용자 수정 이름·조건·후보를 잃을 수 있습니다.",
+      "repair": "비교 GET 실패는 conflict 상태를 유지하고 비교 재시도 오류만 표시합니다. 일반 load는409 충돌 초안을 교체하지 않아야 하며 최신 CAS를 적용하는 명시적 행동을 계속 요구합니다.",
+      "verification": "revise409→compare GET network/5xx→비교 재시도 성공에서 초안·후보·dirty 유지, 일반 reload 비활성, 명시 적용 뒤 최신 CAS 사용을 검사합니다. 비교 GET422/400도 conflict를 input으로 잘못 해제하지 않는지 함께 확인합니다.",
+      "evidenceType": "source-state-transition; reviewer did not execute",
+      "status": "open-at-reviewed-snapshot"
+    }
+  ],
+  "limitations": [
+    "전체 품질·브라우저·접근성 통과를 판정하지 않습니다.",
+    "기존 336통과/41실패/3미실행, 성능·RAG 제한과 고객/운영/push 보류는 이번 검토로 해제하지 않습니다.",
+    "부모가 진행할 후속 RED/GREEN과 변경 해시는 새 검토 대상입니다.",
+    "모든 원본·dirty·baseline·기존 보고서를 보존하고 이번 두 보고서만 새로 작성합니다."
+  ]
+}

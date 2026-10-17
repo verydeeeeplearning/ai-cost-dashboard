@@ -51,6 +51,34 @@ export function createEnterpriseInvestmentComparisonRoutes(
     }),
   ])
   return {
+    contractPrepaymentPreview: defineMutationRoute(
+      {
+        method: 'POST',
+        route: `${base}/contract-prepayment-previews`,
+        idempotencyExempt: true,
+        schema: z.strictObject({
+          dataMode: enterpriseDataModeSchema,
+          contract: ref,
+          prepaidEventId: z.string().min(1).max(200),
+          asOfMonth: z.string().regex(/^(?!0000)\d{4}-(0[1-9]|1[0-2])$/),
+          refundPolicy: z.enum(['non_refundable', 'unknown']),
+        }),
+        authorizeReplay: async () => {},
+        handle: async (context) => ({
+          status: 200,
+          body: await commands.contractPrepayment(
+            context,
+            {
+              ...context.body,
+              scope: scope(context.params, context.body.dataMode),
+            },
+            deps.contractTransitionRecognitionReader ?? null,
+          ),
+          headers: { 'Cache-Control': 'private, no-store' },
+        }),
+      },
+      deps,
+    ),
     resourceChangePreview: defineMutationRoute(
       {
         method: 'POST',

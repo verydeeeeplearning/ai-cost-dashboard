@@ -1,0 +1,24 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/presentation/enterprise/presentation-decision-input.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/presentation/enterprise/presentation-decision-input.test.ts [ test/unit/presentation/enterprise/presentation-decision-input.test.ts ]
+Error: Cannot find package '@/application/enterprise/presentation-decision-input' imported from C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/unit/presentation/enterprise/presentation-decision-input.test.ts
+ ❯ test/unit/presentation/enterprise/presentation-decision-input.test.ts:2:1
+      1| import { describe, it, expect } from 'vitest'
+      2| import { presentationDecisionFields } from '@/application/enterprise/p…
+       | ^
+      3| import type { DecisionCaseViewDto } from '@/application/enterprise/dto…
+      4|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  22:59:09
+   Duration  353ms (worker 98%, environment 2%)
+

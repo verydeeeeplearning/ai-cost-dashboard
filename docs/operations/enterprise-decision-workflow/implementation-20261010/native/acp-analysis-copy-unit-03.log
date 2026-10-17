@@ -1,0 +1,696 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |dom| test/unit/presentation/enterprise/decision-synthetic-sync.test.tsx (4 tests | 2 failed) 2000ms
+   × 새로 고정한 합성 사용료 계획은 부분 범위와 선언·채택일을 표시하고 재조회 시 지웁니다 574ms
+   × 합성 갱신은 수치 입력 없이 고정 선택만 전송하고 관측 대기를 완료 성과로 표시하지 않습니다 1205ms
+ ❯ |dom| test/unit/presentation/enterprise/demo-review-storage.test.tsx (8 tests | 1 failed) 2256ms
+   ❯ 시연 검토안의 브라우저 저장 화면 흐름 (8)
+     × S08 고정본을 S09에서 조회하고 입력 변경·새로고침 이후에도 금액과 선택 기록을 보존한다 1158ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/decision-synthetic-sync.test.tsx > 새로 고정한 합성 사용료 계획은 부분 범위와 선언·채택일을 표시하고 재조회 시 지웁니다
+Error: expect(element).toHaveTextContent()
+
+Expected element to have text content:
+  사용료만 비교하는 합성 가정
+Received:
+  이미 받은 자료로 비교를 갱신했습니다. 원천 확인 기록 2026-10-08. 사용료만 비교하는 참고 가정입니다. 월 API 사용료 계획 1,200 USD · 선언일 2026-03-01 · 채택일 2026-10-12. 전체 비용과 실현 성과는 별도로 확인합니다.
+ ❯ test/unit/presentation/enterprise/decision-synthetic-sync.test.tsx:60:44
+     58|     '선언일 2026-03-01 · 채택일 2026-10-12',
+     59|   )
+     60|   expect(screen.getByText(/월 API 사용료 계획/)).toHaveTextContent('사용료만 비교하…
+       |                                            ^
+     61|   expect(screen.getByText(/월 API 사용료 계획/)).toHaveTextContent(
+     62|     '이미 받은 합성 자료로 비교를 갱신했습니다.',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/decision-synthetic-sync.test.tsx > 합성 갱신은 수치 입력 없이 고정 선택만 전송하고 관측 대기를 완료 성과로 표시하지 않습니다
+TestingLibraryElementError: Unable to find an element with the text: /합성 연동 설정을 준비했습니다. 실제 관측 자료의 도착을 기다립니다./. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"_shell_29b76c "[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"_shell_baad0f"[39m
+      [36m>[39m
+        [36m<a[39m
+          [33mclass[39m=[32m"_skipLink_baad0f"[39m
+          [33mhref[39m=[32m"#main-content"[39m
+        [36m>[39m
+          [0m본문으로 이동[0m
+        [36m</a>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"_navColumn_baad0f"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"_nav_baad0f"[39m
+          [36m>[39m
+            [36m<nav[39m
+              [33maria-label[39m=[32m"전사 의사결정 메뉴"[39m
+              [33mclass[39m=[32m"_rail_29b76c"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33maria-controls[39m=[32m"enterprise-navigation"[39m
+                [33maria-expanded[39m=[32m"false"[39m
+                [33maria-label[39m=[32m"전사 메뉴"[39m
+                [33mclass[39m=[32m"_mobileMenu_29b76c"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"24"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"24"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M3 5h18M3 12h18M3 19h18"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</button>[39m
+              [36m<span[39m
+                [33maria-label[39m=[32m"ACP Token Supply Chain Optimizer"[39m
+                [33mclass[39m=[32m"_mobileTitle_29b76c"[39m
+              [36m>[39m
+                [36m<strong>[39m
+                  [0mACP[0m
+                [36m</strong>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"_mobileBrandName_29b76c"[39m
+                [36m>[39m
+                  [0mToken Supply Chain Optimizer[0m
+                [36m</span>[39m
+              [36m</span>[39m
+              [36m<div[39m
+                [33maria-label[39m=[32m"ACP Token Supply Chain Optimizer"[39m
+                [33mclass[39m=[32m"_brand_29b76c"[39m
+              [36m>[39m
+                [36m<strong[39m
+                  [33mclass[39m=[32m"_brandMark_29b76c"[39m
+                [36m>[39m
+                  [0mACP[0m
+                [36m</strong>[39m
+                [36m<span>[39m
+                  [0mToken Supply Chain[0m
+                  [36m<br />[39m
+                  [0mOptimizer[0m
+                [36m</span>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"_navigation_29b76c "[39m
+                [33mid[39m=[32m"enterprise-navigation"[39m
+              [36m>[39m
+                [36m<a[39m
+                  [33mhref[39m=[32m"/enterprise/11111111-1111-4111-8111-000000000100/decision-home?dataMode=demo"[39m
+                [36m>[39m
+                  [36m<svg[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mfill[39m=[32m"none"[39m
+                    [33mheight[39m=[32m"24"[39m
+                    [33mstroke[39m=[32m"currentColor"[39m
+                    [33mstroke-linecap[39m=[32m"round"[39m
+                    [33mstroke-linejoin[39m=[32m"round"[39m
+                    [33mstroke-width[39m=[32m"1.5"[39m
+                    [33mviewBox[39m=[32m"0 0 24 24"[39m
+                    [33mwidth[39m=[32m"24"[39m
+                  [36m>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"m3 10 9-8 9 8"[39m
+                    [36m/>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"M5 9v12h5v-7h4v7h5V9"[39m
+                    [36m/>[39m
+                  [36m</svg>[39m
+                  [36m<span>[39m
+                    [0m결정 현황[0m
+                  [36m</span>[39m
+                [36m</a>[39m
+                [36m<a[39m
+                  [33maria-current[39m=[32m"page"[39m
+                  [33mclass[39m=[32m"_active_29b76c"[39m
+                  [33mhref[39m=[32m"/enterprise/11111111-1111-4111-8111-000000000100/decision-cases/11111111-1111-4111-8111-000000000003/review?dataMode=demo&evaluationRunId=11111111-1111-4111-8111-000000000090&fingerprint=f566d29e4780ec92359eb4e28bd61c6af9641a86e6c33a9b9aa6eaaf7295c526"[39m
+                [36m>[39m
+                  [36m<svg[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mfill[39m=[32m"none"[39m
+                    [33mheight[39m=[32m"24"[39m
+                    [33mstroke[39m=[32m"currentColor"[39m
+                    [33mstroke-linecap[39m=[32m"round"[39m
+                    [33mstroke-linejoin[39m=[32m"round"[39m
+                    [33mstroke-width[39m=[32m"1.5"[39m
+                    [33mviewBox[39m=[32m"0 0 24 24"[39m
+                    [33mwidth[39m=[32m"24"[39m
+                  [36m>[39m
+                    [36m<rect[39m
+                      [33mheight[39m=[32m"17"[39m
+                      [33mrx[39m=[32m"2"[39m
+                      [33mwidth[39m=[32m"15"[39m
+                      [33mx[39m=[32m"5"[39m
+                      [33my[39m=[32m"5"[39m
+                    [36m/>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"M9 5V2m7 3V2M8 12l2 2 4-5m-3 8h5"[39m
+                    [36m/>[39m
+                  [36m</svg>[39m
+                  [36m<span>[39m
+                    [0m업무·안건[0m
+                  [36m</span>[39m
+                [36m</a>[39m
+                [36m<a[39m
+                  [33mhref[39m=[32m"/enterprise/11111111-1111-4111-8111-000000000100/analysis?dataMode=demo"[39m
+                [36m>[39m
+                  [36m<svg[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mfill[39m=[32m"none"[39m
+                    [33mheight[39m=[32m"24"[39m
+                    [33mstroke[39m=[32m"currentColor"[39m
+                    [33mstroke-linecap[39m=[32m"round"[39m
+                    [33mstroke-linejoin[39m=[32m"round"[39m
+                    [33mstroke-width[39m=[32m"1.5"[39m
+                    [33mviewBox[39m=[32m"0 0 24 24"[39m
+                    [33mwidth[39m=[32m"24"[39m
+                  [36m>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"M3 3v18h18M7 16l4-6 4 3 5-8"[39m
+                    [36m/>[39m
+                    [36m<circle[39m
+                      [33mcx[39m=[32m"7"[39m
+              ...
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"_shell_29b76c "[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"_shell_baad0f"[39m
+      [36m>[39m
+        [36m<a[39m
+          [33mclass[39m=[32m"_skipLink_baad0f"[39m
+          [33mhref[39m=[32m"#main-content"[39m
+        [36m>[39m
+          [0m본문으로 이동[0m
+        [36m</a>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"_navColumn_baad0f"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"_nav_baad0f"[39m
+          [36m>[39m
+            [36m<nav[39m
+              [33maria-label[39m=[32m"전사 의사결정 메뉴"[39m
+              [33mclass[39m=[32m"_rail_29b76c"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33maria-controls[39m=[32m"enterprise-navigation"[39m
+                [33maria-expanded[39m=[32m"false"[39m
+                [33maria-label[39m=[32m"전사 메뉴"[39m
+                [33mclass[39m=[32m"_mobileMenu_29b76c"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"24"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"24"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M3 5h18M3 12h18M3 19h18"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</button>[39m
+              [36m<span[39m
+                [33maria-label[39m=[32m"ACP Token Supply Chain Optimizer"[39m
+                [33mclass[39m=[32m"_mobileTitle_29b76c"[39m
+              [36m>[39m
+                [36m<strong>[39m
+                  [0mACP[0m
+                [36m</strong>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"_mobileBrandName_29b76c"[39m
+                [36m>[39m
+                  [0mToken Supply Chain Optimizer[0m
+                [36m</span>[39m
+              [36m</span>[39m
+              [36m<div[39m
+                [33maria-label[39m=[32m"ACP Token Supply Chain Optimizer"[39m
+                [33mclass[39m=[32m"_brand_29b76c"[39m
+              [36m>[39m
+                [36m<strong[39m
+                  [33mclass[39m=[32m"_brandMark_29b76c"[39m
+                [36m>[39m
+                  [0mACP[0m
+                [36m</strong>[39m
+                [36m<span>[39m
+                  [0mToken Supply Chain[0m
+                  [36m<br />[39m
+                  [0mOptimizer[0m
+                [36m</span>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"_navigation_29b76c "[39m
+                [33mid[39m=[32m"enterprise-navigation"[39m
+              [36m>[39m
+                [36m<a[39m
+                  [33mhref[39m=[32m"/enterprise/11111111-1111-4111-8111-000000000100/decision-home?dataMode=demo"[39m
+                [36m>[39m
+                  [36m<svg[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mfill[39m=[32m"none"[39m
+                    [33mheight[39m=[32m"24"[39m
+                    [33mstroke[39m=[32m"currentColor"[39m
+                    [33mstroke-linecap[39m=[32m"round"[39m
+                    [33mstroke-linejoin[39m=[32m"round"[39m
+                    [33mstroke-width[39m=[32m"1.5"[39m
+                    [33mviewBox[39m=[32m"0 0 24 24"[39m
+                    [33mwidth[39m=[32m"24"[39m
+                  [36m>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"m3 10 9-8 9 8"[39m
+                    [36m/>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"M5 9v12h5v-7h4v7h5V9"[39m
+                    [36m/>[39m
+                  [36m</svg>[39m
+                  [36m<span>[39m
+                    [0m결정 현황[0m
+                  [36m</span>[39m
+                [36m</a>[39m
+                [36m<a[39m
+                  [33maria-current[39m=[32m"page"[39m
+                  [33mclass[39m=[32m"_active_29b76c"[39m
+                  [33mhref[39m=[32m"/enterprise/11111111-1111-4111-8111-000000000100/decision-cases/11111111-1111-4111-8111-000000000003/review?dataMode=demo&evaluationRunId=11111111-1111-4111-8111-000000000090&fingerprint=f566d29e4780ec92359eb4e28bd61c6af9641a86e6c33a9b9aa6eaaf7295c526"[39m
+                [36m>[39m
+                  [36m<svg[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mfill[39m=[32m"none"[39m
+                    [33mheight[39m=[32m"24"[39m
+                    [33mstroke[39m=[32m"currentColor"[39m
+                    [33mstroke-linecap[39m=[32m"round"[39m
+                    [33mstroke-linejoin[39m=[32m"round"[39m
+                    [33mstroke-width[39m=[32m"1.5"[39m
+                    [33mviewBox[39m=[32m"0 0 24 24"[39m
+                    [33mwidth[39m=[32m"24"[39m
+                  [36m>[39m
+                    [36m<rect[39m
+                      [33mheight[39m=[32m"17"[39m
+                      [33mrx[39m=[32m"2"[39m
+                      [33mwidth[39m=[32m"15"[39m
+                      [33mx[39m=[32m"5"[39m
+                      [33my[39m=[32m"5"[39m
+                    [36m/>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"M9 5V2m7 3V2M8 12l2 2 4-5m-3 8h5"[39m
+                    [36m/>[39m
+                  [36m</svg>[39m
+                  [36m<span>[39m
+                    [0m업무·안건[0m
+                  [36m</span>[39m
+                [36m</a>[39m
+                [36m<a[39m
+                  [33mhref[39m=[32m"/enterprise/11111111-1111-4111-8111-000000000100/analysis?dataMode=demo"[39m
+                [36m>[39m
+                  [36m<svg[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mfill[39m=[32m"none"[39m
+                    [33mheight[39m=[32m"24"[39m
+                    [33mstroke[39m=[32m"currentColor"[39m
+                    [33mstroke-linecap[39m=[32m"round"[39m
+                    [33mstroke-linejoin[39m=[32m"round"[39m
+                    [33mstroke-width[39m=[32m"1.5"[39m
+                    [33mviewBox[39m=[32m"0 0 24 24"[39m
+                    [33mwidth[39m=[32m"24"[39m
+                  [36m>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"M3 3v18h18M7 16l4-6 4 3 5-8"[39m
+                    [36m/>[39m
+                    [36m<circle[39m
+                      [33mcx[39m=[32m"7"[39m
+              ...
+ ❯ waitForWrapper node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ test/unit/presentation/enterprise/decision-synthetic-sync.test.tsx:121:18
+    119|   )
+    120|   expect(
+    121|     await screen.findByText(/합성 연동 설정을 준비했습니다. 실제 관측 자료의 도착을 기다립니다./),
+       |                  ^
+    122|   ).toBeInTheDocument()
+    123|   expect(screen.queryByRole('textbox')).toBeNull()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/demo-review-storage.test.tsx > 시연 검토안의 브라우저 저장 화면 흐름 > S08 고정본을 S09에서 조회하고 입력 변경·새로고침 이후에도 금액과 선택 기록을 보존한다
+TestingLibraryElementError: Unable to find role="button" and name "검토안 저장"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<button>[39m
+      [0m시연 화면 왕복[0m
+    [36m</button>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"_shell_29b76c "[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"_shell_baad0f"[39m
+      [36m>[39m
+        [36m<a[39m
+          [33mclass[39m=[32m"_skipLink_baad0f"[39m
+          [33mhref[39m=[32m"#main-content"[39m
+        [36m>[39m
+          [0m본문으로 이동[0m
+        [36m</a>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"_navColumn_baad0f"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"_nav_baad0f"[39m
+          [36m>[39m
+            [36m<nav[39m
+              [33maria-label[39m=[32m"전사 의사결정 메뉴"[39m
+              [33mclass[39m=[32m"_rail_29b76c"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33maria-controls[39m=[32m"enterprise-navigation"[39m
+                [33maria-expanded[39m=[32m"false"[39m
+                [33maria-label[39m=[32m"전사 메뉴"[39m
+                [33mclass[39m=[32m"_mobileMenu_29b76c"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"24"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"24"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M3 5h18M3 12h18M3 19h18"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</button>[39m
+              [36m<span[39m
+                [33maria-label[39m=[32m"ACP Token Supply Chain Optimizer"[39m
+                [33mclass[39m=[32m"_mobileTitle_29b76c"[39m
+              [36m>[39m
+                [36m<strong>[39m
+                  [0mACP[0m
+                [36m</strong>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"_mobileBrandName_29b76c"[39m
+                [36m>[39m
+                  [0mToken Supply Chain Optimizer[0m
+                [36m</span>[39m
+              [36m</span>[39m
+              [36m<div[39m
+                [33maria-label[39m=[32m"ACP Token Supply Chain Optimizer"[39m
+                [33mclass[39m=[32m"_brand_29b76c"[39m
+              [36m>[39m
+                [36m<strong[39m
+                  [33mclass[39m=[32m"_brandMark_29b76c"[39m
+                [36m>[39m
+                  [0mACP[0m
+                [36m</strong>[39m
+                [36m<span>[39m
+                  [0mToken Supply Chain[0m
+                  [36m<br />[39m
+                  [0mOptimizer[0m
+                [36m</span>[39m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"_navigation_29b76c "[39m
+                [33mid[39m=[32m"enterprise-navigation"[39m
+              [36m>[39m
+                [36m<a[39m
+                  [33mhref[39m=[32m"/enterprise/demo"[39m
+                [36m>[39m
+                  [36m<svg[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mfill[39m=[32m"none"[39m
+                    [33mheight[39m=[32m"24"[39m
+                    [33mstroke[39m=[32m"currentColor"[39m
+                    [33mstroke-linecap[39m=[32m"round"[39m
+                    [33mstroke-linejoin[39m=[32m"round"[39m
+                    [33mstroke-width[39m=[32m"1.5"[39m
+                    [33mviewBox[39m=[32m"0 0 24 24"[39m
+                    [33mwidth[39m=[32m"24"[39m
+                  [36m>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"m3 10 9-8 9 8"[39m
+                    [36m/>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"M5 9v12h5v-7h4v7h5V9"[39m
+                    [36m/>[39m
+                  [36m</svg>[39m
+                  [36m<span>[39m
+                    [0m결정 현황[0m
+                  [36m</span>[39m
+                [36m</a>[39m
+                [36m<a[39m
+                  [33mhref[39m=[32m"/enterprise/demo/services/support"[39m
+                [36m>[39m
+                  [36m<svg[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mfill[39m=[32m"none"[39m
+                    [33mheight[39m=[32m"24"[39m
+                    [33mstroke[39m=[32m"currentColor"[39m
+                    [33mstroke-linecap[39m=[32m"round"[39m
+                    [33mstroke-linejoin[39m=[32m"round"[39m
+                    [33mstroke-width[39m=[32m"1.5"[39m
+                    [33mviewBox[39m=[32m"0 0 24 24"[39m
+                    [33mwidth[39m=[32m"24"[39m
+                  [36m>[39m
+                    [36m<rect[39m
+                      [33mheight[39m=[32m"17"[39m
+                      [33mrx[39m=[32m"2"[39m
+                      [33mwidth[39m=[32m"15"[39m
+                      [33mx[39m=[32m"5"[39m
+                      [33my[39m=[32m"5"[39m
+                    [36m/>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"M9 5V2m7 3V2M8 12l2 2 4-5m-3 8h5"[39m
+                    [36m/>[39m
+                  [36m</svg>[39m
+                  [36m<span>[39m
+                    [0m업무·안건[0m
+                  [36m</span>[39m
+                [36m</a>[39m
+                [36m<a[39m
+                  [33mhref[39m=[32m"/enterprise/demo/analysis"[39m
+                [36m>[39m
+                  [36m<svg[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mfill[39m=[32m"none"[39m
+                    [33mheight[39m=[32m"24"[39m
+                    [33mstroke[39m=[32m"currentColor"[39m
+                    [33mstroke-linecap[39m=[32m"round"[39m
+                    [33mstroke-linejoin[39m=[32m"round"[39m
+                    [33mstroke-width[39m=[32m"1.5"[39m
+                    [33mviewBox[39m=[32m"0 0 24 24"[39m
+                    [33mwidth[39m=[32m"24"[39m
+                  [36m>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"M3 3v18h18M7 16l4-6 4 3 5-8"[39m
+                    [36m/>[39m
+                    [36m<circle[39m
+                      [33mcx[39m=[32m"7"[39m
+                      [33mcy[39m=[32m"16"[39m
+                      [33mr[39m=[32m"1"[39m
+                    [36m/>[39m
+                    [36m<circle[39m
+                      [33mcx[39m=[32m"15"[39m
+                      [33mcy[39m=[32m"13"[39m
+                      [33mr[39m=[32m"1"[39m
+                    [36m/>[39m
+                  [36m</svg>[39m
+  ...
+
+Ignored nodes: comments, script, style
+[36m<html[39m
+  [33mdata-theme[39m=[32m"light"[39m
+[36m>[39m
+  [36m<head />[39m
+  [36m<body>[39m
+    [36m<div>[39m
+      [36m<button>[39m
+        [0m시연 화면 왕복[0m
+      [36m</button>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"_shell_29b76c "[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"_shell_baad0f"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m"_skipLink_baad0f"[39m
+            [33mhref[39m=[32m"#main-content"[39m
+          [36m>[39m
+            [0m본문으로 이동[0m
+          [36m</a>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"_navColumn_baad0f"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"_nav_baad0f"[39m
+            [36m>[39m
+              [36m<nav[39m
+                [33maria-label[39m=[32m"전사 의사결정 메뉴"[39m
+                [33mclass[39m=[32m"_rail_29b76c"[39m
+              [36m>[39m
+                [36m<button[39m
+                  [33maria-controls[39m=[32m"enterprise-navigation"[39m
+                  [33maria-expanded[39m=[32m"false"[39m
+                  [33maria-label[39m=[32m"전사 메뉴"[39m
+                  [33mclass[39m=[32m"_mobileMenu_29b76c"[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [36m<svg[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mfill[39m=[32m"none"[39m
+                    [33mheight[39m=[32m"24"[39m
+                    [33mstroke[39m=[32m"currentColor"[39m
+                    [33mstroke-width[39m=[32m"2"[39m
+                    [33mviewBox[39m=[32m"0 0 24 24"[39m
+                    [33mwidth[39m=[32m"24"[39m
+                  [36m>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"M3 5h18M3 12h18M3 19h18"[39m
+                    [36m/>[39m
+                  [36m</svg>[39m
+                [36m</button>[39m
+                [36m<span[39m
+                  [33maria-label[39m=[32m"ACP Token Supply Chain Optimizer"[39m
+                  [33mclass[39m=[32m"_mobileTitle_29b76c"[39m
+                [36m>[39m
+                  [36m<strong>[39m
+                    [0mACP[0m
+                  [36m</strong>[39m
+                  [36m<span[39m
+                    [33mclass[39m=[32m"_mobileBrandName_29b76c"[39m
+                  [36m>[39m
+                    [0mToken Supply Chain Optimizer[0m
+                  [36m</span>[39m
+                [36m</span>[39m
+                [36m<div[39m
+                  [33maria-label[39m=[32m"ACP Token Supply Chain Optimizer"[39m
+                  [33mclass[39m=[32m"_brand_29b76c"[39m
+                [36m>[39m
+                  [36m<strong[39m
+                    [33mclass[39m=[32m"_brandMark_29b76c"[39m
+                  [36m>[39m
+                    [0mACP[0m
+                  [36m</strong>[39m
+                  [36m<span>[39m
+                    [0mToken Supply Chain[0m
+                    [36m<br />[39m
+                    [0mOptimizer[0m
+                  [36m</span>[39m
+                [36m</div>[39m
+                [36m<div[39m
+                  [33mclass[39m=[32m"_navigation_29b76c "[39m
+                  [33mid[39m=[32m"enterprise-navigation"[39m
+                [36m>[39m
+                  [36m<a[39m
+                    [33mhref[39m=[32m"/enterprise/demo"[39m
+                  [36m>[39m
+                    [36m<svg[39m
+                      [33maria-hidden[39m=[32m"true"[39m
+                      [33mfill[39m=[32m"none"[39m
+                      [33mheight[39m=[32m"24"[39m
+                      [33mstroke[39m=[32m"currentColor"[39m
+                      [33mstroke-linecap[39m=[32m"round"[39m
+                      [33mstroke-linejoin[39m=[32m"round"[39m
+                      [33mstroke-width[39m=[32m"1.5"[39m
+                      [33mviewBox[39m=[32m"0 0 24 24"[39m
+                      [33mwidth[39m=[32m"24"[39m
+                    [36m>[39m
+                      [36m<path[39m
+                        [33md[39m=[32m"m3 10 9-8 9 8"[39m
+                      [36m/>[39m
+                      [36m<path[39m
+                        [33md[39m=[32m"M5 9v12h5v-7h4v7h5V9"[39m
+                      [36m/>[39m
+                    [36m</svg>[39m
+                    [36m<span>[39m
+                      [0m결정 현황[0m
+                    [36m</span>[39m
+                  [36m</a>[39m
+                  [36m<a[39m
+                    [33mhref[39m=[32m"/enterprise/demo/services/support"[39m
+                  [36m>[39m
+                    [36m<svg[39m
+                      [33maria-hidden[39m=[32m"true"[39m
+                      [33mfill[39m=[32m"none"[39m
+                      [33mheight[39m=[32m"24"[39m
+                      [33mstroke[39m=[32m"currentColor"[39m
+                      [33mstroke-linecap[39m=[32m"round"[39m
+                      [33mstroke-linejoin[39m=[32m"round"[39m
+                      [33mstroke-width[39m=[32m"1.5"[39m
+                      [33mviewBox[39m=[32m"0 0 24 24"[39m
+                      [33mwidth[39m=[32m"24"[39m
+                    [36m>[39m
+                      [36m<rect[39m
+                        [33mheight[39m=[32m"17"[39m
+                        [33mrx[39m=[32m"2"[39m
+                        [33mwidth[39m=[32m"15"[39m
+                        [33mx[39m=[32m"5"[39m
+                        [33my[39m=[32m"5"[39m
+                      [36m/>[39m
+                      [36m<path[39m
+                        [33md[39m=[32m"M9 5V2m7 3V2M8 12l2 2 4-5m-3 8h5"[39m
+                      [36m/>[39m
+                    [36m</svg>[39m
+                    [36m<span>[39m
+                      [0m업무·안건[0m
+                    [36m</span>[39m
+                  [36m</a>[39m
+                  [36m<a[39m
+                    [33mhref[39m=[32m"/enterprise/demo/analysis"[39m
+                  [36m>[39m
+                    [36m<svg[39m
+                      [33maria-hidden[39m=[32m"true"[39m
+                      [33mfill[39m=[32m"none"[39m
+                      [33mheight[39m=[32m"24"[39m
+                      [33mstroke[39m=[32m"currentColor"[39m
+                      [33mstroke-linecap[39m=[32m"round"[39m
+                      [33mstroke-linejoin[39m=[32m"round"[39m
+                      [33mstroke-width[39m=[32m"1.5"[39m
+                      [33mviewBox[39m=[32m"0 0 24 24"[39m
+                      [33mwidth[39m=[32m"24"[39m
+                    [36m>[39m
+                      [36m<path[39m
+                        [33md[39m=[32m"M3 3v18h18M7 16l4-6 4 3 5-8"[39m
+                      [36m/>[39m
+                      [36m<circle[39m
+                        [33mcx[39m=[32m...
+ ❯ Proxy.waitForWrapper node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ test/unit/presentation/enterprise/demo-review-storage.test.tsx:132:11
+    130|       </EnterpriseDemoStateProvider>,
+    131|     )
+    132|     await waitFor(() => expect(screen.getByRole('button', { name: '검토안…
+       |           ^
+    133|     await user.click(screen.getByRole('button', { name: '검토안 저장' }))
+    134|     await screen.findByRole('link', { name: '저장된 검토안 열기' })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  2 failed | 7 passed (9)
+      Tests  3 failed | 69 passed (72)
+   Start at  19:26:11
+   Duration  8.35s (environment 39%, tests 29%, transform 14%, setup 11%, import 6%)
+

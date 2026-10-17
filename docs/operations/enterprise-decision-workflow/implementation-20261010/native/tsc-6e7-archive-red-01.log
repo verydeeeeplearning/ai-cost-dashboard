@@ -1,0 +1,52 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/infrastructure/enterprise/supply-chain-6e7e61-archive.test.ts (3 tests | 2 failed) 48ms
+   × 72개 원문을 가리키는 6e7e61을 별도 보존 profile로 지원합니다 7ms
+   × 현재 핀과 같아도 과거 6e7e61은 실제 보관 엔진으로 재현하고 live 계산을 호출하지 않습니다 30ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/infrastructure/enterprise/supply-chain-6e7e61-archive.test.ts > 72개 원문을 가리키는 6e7e61을 별도 보존 profile로 지원합니다
+AssertionError: expected undefined to match object { family: 'supply-chain', …(2) }
+
+- Expected:
+{
+  "artifactHash": "6e7e617693c90dc52e42c36600ea5c97146e62e2fa79380279f4b43d86109382",
+  "family": "supply-chain",
+  "manifest": "src/application/enterprise/supply-chain-engine-artifact.json",
+}
+
++ Received:
+undefined
+
+ ❯ test/unit/infrastructure/enterprise/supply-chain-6e7e61-archive.test.ts:19:75
+     17|
+     18| it('72개 원문을 가리키는 6e7e61을 별도 보존 profile로 지원합니다', () => {
+     19|   expect(formatPinArchiveProfiles.find(profile => profile.name === nam…
+       |                                                                           ^
+     20|     family: 'supply-chain',
+     21|     artifactHash,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |node| test/unit/infrastructure/enterprise/supply-chain-6e7e61-archive.test.ts > 현재 핀과 같아도 과거 6e7e61은 실제 보관 엔진으로 재현하고 live 계산을 호출하지 않습니다
+Error: 과거 핀의 보관 엔진이 필요합니다.
+ ❯ test/unit/infrastructure/enterprise/supply-chain-6e7e61-archive.test.ts:32:11
+     30|   const before = JSON.stringify(document)
+     31|   const live = vi.spyOn(supplyDraft, 'reproduceSupplyChainComparison')…
+     32|     throw new Error('과거 핀의 보관 엔진이 필요합니다.')
+       |           ^
+     33|   })
+     34|   expect(await reproduceSupplyChainAtArtifact(input, document, sensiti…
+ ❯ reproduceSupplyChainAtArtifact src/infrastructure/enterprise/supply-chain-engine-registry.ts:24:10
+ ❯ test/unit/infrastructure/enterprise/supply-chain-6e7e61-archive.test.ts:34:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed (3)
+   Start at  12:20:42
+   Duration  783ms (transform 76%, import 15%, tests 8%, worker 1%)
+

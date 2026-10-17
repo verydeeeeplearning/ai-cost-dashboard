@@ -1,0 +1,672 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |dom| test/unit/presentation/enterprise/decision-workspace-client.test.tsx (6 tests | 1 failed | 5 skipped) 401ms
+   ❯ 안건 화면의 요청·권한·재시도 (6)
+     × 검토 요청 GET 409에서도 열린 그래프와 근거를 지웁니다 399ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/decision-workspace-client.test.tsx > 안건 화면의 요청·권한·재시도 > 검토 요청 GET 409에서도 열린 그래프와 근거를 지웁니다
+TestingLibraryElementError: Unable to find an accessible element with the role "region" and name "클라우드 GPU 임대 검토"
+
+Here are the accessible roles:
+
+  link:
+
+  Name "본문으로 이동":
+  [36m<a[39m
+    [33mclass[39m=[32m"_skipLink_baad0f"[39m
+    [33mhref[39m=[32m"#main-content"[39m
+  [36m/>[39m
+
+  Name "전사 현황":
+  [36m<a[39m
+    [33mhref[39m=[32m"/enterprise/11111111-1111-4111-8111-000000000100/decision-home?dataMode=demo"[39m
+  [36m/>[39m
+
+  Name "업무·안건":
+  [36m<a[39m
+    [33maria-current[39m=[32m"page"[39m
+    [33mclass[39m=[32m"_active_29b76c"[39m
+    [33mhref[39m=[32m"/enterprise/11111111-1111-4111-8111-000000000100/decision-cases/11111111-1111-4111-8111-000000000003/workspace?dataMode=demo&evaluationRunId=11111111-1111-4111-8111-000000000090&fingerprint=f566d29e4780ec92359eb4e28bd61c6af9641a86e6c33a9b9aa6eaaf7295c526&macroAlternativeId=11111111-1111-4111-8111-000000000006&macroPolicyId=00000000-0000-4000-8000-000000000810"[39m
+  [36m/>[39m
+
+  Name "대안·비용":
+  [36m<a[39m
+    [33mhref[39m=[32m"/enterprise/11111111-1111-4111-8111-000000000100/decision-cases/11111111-1111-4111-8111-000000000003/workspace?dataMode=demo&evaluationRunId=11111111-1111-4111-8111-000000000090&fingerprint=f566d29e4780ec92359eb4e28bd61c6af9641a86e6c33a9b9aa6eaaf7295c526&macroAlternativeId=11111111-1111-4111-8111-000000000006&macroPolicyId=00000000-0000-4000-8000-000000000810#decision-comparison"[39m
+  [36m/>[39m
+
+  Name "이 고정 평가로 결정 검토":
+  [36m<a[39m
+    [33mclass[39m=[32m"_button_ab6d17"[39m
+    [33mhref[39m=[32m"/enterprise/11111111-1111-4111-8111-000000000100/decision-cases/11111111-1111-4111-8111-000000000003/review?dataMode=demo&evaluationRunId=11111111-1111-4111-8111-000000000090&fingerprint=f566d29e4780ec92359eb4e28bd61c6af9641a86e6c33a9b9aa6eaaf7295c526&macroAlternativeId=11111111-1111-4111-8111-000000000006&macroPolicyId=00000000-0000-4000-8000-000000000810"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  navigation:
+
+  Name "전사 의사결정 메뉴":
+  [36m<nav[39m
+    [33maria-label[39m=[32m"전사 의사결정 메뉴"[39m
+    [33mclass[39m=[32m"_rail_29b76c"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  button:
+
+  Name "전사 메뉴":
+  [36m<button[39m
+    [33maria-controls[39m=[32m"enterprise-navigation"[39m
+    [33maria-expanded[39m=[32m"false"[39m
+    [33maria-label[39m=[32m"전사 메뉴"[39m
+    [33mclass[39m=[32m"_mobileMenu_29b76c"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "자원·계약":
+  [36m<button[39m
+    [33mdisabled[39m=[32m""[39m
+    [33mtitle[39m=[32m"이 고객 공간에 연결된 화면이 없습니다."[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "투자·승인":
+  [36m<button[39m
+    [33mdisabled[39m=[32m""[39m
+    [33mtitle[39m=[32m"이 고객 공간에 연결된 화면이 없습니다."[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "실적·근거":
+  [36m<button[39m
+    [33mdisabled[39m=[32m""[39m
+    [33mtitle[39m=[32m"이 고객 공간에 연결된 화면이 없습니다."[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "메뉴 접기":
+  [36m<button[39m
+    [33maria-expanded[39m=[32m"true"[39m
+    [33maria-label[39m=[32m"메뉴 접기"[39m
+    [33mclass[39m=[32m"_collapse_29b76c"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "현재 자료로 기준안 평가":
+  [36m<button[39m
+    [33mclass[39m=[32m"_button_ab6d17"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "그래프로 보기":
+  [36m<button[39m
+    [33maria-pressed[39m=[32m"true"[39m
+    [33mclass[39m=[32m"_toggleButton_546195"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "표로 보기":
+  [36m<button[39m
+    [33maria-pressed[39m=[32m"false"[39m
+    [33mclass[39m=[32m"_toggleButton_546195"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "현행 상담 지원 비용 근거":
+  [36m<button[39m
+    [33maria-label[39m=[32m"현행 상담 지원 비용 근거"[39m
+    [33mclass[39m=[32m"_costRow_6f8a34"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "API 구성 개선 비용 근거":
+  [36m<button[39m
+    [33maria-label[39m=[32m"API 구성 개선 비용 근거"[39m
+    [33mclass[39m=[32m"_costRow_6f8a34"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "대안 비용 검토":
+  [36m<button[39m
+    [33mclass[39m=[32m"_button_ab6d17"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "임금 통계 검토":
+  [36m<button[39m
+    [33mclass[39m=[32m"_button_ab6d17"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "품질·조건 근거":
+  [36m<button[39m
+    [33mclass[39m=[32m"_button_ab6d17"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "품질·조건 근거":
+  [36m<button[39m
+    [33mclass[39m=[32m"_button_ab6d17"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "분석 다시 조회":
+  [36m<button[39m
+    [33mclass[39m=[32m"_button_ab6d17"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "비용 추이·변화 분석":
+  [36m<button[39m
+    [33mclass[39m=[32m"_button_ab6d17"[39m
+    [33mdisabled[39m=[32m""[39m
+    [33mtitle[39m=[32m"이 안건에 사용할 고정 비용 자료가 없거나 분석이 진행 중입니다."[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "수요 전환 조건 분석":
+  [36m<button[39m
+    [33mclass[39m=[32m"_button_ab6d17"[39m
+    [33mdisabled[39m=[32m""[39m
+    [33mtitle[39m=[32m"이 안건의 수요별 비용 모델이 연결되지 않았거나 분석이 진행 중입니다."[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "저장 기록 다시 열기":
+  [36m<button[39m
+    [33mclass[39m=[32m"_button_ab6d17"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "검토 기록 저장":
+  [36m<button[39m
+    [33mclass[39m=[32m"_button_ab6d17"[39m
+    [33mdisabled[39m=[32m""[39m
+    [33mtitle[39m=[32m"현재 권한과 고정 평가, 검토 이유를 확인하세요."[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "검토 요청 다시 조회":
+  [36m<button[39m
+    [33mclass[39m=[32m"_button_ab6d17"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  banner:
+
+  Name "":
+  [36m<header[39m
+    [33mclass[39m=[32m"_header_29b76c"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  heading:
+
+  Name "문의 처리 방식":
+  [36m<h1 />[39m
+
+  Name "대안별 비용과 확인 범위":
+  [36m<h2 />[39m
+
+  Name "공개 임금으로 인건비 검토":
+  [36m<h3 />[39m
+
+  Name "선택 전에 확인할 품질·제약 조건":
+  [36m<h2 />[39m
+
+  Name "아직 확인되지 않은 정보":
+  [36m<h2 />[39m
+
+  Name "분석 상태":
+  [36m<h2 />[39m
+
+  Name "비용 추이·변화 자료 대기":
+  [36m<h2 />[39m
+
+  Name "전환 조건 자료 대기":
+  [36m<h2 />[39m
+
+  Name "고정 평가 검토·선택":
+  [36m<h2 />[39m
+
+  Name "고정 평가 검토 요청":
+  [36m<h2 />[39m
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"_axis_6f8a34"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  --------------------------------------------------
+  strong:
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  --------------------------------------------------
+  main:
+
+  Name "":
+  [36m<main[39m
+    [33mclass[39m=[32m"_main_baad0f"[39m
+    [33mid[39m=[32m"main-content"[39m
+    [33mtabindex[39m=[32m"-1"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  region:
+
+  Name "대안별 비용과 확인 범위":
+  [36m<section[39m
+    [33maria-label[39m=[32m"대안별 비용과 확인 범위"[39m
+    [33mclass[39m=[32m"_panel_ab6d17 "[39m
+    [33mid[39m=[32m"decision-comparison"[39m
+  [36m/>[39m
+
+  Name "선택 전에 확인할 품질·제약 조건":
+  [36m<section[39m
+    [33maria-label[39m=[32m"선택 전에 확인할 품질·제약 조건"[39m
+    [33mclass[39m=[32m"_panel_ab6d17 "[39m
+  [36m/>[39m
+
+  Name "아직 확인되지 않은 정보":
+  [36m<section[39m
+    [33maria-label[39m=[32m"아직 확인되지 않은 정보"[39m
+    [33mclass[39m=[32m"_panel_ab6d17 "[39m
+  [36m/>[39m
+
+  Name "분석 상태":
+  [36m<section[39m
+    [33maria-label[39m=[32m"분석 상태"[39m
+    [33mclass[39m=[32m"_panel_ab6d17 "[39m
+  [36m/>[39m
+
+  Name "비용 추이·변화 자료 대기":
+  [36m<section[39m
+    [33maria-label[39m=[32m"비용 추이·변화 자료 대기"[39m
+    [33mclass[39m=[32m"_panel_ab6d17 "[39m
+  [36m/>[39m
+
+  Name "전환 조건 자료 대기":
+  [36m<section[39m
+    [33maria-label[39m=[32m"전환 조건 자료 대기"[39m
+    [33mclass[39m=[32m"_panel_ab6d17 "[39m
+  [36m/>[39m
+
+  Name "고정 평가 검토·선택":
+  [36m<section[39m
+    [33maria-label[39m=[32m"고정 평가 검토·선택"[39m
+    [33mclass[39m=[32m"_panel_ab6d17 "[39m
+    [33mid[39m=[32m"decision-record"[39m
+  [36m/>[39m
+
+  Name "고정 평가 검토 요청":
+  [36m<section[39m
+    [33maria-label[39m=[32m"고정 평가 검토 요청"[39m
+    [33mclass[39m=[32m"_panel_ab6d17 _stack_8e1a84"[39m
+    [33mid[39m=[32m"review-requests"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  figure:
+
+  Name "":
+  [36m<figure[39m
+    [33mclass[39m=[32m"_figure_546195"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  group:
+
+  Name "대안 비용 표시 방식":
+  [36m<span[39m
+    [33maria-label[39m=[32m"대안 비용 표시 방식"[39m
+    [33mclass[39m=[32m"_toggle_546195"[39m
+    [33mrole[39m=[32m"group"[39m
+  [36m/>[39m
+
+  Name "검토 사유와 담당":
+  [36m<fieldset[39m
+    [33mclass[39m=[32m"_fieldset_8e1a84 _form_ab6d17"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  list:
+
+  Name "":
+  [36m<ul[39m
+    [33mclass[39m=[32m"_qualityList_6f8a34"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<ul />[39m
+
+  --------------------------------------------------
+  listitem:
+
+  Name "":
+  [36m<li />[39m
+
+  Name "":
+  [36m<li />[39m
+
+  --------------------------------------------------
+  alert:
+
+  Name "":
+  [36m<p[39m
+    [33mrole[39m=[32m"alert"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  combobox:
+
+  Name "검토 결과":
+  [36m<select[39m
+    [33mdisabled[39m=[32m""[39m
+  [36m/>[39m
+
+  Name "담당 역할":
+  [36m<select />[39m
+
+  Name "검토 담당자":
+  [36m<select />[39m
+
+  --------------------------------------------------
+  option:
+
+  Name "보류":
+  [36m<option[39m
+    [33mvalue[39m=[32m"defer"[39m
+  [36m/>[39m
+
+  Name "선택":
+  [36m<option[39m
+    [33mvalue[39m=[32m"select"[39m
+  [36m/>[39m
+
+  Name "기각":
+  [36m<option[39m
+    [33mvalue[39m=[32m"reject"[39m
+  [36m/>[39m
+
+  Name "편집자":
+  [36m<option[39m
+    [33mvalue[39m=[32m"editor"[39m
+  [36m/>[39m
+
+  Name "관리자":
+  [36m<option[39m
+    [33mvalue[39m=[32m"admin"[39m
+  [36m/>[39m
+
+  Name "역할 담당 · 구성원 미배정":
+  [36m<option[39m
+    [33mvalue[39m=[32m""[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  textbox:
+
+  Name "검토 이유":
+  [36m<textarea[39m
+    [33mdisabled[39m=[32m""[39m
+    [33mmaxlength[39m=[32m"2000"[39m
+  [36m/>[39m
+
+  Name "검토 조건 (한 줄에 하나)":
+  [36m<textarea[39m
+    [33mdisabled[39m=[32m""[39m
+  [36m/>[39m
+
+  Name "처리 사유":
+  [36m<textarea[39m
+    [33mmaxlength[39m=[32m"2000"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"_shell_29b76c "[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"_shell_baad0f"[39m
+      [36m>[39m
+        [36m<a[39m
+          [33mclass[39m=[32m"_skipLink_baad0f"[39m
+          [33mhref[39m=[32m"#main-content"[39m
+        [36m>[39m
+          [0m본문으로 이동[0m
+        [36m</a>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"_navColumn_baad0f"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"_nav_baad0f"[39m
+          [36m>[39m
+            [36m<nav[39m
+              [33maria-label[39m=[32m"전사 의사결정 메뉴"[39m
+              [33mclass[39m=[32m"_rail_29b76c"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33maria-controls[39m=[32m"enterprise-navigation"[39m
+                [33maria-expanded[39m=[32m"false"[39m
+                [33maria-label[39m=[32m"전사 메뉴"[39m
+                [33mclass[39m=[32m"_mobileMenu_29b76c"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"24"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"24"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M3 5h18M3 12h18M3 19h18"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</button>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"_mobileTitle_29b76c"[39m
+              [36m>[39m
+                [0m문의 처리 방식[0m
+              [36m</span>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"_brand_29b76c"[39m
+              [36m>[39m
+                [0mAI 비용 의사결정 대시보드[0m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"_navigation_29b76c "[39m
+                [33mid[39m=[32m"enterprise-navigation"[39m
+              [36m>[39m
+                [36m<a[39m
+                  [33mhref[39m=[32m"/enterprise/11111111-1111-4111-8111-000000000100/decision-home?dataMode=demo"[39m
+                [36m>[39m
+                  [36m<svg[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mfill[39m=[32m"none"[39m
+                    [33mheight[39m=[32m"24"[39m
+                    [33mstroke[39m=[32m"currentColor"[39m
+                    [33mstroke-linecap[39m=[32m"round"[39m
+                    [33mstroke-linejoin[39m=[32m"round"[39m
+                    [33mstroke-width[39m=[32m"1.5"[39m
+                    [33mviewBox[39m=[32m"0 0 24 24"[39m
+                    [33mwidth[39m=[32m"24"[39m
+                  [36m>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"m3 10 9-8 9 8"[39m
+                    [36m/>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"M5 9v12h5v-7h4v7h5V9"[39m
+                    [36m/>[39m
+                  [36m</svg>[39m
+                  [36m<span>[39m
+                    [0m전사 현황[0m
+                  [36m</span>[39m
+                [36m</a>[39m
+                [36m<a[39m
+                  [33maria-current[39m=[32m"page"[39m
+                  [33mclass[39m=[32m"_active_29b76c"[39m
+                  [33mhref[39m=[32m"/enterprise/11111111-1111-4111-8111-000000000100/decision-cases/11111111-1111-4111-8111-000000000003/workspace?dataMode=demo&evaluationRunId=11111111-1111-4111-8111-000000000090&fingerprint=f566d29e4780ec92359eb4e28bd61c6af9641a86e6c33a9b9aa6eaaf7295c526&macroAlternativeId=11111111-1111-4111-8111-000000000006&macroPolicyId=00000000-0000-4000-8000-000000000810"[39m
+                [36m>[39m
+                  [36m<svg[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mfill[39m=[32m"none"[39m
+                    [33mheight[39m=[32m"24"[39m
+                    [33mstroke[39m=[32m"currentColor"[39m
+                    [33mstroke-linecap[39m=[32m"round"[39m
+                    [33mstroke-linejoin[39m=[32m"round"[39m
+                    [33mstroke-width[39m=[32m"1.5"[39m
+                    [33mviewBox[39m=[32m"0 0 24 24"[39m
+                    [33mwidth[39m=[32m"24"[39m
+                  [36m>[39m
+                    [36m<rect[39m
+                      [33mheight[39m=[32m"17"[39m
+                      [33mrx[39m=[32m"2"[39m
+                      [33mwidth[39m=[32m"15"[39m
+                      [33mx[39m=[32m"5"[39m
+                      [33my[39m=[32m"5"[39m
+                    [36m/>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"M9 5V2m7 3V2M8 12l2 2 4-5m-3 8h5"[39m
+                    [36m/>[39m
+                  [36m</svg>[39m
+                  [36m<span>[39m
+                    [0m업무·안건[0m
+                  [36m</span>[39m
+                [36m</a>[39m
+                [36m<a[39m
+                  [33mhref[39m=[32m"/enterprise/11111111-1111-4111-8111-000000000100/decision-cases/11111111-1111-4111-8111-000000000003/workspace?dataMode=demo&evaluationRunId=11111111-1111-4111-8111-000000000090&fingerprint=f566d29e4780ec92359eb4e28bd61c6af9641a86e6c33a9b9aa6eaaf7295c526&macroAlternativeId=11111111-1111-4111-8111-000000000006&macroPolicyId=00000000-0000-4000-8000-000000000810#decision-comparison"[39m
+                [36m>[39m
+                  [36m<svg[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mfill[39m=[32m"none"[39m
+                    [33mheight[39m=[32m"24"[39m
+                    [33mstroke[39m=[32m"currentColor"[39m
+                    [33mstroke-linecap[39m=[32m"round"[39m
+                    [33mstroke-linejoin[39m=[32m"round"[39m
+                    [33mstroke-width[39m=[32m"1.5"[39m
+                    [33mviewBox[39m=[32m"0 0 24 24"[39m
+                    [33mwidth[39m=[32m"24"[39m
+                  [36m>[39m
+                    [36m<ellipse[39m
+                      [33mcx[39m=[32m"10"[39m
+                      [33mcy[39m=[32m"5"[39m
+                      [33mrx[39m=[32m"7"[39m
+                      [33mry[39m=[32m"3"[39m
+                    [36m/>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"M3 5v13c0 4 14 4 14 0V5m-14 6c3 3 10 3 14 0"[39m
+                    [36m/>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"M19 12h3v9h-5v-6"[39m
+                    [36m/>[39m
+                  [36m</svg>[39m
+               ...
+ ❯ Object.getElementError node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ test/unit/presentation/enterprise/decision-workspace-client.test.tsx:72:19
+     70|     )
+     71|     await screen.findByText('아직 검토 요청이 없습니다.')
+     72|     expect(screen.getByRole('region', { name: '클라우드 GPU 임대 검토' })).toB…
+       |                   ^
+     73|     const reviewHref = screen
+     74|       .getByRole('link', { name: '이 고정 평가로 결정 검토' })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 skipped (6)
+   Start at  10:05:08
+   Duration  3.05s (environment 43%, transform 26%, tests 14%, setup 12%, import 5%)
+

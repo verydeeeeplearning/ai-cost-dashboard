@@ -1,0 +1,49 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/investment-command-options.test.ts (2 tests | 1 failed) 62587ms
+   ❯ 서버 승인·예산 옵션으로 연결하는 실제 합성 SQL/HTTP (2)
+     × ID·기간 매핑·배정 금액은 조회한 옵션을 쓰며 선택·승인·예약·연결 뒤 GET도 복원합니다 44545ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/investment-command-options.test.ts > 서버 승인·예산 옵션으로 연결하는 실제 합성 SQL/HTTP > ID·기간 매핑·배정 금액은 조회한 옵션을 쓰며 선택·승인·예약·연결 뒤 GET도 복원합니다
+ZodError: [
+  {
+    "code": "unrecognized_keys",
+    "keys": [
+      "disposition",
+      "followUpConditions",
+      "portfolioRevisionId",
+      "evaluationRunId",
+      "fingerprint",
+      "selectedChoiceIds",
+      "reason",
+      "recordedAt",
+      "recordedBy",
+      "supersedesRecordId"
+    ],
+    "path": [],
+    "message": "Unrecognized keys: \"disposition\", \"followUpConditions\", \"portfolioRevisionId\", \"evaluationRunId\", \"fingerprint\", \"selectedChoiceIds\", \"reason\", \"recordedAt\", \"recordedBy\", \"supersedesRecordId\""
+  }
+]
+ ❯ readInvestmentIdentity src/infrastructure/db/repositories/investment-repository-support.ts:68:29
+     66|   const row = rows.rows[0]
+     67|   return row
+     68|     ? businessServiceSchema.parse({
+       |                             ^
+     69|         ...scope,
+     70|         id: String(row.id),
+ ❯ DrizzleEnterprisePortfolioRepository.insertDecision src/infrastructure/db/repositories/enterprise-portfolio-repository.ts:558:22
+ ❯ src/application/enterprise/use-cases/investments.ts:786:7
+ ❯ test/integration/http/enterprise/investment-command-options.test.ts:48:9
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/base.ts:514:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  22:51:07
+   Duration  70.42s (tests 89%, transform 8%, import 3%)
+

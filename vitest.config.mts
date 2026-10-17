@@ -16,6 +16,8 @@ const databaseTests = [
   'test/integration/auth/**/*.test.ts',
   // 유스케이스를 PGlite DB와 함께 실행하는 시험이다.
   'test/integration/application/platform/**/*.test.ts',
+  'test/integration/application/enterprise/**/*.test.ts',
+  'test/integration/performance/**/*.test.ts',
 ]
 
 await assertEnterpriseTestStorageBudget()

@@ -9,6 +9,11 @@ import { SyncDecisionFactFeeds } from '@/application/enterprise/use-cases/sync-d
 import type { EnterpriseScope } from '@/domain/enterprise/context'
 import type { DecisionFeedSyncRun } from '@/domain/enterprise/decision-feed-sync-run'
 import { parseDecisionFact } from '@/infrastructure/persistence/decision-fact-schema'
+import type {
+  EnterpriseObservationUnitOfWork,
+  ObservationTransactionalPorts,
+} from '@/application/enterprise/ports/observation-unit-of-work'
+import { SYNTHETIC_COMPANY_PIPELINE_SLOT } from '@/application/enterprise/ports/synthetic-company-registry'
 import {
   createSyntheticDecisionFeeds,
   SYNTHETIC_DECISION_GENERATOR_VERSION,
@@ -28,6 +33,14 @@ export class SyntheticDecisionFeedSyncRunner implements DecisionFeedSyncRunner {
       readonly unitOfWork: EnterpriseUnitOfWork
       readonly ids: IdGenerator
       readonly hasher: Hasher
+      readonly sourceArrival?: {
+        readonly unitOfWork: EnterpriseObservationUnitOfWork
+        readonly consume: (
+          context: RequestContext,
+          scope: EnterpriseScope,
+          transaction: ObservationTransactionalPorts,
+        ) => Promise<void>
+      }
     },
   ) {}
   private async scheduler(
@@ -36,6 +49,7 @@ export class SyntheticDecisionFeedSyncRunner implements DecisionFeedSyncRunner {
     generatorVersion:
       | typeof SYNTHETIC_DECISION_GENERATOR_VERSION
       | typeof SYNTHETIC_DECISION_COVERAGE_GENERATOR_VERSION = this.configuration.generatorVersion,
+    context?: RequestContext,
   ) {
     if (scope.dataMode !== 'demo') throw new PlatformError('VALIDATION_BLOCKED')
     const clock = { now: () => through }
@@ -48,6 +62,37 @@ export class SyntheticDecisionFeedSyncRunner implements DecisionFeedSyncRunner {
       publicRequests: [],
       generatorVersion,
     })
+    const arrival = this.deps.sourceArrival
+    const unitOfWork: EnterpriseUnitOfWork =
+      arrival && context
+        ? {
+            readSnapshot: (work) => arrival.unitOfWork.readSnapshot((tx) => work(tx)),
+            run: (work) => arrival.unitOfWork.run((tx) => work(tx)),
+            writeSnapshot: (work) =>
+              arrival.unitOfWork.writeSnapshot(async (tx) => {
+                await tx.currentAccess.requireWriteAccess({
+                  actor: context.actor,
+                  organizationId: scope.organizationId,
+                  action: 'enterprise.write',
+                })
+                if (!tx.syntheticCompanyRegistry)
+                  throw new PlatformError('UNSUPPORTED_SCHEMA_VERSION')
+                await tx.syntheticCompanyRegistry.lock(scope, SYNTHETIC_COMPANY_PIPELINE_SLOT)
+                const result = await work(tx)
+                if (
+                  result &&
+                  typeof result === 'object' &&
+                  'receipt' in result &&
+                  result.receipt &&
+                  typeof result.receipt === 'object' &&
+                  'status' in result.receipt &&
+                  result.receipt.status === 'applied'
+                )
+                  await arrival.consume(context, scope, tx)
+                return result
+              }),
+          }
+        : this.deps.unitOfWork
     const registrations = await Promise.all(
       company.feeds.map(async (feed) => ({
         feed,
@@ -64,6 +109,7 @@ export class SyntheticDecisionFeedSyncRunner implements DecisionFeedSyncRunner {
       registrations,
       scheduler: new SyncDecisionFactFeeds({
         ...this.deps,
+        unitOfWork,
         scope,
         registrations,
         clock,
@@ -90,6 +136,7 @@ export class SyntheticDecisionFeedSyncRunner implements DecisionFeedSyncRunner {
       run.generatorVersion as
         | typeof SYNTHETIC_DECISION_GENERATOR_VERSION
         | typeof SYNTHETIC_DECISION_COVERAGE_GENERATOR_VERSION,
+      context,
     )
     return scheduler.sync(context, {
       scope,

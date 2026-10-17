@@ -1,0 +1,22 @@
+PRESENTATION_START {"runId":"2a37989d-1d87-47c4-bfc6-e010a7e48832","action":"--recover"}
+PRESENTATION_HEAP {"pid":30208,"limit":8640266240}
+PRESENTATION_PROGRESS {"runId":"2a37989d-1d87-47c4-bfc6-e010a7e48832","phase":"storage-preflight"}
+PRESENTATION_PROGRESS {"runId":"2a37989d-1d87-47c4-bfc6-e010a7e48832","phase":"database-reopen"}
+PRESENTATION_PROGRESS {"runId":"2a37989d-1d87-47c4-bfc6-e010a7e48832","phase":"case-restore-or-prepare"}
+PRESENTATION_PROGRESS {"runId":"2a37989d-1d87-47c4-bfc6-e010a7e48832","phase":"read-completed-receipt-without-reseeding"}
+PRESENTATION_PROGRESS {"runId":"2a37989d-1d87-47c4-bfc6-e010a7e48832","phase":"next-prepare"}
+UI_NEXT_CONFIG_INJECTED
+✓ Running next.config took 44ms
+  Using tsconfig file: .data\enterprise-test-runs\2a37989d-1d87-47c4-bfc6-e010a7e48832\presentation-tsconfig.json
+UI_NEXT_CONFIG_INJECTED
+PRESENTATION_READY {"runId":"2a37989d-1d87-47c4-bfc6-e010a7e48832","url":"http://localhost:56632/enterprise/presentation?organizationId=00000000-0000-4000-8000-000000000201&dataMode=demo&presentationSession=828ed404-1d8e-46c2-ae1e-8bdd94d52d64&dataset=enterprise-presentation%2F2026-10-v1","descriptorFile":"C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\.data\\enterprise-test-runs\\2a37989d-1d87-47c4-bfc6-e010a7e48832\\presentation-runtime.json","phase":"all-60-cases"}
+○ Compiling /api/organizations/[organizationId]/enterprise/measurement-datasets/[revisionId] ...
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/measurement-datasets/a93cef29-2d0e-4c69-a341-70fea0cf918a?dataMode=demo 200 in 19.4s (next.js: 17.0s, proxy.ts: 374ms, application-code: 1988ms)
+○ Compiling /api/organizations/[organizationId]/enterprise/observations/[recordKind]/[entityId] ...
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/observations/commercial_plan/0b727ae4-8e79-4b7a-9395-22ae651f6e70?revisionId=8e50e7d6-22ae-4675-a11b-271ce9f447ee&dataMode=demo 200 in 8.7s (next.js: 7.1s, proxy.ts: 21ms, application-code: 1521ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/cf280595-bf9b-4c29-b7d0-f0ff0a41e17e?dataMode=demo 200 in 6.0s (next.js: 4.6s, proxy.ts: 15ms, application-code: 1347ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/78f186b0-2eab-8f11-8873-d0c29e71af21/followup-comparisons/d81870a6-dcff-4967-9da5-2c209ab4bc02?dataMode=demo 200 in 6.3s (next.js: 4.2s, proxy.ts: 7ms, application-code: 2.1s)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/78f186b0-2eab-8f11-8873-d0c29e71af21/followup-comparisons/d08b6d58-58ca-4cf2-b8b5-de3278508d43?dataMode=demo 200 in 896ms (next.js: 13ms, proxy.ts: 8ms, application-code: 875ms)
+PRESENTATION_PROGRESS {"runId":"2a37989d-1d87-47c4-bfc6-e010a7e48832","phase":"http-and-next-close"}
+PRESENTATION_PROGRESS {"runId":"2a37989d-1d87-47c4-bfc6-e010a7e48832","phase":"database-close-and-storage-postflight"}
+PRESENTATION_CLOSED 2a37989d-1d87-47c4-bfc6-e010a7e48832

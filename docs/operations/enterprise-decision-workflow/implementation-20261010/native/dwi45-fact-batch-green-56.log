@@ -1,0 +1,36 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/infrastructure/db/decision-fact-batch.test.ts (4 tests | 1 failed) 38ms
+   × batch 반환의 payload 위반을 거부합니다 7ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/infrastructure/db/decision-fact-batch.test.ts > batch 반환의 payload 위반을 거부합니다
+AssertionError: expected Error: DECISION_FACT_HASH_MISMATCH to match object { code: 'INTEGRITY_VIOLATION' }
+
+- Expected
++ Received
+
+- {
+-   "code": "INTEGRITY_VIOLATION",
++ Error {
++   "message": "DECISION_FACT_HASH_MISMATCH",
+  }
+
+ ❯ test/unit/infrastructure/db/decision-fact-batch.test.ts:45:74
+     43|   if (reason === 'scope') f.rows[0]!.data_mode = 'customer'
+     44|   if (reason === 'payload') f.rows[0]!.payload = { ...f.b, payloadHash…
+     45|   await expect(f.repository.getFacts(factScope, f.a.sourceId, [f.a,f.b…
+       |                                                                          ^
+     46| })
+     47|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  07:16:25
+   Duration  697ms (import 70%, transform 22%, tests 7%, worker 1%)
+

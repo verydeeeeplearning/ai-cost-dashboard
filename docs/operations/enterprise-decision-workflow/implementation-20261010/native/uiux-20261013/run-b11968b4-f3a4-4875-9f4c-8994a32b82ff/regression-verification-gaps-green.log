@@ -1,0 +1,30 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ✓ |db| test/integration/http/enterprise/decision-evaluation-options-api.test.ts > 고정 평가 선택 HTTP의 query·쓰기 경계 > 잘못된 query를 읽기 전에 거절합니다: dataMode=demo&dataMode=customer 4610ms
+ ✓ |db| test/integration/http/enterprise/decision-evaluation-options-api.test.ts > 고정 평가 선택 HTTP의 query·쓰기 경계 > 잘못된 query를 읽기 전에 거절합니다: dataMode=demo&limit=0 598ms
+ ✓ |db| test/integration/http/enterprise/decision-evaluation-options-api.test.ts > 고정 평가 선택 HTTP의 query·쓰기 경계 > 잘못된 query를 읽기 전에 거절합니다: dataMode=demo&limit=51 576ms
+ ✓ |db| test/integration/http/enterprise/decision-evaluation-options-api.test.ts > 고정 평가 선택 HTTP의 query·쓰기 경계 > 잘못된 query를 읽기 전에 거절합니다: dataMode=demo&limit=1.5 621ms
+ ✓ |db| test/integration/http/enterprise/decision-evaluation-options-api.test.ts > 고정 평가 선택 HTTP의 query·쓰기 경계 > 잘못된 query를 읽기 전에 거절합니다: dataMode=unknown 611ms
+ ✓ |db| test/integration/http/enterprise/decision-evaluation-options-api.test.ts > 고정 평가 선택 HTTP의 query·쓰기 경계 > 잘못된 query를 읽기 전에 거절합니다: dataMode=demo&caseRevisionId=bad 613ms
+ ✓ |db| test/integration/http/enterprise/decision-evaluation-options-api.test.ts > 고정 평가 선택 HTTP의 query·쓰기 경계 > 잘못된 query를 읽기 전에 거절합니다: dataMode=demo&cursor=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 612ms
+ ✓ |db| test/integration/http/enterprise/decision-evaluation-options-api.test.ts > 고정 평가 선택 HTTP의 query·쓰기 경계 > 잘못된 query를 읽기 전에 거절합니다: dataMode=demo&unexpected=1 613ms
+ ✓ |db| test/integration/http/enterprise/decision-evaluation-options-api.test.ts > 고정 평가 선택 HTTP의 query·쓰기 경계 > 없는 안건의 이름이나 평가 개수를 반환하지 않고 GET 사건을 쓰지 않습니다 806ms
+ ✓ |db| test/integration/http/enterprise/decision-evaluation-options-api.test.ts > 실제 저장 평가의 정상 HTTP와 형식 오류 무노출 > 저장 평가의 이름과 지문을 GET으로 읽고 반복해도 저장 테이블을 변경하지 않습니다 1173ms
+ ✓ |db| test/integration/http/enterprise/decision-evaluation-options-api.test.ts > 실제 저장 평가의 정상 HTTP와 형식 오류 무노출 > 정상 customer 합성 fixture를 실제 고객 연결로 바꾸지 않고 읽습니다 2049ms
+ ✓ |db| test/integration/http/enterprise/decision-evaluation-options-api.test.ts > 실제 저장 평가의 정상 HTTP와 형식 오류 무노출 > 손상·미지원 저장 형식의 이름·ID·개수를 오류에 포함하지 않습니다: {"format":"unknown/private-label","version":1} 736ms
+ ✓ |db| test/integration/http/enterprise/decision-evaluation-options-api.test.ts > 실제 저장 평가의 정상 HTTP와 형식 오류 무노출 > 손상·미지원 저장 형식의 이름·ID·개수를 오류에 포함하지 않습니다: {"format":"ai-cost-dashboard/decision-evaluation","version":999} 706ms
+ ✓ |db| test/integration/http/enterprise/decision-evaluation-options-api.test.ts > 같은 안건에 실제 저장한 세 형식의 HTTP 조회 > legacy·workflow·supply-chain의 이름과 지문을 각 전용 검사로 읽습니다 185ms
+ ✓ |db| test/integration/http/enterprise/decision-evaluation-options-api.test.ts > 같은 안건에 실제 저장한 세 형식의 HTTP 조회 > 세 형식의 25개 평가와 동률 23개를 SQL 순서대로 끝까지 읽습니다 2628ms
+ ✓ |db| test/integration/http/enterprise/decision-evaluation-options-api.test.ts > 전체 대안 근거의 실제 현재 권리 > 선택하지 않은 대안의 근거도 두 번째 snapshot에서 회수되면 목록 전체를 거절합니다 1579ms
+ ✓ |db| test/integration/http/enterprise/portfolio-workflow-costs.test.ts > 워크플로 실제 부분 원가의 투자조합 HTTP 고정·복원 > 실제 E1 원가로 preview·freeze하고 component를 더하지 않으며 현금은 미확인입니다 16459ms
+ ✓ |db| test/integration/http/enterprise/portfolio-workflow-costs.test.ts > 워크플로 실제 부분 원가의 투자조합 HTTP 고정·복원 > 원문을 다시 해시해도 부분 금액·완전성·native pin·부모 사건 변조는 SQL에서 거부합니다 104ms
+ ✓ |db| test/integration/http/enterprise/portfolio-workflow-costs.test.ts > 워크플로 실제 부분 원가의 투자조합 HTTP 고정·복원 > 공개 처리권만 회수하면 기존 고정 GET·보고는 유지하고 새 preview와 동일키 freeze도 거부합니다 6197ms
+ ✓ |db| test/integration/http/enterprise/portfolio-workflow-costs.test.ts > 워크플로 실제 부분 원가의 투자조합 HTTP 고정·복원 > 첫 읽기 종료 후 원천 읽기권을 회수하면 마지막 snapshot이 고정 GET과 보고를 거부합니다 3758ms
+ ✓ |db| test/integration/http/enterprise/portfolio-workflow-costs.test.ts > 기존 v1 포트폴리오 SQL 원문 보존 > 보관 계산으로 만든 기존 문서를 신규 repository와 HTTP GET에서 그대로 읽습니다 1293ms
+
+ Test Files  2 passed (2)
+      Tests  21 passed (21)
+   Start at  14:56:24
+   Duration  74.93s (tests 84%, transform 11%, import 5%)
+

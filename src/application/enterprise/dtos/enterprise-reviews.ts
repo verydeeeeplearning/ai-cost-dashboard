@@ -2,6 +2,7 @@ import type { EnterpriseScope, EnterprisePeriod } from '@/domain/enterprise/cont
 import type { PortfolioEvaluationDocument } from './portfolio-evaluation'
 import type { DecisionEvaluationDocument } from './decision-evaluation'
 import type { DecisionWorkflowEvaluationDocument } from './decision-workflow-evaluation'
+import type { SupplyChainEvaluationDocument } from './supply-chain-evaluation'
 import type { ResultDocument3 } from '@/application/tca/documents'
 import type { EconomicEvaluationResult1 } from '@/domain/enterprise/economic-evaluation'
 
@@ -81,6 +82,7 @@ export type EnterpriseReviewFixedDocument =
   | PortfolioEvaluationDocument
   | DecisionEvaluationDocument
   | DecisionWorkflowEvaluationDocument
+  | SupplyChainEvaluationDocument
   | ResultDocument3
   | EconomicEvaluationResult1
 export interface EnterpriseReviewReturnPosition {

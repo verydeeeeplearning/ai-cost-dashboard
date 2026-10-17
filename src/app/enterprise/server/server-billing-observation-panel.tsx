@@ -1,4 +1,5 @@
 'use client'
+import { ServerCommandErrorView } from '@/presentation/enterprise/server-command-error-view'
 import { useState } from 'react'
 import type { MeasurementKind } from '@/domain/enterprise/measurement-dataset'
 import type {
@@ -127,7 +128,7 @@ export function ServerBillingObservationPanel({
         업무 {b.definition.serviceId} · 정의 {b.definition.id}. 기간 운영의 합성 공수·공동
         품질·결과를 따로 고정합니다. 미래 코호트 완료나 실제 절감·재무 확인으로 표시하지 않습니다.
       </ScreenNotice>
-      {command.error && <p role="alert">{command.error}</p>}
+      <ServerCommandErrorView error={command.error} details={command.errorDetails} />
       <label>
         청구 업무 실적 종류
         <select
@@ -161,14 +162,25 @@ export function ServerBillingObservationPanel({
           }}
         />
       </label>
-      <ScreenAction unavailable={command.busy} onClick={() => void command.run(load)}>
+      <ScreenAction
+        unavailable={command.busy}
+        unavailableReason={'요청을 처리하고 있습니다.'}
+        onClick={() => void command.run(load)}
+      >
         청구 업무 실적 현재 조회
       </ScreenAction>
-      <ScreenAction unavailable={command.busy} onClick={() => void preview()}>
+      <ScreenAction
+        unavailable={command.busy}
+        unavailableReason={'요청을 처리하고 있습니다.'}
+        onClick={() => void preview()}
+      >
         청구 업무 실적 미리보기 저장
       </ScreenAction>
       <ScreenAction
         unavailable={command.busy || imported?.import.state !== 'preview'}
+        unavailableReason={
+          command.busy ? '요청을 처리하고 있습니다.' : '자료 미리보기를 먼저 준비하세요.'
+        }
         onClick={() =>
           void command.run(async (signal) => {
             if (!imported) throw new Error('실적 미리보기 필요')
@@ -189,6 +201,9 @@ export function ServerBillingObservationPanel({
       </ScreenAction>
       <ScreenAction
         unavailable={command.busy || imported?.import.state !== 'validated'}
+        unavailableReason={
+          command.busy ? '요청을 처리하고 있습니다.' : '자료 검증과 검증 참조를 먼저 확인하세요.'
+        }
         onClick={() => setDialog('confirm')}
       >
         청구 업무 실적 확정·정정 확인
@@ -216,7 +231,11 @@ export function ServerBillingObservationPanel({
           onChange={(e) => setAmount(e.target.value)}
         />
       </label>
-      <ScreenAction unavailable={command.busy} onClick={() => setDialog('value')}>
+      <ScreenAction
+        unavailable={command.busy}
+        unavailableReason={'요청을 처리하고 있습니다.'}
+        onClick={() => setDialog('value')}
+      >
         청구 업무 가치 초안 저장 확인
       </ScreenAction>
       {value && (
@@ -228,6 +247,13 @@ export function ServerBillingObservationPanel({
       )}
       <ScreenAction
         unavailable={command.busy || !dataset || kind === 'labor'}
+        unavailableReason={
+          command.busy
+            ? '요청을 처리하고 있습니다.'
+            : !dataset
+              ? '고정 관측 dataset를 먼저 확인하세요.'
+              : '공수 자료는 해당 공수 고정 경로를 이용하세요.'
+        }
         onClick={() => {
           if (dataset)
             onSelect(
@@ -250,6 +276,7 @@ export function ServerBillingObservationPanel({
         <ScreenAction onClick={() => setDialog(null)}>청구 업무 입력 취소</ScreenAction>
         <ScreenAction
           unavailable={command.busy}
+          unavailableReason={'요청을 처리하고 있습니다.'}
           onClick={() => void (dialog === 'value' ? saveValue() : confirm())}
         >
           청구 업무 입력 저장

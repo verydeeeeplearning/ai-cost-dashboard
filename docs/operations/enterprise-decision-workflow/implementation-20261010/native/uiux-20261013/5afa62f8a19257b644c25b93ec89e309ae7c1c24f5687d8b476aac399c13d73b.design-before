@@ -1,0 +1,72 @@
+{
+  "schema_version": "0.2",
+  "patterns": [
+    "데이터 대시보드",
+    "탐색과 비교",
+    "빈 상태와 오류 복구"
+  ],
+  "task_flows": [
+    {
+      "task": "공개 모델·GPU·가격 탐색",
+      "steps": [
+        {
+          "step": "모델 성능",
+          "screen": "ANALYSIS",
+          "shows": [
+            "가격·성능 그래프",
+            "출처·기준일",
+            "참고 비교 가정"
+          ],
+          "action": "출처 또는 분석 탭 선택",
+          "success": "같은 분석 공간에서 결과를 확인합니다.",
+          "failure": "출처 이용 제한·미제공·조회 오류와 재시도를 표시합니다."
+        }
+      ]
+    }
+  ],
+  "screens": [
+    {
+      "id": "ANALYSIS",
+      "purpose": "Main의 공개 분석 기능으로 공급 선택을 검토합니다.",
+      "primary_action": "분석 탭 선택",
+      "content_priority": [
+        "분석 센터·탭",
+        "실제 공개 출처·고정 버전",
+        "가격·성능 그래프와 비교 조건",
+        "근거 상세"
+      ],
+      "states": [
+        "loading",
+        "empty",
+        "error",
+        "default",
+        "unavailable"
+      ],
+      "testids": [],
+      "mobile_rule": "탭은 줄바꿈하고 기존 그래프·표의 반응형을 계승합니다."
+    }
+  ],
+  "copy": {
+    "speech_level": "합니다체",
+    "key_labels": {
+      "heading": "분석 센터",
+      "models": "모델 성능",
+      "hardware": "GPU 추론",
+      "catalog": "공급 가격",
+      "basis": "자료 근거"
+    }
+  },
+  "data": {
+    "fixtures": "기존 공개 번들·고정 발행 자료",
+    "extreme_cases": [
+      "미확인 가격",
+      "출처 미제공",
+      "조직·자료 모드 전환",
+      "잘못된 고정 snapshot",
+      "긴 모델명"
+    ]
+  },
+  "mocked": [
+    "고객 예시 입력의 provenance는 유지하고 공개 가격·벤치마크를 가상 데이터로 바꾸지 않습니다."
+  ]
+}

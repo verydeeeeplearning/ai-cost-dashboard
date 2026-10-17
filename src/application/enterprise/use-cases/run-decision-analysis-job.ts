@@ -36,6 +36,8 @@ import type {
   DecisionAnalysisOutput,
 } from '../dtos/decision-analysis-jobs'
 
+const executionTimeout = Symbol('analysis-execution-timeout')
+
 export class DecisionAnalysisJobs {
   constructor(
     private readonly deps: {
@@ -155,14 +157,39 @@ export class DecisionAnalysisJobs {
     )
     return revision
   }
-  private normalize(input: EnqueueDecisionAnalysisJobInput) {
+  private normalize(input: EnqueueDecisionAnalysisJobInput): EnqueueDecisionAnalysisJobInput {
     assertEnterpriseScope(input.scope)
+    if (input.analysisKind === 'supply_chain_comparison') {
+      for (const id of [input.commandId, input.caseId, input.expectedCaseRevisionId])
+        assertEnterpriseUuid(id)
+      const scenarioIds = (input.scenarioIds ?? []).map((id) => {
+        assertEnterpriseUuid(id)
+        return id.toLowerCase()
+      })
+      if (
+        input.contractVersion !== 'token-supply-chain/1' ||
+        !['cash', 'period_cost'].includes(input.expectedCostBasis) ||
+        scenarioIds.length > 16 ||
+        new Set(scenarioIds).size !== scenarioIds.length
+      )
+        throw new PlatformError('MALFORMED_REQUEST')
+      const { scenarioIds: _requestedScenarioIds, ...request } = structuredClone(input)
+      return {
+        ...request,
+        scope: { ...input.scope, organizationId: input.scope.organizationId.toLowerCase() },
+        commandId: input.commandId.toLowerCase(),
+        caseId: input.caseId.toLowerCase(),
+        expectedCaseRevisionId: input.expectedCaseRevisionId.toLowerCase(),
+        ...(input.scenarioIds === undefined ? {} : { scenarioIds: [...scenarioIds] }),
+      }
+    }
     for (const id of [
       input.commandId,
       input.caseId,
       input.expectedCaseRevisionId,
       input.evaluationRunId,
       ...(input.comparisonEvaluationRunId ? [input.comparisonEvaluationRunId] : []),
+      ...(input.axisPolicyPin ? [input.axisPolicyPin.evidenceRevisionId] : []),
     ])
       assertEnterpriseUuid(id)
     return {
@@ -172,6 +199,14 @@ export class DecisionAnalysisJobs {
       caseId: input.caseId.toLowerCase(),
       expectedCaseRevisionId: input.expectedCaseRevisionId.toLowerCase(),
       evaluationRunId: input.evaluationRunId.toLowerCase(),
+      ...(input.axisPolicyPin
+        ? {
+            axisPolicyPin: {
+              ...input.axisPolicyPin,
+              evidenceRevisionId: input.axisPolicyPin.evidenceRevisionId.toLowerCase(),
+            },
+          }
+        : {}),
       ...(input.comparisonEvaluationRunId
         ? { comparisonEvaluationRunId: input.comparisonEvaluationRunId.toLowerCase() }
         : {}),
@@ -187,6 +222,23 @@ export class DecisionAnalysisJobs {
   }
   private sameRequest(input: EnqueueDecisionAnalysisJobInput, job: DecisionAnalysisJobRevision) {
     const fixed = job.fields.input
+    if (input.analysisKind === 'supply_chain_comparison') {
+      if (
+        fixed.analysisKind !== 'supply_chain_comparison' ||
+        fixed.organizationId !== input.scope.organizationId ||
+        fixed.dataMode !== input.scope.dataMode ||
+        fixed.caseId !== input.caseId ||
+        fixed.caseRevisionId !== input.expectedCaseRevisionId ||
+        fixed.canonicalInput.caseRevision.costBasis !== input.expectedCostBasis ||
+        fixed.scenarioSelection !== (input.scenarioIds === undefined ? 'automatic' : 'explicit') ||
+        (input.scenarioIds !== undefined &&
+          canonicalJson(fixed.scenarioIds) !== canonicalJson(input.scenarioIds))
+      )
+        throw new PlatformError('IDEMPOTENCY_KEY_REUSED')
+      return
+    }
+    if (fixed.analysisKind === 'supply_chain_comparison')
+      throw new PlatformError('IDEMPOTENCY_KEY_REUSED')
     if (
       fixed.organizationId !== input.scope.organizationId ||
       fixed.dataMode !== input.scope.dataMode ||
@@ -196,7 +248,8 @@ export class DecisionAnalysisJobs {
       fixed.evaluationFingerprint !== input.evaluationFingerprint ||
       fixed.comparisonEvaluationRunId !== (input.comparisonEvaluationRunId ?? null) ||
       fixed.analysisKind !== input.analysisKind ||
-      canonicalJson(fixed.parameters) !== canonicalJson(input.parameters)
+      canonicalJson(fixed.parameters) !== canonicalJson(input.parameters) ||
+      canonicalJson(fixed.axisPolicyPin ?? null) !== canonicalJson(input.axisPolicyPin ?? null)
     )
       throw new PlatformError('IDEMPOTENCY_KEY_REUSED')
   }
@@ -394,14 +447,41 @@ export class DecisionAnalysisJobs {
     if (!claim) return this.read(context, scope, id)
     let output: DecisionAnalysisOutput | null = null,
       errorCode: string | null = null,
-      retryable = false
+      retryable = false,
+      timedOut = false
+    let timer: ReturnType<typeof setTimeout> | null = null
     try {
-      output = await this.deps.executor.execute(claim.context, claim.revision.fields.input)
+      const remaining = Math.max(
+        0,
+        Math.min(
+          ANALYSIS_JOB_LEASE_MS,
+          Date.parse(claim.revision.fields.leaseUntil!) - this.request(context).now.getTime(),
+        ),
+      )
+      if (remaining === 0) throw executionTimeout
+      const deadline = new Promise<never>((_resolve, reject) => {
+        timer = setTimeout(() => reject(executionTimeout), remaining)
+      })
+      // 비동기 응답 대기만 제한합니다. 실행 자체의 CPU·IO 중단을 의미하지 않습니다.
+      output = await Promise.race([
+        Promise.resolve().then(() =>
+          this.deps.executor.execute(claim.context, claim.revision.fields.input),
+        ),
+        deadline,
+      ])
     } catch (error) {
-      errorCode = error instanceof PlatformError ? error.code : 'ANALYSIS_EXECUTION_FAILED'
+      timedOut = error === executionTimeout
+      errorCode = timedOut
+        ? 'ANALYSIS_EXECUTION_TIMEOUT'
+        : error instanceof PlatformError
+          ? error.code
+          : 'ANALYSIS_EXECUTION_FAILED'
       retryable =
+        timedOut ||
         !(error instanceof PlatformError) ||
         ['STORAGE_UNAVAILABLE', 'INTERNAL_ERROR'].includes(error.code)
+    } finally {
+      if (timer !== null) clearTimeout(timer)
     }
     await this.deps.unitOfWork.writeSnapshot(async (tx) => {
       const request = this.request(context)
@@ -414,7 +494,9 @@ export class DecisionAnalysisJobs {
         f.leaseOwner !== workerId.toLowerCase() ||
         f.leaseGeneration !== claim.revision.fields.leaseGeneration ||
         !f.leaseUntil ||
-        Date.parse(f.leaseUntil) <= request.now.getTime()
+        (!timedOut && Date.parse(f.leaseUntil) <= request.now.getTime()) ||
+        (timedOut &&
+          (revision.id !== claim.revision.id || f.leaseUntil !== claim.revision.fields.leaseUntil))
       )
         return
       if (!output) {
@@ -437,11 +519,11 @@ export class DecisionAnalysisJobs {
         return
       }
       const wireOutput = JSON.parse(JSON.stringify(output)) as DecisionAnalysisOutput
-      const body: Omit<DecisionAnalysisJobResult, 'payloadHash'> = {
+      const body = {
         organizationId: scope.organizationId,
         dataMode: scope.dataMode,
         format: 'ai-cost-dashboard/decision-analysis-job-result',
-        version: 1,
+        version: f.input.analysisKind === 'supply_chain_comparison' ? 2 : 1,
         id: this.deps.ids.next(),
         jobId: id,
         inputHash: f.inputHash,

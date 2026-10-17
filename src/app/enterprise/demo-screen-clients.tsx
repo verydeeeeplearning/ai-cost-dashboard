@@ -213,7 +213,7 @@ export function DemoActualsClient() {
       dto={dto.context}
       activeArea="evidence"
       tabs={[]}
-      statusLabel="합성 시연 · 고객 연결 보류"
+      statusLabel="현재 자료 기준"
       action={{ label: '관련 안건 보기', href: paths.decision }}
     >
       <ActualsScreen

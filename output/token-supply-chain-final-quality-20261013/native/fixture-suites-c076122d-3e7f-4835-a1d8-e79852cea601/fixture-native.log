@@ -1,0 +1,52 @@
+
+Running 4 tests using 1 worker
+
+(node:308244) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 [chromium] › test\e2e\enterprise-ui-v6v7\next-http.spec.ts:70:5 › 실제 Next HTTP: TC preview→freeze→성공 멱등 replay→고정 GET→full CSV·409 (41.8s)
+  ok 2 [chromium] › test\e2e\enterprise-ui-v6v7\next-http.spec.ts:153:5 › 실제 Next HTTP: portfolio 현재 승인·예산 GET와 고정 ledger GET · no-store/current membership/무쓰기 (16.2s)
+  ok 3 [chromium] › test\e2e\enterprise-ui-v6v7\next-http.spec.ts:210:5 › 실제 Next HTTP: withdrawal 고정값·현재 process/read 회수·restricted CSV·401·404·strict query (3.4s)
+  x  4 [chromium] › test\e2e\enterprise-ui-v6v7\public-api-candidates.spec.ts:23:5 › J01 문의2만·두 공개 가격 후보의 부분비용/공수 누락·서버 고정·정정·현재권리와 모바일 (1.1m)
+
+
+  1) [chromium] › test\e2e\enterprise-ui-v6v7\public-api-candidates.spec.ts:23:5 › J01 문의2만·두 공개 가격 후보의 부분비용/공수 누락·서버 고정·정정·현재권리와 모바일 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('region', { name: 'perceptron/perceptron-mk1.5', exact: true }).getByTestId('public-ledger-perceptron/perceptron-mk1.5')
+    Expected: visible
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('region', { name: 'perceptron/perceptron-mk1.5', exact: true }).getByTestId('public-ledger-perceptron/perceptron-mk1.5') with timeout 30000ms
+      - waiting for getByRole('region', { name: 'perceptron/perceptron-mk1.5', exact: true }).getByTestId('public-ledger-perceptron/perceptron-mk1.5')
+
+
+      67 |       el.click()
+      68 |     })
+    > 69 |     await expect(panel(page, name).getByTestId(`public-ledger-${name}`)).toBeVisible()
+         |                                                                          ^
+      70 |   }
+      71 |   await save(names[0])
+      72 |   await save(names[1])
+        at save (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\enterprise-ui-v6v7\public-api-candidates.spec.ts:69:74)
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\enterprise-ui-v6v7\public-api-candidates.spec.ts:71:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\native\browser\enterprise-ui-v6v7-public--0bfff-비용-공수-누락·서버-고정·정정·현재권리와-모바일-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\token-supply-chain-final-quality-20261013\native\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\native\browser\enterprise-ui-v6v7-public--0bfff-비용-공수-누락·서버-고정·정정·현재권리와-모바일-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\native\browser\enterprise-ui-v6v7-public--0bfff-비용-공수-누락·서버-고정·정정·현재권리와-모바일-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\token-supply-chain-final-quality-20261013\native\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\native\browser\enterprise-ui-v6v7-public--0bfff-비용-공수-누락·서버-고정·정정·현재권리와-모바일-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [chromium] › test\e2e\enterprise-ui-v6v7\public-api-candidates.spec.ts:23:5 › J01 문의2만·두 공개 가격 후보의 부분비용/공수 누락·서버 고정·정정·현재권리와 모바일 
+  3 passed (2.2m)

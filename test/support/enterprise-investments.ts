@@ -12,8 +12,9 @@ import { ORG_ID, USER_ID } from './platform-db'
 export async function createInvestmentFixture(
   currency = 'KRW',
   dataMode: 'demo' | 'customer' = 'customer',
+  onQuery?: (query: string) => void,
 ) {
-  const fixture = await createProjectHttpFixture(),
+  const fixture = await createProjectHttpFixture(onQuery),
     unitOfWork = new DrizzleEnterpriseUnitOfWork(fixture.database.db)
   const scope = { organizationId: ORG_ID, dataMode },
     period = { start: '2026-10-01T00:00:00Z', end: '2027-10-01T00:00:00Z', timeZone: 'UTC' },

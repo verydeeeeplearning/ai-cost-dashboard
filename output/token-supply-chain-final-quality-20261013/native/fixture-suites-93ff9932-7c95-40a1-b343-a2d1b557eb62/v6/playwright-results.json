@@ -1,0 +1,1825 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\node_modules\\.pnpm\\@playwright+test@1.63.0\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--config",
+      "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\fixture-stage.config.ts"
+    ],
+    "configFile": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\fixture-stage.config.ts",
+    "rootDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/output/token-supply-chain-final-quality-20261013/native/fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62/v6/browser",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "enterprise-ui-v6v7/baseline-mapping.spec.ts",
+          "enterprise-ui-v6v7/boundaries.spec.ts",
+          "enterprise-ui-v6v7/budget-link-journey.spec.ts",
+          "enterprise-ui-v6v7/journeys.spec.ts",
+          "enterprise-ui-v6v7/keyboard-fields.spec.ts",
+          "enterprise-ui-v6v7/native-zoom.spec.ts",
+          "enterprise-ui-v6v7/operations-policy.spec.ts",
+          "enterprise-ui-v6v7/product-conditions.spec.ts",
+          "enterprise-ui-v6v7/product-revenue.spec.ts",
+          "enterprise-ui-v6v7/project-budget.spec.ts",
+          "enterprise-ui-v6v7/repair.spec.ts",
+          "enterprise-ui-v6v7/shell-context.spec.ts",
+          "enterprise-ui-v6v7/source-adoption.spec.ts",
+          "enterprise-ui-v6v7/states.spec.ts",
+          "enterprise-ui-v6v7/tca-lineage.spec.ts",
+          "enterprise-ui-v6v7/zz-current-rights.spec.ts"
+        ],
+        "timeout": 300000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\\v6\\playwright-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "enterprise-ui-v6v7\\baseline-mapping.spec.ts",
+      "file": "enterprise-ui-v6v7/baseline-mapping.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "기존 mapping GET: 고정 참조 적용·무쓰기·재방문·current read 회수 시 상세 숨김",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 23495,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T11:05:56.705Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dde6412c75d20695259c-6dbcd67f5aa784c6c8ef",
+          "file": "enterprise-ui-v6v7/baseline-mapping.spec.ts",
+          "line": 12,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "enterprise-ui-v6v7\\boundaries.spec.ts",
+      "file": "enterprise-ui-v6v7/boundaries.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "V6 U01: 11 실제 화면을 다섯 viewport로 읽고 본문 넘침을 계측한다",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 600000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 113129,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T11:06:20.472Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dff649f4e1a426a6ef39-72a882d020c1fe0f493e",
+          "file": "enterprise-ui-v6v7/boundaries.spec.ts",
+          "line": 118,
+          "column": 5
+        },
+        {
+          "title": "V6 U04: 200% CSS 확대·긴 한국어·회색조에서 핵심 본문을 계측한다",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 52062,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('table', { name: '서버 고정 TC 비용 행' })\nExpected: visible\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('table', { name: '서버 고정 TC 비용 행' }) with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('table', { name: '서버 고정 TC 비용 행' })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('table', { name: '서버 고정 TC 비용 행' })\nExpected: visible\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('table', { name: '서버 고정 TC 비용 행' }) with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('table', { name: '서버 고정 TC 비용 행' })\u001b[22m\n\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\boundaries.spec.ts:178:68",
+                    "location": {
+                      "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\boundaries.spec.ts",
+                      "column": 68,
+                      "line": 178
+                    },
+                    "snippet": "  176 |   const initial = await stats(request)\n  177 |   await ready(page, 'economics', `?tcaRun=${initial.initialRunId}`)\n> 178 |   await expect(page.getByRole('table', { name: '서버 고정 TC 비용 행' })).toBeVisible()\n      |                                                                    ^\n  179 |   await page.evaluate(() => {\n  180 |     document.documentElement.style.zoom = '2'\n  181 |     document.documentElement.style.filter = 'grayscale(1)'"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\boundaries.spec.ts",
+                        "column": 68,
+                        "line": 178
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('table', { name: '서버 고정 TC 비용 행' })\nExpected: visible\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('table', { name: '서버 고정 TC 비용 행' }) with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('table', { name: '서버 고정 TC 비용 행' })\u001b[22m\n\n\n  176 |   const initial = await stats(request)\n  177 |   await ready(page, 'economics', `?tcaRun=${initial.initialRunId}`)\n> 178 |   await expect(page.getByRole('table', { name: '서버 고정 TC 비용 행' })).toBeVisible()\n      |                                                                    ^\n  179 |   await page.evaluate(() => {\n  180 |     document.documentElement.style.zoom = '2'\n  181 |     document.documentElement.style.filter = 'grayscale(1)'\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\boundaries.spec.ts:178:68"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T11:08:13.613Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\\v6\\browser\\enterprise-ui-v6v7-boundar-f0af1--확대·긴-한국어·회색조에서-핵심-본문을-계측한다-chromium\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\\v6\\browser\\enterprise-ui-v6v7-boundar-f0af1--확대·긴-한국어·회색조에서-핵심-본문을-계측한다-chromium\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\\v6\\browser\\enterprise-ui-v6v7-boundar-f0af1--확대·긴-한국어·회색조에서-핵심-본문을-계측한다-chromium\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\boundaries.spec.ts",
+                    "column": 68,
+                    "line": 178
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "dff649f4e1a426a6ef39-3f65543d4dadb603afdb",
+          "file": "enterprise-ui-v6v7/boundaries.spec.ts",
+          "line": 147,
+          "column": 5
+        },
+        {
+          "title": "V6 UX02: 모바일 메뉴 Escape·현재 항목 재선택·초점 복귀 원래 oracle",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 32279,
+                  "error": {
+                    "message": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('link', { name: '전사 현황', exact: true })\u001b[22m\n",
+                    "stack": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('link', { name: '전사 현황', exact: true })\u001b[22m\n\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\boundaries.spec.ts:236:64",
+                    "location": {
+                      "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\boundaries.spec.ts",
+                      "column": 64,
+                      "line": 236
+                    },
+                    "snippet": "  234 |   if (!escaped) await menu.click()\n  235 |   await menu.click()\n> 236 |   await page.getByRole('link', { name: '전사 현황', exact: true }).click()\n      |                                                                ^\n  237 |   const closed = (await menu.getAttribute('aria-expanded')) === 'false'\n  238 |   await fact(page, 'UX02', 'mobile-current-reselect', closed, { closed })\n  239 |   await evidence(page, request, 'mobile-current-reselect')"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\boundaries.spec.ts",
+                        "column": 64,
+                        "line": 236
+                      },
+                      "message": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('link', { name: '전사 현황', exact: true })\u001b[22m\n\n\n  234 |   if (!escaped) await menu.click()\n  235 |   await menu.click()\n> 236 |   await page.getByRole('link', { name: '전사 현황', exact: true }).click()\n      |                                                                ^\n  237 |   const closed = (await menu.getAttribute('aria-expanded')) === 'false'\n  238 |   await fact(page, 'UX02', 'mobile-current-reselect', closed, { closed })\n  239 |   await evidence(page, request, 'mobile-current-reselect')\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\boundaries.spec.ts:236:64"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T11:09:07.093Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\\v6\\browser\\enterprise-ui-v6v7-boundar-74dcb-e·현재-항목-재선택·초점-복귀-원래-oracle-chromium\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\\v6\\browser\\enterprise-ui-v6v7-boundar-74dcb-e·현재-항목-재선택·초점-복귀-원래-oracle-chromium\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\\v6\\browser\\enterprise-ui-v6v7-boundar-74dcb-e·현재-항목-재선택·초점-복귀-원래-oracle-chromium\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\boundaries.spec.ts",
+                    "column": 64,
+                    "line": 236
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "dff649f4e1a426a6ef39-b170cd9730c8bfff2646",
+          "file": "enterprise-ui-v6v7/boundaries.spec.ts",
+          "line": 219,
+          "column": 5
+        },
+        {
+          "title": "V6 TC: 키보드 취소·한 번 저장·재방문·비용 입력 오류·빈/부분/전체 행동 원래 oracle",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 32576,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('tca-fingerprint')\nExpected: visible\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByTestId('tca-fingerprint') with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('tca-fingerprint')\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('tca-fingerprint')\nExpected: visible\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByTestId('tca-fingerprint') with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('tca-fingerprint')\u001b[22m\n\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\boundaries.spec.ts:268:53",
+                    "location": {
+                      "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\boundaries.spec.ts",
+                      "column": 53,
+                      "line": 268
+                    },
+                    "snippet": "  266 |       el.click()\n  267 |     })\n> 268 |   await expect(page.getByTestId('tca-fingerprint')).toBeVisible()\n      |                                                     ^\n  269 |   expect((await stats(request)).counts.tca).toBe(before.tca! + 1)\n  270 |   const fingerprint = await page.getByTestId('tca-fingerprint').innerText(),\n  271 |     url = page.url(),"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\boundaries.spec.ts",
+                        "column": 53,
+                        "line": 268
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('tca-fingerprint')\nExpected: visible\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByTestId('tca-fingerprint') with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('tca-fingerprint')\u001b[22m\n\n\n  266 |       el.click()\n  267 |     })\n> 268 |   await expect(page.getByTestId('tca-fingerprint')).toBeVisible()\n      |                                                     ^\n  269 |   expect((await stats(request)).counts.tca).toBe(before.tca! + 1)\n  270 |   const fingerprint = await page.getByTestId('tca-fingerprint').innerText(),\n  271 |     url = page.url(),\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\boundaries.spec.ts:268:53"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T11:09:40.525Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\\v6\\browser\\enterprise-ui-v6v7-boundar-e3c4a--입력-오류·빈-부분-전체-행동-원래-oracle-chromium\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\\v6\\browser\\enterprise-ui-v6v7-boundar-e3c4a--입력-오류·빈-부분-전체-행동-원래-oracle-chromium\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\\v6\\browser\\enterprise-ui-v6v7-boundar-e3c4a--입력-오류·빈-부분-전체-행동-원래-oracle-chromium\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\boundaries.spec.ts",
+                    "column": 53,
+                    "line": 268
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "dff649f4e1a426a6ef39-f5d6f74eb4547ef18658",
+          "file": "enterprise-ui-v6v7/boundaries.spec.ts",
+          "line": 242,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "enterprise-ui-v6v7\\budget-link-journey.spec.ts",
+      "file": "enterprise-ui-v6v7/budget-link-journey.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "J06 같은 USD 고정 원본: 두 독립 승인→명시적 canonical 기간 매핑→예약→연결→재방문·CAS·권한",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 20473,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T11:10:14.090Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b4320e633ed0758ff5b4-14560717dce6f789aa07",
+          "file": "enterprise-ui-v6v7/budget-link-journey.spec.ts",
+          "line": 12,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "enterprise-ui-v6v7\\journeys.spec.ts",
+      "file": "enterprise-ui-v6v7/journeys.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "J02 정확 공수 260/3→−80시간과 J13 수요·J14 계획 저장의 actual HTTP 참조",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4080,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T11:10:34.815Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "406540c8bb068e1f68e3-4ba6f562f2f7314aef83",
+          "file": "enterprise-ui-v6v7/journeys.spec.ts",
+          "line": 85,
+          "column": 5
+        },
+        {
+          "title": "J01/J03/J04/J05/J06 원래 여정에 필요한 실제 조작 포트의 재현",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 13824,
+                  "error": {
+                    "message": "Error: EE-UX-01: organization-period-context\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                    "stack": "Error: EE-UX-01: organization-period-context\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at fact (C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\journeys.spec.ts:71:39)\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\journeys.spec.ts:170:3",
+                    "location": {
+                      "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\journeys.spec.ts",
+                      "column": 39,
+                      "line": 71
+                    },
+                    "snippet": "  69 |     JSON.stringify({ id, pass, details, url: page.url() }, null, 2),\n  70 |   )\n> 71 |   expect.soft(pass, `${id}: ${name}`).toBe(true)\n     |                                       ^\n  72 | }\n  73 | test.afterEach(async ({ request }) => {\n  74 |   await control(request, {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\journeys.spec.ts",
+                        "column": 39,
+                        "line": 71
+                      },
+                      "message": "Error: EE-UX-01: organization-period-context\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  69 |     JSON.stringify({ id, pass, details, url: page.url() }, null, 2),\n  70 |   )\n> 71 |   expect.soft(pass, `${id}: ${name}`).toBe(true)\n     |                                       ^\n  72 | }\n  73 | test.afterEach(async ({ request }) => {\n  74 |   await control(request, {\n    at fact (C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\journeys.spec.ts:71:39)\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\journeys.spec.ts:170:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T11:10:38.912Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\\v6\\browser\\enterprise-ui-v6v7-journey-45097-J06-원래-여정에-필요한-실제-조작-포트의-재현-chromium\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\\v6\\browser\\enterprise-ui-v6v7-journey-45097-J06-원래-여정에-필요한-실제-조작-포트의-재현-chromium\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\\v6\\browser\\enterprise-ui-v6v7-journey-45097-J06-원래-여정에-필요한-실제-조작-포트의-재현-chromium\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\journeys.spec.ts",
+                    "column": 39,
+                    "line": 71
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "406540c8bb068e1f68e3-7fdd6b482aa74b0955f9",
+          "file": "enterprise-ui-v6v7/journeys.spec.ts",
+          "line": 156,
+          "column": 5
+        },
+        {
+          "title": "J07 일부 결과 실적 정정은 새 개정·경제 평가를 만들고 과거 결과를 보존한다",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 32539,
+                  "error": {
+                    "message": "TimeoutError: locator.setInputFiles: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('합성 실적 파일')\u001b[22m\n",
+                    "stack": "TimeoutError: locator.setInputFiles: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('합성 실적 파일')\u001b[22m\n\n    at upload (C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\journeys.spec.ts:266:5)\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\journeys.spec.ts:275:3",
+                    "location": {
+                      "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\journeys.spec.ts",
+                      "column": 5,
+                      "line": 266
+                    },
+                    "snippet": "  264 |     rows[0].outcomeId = rows[0].sourceRecordKey\n  265 |     rows[0].status = status\n> 266 |     await page.getByLabel('합성 실적 파일').setInputFiles({\n      |     ^\n  267 |       name: `${status}.json`,\n  268 |       mimeType: 'application/json',\n  269 |       buffer: Buffer.from(JSON.stringify(rows)),"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\journeys.spec.ts",
+                        "column": 5,
+                        "line": 266
+                      },
+                      "message": "TimeoutError: locator.setInputFiles: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByLabel('합성 실적 파일')\u001b[22m\n\n\n  264 |     rows[0].outcomeId = rows[0].sourceRecordKey\n  265 |     rows[0].status = status\n> 266 |     await page.getByLabel('합성 실적 파일').setInputFiles({\n      |     ^\n  267 |       name: `${status}.json`,\n  268 |       mimeType: 'application/json',\n  269 |       buffer: Buffer.from(JSON.stringify(rows)),\n    at upload (C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\journeys.spec.ts:266:5)\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\journeys.spec.ts:275:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T11:10:53.939Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\\v6\\browser\\enterprise-ui-v6v7-journey-2ad81-새-개정·경제-평가를-만들고-과거-결과를-보존한다-chromium\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\\v6\\browser\\enterprise-ui-v6v7-journey-2ad81-새-개정·경제-평가를-만들고-과거-결과를-보존한다-chromium\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\\v6\\browser\\enterprise-ui-v6v7-journey-2ad81-새-개정·경제-평가를-만들고-과거-결과를-보존한다-chromium\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\journeys.spec.ts",
+                    "column": 5,
+                    "line": 266
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "406540c8bb068e1f68e3-40cb2d6ac30b3b08c9a2",
+          "file": "enterprise-ui-v6v7/journeys.spec.ts",
+          "line": 253,
+          "column": 5
+        },
+        {
+          "title": "J09 상품 수요·요금·한도·미확인 비용과 예상 매출의 actual 고정 개정",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4856,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T11:11:28.112Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "406540c8bb068e1f68e3-c2b68f3cce6c17ebce1e",
+          "file": "enterprise-ui-v6v7/journeys.spec.ts",
+          "line": 339,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "enterprise-ui-v6v7\\keyboard-fields.spec.ts",
+      "file": "enterprise-ui-v6v7/keyboard-fields.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "소유 키보드·오류 복원: Goodput 음수/자릿수·작은 양수/빈 값, 상세 보기 Arrow/Home/End·재방문",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10875,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T11:11:33.376Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b06838586f273ada938d-1967ead1114cf2fce3f9",
+          "file": "enterprise-ui-v6v7/keyboard-fields.spec.ts",
+          "line": 7,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "enterprise-ui-v6v7\\native-zoom.spec.ts",
+      "file": "enterprise-ui-v6v7/native-zoom.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "native Chrome 200%: 전용 persistent profile에서 실제 탭 zoom과 11화면 reflow",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 4906,
+                  "error": {
+                    "message": "Error: browserType.launchPersistentContext: Target page, context or browser has been closed\nBrowser logs:\n\n<launching> C:/Users/aquap/AppData/Local/ms-playwright/chromium-1243/chrome-win64/chrome.exe --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --disable-extensions-except=C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\support\\enterprise-ui-v6v7-zoom-extension --load-extension=C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\support\\enterprise-ui-v6v7-zoom-extension --window-size=1440,900 --user-data-dir=C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\\v6\\evidence\\native-zoom\\profile-67a1a579-1619-404c-a61e-4bb6a29df050 --remote-debugging-pipe about:blank\n<launched> pid=57272\n[pid=57272][err] [1013/201144.347:ERROR:third_party\\crashpad\\crashpad\\util\\win\\registration_protocol_win.cc:136] TransactNamedPipe: 파이프가 끝났습니다. (0x6D)\n[pid=57272][err] [57272:99720:1013/201144.460:ERROR:components\\viz\\host\\persistent_cache_sandboxed_file_factory.cc:84] Failed to create cache directory: C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\\v6\\evidence\\native-zoom\\profile-67a1a579-1619-404c-a61e-4bb6a29df050\\GPUPersistentCache: 지정된 경로를 찾을 수 없습니다. (0x3)\n[pid=57272][err] [57272:62240:1013/201144.460:ERROR:components\\viz\\host\\persistent_cache_sandboxed_file_factory.cc:153] Failed to open persistent cache files in directory \"C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\\v6\\evidence\\native-zoom\\profile-67a1a579-1619-404c-a61e-4bb6a29df050\\GPUPersistentCache\\DawnGraphiteCache\\MEWXC45O3P3R4TOUNO3XIW6SYETDRVMU\", error: 2: 지정된 경로를 찾을 수 없습니다. (0x3)\n[pid=57272][err] [57272:42324:1013/201144.467:ERROR:components\\segmentation_platform\\internal\\database\\ukm_database_backend.cc:142] Failed to open UKM database: -4 sql::Database is not opened.\nCall log:\n\u001b[2m  - <launching> C:/Users/aquap/AppData/Local/ms-playwright/chromium-1243/chrome-win64/chrome.exe --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --disable-extensions-except=C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\support\\enterprise-ui-v6v7-zoom-extension --load-extension=C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\support\\enterprise-ui-v6v7-zoom-extension --window-size=1440,900 --user-data-dir=C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\\v6\\evidence\\native-zoom\\profile-67a1a579-1619-404c-a61e-4bb6a29df050 --remote-debugging-pipe about:blank\u001b[22m\n\u001b[2m  - <launched> pid=57272\u001b[22m\n\u001b[2m  - [pid=57272][err] [1013/201144.347:ERROR:third_party\\crashpad\\crashpad\\util\\win\\registration_protocol_win.cc:136] TransactNamedPipe: 파이프가 끝났습니다. (0x6D)\u001b[22m\n\u001b[2m  - [pid=57272][err] [57272:99720:1013/201144.460:ERROR:components\\viz\\host\\persistent_cache_sandboxed_file_factory.cc:84] Failed to create cache directory: C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\\v6\\evidence\\native-zoom\\profile-67a1a579-1619-404c-a61e-4bb6a29df050\\GPUPersistentCache: 지정된 경로를 찾을 수 없습니다. (0x3)\u001b[22m\n\u001b[2m  - [pid=57272][err] [57272:62240:1013/201144.460:ERROR:components\\viz\\host\\persistent_cache_sandboxed_file_factory.cc:153] Failed to open persistent cache files in directory \"C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\\v6\\evidence\\native-zoom\\profile-67a1a579-1619-404c-a61e-4bb6a29df050\\GPUPersistentCache\\DawnGraphiteCache\\MEWXC45O3P3R4TOUNO3XIW6SYETDRVMU\", error: 2: 지정된 경로를 찾을 수 없습니다. (0x3)\u001b[22m\n\u001b[2m  - [pid=57272][err] [57272:42324:1013/201144.467:ERROR:components\\segmentation_platform\\internal\\database\\ukm_database_backend.cc:142] Failed to open UKM database: -4 sql::Database is not opened.\u001b[22m\n\u001b[2m  - [pid=57272] <gracefully close start>\u001b[22m\n\u001b[2m  - [pid=57272] <kill>\u001b[22m\n\u001b[2m  - [pid=57272] <will force kill>\u001b[22m\n\u001b[2m  - [pid=57272] taskkill stderr: ����: ���μ��� \"57272\"��(��) ã�� �� �����ϴ�.\u001b[22m\n\u001b[2m  - [pid=57272] <process did exit: exitCode=0, signal=null>\u001b[22m\n\u001b[2m  - [pid=57272] starting temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=57272] finished temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=57272] <gracefully close end>\u001b[22m\n",
+                    "stack": "Error: browserType.launchPersistentContext: Target page, context or browser has been closed\nBrowser logs:\n\n<launching> C:/Users/aquap/AppData/Local/ms-playwright/chromium-1243/chrome-win64/chrome.exe --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --disable-extensions-except=C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\support\\enterprise-ui-v6v7-zoom-extension --load-extension=C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\support\\enterprise-ui-v6v7-zoom-extension --window-size=1440,900 --user-data-dir=C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\\v6\\evidence\\native-zoom\\profile-67a1a579-1619-404c-a61e-4bb6a29df050 --remote-debugging-pipe about:blank\n<launched> pid=57272\n[pid=57272][err] [1013/201144.347:ERROR:third_party\\crashpad\\crashpad\\util\\win\\registration_protocol_win.cc:136] TransactNamedPipe: 파이프가 끝났습니다. (0x6D)\n[pid=57272][err] [57272:99720:1013/201144.460:ERROR:components\\viz\\host\\persistent_cache_sandboxed_file_factory.cc:84] Failed to create cache directory: C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\\v6\\evidence\\native-zoom\\profile-67a1a579-1619-404c-a61e-4bb6a29df050\\GPUPersistentCache: 지정된 경로를 찾을 수 없습니다. (0x3)\n[pid=57272][err] [57272:62240:1013/201144.460:ERROR:components\\viz\\host\\persistent_cache_sandboxed_file_factory.cc:153] Failed to open persistent cache files in directory \"C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\\v6\\evidence\\native-zoom\\profile-67a1a579-1619-404c-a61e-4bb6a29df050\\GPUPersistentCache\\DawnGraphiteCache\\MEWXC45O3P3R4TOUNO3XIW6SYETDRVMU\", error: 2: 지정된 경로를 찾을 수 없습니다. (0x3)\n[pid=57272][err] [57272:42324:1013/201144.467:ERROR:components\\segmentation_platform\\internal\\database\\ukm_database_backend.cc:142] Failed to open UKM database: -4 sql::Database is not opened.\nCall log:\n\u001b[2m  - <launching> C:/Users/aquap/AppData/Local/ms-playwright/chromium-1243/chrome-win64/chrome.exe --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --disable-extensions-except=C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\support\\enterprise-ui-v6v7-zoom-extension --load-extension=C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\support\\enterprise-ui-v6v7-zoom-extension --window-size=1440,900 --user-data-dir=C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\\v6\\evidence\\native-zoom\\profile-67a1a579-1619-404c-a61e-4bb6a29df050 --remote-debugging-pipe about:blank\u001b[22m\n\u001b[2m  - <launched> pid=57272\u001b[22m\n\u001b[2m  - [pid=57272][err] [1013/201144.347:ERROR:third_party\\crashpad\\crashpad\\util\\win\\registration_protocol_win.cc:136] TransactNamedPipe: 파이프가 끝났습니다. (0x6D)\u001b[22m\n\u001b[2m  - [pid=57272][err] [57272:99720:1013/201144.460:ERROR:components\\viz\\host\\persistent_cache_sandboxed_file_factory.cc:84] Failed to create cache directory: C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\\v6\\evidence\\native-zoom\\profile-67a1a579-1619-404c-a61e-4bb6a29df050\\GPUPersistentCache: 지정된 경로를 찾을 수 없습니다. (0x3)\u001b[22m\n\u001b[2m  - [pid=57272][err] [57272:62240:1013/201144.460:ERROR:components\\viz\\host\\persistent_cache_sandboxed_file_factory.cc:153] Failed to open persistent cache files in directory \"C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\\v6\\evidence\\native-zoom\\profile-67a1a579-1619-404c-a61e-4bb6a29df050\\GPUPersistentCache\\DawnGraphiteCache\\MEWXC45O3P3R4TOUNO3XIW6SYETDRVMU\", error: 2: 지정된 경로를 찾을 수 없습니다. (0x3)\u001b[22m\n\u001b[2m  - [pid=57272][err] [57272:42324:1013/201144.467:ERROR:components\\segmentation_platform\\internal\\database\\ukm_database_backend.cc:142] Failed to open UKM database: -4 sql::Database is not opened.\u001b[22m\n\u001b[2m  - [pid=57272] <gracefully close start>\u001b[22m\n\u001b[2m  - [pid=57272] <kill>\u001b[22m\n\u001b[2m  - [pid=57272] <will force kill>\u001b[22m\n\u001b[2m  - [pid=57272] taskkill stderr: ����: ���μ��� \"57272\"��(��) ã�� �� �����ϴ�.\u001b[22m\n\u001b[2m  - [pid=57272] <process did exit: exitCode=0, signal=null>\u001b[22m\n\u001b[2m  - [pid=57272] starting temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=57272] finished temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=57272] <gracefully close end>\u001b[22m\n\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\native-zoom.spec.ts:19:19",
+                    "location": {
+                      "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\native-zoom.spec.ts",
+                      "column": 19,
+                      "line": 19
+                    },
+                    "snippet": "  17 | test('native Chrome 200%: 전용 persistent profile에서 실제 탭 zoom과 11화면 reflow', async () => {\n  18 |   const extension = resolve('test/support/enterprise-ui-v6v7-zoom-extension')\n> 19 |   const context = await chromium.launchPersistentContext(\n     |                   ^\n  20 |     resolve(output, `profile-${randomUUID()}`),\n  21 |     {\n  22 |       executablePath:"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\native-zoom.spec.ts",
+                        "column": 19,
+                        "line": 19
+                      },
+                      "message": "Error: browserType.launchPersistentContext: Target page, context or browser has been closed\nBrowser logs:\n\n<launching> C:/Users/aquap/AppData/Local/ms-playwright/chromium-1243/chrome-win64/chrome.exe --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --disable-extensions-except=C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\support\\enterprise-ui-v6v7-zoom-extension --load-extension=C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\support\\enterprise-ui-v6v7-zoom-extension --window-size=1440,900 --user-data-dir=C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\\v6\\evidence\\native-zoom\\profile-67a1a579-1619-404c-a61e-4bb6a29df050 --remote-debugging-pipe about:blank\n<launched> pid=57272\n[pid=57272][err] [1013/201144.347:ERROR:third_party\\crashpad\\crashpad\\util\\win\\registration_protocol_win.cc:136] TransactNamedPipe: 파이프가 끝났습니다. (0x6D)\n[pid=57272][err] [57272:99720:1013/201144.460:ERROR:components\\viz\\host\\persistent_cache_sandboxed_file_factory.cc:84] Failed to create cache directory: C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\\v6\\evidence\\native-zoom\\profile-67a1a579-1619-404c-a61e-4bb6a29df050\\GPUPersistentCache: 지정된 경로를 찾을 수 없습니다. (0x3)\n[pid=57272][err] [57272:62240:1013/201144.460:ERROR:components\\viz\\host\\persistent_cache_sandboxed_file_factory.cc:153] Failed to open persistent cache files in directory \"C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\\v6\\evidence\\native-zoom\\profile-67a1a579-1619-404c-a61e-4bb6a29df050\\GPUPersistentCache\\DawnGraphiteCache\\MEWXC45O3P3R4TOUNO3XIW6SYETDRVMU\", error: 2: 지정된 경로를 찾을 수 없습니다. (0x3)\n[pid=57272][err] [57272:42324:1013/201144.467:ERROR:components\\segmentation_platform\\internal\\database\\ukm_database_backend.cc:142] Failed to open UKM database: -4 sql::Database is not opened.\nCall log:\n\u001b[2m  - <launching> C:/Users/aquap/AppData/Local/ms-playwright/chromium-1243/chrome-win64/chrome.exe --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --disable-extensions-except=C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\support\\enterprise-ui-v6v7-zoom-extension --load-extension=C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\support\\enterprise-ui-v6v7-zoom-extension --window-size=1440,900 --user-data-dir=C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\\v6\\evidence\\native-zoom\\profile-67a1a579-1619-404c-a61e-4bb6a29df050 --remote-debugging-pipe about:blank\u001b[22m\n\u001b[2m  - <launched> pid=57272\u001b[22m\n\u001b[2m  - [pid=57272][err] [1013/201144.347:ERROR:third_party\\crashpad\\crashpad\\util\\win\\registration_protocol_win.cc:136] TransactNamedPipe: 파이프가 끝났습니다. (0x6D)\u001b[22m\n\u001b[2m  - [pid=57272][err] [57272:99720:1013/201144.460:ERROR:components\\viz\\host\\persistent_cache_sandboxed_file_factory.cc:84] Failed to create cache directory: C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\\v6\\evidence\\native-zoom\\profile-67a1a579-1619-404c-a61e-4bb6a29df050\\GPUPersistentCache: 지정된 경로를 찾을 수 없습니다. (0x3)\u001b[22m\n\u001b[2m  - [pid=57272][err] [57272:62240:1013/201144.460:ERROR:components\\viz\\host\\persistent_cache_sandboxed_file_factory.cc:153] Failed to open persistent cache files in directory \"C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\\v6\\evidence\\native-zoom\\profile-67a1a579-1619-404c-a61e-4bb6a29df050\\GPUPersistentCache\\DawnGraphiteCache\\MEWXC45O3P3R4TOUNO3XIW6SYETDRVMU\", error: 2: 지정된 경로를 찾을 수 없습니다. (0x3)\u001b[22m\n\u001b[2m  - [pid=57272][err] [57272:42324:1013/201144.467:ERROR:components\\segmentation_platform\\internal\\database\\ukm_database_backend.cc:142] Failed to open UKM database: -4 sql::Database is not opened.\u001b[22m\n\u001b[2m  - [pid=57272] <gracefully close start>\u001b[22m\n\u001b[2m  - [pid=57272] <kill>\u001b[22m\n\u001b[2m  - [pid=57272] <will force kill>\u001b[22m\n\u001b[2m  - [pid=57272] taskkill stderr: ����: ���μ��� \"57272\"��(��) ã�� �� �����ϴ�.\u001b[22m\n\u001b[2m  - [pid=57272] <process did exit: exitCode=0, signal=null>\u001b[22m\n\u001b[2m  - [pid=57272] starting temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=57272] finished temporary directories cleanup\u001b[22m\n\u001b[2m  - [pid=57272] <gracefully close end>\u001b[22m\n\n\n  17 | test('native Chrome 200%: 전용 persistent profile에서 실제 탭 zoom과 11화면 reflow', async () => {\n  18 |   const extension = resolve('test/support/enterprise-ui-v6v7-zoom-extension')\n> 19 |   const context = await chromium.launchPersistentContext(\n     |                   ^\n  20 |     resolve(output, `profile-${randomUUID()}`),\n  21 |     {\n  22 |       executablePath:\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\native-zoom.spec.ts:19:19"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T11:11:44.270Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\\v6\\browser\\enterprise-ui-v6v7-native--4ff89-le에서-실제-탭-zoom과-11화면-reflow-chromium\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\\v6\\browser\\enterprise-ui-v6v7-native--4ff89-le에서-실제-탭-zoom과-11화면-reflow-chromium\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\native-zoom.spec.ts",
+                    "column": 19,
+                    "line": 19
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "ab0dc58dc6f7338e94cc-e17a1fabe119ef5e101a",
+          "file": "enterprise-ui-v6v7/native-zoom.spec.ts",
+          "line": 17,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "enterprise-ui-v6v7\\operations-policy.spec.ts",
+      "file": "enterprise-ui-v6v7/operations-policy.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "운영 수요: 대기·거절·대체와 변경 한도의 실제 고정 개정, 운영 적용 구분",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3253,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T11:11:49.891Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "613949610fd1b57162b4-f9fbaa6849e455b04475",
+          "file": "enterprise-ui-v6v7/operations-policy.spec.ts",
+          "line": 6,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "enterprise-ui-v6v7\\product-conditions.spec.ts",
+      "file": "enterprise-ui-v6v7/product-conditions.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "J09 상품 전체 조건: 지원·증분·품질·요금 실제 저장/복원·고정 preview·유리/불리/미확인·invalid 무쓰기",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7897,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T11:11:53.376Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1fab6912f2d77b86e319-26fbee988bf2e64004e5",
+          "file": "enterprise-ui-v6v7/product-conditions.spec.ts",
+          "line": 11,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "enterprise-ui-v6v7\\product-revenue.spec.ts",
+      "file": "enterprise-ui-v6v7/product-revenue.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "상품 매출 mock: 실제 import·validate·취소·반복 확정·동일자료 정정/재방문·부분 미산정·실매출 분리",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7576,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T11:12:01.302Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2790f249746215d875de-2b7d989bdf9aaf47cd5c",
+          "file": "enterprise-ui-v6v7/product-revenue.spec.ts",
+          "line": 7,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "enterprise-ui-v6v7\\project-budget.spec.ts",
+      "file": "enterprise-ui-v6v7/project-budget.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "독립 원래 계획 예산: 취소·중복 클릭·실제 CAS/read·재방문·Enterprise 승인 별도",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3859,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T11:12:08.898Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f187f994d2b16c17c277-af6c77c93c07c36d7190",
+          "file": "enterprise-ui-v6v7/project-budget.spec.ts",
+          "line": 8,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "enterprise-ui-v6v7\\repair.spec.ts",
+      "file": "enterprise-ui-v6v7/repair.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "수리 TC: 900만×6개월·미확인1·0.001·작은 양수·큰 금액·drawer·과거 고정 보존",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 42341,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('tc-fixed-unit-cost')\nExpected substring: \u001b[32m\"0.001 KRW\"\u001b[39m\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByTestId('tc-fixed-unit-cost') with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('tc-fixed-unit-cost')\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('tc-fixed-unit-cost')\nExpected substring: \u001b[32m\"0.001 KRW\"\u001b[39m\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByTestId('tc-fixed-unit-cost') with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('tc-fixed-unit-cost')\u001b[22m\n\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\repair.spec.ts:102:56",
+                    "location": {
+                      "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\repair.spec.ts",
+                      "column": 56,
+                      "line": 102
+                    },
+                    "snippet": "  100 |   await click(page, '서버 TC 고정 저장')\n  101 |   await click(page, '고정 저장 확인')\n> 102 |   await expect(page.getByTestId('tc-fixed-unit-cost')).toContainText('0.001 KRW')\n      |                                                        ^\n  103 |   const fingerprint = await page.getByTestId('tca-fingerprint').innerText(),\n  104 |     run = new URL(page.url()).searchParams.get('tcaRun')!\n  105 |   const drawer = page"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\repair.spec.ts",
+                        "column": 56,
+                        "line": 102
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('tc-fixed-unit-cost')\nExpected substring: \u001b[32m\"0.001 KRW\"\u001b[39m\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByTestId('tc-fixed-unit-cost') with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('tc-fixed-unit-cost')\u001b[22m\n\n\n  100 |   await click(page, '서버 TC 고정 저장')\n  101 |   await click(page, '고정 저장 확인')\n> 102 |   await expect(page.getByTestId('tc-fixed-unit-cost')).toContainText('0.001 KRW')\n      |                                                        ^\n  103 |   const fingerprint = await page.getByTestId('tca-fingerprint').innerText(),\n  104 |     run = new URL(page.url()).searchParams.get('tcaRun')!\n  105 |   const drawer = page\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\repair.spec.ts:102:56"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T11:12:12.790Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\\v6\\browser\\enterprise-ui-v6v7-repair--8dc79-·작은-양수·큰-금액·drawer·과거-고정-보존-chromium\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\\v6\\browser\\enterprise-ui-v6v7-repair--8dc79-·작은-양수·큰-금액·drawer·과거-고정-보존-chromium\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\\v6\\browser\\enterprise-ui-v6v7-repair--8dc79-·작은-양수·큰-금액·drawer·과거-고정-보존-chromium\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\repair.spec.ts",
+                    "column": 56,
+                    "line": 102
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "ae82549d17d3e2ec64f6-4e35d9dca93be6f07fbb",
+          "file": "enterprise-ui-v6v7/repair.spec.ts",
+          "line": 53,
+          "column": 5
+        },
+        {
+          "title": "수리 실적: 공수·품질 종류별 HTTP 저장·정정·재방문과 합성 계획",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 32447,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeEnabled\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('button', { name: '같은 종류의 합성 실적 예시 불러오기', exact: true })\nExpected: enabled\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeEnabled\" getByRole('button', { name: '같은 종류의 합성 실적 예시 불러오기', exact: true }) with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: '같은 종류의 합성 실적 예시 불러오기', exact: true })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeEnabled\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('button', { name: '같은 종류의 합성 실적 예시 불러오기', exact: true })\nExpected: enabled\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeEnabled\" getByRole('button', { name: '같은 종류의 합성 실적 예시 불러오기', exact: true }) with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: '같은 종류의 합성 실적 예시 불러오기', exact: true })\u001b[22m\n\n    at click (C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\repair-flows.ts:4:24)\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\repair.spec.ts:161:16",
+                    "location": {
+                      "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\repair-flows.ts",
+                      "column": 24,
+                      "line": 4
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39menterprise-ui-v6v7\\repair-flows.ts:4\n\n  2 | export async function click(page: Page, name: string) {\n  3 |   const button = page.getByRole('button', { name, exact: true })\n> 4 |   await expect(button).toBeEnabled()\n    |                        ^\n  5 |   await button.click()\n  6 | }\n  7 | async function categoryScope(page: Page, included: string[]) {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\repair-flows.ts",
+                        "column": 24,
+                        "line": 4
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeEnabled\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('button', { name: '같은 종류의 합성 실적 예시 불러오기', exact: true })\nExpected: enabled\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeEnabled\" getByRole('button', { name: '같은 종류의 합성 실적 예시 불러오기', exact: true }) with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: '같은 종류의 합성 실적 예시 불러오기', exact: true })\u001b[22m\n\n\n   at enterprise-ui-v6v7\\repair-flows.ts:4\n\n  2 | export async function click(page: Page, name: string) {\n  3 |   const button = page.getByRole('button', { name, exact: true })\n> 4 |   await expect(button).toBeEnabled()\n    |                        ^\n  5 |   await button.click()\n  6 | }\n  7 | async function categoryScope(page: Page, included: string[]) {\n    at click (C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\repair-flows.ts:4:24)\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\repair.spec.ts:161:16"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T11:12:56.563Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\\v6\\browser\\enterprise-ui-v6v7-repair--18ff8-질-종류별-HTTP-저장·정정·재방문과-합성-계획-chromium\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\\v6\\browser\\enterprise-ui-v6v7-repair--18ff8-질-종류별-HTTP-저장·정정·재방문과-합성-계획-chromium\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\\v6\\browser\\enterprise-ui-v6v7-repair--18ff8-질-종류별-HTTP-저장·정정·재방문과-합성-계획-chromium\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\repair-flows.ts",
+                    "column": 24,
+                    "line": 4
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "ae82549d17d3e2ec64f6-4f96a465a3dc6f6666b0",
+          "file": "enterprise-ui-v6v7/repair.spec.ts",
+          "line": 155,
+          "column": 5
+        },
+        {
+          "title": "수리 공유 자원: 300만 60/30 배부·중단·900만→700만 조직 비용",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 8,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4957,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T11:13:30.324Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ae82549d17d3e2ec64f6-2a814cab3cd65583b482",
+          "file": "enterprise-ui-v6v7/repair.spec.ts",
+          "line": 210,
+          "column": 5
+        },
+        {
+          "title": "수리 독립 승인: 완전 비용 고정 참조·취소·선택·승인·예약·해제·현재 재조회·과거 승인 불변",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 8,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 23728,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T11:13:35.571Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ae82549d17d3e2ec64f6-8c1d38d3dcd7c7acd0c9",
+          "file": "enterprise-ui-v6v7/repair.spec.ts",
+          "line": 270,
+          "column": 5
+        },
+        {
+          "title": "수리 P01: A+C+S 1000만·130시간 → B+C+S 1100만·150시간과 선행 명시 포함",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 8,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9824,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T11:13:59.312Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ae82549d17d3e2ec64f6-bd15df304481cb636e64",
+          "file": "enterprise-ui-v6v7/repair.spec.ts",
+          "line": 390,
+          "column": 5
+        },
+        {
+          "title": "수리 계약: 해지불가 3개월 가정 잔여 지급·전환 누락 의무·과거 고정 보존",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 8,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 33101,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeEnabled\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('button', { name: '계약 유지·전환 잔여 의무 미리보기', exact: true })\nExpected: enabled\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeEnabled\" getByRole('button', { name: '계약 유지·전환 잔여 의무 미리보기', exact: true }) with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: '계약 유지·전환 잔여 의무 미리보기', exact: true })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeEnabled\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('button', { name: '계약 유지·전환 잔여 의무 미리보기', exact: true })\nExpected: enabled\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeEnabled\" getByRole('button', { name: '계약 유지·전환 잔여 의무 미리보기', exact: true }) with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: '계약 유지·전환 잔여 의무 미리보기', exact: true })\u001b[22m\n\n    at click (C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\repair-flows.ts:4:24)\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\repair.spec.ts:469:14",
+                    "location": {
+                      "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\repair-flows.ts",
+                      "column": 24,
+                      "line": 4
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39menterprise-ui-v6v7\\repair-flows.ts:4\n\n  2 | export async function click(page: Page, name: string) {\n  3 |   const button = page.getByRole('button', { name, exact: true })\n> 4 |   await expect(button).toBeEnabled()\n    |                        ^\n  5 |   await button.click()\n  6 | }\n  7 | async function categoryScope(page: Page, included: string[]) {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\repair-flows.ts",
+                        "column": 24,
+                        "line": 4
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeEnabled\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('button', { name: '계약 유지·전환 잔여 의무 미리보기', exact: true })\nExpected: enabled\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeEnabled\" getByRole('button', { name: '계약 유지·전환 잔여 의무 미리보기', exact: true }) with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: '계약 유지·전환 잔여 의무 미리보기', exact: true })\u001b[22m\n\n\n   at enterprise-ui-v6v7\\repair-flows.ts:4\n\n  2 | export async function click(page: Page, name: string) {\n  3 |   const button = page.getByRole('button', { name, exact: true })\n> 4 |   await expect(button).toBeEnabled()\n    |                        ^\n  5 |   await button.click()\n  6 | }\n  7 | async function categoryScope(page: Page, included: string[]) {\n    at click (C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\repair-flows.ts:4:24)\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\repair.spec.ts:469:14"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T11:14:09.149Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\\v6\\browser\\enterprise-ui-v6v7-repair--079ef--가정-잔여-지급·전환-누락-의무·과거-고정-보존-chromium\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\\v6\\browser\\enterprise-ui-v6v7-repair--079ef--가정-잔여-지급·전환-누락-의무·과거-고정-보존-chromium\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\\v6\\browser\\enterprise-ui-v6v7-repair--079ef--가정-잔여-지급·전환-누락-의무·과거-고정-보존-chromium\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\repair-flows.ts",
+                    "column": 24,
+                    "line": 4
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "ae82549d17d3e2ec64f6-99607559e3d834d59a8a",
+          "file": "enterprise-ui-v6v7/repair.spec.ts",
+          "line": 449,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "enterprise-ui-v6v7\\shell-context.spec.ts",
+      "file": "enterprise-ui-v6v7/shell-context.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "shell 모바일 320/390·Escape·항목 재선택·키보드 초점·다른 경로와 뒤로가기",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 9,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 32024,
+                  "error": {
+                    "message": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('link', { name: '전사 현황', exact: true })\u001b[22m\n",
+                    "stack": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('link', { name: '전사 현황', exact: true })\u001b[22m\n\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\shell-context.spec.ts:27:66",
+                    "location": {
+                      "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\shell-context.spec.ts",
+                      "column": 66,
+                      "line": 27
+                    },
+                    "snippet": "  25 |     await expect(opener).toBeFocused()\n  26 |     await opener.press('Enter')\n> 27 |     await page.getByRole('link', { name: '전사 현황', exact: true }).click()\n     |                                                                  ^\n  28 |     await expect(nav).toBeHidden()\n  29 |     await expect(opener).toBeFocused()\n  30 |     await opener.press('Enter')"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\shell-context.spec.ts",
+                        "column": 66,
+                        "line": 27
+                      },
+                      "message": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('link', { name: '전사 현황', exact: true })\u001b[22m\n\n\n  25 |     await expect(opener).toBeFocused()\n  26 |     await opener.press('Enter')\n> 27 |     await page.getByRole('link', { name: '전사 현황', exact: true }).click()\n     |                                                                  ^\n  28 |     await expect(nav).toBeHidden()\n  29 |     await expect(opener).toBeFocused()\n  30 |     await opener.press('Enter')\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\shell-context.spec.ts:27:66"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T11:14:43.157Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\\v6\\browser\\enterprise-ui-v6v7-shell-c-dc19d-e·항목-재선택·키보드-초점·다른-경로와-뒤로가기-chromium\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\\v6\\browser\\enterprise-ui-v6v7-shell-c-dc19d-e·항목-재선택·키보드-초점·다른-경로와-뒤로가기-chromium\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\\v6\\browser\\enterprise-ui-v6v7-shell-c-dc19d-e·항목-재선택·키보드-초점·다른-경로와-뒤로가기-chromium\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\shell-context.spec.ts",
+                    "column": 66,
+                    "line": 27
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "1ddff57e383266fb7b46-27dc913f4698ee950528",
+          "file": "enterprise-ui-v6v7/shell-context.spec.ts",
+          "line": 9,
+          "column": 5
+        },
+        {
+          "title": "TC header 기준 전환: 취소 무쓰기·새 경계·서버 미리보기/고정/CSV·과거 불변·재방문",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 10,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 35278,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('tca-fingerprint')\nExpected: visible\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByTestId('tca-fingerprint') with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('tca-fingerprint')\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('tca-fingerprint')\nExpected: visible\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByTestId('tca-fingerprint') with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('tca-fingerprint')\u001b[22m\n\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\shell-context.spec.ts:59:53",
+                    "location": {
+                      "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\shell-context.spec.ts",
+                      "column": 53,
+                      "line": 59
+                    },
+                    "snippet": "  57 |   await click(page, '서버 TC 고정 저장')\n  58 |   await click(page, '고정 저장 확인')\n> 59 |   await expect(page.getByTestId('tca-fingerprint')).toBeVisible()\n     |                                                     ^\n  60 |   const ledgerId = new URL(page.url()).searchParams.get('editableLedger')!,\n  61 |     oldRun = new URL(page.url()).searchParams.get('tcaRun')!,\n  62 |     oldView = await ("
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\shell-context.spec.ts",
+                        "column": 53,
+                        "line": 59
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('tca-fingerprint')\nExpected: visible\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByTestId('tca-fingerprint') with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('tca-fingerprint')\u001b[22m\n\n\n  57 |   await click(page, '서버 TC 고정 저장')\n  58 |   await click(page, '고정 저장 확인')\n> 59 |   await expect(page.getByTestId('tca-fingerprint')).toBeVisible()\n     |                                                     ^\n  60 |   const ledgerId = new URL(page.url()).searchParams.get('editableLedger')!,\n  61 |     oldRun = new URL(page.url()).searchParams.get('tcaRun')!,\n  62 |     oldView = await (\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\shell-context.spec.ts:59:53"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T11:15:16.173Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\\v6\\browser\\enterprise-ui-v6v7-shell-c-0ccb9-경계·서버-미리보기-고정-CSV·과거-불변·재방문-chromium\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\\v6\\browser\\enterprise-ui-v6v7-shell-c-0ccb9-경계·서버-미리보기-고정-CSV·과거-불변·재방문-chromium\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\\v6\\browser\\enterprise-ui-v6v7-shell-c-0ccb9-경계·서버-미리보기-고정-CSV·과거-불변·재방문-chromium\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\shell-context.spec.ts",
+                    "column": 53,
+                    "line": 59
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "1ddff57e383266fb7b46-d348ad77ddec74311c9b",
+          "file": "enterprise-ui-v6v7/shell-context.spec.ts",
+          "line": 51,
+          "column": 5
+        },
+        {
+          "title": "서버 고정 header 문맥 320/390/768/1440/1920·문맥 포함 링크·재방문",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 11440,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T11:15:52.903Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1ddff57e383266fb7b46-8c6a5356ef64facfdc69",
+          "file": "enterprise-ui-v6v7/shell-context.spec.ts",
+          "line": 137,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "enterprise-ui-v6v7\\source-adoption.spec.ts",
+      "file": "enterprise-ui-v6v7/source-adoption.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "UX09 actual TCP producer: empty·explicit mapping·preview cancel·single adoption·separate TC freeze·revisit preserve original",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 31503,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T11:16:04.679Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ebf27c2be94a522c9cfe-507808fa2be712b538ba",
+          "file": "enterprise-ui-v6v7/source-adoption.spec.ts",
+          "line": 6,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "enterprise-ui-v6v7\\states.spec.ts",
+      "file": "enterprise-ui-v6v7/states.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "V6 미입수 비용·작은 양수·Goodput·근거 상세의 원래 접근 조작 oracle",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6728,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T11:16:36.255Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dacd0692c09aef179927-22a274039f36d26cf769",
+          "file": "enterprise-ui-v6v7/states.spec.ts",
+          "line": 59,
+          "column": 5
+        },
+        {
+          "title": "EE-UX02 기존 일곱 URL과 UX11 고객 보류 화면은 demo 금액을 자동 주입하지 않는다",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 57953,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T11:16:42.995Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dacd0692c09aef179927-8f6474148e01aaf2bfaa",
+          "file": "enterprise-ui-v6v7/states.spec.ts",
+          "line": 107,
+          "column": 5
+        },
+        {
+          "title": "V6 UX12 새 탭 재방문 복원·C10 내부 자료 없는 측정 계획·UX14 충돌 복구 원래 oracle",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6976,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T11:17:40.959Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dacd0692c09aef179927-26fdd75e0639fadc2d4b",
+          "file": "enterprise-ui-v6v7/states.spec.ts",
+          "line": 147,
+          "column": 5
+        },
+        {
+          "title": "C10 지원 시연 계획 재방문과 EE-UX09 상품 favorable/adverse/unknown 같은 엔진",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 12406,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T11:17:47.946Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dacd0692c09aef179927-d250b36fdfd4a8a0a374",
+          "file": "enterprise-ui-v6v7/states.spec.ts",
+          "line": 226,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "enterprise-ui-v6v7\\tca-lineage.spec.ts",
+      "file": "enterprise-ui-v6v7/tca-lineage.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC 고정 원장 상세: 동일revision/hash의 담당·가정·수량단가·기간·세금·포함·배부, 정정 후 과거 상세 불변",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 36195,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('tca-fingerprint')\nExpected: visible\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByTestId('tca-fingerprint') with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('tca-fingerprint')\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('tca-fingerprint')\nExpected: visible\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByTestId('tca-fingerprint') with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('tca-fingerprint')\u001b[22m\n\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\tca-lineage.spec.ts:21:53",
+                    "location": {
+                      "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\tca-lineage.spec.ts",
+                      "column": 53,
+                      "line": 21
+                    },
+                    "snippet": "  19 |   await click(page, '서버 TC 고정 저장')\n  20 |   await click(page, '고정 저장 확인')\n> 21 |   await expect(page.getByTestId('tca-fingerprint')).toBeVisible()\n     |                                                     ^\n  22 |   const run = new URL(page.url()).searchParams.get('tcaRun')!,\n  23 |     fingerprint = await page.getByTestId('tca-fingerprint').innerText(),\n  24 |     fixed = page.getByRole('region', { name: '서버 고정 TC 결과' }),"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\tca-lineage.spec.ts",
+                        "column": 53,
+                        "line": 21
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('tca-fingerprint')\nExpected: visible\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByTestId('tca-fingerprint') with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('tca-fingerprint')\u001b[22m\n\n\n  19 |   await click(page, '서버 TC 고정 저장')\n  20 |   await click(page, '고정 저장 확인')\n> 21 |   await expect(page.getByTestId('tca-fingerprint')).toBeVisible()\n     |                                                     ^\n  22 |   const run = new URL(page.url()).searchParams.get('tcaRun')!,\n  23 |     fingerprint = await page.getByTestId('tca-fingerprint').innerText(),\n  24 |     fixed = page.getByRole('region', { name: '서버 고정 TC 결과' }),\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\tca-lineage.spec.ts:21:53"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T11:18:00.407Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\\v6\\browser\\enterprise-ui-v6v7-tca-lin-96a53-가·기간·세금·포함·배부-정정-후-과거-상세-불변-chromium\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\\v6\\browser\\enterprise-ui-v6v7-tca-lin-96a53-가·기간·세금·포함·배부-정정-후-과거-상세-불변-chromium\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\\v6\\browser\\enterprise-ui-v6v7-tca-lin-96a53-가·기간·세금·포함·배부-정정-후-과거-상세-불변-chromium\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\tca-lineage.spec.ts",
+                    "column": 53,
+                    "line": 21
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "532975bd8a5f9c81613a-37d6824cb01bcbb50f7f",
+          "file": "enterprise-ui-v6v7/tca-lineage.spec.ts",
+          "line": 7,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "enterprise-ui-v6v7\\zz-current-rights.spec.ts",
+      "file": "enterprise-ui-v6v7/zz-current-rights.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "J10 현재 권리·타 조직·실패·철회와 회색조 제한 상태를 실제 read로 확인한다",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 12,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 33760,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('tca-fingerprint')\nExpected: visible\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByTestId('tca-fingerprint') with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('tca-fingerprint')\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('tca-fingerprint')\nExpected: visible\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByTestId('tca-fingerprint') with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('tca-fingerprint')\u001b[22m\n\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\zz-current-rights.spec.ts:69:53",
+                    "location": {
+                      "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\zz-current-rights.spec.ts",
+                      "column": 53,
+                      "line": 69
+                    },
+                    "snippet": "  67 |   const initial = await stats(request)\n  68 |   await ready(page, 'economics', `?tcaRun=${initial.initialRunId}`)\n> 69 |   await expect(page.getByTestId('tca-fingerprint')).toBeVisible()\n     |                                                     ^\n  70 |   const fp = await page.getByTestId('tca-fingerprint').innerText()\n  71 |   await control(request, { state: 'withdrawn' })\n  72 |   await click(page, '현재 권한으로 TC 다시 조회')"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\zz-current-rights.spec.ts",
+                        "column": 53,
+                        "line": 69
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('tca-fingerprint')\nExpected: visible\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByTestId('tca-fingerprint') with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('tca-fingerprint')\u001b[22m\n\n\n  67 |   const initial = await stats(request)\n  68 |   await ready(page, 'economics', `?tcaRun=${initial.initialRunId}`)\n> 69 |   await expect(page.getByTestId('tca-fingerprint')).toBeVisible()\n     |                                                     ^\n  70 |   const fp = await page.getByTestId('tca-fingerprint').innerText()\n  71 |   await control(request, { state: 'withdrawn' })\n  72 |   await click(page, '현재 권한으로 TC 다시 조회')\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\zz-current-rights.spec.ts:69:53"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-13T11:18:38.323Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\\v6\\browser\\enterprise-ui-v6v7-zz-curr-cf9dd-회와-회색조-제한-상태를-실제-read로-확인한다-chromium\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\\v6\\browser\\enterprise-ui-v6v7-zz-curr-cf9dd-회와-회색조-제한-상태를-실제-read로-확인한다-chromium\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\\v6\\browser\\enterprise-ui-v6v7-zz-curr-cf9dd-회와-회색조-제한-상태를-실제-read로-확인한다-chromium\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\zz-current-rights.spec.ts",
+                    "column": 53,
+                    "line": 69
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "98cdc53217086940547a-c8b0ca279ba1fcb69d84",
+          "file": "enterprise-ui-v6v7/zz-current-rights.spec.ts",
+          "line": 63,
+          "column": 5
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-13T11:05:55.657Z",
+    "duration": 797255.014,
+    "expected": 19,
+    "skipped": 0,
+    "unexpected": 13,
+    "flaky": 0
+  }
+}

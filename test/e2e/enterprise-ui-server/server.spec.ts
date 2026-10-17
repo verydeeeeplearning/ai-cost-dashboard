@@ -1,8 +1,12 @@
+import {
+  enterpriseUiOrigin,
+  enterpriseUiArtifactPath,
+} from '../../support/enterprise-ui-runtime-paths'
 import { test, expect, type APIRequestContext, type Page } from '@playwright/test'
 import { randomUUID } from 'node:crypto'
 import { readFile, mkdir, writeFile } from 'node:fs/promises'
 const headers = { Authorization: 'Bearer synthetic-session' },
-  syntheticOrigin = `http://127.0.0.1:${process.env.ENTERPRISE_UI_SERVER_PORT ?? '3188'}`,
+  syntheticOrigin = enterpriseUiOrigin(3188),
   root = '/enterprise/synthetic-server',
   org = '00000000-0000-4000-8000-000000000201',
   base = `/api/organizations/${org}/enterprise`
@@ -16,19 +20,30 @@ const stats = async (request: APIRequestContext) => {
   return r.json()
 }
 async function evidence(page: Page, request: APIRequestContext, name: string) {
-  await mkdir('output/enterprise-ui-server/evidence', { recursive: true })
+  await mkdir(enterpriseUiArtifactPath('output/enterprise-ui-server/evidence'), { recursive: true })
   await page.screenshot({
-    path: `output/enterprise-ui-server/evidence/${name}.png`,
+    path: enterpriseUiArtifactPath(`output/enterprise-ui-server/evidence/${name}.png`),
     fullPage: true,
   })
   await writeFile(
-    `output/enterprise-ui-server/evidence/${name}.json`,
+    enterpriseUiArtifactPath(`output/enterprise-ui-server/evidence/${name}.json`),
     JSON.stringify(await stats(request), null, 2),
   )
 }
 async function ready(page: Page, url = root) {
   await page.goto(url)
   await expect(page.getByRole('button', { name: '서버 TC 미리보기', exact: true })).toBeEnabled()
+}
+async function selectReviewTab(page: Page, name: 'TC 고정' | '실적·경제성') {
+  const tab = page
+    .getByRole('tablist', { name: '서버 검토', exact: true })
+    .getByRole('tab', { name, exact: true })
+  await expect(tab).toBeVisible()
+  await expect(
+    page.getByRole('status').filter({ hasText: '서버에서 현재 권한·고정 입력을 확인 중입니다.' }),
+  ).toHaveCount(0)
+  await tab.click()
+  await expect(tab).toHaveAttribute('aria-selected', 'true')
 }
 async function upload(page: Page, request: APIRequestContext, name: string, status = 'accepted') {
   const s = await stats(request),
@@ -39,7 +54,7 @@ async function upload(page: Page, request: APIRequestContext, name: string, stat
   rows[0].sourceRecordKey = name
   rows[0].outcomeId = name
   rows[0].status = status
-  await page.getByLabel('합성 실적 파일').setInputFiles({
+  await page.getByLabel('실적 자료 파일', { exact: true }).setInputFiles({
     name: name + '.json',
     mimeType: 'application/json',
     buffer: Buffer.from(JSON.stringify(rows)),
@@ -111,7 +126,10 @@ test('TC 실제 HTTP·DB 저장·취소·반복 클릭·재방문·CSV와 화면
   expect(await page.getByLabel('서버 CSV 본문').inputValue()).toBe(csv.replaceAll('\r\n', '\n'))
   await page.reload()
   await expect(page.getByTestId('tca-fingerprint')).toHaveText(fingerprint)
-  await page.getByRole('link', { name: '11개 합성 시연 화면 열기' }).click()
+  await Promise.all([
+    page.waitForURL((url) => url.pathname === '/enterprise/demo'),
+    page.getByRole('link', { name: '11개 합성 시연 화면 열기' }).click(),
+  ])
   await expect(page).toHaveURL(/\/enterprise\/demo$/)
   await page.waitForLoadState('networkidle')
   await page.goBack()
@@ -161,7 +179,9 @@ test('TC cached 전체 CSV는 서버 current 역할을 다시 확인하고 지�
   expect(mismatch.status()).toBe(409)
   await control(request, { role: 'viewer' })
   await page.getByRole('button', { name: '서버 전체 CSV 받기', exact: true }).click()
-  await expect(page.locator('main').getByRole('alert')).toContainText('HTTP 403')
+  await expect(
+    page.locator('main').getByRole('alert').filter({ hasText: 'HTTP 403' }),
+  ).toContainText('HTTP 403')
   await expect(page.getByRole('region', { name: '서버 CSV 확인' })).not.toBeVisible()
   await expect(page.getByRole('table', { name: '서버 고정 TC 비용 행' })).not.toBeVisible()
   await evidence(page, request, 'tc-cached-export-denied')
@@ -186,9 +206,9 @@ test('TC process 회수 성공 replay의 계약403 확인', async ({ request }) 
     headers: { ...headers, Origin: syntheticOrigin, 'Idempotency-Key': key },
     data: body,
   })
-  await mkdir('output/enterprise-ui-server/evidence', { recursive: true })
+  await mkdir(enterpriseUiArtifactPath('output/enterprise-ui-server/evidence'), { recursive: true })
   await writeFile(
-    'output/enterprise-ui-server/evidence/tc-process-contract.json',
+    enterpriseUiArtifactPath('output/enterprise-ui-server/evidence/tc-process-contract.json'),
     JSON.stringify({ status: replay.status(), response: await replay.json(), key, body }, null, 2),
   )
   expect(replay.status()).toBe(403)
@@ -199,7 +219,10 @@ test('실적 실제 preview·validate·cancel·confirm·CAS 정정과 과거 개
 }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await ready(page)
-  await page.getByRole('button', { name: '실적·경제성', exact: true }).click()
+  await page
+    .getByRole('tablist', { name: '서버 검토', exact: true })
+    .getByRole('tab', { name: '실적·경제성', exact: true })
+    .click()
   await upload(page, request, 'ui-measurement-one')
   await previewValidate(page)
   const before = (await stats(request)).counts
@@ -242,8 +265,12 @@ test('실적 실제 preview·validate·cancel·confirm·CAS 정정과 과거 개
     ).revision,
   ).toEqual(first.revision)
   await page.reload()
+  await selectReviewTab(page, 'TC 고정')
   await expect(page.getByRole('button', { name: '서버 TC 미리보기', exact: true })).toBeEnabled()
-  await page.getByRole('button', { name: '실적·경제성', exact: true }).click()
+  await page
+    .getByRole('tablist', { name: '서버 검토', exact: true })
+    .getByRole('tab', { name: '실적·경제성', exact: true })
+    .click()
   await expect(page.getByRole('region', { name: '서버 확정 실적', exact: true })).toContainText(
     correctedId,
   )
@@ -254,7 +281,10 @@ test('Economic1 동일 명령 replay·process 회수403·복원 후 고정 동�
   request,
 }) => {
   await ready(page)
-  await page.getByRole('button', { name: '실적·경제성', exact: true }).click()
+  await page
+    .getByRole('tablist', { name: '서버 검토', exact: true })
+    .getByRole('tab', { name: '실적·경제성', exact: true })
+    .click()
   await upload(page, request, 'ui-economic-one')
   await previewValidate(page)
   await confirm(page)
@@ -274,7 +304,9 @@ test('Economic1 동일 명령 replay·process 회수403·복원 후 고정 동�
   expect((await stats(request)).counts.economic).toBe(before.economic + 1)
   await control(request, { permissions: { process: 'denied' } })
   await page.getByRole('button', { name: '서버 경제성 고정 평가', exact: true }).click()
-  await expect(page.locator('main').getByRole('alert')).toContainText('EVIDENCE_ACCESS_REVOKED')
+  await expect(
+    page.locator('main').getByRole('alert').filter({ hasText: 'EVIDENCE_ACCESS_REVOKED' }),
+  ).toContainText('EVIDENCE_ACCESS_REVOKED')
   await expect(page.getByRole('region', { name: '서버 고정 경제성' })).not.toBeVisible()
   expect((await stats(request)).counts.economic).toBe(before.economic + 1)
   await control(request, { permissions: { process: 'allowed' } })
@@ -300,7 +332,9 @@ test('서버503·감사실패 rollback 뒤 같은 키 재시도와 입력 보존
   await page.getByLabel('TC 검토 이름').fill('UI-failure-retry')
   await control(request, { failure: true })
   await page.getByRole('button', { name: '서버 TC 미리보기', exact: true }).click()
-  await expect(page.locator('main').getByRole('alert')).toContainText('503')
+  await expect(
+    page.locator('main').getByRole('alert').filter({ hasText: 'HTTP 503' }),
+  ).toContainText('503')
   await expect(page.getByLabel('TC 검토 이름')).toHaveValue('UI-failure-retry')
   await control(request, { failure: false })
   await page.getByRole('button', { name: '같은 서버 요청 재시도', exact: true }).click()
@@ -309,7 +343,9 @@ test('서버503·감사실패 rollback 뒤 같은 키 재시도와 입력 보존
   await control(request, { auditFailure: true })
   await page.getByRole('button', { name: '서버 TC 고정 저장', exact: true }).click()
   await page.getByRole('button', { name: '고정 저장 확인', exact: true }).click()
-  await expect(page.locator('main').getByRole('alert')).toContainText('INTEGRITY_VIOLATION')
+  await expect(
+    page.locator('main').getByRole('alert').filter({ hasText: 'INTEGRITY_VIOLATION' }),
+  ).toContainText('INTEGRITY_VIOLATION')
   expect((await stats(request)).counts).toEqual(before)
   await control(request, { auditFailure: false })
   await page.getByRole('button', { name: '같은 서버 요청 재시도', exact: true }).click()
@@ -340,13 +376,18 @@ test('실적 current read403은 화면 결과를 제거하고 복원 후 같은 
       .path.split('/')
       .at(-1)
   await ready(page, root + '?datasetRevision=' + datasetId)
-  await page.getByRole('button', { name: '실적·경제성', exact: true }).click()
+  await page
+    .getByRole('tablist', { name: '서버 검토', exact: true })
+    .getByRole('tab', { name: '실적·경제성', exact: true })
+    .click()
   await expect(page.getByRole('region', { name: '서버 확정 실적', exact: true })).toContainText(
     datasetId,
   )
   await control(request, { permissions: { read: 'denied' } })
   await page.getByRole('button', { name: '현재 권한으로 실적 다시 조회', exact: true }).click()
-  await expect(page.locator('main').getByRole('alert')).toContainText('HTTP 403')
+  await expect(
+    page.locator('main').getByRole('alert').filter({ hasText: 'HTTP 403' }),
+  ).toContainText('HTTP 403')
   await expect(page.getByRole('region', { name: '서버 확정 실적', exact: true })).not.toBeVisible()
   await evidence(page, request, 'measurement-read-denied')
   await control(request, { permissions: { read: 'allowed' } })
@@ -394,7 +435,10 @@ test('TC withdrawn 과거 고정 조회와 비회원404', async ({ page, request
   await evidence(page, request, 'tc-withdraw-read')
   await page.reload()
   await expect(page.getByRole('button', { name: '서버 TC 미리보기', exact: true })).toBeEnabled()
-  await page.getByRole('button', { name: '실적·경제성', exact: true }).click()
+  await page
+    .getByRole('tablist', { name: '서버 검토', exact: true })
+    .getByRole('tab', { name: '실적·경제성', exact: true })
+    .click()
   await expect(page.getByRole('region', { name: '서버 확정 실적', exact: true })).toContainText(
     datasetId,
   )
@@ -402,9 +446,11 @@ test('TC withdrawn 과거 고정 조회와 비회원404', async ({ page, request
     economicId,
   )
   await evidence(page, request, 'observation-withdraw-past-read')
-  await page.getByRole('button', { name: 'TC 고정', exact: true }).click()
+  await selectReviewTab(page, 'TC 고정')
   await control(request, { memberStatus: 'removed' })
   await page.getByRole('button', { name: '현재 권한으로 TC 다시 조회', exact: true }).click()
-  await expect(page.locator('main').getByRole('alert')).toContainText('NOT_FOUND')
+  await expect(
+    page.locator('main').getByRole('alert').filter({ hasText: 'NOT_FOUND' }),
+  ).toContainText('NOT_FOUND')
   await expect(page.getByRole('region', { name: '서버 고정 TC 결과' })).not.toBeVisible()
 })

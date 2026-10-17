@@ -13,6 +13,28 @@ import { COPY, PRICING_CONDITION_LABELS, SEAT_BILLING_LABELS } from '@/presentat
 
 const copy = COPY.catalogPage
 
+/** 수집 가격 중 가장 최근에 확인한 시각의 서울 시간 날짜(YYYY-MM-DD)다. 확인 시각이 있는 수집 가격이 없으면 undefined다. */
+export function latestObservedPriceDate(
+  models: readonly Pick<CatalogModelDto, 'observedPrices'>[],
+): string | undefined {
+  let latest: number | undefined
+  for (const model of models) {
+    for (const { observedAt } of model.observedPrices ?? []) {
+      const time = observedAt === null ? Number.NaN : Date.parse(observedAt)
+      if (!Number.isNaN(time) && (latest === undefined || time > latest)) latest = time
+    }
+  }
+  if (latest === undefined) return undefined
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'Asia/Seoul',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).formatToParts(latest)
+  const part = (type: string) => parts.find((item) => item.type === type)?.value ?? ''
+  return `${part('year')}-${part('month')}-${part('day')}`
+}
+
 /** 표에 숫자로 표시하는 단가다. 복수 경로·선택 필요 상태에서 가격을 임의로 결정하지 않는다. */
 export function displayedTokenPriceMoney(
   model: Pick<CatalogModelDto, 'listPrice' | 'observedPrices' | 'priceSelectionRequired'>,

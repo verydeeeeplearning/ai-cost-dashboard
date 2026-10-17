@@ -1,0 +1,45 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/infrastructure/api-client/decision-macro-api-client.test.ts (0 test)
+ ❯ |dom| test/unit/presentation/enterprise/decision-macro-investment.test.tsx (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/decision-macro-investment.test.tsx [ test/unit/presentation/enterprise/decision-macro-investment.test.tsx ]
+Error: Failed to resolve import "@/app/enterprise/decision-macro-investment" from "test/unit/presentation/enterprise/decision-macro-investment.test.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/unit/presentation/enterprise/decision-macro-investment.test.tsx:4:40
+  2  |  import userEvent from "@testing-library/user-event";
+  3  |  import { expect, it, vi } from "vitest";
+  4  |  import { DecisionMacroInvestment } from "@/app/enterprise/decision-macro-investment";
+     |                                           ^
+  5  |  import { PlatformApiClient, PlatformApiError } from "@/infrastructure/api-client/platform-api-client";
+  6  |  import { decisionWorkspaceScreenFixture } from "../../../support/decision-workspace-screen";
+ ❯ TransformPluginContext._formatLog node_modules/.pnpm/vite@8.3.1_@types+node@22.20.4_esbuild@0.28.2_tsx@4.23.15/node_modules/vite/dist/node/chunks/node.js:8736:39
+ ❯ TransformPluginContext.error node_modules/.pnpm/vite@8.3.1_@types+node@22.20.4_esbuild@0.28.2_tsx@4.23.15/node_modules/vite/dist/node/chunks/node.js:8733:14
+ ❯ normalizeUrl node_modules/.pnpm/vite@8.3.1_@types+node@22.20.4_esbuild@0.28.2_tsx@4.23.15/node_modules/vite/dist/node/chunks/node.js:26423:18
+ ❯ node_modules/.pnpm/vite@8.3.1_@types+node@22.20.4_esbuild@0.28.2_tsx@4.23.15/node_modules/vite/dist/node/chunks/node.js:26493:30
+ ❯ TransformPluginContext.transform node_modules/.pnpm/vite@8.3.1_@types+node@22.20.4_esbuild@0.28.2_tsx@4.23.15/node_modules/vite/dist/node/chunks/node.js:26459:4
+ ❯ EnvironmentPluginContainer.transform node_modules/.pnpm/vite@8.3.1_@types+node@22.20.4_esbuild@0.28.2_tsx@4.23.15/node_modules/vite/dist/node/chunks/node.js:8515:14
+ ❯ loadAndTransform node_modules/.pnpm/vite@8.3.1_@types+node@22.20.4_esbuild@0.28.2_tsx@4.23.15/node_modules/vite/dist/node/chunks/node.js:19998:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |node| test/unit/infrastructure/api-client/decision-macro-api-client.test.ts [ test/unit/infrastructure/api-client/decision-macro-api-client.test.ts ]
+Error: Cannot find package '@/infrastructure/api-client/decision-macro-api-client' imported from C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/unit/infrastructure/api-client/decision-macro-api-client.test.ts
+ ❯ test/unit/infrastructure/api-client/decision-macro-api-client.test.ts:2:1
+      1| import { expect, it, vi } from 'vitest'
+      2| import { DecisionMacroApiClient } from '@/infrastructure/api-client/de…
+       | ^
+      3| import { PlatformApiClient } from '@/infrastructure/api-client/platfor…
+      4| import { uid } from '../../domain/enterprise/decision-fixtures'
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  no tests
+   Start at  05:37:55
+   Duration  1.42s (environment 76%, setup 23%, transform 1%, worker 1%)
+

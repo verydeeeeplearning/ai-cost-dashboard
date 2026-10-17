@@ -6,6 +6,7 @@ import {
 } from '@/application/reference-data/model-performance-snapshot'
 import { Decimal } from '@/domain/value-objects/decimal'
 import { calendarDate, decimalString, identifier, text } from './value-schema'
+import { modelPerformanceSubjectV3Key } from '@/application/reference-data/model-performance-v3'
 
 // 모델 성능 스냅숏 JSON(model-benchmarks/<조회일>-epoch.json)과 모델 대응표(model-mapping.json)의 스키마다.
 
@@ -237,9 +238,170 @@ export const versionedModelPerformanceSnapshotSchema = modelPerformanceContentSc
       }
     }
   })
+const nullableDecimal = decimalString.nullable()
+const boundedName = z.string().trim().min(1).max(160)
+const ratio = decimalString.refine((value) => Decimal.parse(value).compare(Decimal.ONE) <= 0)
+const subjectV3Schema = z.discriminatedUnion('kind', [
+  subjectSchema.options[0],
+  subjectSchema.options[1],
+  z.strictObject({ kind: z.literal('source_model'), sourceModelKey: z.string().min(1).max(300) }),
+])
+const v3MeasurementSchema = z.strictObject({
+  metric: boundedName,
+  value: nullableDecimal,
+  low: nullableDecimal,
+  high: nullableDecimal,
+  confidence: z
+    .strictObject({
+      level: ratio
+        .refine(
+          (value) =>
+            Decimal.parse(value).compare(Decimal.ZERO) > 0 &&
+            Decimal.parse(value).compare(Decimal.ONE) < 0,
+        )
+        .nullable(),
+      method: boundedName.nullable(),
+      sourceRef: z.string().min(1).max(2000).nullable(),
+    })
+    .nullable(),
+  conditions: z.strictObject({
+    successThreshold: ratio.nullable(),
+    suiteVersion: boundedName.nullable(),
+    scaffolds: z.array(boundedName.nullable()).max(32),
+    inferenceConditions: z
+      .record(boundedName, z.string().max(2000))
+      .refine((value) => Object.keys(value).length <= 32),
+  }),
+  derivation: z.enum(['fitted_estimate', 'extrapolated', 'unknown']),
+  evaluatedAt: z.iso.datetime().nullable(),
+})
+export const modelPerformanceV3SnapshotSchema = z
+  .strictObject({
+    schemaVersion: z.literal(3),
+    snapshotId: text.regex(/^mperf-[a-z0-9-]+-[0-9a-f]{64}$/),
+    contentHash: hashSchema,
+    source: versionedModelPerformanceSnapshotSchema.shape.source
+      .omit({ request: true })
+      .extend({
+        request: z.strictObject({
+          url: z.url(),
+          status: z.number().int(),
+          bytes: z.number().int().positive(),
+          retrievedAt: z.iso.datetime(),
+          sha256: hashSchema,
+          rows: z
+            .record(boundedName, z.number().int().nonnegative())
+            .refine((value) => Object.keys(value).length <= 32),
+        }),
+        kind: z.enum(['synthetic_fixture', 'public_reference']),
+        referenceRights: z.enum(['unconfirmed', 'public_reference']),
+        lastActiveUpdate: calendarDate.nullable().optional(),
+        reliabilityLimit: z
+          .strictObject({
+            value: decimalString,
+            unit: boundedName,
+            reason: z.string().min(1).max(2000),
+          })
+          .nullable()
+          .optional(),
+      })
+      .strict(),
+    metrics: z
+      .array(
+        z.strictObject({
+          id: boundedName,
+          name: boundedName,
+          kind: z.enum(['index', 'accuracy', 'score', 'duration']),
+          unit: boundedName,
+          family: z.enum(['model_quality', 'inference_performance', 'external_time_horizon']),
+          basis: z.enum(['source_score', 'inference_latency', 'human_task_length']),
+        }),
+      )
+      .min(1)
+      .max(32),
+    models: z
+      .array(
+        z.strictObject({
+          subject: subjectV3Schema,
+          sourceModel: text,
+          organization: z.string().nullable(),
+          accessibility: z.string().nullable(),
+          releaseDate: z
+            .union([calendarDate, z.iso.datetime({ offset: true, local: true })])
+            .nullable(),
+          measurements: z.array(v3MeasurementSchema).max(32),
+        }),
+      )
+      .max(10000),
+    excluded: legacyModelPerformanceSnapshotSchema.shape.excluded,
+    sourceExclusions: modelPerformanceContentSchema.shape.sourceExclusions,
+  })
+  .superRefine((snapshot, context) => {
+    const issue = (path: (string | number)[], message: string) =>
+      context.addIssue({ code: 'custom', path, message })
+    if (
+      snapshot.snapshotId !== `mperf-${snapshot.source.key}-${snapshot.contentHash}` ||
+      snapshot.source.request.sha256 !== snapshot.source.rawHash
+    )
+      issue(['source'], '출처·고정 원문·정규 내용과 식별자가 다릅니다.')
+    const metrics = new Map(snapshot.metrics.map((metric) => [metric.id, metric]))
+    if (metrics.size !== snapshot.metrics.length) issue(['metrics'], '지표 ID가 중복됩니다.')
+    for (const [i, metric] of snapshot.metrics.entries()) {
+      if (
+        (metric.kind === 'accuracy' && metric.unit !== 'ratio') ||
+        (metric.kind === 'duration' && !['min', 'seconds', 'hours'].includes(metric.unit)) ||
+        (metric.basis === 'source_score' &&
+          (metric.family !== 'model_quality' || metric.kind === 'duration')) ||
+        (metric.basis === 'inference_latency' &&
+          (metric.family !== 'inference_performance' || metric.kind !== 'duration')) ||
+        (metric.basis === 'human_task_length' &&
+          (metric.family !== 'external_time_horizon' || metric.kind !== 'duration')) ||
+        (metric.family === 'external_time_horizon' && metric.basis !== 'human_task_length')
+      )
+        issue(['metrics', i], '지표 단위·의미가 일치하지 않습니다.')
+    }
+    const subjects = new Set<string>()
+    for (const [i, model] of snapshot.models.entries()) {
+      const key = modelPerformanceSubjectV3Key(snapshot.source.sourceId, model.subject)
+      if (subjects.has(key)) issue(['models', i], '모델 대상이 중복됩니다.')
+      subjects.add(key)
+      const seen = new Set<string>()
+      for (const [j, measurement] of model.measurements.entries()) {
+        const path = ['models', i, 'measurements', j],
+          metric = metrics.get(measurement.metric)
+        if (!metric || seen.has(measurement.metric))
+          issue(path, '출처가 선언하지 않았거나 중복된 지표입니다.')
+        seen.add(measurement.metric)
+        if (
+          (measurement.low === null) !== (measurement.high === null) ||
+          (measurement.value === null && (measurement.low !== null || measurement.high !== null)) ||
+          (measurement.low !== null &&
+            measurement.high !== null &&
+            measurement.value !== null &&
+            (Decimal.parse(measurement.low).compare(Decimal.parse(measurement.value)) > 0 ||
+              Decimal.parse(measurement.value).compare(Decimal.parse(measurement.high)) > 0))
+        )
+          issue(path, '값과 신뢰 구간의 경계가 다릅니다.')
+        if (
+          metric?.kind === 'accuracy' &&
+          [measurement.value, measurement.low, measurement.high].some(
+            (value) => value !== null && Decimal.parse(value).compare(Decimal.ONE) > 0,
+          )
+        )
+          issue(path, '정답률은 0~1 범위입니다.')
+        if (
+          metric?.family === 'external_time_horizon' &&
+          measurement.conditions.successThreshold === null
+        )
+          issue(path, '시간 지평에는 별도의 성공 기준이 필요합니다.')
+      }
+    }
+  })
+
 export const modelPerformanceSnapshotSchema = z.discriminatedUnion('schemaVersion', [
   legacyModelPerformanceSnapshotSchema,
   versionedModelPerformanceSnapshotSchema,
+  modelPerformanceV3SnapshotSchema,
 ])
 export type ModelPerformanceSnapshotDocument = z.output<typeof modelPerformanceSnapshotSchema>
 export type ModelPerformanceContentDocument = z.output<typeof modelPerformanceContentSchema>

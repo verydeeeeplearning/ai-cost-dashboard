@@ -1,0 +1,19 @@
+{
+  "case": "CS-A03",
+  "status": 201,
+  "responseText": "{\"caseId\":\"0d78da55-953e-8242-8c05-7908bd0640e5\",\"evaluationRunId\":\"99a81642-889b-88c9-867f-6464fa6f64e6\",\"fingerprint\":\"8d7a2914dff444b20d6ac53ca0421f02ca5b0c27a02e4e0a30f865f6d1fb547f\",\"inputs\":{\"baselineModel\":\"claude-sonnet-4-6\",\"comparisonModel\":\"claude-sonnet-4-6\",\"requests\":\"5000\",\"baselineInputTokens\":\"3000\",\"comparisonInputTokens\":\"40000\",\"outputTokens\":\"1000\",\"cache\":false,\"batch\":false}}",
+  "body": {
+    "baselineModel": "claude-sonnet-4-6",
+    "comparisonModel": "claude-sonnet-4-6",
+    "requests": "5000",
+    "baselineInputTokens": "3000",
+    "comparisonInputTokens": "40000",
+    "outputTokens": "1000",
+    "cache": false,
+    "batch": false
+  },
+  "key": "17798f30-02b8-43d4-9380-fad570d22cef",
+  "noWrites": true,
+  "table": "후보\t계획 토큰 비용\t비용 범위\n기준 모델 · 입력 3000토큰\t120 USD\t직접 API 비용 범위\n변경 모델 · 입력 40000토큰\t675 USD\t직접 API 비용 범위",
+  "url": "http://localhost:56632/enterprise/presentation?organizationId=00000000-0000-4000-8000-000000000201&dataMode=demo&presentationSession=828ed404-1d8e-46c2-ae1e-8bdd94d52d64&dataset=enterprise-presentation%2F2026-10-v1&presentationCase=CS-A03&edit=1&apiEditedCase=0d78da55-953e-8242-8c05-7908bd0640e5&apiEditedEvaluation=99a81642-889b-88c9-867f-6464fa6f64e6&apiEditedFingerprint=8d7a2914dff444b20d6ac53ca0421f02ca5b0c27a02e4e0a30f865f6d1fb547f"
+}

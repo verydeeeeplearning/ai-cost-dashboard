@@ -13,11 +13,12 @@ import type {
   PublicEconomicCalculationInput,
 } from '@/application/enterprise/ports/public-economic-references'
 import { publishedPublicEconomicAttribution } from './published-public-economic-registry'
+import { assertPlainDecisionApiPrice } from '@/application/enterprise/plain-decision-api-price'
 
 /** 저장 결과 열람에서는 처리 허락만 별도 경계입니다. 기간·출처·read·보고 권리 제한은 유지합니다. */
 function permitted(
   assessment: Awaited<ReturnType<InspectPublicEconomicReference['execute']>>['assessment'],
-  purpose: 'read' | 'process',
+  purpose: 'read' | 'process' | 'internal_report',
 ) {
   return purpose === 'process'
     ? assessment.canEstimate
@@ -33,7 +34,7 @@ export class PublishedDecisionAnalysisPublicInputs implements DecisionAnalysisPu
     assertEnterpriseScope(selection.scope)
     if (
       selection.temporalPolicy !== 'snapshot_reference' ||
-      !['read', 'process'].includes(selection.purpose) ||
+      !['read', 'process', 'internal_report'].includes(selection.purpose) ||
       selection.priceIds.length > 200 ||
       (selection.fxId !== null && selection.priceIds.includes(selection.fxId)) ||
       new Set(selection.priceIds).size !== selection.priceIds.length
@@ -91,8 +92,10 @@ export class PublishedDecisionAnalysisPublicInputs implements DecisionAnalysisPu
       if (!value || value.kind !== kind || value.fixed.normalizedHash !== metadata.normalizedHash)
         throw new PlatformError('INTEGRITY_VIOLATION')
       pins.push({ id, metadata, input: value })
-      if (value.kind === 'api_price') prices.push({ id, price: value.price })
-      else if (value.kind === 'exchange_rate') {
+      if (value.kind === 'api_price') {
+        assertPlainDecisionApiPrice(value.price)
+        prices.push({ id, price: value.price })
+      } else if (value.kind === 'exchange_rate') {
         const reference = value.reference
         fx = {
           revisionId: id,

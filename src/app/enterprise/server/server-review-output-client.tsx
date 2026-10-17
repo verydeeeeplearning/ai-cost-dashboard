@@ -1,4 +1,5 @@
 'use client'
+import { ServerCommandErrorView } from '@/presentation/enterprise/server-command-error-view'
 import { Decimal } from '@/domain/value-objects/decimal'
 import { useEffect, useState } from 'react'
 import type {
@@ -175,7 +176,7 @@ export function ServerReviewOutputPanel({ target: t }: { readonly target: Review
           고정 실행과 현재 허용된 범위로 PDF/CSV를 저장합니다. 실제 고객 자료·승인·지급·외부 공유는
           별도입니다.
         </ScreenNotice>
-        {command.error && <p role="alert">{command.error}</p>}
+        <ServerCommandErrorView error={command.error} details={command.errorDetails} />
         <div className={styles.controls}>
           <label>
             출력 범위
@@ -201,17 +202,37 @@ export function ServerReviewOutputPanel({ target: t }: { readonly target: Review
               <option value="csv">CSV</option>
             </select>
           </label>
-          <ScreenAction unavailable={command.busy} onClick={() => setConfirm(true)}>
+          <ScreenAction
+            unavailable={command.busy}
+            unavailableReason={'요청을 처리하고 있습니다.'}
+            onClick={() => setConfirm(true)}
+          >
             고정 출력 저장
           </ScreenAction>
-          <ScreenAction unavailable={command.busy} onClick={() => void command.run(load)}>
+          <ScreenAction
+            unavailable={command.busy}
+            unavailableReason={'요청을 처리하고 있습니다.'}
+            onClick={() => void command.run(load)}
+          >
             현재 권한으로 출력 다시 조회
           </ScreenAction>
-          <ScreenAction unavailable={command.busy || !receipt} onClick={download}>
+          <ScreenAction
+            unavailable={command.busy || !receipt}
+            unavailableReason={
+              command.busy
+                ? '요청을 처리하고 있습니다.'
+                : '저장 출력의 고정 receipt를 먼저 조회하세요.'
+            }
+            onClick={download}
+          >
             저장 원본 다운로드
           </ScreenAction>
           {command.error && (
-            <ScreenAction unavailable={command.busy} onClick={command.retry}>
+            <ScreenAction
+              unavailable={command.busy}
+              unavailableReason={'요청을 처리하고 있습니다.'}
+              onClick={command.retry}
+            >
               같은 요청 다시 시도
             </ScreenAction>
           )}
@@ -265,6 +286,7 @@ export function ServerReviewOutputPanel({ target: t }: { readonly target: Review
           <ScreenAction onClick={() => setConfirm(false)}>출력 저장 취소</ScreenAction>
           <ScreenAction
             unavailable={command.busy}
+            unavailableReason={'요청을 처리하고 있습니다.'}
             onClick={() => {
               setConfirm(false)
               create()

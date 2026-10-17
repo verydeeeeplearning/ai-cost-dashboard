@@ -1,0 +1,28 @@
+{
+  "status": "in_progress",
+  "sourceCheckpoint": "v13 postmeasurement evidence; executable candidate v12 preserved",
+  "validatedSourceCheckpoint": "DWI-45-performance-checkpoint-v12-result.json",
+  "sourceFrozen": true,
+  "goalSatisfied": false,
+  "full50Concurrency20Satisfied": false,
+  "actualPGRun": "dwi45-rich-fact-core-pg-102",
+  "actualPGStatus": "PASS",
+  "actualPGRichFixtures": 3,
+  "warmSamplesPerEndpoint": 3,
+  "concurrency": 1,
+  "explicitFixedCoreAndPinsActualPGPassed": true,
+  "sourceChangesSinceV12": [
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/review-portfolio-20261011/DWI-45-performance-next.md",
+      "priorSha256": "5e78c8820df65bc744ad661c72cfe17c00a5b8ad82acf670eecb31327cadf671",
+      "currentSha256": "960c132647d4b057cddd5898d3acb9b157da4758a12a0fbf4036a2816f7ff542"
+    }
+  ],
+  "sourceChangeMeaning": "owned performance proof document updated after measurement; no executable product/test delta",
+  "unexecutedDrafts": [
+    "output/enterprise-decision-implementation-20261010/dwi45-readonly-late-close-red-draft.ts",
+    "output/enterprise-decision-implementation-20261010/dwi45-full50-counter-bounded-prep-plan-draft.json"
+  ],
+  "verifiedEvidenceFormatting": "dwi45-rich-fact-core-evidence-format-103",
+  "nextState": "A DB0; counter/bounded2 and P3 require root implementation/slot coordination"
+}

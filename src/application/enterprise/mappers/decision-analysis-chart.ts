@@ -2,8 +2,10 @@ import { Decimal } from '@/domain/value-objects/decimal'
 import type { DecisionCostGraphsDto } from '../decision-cost-graphs'
 import type { evaluateDecisionSensitivity } from '../use-cases/evaluate-decision-sensitivity'
 import type { EnterpriseCostValueDto } from '../dtos/context'
+import type { DecisionMultiAxisSensitivityDocument } from '../dtos/decision-sensitivity-axes'
 
-type SensitivityDocument = Awaited<ReturnType<typeof evaluateDecisionSensitivity>>
+type SensitivityDocument =
+  Awaited<ReturnType<typeof evaluateDecisionSensitivity>> | DecisionMultiAxisSensitivityDocument
 type Pins = readonly DecisionCostGraphsDto['inputManifest']['pins'][number][]
 export function analysisCostValue(
   amount: string | null,
@@ -121,21 +123,27 @@ export function decisionWaterfallChart(document: DecisionCostGraphsDto) {
 export function decisionSensitivityPlot(document: SensitivityDocument) {
   const { points, feasibleSegments } = document.result,
     ids = document.inputManifest.policy.alternativeIds
-  const qValues = document.inputManifest.breakpointPolicy.segments.flatMap((s) => [
-      Decimal.parse(s.min),
-      Decimal.parse(s.max),
-    ]),
+  const qValues =
+      document.format === 'ai-cost-dashboard/decision-multi-axis-sensitivity' &&
+      document.inputManifest.axis.axis === 'assumption_scenarios'
+        ? points.map((point) => Decimal.parse(point.value))
+        : document.inputManifest.breakpointPolicy.segments.flatMap((s) => [
+            Decimal.parse(s.min),
+            Decimal.parse(s.max),
+          ]),
     qMin = qValues.reduce((a, v) => (v.compare(a) < 0 ? v : a)),
     qMax = qValues.reduce((a, v) => (v.compare(a) > 0 ? v : a))
   const x = (value: string) =>
-    60 +
-    Number(
-      Decimal.parse(value)
-        .minus(qMin)
-        .dividedBy(qMax.minus(qMin))
-        .times(Decimal.fromInteger(580))
-        .toString(),
-    )
+    qMax.equals(qMin)
+      ? 350
+      : 60 +
+        Number(
+          Decimal.parse(value)
+            .minus(qMin)
+            .dividedBy(qMax.minus(qMin))
+            .times(Decimal.fromInteger(580))
+            .toString(),
+        )
   const costs = points.flatMap((p) =>
       p.alternatives.flatMap((a) =>
         a.cost.status === 'calculated' ? [Decimal.parse(a.cost.value.amount)] : [],

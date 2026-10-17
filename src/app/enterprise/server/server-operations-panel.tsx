@@ -1,4 +1,6 @@
 'use client'
+import { usePresentationEditGuard } from '@/presentation/enterprise/presentation-edit-guard'
+import { ServerCommandErrorView } from '@/presentation/enterprise/server-command-error-view'
 import { useWorkspaceShellContext } from './server-workspace-shell-context'
 import { useState } from 'react'
 import {
@@ -28,13 +30,43 @@ import { REDEPLOYMENT_STAGES, type RedeploymentStage } from '@/domain/enterprise
 import type { OperatingEventInput } from '@/application/enterprise/use-cases/enterprise-operations'
 import type { EnterpriseWire } from '@/infrastructure/api-client/enterprise-wire'
 import { Decimal } from '@/domain/value-objects/decimal'
+import type { EnterpriseScope } from '@/domain/enterprise/context'
+import { usePresentationNavigation } from '@/presentation/enterprise/presentation-navigation-context'
+import { calculateAssistedOperatingTime } from '@/domain/enterprise/operating-time'
+import {
+  presentationLabel,
+  presentationScalar,
+} from '@/presentation/enterprise/presentation-values'
 const api = new EnterpriseOperationsApiClient(serverWorkspaceApi)
 export function ServerOperationsPanel({ bootstrap: b }: { bootstrap: ServerWorkspaceBootstrap }) {
+  useWorkspaceShellContext(b)
+  return <OperationsPanel bootstrap={b} />
+}
+export type OperationsBootstrap = Pick<ServerWorkspaceBootstrap, 'operatingFields'> & {
+  readonly scenario: { readonly tca: EnterpriseScope }
+  readonly operatingService: {
+    readonly service: { readonly id: string }
+    readonly revision: { readonly id: string }
+  }
+  readonly operatingPriceReference?: ServerWorkspaceBootstrap['operatingPriceReference']
+  readonly currentReferences?: Readonly<Record<string, string>>
+  readonly serviceOptions?: readonly {
+    readonly entityId: string
+    readonly revisionId: string
+    readonly name: string
+  }[]
+}
+export function OperationsPanel({ bootstrap: b }: { readonly bootstrap: OperationsBootstrap }) {
+  const presentation = usePresentationNavigation()
+  const [ready, setReady] = useState(false)
   const scope = b.scenario.tca,
     [model, setModel] = useState<OperatingServerView | null>(null),
     [demand, setDemand] = useState<OperatingServerView | null>(null),
     [plan, setPlan] = useState<OperatingServerView | null>(null),
     [q, setQ] = useState('0.7'),
+    [retryFraction, setRetryFraction] = useState(
+      b.operatingFields.assisted.retryPolicy.retryFraction,
+    ),
     [limit, setLimit] = useState('18000'),
     [minutes, setMinutes] = useState('1000'),
     [overflow, setOverflow] = useState<DemandPolicy['overflowDisposition']>('queued'),
@@ -59,13 +91,31 @@ export function ServerOperationsPanel({ bootstrap: b }: { bootstrap: ServerWorks
     setPlan(null)
     setSensitivity(null)
   })
+  const currentAssisted =
+    model?.revision.kind === 'operating_model' ? model.revision.assisted : null
+  usePresentationEditGuard(
+    ready &&
+      !!currentAssisted &&
+      (q !== currentAssisted.acceptedFraction ||
+        retryFraction !== currentAssisted.retryPolicy.retryFraction),
+    command.busy,
+  )
+  function reference(name: string) {
+    const selected = serverRef(name),
+      expected = b.currentReferences?.[name]
+    if (presentation && expected && selected && selected !== expected)
+      throw new Error(
+        '현재 사례와 다른 저장 참조입니다. 사례의 업무 조건 변경 메뉴로 다시 열어 주세요.',
+      )
+    return expected ?? selected
+  }
   const read = async (signal: AbortSignal, restoreDraft = false) => {
     for (const [name, kind, set] of [
       ['model', 'operating_model', setModel],
       ['demand', 'demand_policy', setDemand],
       ['redeployment', 'redeployment_plan', setPlan],
     ] as const) {
-      const id = serverRef(name)
+      const id = reference(name)
       if (id) {
         const v = await api.read(scope, kind, id, undefined, signal)
         signal.throwIfAborted()
@@ -73,6 +123,7 @@ export function ServerOperationsPanel({ bootstrap: b }: { bootstrap: ServerWorks
         if (restoreDraft) {
           if (v.revision.kind === 'operating_model') {
             setQ(v.revision.assisted.acceptedFraction)
+            setRetryFraction(v.revision.assisted.retryPolicy.retryFraction)
             setModelLaborRevisionId(v.revision.laborDatasetRevisionId ?? '')
           }
           if (v.revision.kind === 'demand_policy') {
@@ -85,6 +136,8 @@ export function ServerOperationsPanel({ bootstrap: b }: { bootstrap: ServerWorks
         }
       }
     }
+    signal.throwIfAborted()
+    setReady(true)
   }
   useServerInitialLoad((signal) => read(signal, true), command.run)
   const capacity =
@@ -93,13 +146,17 @@ export function ServerOperationsPanel({ bootstrap: b }: { bootstrap: ServerWorks
   let qValid = false
   try {
     const value = Decimal.parse(q)
-    qValid = !value.isNegative() && value.compare(Decimal.ONE) <= 0
+    const retry = Decimal.parse(retryFraction)
+    qValid =
+      !value.isNegative() &&
+      value.compare(Decimal.ONE) <= 0 &&
+      (!presentation || (!retry.isNegative() && retry.compare(Decimal.ONE) <= 0))
   } catch {
     qValid = false
   }
   const saveModel = (rebase = false) =>
     command.run(async (signal) => {
-      const remembered = serverRef('model')
+      const remembered = reference('model')
       const current =
         rebase && remembered
           ? await api.read(scope, 'operating_model', remembered, undefined, signal)
@@ -107,11 +164,38 @@ export function ServerOperationsPanel({ bootstrap: b }: { bootstrap: ServerWorks
             (remembered
               ? await api.read(scope, 'operating_model', remembered, undefined, signal)
               : null))
+      const baselineRevision = reference('modelBaseline') ?? current?.revision.id
       const prior = current ? operatingModelDraft(current) : b.operatingFields
+      const assisted = {
+        ...prior.assisted,
+        acceptedFraction: q,
+        retryPolicy: { ...prior.assisted.retryPolicy, retryFraction },
+      }
+      const time = calculateAssistedOperatingTime({ scope, ...assisted })
+      const times: Readonly<Record<string, string>> = {
+        review: time.reviewMinutes.toString(),
+        'accepted-adjustment': time.acceptedAdjustmentMinutes.toString(),
+        fallback: time.fallbackMinutes.toString(),
+        operations: time.operationsMinutes.toString(),
+      }
       const fields = {
         ...prior,
         laborDatasetRevisionId: modelLaborRevisionId || null,
-        assisted: { ...prior.assisted, acceptedFraction: q },
+        assisted,
+        ...(presentation
+          ? {
+              model: {
+                ...prior.model,
+                assignments: prior.model.assignments.map((a) => ({
+                  ...a,
+                  minutes: times[a.stepId] ?? a.minutes,
+                })),
+                retryPolicies: prior.model.retryPolicies.map((r) =>
+                  r.id === assisted.retryPolicy.id ? assisted.retryPolicy : r,
+                ),
+              },
+            }
+          : {}),
       }
       const v = current
         ? await api.revise(
@@ -127,19 +211,29 @@ export function ServerOperationsPanel({ bootstrap: b }: { bootstrap: ServerWorks
       signal.throwIfAborted()
       setModel(v)
       rememberServerRef('model', v.identity.id)
-      if (!serverRef('modelBaseline')) rememberServerRef('modelBaseline', v.revision.id)
+      if (!reference('modelBaseline'))
+        rememberServerRef('modelBaseline', baselineRevision ?? v.revision.id)
       setSensitivity(null)
     })
-  useWorkspaceShellContext(b)
+  if ([401, 403, 404].includes(command.errorDetails?.status ?? 0))
+    return (
+      <>
+        <ServerCommandErrorView error={command.error} details={command.errorDetails} />
+        <ScreenAction onClick={() => void command.run((signal) => read(signal, true))}>
+          현재 권한으로 업무 다시 조회
+        </ScreenAction>
+      </>
+    )
   return (
-    <ScreenPanel title="서버 운영 공수·수요·재투입">
-      <ScreenNotice title="합성 공수 가정 · 실제 서버 개정">
+    <ScreenPanel title={presentation ? '업무 운영' : '서버 운영 공수·수요·재투입'}>
+      <ScreenNotice title={presentation ? '공수·수요 가정' : '합성 공수 가정 · 실제 서버 개정'}>
         절약 가능 공수, 수요 정책, 계획 사건을 각각 저장합니다. 실제 실행 근거가 없는 단계는
         실적으로 승격하지 않습니다.
       </ScreenNotice>
-      {command.error && <p role="alert">{command.error}</p>}
+      <ServerCommandErrorView error={command.error} details={command.errorDetails} />
       <ServerCommandRecovery
         error={command.error}
+        errorDetails={command.errorDetails}
         busy={command.busy}
         onRead={() => void command.run(read)}
         onRetry={command.retry}
@@ -157,11 +251,22 @@ export function ServerOperationsPanel({ bootstrap: b }: { bootstrap: ServerWorks
         수용 비율
         <input
           value={q}
+          disabled={!!presentation && (!ready || command.busy)}
           aria-invalid={!qValid}
           aria-describedby={!qValid ? 'operating-q-error' : undefined}
           onChange={(e) => setQ(e.target.value)}
         />
       </label>
+      {presentation && (
+        <label className={styles.form}>
+          재시도 비율
+          <input
+            disabled={!ready || command.busy}
+            value={retryFraction}
+            onChange={(e) => setRetryFraction(e.target.value)}
+          />
+        </label>
+      )}
       {!qValid && (
         <p role="alert" id="operating-q-error">
           수용 비율은 0~1의 10진수로 입력해 주세요. 미확인은 0과 다릅니다.
@@ -179,8 +284,10 @@ export function ServerOperationsPanel({ bootstrap: b }: { bootstrap: ServerWorks
         승격하지 않습니다.
       </p>
       <ScreenAction
-        unavailableReason="입력·선행 저장과 현재 처리 상태를 확인해 주세요."
-        unavailable={command.busy || !!command.error || !qValid}
+        unavailableReason={
+          command.busy ? '요청을 처리하고 있습니다.' : '필요한 입력과 선행 저장을 확인해 주세요.'
+        }
+        unavailable={command.busy || !!command.error || !qValid || (!!presentation && !ready)}
         onClick={() => void saveModel()}
       >
         운영 공수 개정 저장
@@ -193,13 +300,34 @@ export function ServerOperationsPanel({ bootstrap: b }: { bootstrap: ServerWorks
             : ''}
         </p>
       )}
+      {presentation && model && 'time' in model.summary && (
+        <dl>
+          {Object.entries(model.summary.time).map(([key, value]) => (
+            <div key={key}>
+              <dt>{presentationLabel(key)}</dt>
+              <dd>{presentationScalar(value)}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
       <p>
-        API 단가 고정 자료 {b.operatingPriceReference.releaseId} · {b.operatingPriceReference.asOf}{' '}
-        · {b.operatingPriceReference.sourceRef} · {b.operatingPriceReference.verification}.
-        인건비·추가 비용은 합성 가정 USD 기준입니다.
+        {b.operatingPriceReference ? (
+          <>
+            API 단가 고정 자료 {b.operatingPriceReference.releaseId} ·{' '}
+            {b.operatingPriceReference.asOf} · {b.operatingPriceReference.sourceRef} ·{' '}
+            {b.operatingPriceReference.verification}.
+          </>
+        ) : (
+          '계산에는 이 운영 모델에 저장한 단가와 시간 가정을 사용합니다.'
+        )}
+        {presentation
+          ? '인건비와 추가 비용은 저장한 입력의 단위·통화를 따릅니다. 공수 차이는 현금 절감과 구분합니다.'
+          : '인건비·추가 비용은 합성 가정 USD 기준입니다.'}
       </p>
       <ScreenAction
-        unavailableReason="입력·선행 저장과 현재 처리 상태를 확인해 주세요."
+        unavailableReason={
+          command.busy ? '요청을 처리하고 있습니다.' : '필요한 입력과 선행 저장을 확인해 주세요.'
+        }
         unavailable={
           command.busy ||
           !model ||
@@ -209,7 +337,7 @@ export function ServerOperationsPanel({ bootstrap: b }: { bootstrap: ServerWorks
         onClick={() =>
           void command.run(async (signal) => {
             if (!model) return
-            const baseline = serverRef('modelBaseline') ?? model.revision.id
+            const baseline = reference('modelBaseline') ?? model.revision.id
             const input = {
               revisionIds: [...new Set([baseline, model.revision.id])],
               baselineRevisionId: baseline,
@@ -281,7 +409,9 @@ export function ServerOperationsPanel({ bootstrap: b }: { bootstrap: ServerWorks
         </label>
       )}
       <ScreenAction
-        unavailableReason="입력·선행 저장과 현재 처리 상태를 확인해 주세요."
+        unavailableReason={
+          command.busy ? '요청을 처리하고 있습니다.' : '필요한 입력과 선행 저장을 확인해 주세요.'
+        }
         unavailable={command.busy || !model}
         onClick={() =>
           void command.run(async (signal) => {
@@ -332,7 +462,7 @@ export function ServerOperationsPanel({ bootstrap: b }: { bootstrap: ServerWorks
         <select value={capacityId} onChange={(event) => setCapacityId(event.target.value)}>
           {b.operatingFields.model.capacities.map((cap) => (
             <option key={cap.id} value={cap.id}>
-              {cap.capacitySourceId} · {cap.roleId}
+              {presentation ? cap.roleId : `${cap.capacitySourceId} · ${cap.roleId}`}
             </option>
           ))}
         </select>
@@ -342,20 +472,46 @@ export function ServerOperationsPanel({ bootstrap: b }: { bootstrap: ServerWorks
         {b.operatingFields.model.period.start} ~ {b.operatingFields.model.period.end}. 단계별 동일
         공수를 합산하지 않습니다.
       </p>
-      <label className={styles.form}>
-        재투입 대상 업무 ID
-        <input
-          value={targetServiceId}
-          onChange={(event) => setTargetServiceId(event.target.value)}
-        />
-      </label>
-      <label className={styles.form}>
-        재투입 대상 고정 개정 ID
-        <input
-          value={targetRevisionId}
-          onChange={(event) => setTargetRevisionId(event.target.value)}
-        />
-      </label>
+      {presentation && b.serviceOptions ? (
+        <label className={styles.form}>
+          재투입 대상 업무
+          <select
+            value={targetServiceId}
+            disabled={command.busy}
+            onChange={(event) => {
+              const selected = b.serviceOptions!.find((v) => v.entityId === event.target.value)
+              if (selected) {
+                setTargetServiceId(selected.entityId)
+                setTargetRevisionId(selected.revisionId)
+              }
+            }}
+          >
+            {b.serviceOptions.map((v) => (
+              <option key={v.entityId} value={v.entityId}>
+                {v.name}
+              </option>
+            ))}
+          </select>
+        </label>
+      ) : (
+        <>
+          {' '}
+          <label className={styles.form}>
+            재투입 대상 업무 ID
+            <input
+              value={targetServiceId}
+              onChange={(event) => setTargetServiceId(event.target.value)}
+            />
+          </label>
+          <label className={styles.form}>
+            재투입 대상 고정 개정 ID
+            <input
+              value={targetRevisionId}
+              onChange={(event) => setTargetRevisionId(event.target.value)}
+            />
+          </label>
+        </>
+      )}
       <label className={styles.form}>
         재투입 단계
         <select
@@ -446,7 +602,9 @@ export function ServerOperationsPanel({ bootstrap: b }: { bootstrap: ServerWorks
         재투입 계획 분<input value={minutes} onChange={(e) => setMinutes(e.target.value)} />
       </label>
       <ScreenAction
-        unavailableReason="입력·선행 저장과 현재 처리 상태를 확인해 주세요."
+        unavailableReason={
+          command.busy ? '요청을 처리하고 있습니다.' : '필요한 입력과 선행 저장을 확인해 주세요.'
+        }
         unavailable={command.busy || !model || !!plan}
         onClick={() =>
           void command.run(async (signal) => {
@@ -473,7 +631,9 @@ export function ServerOperationsPanel({ bootstrap: b }: { bootstrap: ServerWorks
         재투입 계획 저장
       </ScreenAction>
       <ScreenAction
-        unavailableReason="입력·선행 저장과 현재 처리 상태를 확인해 주세요."
+        unavailableReason={
+          command.busy ? '요청을 처리하고 있습니다.' : '필요한 입력과 선행 저장을 확인해 주세요.'
+        }
         unavailable={command.busy || !plan}
         onClick={() =>
           void command.run(async (signal) => {
@@ -544,7 +704,9 @@ export function ServerOperationsPanel({ bootstrap: b }: { bootstrap: ServerWorks
         </>
       )}
       <ScreenAction
-        unavailableReason="입력·선행 저장과 현재 처리 상태를 확인해 주세요."
+        unavailableReason={
+          command.busy ? '요청을 처리하고 있습니다.' : '필요한 입력과 선행 저장을 확인해 주세요.'
+        }
         unavailable={command.busy}
         onClick={() => void command.run(read)}
       >

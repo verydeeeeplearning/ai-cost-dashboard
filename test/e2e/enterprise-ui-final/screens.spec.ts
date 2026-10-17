@@ -1,3 +1,5 @@
+import { enterpriseUiArtifactPath } from '../../support/enterprise-ui-runtime-paths'
+import { completePortfolioChoices } from '../enterprise-ui-v6v7/current-ui-flows'
 import { test, expect, type Page, type APIRequestContext } from '@playwright/test'
 import { mkdir, writeFile } from 'node:fs/promises'
 const headers = { Authorization: 'Bearer synthetic-session' },
@@ -16,19 +18,30 @@ const names = {
   product: '상품 조건',
 }
 async function evidence(page: Page, request: APIRequestContext, name: string) {
-  await mkdir('output/enterprise-ui-final/evidence', { recursive: true })
-  await page.screenshot({ path: `output/enterprise-ui-final/evidence/${name}.png`, fullPage: true })
+  await mkdir(enterpriseUiArtifactPath('output/enterprise-ui-final/evidence'), { recursive: true })
+  await page.screenshot({
+    path: enterpriseUiArtifactPath(`output/enterprise-ui-final/evidence/${name}.png`),
+    fullPage: true,
+  })
   const r = await request.get('/__ui-fixture/stats', { headers })
   expect(r.status()).toBe(200)
   await writeFile(
-    `output/enterprise-ui-final/evidence/${name}.json`,
+    enterpriseUiArtifactPath(`output/enterprise-ui-final/evidence/${name}.json`),
     JSON.stringify(await r.json(), null, 2),
   )
 }
 async function open(page: Page, id: keyof typeof names) {
   await page.goto(root + id)
   await expect(page.getByRole('heading', { name: names[id], exact: true, level: 1 })).toBeVisible()
-  await expect(page.getByRole('navigation', { name: '서버 11개 화면' })).toBeVisible()
+  const menu = page.locator('summary').filter({ hasText: `${names[id]} · 화면 이동` })
+  const navigation = page.getByRole('navigation', { name: '서버 11개 화면', exact: true })
+  await menu.click()
+  await expect(navigation).toBeVisible()
+  await expect(navigation.getByRole('link')).toHaveCount(11)
+  await menu.focus()
+  await menu.press('Escape')
+  await expect(navigation).not.toBeVisible()
+  await expect(menu).toBeFocused()
 }
 const click = async (page: Page, name: string) => {
   const button = page.getByRole('button', { name, exact: true })
@@ -144,6 +157,7 @@ test('자원·대안·조합·TC·상품의 실제 고정 저장', async ({ page
   await expect(page.getByTestId('decision-record')).toContainText('defer')
   await evidence(page, request, 'S09-review')
   await open(page, 'portfolio')
+  await completePortfolioChoices(page, request)
   await click(page, '서버 조합 개정 저장')
   await expect(page.getByTestId('investment-revision')).toContainText('세대 1')
   await click(page, '서버 조합 미리보기')
@@ -216,7 +230,12 @@ test('현재 권리 회수·복원과 서버 실패는 화면 결과를 지우�
   await control(request, { role: 'viewer' })
   await page.getByLabel('수용 비율').fill('0.65')
   await click(page, '운영 공수 개정 저장')
-  await expect(page.locator('p[role=alert]')).toContainText('HTTP 403')
+  await expect(
+    page.getByRole('alert').filter({ hasText: '현재 권한으로 이 자료를 확인할 수 없습니다.' }),
+  ).toBeVisible()
+  const deniedDetails = page.locator('details').filter({ hasText: 'HTTP 403' })
+  await deniedDetails.getByText('오류 상세', { exact: true }).click()
+  await expect(deniedDetails).toContainText('HTTP 403')
   await expect(page.getByTestId('operating-revision')).toHaveCount(0)
   await expect(
     page.getByRole('button', { name: '운영 공수 개정 저장', exact: true }),
@@ -227,7 +246,12 @@ test('현재 권리 회수·복원과 서버 실패는 화면 결과를 지우�
   await expect(page.getByTestId('operating-revision')).toBeVisible()
   await control(request, { failure: true })
   await click(page, '운영 공수 개정 저장')
-  await expect(page.locator('p[role=alert]')).toContainText('HTTP 503')
+  await expect(
+    page.getByRole('alert').filter({ hasText: '서버 오류로 처리 결과를 확인하지 못했습니다.' }),
+  ).toBeVisible()
+  const failureDetails = page.locator('details').filter({ hasText: 'HTTP 503' })
+  await failureDetails.getByText('오류 상세', { exact: true }).click()
+  await expect(failureDetails).toContainText('HTTP 503')
   await expect(page.getByLabel('수용 비율')).toHaveValue('0.65')
   await control(request, { failure: false })
   await click(page, '현재 권한으로 운영 다시 조회')
@@ -251,6 +275,10 @@ test('11개 실제 서버 화면의 320px 모바일·뒤로가기', async ({ pag
       .toBe(true)
     await evidence(page, request, `mobile-${id}`)
   }
+  await page
+    .locator('summary')
+    .filter({ hasText: `${names.product} · 화면 이동` })
+    .click()
   await page
     .getByRole('navigation', { name: '서버 11개 화면' })
     .getByRole('link', { name: names.service, exact: true })

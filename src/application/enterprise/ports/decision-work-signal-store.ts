@@ -6,7 +6,15 @@ import type {
 } from '@/domain/enterprise/decision-work-signal'
 export interface StoredDecisionWorkSignal extends EnterpriseScope {
   readonly format: 'ai-cost-dashboard/decision-work-signal'
-  readonly version: 1 | 2
+  readonly version: 1 | 2 | 3
+  readonly monitorId?: string
+  readonly sampleBindings?: readonly {
+    readonly comparisonId: string
+    readonly comparisonHash: string
+    readonly metric: string
+    readonly economicSampleKey: string
+    readonly observedAt: string
+  }[]
   readonly management?: import('@/domain/enterprise/decision-work-item').WorkItemManagement
   readonly workItemId: string
   readonly workflowRevisionId: string

@@ -461,8 +461,31 @@ async function verifyEnterpriseDocuments(pg: PGlite, snapshot: BackupSnapshot): 
       'enterprise_decision_alternative_revisions',
       (scope, id) => cases.getAlternativeRevision(scope, id),
     ],
-    ['enterprise_decision_evaluations', (scope, id) => evaluations.getById(scope, id)],
+    [
+      'enterprise_decision_evaluations',
+      async (scope, id) =>
+        (await evaluations.getById(scope, id)) ??
+        (await evaluations.getWorkflowById(scope, id)) ??
+        evaluations.getSupplyChainById(scope, id),
+    ],
     ['enterprise_decision_records', (scope, id) => evaluations.getDecisionRecord(scope, id)],
+    ['enterprise_workflow_records', (scope, id) => common.workflow!.getById(scope, id)],
+    ['enterprise_workflow_revisions', (scope, id) => common.workflow!.getRevision(scope, id)],
+    [
+      'enterprise_analysis_job_results',
+      async (scope, id) => {
+        const found = await pg.query<{ job_id: string }>(
+          'select job_id from enterprise_analysis_job_results where id=$1 and organization_id=$2 and data_mode=$3',
+          [id, scope.organizationId, scope.dataMode],
+        )
+        const jobId = found.rows[0]?.job_id
+        return jobId ? common.analysisJobs!.getResult(scope, jobId) : null
+      },
+    ],
+    [
+      'enterprise_service_quality_bindings',
+      (scope, id) => common.qualityBindings!.getById(scope, id),
+    ],
     ['outcome_definition_revisions', (scope, id) => measurements.getOutcomeDefinition(scope, id)],
     ['workload_requirement_revisions', (scope, id) => measurements.getRequirement(scope, id)],
     ['measurement_imports', (scope, id) => measurements.getImport(scope, id)],
@@ -490,6 +513,7 @@ async function verifyEnterpriseDocuments(pg: PGlite, snapshot: BackupSnapshot): 
             'commercial_plan',
             'revenue_dataset',
             'economic_evaluation',
+            'execution_observation',
           ].includes(kind)
         )
           throw new Error('복원한 관측 자료 종류가 유효하지 않다.')

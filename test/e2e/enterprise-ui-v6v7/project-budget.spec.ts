@@ -1,3 +1,7 @@
+import {
+  enterpriseUiOrigin,
+  enterpriseUiOutputRoot,
+} from '../../support/enterprise-ui-runtime-paths'
 import { test, expect } from '@playwright/test'
 import { mkdir, writeFile } from 'node:fs/promises'
 const headers = { Authorization: 'Bearer synthetic-session' }
@@ -42,7 +46,7 @@ test('독립 원래 계획 예산: 취소·중복 클릭·실제 CAS/read·재�
   const failed = await request.post(`/api/projects/${b.projectId}/budget-baselines`, {
     headers: {
       ...headers,
-      Origin: 'http://127.0.0.1:3192',
+      Origin: enterpriseUiOrigin(3192),
       'Idempotency-Key': 'shell-budget-stale',
     },
     data: {
@@ -54,7 +58,7 @@ test('독립 원래 계획 예산: 취소·중복 클릭·실제 CAS/read·재�
   expect(failed.status()).toBe(409)
   await page.reload()
   await expect(page.getByTestId('project-budget-baseline')).toContainText(list.current.id)
-  const out = `${process.env.ENTERPRISE_UI_REPAIR_OUTPUT}/project-budget`
+  const out = `${enterpriseUiOutputRoot('output/enterprise-ui-v6v7/final')}/project-budget`
   await mkdir(out, { recursive: true })
   await page.screenshot({ path: `${out}/budget-revisit.png`, fullPage: true })
   await writeFile(

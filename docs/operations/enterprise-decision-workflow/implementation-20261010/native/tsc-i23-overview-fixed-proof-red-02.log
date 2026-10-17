@@ -1,0 +1,67 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/infrastructure/db/enterprise-revision-fixed-proof-snapshot.test.ts (3 tests | 3 failed) 40ms
+   × case 원문·관계 검증은 같은 RO에서 한 번 수행하고 새 snapshot·쓰기에서는 다시 검증합니다 28ms
+   × alternative 원문·관계 검증은 같은 RO에서 한 번 수행하고 새 snapshot·쓰기에서는 다시 검증합니다 7ms
+   × observation 원문·관계 검증은 같은 RO에서 한 번 수행하고 새 snapshot·쓰기에서는 다시 검증합니다 4ms
+ ❯ |node| test/unit/application/enterprise/read-decision-home.test.ts (7 tests | 1 failed) 15ms
+   ❯ 검토 홈의 저장 근거와 최종 접근 (7)
+     × 첫 snapshot은 목록 pin만 읽고 안건·그래프는 최종 새 snapshot에서만 투영합니다 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/application/enterprise/read-decision-home.test.ts > 검토 홈의 저장 근거와 최종 접근 > 첫 snapshot은 목록 pin만 읽고 안건·그래프는 최종 새 snapshot에서만 투영합니다
+AssertionError: expected "vi.fn()" to be called 1 times, but got 2 times
+ ❯ test/unit/application/enterprise/read-decision-home.test.ts:90:30
+     88|     expect(f.listInSnapshot).toHaveBeenCalledTimes(2)
+     89|     expect(f.readSnapshot).toHaveBeenCalledTimes(2)
+     90|     expect(f.readEvaluation).toHaveBeenCalledTimes(1)
+       |                              ^
+     91|     expect(f.readJob).toHaveBeenCalledTimes(1)
+     92|     expect(f.writeSnapshot).not.toHaveBeenCalled()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |node| test/unit/infrastructure/db/enterprise-revision-fixed-proof-snapshot.test.ts > case 원문·관계 검증은 같은 RO에서 한 번 수행하고 새 snapshot·쓰기에서는 다시 검증합니다
+AssertionError: expected "computeDecisionCaseRevisionHash" to be called 1 times, but got 2 times
+ ❯ test/unit/infrastructure/db/enterprise-revision-fixed-proof-snapshot.test.ts:92:21
+     90|     const [a, b] = await Promise.all([f.read(first.database), f.read(f…
+     91|     expect(a).toEqual(b)
+     92|     expect(f.proof).toHaveBeenCalledTimes(1)
+       |                     ^
+     93|     first.close()
+     94|     const next = createReadonlyQuerySnapshot(f.db)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |node| test/unit/infrastructure/db/enterprise-revision-fixed-proof-snapshot.test.ts > alternative 원문·관계 검증은 같은 RO에서 한 번 수행하고 새 snapshot·쓰기에서는 다시 검증합니다
+AssertionError: expected "computeAlternativeRevisionHash" to be called 1 times, but got 2 times
+ ❯ test/unit/infrastructure/db/enterprise-revision-fixed-proof-snapshot.test.ts:92:21
+     90|     const [a, b] = await Promise.all([f.read(first.database), f.read(f…
+     91|     expect(a).toEqual(b)
+     92|     expect(f.proof).toHaveBeenCalledTimes(1)
+       |                     ^
+     93|     first.close()
+     94|     const next = createReadonlyQuerySnapshot(f.db)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |node| test/unit/infrastructure/db/enterprise-revision-fixed-proof-snapshot.test.ts > observation 원문·관계 검증은 같은 RO에서 한 번 수행하고 새 snapshot·쓰기에서는 다시 검증합니다
+AssertionError: expected "enterpriseMeasurementRevisionHash" to be called 1 times, but got 2 times
+ ❯ test/unit/infrastructure/db/enterprise-revision-fixed-proof-snapshot.test.ts:92:21
+     90|     const [a, b] = await Promise.all([f.read(first.database), f.read(f…
+     91|     expect(a).toEqual(b)
+     92|     expect(f.proof).toHaveBeenCalledTimes(1)
+       |                     ^
+     93|     first.close()
+     94|     const next = createReadonlyQuerySnapshot(f.db)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  4 failed | 6 passed (10)
+   Start at  09:08:09
+   Duration  6.96s (transform 76%, import 23%, tests 1%)
+

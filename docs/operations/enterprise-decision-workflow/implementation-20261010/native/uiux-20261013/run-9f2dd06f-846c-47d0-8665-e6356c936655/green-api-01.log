@@ -1,0 +1,76 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ✓ |db| test/integration/db/enterprise/decision-evaluation-options.test.ts > 고정 평가 목록 저장소의 읽기 경계 > demo 합성 목록의 빈 결과를 read-only snapshot에서 반환합니다 5581ms
+ ✓ |db| test/integration/db/enterprise/decision-evaluation-options.test.ts > 고정 평가 목록 저장소의 읽기 경계 > customer 합성 목록의 빈 결과를 read-only snapshot에서 반환합니다 853ms
+ ✓ |db| test/integration/db/enterprise/decision-evaluation-options.test.ts > 고정 평가 목록 저장소의 읽기 경계 > 잘못된 한도 0로 넓은 조회를 실행하지 않습니다 931ms
+ ✓ |db| test/integration/db/enterprise/decision-evaluation-options.test.ts > 고정 평가 목록 저장소의 읽기 경계 > 잘못된 한도 51로 넓은 조회를 실행하지 않습니다 796ms
+ ✓ |db| test/integration/db/enterprise/decision-evaluation-options.test.ts > 고정 평가 목록 저장소의 읽기 경계 > 잘못된 한도 1.5로 넓은 조회를 실행하지 않습니다 697ms
+ ✓ |db| test/integration/db/enterprise/decision-evaluation-options.test.ts > 동률 평가 25개의 실제 SQL keyset 페이지 > 동일 생성 시각도 ID 내림차순으로 20개와 5개를 중복·누락 없이 읽습니다 961ms
+ ✓ |db| test/integration/db/enterprise/decision-evaluation-options.test.ts > 동률 평가 25개의 실제 SQL keyset 페이지 > cursor의 organizationId 문맥을 바꾸면 거절합니다 1098ms
+ ✓ |db| test/integration/db/enterprise/decision-evaluation-options.test.ts > 동률 평가 25개의 실제 SQL keyset 페이지 > cursor의 dataMode 문맥을 바꾸면 거절합니다 1203ms
+ ✓ |db| test/integration/db/enterprise/decision-evaluation-options.test.ts > 동률 평가 25개의 실제 SQL keyset 페이지 > cursor의 caseId 문맥을 바꾸면 거절합니다 1178ms
+ ✓ |db| test/integration/db/enterprise/decision-evaluation-options.test.ts > 동률 평가 25개의 실제 SQL keyset 페이지 > cursor의 caseRevisionId 문맥을 바꾸면 거절합니다 858ms
+ ✓ |db| test/integration/db/enterprise/decision-evaluation-options.test.ts > 동률 평가 25개의 실제 SQL keyset 페이지 > cursor의 sort 문맥을 바꾸면 거절합니다 850ms
+ ✓ |db| test/integration/db/enterprise/decision-evaluation-options.test.ts > 동률 평가 25개의 실제 SQL keyset 페이지 > cursor의 version 문맥을 바꾸면 거절합니다 1009ms
+ ✓ |db| test/integration/http/enterprise/decision-evaluation-options-api.test.ts > 고정 평가 선택 HTTP의 query·쓰기 경계 > 잘못된 query를 읽기 전에 거절합니다: dataMode=demo&dataMode=customer 5127ms
+ ✓ |db| test/integration/http/enterprise/decision-evaluation-options-api.test.ts > 고정 평가 선택 HTTP의 query·쓰기 경계 > 잘못된 query를 읽기 전에 거절합니다: dataMode=demo&limit=0 770ms
+ ✓ |db| test/integration/http/enterprise/decision-evaluation-options-api.test.ts > 고정 평가 선택 HTTP의 query·쓰기 경계 > 잘못된 query를 읽기 전에 거절합니다: dataMode=demo&limit=51 807ms
+ ✓ |db| test/integration/http/enterprise/decision-evaluation-options-api.test.ts > 고정 평가 선택 HTTP의 query·쓰기 경계 > 잘못된 query를 읽기 전에 거절합니다: dataMode=demo&limit=1.5 688ms
+ ✓ |db| test/integration/http/enterprise/decision-evaluation-options-api.test.ts > 고정 평가 선택 HTTP의 query·쓰기 경계 > 잘못된 query를 읽기 전에 거절합니다: dataMode=unknown 843ms
+ ✓ |db| test/integration/http/enterprise/decision-evaluation-options-api.test.ts > 고정 평가 선택 HTTP의 query·쓰기 경계 > 잘못된 query를 읽기 전에 거절합니다: dataMode=demo&caseRevisionId=bad 966ms
+ ✓ |db| test/integration/http/enterprise/decision-evaluation-options-api.test.ts > 고정 평가 선택 HTTP의 query·쓰기 경계 > 잘못된 query를 읽기 전에 거절합니다: dataMode=demo&cursor=xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 1043ms
+ ✓ |db| test/integration/http/enterprise/decision-evaluation-options-api.test.ts > 고정 평가 선택 HTTP의 query·쓰기 경계 > 잘못된 query를 읽기 전에 거절합니다: dataMode=demo&unexpected=1 928ms
+ ✓ |db| test/integration/http/enterprise/decision-evaluation-options-api.test.ts > 고정 평가 선택 HTTP의 query·쓰기 경계 > 없는 안건의 이름이나 평가 개수를 반환하지 않고 GET 사건을 쓰지 않습니다 877ms
+ ✓ |db| test/integration/http/enterprise/decision-evaluation-options-api.test.ts > 실제 저장 평가의 정상 HTTP와 형식 오류 무노출 > 저장 평가의 이름과 지문을 GET으로 읽고 반복해도 저장 테이블을 변경하지 않습니다 1026ms
+ ✓ |db| test/integration/http/enterprise/decision-evaluation-options-api.test.ts > 실제 저장 평가의 정상 HTTP와 형식 오류 무노출 > 정상 customer 합성 fixture를 실제 고객 연결로 바꾸지 않고 읽습니다 1750ms
+ × |db| test/integration/http/enterprise/decision-evaluation-options-api.test.ts > 실제 저장 평가의 정상 HTTP와 형식 오류 무노출 > 손상·미지원 저장 형식의 이름·ID·개수를 오류에 포함하지 않습니다: {"format":"unknown/private-label","version":1} 1007ms
+   → enterprise revision is immutable
+ × |db| test/integration/http/enterprise/decision-evaluation-options-api.test.ts > 실제 저장 평가의 정상 HTTP와 형식 오류 무노출 > 손상·미지원 저장 형식의 이름·ID·개수를 오류에 포함하지 않습니다: {"format":"ai-cost-dashboard/decision-evaluation","version":999} 884ms
+   → enterprise revision is immutable
+ ✓ |db| test/integration/http/enterprise/decision-evaluation-options-api.test.ts > 같은 안건에 실제 저장한 세 형식의 HTTP 조회 > legacy·workflow·supply-chain의 이름과 지문을 각 전용 검사로 읽습니다 244ms
+ ✓ |db| test/integration/http/enterprise/decision-evaluation-options-api.test.ts > 전체 대안 근거의 실제 현재 권리 > 선택하지 않은 대안의 근거도 두 번째 snapshot에서 회수되면 목록 전체를 거절합니다 1740ms
+ ✓ |node| test/unit/infrastructure/api-client/decision-evaluation-options-api-client.test.ts > 이름으로 선택하는 고정 평가 GET 계약 > 조직과 demo 자료 모드·개정·cursor·취소 신호를 전달합니다 3ms
+ ✓ |node| test/unit/infrastructure/api-client/decision-evaluation-options-api-client.test.ts > 이름으로 선택하는 고정 평가 GET 계약 > 조직과 customer 자료 모드·개정·cursor·취소 신호를 전달합니다 1ms
+ ✓ |node| test/unit/infrastructure/api-client/decision-evaluation-options-api-client.test.ts > 이름으로 선택하는 고정 평가 GET 계약 > 잘못된 목록 한도 0를 요청 전에 거절합니다 1ms
+ ✓ |node| test/unit/infrastructure/api-client/decision-evaluation-options-api-client.test.ts > 이름으로 선택하는 고정 평가 GET 계약 > 잘못된 목록 한도 51를 요청 전에 거절합니다 0ms
+ ✓ |node| test/unit/infrastructure/api-client/decision-evaluation-options-api-client.test.ts > 이름으로 선택하는 고정 평가 GET 계약 > 잘못된 목록 한도 1.5를 요청 전에 거절합니다 0ms
+ ✓ |node| test/unit/infrastructure/api-client/decision-evaluation-options-api-client.test.ts > 이름으로 선택하는 고정 평가 GET 계약 > 잘못된 목록 한도 NaN를 요청 전에 거절합니다 0ms
+ ✓ |node| test/unit/infrastructure/api-client/decision-evaluation-options-api-client.test.ts > 이름으로 선택하는 고정 평가 GET 계약 > 다른 안건을 추측하거나 변경 요청으로 대체하지 않습니다 2ms
+ ✓ |node| test/unit/application/enterprise/decision-evaluation-options.test.ts > 고정 평가 선택 목록의 이름과 현재 권리 > demo 모드의 고정 개정 이름과 원래 지문을 읽으며 사건을 쓰지 않습니다 4ms
+ ✓ |node| test/unit/application/enterprise/decision-evaluation-options.test.ts > 고정 평가 선택 목록의 이름과 현재 권리 > customer 모드의 고정 개정 이름과 원래 지문을 읽으며 사건을 쓰지 않습니다 1ms
+ ✓ |node| test/unit/application/enterprise/decision-evaluation-options.test.ts > 고정 평가 선택 목록의 이름과 현재 권리 > 반환 직전 비선택 대안의 근거 접근이 회수되면 이름을 반환하지 않습니다 1ms
+ ✓ |node| test/unit/application/enterprise/decision-evaluation-options.test.ts > 고정 평가 선택 목록의 이름과 현재 권리 > 안전하게 해석할 수 없는 형식·버전은 전체 목록을 거절합니다: {"format":"unknown/private-label","version":1} 0ms
+ ✓ |node| test/unit/application/enterprise/decision-evaluation-options.test.ts > 고정 평가 선택 목록의 이름과 현재 권리 > 안전하게 해석할 수 없는 형식·버전은 전체 목록을 거절합니다: {"format":"ai-cost-dashboard/decision-evaluation","version":999} 0ms
+ ✓ |node| test/unit/application/enterprise/decision-evaluation-options.test.ts > 고정 평가 선택 목록의 이름과 현재 권리 > 평가 참조와 요청 자료 모드가 다르면 고정 이름을 노출하지 않습니다 1ms
+ ✓ |node| test/unit/application/enterprise/decision-evaluation-options.test.ts > 고정 평가 선택 목록의 이름과 현재 권리 > 다른 안건 소속의 개정을 이름으로 대체하지 않습니다 0ms
+ ✓ |node| test/unit/application/enterprise/decision-evaluation-options.test.ts > 고정 평가 선택 목록의 이름과 현재 권리 > 지원 형식 ai-cost-dashboard/decision-evaluation의 기존 전용 접근 검사를 두 snapshot에서 실행합니다 0ms
+ ✓ |node| test/unit/application/enterprise/decision-evaluation-options.test.ts > 고정 평가 선택 목록의 이름과 현재 권리 > 지원 형식 ai-cost-dashboard/decision-workflow-evaluation의 기존 전용 접근 검사를 두 snapshot에서 실행합니다 1ms
+ ✓ |node| test/unit/application/enterprise/decision-evaluation-options.test.ts > 고정 평가 선택 목록의 이름과 현재 권리 > 지원 형식 ai-cost-dashboard/token-supply-chain-evaluation의 기존 전용 접근 검사를 두 snapshot에서 실행합니다 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-evaluation-options-api.test.ts > 실제 저장 평가의 정상 HTTP와 형식 오류 무노출 > 손상·미지원 저장 형식의 이름·ID·개수를 오류에 포함하지 않습니다: {"format":"unknown/private-label","version":1}
+ FAIL  |db| test/integration/http/enterprise/decision-evaluation-options-api.test.ts > 실제 저장 평가의 정상 HTTP와 형식 오류 무노출 > 손상·미지원 저장 형식의 이름·ID·개수를 오류에 포함하지 않습니다: {"format":"ai-cost-dashboard/decision-evaluation","version":999}
+error: enterprise revision is immutable
+ ❯ pe.Ue node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pg-protocol/src/parser.ts:442:11
+ ❯ pe.tt node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pg-protocol/src/parser.ts:220:16
+ ❯ pe.parse node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pg-protocol/src/parser.ts:104:21
+ ❯ N.qe node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/pglite.ts:753:26
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/pglite.ts:706:14
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:5922000
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2616044
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2648530
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2649134
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:5569870
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { length: 159, severity: 'ERROR', code: 'P0001', detail: undefined, hint: undefined, position: undefined, internalPosition: undefined, internalQuery: undefined, where: 'PL/pgSQL function protect_enterprise_revision() line 3 at RAISE', schema: undefined, table: undefined, dataType: undefined, constraint: undefined, file: 'pl_exec.c', routine: 'exec_stmt_raise', query: 'update enterprise_decision_evaluations set format=$1,version=$2 where id=$3', params: [ 'unknown/private-label', 1, '585a5622-2c1f-8ebc-869e-4687bc4d7db7' ], queryOptions: undefined }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  2 failed | 42 passed (44)
+   Start at  23:01:42
+   Duration  53.62s (tests 74%, transform 17%, import 9%)
+

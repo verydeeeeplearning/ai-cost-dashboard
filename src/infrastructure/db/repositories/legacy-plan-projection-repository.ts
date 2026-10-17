@@ -124,6 +124,20 @@ export class DrizzleLegacyPlanProjectionRepository implements LegacyPlanProjecti
     }
     return [...new Map(refs.map((ref) => [canonicalJson(ref), ref])).values()]
   }
+  async requireCurrentReporting(record: LegacyPlanProjectionRecord, actorUserId: string) {
+    const revision = await this.database.execute(
+      sql`select input from scenario_revisions where organization_id=${record.organizationId} and scenario_id=${record.scenarioId} and id=${record.scenarioRevisionId}`,
+    )
+    if (!revision.rows[0]) throw new PlatformError('INTEGRITY_VIOLATION')
+    const deps = legacyPlanReplayDependencies(this.database, record, actorUserId, 'internal_report')
+    const input = deps.parseScenario(revision.rows[0].input)
+    await deps.referenceData.getRelease(record.referenceSnapshot.releaseId)
+    for (const pin of input.references?.modelPerformanceSelections ?? [])
+      await deps.modelPerformance!.getSnapshot(pin.snapshotId, {
+        organizationId: record.organizationId,
+        actorUserId,
+      })
+  }
   async requireCurrentProcessing(record: LegacyPlanProjectionRecord, actorUserId: string) {
     const status = await this.database.execute(
       sql`select p.status as project_status,s.status as scenario_status,r.input from projects p join scenarios s on s.project_id=p.id and s.organization_id=p.organization_id join scenario_revisions r on r.scenario_id=s.id and r.organization_id=s.organization_id where p.organization_id=${record.organizationId} and p.id=${record.projectId} and s.id=${record.scenarioId} and r.id=${record.scenarioRevisionId} ${this.writable ? sql`for update of p,s` : sql``}`,

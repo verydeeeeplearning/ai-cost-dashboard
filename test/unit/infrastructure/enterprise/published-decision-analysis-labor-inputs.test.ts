@@ -124,6 +124,9 @@ describe('고정 모델 공개 임금 입력의 같은 transaction 권리와 pin
     const before = await f.adapter.read(context, input, f.tx)
     f.deny('process')
     expect(await f.adapter.read(context, input, f.tx)).toEqual(before)
+    expect(await f.adapter.read(context, { ...input, purpose: 'internal_report' }, f.tx)).toEqual(
+      before,
+    )
     await expect(
       f.adapter.read(context, { ...input, purpose: 'process' }, f.tx),
     ).rejects.toMatchObject({ code: 'FORBIDDEN' })

@@ -43,6 +43,7 @@ export class ManageDecisionWorkItems {
       hasher: Hasher
       ids: IdGenerator
       capabilities: EnterpriseCapabilities
+      requestNow?: () => Date
     },
   ) {}
   private signals() {
@@ -85,6 +86,7 @@ export class ManageDecisionWorkItems {
         signal.sources.map((s) => s.revisionId),
         tx,
         purpose,
+        signal,
       )
     if (revision.caseRevisionId) {
       const item = await tx.cases.getRevision(revision, revision.caseRevisionId)
@@ -119,10 +121,22 @@ export class ManageDecisionWorkItems {
       throw new PlatformError('VALIDATION_REQUIRED')
     const evaluation =
       (await tx.evaluations.getWorkflowById(revision, revision.evaluationRunId)) ??
-      (await tx.evaluations.getById(revision, revision.evaluationRunId))
+      (await tx.evaluations.getById(revision, revision.evaluationRunId)) ??
+      (await tx.evaluations.getSupplyChainById?.(revision, revision.evaluationRunId))
     const item = await tx.cases.getRevision(revision, revision.caseRevisionId)
     if (!evaluation || evaluation.caseRevisionId !== revision.caseRevisionId || !item)
       throw new PlatformError('VALIDATION_REQUIRED')
+    if (evaluation.document.format === 'ai-cost-dashboard/token-supply-chain-evaluation') {
+      const fixed = evaluation.document.result.context
+      if (
+        fixed.organizationId !== revision.organizationId ||
+        fixed.dataMode !== revision.dataMode ||
+        fixed.caseId !== item.entityId ||
+        fixed.caseRevisionId !== item.id ||
+        evaluation.document.inputManifest.input.caseId !== item.entityId
+      )
+        throw new PlatformError('VALIDATION_REQUIRED')
+    }
     const target = item.targets.length === 1 ? item.targets[0] : null
     return target?.type === 'service'
       ? { serviceId: target.serviceId, targetRevisionId: evaluation.id }
@@ -141,9 +155,10 @@ export class ManageDecisionWorkItems {
     let reviewTarget: { serviceId: string; targetRevisionId: string } | null = null
     const sources: DecisionWorkItemDto['sources'][number][] = [],
       known = signal?.sources ?? []
+    let sourceEligible = true
     for (const ref of known) {
       try {
-        await this.signals().requireSourceAccess(
+        const eligibility = await this.signals().requireSourceAccess(
           c,
           revision,
           [ref.revisionId],
@@ -153,7 +168,17 @@ export class ManageDecisionWorkItems {
               tx.observationReferences.isolated?.() ?? tx.observationReferences,
           },
           'read',
+          signal ?? undefined,
         )
+        if (eligibility && !eligibility.comparable) sourceEligible = false
+        if (signal?.version === 3) {
+          sources.push({
+            revisionId: ref.revisionId,
+            entityId: ref.entityId,
+            newEvaluationRunId: null,
+          })
+          continue
+        }
         const row = await tx.observations.getRevision(revision, 'review_signal', ref.revisionId)
         if (!row || row.recordKind !== 'review_signal' || row.payloadHash !== ref.payloadHash)
           throw new PlatformError('INTEGRITY_VIOLATION')
@@ -188,7 +213,8 @@ export class ManageDecisionWorkItems {
       }
     }
     const sourcesVisibility = complete ? 'complete' : sources.length ? 'partial' : 'restricted'
-    let canManage = this.deps.capabilities.decisions && managementKind === 'work_item'
+    let canManage =
+      this.deps.capabilities.decisions && managementKind === 'work_item' && sourceEligible
     if (canManage) {
       try {
         await tx.currentAccess.requireReadAccess({
@@ -207,7 +233,7 @@ export class ManageDecisionWorkItems {
         ? {
             status: signal.occurrence.status,
             occurrence: signal.occurrence.occurrence,
-            match: signal.occurrence.lastSample.match,
+            match: sourceEligible ? signal.occurrence.lastSample.match : ('undetermined' as const),
             severity: signal.occurrence.lastSample.severity,
           }
         : null
@@ -238,7 +264,11 @@ export class ManageDecisionWorkItems {
             : 'assignee_inactive',
       dueAt: revision.fields.dueAt,
       deferUntil: revision.fields.deferUntil,
-      reason: complete ? revision.fields.reason : '현재 접근 가능한 원천만 표시합니다.',
+      reason: complete
+        ? sourceEligible
+          ? revision.fields.reason
+          : '현재 고정 원천의 판정이 미확인입니다. 저장된 발생 이력을 표시합니다.'
+        : '현재 접근 가능한 원천만 표시합니다.',
       serviceId: sources.length && signal ? signal.serviceId : (reviewTarget?.serviceId ?? null),
       targetRevisionId:
         sources.length && signal
@@ -313,6 +343,10 @@ export class ManageDecisionWorkItems {
     const options = await tx.workItems.assignees(input.scope),
       rows = await tx.workItems.scan(input.scope),
       all: DecisionWorkItemDto[] = []
+    await tx.workItems.prepareListReferences?.(
+      input.scope,
+      rows.map((row) => row.revision),
+    )
     for (const row of rows)
       all.push(
         await this.project(
@@ -390,13 +424,18 @@ export class ManageDecisionWorkItems {
   async list(c: RequestContext, input: DecisionWorkItemListInput) {
     const first = await this.deps.unitOfWork.readSnapshot((tx) => this.listInSnapshot(c, input, tx))
     return this.deps.unitOfWork.readSnapshot((tx) =>
-      this.revalidateListInSnapshot(c, input, first, tx),
+      this.revalidateListInSnapshot(
+        { ...c, now: this.deps.requestNow?.() ?? c.now },
+        input,
+        first,
+        tx,
+      ),
     )
   }
   async read(c: RequestContext, input: { scope: EnterpriseScope; workItemId: string }) {
-    const work = async (tx: ObservationReadPorts) => {
+    const work = async (tx: ObservationReadPorts, context: RequestContext = c) => {
       await tx.currentAccess.requireReadAccess({
-        actor: c.actor,
+        actor: context.actor,
         organizationId: input.scope.organizationId,
         action: 'enterprise.read',
       })
@@ -405,11 +444,11 @@ export class ManageDecisionWorkItems {
       const assigneeOptions = await tx.workItems.assignees(input.scope)
       return {
         item: await this.project(
-          c,
+          context,
           tx,
           row.revision,
           row.signal,
-          c.now.toISOString(),
+          context.now.toISOString(),
           assigneeOptions,
           row.identity.naturalKey,
         ),
@@ -417,7 +456,9 @@ export class ManageDecisionWorkItems {
       }
     }
     const first = await this.deps.unitOfWork.readSnapshot(work),
-      second = await this.deps.unitOfWork.readSnapshot(work)
+      second = await this.deps.unitOfWork.readSnapshot((tx) =>
+        work(tx, { ...c, now: this.deps.requestNow?.() ?? c.now }),
+      )
     if (canonicalJson(first) !== canonicalJson(second))
       throw new PlatformError('FINGERPRINT_CHANGED')
     return second
@@ -446,6 +487,15 @@ export class ManageDecisionWorkItems {
     assertEnterpriseUuid(input.commandId)
     if (!input.reason.trim() || input.reason.length > 2000)
       throw new PlatformError('VALIDATION_FAILED')
+    const command = { ...input.command }
+    if (command.kind === 'due' && command.dueAt !== null) {
+      assertEnterpriseTimestamp(command.dueAt, 'dueAt')
+      command.dueAt = new Date(command.dueAt).toISOString()
+    }
+    if (command.kind === 'defer') {
+      assertEnterpriseTimestamp(command.deferUntil, 'deferUntil')
+      command.deferUntil = new Date(command.deferUntil).toISOString()
+    }
     const work = async (tx: ObservationTransactionalPorts) => {
       if (!tx.workItems || !tx.workflow) throw new PlatformError('UNSUPPORTED_SCHEMA_VERSION')
       const preActor = await tx.currentAccess.requireReadAccess({
@@ -453,10 +503,10 @@ export class ManageDecisionWorkItems {
         organizationId: input.scope.organizationId,
         action: 'enterprise.write',
       })
-      if (input.command.kind === 'assign')
+      if (command.kind === 'assign')
         await tx.workItems.lockAssignmentUsers(input.scope, [
           preActor.userId,
-          ...(input.command.assigneeUserId ? [input.command.assigneeUserId] : []),
+          ...(command.assigneeUserId ? [command.assigneeUserId] : []),
         ])
       const actor = await tx.currentAccess.requireWriteAccess({
         actor: c.actor,
@@ -468,7 +518,7 @@ export class ManageDecisionWorkItems {
         throw new PlatformError('FORBIDDEN')
       await this.sourceAccess(c, tx, current.revision, current.signal, 'process')
       const commandHash = await this.deps.hasher.sha256Hex(
-        canonicalJson({ ...input, actorId: actor.userId }),
+        canonicalJson({ ...input, command, actorId: actor.userId }),
       )
       const receipt = await tx.workItems.getCommand(input.scope, input.workItemId, input.commandId)
       if (receipt) {
@@ -495,39 +545,35 @@ export class ManageDecisionWorkItems {
       )
         throw new PlatformError('REVISION_CONFLICT')
       try {
-        validateWorkItemTransition(
-          current.revision.fields.state,
-          input.command,
-          c.now.toISOString(),
-        )
+        validateWorkItemTransition(current.revision.fields.state, command, c.now.toISOString())
       } catch (error) {
         if (error instanceof InvalidInputError && error.field === 'workItem')
           throw new PlatformError('INVALID_CHANGE_SET_TRANSITION')
         throw error
       }
       const fields = { ...current.revision.fields, reason: input.reason }
-      if (input.command.kind === 'assign') {
-        if (![...ORGANIZATION_ROLES, 'enterprise-review'].includes(input.command.ownerRole))
+      if (command.kind === 'assign') {
+        if (![...ORGANIZATION_ROLES, 'enterprise-review'].includes(command.ownerRole))
           throw new PlatformError('VALIDATION_REQUIRED')
-        if (input.command.assigneeUserId)
+        if (command.assigneeUserId)
           await tx.workItems.requireActiveAssignee(
             input.scope,
-            input.command.assigneeUserId,
-            input.command.ownerRole,
+            command.assigneeUserId,
+            command.ownerRole,
           )
-        fields.ownerRole = input.command.ownerRole
-        fields.assigneeUserId = input.command.assigneeUserId
+        fields.ownerRole = command.ownerRole
+        fields.assigneeUserId = command.assigneeUserId
       }
-      if (input.command.kind === 'due') fields.dueAt = input.command.dueAt
-      if (input.command.kind === 'state') {
-        fields.state = input.command.state
+      if (command.kind === 'due') fields.dueAt = command.dueAt
+      if (command.kind === 'state') {
+        fields.state = command.state
         fields.deferUntil = null
       }
-      if (input.command.kind === 'defer') {
+      if (command.kind === 'defer') {
         if (current.signal?.occurrence.status === 'cleared')
           throw new PlatformError('INVALID_CHANGE_SET_TRANSITION')
         fields.state = 'waiting'
-        fields.deferUntil = input.command.deferUntil
+        fields.deferUntil = command.deferUntil
       }
       const unsigned = {
         ...current.revision,
@@ -554,19 +600,19 @@ export class ManageDecisionWorkItems {
       if (current.signal) {
         const prior = current.signal,
           override =
-            input.command.kind === 'state'
-              ? input.command.state
-              : input.command.kind === 'defer'
+            command.kind === 'state'
+              ? command.state
+              : command.kind === 'defer'
                 ? 'waiting'
                 : (prior.management?.stateOverride ?? null)
         const occurrence = { ...prior.occurrence }
-        if (input.command.kind === 'defer') {
+        if (command.kind === 'defer') {
           occurrence.status = 'deferred'
-          occurrence.deferUntil = input.command.deferUntil
+          occurrence.deferUntil = command.deferUntil
           occurrence.clearedAt = null
         } else if (
-          input.command.kind === 'state' &&
-          ['open', 'in_progress'].includes(input.command.state) &&
+          command.kind === 'state' &&
+          ['open', 'in_progress'].includes(command.state) &&
           occurrence.status === 'deferred'
         ) {
           occurrence.status = 'active'
@@ -574,7 +620,7 @@ export class ManageDecisionWorkItems {
         }
         const value: StoredDecisionWorkSignal = {
           ...prior,
-          version: 2,
+          version: prior.version === 3 ? 3 : 2,
           workflowRevisionId: revision.id,
           generation: revision.revisionNo,
           occurrence,
@@ -616,7 +662,7 @@ export class ManageDecisionWorkItems {
           details: {
             revisionId: revision.id,
             generation: revision.revisionNo,
-            commandKind: input.command.kind,
+            commandKind: command.kind,
           },
         },
         tx.audit,

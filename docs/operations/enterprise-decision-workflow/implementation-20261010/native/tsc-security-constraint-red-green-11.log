@@ -1,0 +1,58 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/application/enterprise/supply-chain-fixed-result-integrity.test.ts (3 tests | 2 failed) 49ms
+   ❯ 고정된 등록 결과 원값의 현재 열람과 재현 (3)
+     × hash를 다시 만든 packet 수치도 같은 실제 dataset 원값과 다르면 거부합니다 37ms
+     × 당시 권리가 허용됐어도 현재 파생 보고 회수는 새 packet 열람을 허용하지 않습니다 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/application/enterprise/supply-chain-fixed-result-integrity.test.ts > 고정된 등록 결과 원값의 현재 열람과 재현 > hash를 다시 만든 packet 수치도 같은 실제 dataset 원값과 다르면 거부합니다
+AssertionError: promise resolved "undefined" instead of rejecting
+
+- Expected:
+Error {
+  "message": "rejected promise",
+}
+
++ Received:
+undefined
+
+ ❯ test/unit/application/enterprise/supply-chain-fixed-result-integrity.test.ts:104:77
+    102|           scope: 'measured_subset' as const, confidence: 'assumed' as …
+    103|     expect(await hasher.sha256Hex(canonicalJson(altered))).not.toBe(aw…
+    104|     await expect(f.resolver.requireAccess(f.context, altered, f.tx, 'r…
+       |                                                                             ^
+    105|   })
+    106|   it('현재 process 회수는 새 처리만 막고 당시 허용된 결과의 현재 read·report는 유지합니다', async…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |node| test/unit/application/enterprise/supply-chain-fixed-result-integrity.test.ts > 고정된 등록 결과 원값의 현재 열람과 재현 > 당시 권리가 허용됐어도 현재 파생 보고 회수는 새 packet 열람을 허용하지 않습니다
+AssertionError: promise resolved "undefined" instead of rejecting
+
+- Expected:
+Error {
+  "message": "rejected promise",
+}
+
++ Received:
+undefined
+
+ ❯ test/unit/application/enterprise/supply-chain-fixed-result-integrity.test.ts:115:77
+    113|     const f = await fixture()
+    114|     await f.revoke('internal_report')
+    115|     await expect(f.resolver.requireAccess(f.context, f.fixed, f.tx, 'r…
+       |                                                                             ^
+    116|   })
+    117| })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  2 failed | 13 passed (15)
+   Start at  05:51:49
+   Duration  1.57s (transform 62%, import 23%, tests 13%, worker 1%)
+

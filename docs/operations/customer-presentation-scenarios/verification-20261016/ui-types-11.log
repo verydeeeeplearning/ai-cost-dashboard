@@ -1,0 +1,7 @@
+
+> ai-cost-dashboard@0.1.0 typecheck C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> tsc --noEmit
+
+src/app/enterprise/server/server-product-panel.tsx(478,13): error TS2322: Type '{ key: string; scope: EnterpriseScope; plan: ServiceCommercialPlanRevision & { readonly recordKind: "commercial_plan"; }; initialSourceRevisionId: string; mappingRevisionId: string; initialImportId: string | undefined; initialEntityId: string | undefined; }' is not assignable to type 'IntrinsicAttributes & { readonly scope: EnterpriseScope; readonly plan: ServiceCommercialPlanRevision & { readonly recordKind: "commercial_plan"; }; readonly initialSourceRevisionId: string; readonly mappingRevisionId: string; }'.
+  Property 'initialImportId' does not exist on type 'IntrinsicAttributes & { readonly scope: EnterpriseScope; readonly plan: ServiceCommercialPlanRevision & { readonly recordKind: "commercial_plan"; }; readonly initialSourceRevisionId: string; readonly mappingRevisionId: string; }'.
+ ELIFECYCLE  Command failed with exit code 2.

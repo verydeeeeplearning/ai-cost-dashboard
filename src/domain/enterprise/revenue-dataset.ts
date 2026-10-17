@@ -10,6 +10,7 @@ import {
   type EnterprisePeriod,
 } from './context'
 import { assertEnterpriseRevision, type EnterpriseRevision } from './revision'
+import { COMMERCIAL_BILLING_UNITS, type CommercialBillingUnit } from './service-commercial-plan'
 export interface RevenueRow {
   readonly transactionKey: string
   readonly transactionAt: string
@@ -20,7 +21,7 @@ export interface RevenueRow {
   readonly refund: string
   readonly recognized: string
   readonly recognitionPolicy: 'cash_received' | 'service_period'
-  readonly unit: 'conversation' | 'action' | 'credit' | 'effective_completion'
+  readonly unit: CommercialBillingUnit
   readonly quantity: string
 }
 export interface RevenueDatasetFields {
@@ -40,6 +41,8 @@ export interface RevenueDatasetFields {
 export interface RevenueDatasetRevision
   extends RevenueDatasetFields, EnterpriseScope, EnterpriseRevision {}
 export function assertRevenueRow(row: RevenueRow): void {
+  if (!COMMERCIAL_BILLING_UNITS.includes(row.unit))
+    throw new InvalidInputError('unit', '지원하는 매출 청구 단위가 필요합니다.')
   assertEnterpriseTimestamp(row.transactionAt, 'transactionAt')
   assertEnterprisePeriod(row.servicePeriod)
   if (!row.transactionKey.trim() || !/^[A-Z]{3}$/.test(row.currency))

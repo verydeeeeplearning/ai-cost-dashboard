@@ -1,0 +1,52 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/infrastructure/db/tca-ledger-fact-batch.test.ts (7 tests | 5 failed) 100ms
+   × 한 원장 조회의 모든 고정 항목을 한 번에 검증하고 다음 조회는 다시 검증합니다 38ms
+   × batch 검증 후 line가 달라지면 단일 항목을 다시 검증합니다 16ms
+   × batch 검증 후 boundary가 달라지면 단일 항목을 다시 검증합니다 11ms
+   × batch 검증 후 source가 달라지면 단일 항목을 다시 검증합니다 10ms
+   × batch 검증 후 hash가 달라지면 단일 항목을 다시 검증합니다 12ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/infrastructure/db/tca-ledger-fact-batch.test.ts > 한 원장 조회의 모든 고정 항목을 한 번에 검증하고 다음 조회는 다시 검증합니다
+AssertionError: expected [ { …(36) }, { …(36) }, …(9) ] to have a length of 10 but got 11
+
+- Expected
++ Received
+
+- 10
++ 11
+
+ ❯ test/unit/infrastructure/db/tca-ledger-fact-batch.test.ts:27:75
+     25| it('한 원장 조회의 모든 고정 항목을 한 번에 검증하고 다음 조회는 다시 검증합니다', async () => {
+     26|   const f = setup()
+     27|   expect((await f.repo.getLedgerRevision(f.boundary,f.ledger.id))?.lin…
+       |                                                                           ^
+     28|   expect(f.validate).toHaveBeenCalledTimes(1)
+     29|   expect(f.validate.mock.calls[0]![1]).toHaveLength(10)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  |node| test/unit/infrastructure/db/tca-ledger-fact-batch.test.ts > batch 검증 후 line가 달라지면 단일 항목을 다시 검증합니다
+ FAIL  |node| test/unit/infrastructure/db/tca-ledger-fact-batch.test.ts > batch 검증 후 boundary가 달라지면 단일 항목을 다시 검증합니다
+ FAIL  |node| test/unit/infrastructure/db/tca-ledger-fact-batch.test.ts > batch 검증 후 source가 달라지면 단일 항목을 다시 검증합니다
+ FAIL  |node| test/unit/infrastructure/db/tca-ledger-fact-batch.test.ts > batch 검증 후 hash가 달라지면 단일 항목을 다시 검증합니다
+AssertionError: expected "validateDecisionFactInputs" to be called 2 times, but got 1 times
+ ❯ test/unit/infrastructure/db/tca-ledger-fact-batch.test.ts:44:22
+     42|   })
+     43|   await expect(f.repo.getLedgerRevision(f.boundary,f.ledger.id)).rejec…
+     44|   expect(f.validate).toHaveBeenCalledTimes(2)
+       |                      ^
+     45| })
+     46| it.each(['missing','raw'] as const)('저장 항목의 %s 위반은 batch 검증 전에 거부합니다',…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 2 passed (7)
+   Start at  07:26:13
+   Duration  4.99s (transform 72%, import 25%, tests 2%)
+

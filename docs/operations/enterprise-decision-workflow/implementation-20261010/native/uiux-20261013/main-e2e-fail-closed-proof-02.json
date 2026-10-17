@@ -1,0 +1,24 @@
+[
+  {
+    "args": [
+      "output/token-supply-chain-final-quality-20261013/run.py",
+      "main-e2e",
+      "--build-record",
+      "does-not-open.json"
+    ],
+    "exitCode": 2,
+    "stdout": "",
+    "stderr": "usage: run.py [-h] [--build-record BUILD_RECORD]\r\n              {self-check,coverage,build,static,main-e2e,platform}\r\nrun.py: error: 일반 서버 하나로 원 380개를 실행할 수 없습니다. 고유 port/output과 기존 시험 ID를 보존하는 fixture-suite-run.py run --build-record <성공한 build-ready.json>을 사용합니다.\r\n",
+    "stoppedBeforeOutput": true
+  },
+  {
+    "args": [
+      "docs\\operations\\enterprise-decision-workflow\\implementation-20261010\\native\\uiux-20261013\\run-final-quality.py",
+      "main-e2e"
+    ],
+    "exitCode": 2,
+    "stdout": "",
+    "stderr": "usage: run-final-quality.py [-h] [--build-record BUILD_RECORD]\r\n                            {coverage,build,static,main-e2e,platform}\r\nrun-final-quality.py: error: 일반 adapter의 비격리 main-e2e는 차단했습니다. 기존 fixture-suite-run.py의 원 380개 ID·전용 port/output 실행 계약을 사용합니다.\r\n",
+    "stoppedBeforeOutput": true
+  }
+]

@@ -1,0 +1,69 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/infrastructure/db/readonly-query-snapshot.test.ts (10 tests | 1 failed) 30ms
+   ❯ 읽기 전용 snapshot 질의 재사용 (8)
+     × 업무 원천과 서비스의 같은 고정 SELECT를 한 RO snapshot에서만 공유합니다 19ms
+ ❯ |node| test/unit/infrastructure/db/supply-chain-fixed-proof-snapshot.test.ts (2 tests | 2 failed) 101ms
+   × 공급망의 같은 고정 원문·참조 proof는 같은 RO에서 한 번 확인하고 반환 자료는 분리합니다 79ms
+   × 실패 proof는 재시도하며 새 snapshot의 같은 ID·주장 hash라도 바뀐 원문은 거부합니다 21ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/infrastructure/db/readonly-query-snapshot.test.ts > 읽기 전용 snapshot 질의 재사용 > 업무 원천과 서비스의 같은 고정 SELECT를 한 RO snapshot에서만 공유합니다
+AssertionError: expected "vi.fn()" to be called 3 times, but got 9 times
+ ❯ test/unit/infrastructure/db/readonly-query-snapshot.test.ts:19:21
+     17|       first.database.execute(query), first.database.execute(query), fi…
+     18|     ])
+     19|     expect(execute).toHaveBeenCalledTimes(3)
+       |                     ^
+     20|     await first.database.execute(sql`select * from observation_revisio…
+     21|     await first.database.execute(sql`select * from observation_revisio…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |node| test/unit/infrastructure/db/supply-chain-fixed-proof-snapshot.test.ts > 공급망의 같은 고정 원문·참조 proof는 같은 RO에서 한 번 확인하고 반환 자료는 분리합니다
+AssertionError: expected { …(7) } to deeply equal { …(7) }
+
+- Expected
++ Received
+
+@@ -1,8 +1,8 @@
+  {
+    "caseRevisionId": "11111111-1111-4111-8111-000000000004",
+-   "createdAt": "2026-10-13T00:00:00Z",
++   "createdAt": "2026-10-13T00:00:00.000Z",
+    "createdBy": "11111111-1111-4111-8111-000000000101",
+    "dataMode": "demo",
+    "document": {
+      "engineArtifactHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "engineVersion": "token-supply-chain/1",
+
+ ❯ test/unit/infrastructure/db/supply-chain-fixed-proof-snapshot.test.ts:69:17
+     67|     f.repository.getSupplyChainById(f.scope, f.stored.id),
+     68|   ])
+     69|   expect(first).toEqual(f.stored)
+       |                 ^
+     70|   expect(second).toEqual(f.stored)
+     71|   expect(f.reproduce).toHaveBeenCalledTimes(1)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |node| test/unit/infrastructure/db/supply-chain-fixed-proof-snapshot.test.ts > 실패 proof는 재시도하며 새 snapshot의 같은 ID·주장 hash라도 바뀐 원문은 거부합니다
+AssertionError: expected "getRevision" to be called 2 times, but got 3 times
+ ❯ test/unit/infrastructure/db/supply-chain-fixed-proof-snapshot.test.ts:95:22
+     93|   await f.repository.getSupplyChainById(f.scope, f.stored.id)
+     94|   await f.repository.getSupplyChainById(f.scope, f.stored.id)
+     95|   expect(f.caseRead).toHaveBeenCalledTimes(2)
+       |                      ^
+     96|   f.snapshot.close()
+     97|   f.execute.mockResolvedValue({ rows: [{ ...f.row, payload: {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  2 failed | 4 passed (6)
+      Tests  3 failed | 25 passed (28)
+   Start at  08:52:09
+   Duration  14.42s (transform 50%, import 24%, environment 17%, setup 5%, tests 4%)
+

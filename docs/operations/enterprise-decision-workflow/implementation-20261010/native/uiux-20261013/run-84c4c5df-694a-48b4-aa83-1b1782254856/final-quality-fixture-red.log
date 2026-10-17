@@ -1,0 +1,277 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ × |node| test/unit/application/enterprise/decision-review-view.test.ts > 고정 검토 현금 투영 > 실제 고정 지급과 기간 원가·잔여 의무를 서로 더하지 않고 유지합니다 7ms
+   → [vitest] No "readDecisionReviewEvaluation" export is defined on the "@/application/enterprise/use-cases/manage-decision-review" mock. Did you forget to return it from "vi.mock"?
+If you need to partially mock a module, you can use "importOriginal" helper inside:
+
+ × |node| test/unit/application/enterprise/decision-review-view.test.ts > 고정 검토 현금 투영 > 다른 고정 지문과 응답 직전 권한 회수는 결과를 반환하지 않습니다 8ms
+   → expected Error: [vitest] No "readDecisionReviewEva… { codeFrame: '…' } to match object { code: 'EVIDENCE_ACCESS_REVOKED' }
+(1 matching property omitted from actual)
+ × |node| test/unit/application/enterprise/decision-review-view.test.ts > 고정 검토 현금 투영 > 추가 조회 뒤 마지막 snapshot에서 현재 시각을 다시 받아 만료 권리를 차단합니다 2ms
+   → expected Error: [vitest] No "readDecisionReviewEva… { codeFrame: '…' } to match object { code: 'EVIDENCE_ACCESS_REVOKED' }
+(1 matching property omitted from actual)
+ × |node| test/unit/application/enterprise/decision-review-view.test.ts > 고정 검토 현금 투영 > 명시 clock이 없어도 새 현재 시각으로 만료 권리를 재검사합니다 3ms
+   → expected Error: [vitest] No "readDecisionReviewEva… { codeFrame: '…' } to match object { code: 'EVIDENCE_ACCESS_REVOKED' }
+(1 matching property omitted from actual)
+ ✓ |node| test/unit/support/enterprise-test-storage-byte-count.test.ts > 누적 시험 자료의 정확한 크기와 파일 작업 상한 > 넓고 깊은 트리도 합계를 보존하며 전체 동시 파일 작업을 32개 안에서 병렬 처리한다 25ms
+ ✓ |node| test/unit/support/enterprise-test-storage-byte-count.test.ts > 누적 시험 자료의 정확한 크기와 파일 작업 상한 > 일반 파일과 실제 0 bytes를 보존하고 없는 루트나 자식만 0으로 센다 2ms
+ ✓ |node| test/unit/support/enterprise-test-storage-byte-count.test.ts > 누적 시험 자료의 정확한 크기와 파일 작업 상한 > symbolic-link는 크기가 0이어도 목적지를 읽기 전에 거부한다 2ms
+ ✓ |node| test/unit/support/enterprise-test-storage-byte-count.test.ts > 누적 시험 자료의 정확한 크기와 파일 작업 상한 > junction는 크기가 0이어도 목적지를 읽기 전에 거부한다 1ms
+ ✓ |node| test/unit/support/enterprise-test-storage-byte-count.test.ts > 누적 시험 자료의 정확한 크기와 파일 작업 상한 > lstat의 ENOENT 이외 오류를 성공이나 가짜 0으로 바꾸지 않는다 0ms
+ ✓ |node| test/unit/support/enterprise-test-storage-byte-count.test.ts > 누적 시험 자료의 정확한 크기와 파일 작업 상한 > readdir의 ENOENT 이외 오류를 성공이나 가짜 0으로 바꾸지 않는다 0ms
+ × |node| test/unit/support/enterprise-test-storage-byte-count.test.ts > 누적 시험 자료의 정확한 크기와 파일 작업 상한 > 40GiB·512MiB·8개·16GiB 상한을 유지하고 정확한 합계에 예약량을 더해 거부한다 8ms
+   → expected { maxFixtures: 8, …(3) } to deeply equal { maxFixtures: 8, …(3) }
+ × |node| test/unit/application/enterprise/review-work-items.test.ts > 검토 요청과 일반 담당 작업의 변경 경계 > 검토 작업은 고정 평가에 연결하고 일반 관리 권한을 제공하지 않습니다 10ms
+   → Cannot read properties of undefined (reading 'format')
+ ✓ |node| test/unit/application/enterprise/review-work-items.test.ts > 검토 요청과 일반 담당 작업의 변경 경계 > 안건 개정이 다른 평가를 가리키면 제목과 연결 대상을 제한합니다 4ms
+ ✓ |node| test/unit/application/enterprise/review-work-items.test.ts > 검토 요청과 일반 담당 작업의 변경 경계 > 원천 권리가 없으면 검토 작업의 고정 평가를 노출하지 않습니다 1ms
+ ✓ |node| test/unit/application/enterprise/review-work-items.test.ts > 검토 요청과 일반 담당 작업의 변경 경계 > 일반 상태 변경과 재전송 권한 검사를 모두 거부하고 작업을 쓰지 않습니다 2ms
+ × |node| test/unit/infrastructure/db/supply-chain-fixed-proof-snapshot.test.ts > 공급망의 같은 고정 원문·참조 proof는 같은 RO에서 한 번 확인하고 반환 자료는 분리합니다 54ms
+   → INTEGRITY_VIOLATION
+ × |node| test/unit/infrastructure/db/supply-chain-fixed-proof-snapshot.test.ts > 실패 proof는 재시도하며 새 snapshot의 같은 ID·주장 hash라도 바뀐 원문은 거부합니다 19ms
+   → INTEGRITY_VIOLATION
+ ✓ |db| test/integration/db/enterprise/v5-format-reader-matrix.test.ts > V5 C01/EE-SYS-02: 실제 고정 문서의 parser/hash/engine/export 분리 행렬 > tca의 형식·버전·정확 engine과 자기 reader를 보존한다 6ms
+ ✓ |db| test/integration/db/enterprise/v5-format-reader-matrix.test.ts > V5 C01/EE-SYS-02: 실제 고정 문서의 parser/hash/engine/export 분리 행렬 > tca을 legacy reader에 보내면 거부한다 1ms
+ ✓ |db| test/integration/db/enterprise/v5-format-reader-matrix.test.ts > V5 C01/EE-SYS-02: 실제 고정 문서의 parser/hash/engine/export 분리 행렬 > tca을 economic reader에 보내면 거부한다 1ms
+ ✓ |db| test/integration/db/enterprise/v5-format-reader-matrix.test.ts > V5 C01/EE-SYS-02: 실제 고정 문서의 parser/hash/engine/export 분리 행렬 > tca을 decision reader에 보내면 거부한다 0ms
+ ✓ |db| test/integration/db/enterprise/v5-format-reader-matrix.test.ts > V5 C01/EE-SYS-02: 실제 고정 문서의 parser/hash/engine/export 분리 행렬 > tca을 portfolio reader에 보내면 거부한다 2ms
+ ✓ |db| test/integration/db/enterprise/v5-format-reader-matrix.test.ts > V5 C01/EE-SYS-02: 실제 고정 문서의 parser/hash/engine/export 분리 행렬 > tca에 다른 engine과 미래 버전을 지정하면 dispatcher가 거부한다 1ms
+ ✓ |db| test/integration/db/enterprise/v5-format-reader-matrix.test.ts > V5 C01/EE-SYS-02: 실제 고정 문서의 parser/hash/engine/export 분리 행렬 > tca CSV는 같은 고정 참조/engine/fingerprint의 원본을 사용한다 1742ms
+ ✓ |db| test/integration/db/enterprise/v5-format-reader-matrix.test.ts > V5 C01/EE-SYS-02: 실제 고정 문서의 parser/hash/engine/export 분리 행렬 > economic의 형식·버전·정확 engine과 자기 reader를 보존한다 1ms
+ ✓ |db| test/integration/db/enterprise/v5-format-reader-matrix.test.ts > V5 C01/EE-SYS-02: 실제 고정 문서의 parser/hash/engine/export 분리 행렬 > economic을 legacy reader에 보내면 거부한다 2ms
+ ✓ |db| test/integration/db/enterprise/v5-format-reader-matrix.test.ts > V5 C01/EE-SYS-02: 실제 고정 문서의 parser/hash/engine/export 분리 행렬 > economic을 tca reader에 보내면 거부한다 1ms
+ ✓ |db| test/integration/db/enterprise/v5-format-reader-matrix.test.ts > V5 C01/EE-SYS-02: 실제 고정 문서의 parser/hash/engine/export 분리 행렬 > economic을 decision reader에 보내면 거부한다 1ms
+ ✓ |db| test/integration/db/enterprise/v5-format-reader-matrix.test.ts > V5 C01/EE-SYS-02: 실제 고정 문서의 parser/hash/engine/export 분리 행렬 > economic을 portfolio reader에 보내면 거부한다 0ms
+ ✓ |db| test/integration/db/enterprise/v5-format-reader-matrix.test.ts > V5 C01/EE-SYS-02: 실제 고정 문서의 parser/hash/engine/export 분리 행렬 > economic에 다른 engine과 미래 버전을 지정하면 dispatcher가 거부한다 0ms
+ ✓ |db| test/integration/db/enterprise/v5-format-reader-matrix.test.ts > V5 C01/EE-SYS-02: 실제 고정 문서의 parser/hash/engine/export 분리 행렬 > economic CSV는 같은 고정 참조/engine/fingerprint의 원본을 사용한다 2064ms
+ ✓ |db| test/integration/db/enterprise/v5-format-reader-matrix.test.ts > V5 C01/EE-SYS-02: 실제 고정 문서의 parser/hash/engine/export 분리 행렬 > decision의 형식·버전·정확 engine과 자기 reader를 보존한다 2ms
+ ✓ |db| test/integration/db/enterprise/v5-format-reader-matrix.test.ts > V5 C01/EE-SYS-02: 실제 고정 문서의 parser/hash/engine/export 분리 행렬 > decision을 legacy reader에 보내면 거부한다 1ms
+ ✓ |db| test/integration/db/enterprise/v5-format-reader-matrix.test.ts > V5 C01/EE-SYS-02: 실제 고정 문서의 parser/hash/engine/export 분리 행렬 > decision을 tca reader에 보내면 거부한다 1ms
+ ✓ |db| test/integration/db/enterprise/v5-format-reader-matrix.test.ts > V5 C01/EE-SYS-02: 실제 고정 문서의 parser/hash/engine/export 분리 행렬 > decision을 economic reader에 보내면 거부한다 0ms
+ ✓ |db| test/integration/db/enterprise/v5-format-reader-matrix.test.ts > V5 C01/EE-SYS-02: 실제 고정 문서의 parser/hash/engine/export 분리 행렬 > decision을 portfolio reader에 보내면 거부한다 1ms
+ ✓ |db| test/integration/db/enterprise/v5-format-reader-matrix.test.ts > V5 C01/EE-SYS-02: 실제 고정 문서의 parser/hash/engine/export 분리 행렬 > decision에 다른 engine과 미래 버전을 지정하면 dispatcher가 거부한다 1ms
+ ✓ |db| test/integration/db/enterprise/v5-format-reader-matrix.test.ts > V5 C01/EE-SYS-02: 실제 고정 문서의 parser/hash/engine/export 분리 행렬 > decision CSV는 같은 고정 참조/engine/fingerprint의 원본을 사용한다 200ms
+ × |db| test/integration/db/enterprise/v5-format-reader-matrix.test.ts > V5 C01/EE-SYS-02: 실제 고정 문서의 parser/hash/engine/export 분리 행렬 > portfolio의 형식·버전·정확 engine과 자기 reader를 보존한다 10ms
+   → expected [ …(3) ] to deeply equal [ …(3) ]
+ ✓ |db| test/integration/db/enterprise/v5-format-reader-matrix.test.ts > V5 C01/EE-SYS-02: 실제 고정 문서의 parser/hash/engine/export 분리 행렬 > portfolio을 legacy reader에 보내면 거부한다 2ms
+ ✓ |db| test/integration/db/enterprise/v5-format-reader-matrix.test.ts > V5 C01/EE-SYS-02: 실제 고정 문서의 parser/hash/engine/export 분리 행렬 > portfolio을 tca reader에 보내면 거부한다 1ms
+ ✓ |db| test/integration/db/enterprise/v5-format-reader-matrix.test.ts > V5 C01/EE-SYS-02: 실제 고정 문서의 parser/hash/engine/export 분리 행렬 > portfolio을 economic reader에 보내면 거부한다 0ms
+ ✓ |db| test/integration/db/enterprise/v5-format-reader-matrix.test.ts > V5 C01/EE-SYS-02: 실제 고정 문서의 parser/hash/engine/export 분리 행렬 > portfolio을 decision reader에 보내면 거부한다 0ms
+ ✓ |db| test/integration/db/enterprise/v5-format-reader-matrix.test.ts > V5 C01/EE-SYS-02: 실제 고정 문서의 parser/hash/engine/export 분리 행렬 > portfolio에 다른 engine과 미래 버전을 지정하면 dispatcher가 거부한다 0ms
+ ✓ |db| test/integration/db/enterprise/v5-format-reader-matrix.test.ts > V5 C01/EE-SYS-02: 실제 고정 문서의 parser/hash/engine/export 분리 행렬 > portfolio CSV는 같은 고정 참조/engine/fingerprint의 원본을 사용한다 397ms
+ ✓ |db| test/integration/db/enterprise/v5-format-reader-matrix.test.ts > V5 C01/EE-SYS-02: 실제 고정 문서의 parser/hash/engine/export 분리 행렬 > 독립 SHA256가 TC input/result, economic manifest/body, decision/portfolio manifest/result hash와 같다 1ms
+ ✓ |db| test/integration/db/enterprise/v5-format-reader-matrix.test.ts > V5 C01/EE-SYS-02: 실제 고정 문서의 parser/hash/engine/export 분리 행렬 > ScenarioInput7은 TC 전용 parser/normalizer/hash/engine만 사용하고 legacy parser는 거부한다 2ms
+ ✓ |db| test/integration/db/enterprise/v5-format-reader-matrix.test.ts > V5 C01/EE-SYS-02: 실제 고정 문서의 parser/hash/engine/export 분리 행렬 > 미등록 artifact/engine은 재현 함수도 거부하며 다른 엔진으로 자동 대체하지 않는다 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/db/enterprise/v5-format-reader-matrix.test.ts > V5 C01/EE-SYS-02: 실제 고정 문서의 parser/hash/engine/export 분리 행렬 > portfolio의 형식·버전·정확 engine과 자기 reader를 보존한다
+AssertionError: expected [ …(3) ] to deeply equal [ …(3) ]
+
+- Expected
++ Received
+
+  [
+    "ai-cost-dashboard/portfolio-evaluation",
+-   1,
+-   "enterprise-portfolio-1.0.0",
++   2,
++   "enterprise-portfolio-2.0.0",
+  ]
+
+ ❯ test/integration/db/enterprise/v5-format-reader-matrix.test.ts:49:75
+     47|     it(`${kind}의 형식·버전·정확 engine과 자기 reader를 보존한다`, () => {
+     48|       const document = f.fixed.find((row) => row.kind === kind)!.docum…
+     49|       expect([document.format, document.version, document.engineVersio…
+       |                                                                           ^
+     50|       expect(parseEnterpriseStoredDocument(structuredClone(document)))…
+     51|       expect(readers[kind](structuredClone(document))).toEqual(documen…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯
+
+ FAIL  |node| test/unit/support/enterprise-test-storage-byte-count.test.ts > 누적 시험 자료의 정확한 크기와 파일 작업 상한 > 40GiB·512MiB·8개·16GiB 상한을 유지하고 정확한 합계에 예약량을 더해 거부한다
+AssertionError: expected { maxFixtures: 8, …(3) } to deeply equal { maxFixtures: 8, …(3) }
+
+- Expected
++ Received
+
+  {
+    "maxFixtureBytes": 536870912,
+    "maxFixtures": 8,
+-   "maxTotalBytes": 42949672960,
++   "maxTotalBytes": 51539607552,
+    "minFreeBytes": 17179869184,
+  }
+
+ ❯ test/unit/support/enterprise-test-storage-byte-count.test.ts:129:34
+    127|
+    128|   it('40GiB·512MiB·8개·16GiB 상한을 유지하고 정확한 합계에 예약량을 더해 거부한다', async () =…
+    129|     expect(enterpriseDiskLimits).toEqual({
+       |                                  ^
+    130|       maxFixtures: 8,
+    131|       minFreeBytes: 16 * 1024 ** 3,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯
+
+ FAIL  |node| test/unit/application/enterprise/decision-review-view.test.ts > 고정 검토 현금 투영 > 실제 고정 지급과 기간 원가·잔여 의무를 서로 더하지 않고 유지합니다
+Error: [vitest] No "readDecisionReviewEvaluation" export is defined on the "@/application/enterprise/use-cases/manage-decision-review" mock. Did you forget to return it from "vi.mock"?
+If you need to partially mock a module, you can use "importOriginal" helper inside:
+
+vi.mock(import("@/application/enterprise/use-cases/manage-decision-review"), async (importOriginal) => {
+  const actual = await importOriginal()
+  return {
+    ...actual,
+    // your mocked methods
+  }
+})
+
+ ❯ ReadDecisionReview.project src/application/enterprise/use-cases/read-decision-review.ts:125:30
+    123|     reviewRequests: DecisionReviewView['reviewRequests'],
+    124|   ): Promise<DecisionReviewView> {
+    125|     const evaluation = await readDecisionReviewEvaluation(this.decisio…
+       |                              ^
+    126|     if (evaluation.document.fingerprint !== input.fingerprint)
+    127|       throw new PlatformError('FINGERPRINT_CHANGED')
+ ❯ src/application/enterprise/use-cases/read-decision-review.ts:382:12
+ ❯ Object.readSnapshot test/unit/application/enterprise/decision-review-view.test.ts:98:89
+ ❯ ReadDecisionReview.execute src/application/enterprise/use-cases/read-decision-review.ts:381:46
+ ❯ test/unit/application/enterprise/decision-review-view.test.ts:107:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯
+
+ FAIL  |node| test/unit/application/enterprise/decision-review-view.test.ts > 고정 검토 현금 투영 > 다른 고정 지문과 응답 직전 권한 회수는 결과를 반환하지 않습니다
+AssertionError: expected Error: [vitest] No "readDecisionReviewEva… { codeFrame: '…' } to match object { code: 'EVIDENCE_ACCESS_REVOKED' }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+- {
+-   "code": "EVIDENCE_ACCESS_REVOKED",
++ Error {
++   "message": "[vitest] No \"readDecisionReviewEvaluation\" export is defined on the \"@/application/enterprise/use-cases/manage-decision-review\" mock. Did you forget to return it from \"vi.mock\"?
++ If you need to partially mock a module, you can use \"importOriginal\" helper inside:
++ ",
++   "codeFrame": "vi.mock(import(\"@/application/enterprise/use-cases/manage-decision-review\"), async (importOriginal) => {
++   const actual = await importOriginal()
++   return {
++     ...actual,
++     // your mocked methods
++   }
++ })",
+  }
+
+ ❯ test/unit/application/enterprise/decision-review-view.test.ts:131:50
+    129|       new PlatformError('EVIDENCE_ACCESS_REVOKED'),
+    130|     )
+    131|     await expect(f.service.execute(f.c, f.input)).rejects.toMatchObjec…
+       |                                                  ^
+    132|       code: 'EVIDENCE_ACCESS_REVOKED',
+    133|     })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯
+
+ FAIL  |node| test/unit/application/enterprise/decision-review-view.test.ts > 고정 검토 현금 투영 > 추가 조회 뒤 마지막 snapshot에서 현재 시각을 다시 받아 만료 권리를 차단합니다
+AssertionError: expected Error: [vitest] No "readDecisionReviewEva… { codeFrame: '…' } to match object { code: 'EVIDENCE_ACCESS_REVOKED' }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+- {
+-   "code": "EVIDENCE_ACCESS_REVOKED",
++ Error {
++   "message": "[vitest] No \"readDecisionReviewEvaluation\" export is defined on the \"@/application/enterprise/use-cases/manage-decision-review\" mock. Did you forget to return it from \"vi.mock\"?
++ If you need to partially mock a module, you can use \"importOriginal\" helper inside:
++ ",
++   "codeFrame": "vi.mock(import(\"@/application/enterprise/use-cases/manage-decision-review\"), async (importOriginal) => {
++   const actual = await importOriginal()
++   return {
++     ...actual,
++     // your mocked methods
++   }
++ })",
+  }
+
+ ❯ test/unit/application/enterprise/decision-review-view.test.ts:146:50
+    144|       return fixed
+    145|     })
+    146|     await expect(f.service.execute(f.c, f.input)).rejects.toMatchObjec…
+       |                                                  ^
+    147|       code: 'EVIDENCE_ACCESS_REVOKED',
+    148|     })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/9]⎯
+
+ FAIL  |node| test/unit/application/enterprise/decision-review-view.test.ts > 고정 검토 현금 투영 > 명시 clock이 없어도 새 현재 시각으로 만료 권리를 재검사합니다
+AssertionError: expected Error: [vitest] No "readDecisionReviewEva… { codeFrame: '…' } to match object { code: 'EVIDENCE_ACCESS_REVOKED' }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+- {
+-   "code": "EVIDENCE_ACCESS_REVOKED",
++ Error {
++   "message": "[vitest] No \"readDecisionReviewEvaluation\" export is defined on the \"@/application/enterprise/use-cases/manage-decision-review\" mock. Did you forget to return it from \"vi.mock\"?
++ If you need to partially mock a module, you can use \"importOriginal\" helper inside:
++ ",
++   "codeFrame": "vi.mock(import(\"@/application/enterprise/use-cases/manage-decision-review\"), async (importOriginal) => {
++   const actual = await importOriginal()
++   return {
++     ...actual,
++     // your mocked methods
++   }
++ })",
+  }
+
+ ❯ test/unit/application/enterprise/decision-review-view.test.ts:162:52
+    160|     })
+    161|     try {
+    162|       await expect(f.service.execute(f.c, f.input)).rejects.toMatchObj…
+       |                                                    ^
+    163|         code: 'EVIDENCE_ACCESS_REVOKED',
+    164|       })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/9]⎯
+
+ FAIL  |node| test/unit/application/enterprise/review-work-items.test.ts > 검토 요청과 일반 담당 작업의 변경 경계 > 검토 작업은 고정 평가에 연결하고 일반 관리 권한을 제공하지 않습니다
+TypeError: Cannot read properties of undefined (reading 'format')
+ ❯ ManageDecisionWorkItems.reviewTarget src/application/enterprise/use-cases/manage-decision-work-items.ts:129:29
+    127|     if (!evaluation || evaluation.caseRevisionId !== revision.caseRevi…
+    128|       throw new PlatformError('VALIDATION_REQUIRED')
+    129|     if (evaluation.document.format === 'ai-cost-dashboard/token-supply…
+       |                             ^
+    130|       const fixed = evaluation.document.result.context
+    131|       if (
+ ❯ ManageDecisionWorkItems.project src/application/enterprise/use-cases/manage-decision-work-items.ts:209:26
+ ❯ ManageDecisionWorkItems.listInSnapshot src/application/enterprise/use-cases/manage-decision-work-items.ts:348:9
+ ❯ ManageDecisionWorkItems.list src/application/enterprise/use-cases/manage-decision-work-items.ts:421:19
+ ❯ test/unit/application/enterprise/review-work-items.test.ts:90:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/9]⎯
+
+ FAIL  |node| test/unit/infrastructure/db/supply-chain-fixed-proof-snapshot.test.ts > 공급망의 같은 고정 원문·참조 proof는 같은 RO에서 한 번 확인하고 반환 자료는 분리합니다
+ FAIL  |node| test/unit/infrastructure/db/supply-chain-fixed-proof-snapshot.test.ts > 실패 proof는 재시도하며 새 snapshot의 같은 ID·주장 hash라도 바뀐 원문은 거부합니다
+PlatformError: INTEGRITY_VIOLATION
+ ❯ DrizzleDecisionCaseRepository.listAlternativeRevisions src/infrastructure/db/repositories/decision-case-repository.ts:592:27
+    590|       for (const raw of rows) {
+    591|         const owner = grouped.get(String(raw.alternative_revision_id).…
+    592|         if (!owner) throw new PlatformError('INTEGRITY_VIOLATION')
+       |                           ^
+    593|         owner[kind].push(
+    594|           Object.fromEntries(
+ ❯ DrizzleEnterpriseEvaluationRepository.validateSupplyChain src/infrastructure/db/repositories/enterprise-evaluation-repository.ts:176:26
+ ❯ src/infrastructure/db/repositories/enterprise-evaluation-repository.ts:268:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { code: 'INTEGRITY_VIOLATION', publicMessage: null, fieldErrors: [], details: null, status: null }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/9]⎯
+
+
+ Test Files  5 failed (5)
+      Tests  9 failed | 39 passed (48)
+   Start at  08:31:51
+   Duration  22.96s (tests 45%, transform 39%, import 17%)
+

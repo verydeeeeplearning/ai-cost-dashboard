@@ -28,7 +28,7 @@ export function BillingCounterfactualEditor({
         />
         고정 TC 반사실 연결
       </label>
-      <ScreenNotice title="차이 설명 · 합성 고정 실행">
+      <ScreenNotice title="차이 설명 · 고정 계산">
         미선택 단계는 미산정과 잔차를 유지합니다. 고정 실행의 비용 차이를 실현 절감이나 인과 효과로
         표시하지 않습니다.
       </ScreenNotice>

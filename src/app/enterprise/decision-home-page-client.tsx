@@ -37,6 +37,7 @@ export function DecisionHomePageClient({
     >
       {organization?.permissions.includes('enterprise.read') ? (
         <DecisionHomeClient
+          organizationName={organization.name}
           api={api}
           scope={{ organizationId, dataMode: 'demo' }}
           identityKey={identityKey}

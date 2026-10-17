@@ -127,7 +127,7 @@ export function ComparisonScreen({ dto }: { readonly dto: ComparisonScreenDto })
         </div>
         {preview && (
           <ScreenNotice title="현재 편집값의 비교 미리보기">
-            같은 합성 원천을 재계산했습니다. 원래 투자 조합·고정 결과·승인은 바뀌지 않았습니다.
+            같은 원천을 재계산했습니다. 원래 투자 조합·고정 결과·승인은 바뀌지 않았습니다.
           </ScreenNotice>
         )}
       </ScreenPanel>

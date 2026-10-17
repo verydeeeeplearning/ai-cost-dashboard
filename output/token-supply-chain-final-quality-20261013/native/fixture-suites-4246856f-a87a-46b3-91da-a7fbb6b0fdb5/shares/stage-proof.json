@@ -1,0 +1,85 @@
+{
+  "stage": "shares",
+  "hostname": "127.0.0.1",
+  "origin": "http://127.0.0.1:3305",
+  "exitCode": 0,
+  "ready": true,
+  "transportVerified": true,
+  "expectedIds": [
+    "d2b74e1f2b444c2e3a12d190c023c4e17b9b996e91ca4f2fec5f6e674d164b83",
+    "e3ea8ebda062f6ce2d487d5699009fe909eb46d84fd96e3456f448b39cebec57",
+    "0f283d47834f4ac19ac0e6fa06e72a62be00c9cca1e45a5d82fe73bebe71adb4",
+    "0a3a121ca6ee3bcc954a3c02208c3abf13063f0df191db296e233b90b2ef24c9"
+  ],
+  "preflight": {
+    "registeredDatabase": true,
+    "counts": {
+      "receipts": 0,
+      "artifacts": 0,
+      "shares": 0,
+      "share_events": 0,
+      "tca": 1,
+      "imports": 0,
+      "datasets": 0,
+      "economic": 0,
+      "audit": 18,
+      "completed_keys": 2
+    },
+    "durable": true,
+    "dataDirectory": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\.data\\enterprise-test-runs\\4246856f-a87a-46b3-91da-a7fbb6b0fdb5\\disk-2-ui-export"
+  },
+  "nativeProof": null,
+  "bundler": {
+    "requested": "webpack",
+    "owningWebpackFlag": "1",
+    "inheritedOtherBundler": false
+  },
+  "failure": null,
+  "serverExitCode": 0,
+  "serverSignalCode": null,
+  "serverPid": 314012,
+  "serverParentPid": 315004,
+  "owner": {
+    "pid": 314012,
+    "ppid": 315004,
+    "utc": "2026-10-14T09:34:39.379Z",
+    "entry": "enterprise-ui-export-server.ts",
+    "hostname": "127.0.0.1",
+    "port": 3305,
+    "origin": "http://127.0.0.1:3305",
+    "tsconfigPath": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\support\\enterprise-ui-server-tsconfig.json",
+    "owningWebpackFlag": "1"
+  },
+  "shutdownPhases": [
+    {
+      "phase": "journal_written",
+      "utc": "2026-10-14T09:37:04.512Z",
+      "pid": 314012,
+      "ppid": 315004,
+      "dataDirectory": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\.data\\enterprise-test-runs\\4246856f-a87a-46b3-91da-a7fbb6b0fdb5\\disk-2-ui-export"
+    },
+    {
+      "phase": "fixture_budget_closed",
+      "utc": "2026-10-14T09:37:28.614Z",
+      "pid": 314012,
+      "ppid": 315004,
+      "dataDirectory": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\.data\\enterprise-test-runs\\4246856f-a87a-46b3-91da-a7fbb6b0fdb5\\disk-2-ui-export"
+    },
+    {
+      "phase": "next_closed",
+      "utc": "2026-10-14T09:37:28.617Z",
+      "pid": 314012,
+      "ppid": 315004,
+      "dataDirectory": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\.data\\enterprise-test-runs\\4246856f-a87a-46b3-91da-a7fbb6b0fdb5\\disk-2-ui-export"
+    },
+    {
+      "phase": "normal_exit",
+      "utc": "2026-10-14T09:37:28.618Z",
+      "pid": 314012,
+      "ppid": 315004,
+      "dataDirectory": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\.data\\enterprise-test-runs\\4246856f-a87a-46b3-91da-a7fbb6b0fdb5\\disk-2-ui-export"
+    }
+  ],
+  "existingPorts3192And3193": "untouched",
+  "customerIntegration": "held"
+}

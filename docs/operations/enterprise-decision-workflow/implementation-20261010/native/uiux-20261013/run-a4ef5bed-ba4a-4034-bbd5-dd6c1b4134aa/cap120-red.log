@@ -1,0 +1,39 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/support/enterprise-test-storage-byte-count.test.ts (7 tests | 1 failed) 32ms
+   ❯ 누적 시험 자료의 정확한 크기와 파일 작업 상한 (7)
+     × 승인된 80GB·512MiB·8개·16GiB 상한을 유지하고 정확한 합계에 예약량을 더해 거부한다 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/support/enterprise-test-storage-byte-count.test.ts > 누적 시험 자료의 정확한 크기와 파일 작업 상한 > 승인된 80GB·512MiB·8개·16GiB 상한을 유지하고 정확한 합계에 예약량을 더해 거부한다
+AssertionError: expected { maxFixtures: 8, …(3) } to deeply equal { maxFixtures: 8, …(3) }
+
+- Expected
++ Received
+
+  {
+    "maxFixtureBytes": 536870912,
+    "maxFixtures": 8,
+-   "maxTotalBytes": 80000000000,
++   "maxTotalBytes": 120000000000,
+    "minFreeBytes": 17179869184,
+  }
+
+ ❯ test/unit/support/enterprise-test-storage-byte-count.test.ts:129:34
+    127|
+    128|   it('승인된 80GB·512MiB·8개·16GiB 상한을 유지하고 정확한 합계에 예약량을 더해 거부한다', async (…
+    129|     expect(enterpriseDiskLimits).toEqual({
+       |                                  ^
+    130|       maxFixtures: 8,
+    131|       minFreeBytes: 16 * 1024 ** 3,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (7)
+   Start at  21:55:40
+   Duration  593ms (transform 34%, import 24%, worker 22%, tests 20%)
+

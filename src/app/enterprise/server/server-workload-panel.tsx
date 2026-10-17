@@ -1,4 +1,5 @@
 'use client'
+import { ServerCommandErrorView } from '@/presentation/enterprise/server-command-error-view'
 import { useState } from 'react'
 import { Decimal } from '@/domain/value-objects/decimal'
 import type {
@@ -89,13 +90,15 @@ export function ServerWorkloadPanel({ bootstrap: b }: { bootstrap: ServerWorkspa
         기존 프로젝트·시나리오의 고정 inputHash와 개정을 확인합니다. 등록 수량은 실제 관측이 아닌
         가정입니다.
       </ScreenNotice>
-      {command.error && <p role="alert">{command.error}</p>}
+      <ServerCommandErrorView error={command.error} details={command.errorDetails} />
       <p>
         원천 프로젝트 {b.projectId} · 시나리오 개정 {b.scenarioRevisionId} · 원천 지문{' '}
         {b.workloadSource.inputHash}
       </p>
       <ScreenAction
-        unavailableReason="입력·선행 저장과 현재 처리 상태를 확인해 주세요."
+        unavailableReason={
+          command.busy ? '요청을 처리하고 있습니다.' : '필요한 입력과 선행 저장을 확인해 주세요.'
+        }
         unavailable={command.busy || !!command.error || !!registration}
         onClick={() =>
           void command.run(async (signal) => {
@@ -134,7 +137,9 @@ export function ServerWorkloadPanel({ bootstrap: b }: { bootstrap: ServerWorkspa
         <input value={reason} onChange={(e) => setReason(e.target.value)} />
       </label>
       <ScreenAction
-        unavailableReason="입력·선행 저장과 현재 처리 상태를 확인해 주세요."
+        unavailableReason={
+          command.busy ? '요청을 처리하고 있습니다.' : '필요한 입력과 선행 저장을 확인해 주세요.'
+        }
         unavailable={command.busy || !registration || !reason.trim()}
         onClick={() =>
           void command.run(async (signal) => {
@@ -159,7 +164,9 @@ export function ServerWorkloadPanel({ bootstrap: b }: { bootstrap: ServerWorkspa
         분할 정책 개정 저장
       </ScreenAction>
       <ScreenAction
-        unavailableReason="입력·선행 저장과 현재 처리 상태를 확인해 주세요."
+        unavailableReason={
+          command.busy ? '요청을 처리하고 있습니다.' : '필요한 입력과 선행 저장을 확인해 주세요.'
+        }
         unavailable={command.busy || !split || !registration}
         onClick={() =>
           void command.run(async (signal) => {
@@ -207,7 +214,9 @@ export function ServerWorkloadPanel({ bootstrap: b }: { bootstrap: ServerWorkspa
         </p>
       )}
       <ScreenAction
-        unavailableReason="입력·선행 저장과 현재 처리 상태를 확인해 주세요."
+        unavailableReason={
+          command.busy ? '요청을 처리하고 있습니다.' : '필요한 입력과 선행 저장을 확인해 주세요.'
+        }
         unavailable={command.busy}
         onClick={() => void command.run(load)}
       >

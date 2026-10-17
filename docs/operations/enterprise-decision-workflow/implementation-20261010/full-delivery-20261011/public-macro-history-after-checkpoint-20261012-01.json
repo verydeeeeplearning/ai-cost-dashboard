@@ -1,0 +1,41 @@
+{
+  "createdAt": "2026-10-12T03:13:59.928655+00:00",
+  "beforeCheckpoint": "docs/operations/enterprise-decision-workflow/implementation-20261010/full-delivery-20261011/public-macro-history-before-checkpoint-20261012-01.json",
+  "beforeCheckpointSha256": "b9c268903ffadced670883959fb18b88996b182b140ac3db9dd6aad3933a8c07",
+  "normalSqlRun": "dwi-public-macro-history-http-green-01",
+  "pureRed": "dwi-public-macro-history-unit-red-01",
+  "pureGreen": "dwi-public-macro-history-unit-green-01",
+  "source50OriginalPreserved": true,
+  "macroAfter": [
+    {
+      "path": "src/application/enterprise/use-cases/read-decision-macro-investment.ts",
+      "byteLength": 11978,
+      "sha256": "944317a5909dd93f09420f1b944dee304c5ab49625c6c39407abb0fa72c7ea9c"
+    },
+    {
+      "path": "src/application/enterprise/use-cases/prepare-synthetic-macro-discount-policy.ts",
+      "byteLength": 11296,
+      "sha256": "8940e0ce02ee7b177d60ad7f7471fb187c28e6b7b93c4ad6cf25521f0a0d41e2"
+    },
+    {
+      "path": "src/infrastructure/enterprise/public-macro-services.ts",
+      "byteLength": 2975,
+      "sha256": "269c52a7988959e768b100784931b7ffd6432412043be11b91720fe1e4313e89"
+    },
+    {
+      "path": "test/integration/http/enterprise/public-macro.test.ts",
+      "byteLength": 11115,
+      "sha256": "5c601ee64f27f478a7ae44a89970417a063007fbd223d16c6036213cd71cbe74"
+    },
+    {
+      "path": "test/support/public-macro-fixture.ts",
+      "byteLength": 3262,
+      "sha256": "8225531b93a5108e88a22b8a72d96b5b27ea365324181ae269f4a1fd1723c972"
+    },
+    {
+      "path": "test/unit/application/enterprise/read-decision-macro-investment-history.test.ts",
+      "byteLength": 4656,
+      "sha256": "1798174d1bf88b48c74961049940921b6f1718b84c85e4121e01d7a34c674861"
+    }
+  ]
+}

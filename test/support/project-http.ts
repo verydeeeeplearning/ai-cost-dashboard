@@ -19,6 +19,7 @@ import {
 import catalog from '@/infrastructure/reference-data/catalogs/2026-06-workbook-models.json'
 import release from '@/infrastructure/reference-data/releases/2026-06-workbook.json'
 import { createTestDatabase } from './db'
+import type { TestDatabase } from './db'
 import { callRoute } from './http'
 import { seedPlatformIdentity, ORG_ID, USER_ID, SECOND_USER_ID } from './platform-db'
 import { PARITY_SCENARIOS } from './scenarios'
@@ -26,9 +27,18 @@ import { PARITY_SCENARIOS } from './scenarios'
 export const HTTP_INPUT = PARITY_SCENARIOS[0]![1]
 export const HTTP_NOW = new Date('2026-09-28T00:00:00.000Z')
 
-export async function createProjectHttpFixture(onQuery?: (query: string) => void) {
-  const database = await createTestDatabase(onQuery)
-  await seedPlatformIdentity(database)
+export async function createProjectHttpFixture(
+  onQuery?: (query: string) => void,
+  options: {
+    readonly database?: TestDatabase
+    readonly initializeIdentity?: boolean
+    readonly requestNow?: () => Date
+    readonly organizationId?: string
+  } = {},
+) {
+  const database = options.database ?? (await createTestDatabase(onQuery))
+  const organizationId = (options.organizationId ?? ORG_ID).toLowerCase()
+  if (options.initializeIdentity !== false) await seedPlatformIdentity(database, organizationId)
   const hasher = new Sha256Hasher()
   valueOrThrow(
     await new LoadReferenceRelease({
@@ -47,7 +57,7 @@ export async function createProjectHttpFixture(onQuery?: (query: string) => void
     kind: 'user',
     userId: USER_ID,
     verifiedEmail: 'owner@example.com',
-    memberships: [{ organizationId: ORG_ID, roles: ['admin'] }],
+    memberships: [{ organizationId, roles: ['admin'] }],
     platformRoles: [],
   }
   let seq = 0
@@ -56,7 +66,7 @@ export async function createProjectHttpFixture(onQuery?: (query: string) => void
     config: parsed.config,
     requestId: () => `project-http-${++seq}`,
     now: () => 1000,
-    requestNow: () => HTTP_NOW,
+    requestNow: options.requestNow ?? (() => HTTP_NOW),
     log: () => undefined,
     currentActor: { current: async () => actor },
     idempotency: { store: new DrizzleIdempotencyStore(database.db), unitOfWork, hasher },
@@ -96,7 +106,7 @@ export async function createProjectHttpFixture(onQuery?: (query: string) => void
   }
   async function project() {
     const r = await call('D2', '/api/projects', {}, 'POST', {
-      organizationId: ORG_ID,
+      organizationId,
       name: '도입 검토',
       defaultCurrency: 'USD',
     })
@@ -115,13 +125,13 @@ export async function createProjectHttpFixture(onQuery?: (query: string) => void
     const organizationRole = roles === 'approver' ? 'budget_approver' : roles
     await database.client.query(
       'update memberships set roles = $1 where organization_id = $2 and user_id = $3',
-      [[organizationRole], ORG_ID, SECOND_USER_ID],
+      [[organizationRole], organizationId, SECOND_USER_ID],
     )
     actor = {
       kind: 'user',
       userId: SECOND_USER_ID,
       verifiedEmail: 'member@example.com',
-      memberships: [{ organizationId: ORG_ID, roles: [organizationRole] }],
+      memberships: [{ organizationId, roles: [organizationRole] }],
       platformRoles: [],
     }
   }

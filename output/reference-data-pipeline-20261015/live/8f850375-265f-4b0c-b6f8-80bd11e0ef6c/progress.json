@@ -1,0 +1,67 @@
+{
+  "verificationId": "8f850375-265f-4b0c-b6f8-80bd11e0ef6c",
+  "boundary": "real-public-ecb-fetch-local-memory-pglite-synthetic-catalog-and-identity-no-production-writes",
+  "startedAt": "2026-10-15T14:07:17.668Z",
+  "stage": "read_and_calculate",
+  "runId": "bdf5c937-9ca2-4850-bdae-633071cd49f5",
+  "collected": {
+    "runId": "bdf5c937-9ca2-4850-bdae-633071cd49f5",
+    "sourceId": "0b188c7c-4498-447e-818b-55c6459f5ee4",
+    "status": "completed",
+    "pageCount": 1,
+    "recordCount": 11,
+    "lastErrorCode": null
+  },
+  "evidence": [
+    {
+      "safeResponseMetadata": {
+        "etag": "W/\"cffcdc3bdf8cd1e1de338f6ce91ecd7c\"",
+        "status": 200,
+        "contentType": "application/json; charset=utf-8"
+      },
+      "id": "6078a13f-bb6a-4ff5-a6de-a4c46c7987d3",
+      "sourceId": "0b188c7c-4498-447e-818b-55c6459f5ee4",
+      "runId": "bdf5c937-9ca2-4850-bdae-633071cd49f5",
+      "scope": {
+        "kind": "public"
+      },
+      "sourceUrl": "https://api.frankfurter.dev/v2/rates",
+      "pageIndex": 0,
+      "rawHash": "83e4f600be64b8ddf0959e84327184fc0e971ec989f97ba16717ba66edf0acd3",
+      "byteLength": 704,
+      "contentType": "application/json",
+      "observedAt": "2026-10-15T14:07:18.479Z",
+      "parserVersion": "frankfurter-ecb/1"
+    }
+  ],
+  "beforeReview": {
+    "runId": "bdf5c937-9ca2-4850-bdae-633071cd49f5",
+    "stage": "collection",
+    "reason": "INITIAL_FX_REVIEW_REQUIRED",
+    "status": "held",
+    "sourceId": "0b188c7c-4498-447e-818b-55c6459f5ee4",
+    "releaseId": null,
+    "updatedAt": "2026-10-15T14:07:18.527Z",
+    "snapshotId": null,
+    "verifiedAt": null,
+    "changeSetId": null,
+    "publishedAt": null,
+    "changeSetRevisionId": null,
+    "consecutiveFailures": 0
+  },
+  "execution": {
+    "runId": "bdf5c937-9ca2-4850-bdae-633071cd49f5",
+    "stage": "complete",
+    "reason": null,
+    "status": "completed",
+    "sourceId": "0b188c7c-4498-447e-818b-55c6459f5ee4",
+    "releaseId": null,
+    "updatedAt": "2026-10-15T14:07:18.690Z",
+    "snapshotId": "23b660dc-b3e6-4018-9dc5-6234a267c472",
+    "verifiedAt": "2026-10-15T14:07:17.668Z",
+    "changeSetId": null,
+    "publishedAt": "2026-10-15T14:07:17.668Z",
+    "changeSetRevisionId": null,
+    "consecutiveFailures": 0
+  }
+}

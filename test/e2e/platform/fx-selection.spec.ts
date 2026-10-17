@@ -231,7 +231,7 @@ test('환율을 선택해 저장한 견적은 새 개정 뒤에도 적용 환율
   await expect(
     bar.getByText(/이 견적의 적용 환율은 1 USD = 1,355.4 KRW\(2026-09-30\)/),
   ).toBeVisible()
-  const directory = resolve('captures/phase2c-6-4')
+  const directory = resolve(process.env.PLATFORM_TEST_CAPTURE_ROOT ?? 'captures', 'phase2c-6-4')
   await mkdir(directory, { recursive: true })
   await captureAll(page, directory, 'context-bar-fx')
 

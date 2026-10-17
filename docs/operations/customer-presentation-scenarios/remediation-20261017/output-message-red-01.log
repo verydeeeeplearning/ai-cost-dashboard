@@ -1,0 +1,30 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |dom| test/unit/presentation/enterprise/presentation-print.test.tsx (7 tests | 1 failed) 795ms
+   × 일시적인 원천 연결 실패를 권한 거부로 안내하지 않습니다 414ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/presentation-print.test.tsx > 일시적인 원천 연결 실패를 권한 거부로 안내하지 않습니다
+AssertionError: expected '현재 이용 권한으로 인쇄 자료를 만들 수 없습니다 (503).' to contain '연결'
+
+Expected: "연결"
+Received: "현재 이용 권한으로 인쇄 자료를 만들 수 없습니다 (503)."
+
+ ❯ test/unit/presentation/enterprise/presentation-print.test.tsx:36:29
+     34|   fireEvent.click(screen.getByRole('button', { name: '인쇄' }))
+     35|   const alert = await screen.findByRole('alert')
+     36|   expect(alert.textContent).toContain('연결')
+       |                             ^
+     37|   expect(alert.textContent).not.toContain('권한')
+     38| })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (7)
+   Start at  09:18:28
+   Duration  44.86s (environment 73%, setup 20%, transform 5%, tests 2%, import 1%)
+

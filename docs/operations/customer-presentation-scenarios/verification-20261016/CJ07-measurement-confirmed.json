@@ -1,0 +1,82 @@
+{
+  "journey": "CJ07",
+  "stage": "measurement-confirmed",
+  "status": 201,
+  "request": {
+    "expectedImportGeneration": 1,
+    "validationHash": "22d699dc1bdea58bd5b65fe92fe19d29f27c7022206b5f5c481288215efac5ad",
+    "datasetId": "9fe3d3bb-8e55-4c4c-a230-d4029b5e29ab",
+    "expectedRevisionId": "f4ba0a3a-fb5a-483c-83c5-165c4d0f2d92",
+    "expectedGeneration": 2,
+    "dataMode": "demo"
+  },
+  "value": {
+    "revision": {
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "dataMode": "demo",
+      "id": "45cd2086-5a0d-46a1-885b-aed344e27b0d",
+      "entityId": "9fe3d3bb-8e55-4c4c-a230-d4029b5e29ab",
+      "revisionNo": 3,
+      "parentRevisionId": "f4ba0a3a-fb5a-483c-83c5-165c4d0f2d92",
+      "schemaVersion": 1,
+      "payloadHash": "a817ec177d58d3fc08543b72cc30b84a3e5d44fc401134e77352621bf8351c1a",
+      "createdBy": "00000000-0000-4000-8000-000000000101",
+      "createdAt": "2026-10-16T08:50:28.883Z",
+      "serviceId": "f59f2042-946e-42fb-b5b1-2c96aa2d4d46",
+      "definitionRevisionId": "8b768176-e372-4738-9ddd-a2b7e3758bda",
+      "sourceImportId": "d83b2677-3b8a-4473-a9b8-d99da62a448f",
+      "sourceHash": "d620dedcae8d0aa6187610f5c46a11e494bc399fe2be43ba5e7876d7e9703de0",
+      "mappingRevisionId": "010e2747-1858-8a9d-ad2d-f71ee228798f",
+      "measurementKind": "quality",
+      "period": {
+        "start": "2026-09-01T00:00:00+09:00",
+        "end": "2026-10-01T00:00:00+09:00",
+        "timeZone": "Asia/Seoul"
+      },
+      "populationId": "828ed404-1d8e-46c2-ae1e-8bdd94d52d64:U01:2026-09",
+      "unit": "request",
+      "cohort": {
+        "cohortId": "828ed404-1d8e-46c2-ae1e-8bdd94d52d64:U01:2026-09",
+        "basis": "cohort_complete",
+        "closed": true,
+        "observedUntil": "2026-10-01T00:00:00+09:00",
+        "expectedPopulationCount": "20000"
+      },
+      "datumBasis": "assumed",
+      "provenance": {
+        "sourceKind": "user_assumption",
+        "syntheticDependency": true
+      },
+      "supersedesRevisionId": "f4ba0a3a-fb5a-483c-83c5-165c4d0f2d92",
+      "completeness": {
+        "kind": "complete"
+      },
+      "records": [
+        {
+          "sourceRecordKey": "U01:2026-09:quality",
+          "serviceId": "f59f2042-946e-42fb-b5b1-2c96aa2d4d46",
+          "definitionRevisionId": "8b768176-e372-4738-9ddd-a2b7e3758bda",
+          "populationId": "828ed404-1d8e-46c2-ae1e-8bdd94d52d64:U01:2026-09",
+          "period": {
+            "start": "2026-09-01T00:00:00+09:00",
+            "end": "2026-10-01T00:00:00+09:00",
+            "timeZone": "Asia/Seoul"
+          },
+          "occurredAt": "2026-09-30T14:59:59.999Z",
+          "kind": "quality",
+          "evaluationStage": "joint_quality_slo",
+          "populationCount": "20000",
+          "eligibleCount": "20000",
+          "missingCount": "0",
+          "qualityPassedCount": "19200",
+          "sloPassedCount": "20000",
+          "jointPassedCount": "19200",
+          "jointBasis": "direct_joint",
+          "sampleMethod": "full_population"
+        }
+      ]
+    },
+    "generation": 3,
+    "syntheticDependency": true
+  }
+}

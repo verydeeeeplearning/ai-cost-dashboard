@@ -1,3 +1,4 @@
+import { DECISION_LABOR_PHASES } from '@/domain/enterprise/decision-labor-phase'
 import { z } from 'zod'
 import type {
   DecisionAnalysisLaborBasis,
@@ -23,6 +24,7 @@ export const decisionAnalysisLaborSelectionSchema = z.strictObject({
   population,
   timeBasis: z.literal('worked'),
   reason: z.string().min(1).max(1000),
+  phases: z.array(z.enum(DECISION_LABOR_PHASES)).min(1).max(4).optional(),
 }) satisfies z.ZodType<DecisionAnalysisLaborSelection>
 export const decisionAnalysisLaborBasisSchema = z.strictObject({
   selection: decisionAnalysisLaborSelectionSchema,

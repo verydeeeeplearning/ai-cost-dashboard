@@ -21,6 +21,11 @@ import { HotAislePricingConnector } from './gpu/hot-aisle-pricing-connector'
 import { RunPodPricingConnector } from './gpu/runpod-pricing-connector'
 import { GoogleCloudGpuPricingConnector } from './gpu/google-cloud-gpu-pricing-connector'
 import { FrankfurterEcbConnector } from './fx/frankfurter-ecb-connector'
+import {
+  FixedPublicEcbConnector,
+  FIXED_PUBLIC_ECB_CONNECTOR,
+  fixedPublicEcbRevisionOfSource,
+} from './fx/fixed-public-ecb-connector'
 import { SourceHttpClient, type SourceHttpClientOptions } from './http/source-http-client'
 import { DeepInfraConnector } from './inference/deepinfra-connector'
 import { NovitaConnector } from './inference/novita-connector'
@@ -310,6 +315,10 @@ export class RegisteredSourceConnectors implements SourceConnectorResolver {
   constructor(private readonly options: SourceHttpClientOptions = {}) {}
 
   connectorFor(source: CatalogSourceRecord): SourceConnector | null {
+    if (source.connectorType === FIXED_PUBLIC_ECB_CONNECTOR)
+      return source.scope.kind === 'public' && source.kind === 'fx'
+        ? new FixedPublicEcbConnector(fixedPublicEcbRevisionOfSource(source.id))
+        : null
     if (
       source.connectorType === 'artificial-analysis-free' &&
       (source.scope.kind !== 'organization' || source.kind !== 'model_performance')

@@ -1,0 +1,93 @@
+/* 예시 조직 안내다. 결론 판보다 앞에 두되, 옅은 강조 바탕의 낮은 띠로 표시해 결론보다 눈에 덜 띄게 한다. */
+.notice {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  padding: 12px 18px;
+  border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+  border-radius: var(--card-radius);
+  background: var(--accent-weak);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 12px;
+}
+
+.badge {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: var(--text-sm);
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.body {
+  flex: 1 1 320px;
+  min-width: 0;
+  margin: 0;
+  font-size: var(--text-md);
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+  margin: 0;
+  padding-left: 20px;
+  font-size: var(--text-md);
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.steps li {
+  padding-right: 8px;
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+}
+
+.edit {
+  font-size: var(--text-md);
+  font-weight: 700;
+  color: var(--accent-ink);
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+
+.terms {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.termsLabel {
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+/*
+ * 휴대폰 너비에서는 손가락으로 누르는 링크의 높이를 44px 이상으로 둔다. 또한 3단계 안내는 '내 조건 입력' 링크가
+ * 이어지는 화면에서 다시 안내하므로 숨기고, 결론이 첫 화면에 가깝게 표시되도록 한다.
+ */
+@media (max-width: 720px) {
+  .edit {
+    min-height: 44px;
+  }
+
+  .steps {
+    display: none;
+  }
+}

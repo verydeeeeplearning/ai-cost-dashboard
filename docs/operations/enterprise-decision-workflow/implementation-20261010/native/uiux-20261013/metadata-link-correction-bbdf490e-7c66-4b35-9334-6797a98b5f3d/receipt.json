@@ -1,0 +1,169 @@
+{
+  "utc": "2026-10-14T08:48:37.879719+00:00",
+  "files": [
+    {
+      "path": "docs/plans/uiux-diagnostic-improvements/acceptance.json",
+      "beforeFile": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/metadata-link-correction-bbdf490e-7c66-4b35-9334-6797a98b5f3d/00.before",
+      "sha256": "2e451fadaa1eeb9f4fe93e2bf3e6ae13e3987fdef8e5c03b7e93cead1b126742",
+      "bytes": 87426,
+      "afterSha256": "6c354315230a1c9de2a96cf9130fdcc66aab8dd2ba88b64bea6c17a9b8b48d3c"
+    },
+    {
+      "path": "docs/plans/uiux-diagnostic-improvements/task-ledger.json",
+      "beforeFile": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/metadata-link-correction-bbdf490e-7c66-4b35-9334-6797a98b5f3d/01.before",
+      "sha256": "b48fe3330a72cd88b9e0a96ea7ed53132a05476b77864b4a50bf5908702c2e2f",
+      "bytes": 68701,
+      "afterSha256": "0f3874bb274ac0cd04f3f0d6d059a39927cf2eee952ea7e2da24e15c8c44bd5a"
+    },
+    {
+      "path": "docs/plans/uiux-diagnostic-improvements/traceability.csv",
+      "beforeFile": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/metadata-link-correction-bbdf490e-7c66-4b35-9334-6797a98b5f3d/02.before",
+      "sha256": "9177a8ea74886271528c67f8b2d99cab3f57999643c6efaa9f6f58f03c34edaf",
+      "bytes": 7584,
+      "afterSha256": "e00ab30a70aecd26c2fbc49c839f4dbd255babb63202006a8823d7a140876f2e"
+    },
+    {
+      "path": "docs/plans/uiux-diagnostic-improvements/04-task-cards.md",
+      "beforeFile": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/metadata-link-correction-bbdf490e-7c66-4b35-9334-6797a98b5f3d/03.before",
+      "sha256": "7605cd20104606d9c2c03aa0858bad12e0a19a98b6db07d63b56e9d538ce1356",
+      "bytes": 74529,
+      "afterSha256": "fccd5e50fa714e47ada3c79cf8ab6b052ee39682f4e57d269415e27d56ed4eb2"
+    }
+  ],
+  "scope": "UXA-069/070 metadata link correction only",
+  "originalConnectionsPreserved": true,
+  "utcCompleted": "2026-10-14T08:50:03.133279+00:00",
+  "history": {
+    "UXA-069": {
+      "id": "UXA-069",
+      "taskId": "UXP-23",
+      "issues": [
+        "ALL"
+      ],
+      "title": "안전 종료",
+      "given": "이번 검증의 server/DB가 실행된 경우입니다.",
+      "when": "소유 실행을 정상 종료합니다.",
+      "then": "자기 PID/DB만 정리하고 보존 자료·다른 서버·원래 설정을 유지합니다.",
+      "verification": "종료/복원 증거를 확인합니다.",
+      "status": "in_progress",
+      "evidence": [
+        "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/critique-combined-current-fresh.md",
+        "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/critique-storage-current-fresh.json",
+        "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/run-36a3fd4d-361e-4791-bb5a-acd732c7e9f6/craft-current-fresh.log",
+        "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/current-design-findings-and-repair.json",
+        "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/run-0193c769-7b16-4ef3-8909-bd7e345280df/finalize-current-stalled-design.log"
+      ],
+      "verificationNotes": " 2026-10-14 새 독립A/B의26/40·P1두건으로 현재 디자인 기준은 FAIL입니다. 자동30캡처·5과업PASS와 합산하지 않습니다. 공식repair는 실제수리0회에서 검사이력0→0→2로stalled를 반환했고 해당run을BLOCKED로1회마감했습니다. 기록을고치지않고 승인된계획의별도로컬수리를준비합니다."
+    },
+    "UXA-070": {
+      "id": "UXA-070",
+      "taskId": "UXP-24",
+      "issues": [
+        "ALL"
+      ],
+      "title": "디자인 기준",
+      "given": "동일하게 명시한 범위를 재평가하는 경우입니다.",
+      "when": "독립 A/B와 사실/문구 검토를 수행합니다.",
+      "then": "28/40 이상이며 P0/P1 미해결 0건을 충족하거나 미달 이유를 남깁니다.",
+      "verification": "critique와 문제 대사로 확인합니다.",
+      "status": "planned",
+      "evidence": []
+    },
+    "UXP-23": {
+      "id": "UXP-23",
+      "stage": "P6",
+      "title": "실제 브라우저 여정·기기·키보드 검증",
+      "issues": [
+        "ALL"
+      ],
+      "dependencies": [
+        "UXP-22"
+      ],
+      "owner": "통합·접근성",
+      "status": "in_progress",
+      "size": "중간",
+      "files": [
+        {
+          "path": "test/support/token-supply-chain-ui-playwright.config.ts",
+          "kind": "existing",
+          "access": "targeted_change"
+        },
+        {
+          "path": "test/support/enterprise-ui-next-http-entry.ts",
+          "kind": "existing",
+          "access": "targeted_change"
+        }
+      ],
+      "tests": [
+        {
+          "path": "test/e2e/token-supply-chain-ui/flows.spec.ts",
+          "kind": "existing"
+        },
+        {
+          "path": "test/e2e/enterprise-ui-v6v7/journeys.spec.ts",
+          "kind": "existing"
+        },
+        {
+          "path": "test/e2e/enterprise-ui-v6v7/shell-context.spec.ts",
+          "kind": "existing"
+        }
+      ],
+      "goal": "신규 결정 화면과 기존 S 화면을 같은 소스의 실제 Next 합성 환경에서 검증합니다.",
+      "red": "05 문서의 여정 J01-J10·기기/상태 행렬을 구현 전에 고정하고 현재 결함의 재현 기록을 저장합니다.",
+      "green": "허용된 격리 Next+SQL 환경에서 핵심 여정·Light/Dark·키보드·확대·긴 값을 확인합니다. 모형 harness를 제품 Next 검증으로 표시하지 않습니다.",
+      "refactor": "요청 크기/실측 크기와 세션 소유권·정상 종료·설정 복원을 기록하며 실패 시에만 원인에 따라 재검사합니다.",
+      "evidence": [
+        "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/acceptance-evidence-final-draft.json",
+        "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/acceptance-semantic-final-review.json",
+        "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/acceptance-semantic-review-20261014.md",
+        "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/acceptance-semantic-followup-browser-20261014.md",
+        "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/browser-verification-gaps-closure.json"
+      ],
+      "acceptanceIds": [
+        "UXA-067",
+        "UXA-068",
+        "UXA-069"
+      ],
+      "notes": " 2026-10-14 독립 의미 감사 이후 UXA-067, UXA-068의 직접 검증 또는 최종 결과가 더 필요합니다. 기존 증거는 해당 시점의 이력으로 보존합니다. 앞의 직접 근거 공백은 이전 감사 시점입니다. 2026-10-14 같은177소스의 실제 브라우저 결과와 독립 후속 의미 대사로 해당 기준을 확인했습니다. 최초 FAIL·단일 재확인·서버 OOM과 전체 품질 미완료는 구분합니다. 최신독립디자인26/40·P1두건으로UXA-069는in_progress입니다. 중단된DA실행과 별도로승인된로컬수리의RED/GREEN을준비하며전체인수는미완료입니다."
+    },
+    "UXP-24": {
+      "id": "UXP-24",
+      "stage": "P6",
+      "title": "독립 디자인 재평가와 사용자 과업 확인",
+      "issues": [
+        "ALL"
+      ],
+      "dependencies": [
+        "UXP-23"
+      ],
+      "owner": "디자인 검토",
+      "status": "planned",
+      "size": "중간",
+      "files": [
+        {
+          "path": "docs/plans/uiux-diagnostic-improvements/02-screen-and-interaction-spec.md",
+          "kind": "existing",
+          "access": "targeted_change"
+        }
+      ],
+      "tests": [],
+      "goal": "자동 검사와 별도로 업무 이해·정보 순서·접근성을 독립 평가합니다.",
+      "red": "25/40의 범위와 P1/P2를 새 화면에 대응시키고 동일 범위가 아닌 점수는 추세로 비교하지 않습니다.",
+      "green": "새 Design Autopilot 검사 후 격리된 A/B critique·사실/한국어 검토를 진행하고 실제 사용자 평가 유무를 구분합니다.",
+      "refactor": "점수와 개별 결함의 중요도를 분리하고 새 화면/S 화면별 잔여 문제를 남깁니다.",
+      "evidence": [
+        "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/acceptance-evidence-final-draft.json",
+        "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/acceptance-semantic-final-review.json"
+      ],
+      "acceptanceIds": [
+        "UXA-070",
+        "UXA-071",
+        "UXA-072"
+      ]
+    }
+  },
+  "originalConditionsUnchanged": true,
+  "otherIdsUnchanged": true,
+  "verifiedCriteria": 69,
+  "verifiedTasks": 21
+}

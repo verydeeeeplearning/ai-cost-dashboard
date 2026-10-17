@@ -1,3 +1,7 @@
+import {
+  enterpriseUiOrigin,
+  enterpriseUiOutputRoot,
+} from '../../support/enterprise-ui-runtime-paths'
 import { test, expect, type APIRequestContext, type Page } from '@playwright/test'
 import { mkdir, writeFile, readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
@@ -11,11 +15,11 @@ import type { EnterpriseWire } from '@/infrastructure/api-client/enterprise-wire
 import type { TcaEvaluationView } from '@/application/tca/evaluations'
 const headers = {
   Authorization: 'Bearer synthetic-session',
-  Origin: `http://localhost:${process.env.ENTERPRISE_UI_SERVER_PORT ?? '3193'}`,
+  Origin: enterpriseUiOrigin(3193, 'localhost'),
   'x-ui-next-http': '1',
 }
 const base = '/api/organizations/00000000-0000-4000-8000-000000000201/enterprise'
-const out = resolve(process.env.ENTERPRISE_UI_REPAIR_OUTPUT ?? '.data/canonical-not-enabled')
+const out = resolve(enterpriseUiOutputRoot('.data/canonical-not-enabled'))
 test.skip(
   process.env.ENTERPRISE_UI_NEXT_HTTP !== 'true',
   '격리 Next·합성 SQL 전용 설정에서 실행합니다.',

@@ -34,10 +34,14 @@ export function EnterpriseState({
           {detail ??
             (code === 'K04'
               ? '허용된 대상과 담당 역할을 확인해 주세요.'
-              : '미확인을 0으로 표시하지 않습니다. 합성 가정·기간·단위를 확인해 주세요.')}
+              : '미확인을 0으로 표시하지 않습니다. 입력 가정·기간·단위를 확인해 주세요.')}
         </p>
         {onRetry && (
-          <ScreenAction unavailable={code === 'K02'} onClick={onRetry}>
+          <ScreenAction
+            unavailable={code === 'K02'}
+            unavailableReason={'요청을 처리하고 있습니다.'}
+            onClick={onRetry}
+          >
             다시 확인 · 초안 유지
           </ScreenAction>
         )}

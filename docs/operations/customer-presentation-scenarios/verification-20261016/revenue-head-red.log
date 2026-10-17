@@ -1,0 +1,405 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |dom| test/unit/presentation/enterprise/presentation-revenue-head.test.tsx (2 tests | 1 failed) 1110ms
+   × 기본 주소와 오래된 확정 import 참조에서도 현재 매출 개정의 거래 행을 복원합니다 1079ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/presentation-revenue-head.test.tsx > 기본 주소와 오래된 확정 import 참조에서도 현재 매출 개정의 거래 행을 복원합니다
+Error: expect(element).toHaveValue(240000)
+
+Expected the element to have value:
+  240000
+Received:
+  245000
+
+Ignored nodes: comments, script, style
+<html>
+  <head />
+  <body>
+    <div>
+      <section
+        aria-label="상품 매출 기록"
+        class="_panel_ab6d17 "
+      >
+        <h2>
+          상품 매출 기록
+        </h2>
+        <div
+          class="_notice_ab6d17"
+        >
+          <svg
+            aria-hidden="true"
+            fill="none"
+            height="24"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="1.5"
+            viewBox="0 0 24 24"
+            width="24"
+          >
+            <circle
+              cx="12"
+              cy="12"
+              r="10"
+            />
+            <path
+              d="M12 11v6m0-10v1"
+            />
+          </svg>
+          <div>
+            <strong>
+              예상과 관측 기록
+            </strong>
+            <div
+              class="_noticeBody_ab6d17"
+            >
+              공급자 가격과 예상 매출은 고객 지불의사·실매출이 아닙니다. 수집 미리보기는 서버 import 초안을 저장하며, 검증·확정·정정은 별도 행동입니다. 가정 자료를 실측으로 승격하지 않습니다. 재방문하면 저장한 거래 행과 정정 이력을 다시 확인합니다.
+            </div>
+          </div>
+        </div>
+        <div
+          class="_stack_8e1a84"
+        >
+          <label>
+            매출 자료 범위
+            <select>
+              <option
+                value="complete"
+              >
+                지정한 기간 전체
+              </option>
+              <option
+                value="partial"
+              >
+                부분 자료
+              </option>
+            </select>
+          </label>
+          <div>
+            <p>
+              거래 
+              1
+              건 · 
+              1
+              /
+              1
+              페이지
+            </p>
+            <fieldset
+              class="_form_ab6d17"
+            >
+              <legend>
+                거래1
+                 · 
+                KRW
+              </legend>
+              <p>
+                거래 시각 
+                2026-09-01T00:00:00+09:00
+              </p>
+              <label>
+                거래 총액
+                 · 거래 
+                1
+                <input
+                  inputmode="decimal"
+                  value="280000"
+                />
+              </label>
+              <label>
+                거래 할인
+                 · 거래 
+                1
+                <input
+                  inputmode="decimal"
+                  value="20000"
+                />
+              </label>
+              <label>
+                거래 환불
+                 · 거래 
+                1
+                <input
+                  inputmode="decimal"
+                  value="15000"
+                />
+              </label>
+              <label>
+                인식 매출
+                 · 거래 
+                1
+                <input
+                  inputmode="decimal"
+                  value="245000"
+                />
+              </label>
+              <label>
+                제공량
+                 · 거래 
+                1
+                <input
+                  inputmode="decimal"
+                  value="1000"
+                />
+              </label>
+            </fieldset>
+            <button
+              disabled=""
+              type="button"
+            >
+              이전 거래 행
+            </button>
+            <button
+              disabled=""
+              type="button"
+            >
+              다음 거래 행
+            </button>
+            <button
+              type="button"
+            >
+              같은 거래 중복 검사
+            </button>
+          </div>
+          <label>
+            매출 인식 기준
+            <select>
+              <option
+                value="service_period"
+              >
+                서비스 기간
+              </option>
+              <option
+                value="cash_received"
+              >
+                현금 수취
+              </option>
+            </select>
+          </label>
+        </div>
+        <button
+          class="_button_ab6d17"
+          type="button"
+        >
+          매출 수집 미리보기 · 서버 초안 저장
+        </button>
+        <button
+          aria-describedby="_r_1_"
+          class="_button_ab6d17"
+          disabled=""
+          type="button"
+        >
+          매출 초안 검증
+        </button>
+        <span
+          id="_r_1_"
+        >
+          자료 미리보기를 먼저 준비하세요.
+        </span>
+        <button
+          aria-describedby="_r_2_"
+          class="_button_ab6d17"
+          disabled=""
+          type="button"
+        >
+          검증 매출 자료 확정·정정
+        </button>
+        <span
+          id="_r_2_"
+        >
+          자료 검증과 검증 참조를 먼저 확인하세요.
+        </span>
+        <button
+          aria-describedby="_r_3_"
+          class="_button_ab6d17"
+          disabled=""
+          type="button"
+        >
+          매출 import 폐기 · 고정 자료 유지
+        </button>
+        <span
+          id="_r_3_"
+        >
+          취소할 자료의 미리보기 또는 검증 상태를 확인하세요.
+        </span>
+        <button
+          class="_button_ab6d17"
+          type="button"
+        >
+          현재 권한으로 매출 자료 다시 조회
+        </button>
+        <div
+          data-testid="product-revenue-import"
+        >
+          <p>
+            검증 hash 
+            aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+             · parser 
+            enterprise-revenue-json/1
+             · 범위 
+            complete
+             · 누락 
+            없음
+          </p>
+          <div
+            aria-label="매출 거래 행 가로 스크롤"
+            class="_tableScroll_ab6d17"
+            role="region"
+            tabindex="0"
+          >
+            <table
+              aria-label="매출 거래 행"
+              class="_table_ab6d17"
+            >
+              <thead>
+                <tr>
+                  <th
+                    scope="col"
+                  >
+                    거래
+                  </th>
+                  <th
+                    scope="col"
+                  >
+                    원매출
+                  </th>
+                  <th
+                    scope="col"
+                  >
+                    할인
+                  </th>
+                  <th
+                    scope="col"
+                  >
+                    환불
+                  </th>
+                  <th
+                    scope="col"
+                  >
+                    인식액
+                  </th>
+                  <th
+                    scope="col"
+                  >
+                    기준
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th
+                    data-label="거래"
+                    scope="row"
+                  >
+                    거래1
+                  </th>
+                  <td
+                    data-label="원매출"
+                  >
+                    280000
+                     
+                    KRW
+                  </td>
+                  <td
+                    data-label="할인"
+                  >
+                    20000
+                  </td>
+                  <td
+                    data-label="환불"
+                  >
+                    15000
+                  </td>
+                  <td
+                    data-label="인식액"
+                  >
+                    245000
+                  </td>
+                  <td
+                    data-label="기준"
+                  >
+                    service_period
+                     · 
+                    1000
+                     
+                    effective_completion
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <p
+          data-testid="product-revenue-dataset"
+        >
+          매출 고정 개정 
+          00000000-0000-4000-8000-000000000010
+           · 자료 
+          00000000-0000-4000-8000-000000000011
+           · 세대 
+          3
+           · 기준
+           
+          관측
+           · 
+           · 누락
+           
+          없음
+        </p>
+        <button
+          class="_button_ab6d17"
+          type="button"
+        >
+          고정 상품·매출 함께 미리보기
+        </button>
+        <dialog
+          aria-labelledby="_r_6_"
+          class="_dialog_ab6d17"
+        >
+          <h2
+            id="_r_6_"
+          >
+            매출 자료 확정 확인
+          </h2>
+          <p>
+            새 import의 검증 hash와 현재 자료 세대로 확정합니다. 정정은 같은 자료의 새 개정이며 과거 고정값을 보존합니다.
+          </p>
+          <button
+            class="_button_ab6d17"
+            type="button"
+          >
+            매출 확정 취소 · 초안 보존
+          </button>
+          <button
+            class="_button_ab6d17"
+            type="button"
+          >
+            매출 확정 실행
+          </button>
+        </dialog>
+      </section>
+    </div>
+  </body>
+</html>
+ ❯ test/unit/presentation/enterprise/presentation-revenue-head.test.tsx:19:69
+     17|   const read = vi.spyOn(EnterpriseRevenueApiClient.prototype, 'readImp…
+     18|   render(<ServerProductRevenuePanel scope={scope} plan={plan} initialS…
+     19|   await waitFor(() => expect(screen.getByLabelText('인식 매출 · 거래 1')).to…
+       |                                                                     ^
+     20|   expect(screen.getByLabelText('거래 환불 · 거래 1')).toHaveValue('20000')
+     21|   expect(read.mock.calls.some((c) => c[1] === id(9))).toBe(true)
+ ❯ runWithExpensiveErrorDiagnosticsDisabled node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  03:34:09
+   Duration  13.04s (environment 77%, tests 9%, setup 6%, transform 6%, import 1%)
+

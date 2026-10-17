@@ -1,0 +1,543 @@
+.screen {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+/* 필터 3개와 조회 결과 수를 한 줄에 둔다. 좁은 폭에서는 필터마다 줄을 바꾼다. */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 24px;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--card-radius);
+  box-shadow: var(--shadow-1);
+  background: var(--surface);
+}
+
+.filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  min-width: 0;
+}
+
+.filterLabel {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.segmented {
+  display: inline-flex;
+  flex-wrap: wrap;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.segment {
+  padding: 5px 12px;
+  border: 0;
+  border-right: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-2);
+  font: inherit;
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+.segment:last-child {
+  border-right: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .segment:hover {
+    background: var(--surface-2);
+  }
+}
+
+.segment[aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+}
+
+.search input,
+.search select {
+  min-height: 32px;
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--text-sm);
+}
+
+.search input {
+  width: 180px;
+}
+
+.count {
+  margin: 0 0 0 auto;
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+}
+
+.failure {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 12px 16px;
+  border: 1px solid var(--crit);
+  border-radius: var(--card-radius);
+  background: var(--surface);
+  color: var(--crit-ink);
+}
+
+.failure p {
+  margin: 0;
+}
+
+.retry {
+  padding: 5px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+/*
+ * 모델 표와 모델 상세의 배치는 결과 영역의 너비로 정한다. 좁은 폭에서는 모델 표, 모델 상세 순서로 둔다. 넓은 폭에서는
+ * 모델 상세를 오른쪽 열에 두고, 모델 표를 내려 보는 동안 문맥 막대 아래에 고정한다. 연결하지 않은 이름은 열이 5개이고
+ * 사유 문장이 길므로, 폭과 관계없이 두 영역 아래의 전체 폭에 둔다.
+ */
+.results {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  container: catalog-results / inline-size;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.card,
+.detail {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  min-width: 0;
+  padding: var(--card-padding);
+  border: 1px solid var(--line);
+  border-radius: var(--card-radius);
+  box-shadow: var(--shadow-1);
+  background: var(--surface);
+}
+
+@container catalog-results (min-width: 1080px) {
+  .board {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 460px);
+  }
+
+  /*
+   * 모델 상세가 화면보다 길면 영역의 높이를 화면 높이로 제한하고 영역 안에서 스크롤한다. 막대가 여러 줄이 되어도
+   * 가려지지 않도록 막대의 실제 높이(--bar-offset)를 기준으로 한다.
+   */
+  .detail {
+    position: sticky;
+    top: calc(var(--bar-offset) + 16px);
+    max-height: calc(100vh - var(--bar-offset) - 32px);
+    overflow-y: auto;
+  }
+}
+
+@container catalog-results (min-width: 1400px) {
+  .board {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 600px);
+  }
+}
+
+/* 매우 넓은 화면에서는 모델 표의 폭을 제한하고 남는 폭을 모델 상세에 준다. */
+@container catalog-results (min-width: 2000px) {
+  .board {
+    grid-template-columns: minmax(0, 1120px) minmax(0, 1fr);
+  }
+}
+
+/*
+ * 모델 상세의 안쪽 폭이 904px(440px × 2 + 간격 24px) 이상이면 한 열의 표는 기록과 단가 사이가 지나치게 벌어진다.
+ * 따라서 머리와 적합한 용도, 주요 기능은 전체 폭에 배치하고, 나머지 내용을 채널별 단가 열과 공통 지표, 대시보드 대안,
+ * 모델 조사 기록 열로 나눈다. 열 수는 결과 영역이 아니라 모델 상세 자신의 폭으로 정하므로, 모델 상세가 목록 오른쪽에
+ * 있을 때(2560×1440)와 목록 아래의 전체 폭을 사용할 때(1280×800)에 같은 규칙을 적용한다. 또한 머리가 첫 열부터
+ * 마지막 열까지 배치되어 auto-fit이 빈 열을 제거하지 않으므로, 열의 최소 폭을 안쪽 폭의 절반에서 간격의 절반과 반올림
+ * 여유 1px을 뺀 값 이상으로 설정해 매우 넓은 화면(2820px 이상)에서도 3번째 열을 만들지 않는다. 적합한 용도와 주요
+ * 기능 목록도 같은 열을 사용한다.
+ */
+.detail,
+.detail > .facts {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(440px, calc(50% - 13px))), 1fr));
+  column-gap: 24px;
+}
+
+.detailHead,
+.detail > .facts {
+  grid-column: 1 / -1;
+}
+
+.detailColumn {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  min-width: 0;
+}
+
+.tableWrap {
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+
+.caption {
+  caption-side: top;
+  padding-bottom: 8px;
+  font-size: var(--text-base);
+  font-weight: 700;
+  color: var(--ink);
+  text-align: left;
+}
+
+.table th,
+.table td {
+  padding: 7px 8px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.table thead th {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--muted);
+  vertical-align: bottom;
+  white-space: nowrap;
+}
+
+.table tbody th {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.table tbody tr[data-selected='true'] {
+  background: var(--accent-weak);
+}
+
+.table .number {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/*
+ * 코드로 초점을 옮기는 요소다(다시 불러온 모델 목록 표, 빈 목록 안내, 모델 상세 제목). 폭 1024px 이상에서는 문맥
+ * 막대가 화면 위에 고정되므로, 브라우저가 초점 요소를 화면 안으로 스크롤할 때 막대 아래 16px에 두어 요소의 위쪽
+ * 끝이 막대에 가려지지 않게 한다.
+ */
+.table,
+.empty,
+.detailTitle {
+  scroll-margin-top: calc(var(--bar-offset) + 16px);
+}
+
+/* 폭 1024px 미만에서는 문맥 막대를 고정하지 않으므로, 초점 요소를 화면 위쪽 16px 아래에 둔다. */
+@media (width < 1024px) {
+  .table,
+  .empty,
+  .detailTitle {
+    scroll-margin-top: 16px;
+  }
+}
+
+.modelButton {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent-ink);
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.modelButton[aria-pressed='true'] {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.sub {
+  display: block;
+  font-size: var(--text-sm);
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.chip {
+  padding: 0 7px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  white-space: nowrap;
+  color: var(--ink-2);
+}
+
+.agreement {
+  white-space: nowrap;
+}
+
+.agreement[data-tone='warn'] {
+  color: var(--warn-ink);
+  font-weight: 600;
+}
+
+.agreement[data-tone='warn']::before {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--warn);
+  vertical-align: 1px;
+}
+
+.note,
+.sourceNote {
+  margin: 8px 0 0;
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.sourceNote {
+  margin: 0;
+}
+
+.empty {
+  margin: 0;
+  font-size: var(--text-md);
+  color: var(--ink-2);
+}
+
+.sectionTitle {
+  margin: 0;
+  font-size: var(--text-base);
+  font-weight: 700;
+}
+
+.detailHead {
+  display: grid;
+  gap: 2px;
+}
+
+.detailTitle {
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.meta {
+  margin: 0;
+  font-size: var(--text-md);
+  color: var(--ink-2);
+}
+
+.ref {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+/*
+ * 표 안의 원본 위치는 공백에서만 줄을 바꾼다. 어느 위치에서나 줄을 바꾸면 표가 열을 최소 폭까지 줄이므로
+ * 'Cost Analysis!G53:H53'이 'G53:H'와 '53'으로 나뉜다.
+ */
+.table td.ref {
+  overflow-wrap: normal;
+}
+
+.facts {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+
+.facts dt {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.facts dd {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  color: var(--ink-2);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.block {
+  display: grid;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.blockTitle {
+  margin: 0;
+  font-size: var(--text-md);
+  font-weight: 700;
+}
+
+.warning {
+  margin: 0;
+  padding: 8px 12px;
+  border: 1px solid color-mix(in srgb, var(--warn) 40%, transparent);
+  border-radius: var(--radius-sm);
+  background: var(--warn-weak);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.record span:first-child {
+  display: block;
+}
+
+.unit {
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+}
+
+/* 단가 아래에 단위와 조건을 둔다. 단가는 줄을 바꾸지 않고, 단위와 조건은 열 폭에 맞춰 줄을 바꾼다. */
+.price {
+  min-width: 132px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.price > span:first-child {
+  display: block;
+  white-space: nowrap;
+}
+
+.value {
+  font-variant-numeric: tabular-nums;
+}
+
+.text {
+  min-width: 240px;
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+.line {
+  display: block;
+  white-space: nowrap;
+}
+
+.options {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding-left: 18px;
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+}
+
+.profile {
+  display: grid;
+  gap: 8px;
+  padding: 8px 0;
+}
+
+.profile summary {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--accent-ink);
+  cursor: pointer;
+}
+
+.profile[open] summary {
+  margin-bottom: 8px;
+}
+
+.sub[data-freshness='check'] {
+  color: var(--warn-ink);
+}
+
+.sub[data-freshness='stale'] {
+  color: var(--crit-ink);
+}
+
+/* 공급업체별 가격 표의 계산 가격 선택 버튼이다(2D 7-5). 좁은 화면에서도 한 줄로 표시한다. */
+.rowAction {
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  padding: 3px 10px;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--accent-ink);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .rowAction:hover {
+    background: var(--accent-weak);
+  }
+}

@@ -1,0 +1,9 @@
+--- before/docs/README.md
++++ after/docs/README.md
+@@ -1,4 +1,6 @@
+ # 문서 안내
++
++**2026-10-17 고객 시연 검증 확정:** 60개 사례의 화면·정상 API·CSV와 독립 수치 대사, 12개 대표 조작을 확인했습니다. 전체 84개 기준은 로컬 확인 완료 79개·미완료 5개이며 28개 작업은 25개 확인 완료·3개 미완료입니다. 미완료는 CDA-064·065·074·075·076(간헐 CSV 통신, GET 감사 쓰기, 성능, 최종 버전 5세션 부하, 공통 품질)입니다. 실제 고객·Clerk/운영 PG·외부 배포·실모델은 미검증이고 push·태그·운영 DB 이행은 하지 않았습니다. [검증 보고서](operations/customer-presentation-scenarios/verification-20261016/verification-report.md), [84개 기준표](operations/customer-presentation-scenarios/verification-20261016/acceptance-review.md), [남은 문제](operations/customer-presentation-scenarios/verification-20261016/remaining-issues.md), [실행 안내](operations/customer-presentation-scenarios/verification-20261016/execution-guide.md)를 먼저 확인합니다. 실제 구현은 통합 worktree이며 source-checkpoint-26과 최종 생산 build12를 사용합니다. 아래 기록은 각 시점의 이력입니다.
+ 
+ **2026-10-15 Enterprise 홈 P3·P4:** [남은 실행 계획](plans/PLAN_enterprise-home-completion.md)과 [결과](operations/enterprise-home-completion-20261015/README.md)에 배치·고정 검증 재사용·조직 요청 공유, 146개 회귀와 같은 Next 생산 전후 비교를 기록합니다. 실제 브라우저 새로고침 p50/p95는 888/1223→462/730ms이며 최댓값 악화·측정 도구 차이·PC 동시 부하·개발 서버 종료도 구분합니다. 25/50/500개·501거부와 동시 요청의 기능 검증, 새 합성 DB의 3201 복원을 마쳤습니다. 동시20 batch 속도는 악화됐고 기존 전체 품질·운영 성능 목표 완료를 뜻하지 않습니다.
+ 

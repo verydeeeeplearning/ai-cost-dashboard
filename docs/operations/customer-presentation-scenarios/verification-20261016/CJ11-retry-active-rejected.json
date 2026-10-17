@@ -1,0 +1,25 @@
+{
+  "stage": "active-link-rejection",
+  "status": 422,
+  "value": {
+    "code": "VALIDATION_FAILED",
+    "message": "현재 예약·연결을 명시 해제한 뒤 투자 승인을 대체해야 합니다.",
+    "retryable": false,
+    "requestId": "d6f58227-f639-4049-8183-7ec064f5d981"
+  },
+  "key": "803212f5-9d15-4789-9895-b5701d628eba",
+  "body": {
+    "evaluationRunId": "0568c931-d1fa-4db1-a768-e7d14122c9eb",
+    "fingerprint": "c9a2ff05daaa85609b13d6b9ac46baf79ccc026d330781b7bd1c4202fd996766",
+    "decisionRecordId": "f0468273-3d10-4b69-9ead-a80fee79d373",
+    "expectedCurrentAuthorizationId": "dec5e889-42ca-468d-9fc4-a45442693224",
+    "limit": {
+      "amount": "85000",
+      "currency": "USD"
+    },
+    "reason": "예약 해제 후 동일 승인 입력 재시도 확인",
+    "conditions": [],
+    "budgetBasis": "cash",
+    "dataMode": "demo"
+  }
+}

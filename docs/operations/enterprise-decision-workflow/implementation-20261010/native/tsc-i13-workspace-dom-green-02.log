@@ -1,0 +1,66 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |dom| test/unit/presentation/enterprise/decision-supply-chain-workspace.test.tsx (5 tests | 4 failed) 446ms
+   ❯ 공급망 비교·고정의 실제 화면 흐름 (5)
+     × 현재 안건을 읽은 뒤 사용자가 분석·고정을 각각 실행합니다 271ms
+     × 다른 조직의 완료 응답은 표·고정·선택으로 전달하지 않습니다 47ms
+     × 고정 문서는 명시 새 버전으로 열며 현재 head 변경은 이력 자체를 덮어쓰지 않습니다 43ms
+     × 권한·세션이 바뀌면 이전 표와 늦게 도착한 응답을 버립니다 33ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/decision-supply-chain-workspace.test.tsx > 공급망 비교·고정의 실제 화면 흐름 > 현재 안건을 읽은 뒤 사용자가 분석·고정을 각각 실행합니다
+TypeError: undefined is not a spy or a call to a spy!
+ ❯ test/unit/presentation/enterprise/decision-supply-chain-workspace.test.tsx:51:28
+     49|     fireEvent.click(screen.getByRole('button', { name: '현재 자료로 공급망 비교'…
+     50|     await screen.findByRole('table', { name: '같은 업무의 공급망 대안 비교' })
+     51|     expect(f.onFrozen).not.toHaveBeenCalled()
+       |                            ^
+     52|     expect(f.fetcher.mock.calls.filter(([url]) => String(url).endsWith…
+     53|     fireEvent.click(screen.getByRole('button', { name: '검토안 고정' }))
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/decision-supply-chain-workspace.test.tsx > 공급망 비교·고정의 실제 화면 흐름 > 다른 조직의 완료 응답은 표·고정·선택으로 전달하지 않습니다
+TypeError: undefined is not a spy or a call to a spy!
+ ❯ test/unit/presentation/enterprise/decision-supply-chain-workspace.test.tsx:67:28
+     65|     await screen.findByRole('alert')
+     66|     expect(screen.queryByRole('table', { name: '같은 업무의 공급망 대안 비교' })).…
+     67|     expect(f.onFrozen).not.toHaveBeenCalled()
+       |                            ^
+     68|   })
+     69|   it('같은 세션의 불확실한 재시도는 처음 요청의 키·개정·본문을 유지합니다', async () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/decision-supply-chain-workspace.test.tsx > 공급망 비교·고정의 실제 화면 흐름 > 고정 문서는 명시 새 버전으로 열며 현재 head 변경은 이력 자체를 덮어쓰지 않습니다
+TypeError: undefined is not a spy or a call to a spy!
+ ❯ test/unit/presentation/enterprise/decision-supply-chain-workspace.test.tsx:93:28
+     91|     expect(screen.getByRole('button', { name: '검토안 고정' })).toBeDisable…
+     92|     expect(f.fetcher.mock.calls.some(([url]) => String(url).includes('…
+     93|     expect(f.onFrozen).not.toHaveBeenCalled()
+       |                            ^
+     94|   })
+     95|   it('권한·세션이 바뀌면 이전 표와 늦게 도착한 응답을 버립니다', async () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/decision-supply-chain-workspace.test.tsx > 공급망 비교·고정의 실제 화면 흐름 > 권한·세션이 바뀌면 이전 표와 늦게 도착한 응답을 버립니다
+TypeError: undefined is not a spy or a call to a spy!
+ ❯ test/unit/presentation/enterprise/decision-supply-chain-workspace.test.tsx:103:28
+    101|     await screen.findByRole('alert')
+    102|     expect(screen.queryByRole('table', { name: '같은 업무의 공급망 대안 비교' })).…
+    103|     expect(f.onFrozen).not.toHaveBeenCalled()
+       |                            ^
+    104|   })
+    105| })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  4 failed | 10 passed (14)
+   Start at  06:01:53
+   Duration  8.81s (environment 33%, transform 27%, tests 17%, import 12%, setup 10%)
+

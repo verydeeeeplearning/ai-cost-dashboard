@@ -1,0 +1,61 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/infrastructure/db/readonly-fact-hydration.test.ts (3 tests | 3 failed) 36ms
+   × 동일 RO snapshot의 정확한 fact 본문 decode만 공유하고 반환 본문 변조는 분리합니다 29ms
+   × 같은 ID/hash 주장이라도 정확한 raw 본문 변조는 고정 decode memo를 재사용하지 않습니다 4ms
+   × 행의 scope·고정 열·ingestedAt도 exact key에 포함하며 변조를 거부합니다 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/infrastructure/db/readonly-fact-hydration.test.ts > 동일 RO snapshot의 정확한 fact 본문 decode만 공유하고 반환 본문 변조는 분리합니다
+AssertionError: expected "_parse" to be called 2 times, but got 4 times
+ ❯ test/unit/infrastructure/db/readonly-fact-hydration.test.ts:29:19
+     27|  expect(next!.fact.missingFields).toEqual([])
+     28|  expect(next!.fact.payloadHash).toBe(f.fact.payloadHash)
+     29|  expect(f.decode).toHaveBeenCalledTimes(2)
+       |                   ^
+     30|  f.snapshot.close()
+     31|  const another = createReadonlyQuerySnapshot(f.db)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |node| test/unit/infrastructure/db/readonly-fact-hydration.test.ts > 같은 ID/hash 주장이라도 정확한 raw 본문 변조는 고정 decode memo를 재사용하지 않습니다
+ZodError: [
+  {
+    "code": "custom",
+    "message": "자료 완전성과 누락 필드가 일치해야 합니다.",
+    "path": []
+  }
+]
+ ❯ parseDecisionFact src/infrastructure/persistence/decision-fact-schema.ts:339:37
+    337|
+    338| export function parseDecisionFact(value: unknown): DecisionFact {
+    339|   const parsed = decisionFactSchema.parse(value)
+       |                                     ^
+    340|   if (decisionFactHash(parsed) !== parsed.payloadHash)
+    341|     throw new Error('DECISION_FACT_HASH_MISMATCH')
+ ❯ DrizzleDecisionFactRepository.parseFactRow src/infrastructure/db/repositories/decision-fact-repository.ts:252:18
+ ❯ test/unit/infrastructure/db/readonly-fact-hydration.test.ts:44:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |node| test/unit/infrastructure/db/readonly-fact-hydration.test.ts > 행의 scope·고정 열·ingestedAt도 exact key에 포함하며 변조를 거부합니다
+PlatformError: INTEGRITY_VIOLATION
+ ❯ DrizzleDecisionFactRepository.parseFactRow src/infrastructure/db/repositories/decision-fact-repository.ts:278:13
+    276|       Date.parse(iso(row.ingested_at)) < Date.parse(fact.observedAt)
+    277|     )
+    278|       throw new PlatformError('INTEGRITY_VIOLATION')
+       |             ^
+    279|     return fact
+    280|   }
+ ❯ test/unit/infrastructure/db/readonly-fact-hydration.test.ts:54:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed (3)
+   Start at  12:10:47
+   Duration  732ms (import 70%, transform 23%, tests 6%, worker 1%)
+

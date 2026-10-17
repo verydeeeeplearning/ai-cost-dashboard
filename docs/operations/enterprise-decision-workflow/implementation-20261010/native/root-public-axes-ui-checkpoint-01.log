@@ -1,0 +1,31 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |dom| test/unit/presentation/platform/public-economic-preparation.test.tsx (5 tests | 1 failed) 617ms
+   × 공개 GPU 원문은 고정 자료만 준비하고 기존 권리를 덮어쓴 응답은 성공으로 표시하지 않습니다 126ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/platform/public-economic-preparation.test.tsx > 공개 GPU 원문은 고정 자료만 준비하고 기존 권리를 덮어쓴 응답은 성공으로 표시하지 않습니다
+Error: expect(element).toHaveTextContent()
+
+Expected element to have text content:
+  기존 공개 권리의 보존 여부
+Received:
+  예상하지 못한 오류가 발생했다. 페이지를 새로 고친 뒤 다시 시도한다.
+ ❯ test/unit/presentation/platform/public-economic-preparation.test.tsx:66:44
+     64|   )
+     65|   await userEvent.click(screen.getByRole('button', { name: '공개 가격·임금·환…
+     66|   expect(await screen.findByRole('alert')).toHaveTextContent('기존 공개 권리…
+       |                                            ^
+     67|   expect(screen.queryByRole('status')).toBeNull()
+     68| })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 9 passed (10)
+      Tests  1 failed | 46 passed (47)
+   Start at  07:17:56
+   Duration  5.51s (environment 39%, tests 27%, transform 14%, setup 12%, import 7%)
+

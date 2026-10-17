@@ -1,0 +1,24 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/infrastructure/enterprise/synthetic-company-observation-feed.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/infrastructure/enterprise/synthetic-company-observation-feed.test.ts [ test/unit/infrastructure/enterprise/synthetic-company-observation-feed.test.ts ]
+Error: Cannot find package '@/infrastructure/enterprise/synthetic-company-observation-feed' imported from C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/unit/infrastructure/enterprise/synthetic-company-observation-feed.test.ts
+ ❯ test/unit/infrastructure/enterprise/synthetic-company-observation-feed.test.ts:2:1
+      1| import { expect, it } from 'vitest'
+      2| import { createSyntheticCompanyObservationFeed } from '@/infrastructur…
+       | ^
+      3|
+      4| it('새 회사 원천은 독립 source와 명시1000건 full population·역할공수·실행 사실을 제공합니다', as…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  04:44:53
+   Duration  216ms (worker 95%, environment 5%)
+

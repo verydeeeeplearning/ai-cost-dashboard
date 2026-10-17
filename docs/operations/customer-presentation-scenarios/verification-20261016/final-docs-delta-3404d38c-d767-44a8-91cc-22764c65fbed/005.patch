@@ -1,0 +1,15 @@
+--- before/docs/plans/customer-presentation-scenarios/06-verification-and-delivery.md
++++ after/docs/plans/customer-presentation-scenarios/06-verification-and-delivery.md
+@@ -104,3 +104,12 @@
+ 정상 흐름은 모든 필수 검증을 통과한 뒤 로컬 시연 준비 완료로 보고합니다. 전체 품질 실패나 환경 미검증이 남으면 그 제한을 명시하고 제품 전체 완료로 표시하지 않습니다. main/작업 브랜치/tag push, Vercel 설정, 외부 배포, 운영 DB 이행은 기존 명시적 승인 규칙을 유지합니다.
+ 
+ 최종 인수 자료에는 자료판·60개 사례의 위치·읽기/작성 역할·실행 명령·12개 여정·저장/복원·84개 기준 상태·기존 미결을 포함합니다. 누락한 사례를 문서에서 제거해 완료율을 높이지 않습니다.
++
++
++## 10. 2026-10-17 실제 검증 결과
++
++[최종 보고서](../../operations/customer-presentation-scenarios/verification-20261016/verification-report.md), [84개 판정](../../operations/customer-presentation-scenarios/verification-20261016/acceptance-review.md), [60개 사례 원장](../../operations/customer-presentation-scenarios/verification-20261016/case-verification.csv), [12개 여정](../../operations/customer-presentation-scenarios/verification-20261016/journeys.md), [실행 안내](../../operations/customer-presentation-scenarios/verification-20261016/execution-guide.md)를 인수 자료로 제공합니다.
++
++79/84개 기준과 25/28개 작업은 로컬 확인 완료입니다. CDA-064·065·074·075·076과 해당 CDP-22·25·26은 미완료이며 [남은 문제](../../operations/customer-presentation-scenarios/verification-20261016/remaining-issues.md)에 실제 결과·제한·후속 완료 조건을 기록했습니다. 전체 60개 조회·화면·수치·CSV, 대표 12개 조작과 60개 편집 진입을 구분합니다. 실제 고객 연결·운영 인증·실모델·배포 완료는 아닙니다.
++
++최종 소스는 source-checkpoint-26, 생산 빌드는 53fb0322-69fe-481a-9faa-888498101bdd입니다. 일반 no-env 빌드·정적 검사는 마지막 인쇄 전용 CSS 보완 직전 버전이며 차이는 해당 CSS 1개뿐임을 해시로 확인했습니다. 추가 두 빌드의 저장 예약은 상한을 넘어 진행하지 않고, 허용된 한 빌드만 추가했습니다. 전용 QA 세션은 원래 권한으로 복원한 뒤 정상 종료했고 기본 세션은 최종 생산 빌드로 실행 중입니다.

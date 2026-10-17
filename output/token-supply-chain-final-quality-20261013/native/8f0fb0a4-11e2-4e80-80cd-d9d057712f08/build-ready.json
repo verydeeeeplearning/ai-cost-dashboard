@@ -1,0 +1,43 @@
+{
+  "format": "token-supply-chain-final-build/1",
+  "runId": "8f0fb0a4-11e2-4e80-80cd-d9d057712f08",
+  "exitCode": 0,
+  "catalogMode": "bundled",
+  "distDir": ".data/enterprise-test-runs/8f0fb0a4-11e2-4e80-80cd-d9d057712f08/build",
+  "qualityResult": "output/reference-data-pipeline-20261015/quality/8f0fb0a4-11e2-4e80-80cd-d9d057712f08/build-result.json",
+  "sourceCheck": {
+    "changed": [
+      "src/application/enterprise/use-cases/investments.ts",
+      "src/application/enterprise/use-cases/manage-decision-execution.ts",
+      "src/infrastructure/enterprise/billing-demo-fixtures.ts",
+      "src/infrastructure/enterprise/presentation-seed-commands.ts",
+      "src/infrastructure/db/repositories/billing-admission-reader.ts",
+      "src/infrastructure/db/repositories/decision-case-repository.ts",
+      "src/infrastructure/db/repositories/enterprise-budget-link-repository.ts",
+      "test/support/enterprise-presentation.ts",
+      "test/unit/infrastructure/enterprise/presentation-seed-commands.test.ts"
+    ],
+    "unchanged": false,
+    "pipelineUnchanged": true,
+    "otherChanged": [
+      "src/application/enterprise/use-cases/investments.ts",
+      "src/application/enterprise/use-cases/manage-decision-execution.ts",
+      "src/infrastructure/enterprise/billing-demo-fixtures.ts",
+      "src/infrastructure/enterprise/presentation-seed-commands.ts",
+      "src/infrastructure/db/repositories/billing-admission-reader.ts",
+      "src/infrastructure/db/repositories/decision-case-repository.ts",
+      "src/infrastructure/db/repositories/enterprise-budget-link-repository.ts",
+      "test/support/enterprise-presentation.ts",
+      "test/unit/infrastructure/enterprise/presentation-seed-commands.test.ts"
+    ]
+  },
+  "settingsRestored": {
+    "tsconfig.json": true,
+    "next-env.d.ts": true
+  },
+  "files": {
+    "BUILD_ID": "2025c592dc64a703980be13a6c687fab6809f2260d24633b560f1586af067dcf",
+    "prerender-manifest.json": "fd5fcd33055bb641b991b6a6093ab25f45dbe6697014e313aec87af609ee77be",
+    "build-manifest.json": "a3da416cf1fea29f5b23b0f40a3b95bb990b13fb0810a2f6b5a0a62cc3d388f3"
+  }
+}

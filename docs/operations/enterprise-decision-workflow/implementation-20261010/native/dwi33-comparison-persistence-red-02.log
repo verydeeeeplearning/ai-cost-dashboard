@@ -1,0 +1,43 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/application/enterprise/decision-followup-comparison.test.ts (3 tests | 1 failed) 55ms
+   ❯ 고정 후속 비교 저장과 실제 관측 sample (3)
+     × 새 비교만 저장·감사·캡처하고 성공 재전송은 현재 권리만 다시 검사합니다 45ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/application/enterprise/decision-followup-comparison.test.ts > 고정 후속 비교 저장과 실제 관측 sample > 새 비교만 저장·감사·캡처하고 성공 재전송은 현재 권리만 다시 검사합니다
+ZodError: [
+  {
+    "code": "unrecognized_keys",
+    "keys": [
+      "populationId",
+      "cohortId",
+      "cohortBasis",
+      "definitionRevisionIds"
+    ],
+    "path": [
+      "result",
+      "originalPlan",
+      "cost"
+    ],
+    "message": "Unrecognized keys: \"populationId\", \"cohortId\", \"cohortBasis\", \"definitionRevisionIds\""
+  }
+]
+ ❯ test/unit/application/enterprise/decision-followup-comparison.test.ts:32:38
+     30|     expect(f.observed).toHaveLength(1)
+     31|     expect(first.result.cost).toMatchObject({ status: 'calculated', pl…
+     32|     decisionFollowupComparisonSchema.parse(first)
+       |                                      ^
+     33|     expect(parseDecisionFollowupComparison(first)).toEqual(first)
+     34|     expect(() => parseDecisionFollowupComparison({ ...first, result: {…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  23:57:26
+   Duration  656ms (transform 60%, import 29%, tests 10%, worker 1%)
+

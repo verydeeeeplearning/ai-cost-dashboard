@@ -1,0 +1,25 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/infrastructure/enterprise/ecos-base-rate-reference.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/infrastructure/enterprise/ecos-base-rate-reference.test.ts [ test/unit/infrastructure/enterprise/ecos-base-rate-reference.test.ts ]
+Error: Cannot find package '@/infrastructure/enterprise/ecos-base-rate-reference' imported from C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/unit/infrastructure/enterprise/ecos-base-rate-reference.test.ts
+ ❯ test/unit/infrastructure/enterprise/ecos-base-rate-reference.test.ts:4:1
+      2| import { readFileSync } from 'node:fs'
+      3| import { createHash } from 'node:crypto'
+      4| import { EcosBaseRateReference, ecosBaseRateDocument, prepareEcosBaseR…
+       | ^
+      5| it('실제 ECOS 계열·일별 관측·연% 원문과 한국은행 작성분의 출처 조건을 고정합니다',async()=>{
+      6|   const source=ecosBaseRateDocument()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  05:08:26
+   Duration  747ms (worker 99%, environment 1%)
+

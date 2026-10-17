@@ -20,11 +20,13 @@ export class DecisionReviewApiClient {
     caseId: string,
     evaluationRunId: string,
     signal?: AbortSignal,
+    contractVersion?: 'token-supply-chain/1',
   ): Promise<DecisionReviewRequestList> {
     const query = new URLSearchParams({
       dataMode: scope.dataMode,
       evaluationRunId: enterpriseId(evaluationRunId),
     })
+    if (contractVersion) query.set('contractVersion', contractVersion)
     return this.api.request(`${base(scope, caseId)}?${query}`, enterpriseCancellation(signal))
   }
   read(
@@ -32,9 +34,10 @@ export class DecisionReviewApiClient {
     caseId: string,
     requestId: string,
     signal?: AbortSignal,
+    contractVersion?: 'token-supply-chain/1',
   ): Promise<DecisionReviewRequestView> {
     return this.api.request(
-      `${base(scope, caseId)}/${enterpriseId(requestId)}?dataMode=${scope.dataMode}`,
+      `${base(scope, caseId)}/${enterpriseId(requestId)}?dataMode=${scope.dataMode}${contractVersion ? '&contractVersion=' + encodeURIComponent(contractVersion) : ''}`,
       enterpriseCancellation(signal),
     )
   }

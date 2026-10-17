@@ -1,0 +1,51 @@
+
+Running 4 tests using 1 worker
+
+(node:299688) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 [chromium] › test\e2e\enterprise-ui-v6v7\next-http.spec.ts:70:5 › 실제 Next HTTP: TC preview→freeze→성공 멱등 replay→고정 GET→full CSV·409 (30.7s)
+  ok 2 [chromium] › test\e2e\enterprise-ui-v6v7\next-http.spec.ts:153:5 › 실제 Next HTTP: portfolio 현재 승인·예산 GET와 고정 ledger GET · no-store/current membership/무쓰기 (15.6s)
+  ok 3 [chromium] › test\e2e\enterprise-ui-v6v7\next-http.spec.ts:210:5 › 실제 Next HTTP: withdrawal 고정값·현재 process/read 회수·restricted CSV·401·404·strict query (3.4s)
+  x  4 [chromium] › test\e2e\enterprise-ui-v6v7\public-api-candidates.spec.ts:23:5 › J01 문의2만·두 공개 가격 후보의 부분비용/공수 누락·서버 고정·정정·현재권리와 모바일 (2.6m)
+
+
+  1) [chromium] › test\e2e\enterprise-ui-v6v7\public-api-candidates.spec.ts:23:5 › J01 문의2만·두 공개 가격 후보의 부분비용/공수 누락·서버 고정·정정·현재권리와 모바일 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('alert').filter({ hasText: 'HTTP 403' })
+    Expected: visible
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('alert').filter({ hasText: 'HTTP 403' }) with timeout 30000ms
+      - waiting for getByRole('alert').filter({ hasText: 'HTTP 403' })
+
+
+      151 |   const deniedBefore = (await stats(request)).counts
+      152 |   await button(page, `공개 후보 TC 미리보기 · ${names[0]}`).click()
+    > 153 |   await expect(page.getByRole('alert').filter({ hasText: 'HTTP 403' })).toBeVisible()
+          |                                                                         ^
+      154 |   expect((await stats(request)).counts).toEqual(deniedBefore)
+      155 |   await button(page, '현재 권한으로 공개 후보 다시 조회').click()
+      156 |   await expect(panel(page, names[0]).getByTestId(`public-fixed-${names[0]}`)).toContainText(
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\enterprise-ui-v6v7\public-api-candidates.spec.ts:153:73
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-607a1e58-4e64-4483-ad63-b3bbdaba92e7\native\browser\enterprise-ui-v6v7-public--0bfff-비용-공수-누락·서버-고정·정정·현재권리와-모바일-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\token-supply-chain-final-quality-20261013\native\fixture-suites-607a1e58-4e64-4483-ad63-b3bbdaba92e7\native\browser\enterprise-ui-v6v7-public--0bfff-비용-공수-누락·서버-고정·정정·현재권리와-모바일-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-607a1e58-4e64-4483-ad63-b3bbdaba92e7\native\browser\enterprise-ui-v6v7-public--0bfff-비용-공수-누락·서버-고정·정정·현재권리와-모바일-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\token-supply-chain-final-quality-20261013\native\fixture-suites-607a1e58-4e64-4483-ad63-b3bbdaba92e7\native\browser\enterprise-ui-v6v7-public--0bfff-비용-공수-누락·서버-고정·정정·현재권리와-모바일-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [chromium] › test\e2e\enterprise-ui-v6v7\public-api-candidates.spec.ts:23:5 › J01 문의2만·두 공개 가격 후보의 부분비용/공수 누락·서버 고정·정정·현재권리와 모바일 
+  3 passed (3.4m)

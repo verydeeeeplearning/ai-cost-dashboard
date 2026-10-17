@@ -1,0 +1,31 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/application/enterprise/decision-value-attribution.test.ts (4 tests | 1 failed) 34ms
+   ❯ 고정 원천 가치의 대표 귀속 명령 (4)
+     × 같은 원천 사건을 다른 가치 종류로 부르더라도 효과 식별자는 바뀌지 않습니다 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/application/enterprise/decision-value-attribution.test.ts > 고정 원천 가치의 대표 귀속 명령 > 같은 원천 사건을 다른 가치 종류로 부르더라도 효과 식별자는 바뀌지 않습니다
+AssertionError: expected 'effect:7868b55d69aabd4f094095468c938e…' to be 'effect:5014ea2bcdd9fb33c883c8bfe2ff1c…' // Object.is equality
+
+Expected: "effect:5014ea2bcdd9fb33c883c8bfe2ff1c60d7e2d9958f885d357e7725cdd3e27cab"
+Received: "effect:7868b55d69aabd4f094095468c938ecd2de9e6ff0236ac5ecec7e884fc66f04c"
+
+ ❯ test/unit/application/enterprise/decision-value-attribution.test.ts:55:105
+     53|   it('같은 원천 사건을 다른 가치 종류로 부르더라도 효과 식별자는 바뀌지 않습니다', async () => {
+     54|     const f = await setup(), hasher = { sha256Hex: async (input: strin…
+     55|     expect(await decisionValueEffectKey(f.f.scope, { ...f.effectOrigin…
+       |                                                                                                         ^
+     56|   })
+     57| })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  23:34:18
+   Duration  373ms (transform 66%, import 18%, tests 14%, worker 2%)
+

@@ -1,0 +1,13 @@
+
+> ai-cost-dashboard@0.1.0 typecheck C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> tsc --noEmit
+
+src/application/enterprise/use-cases/read-decision-commercial-plan.ts(44,179): error TS2322: Type '"measurement"' is not assignable to type '"public" | "organization"'.
+src/application/enterprise/use-cases/read-decision-commercial-plan.ts(44,279): error TS2353: Object literal may only specify known properties, and 'scope' does not exist in type 'EnterpriseDataReference'.
+src/application/enterprise/use-cases/read-decision-commercial-plan.ts(58,57): error TS2345: Argument of type '{ status: "unknown"; reasonCode: string; observedRevenue: null; } | { status: "calculated"; unit: "conversation" | "action" | "credit" | "effective_completion"; deliveredUnits: string; ... 9 more ...; conclusion: "assumed_scope_margin"; } | { ...; } | { ...; }' is not assignable to parameter of type '{ status: "unknown"; reasonCode: string; observedRevenue: null; } | { status: "calculated"; unit: "conversation" | "action" | "credit" | "effective_completion"; deliveredUnits: string; ... 9 more ...; conclusion: "assumed_scope_margin"; }'.
+  Type '{ observedRevenue: string | null; status: "unknown"; reasonCode: string; }' is not assignable to type '{ status: "unknown"; reasonCode: string; observedRevenue: null; } | { status: "calculated"; unit: "conversation" | "action" | "credit" | "effective_completion"; deliveredUnits: string; ... 9 more ...; conclusion: "assumed_scope_margin"; }'.
+    Type '{ observedRevenue: string | null; status: "unknown"; reasonCode: string; }' is not assignable to type '{ status: "unknown"; reasonCode: string; observedRevenue: null; }'.
+      Types of property 'observedRevenue' are incompatible.
+        Type 'string | null' is not assignable to type 'null'.
+          Type 'string' is not assignable to type 'null'.
+ ELIFECYCLE  Command failed with exit code 2.

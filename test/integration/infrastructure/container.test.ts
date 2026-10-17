@@ -437,7 +437,7 @@ describe('createContainer 모델 목록', () => {
     expect(view).toMatchObject({
       workloadId: 'productivity',
       metric: 'eci',
-      source: { name: 'Epoch AI', license: 'CC BY 4.0', snapshotId: 'epoch-2026-09-30' },
+      source: { name: 'Epoch AI', license: 'CC BY 4.0', snapshotId: 'epoch-2026-10-15' },
       price: { releaseId: '2026-06-workbook', currency: 'USD' },
     })
     expect(view.points).toHaveLength(24)
@@ -445,7 +445,7 @@ describe('createContainer 모델 목록', () => {
     expect(view.missing).toHaveLength(10)
     // Claude Haiku 4.5: 요청당 800 + 1,200토큰, (800 × $1 + 1,200 × $5) ÷ 2,000 = $3.4
     expect(view.points.find(({ modelId }) => modelId === 'claude-haiku-4-5')).toMatchObject({
-      score: { value: '142.42' },
+      score: { value: '142.4' },
       blendedPricePerMillion: { amount: '3.4', currency: 'USD' },
       applicableOptions: [{ optionId: 'closed-api-basic' }],
     })

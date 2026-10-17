@@ -1,0 +1,125 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ × |db| test/integration/db/enterprise/decision-evaluation-options.test.ts > 고정 평가 목록 저장소의 읽기 경계 > demo 합성 목록의 빈 결과를 read-only snapshot에서 반환합니다 5611ms
+   → tx.evaluations.listDecisionEvaluationOptions is not a function
+ × |db| test/integration/db/enterprise/decision-evaluation-options.test.ts > 고정 평가 목록 저장소의 읽기 경계 > customer 합성 목록의 빈 결과를 read-only snapshot에서 반환합니다 581ms
+   → tx.evaluations.listDecisionEvaluationOptions is not a function
+ × |db| test/integration/db/enterprise/decision-evaluation-options.test.ts > 고정 평가 목록 저장소의 읽기 경계 > 잘못된 한도 0로 넓은 조회를 실행하지 않습니다 553ms
+   → expected TypeError: tx.evaluations.listDecisionEva… to match object { code: 'VALIDATION_FAILED' }
+ × |db| test/integration/db/enterprise/decision-evaluation-options.test.ts > 고정 평가 목록 저장소의 읽기 경계 > 잘못된 한도 51로 넓은 조회를 실행하지 않습니다 906ms
+   → expected TypeError: tx.evaluations.listDecisionEva… to match object { code: 'VALIDATION_FAILED' }
+ × |db| test/integration/db/enterprise/decision-evaluation-options.test.ts > 고정 평가 목록 저장소의 읽기 경계 > 잘못된 한도 1.5로 넓은 조회를 실행하지 않습니다 764ms
+   → expected TypeError: tx.evaluations.listDecisionEva… to match object { code: 'VALIDATION_FAILED' }
+ × |node| test/unit/infrastructure/api-client/decision-evaluation-options-api-client.test.ts > 이름으로 선택하는 고정 평가 GET 계약 > 조직과 demo 자료 모드·개정·cursor·취소 신호를 전달합니다 4ms
+   → (intermediate value).listEvaluationOptions is not a function
+ × |node| test/unit/infrastructure/api-client/decision-evaluation-options-api-client.test.ts > 이름으로 선택하는 고정 평가 GET 계약 > 조직과 customer 자료 모드·개정·cursor·취소 신호를 전달합니다 1ms
+   → (intermediate value).listEvaluationOptions is not a function
+ ✓ |node| test/unit/infrastructure/api-client/decision-evaluation-options-api-client.test.ts > 이름으로 선택하는 고정 평가 GET 계약 > 잘못된 목록 한도 0를 요청 전에 거절합니다 1ms
+ ✓ |node| test/unit/infrastructure/api-client/decision-evaluation-options-api-client.test.ts > 이름으로 선택하는 고정 평가 GET 계약 > 잘못된 목록 한도 51를 요청 전에 거절합니다 0ms
+ ✓ |node| test/unit/infrastructure/api-client/decision-evaluation-options-api-client.test.ts > 이름으로 선택하는 고정 평가 GET 계약 > 잘못된 목록 한도 1.5를 요청 전에 거절합니다 0ms
+ ✓ |node| test/unit/infrastructure/api-client/decision-evaluation-options-api-client.test.ts > 이름으로 선택하는 고정 평가 GET 계약 > 잘못된 목록 한도 NaN를 요청 전에 거절합니다 0ms
+ × |node| test/unit/infrastructure/api-client/decision-evaluation-options-api-client.test.ts > 이름으로 선택하는 고정 평가 GET 계약 > 다른 안건을 추측하거나 변경 요청으로 대체하지 않습니다 0ms
+   → (intermediate value).listEvaluationOptions is not a function
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-evaluation-options-api.test.ts [ test/integration/http/enterprise/decision-evaluation-options-api.test.ts ]
+Error: Cannot find package '@/infrastructure/http/routes/enterprise-decision-evaluation-options-api' imported from C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/integration/http/enterprise/decision-evaluation-options-api.test.ts
+ ❯ test/integration/http/enterprise/decision-evaluation-options-api.test.ts:2:1
+      1| import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+      2| import { createDecisionEvaluationOptionsRoute } from '@/infrastructure…
+       | ^
+      3| import { DrizzleEnterpriseUnitOfWork } from '@/infrastructure/db/enter…
+      4| import { enterpriseCapabilities } from '@/application/enterprise/capab…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { code: 'ERR_MODULE_NOT_FOUND' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+ FAIL  |node| test/unit/application/enterprise/decision-evaluation-options.test.ts [ test/unit/application/enterprise/decision-evaluation-options.test.ts ]
+Error: Cannot find package '@/application/enterprise/use-cases/read-decision-evaluation-options' imported from C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/unit/application/enterprise/decision-evaluation-options.test.ts
+ ❯ test/unit/application/enterprise/decision-evaluation-options.test.ts:2:1
+      1| import { describe, expect, it, vi } from 'vitest'
+      2| import { ReadDecisionEvaluationOptions } from '@/application/enterpris…
+       | ^
+      3| import { enterpriseCapabilities } from '@/application/enterprise/capab…
+      4| import { PlatformError } from '@/application/platform/platform-errors'
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { code: 'ERR_MODULE_NOT_FOUND' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/db/enterprise/decision-evaluation-options.test.ts > 고정 평가 목록 저장소의 읽기 경계 > demo 합성 목록의 빈 결과를 read-only snapshot에서 반환합니다
+ FAIL  |db| test/integration/db/enterprise/decision-evaluation-options.test.ts > 고정 평가 목록 저장소의 읽기 경계 > customer 합성 목록의 빈 결과를 read-only snapshot에서 반환합니다
+TypeError: tx.evaluations.listDecisionEvaluationOptions is not a function
+ ❯ test/integration/db/enterprise/decision-evaluation-options.test.ts:22:29
+     20|       expect('insert' in tx.evaluations).toBe(false)
+     21|       expect('audit' in tx).toBe(false)
+     22|       return tx.evaluations.listDecisionEvaluationOptions({ organizati…
+       |                             ^
+     23|     })
+     24|     expect(result).toEqual({ items: [], nextCursor: null })
+ ❯ src/infrastructure/db/enterprise-unit-of-work.ts:441:24
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/base.ts:514:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯
+
+ FAIL  |db| test/integration/db/enterprise/decision-evaluation-options.test.ts > 고정 평가 목록 저장소의 읽기 경계 > 잘못된 한도 0로 넓은 조회를 실행하지 않습니다
+ FAIL  |db| test/integration/db/enterprise/decision-evaluation-options.test.ts > 고정 평가 목록 저장소의 읽기 경계 > 잘못된 한도 51로 넓은 조회를 실행하지 않습니다
+ FAIL  |db| test/integration/db/enterprise/decision-evaluation-options.test.ts > 고정 평가 목록 저장소의 읽기 경계 > 잘못된 한도 1.5로 넓은 조회를 실행하지 않습니다
+AssertionError: expected TypeError: tx.evaluations.listDecisionEva… to match object { code: 'VALIDATION_FAILED' }
+
+- Expected
++ Received
+
+- {
+-   "code": "VALIDATION_FAILED",
++ TypeError {
++   "message": "tx.evaluations.listDecisionEvaluationOptions is not a function",
+  }
+
+ ❯ test/integration/db/enterprise/decision-evaluation-options.test.ts:32:7
+     30|     await expect(new DrizzleEnterpriseUnitOfWork(database.db).readSnap…
+     31|       tx.evaluations.listDecisionEvaluationOptions({ organizationId: O…
+     32|     )).rejects.toMatchObject({ code: 'VALIDATION_FAILED' })
+       |       ^
+     33|     expect(queries.filter((q) => q.includes('from enterprise_decision_…
+     34|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯
+
+ FAIL  |node| test/unit/infrastructure/api-client/decision-evaluation-options-api-client.test.ts > 이름으로 선택하는 고정 평가 GET 계약 > 조직과 demo 자료 모드·개정·cursor·취소 신호를 전달합니다
+ FAIL  |node| test/unit/infrastructure/api-client/decision-evaluation-options-api-client.test.ts > 이름으로 선택하는 고정 평가 GET 계약 > 조직과 customer 자료 모드·개정·cursor·취소 신호를 전달합니다
+TypeError: (intermediate value).listEvaluationOptions is not a function
+ ❯ test/unit/infrastructure/api-client/decision-evaluation-options-api-client.test.ts:16:63
+     14|     api.request = request
+     15|     const signal = new AbortController().signal
+     16|     const result = await new EnterpriseDecisionApiClient(api).listEval…
+       |                                                               ^
+     17|       { ...scope, dataMode }, caseId,
+     18|       { caseRevisionId: uid(4), limit: 20, cursor: 'opaque+/=', signal…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯
+
+ FAIL  |node| test/unit/infrastructure/api-client/decision-evaluation-options-api-client.test.ts > 이름으로 선택하는 고정 평가 GET 계약 > 다른 안건을 추측하거나 변경 요청으로 대체하지 않습니다
+TypeError: (intermediate value).listEvaluationOptions is not a function
+ ❯ test/unit/infrastructure/api-client/decision-evaluation-options-api-client.test.ts:41:55
+     39|     const request = vi.fn().mockRejectedValue(new DOMException('Aborte…
+     40|     api.request = request
+     41|     await expect(new EnterpriseDecisionApiClient(api).listEvaluationOp…
+       |                                                       ^
+     42|     expect(request).toHaveBeenCalledTimes(1)
+     43|     expect(request.mock.calls[0]![1]).not.toHaveProperty('body')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/10]⎯
+
+
+ Test Files  4 failed (4)
+      Tests  8 failed | 4 passed (12)
+   Start at  22:52:24
+   Duration  19.41s (tests 45%, transform 30%, import 25%)
+

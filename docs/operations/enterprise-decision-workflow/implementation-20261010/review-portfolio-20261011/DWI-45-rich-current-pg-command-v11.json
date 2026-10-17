@@ -1,0 +1,26 @@
+{
+  "run": "dwi45-rich-current-pg-95",
+  "status": "prepared_not_run_waiting_root_slot",
+  "environment": {
+    "ENTERPRISE_DECISION_RICH_PROFILE": "1",
+    "ENTERPRISE_TEST_POSTGRES_PORT": "55445"
+  },
+  "argv": [
+    "python",
+    "-X",
+    "utf8",
+    "output/enterprise-decision-implementation-20261010/run.py",
+    "dwi45-rich-current-pg-95",
+    "exec",
+    "vitest",
+    "run",
+    "test/integration/performance/enterprise-rich-decision-views.test.ts"
+  ],
+  "fixtures": 3,
+  "maxActiveFixture": 1,
+  "warmSamplesPerEndpoint": 3,
+  "concurrency": 1,
+  "fullGoalSatisfied": false,
+  "sourceCheckpoint": "DWI-45-performance-checkpoint-v11-result.json",
+  "scope": "rich D02 workspace/job/receipt; D03 review/P06 options; D04 comparison; no writes/read-rights revoked404/no body guard; prepared seed and baseline hashes retained"
+}

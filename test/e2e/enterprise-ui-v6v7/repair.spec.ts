@@ -1,3 +1,8 @@
+import * as currentUi from './current-ui-flows'
+import {
+  enterpriseUiOrigin,
+  enterpriseUiOutputRoot,
+} from '../../support/enterprise-ui-runtime-paths'
 import { test, expect, type Page } from '@playwright/test'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { randomUUID } from 'node:crypto'
@@ -7,7 +12,7 @@ import {
   type InvestmentServerView,
 } from '@/infrastructure/api-client/enterprise-investment-api-client'
 const root = '/enterprise/synthetic-server/screens',
-  output = `${process.env.ENTERPRISE_UI_REPAIR_OUTPUT ?? 'output/enterprise-ui-v6v7/repair'}/evidence`
+  output = `${enterpriseUiOutputRoot('output/enterprise-ui-v6v7/repair')}/evidence`
 const headers = { Authorization: 'Bearer synthetic-session' },
   base = '/api/organizations/00000000-0000-4000-8000-000000000201/enterprise'
 async function ready(page: Page, screen: string) {
@@ -94,15 +99,15 @@ test('수리 TC: 900만×6개월·미확인1·0.001·작은 양수·큰 금액·
   await click(page, '서버 TC 미리보기')
   await expect(page.getByTestId('tc-preview-unit-cost')).toContainText('0.001 KRW')
   await click(page, '서버 TC 고정 저장')
-  await click(page, '고정 저장 확인')
-  await expect(page.getByTestId('tc-fixed-unit-cost')).toContainText('0.001 KRW')
-  const fingerprint = await page.getByTestId('tca-fingerprint').innerText(),
+  await currentUi.confirmAndReadFixedTca(page, request)
+  await expect(
+    currentUi.fixedTcaRegion(page).getByRole('button', { name: /^유효 결과당 비용 근거 ·/ }),
+  ).toContainText('0.001 KRW')
+  const fingerprint = await currentUi.fixedTcaFingerprint(page),
     run = new URL(page.url()).searchParams.get('tcaRun')!
-  const drawer = page
-    .getByRole('region', { name: '서버 고정 TC 결과' })
-    .getByRole('button', { name: '총비용 근거 상세', exact: true })
+  const drawer = currentUi.fixedTcaRegion(page).getByRole('button', { name: /^총비용 근거 ·/ })
   await drawer.click()
-  await expect(page.getByRole('dialog')).toContainText('고정 비용 근거 상세')
+  await expect(page.getByRole('dialog')).toContainText('총비용 고정 근거')
   await page.keyboard.press('Escape')
   await expect(drawer).toBeFocused()
   await page.getByLabel('월간 API 비용 가정').fill('999999999999999')
@@ -152,9 +157,9 @@ test('수리 실적: 공수·품질 종류별 HTTP 저장·정정·재방문과 
   await ready(page, 'actuals')
   await page.getByRole('tab', { name: '실적·경제성', exact: true }).click()
   for (const kind of ['labor', 'quality']) {
-    await page.getByLabel('실적 종류').selectOption(kind)
+    await page.getByRole('combobox', { name: /^실적 종류/ }).selectOption(kind)
     await page.getByLabel('실적 코호트 ID').fill(`${kind}-${randomUUID()}`)
-    await click(page, '같은 종류의 합성 실적 예시 불러오기')
+    await click(page, '같은 종류의 실적 예시 불러오기')
     await click(page, '서버 실적 미리보기 저장')
     await click(page, '서버 실적 검증')
     await expect(page.getByRole('region', { name: '서버 실적 import' })).toContainText(
@@ -172,7 +177,7 @@ test('수리 실적: 공수·품질 종류별 HTTP 저장·정정·재방문과 
       await request.get(`${base}/measurement-datasets/${oldRevision}?dataMode=demo`, { headers })
     ).json()
     await page.reload()
-    await expect(page.getByLabel('실적 종류')).toHaveValue(kind)
+    await expect(page.getByRole('combobox', { name: /^실적 종류/ })).toHaveValue(kind)
     await expect(saved).toContainText(oldRevision)
     const text = JSON.parse(await page.getByLabel('실적 JSON 입력').inputValue())
     if (kind === 'labor') text[1].value.quantity = '900'
@@ -193,11 +198,23 @@ test('수리 실적: 공수·품질 종류별 HTTP 저장·정정·재방문과 
   await page.getByLabel('자료 담당 역할').fill('품질 확인 담당')
   await page.getByLabel('필수 품질 확인 임계값').fill('0.9')
   await page.getByLabel('유효 결과당 최대 비용 임계값').fill('0.001')
-  await click(page, '합성 측정 계획 저장')
+  await click(page, '측정 계획 저장')
   await page.reload()
-  await expect(page.getByText('저장된 브라우저 합성 측정 계획:', { exact: false })).toContainText(
+  await expect(page.getByText('저장된 브라우저 측정 계획:', { exact: false })).toContainText(
     '품질 확인 담당',
   )
+  const browserPlans = await page.evaluate(() =>
+    Object.entries(localStorage)
+      .filter(([key]) => key.startsWith('enterprise-synthetic-measurement-plan:'))
+      .map(([, value]) => JSON.parse(value)),
+  )
+  expect(browserPlans).toContainEqual({
+    firstCheck: '2026-11-01',
+    ownerRole: '품질 확인 담당',
+    minimumQuality: '0.9',
+    maximumUnitCost: '0.001',
+    synthetic: true,
+  })
   await evidence(page, 'repair-measurement-plan-revisit', {
     planStorage: 'browser only',
     billing: 'unrun: missing strict typed API',
@@ -206,7 +223,7 @@ test('수리 실적: 공수·품질 종류별 HTTP 저장·정정·재방문과 
 test('수리 공유 자원: 300만 60/30 배부·중단·900만→700만 조직 비용', async ({ page, request }) => {
   const bootstrap = await (await request.get('/__ui-fixture/bootstrap')).json()
   const created = await request.post(`${base}/services`, {
-    headers: { ...headers, Origin: 'http://127.0.0.1:3192', 'Idempotency-Key': randomUUID() },
+    headers: { ...headers, Origin: enterpriseUiOrigin(3192), 'Idempotency-Key': randomUUID() },
     data: {
       dataMode: 'demo',
       name: '동일 기간 합성 배부 업무 B',
@@ -339,8 +356,20 @@ test('수리 독립 승인: 완전 비용 고정 참조·취소·선택·승인�
   )
   // 새 편집 개정과 URL에 남은 과거 고정 평가를 승인 대상으로 혼동하지 않는다.
   await page.getByLabel('조합 이름', { exact: true }).fill('새 편집 이름 · 과거 고정 승인 불변')
+  const storedChoices = await currentUi.assertStoredPortfolioChoices(page, request, portfolioId)
+  expect(storedChoices.choices).toHaveLength(1)
+  expect(storedChoices.choices).toEqual(seed.portfolio.revision.choices)
+  expect(storedChoices.selectedChoiceIds).toEqual(seed.portfolio.revision.selectedChoiceIds)
   await click(page, '서버 조합 개정 저장')
   await expect(page.getByTestId('investment-revision')).not.toContainText(head.portfolioRevisionId)
+  const revisedResponse = await request.get(`${base}/portfolios/${portfolioId}?dataMode=demo`, {
+    headers,
+  })
+  expect(revisedResponse.status()).toBe(200)
+  const revised = await revisedResponse.json()
+  expect(revised.revision.id).not.toBe(storedChoices.revisionId)
+  expect(revised.revision.choices).toEqual(storedChoices.choices)
+  expect(revised.revision.selectedChoiceIds).toEqual(storedChoices.selectedChoiceIds)
   await page.reload()
   await expect(page.getByTestId('investment-authorization')).toContainText(head.id)
   await page.getByLabel('투자 승인 한도 가정').fill('2000')
@@ -388,6 +417,7 @@ test('수리 P01: A+C+S 1000만·130시간 → B+C+S 1100만·150시간과 선�
   request,
 }) => {
   await ready(page, 'portfolio')
+  await currentUi.completePortfolioChoices(page, request)
   await click(page, '서버 조합 개정 저장')
   await click(page, '서버 조합 미리보기')
   const result = page.getByRole('region', { name: '저장 전 서버 조합 결과', exact: true })
@@ -399,8 +429,9 @@ test('수리 P01: A+C+S 1000만·130시간 → B+C+S 1100만·150시간과 선�
     quality: 'unknown',
     costScope: 'direct_only',
   })
-  await page.getByLabel('선택 안건 · 후보 1', { exact: true }).uncheck()
-  await page.getByLabel('선택 안건 · 후보 2', { exact: true }).check()
+  await page.getByLabel('조합에 포함 · 후보 1', { exact: true }).uncheck()
+  await page.getByLabel('조합에 포함 · 후보 2', { exact: true }).check()
+  await currentUi.completePortfolioChoices(page, request)
   await click(page, '서버 조합 개정 저장')
   await click(page, '서버 조합 미리보기')
   await expect(result).toContainText('11,000,000 KRW')
@@ -414,8 +445,9 @@ test('수리 P01: A+C+S 1000만·130시간 → B+C+S 1100만·150시간과 선�
     personHours: '150',
     approval: 'blocked',
   })
-  await page.getByLabel('선택 안건 · 후보 4', { exact: true }).uncheck()
+  await page.getByLabel('조합에 포함 · 후보 4', { exact: true }).uncheck()
   const previousRevision = await page.getByTestId('investment-revision').innerText()
+  await currentUi.completePortfolioChoices(page, request)
   await click(page, '서버 조합 개정 저장')
   await expect(page.getByTestId('investment-revision')).not.toHaveText(previousRevision)
   const revision = await page.getByTestId('investment-revision').innerText()
@@ -431,7 +463,7 @@ test('수리 P01: A+C+S 1000만·130시간 → B+C+S 1100만·150시간과 선�
   )
   expect(await page.getByTestId('investment-revision').innerText()).toBe(revision)
   await click(page, '선행 후보 명시적 포함 저장')
-  await expect(page.getByLabel('선택 안건 · 후보 4', { exact: true })).toBeChecked()
+  await expect(page.getByLabel('조합에 포함 · 후보 4', { exact: true })).toBeChecked()
   expect(await page.getByTestId('investment-revision').innerText()).not.toBe(revision)
   await evidence(page, 'repair-p01-explicit-dependency-inclusion')
   const stats = await (await request.get('/__ui-fixture/stats', { headers })).json()
@@ -447,6 +479,22 @@ test('수리 계약: 해지불가 3개월 가정 잔여 지급·전환 누락 �
   request,
 }) => {
   await ready(page, 'contracts')
+  const saveContract = async () => {
+    const responsePromise = page.waitForResponse(
+      (response) =>
+        response.request().method() === 'POST' &&
+        new RegExp(`^${base}/commercial-contracts(?:/[^/]+/revisions)?$`).test(
+          new URL(response.url()).pathname,
+        ),
+    )
+    await click(page, '서버 계약 개정 저장')
+    const response = await responsePromise
+    expect(response.status(), await response.text()).toBe(201)
+    const saved: InvestmentServerView = await response.json()
+    if (!('paymentEvents' in saved.revision)) throw new Error('실제 고정 계약 개정이 필요합니다.')
+    await expect(page.getByTestId('investment-revision')).toContainText(saved.revision.id)
+    return { ...saved, revision: saved.revision }
+  }
   await page.getByLabel('계약 종료 시각').fill('2026-12-01T00:00:00Z')
   await page.getByLabel('해지 조건').selectOption('non_cancellable')
   for (const [index, at] of [
@@ -458,32 +506,76 @@ test('수리 계약: 해지불가 3개월 가정 잔여 지급·전환 누락 �
     await page.getByLabel(`지급 시각 · ${index + 1}`, { exact: true }).fill(at)
     await page.getByLabel(`현금 유출 금액 (음수) · ${index + 1}`, { exact: true }).fill('-1000000')
   }
-  await click(page, '서버 계약 개정 저장')
-  await expect(page.getByTestId('investment-revision')).toBeVisible()
-  const oldRevision = await page.getByLabel('유지 계약 고정 개정').inputValue(),
-    id = new URL(page.url()).searchParams.get('contract')!
-  await click(page, '계약 유지·전환 잔여 의무 미리보기')
-  await expect(
-    page.getByRole('region', { name: '고정 입력 투자 비교 결과', exact: true }),
-  ).toContainText('3,000,000 KRW')
+  const original = await saveContract()
+  const oldRevision = original.revision.id,
+    id = original.identity.id
+  expect(original.revision.paymentEvents).toHaveLength(3)
+  const previewTransition = async (
+    changeId: string,
+    changeRevision: string,
+    retainKeep: boolean,
+  ) => {
+    await page.getByLabel('유지 계약 ID', { exact: true }).fill(id)
+    await page.getByLabel('유지 계약 고정 개정', { exact: true }).fill(oldRevision)
+    await page.getByLabel('전환 계약 ID', { exact: true }).fill(changeId)
+    await page.getByLabel('전환 계약 고정 개정', { exact: true }).fill(changeRevision)
+    await page
+      .getByLabel('전환 시점 (ISO)', { exact: true })
+      .fill(original.revision.effectivePeriod.start)
+    await page
+      .getByLabel('기존 계약의 고정 지급·의무를 전환 조건에도 포함', { exact: true })
+      .setChecked(retainKeep)
+    const responsePromise = page.waitForResponse(
+      (response) =>
+        response.request().method() === 'POST' &&
+        new URL(response.url()).pathname === `${base}/contract-transition-previews`,
+    )
+    await click(page, '전환 영향 미리보기')
+    const response = await responsePromise
+    expect(response.status(), await response.text()).toBe(200)
+    const preview = await response.json()
+    expect(preview.persisted).toBe(false)
+    expect(preview.authorizationCreated).toBe(false)
+    expect(preview.inputManifest.keep).toEqual([
+      expect.objectContaining({
+        entityId: id,
+        revisionId: oldRevision,
+        payloadHash: original.revision.payloadHash,
+      }),
+    ])
+    expect(preview.inputManifest.change).toContainEqual(
+      expect.objectContaining({ entityId: changeId, revisionId: changeRevision }),
+    )
+    expect(preview.inputManifest.period).toEqual(original.revision.effectivePeriod)
+    expect(preview.result.asOf).toBe(original.revision.effectivePeriod.start)
+    expect(preview.fingerprint).toMatch(/^[a-f0-9]{64}$/)
+    const result = page.getByRole('region', { name: '전환 영향 결과', exact: true })
+    await expect(result).toBeVisible()
+    await result.locator('summary').filter({ hasText: '고정 계약·계산 근거' }).click()
+    await expect(result).toContainText(`계산 지문 ${preview.fingerprint}`)
+    return preview
+  }
+  await previewTransition(id, oldRevision, true)
+  await expect(page.getByRole('region', { name: '전환 영향 결과', exact: true })).toContainText(
+    '3,000,000 KRW',
+  )
   await evidence(page, 'repair-contract-three-months', {
     confidence: 'hypothesis',
     obligation: '3000000',
     customerLegalContract: 'unrun',
   })
   for (let i = 3; i > 0; i--) await click(page, `가정 지급 일정 삭제 · ${i}`)
-  await click(page, '서버 계약 개정 저장')
-  await click(page, '현재 고정 개정을 전환 조건으로 사용')
-  await click(page, '계약 유지·전환 잔여 의무 미리보기')
+  const removedPayments = await saveContract()
+  await previewTransition(id, removedPayments.revision.id, false)
   const old = await request.get(
     `${base}/commercial-contracts/${id}?dataMode=demo&revisionId=${oldRevision}`,
     { headers },
   )
   expect(old.status()).toBe(200)
-  expect((await old.json()).revision.paymentEvents.length).toBe(3)
-  await expect(
-    page.getByRole('region', { name: '고정 입력 투자 비교 결과', exact: true }),
-  ).toContainText('3,000,000 KRW')
+  expect((await old.json()).revision).toEqual(original.revision)
+  await expect(page.getByRole('region', { name: '전환 영향 결과', exact: true })).toContainText(
+    '3,000,000 KRW',
+  )
   await evidence(page, 'repair-contract-preserved-missing-obligations', { oldRevision })
   for (const [index, at] of [
     '2026-09-01T00:00:00Z',
@@ -498,7 +590,7 @@ test('수리 계약: 해지불가 3개월 가정 잔여 지급·전환 누락 �
   await page.getByLabel('지급 시각 · 4', { exact: true }).fill('2026-09-01T00:00:00Z')
   await page.getByLabel('현금 유출 금액 (음수) · 4', { exact: true }).fill('-1000000')
   const previousRevision = await page.getByTestId('investment-revision').innerText()
-  await click(page, '서버 계약 개정 저장')
+  await saveContract()
   await expect(page.getByTestId('investment-revision')).not.toHaveText(previousRevision)
   const candidateResponse = await request.get(`${base}/commercial-contracts/${id}?dataMode=demo`, {
     headers,
@@ -506,18 +598,16 @@ test('수리 계약: 해지불가 3개월 가정 잔여 지급·전환 누락 �
   expect(candidateResponse.status()).toBe(200)
   const candidate = (await candidateResponse.json()) as InvestmentServerView
   const newContractResponse = await request.post(`${base}/commercial-contracts`, {
-    headers: { ...headers, Origin: 'http://127.0.0.1:3192', 'Idempotency-Key': randomUUID() },
+    headers: { ...headers, Origin: enterpriseUiOrigin(3192), 'Idempotency-Key': randomUUID() },
     data: { dataMode: 'demo', fields: investmentServerDraft(candidate) },
   })
   expect(newContractResponse.status(), await newContractResponse.text()).toBe(201)
   const newContract = await newContractResponse.json()
-  await page.getByLabel('전환 계약 ID', { exact: true }).fill(newContract.identity.id)
-  await page.getByLabel('전환 계약 고정 개정', { exact: true }).fill(newContract.revision.id)
-  await page.getByLabel('해지불가 기존 잔여 계약을 전환 조건에도 유지').check()
-  await click(page, '계약 유지·전환 잔여 의무 미리보기')
-  await expect(
-    page.getByRole('region', { name: '고정 입력 투자 비교 결과', exact: true }),
-  ).toContainText('6,100,000 KRW')
+  expect(newContract.revision.paymentEvents).toHaveLength(4)
+  await previewTransition(newContract.identity.id, newContract.revision.id, true)
+  await expect(page.getByRole('region', { name: '전환 영향 결과', exact: true })).toContainText(
+    '6,100,000 KRW',
+  )
   await evidence(page, 'repair-contract-original-cash-oracle', {
     keep: '3000000',
     newPayments: '2100000',

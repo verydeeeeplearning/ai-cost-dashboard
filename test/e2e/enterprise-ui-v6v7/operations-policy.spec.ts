@@ -1,7 +1,8 @@
+import { enterpriseUiOutputRoot } from '../../support/enterprise-ui-runtime-paths'
 import { test, expect } from '@playwright/test'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { click } from './repair-flows'
-const output = `${process.env.ENTERPRISE_UI_REPAIR_OUTPUT ?? 'output/enterprise-ui-v6v7/repair'}/evidence`
+const output = `${enterpriseUiOutputRoot('output/enterprise-ui-v6v7/repair')}/evidence`
 test('운영 수요: 대기·거절·대체와 변경 한도의 실제 고정 개정, 운영 적용 구분', async ({
   page,
   request,

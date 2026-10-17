@@ -1,0 +1,26 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/application/enterprise/read-followup-csv.test.ts (4 tests | 1 failed) 12ms
+   × 이후 선택이 바뀌어도 보고 권리가 있는 고정 비교를 현재 제한과 함께 보존합니다 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/application/enterprise/read-followup-csv.test.ts > 이후 선택이 바뀌어도 보고 권리가 있는 고정 비교를 현재 제한과 함께 보존합니다
+PlatformError: EVIDENCE_ACCESS_REVOKED
+ ❯ src/application/enterprise/use-cases/read-followup-csv.ts:39:56
+     37|       )
+     38|         throw new PlatformError('FINGERPRINT_CHANGED')
+     39|       if (comparison.currentRestrictions.length) throw new PlatformErr…
+       |                                                        ^
+     40|       const attributions = await this.deps.attributions.listInSnapshot(
+     41|         c,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  01:42:50
+   Duration  381ms (transform 69%, import 22%, tests 6%, worker 3%)
+

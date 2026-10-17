@@ -64,6 +64,7 @@
 }
 .rowTitle small {
   color: var(--ink-2);
+  font-size: var(--text-base);
   font-weight: 400;
 }
 .plot {
@@ -101,11 +102,25 @@
 }
 .amount small {
   color: var(--ink-2);
+  font-size: var(--text-base);
   font-weight: 400;
 }
 .axis {
   font-size: var(--text-sm);
   margin: 4px 0 !important;
+}
+.evidenceAction {
+  color: var(--accent);
+  font-size: var(--text-base);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.nextEvidence {
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+  justify-items: start;
 }
 .qualityList {
   padding: 0 !important;

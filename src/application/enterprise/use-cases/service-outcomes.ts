@@ -41,7 +41,11 @@ export type ServiceOutcomeEdit = {
   readonly parentRevisionId: string | null
 } & (
   | { readonly kind: 'outcome_definition'; readonly fields: OutcomeDefinitionFields }
-  | { readonly kind: 'requirement'; readonly fields: RequirementFields }
+  | {
+      readonly kind: 'requirement'
+      readonly fields: RequirementFields
+      readonly contractVersion?: 'token-supply-chain/1'
+    }
 )
 export class ServiceOutcomes {
   constructor(
@@ -57,6 +61,12 @@ export class ServiceOutcomes {
     input: ServiceOutcomeEdit,
     tx: EnterpriseTransactionalPorts,
   ) {
+    if (
+      input.kind === 'requirement' &&
+      (input.fields.supplyChain !== undefined) !==
+        (input.contractVersion === 'token-supply-chain/1')
+    )
+      throw new PlatformError('MALFORMED_REQUEST')
     assertEnterpriseWriterEnabled(this.d.capabilities, 'services')
     const actor = await tx.currentAccess.requireWriteAccess({
       actor: c.actor,

@@ -102,7 +102,7 @@ test('가격 파일의 입력·오류·보정부터 검증·승인·발행·철�
   browser,
   baseURL,
 }) => {
-  const directory = resolve('captures/phase2c-2-9')
+  const directory = resolve(process.env.PLATFORM_TEST_CAPTURE_ROOT ?? 'captures', 'phase2c-2-9')
   await mkdir(directory, { recursive: true })
   await signIn(page, process.env.PLATFORM_TEST_OTHER_EDITOR_EMAIL!)
   const secondContext = await browser.newContext({ baseURL, locale: 'ko-KR' })

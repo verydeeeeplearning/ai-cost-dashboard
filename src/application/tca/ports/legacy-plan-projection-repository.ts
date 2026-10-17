@@ -7,5 +7,6 @@ export interface LegacyPlanProjectionRepository {
     record: LegacyPlanProjectionRecord,
   ): Promise<readonly EnterpriseDataReference[]>
   insert(record: LegacyPlanProjectionRecord): Promise<void>
+  requireCurrentReporting?(record: LegacyPlanProjectionRecord, actorUserId: string): Promise<void>
   requireCurrentProcessing(record: LegacyPlanProjectionRecord, actorUserId: string): Promise<void>
 }

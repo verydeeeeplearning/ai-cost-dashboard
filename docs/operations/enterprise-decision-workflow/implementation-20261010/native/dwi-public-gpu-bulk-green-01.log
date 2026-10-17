@@ -1,0 +1,31 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/infrastructure/enterprise/aws-price-list-gpu.test.ts (1 test | 1 failed) 9ms
+   × 공식 PriceList의 Used OnDemand 인스턴스와 GPU 수를 고정하고 원래 웹 자료 권리를 보존합니다 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/infrastructure/enterprise/aws-price-list-gpu.test.ts > 공식 PriceList의 Used OnDemand 인스턴스와 GPU 수를 고정하고 원래 웹 자료 권리를 보존합니다
+InvalidInputError: 시각은 UTC 또는 명시적 오프셋이 있는 ISO 날짜여야 한다.
+ ❯ assertEnterpriseTimestamp src/domain/enterprise/context.ts:117:11
+    115|   const match = typeof value === 'string' ? TIMESTAMP_PATTERN.exec(val…
+    116|   if (match === null) {
+    117|     throw new InvalidInputError(field, '시각은 UTC 또는 명시적 오프셋이 있는 ISO 날짜여…
+       |           ^
+    118|   }
+    119|   const year = Number(match[1])
+ ❯ publicReferenceDatePrecision src/domain/enterprise/public-economic-reference.ts:120:3
+ ❯ assertPublicEconomicReferenceMetadata src/domain/enterprise/public-economic-reference.ts:180:24
+ ❯ AwsPriceListGpuRegistry.readFixed src/infrastructure/enterprise/aws-public-gpu-economic-registry.ts:212:5
+ ❯ AwsPriceListGpuRegistry.readInput src/infrastructure/enterprise/aws-public-gpu-economic-registry.ts:218:22
+ ❯ test/unit/infrastructure/enterprise/aws-price-list-gpu.test.ts:10:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 6 passed (7)
+   Start at  04:39:21
+   Duration  492ms (transform 48%, import 44%, tests 6%, worker 2%)
+

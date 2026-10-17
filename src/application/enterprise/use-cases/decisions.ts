@@ -23,6 +23,7 @@ import {
 } from '@/domain/enterprise/decision-case'
 import type { EnterpriseDataReference } from '../access'
 import { evidenceTargets, requireEvidenceReferenceAccess } from '../evidence-reference-access'
+import { requireWorkloadResultBindingAccess } from '../workload-result-binding-access'
 import {
   decisionEvidenceDataKind as sourceKind,
   resolveDecisionTargetReferences,
@@ -51,6 +52,10 @@ import {
 } from './evaluate-decision-workflow'
 import { TcaEvaluations } from '@/application/tca/evaluations'
 import type { EnterprisePublicObservationReader } from '../ports/public-evidence-observation-reader'
+import type { SupplyChainComparisonHydrator } from '../ports/supply-chain-comparison-hydrator'
+import { ResolveSupplyChainAnalysisJob } from './resolve-supply-chain-analysis-job'
+import { supplyChainExecutionEligibleIds } from '../supply-chain-selection'
+import { assertDecisionRecord } from '@/domain/enterprise/decision-case'
 
 interface CaseCommand {
   readonly scope: EnterpriseScope
@@ -86,6 +91,7 @@ interface WorkflowFreezeCommand extends WorkflowEvaluationCommand {
 interface RecordCommand extends EvaluationCommand {
   readonly logicalCommandId: string
   readonly evaluationRunId: string
+  readonly evaluationContractVersion?: 'token-supply-chain/1'
   readonly expectedCurrentDecisionRecordId: string | null
   readonly selectionType: DecisionRecord['selectionType']
   readonly selectedAlternativeRevisionId: string | null
@@ -104,6 +110,7 @@ export class EnterpriseDecisions {
       readonly ids: IdGenerator
       readonly capabilities: EnterpriseCapabilities
       readonly publicObservations?: EnterprisePublicObservationReader
+      readonly supplyChainHydrator?: SupplyChainComparisonHydrator
     },
   ) {}
   private write<T>(
@@ -139,6 +146,29 @@ export class EnterpriseDecisions {
       )),
     ]
     for (const alternative of alternatives) {
+      if (alternative.publicEvidenceTransfer !== undefined) {
+        const transfer = alternative.publicEvidenceTransfer
+        if (!tx.registeredPublicSelections) throw new PlatformError('UNSUPPORTED_SCHEMA_VERSION')
+        if (
+          (await this.dependencies.hasher.sha256Hex(canonicalJson(transfer.selection))) !==
+          transfer.selectionHash
+        )
+          throw new PlatformError('INTEGRITY_VIOLATION')
+        const resolved = await tx.registeredPublicSelections.read(transfer.selection, purpose)
+        if (resolved.referenceManifestHash !== transfer.referenceManifestHash)
+          throw new PlatformError('REVISION_CONFLICT')
+        refs.push({ kind: 'public' })
+      }
+      refs.push(
+        ...(await requireWorkloadResultBindingAccess(
+          tx,
+          context,
+          scope,
+          alternative.workloadResultBindings ?? [],
+          purpose,
+          this.dependencies.hasher,
+        )),
+      )
       await requireEvidenceReferenceAccess(
         tx,
         context,
@@ -193,6 +223,39 @@ export class EnterpriseDecisions {
     if (alternatives.length !== revision.alternativeRevisionIds.length)
       throw new PlatformError('INTEGRITY_VIOLATION')
     return { identity, revision, alternatives }
+  }
+  /** 같은 snapshot의 고정 개정과 원래 자료 접근 검사를 초안 분석에서도 재사용합니다. */
+  async loadDraftInSnapshot(
+    context: RequestContext,
+    input: {
+      readonly scope: EnterpriseScope
+      readonly caseId: string
+      readonly caseRevisionId: string
+    },
+    tx: EnterpriseReadPorts,
+    purpose: 'read' | 'process',
+  ) {
+    await tx.currentAccess.requireReadAccess({
+      actor: context.actor,
+      organizationId: input.scope.organizationId,
+      action: 'enterprise.read',
+    })
+    const loaded = await this.load(tx, input.scope, input.caseId, input.caseRevisionId)
+    const references = await this.sources(
+      tx,
+      context,
+      input.scope,
+      loaded.alternatives,
+      loaded.revision.targets,
+      purpose,
+    )
+    await tx.currentAccess.requireReadAccess({
+      actor: context.actor,
+      organizationId: input.scope.organizationId,
+      action: 'enterprise.read',
+      references,
+    })
+    return loaded
   }
   private async view(
     tx: EnterpriseReadPorts,
@@ -338,6 +401,7 @@ export class EnterpriseDecisions {
       readonly revisionId?: string
       readonly previousRecordId?: string | null
       readonly evaluationRunId?: string
+      readonly evaluationContractVersion?: 'token-supply-chain/1'
     },
     tx: EnterpriseTransactionalPorts,
   ): Promise<void> {
@@ -369,7 +433,14 @@ export class EnterpriseDecisions {
       if (!input.evaluationRunId) throw new PlatformError('MALFORMED_REQUEST')
       await this.recordEvaluationAccess(
         context,
-        { scope: input.scope, caseId, evaluationRunId: input.evaluationRunId },
+        {
+          scope: input.scope,
+          caseId,
+          evaluationRunId: input.evaluationRunId,
+          ...(input.evaluationContractVersion === undefined
+            ? {}
+            : { evaluationContractVersion: input.evaluationContractVersion }),
+        },
         tx,
         'process',
       )
@@ -401,7 +472,14 @@ export class EnterpriseDecisions {
         if (!previous) throw new PlatformError('NOT_FOUND')
         await this.recordEvaluationAccess(
           context,
-          { scope: input.scope, caseId, evaluationRunId: previous.evaluationRunId },
+          {
+            scope: input.scope,
+            caseId,
+            evaluationRunId: previous.evaluationRunId,
+            ...(previous.evaluationContractVersion === undefined
+              ? {}
+              : { evaluationContractVersion: previous.evaluationContractVersion }),
+          },
           tx,
           'process',
         )
@@ -755,7 +833,8 @@ export class EnterpriseDecisions {
       const id = await this.uuid({ ...candidateCommand, index, field: 'alternative_revision' })
       let syntheticDependency =
         input.scope.dataMode === 'demo' ||
-        candidate.evidence.some((evidence) => evidence.dataType === 'synthetic_fixture')
+        candidate.evidence.some((evidence) => evidence.dataType === 'synthetic_fixture') ||
+        candidate.serverResolvedOrigin?.syntheticDependency === true
       const components = []
       for (const [componentIndex, component] of candidate.components.entries()) {
         let execution = component.execution
@@ -798,35 +877,53 @@ export class EnterpriseDecisions {
           execution,
           period: component.period,
           humanMinutes: component.humanMinutes,
-          appliedEffectRefs: [],
+          appliedEffectRefs:
+            candidate.serverResolvedOrigin?.appliedEffectRefs[componentIndex] ?? [],
           costLines: await Promise.all(
-            component.costLines.map(async (line, lineIndex) => ({
-              id: await this.uuid({
-                ...candidateCommand,
-                index,
-                componentIndex,
-                lineIndex,
-                field: 'cost_line',
-              }),
-              economicEventId: await this.uuid({ caseId, event: line.economicEventKey }),
-              sourceLineKey: line.sourceLineKey,
-              recognitionBasis: line.recognitionBasis,
-              period: line.period,
-              inclusion: line.inclusion,
-              exclusionReason: line.exclusionReason,
-              includedInEconomicEventId:
-                line.includedInEconomicEventKey === null
-                  ? null
-                  : await this.uuid({ caseId, event: line.includedInEconomicEventKey }),
-              cost: enterpriseCostFromDto(line.cost),
-              provenance: {
-                sourceKind:
-                  input.scope.dataMode === 'demo'
-                    ? ('synthetic_fixture' as const)
-                    : ('user_assumption' as const),
-                syntheticDependency,
-              },
-            })),
+            component.costLines.map(async (line, lineIndex) => {
+              const provenance =
+                candidate.serverResolvedOrigin === undefined
+                  ? {
+                      sourceKind:
+                        input.scope.dataMode === 'demo'
+                          ? ('synthetic_fixture' as const)
+                          : ('user_assumption' as const),
+                      syntheticDependency,
+                    }
+                  : candidate.serverResolvedOrigin.costLineProvenances?.[componentIndex]?.[
+                      lineIndex
+                    ]
+              if (provenance === undefined || provenance === null)
+                throw new PlatformError('INTEGRITY_VIOLATION')
+              return {
+                id: await this.uuid({
+                  ...candidateCommand,
+                  index,
+                  componentIndex,
+                  lineIndex,
+                  field: 'cost_line',
+                }),
+                economicEventId:
+                  candidate.serverResolvedOrigin === undefined
+                    ? await this.uuid({ caseId, event: line.economicEventKey })
+                    : (candidate.serverResolvedOrigin.economicEventIds[componentIndex]?.[
+                        lineIndex
+                      ] ?? ''),
+                sourceLineKey: line.sourceLineKey,
+                recognitionBasis: line.recognitionBasis,
+                period: line.period,
+                inclusion: line.inclusion,
+                exclusionReason: line.exclusionReason,
+                includedInEconomicEventId:
+                  line.includedInEconomicEventKey === null
+                    ? null
+                    : candidate.serverResolvedOrigin === undefined
+                      ? await this.uuid({ caseId, event: line.includedInEconomicEventKey })
+                      : line.includedInEconomicEventKey,
+                cost: enterpriseCostFromDto(line.cost),
+                provenance,
+              }
+            }),
           ),
         })
       }
@@ -850,16 +947,28 @@ export class EnterpriseDecisions {
         costCoverage: candidate.costCoverage,
         missingCostFields: candidate.missingCostFields,
         qualityRatio: candidate.qualityRatio,
+        ...(candidate.responseTime === undefined ? {} : { responseTime: candidate.responseTime }),
         outcome:
           candidate.outcome.status === 'calculated'
-            ? { ...candidate.outcome, confidence: 'assumed' }
+            ? {
+                ...candidate.outcome,
+                confidence: candidate.serverResolvedOrigin?.outcomeConfidence ?? 'assumed',
+              }
             : candidate.outcome,
         components,
         assumptions: [
-          { field: 'manual_inputs', statement: '사용자가 입력한 비용·공수 가정입니다.' },
+          ...(candidate.serverResolvedOrigin === undefined
+            ? [{ field: 'manual_inputs', statement: '사용자가 입력한 비용·공수 가정입니다.' }]
+            : []),
           ...candidate.assumptions,
         ],
         evidence: candidate.evidence,
+        ...(candidate.workloadResultBindings === undefined
+          ? {}
+          : { workloadResultBindings: candidate.workloadResultBindings }),
+        ...(candidate.publicEvidenceTransfer === undefined
+          ? {}
+          : { publicEvidenceTransfer: candidate.publicEvidenceTransfer }),
         syntheticDependency,
       }
       assertAlternativeRevision(value)
@@ -1367,9 +1476,71 @@ export class EnterpriseDecisions {
     tx: EnterpriseReadPorts,
     purpose: 'read' | 'process' = 'read',
   ) {
+    return this.legacyRecordEvaluationAccess(context, input, tx, purpose)
+  }
+  async readSupplyChainEvaluationInSnapshot(
+    context: RequestContext,
+    input: { scope: EnterpriseScope; caseId: string; evaluationRunId: string },
+    tx: EnterpriseReadPorts,
+    purpose: 'read' | 'process' = 'read',
+  ) {
+    await tx.currentAccess.requireReadAccess({
+      actor: context.actor,
+      organizationId: input.scope.organizationId,
+      action: purpose === 'read' ? 'enterprise.read' : 'decision.record',
+    })
+    if (!tx.evaluations.getSupplyChainById) throw new PlatformError('UNSUPPORTED_SCHEMA_VERSION')
+    const fixed = await tx.evaluations.getSupplyChainById(input.scope, input.evaluationRunId)
+    if (!fixed) throw new PlatformError('NOT_FOUND')
+    if (!sameId(fixed.document.inputManifest.input.caseId, input.caseId))
+      throw new PlatformError('COMPARISON_SCOPE_MISMATCH')
+    const resolver = new ResolveSupplyChainAnalysisJob({
+      ...this.dependencies,
+      decisions: this,
+      // strict repository가 receipt와 등록 archive로 대사한 고정 문서의 핀입니다.
+      engineArtifactHash: fixed.document.engineArtifactHash,
+      ...(this.dependencies.supplyChainHydrator
+        ? { hydrator: this.dependencies.supplyChainHydrator }
+        : {}),
+    })
+    await resolver.requireStoredEvaluationAccess(
+      context,
+      fixed.document.inputManifest.input,
+      tx,
+      purpose,
+    )
+    return fixed
+  }
+  readRecordEvaluationInSnapshot(
+    context: RequestContext,
+    input: {
+      scope: EnterpriseScope
+      caseId: string
+      evaluationRunId: string
+      evaluationContractVersion?: 'token-supply-chain/1'
+    },
+    tx: EnterpriseReadPorts,
+    purpose: 'read' | 'process' = 'read',
+  ) {
     return this.recordEvaluationAccess(context, input, tx, purpose)
   }
   private async recordEvaluationAccess(
+    context: RequestContext,
+    input: {
+      scope: EnterpriseScope
+      caseId: string
+      evaluationRunId: string
+      evaluationContractVersion?: 'token-supply-chain/1'
+    },
+    tx: EnterpriseReadPorts,
+    purpose: 'read' | 'process',
+  ) {
+    if (input.evaluationContractVersion === 'token-supply-chain/1')
+      return this.readSupplyChainEvaluationInSnapshot(context, input, tx, purpose)
+    if (input.evaluationContractVersion !== undefined) throw new PlatformError('MALFORMED_REQUEST')
+    return this.legacyRecordEvaluationAccess(context, input, tx, purpose)
+  }
+  private async legacyRecordEvaluationAccess(
     context: RequestContext,
     input: { scope: EnterpriseScope; caseId: string; evaluationRunId: string },
     tx: EnterpriseReadPorts,
@@ -1427,7 +1598,11 @@ export class EnterpriseDecisions {
       if (existing !== null) {
         await this.recordEvaluationAccess(
           context,
-          { ...input, evaluationRunId: existing.evaluationRunId },
+          {
+            ...input,
+            evaluationRunId: existing.evaluationRunId,
+            evaluationContractVersion: existing.evaluationContractVersion,
+          },
           tx,
           'process',
         )
@@ -1448,7 +1623,11 @@ export class EnterpriseDecisions {
           if (!previous) throw new PlatformError('INTEGRITY_VIOLATION')
           await this.recordEvaluationAccess(
             context,
-            { ...input, evaluationRunId: previous.evaluationRunId },
+            {
+              ...input,
+              evaluationRunId: previous.evaluationRunId,
+              evaluationContractVersion: previous.evaluationContractVersion,
+            },
             tx,
             'process',
           )
@@ -1477,6 +1656,7 @@ export class EnterpriseDecisions {
         if (
           !sameId(existing.caseRevisionId, input.expectedCaseRevisionId) ||
           !sameId(existing.evaluationRunId, input.evaluationRunId) ||
+          existing.evaluationContractVersion !== input.evaluationContractVersion ||
           !sameId(existing.supersedesRecordId, input.expectedCurrentDecisionRecordId) ||
           !sameId(existing.selectedAlternativeRevisionId, input.selectedAlternativeRevisionId) ||
           existing.selectionType !== input.selectionType ||
@@ -1487,6 +1667,11 @@ export class EnterpriseDecisions {
         return existing
       }
       if (!sameId(loaded.identity.currentRevisionId, input.expectedCaseRevisionId))
+        throw new PlatformError('STALE_REVISION')
+      if (
+        input.evaluationContractVersion === 'token-supply-chain/1' &&
+        loaded.identity.archivedAt !== null
+      )
         throw new PlatformError('STALE_REVISION')
       const evaluation = await this.recordEvaluationAccess(context, input, tx, 'process')
       if (!sameId(evaluation.caseRevisionId, loaded.revision.id))
@@ -1506,7 +1691,11 @@ export class EnterpriseDecisions {
       if (current !== null) {
         await this.recordEvaluationAccess(
           context,
-          { ...input, evaluationRunId: current.evaluationRunId },
+          {
+            ...input,
+            evaluationRunId: current.evaluationRunId,
+            evaluationContractVersion: current.evaluationContractVersion,
+          },
           tx,
           'process',
         )
@@ -1532,6 +1721,9 @@ export class EnterpriseDecisions {
         id,
         caseRevisionId: evaluation.caseRevisionId,
         evaluationRunId: evaluation.id,
+        ...(input.evaluationContractVersion === undefined
+          ? {}
+          : { evaluationContractVersion: input.evaluationContractVersion }),
         selectionType: input.selectionType,
         selectedAlternativeRevisionId: input.selectedAlternativeRevisionId,
         reason: input.reason,
@@ -1539,6 +1731,26 @@ export class EnterpriseDecisions {
         recordedAt: context.now.toISOString(),
         recordedBy: actor.userId,
         supersedesRecordId: input.expectedCurrentDecisionRecordId,
+      }
+      if (input.evaluationContractVersion === 'token-supply-chain/1') {
+        if (evaluation.document.format !== 'ai-cost-dashboard/token-supply-chain-evaluation')
+          throw new PlatformError('INTEGRITY_VIOLATION')
+        try {
+          assertDecisionRecord(value, {
+            ...input.scope,
+            evaluationRunId: evaluation.id,
+            caseRevisionId: evaluation.caseRevisionId,
+            evaluationContractVersion: input.evaluationContractVersion,
+            alternativeRevisionIds: evaluation.document.result.rows.map(
+              (row) => row.alternativeRevisionId,
+            ),
+            executionEligibleAlternativeRevisionIds: supplyChainExecutionEligibleIds(
+              evaluation.document.result,
+            ),
+          })
+        } catch {
+          throw new PlatformError('VALIDATION_REQUIRED')
+        }
       }
       await tx.evaluations.appendDecisionRecord(value, input.expectedCurrentDecisionRecordId)
       await recordAuditEvent(
@@ -1579,6 +1791,9 @@ export class EnterpriseDecisions {
           scope: input.scope,
           caseId: input.caseId,
           evaluationRunId: value.evaluationRunId,
+          ...(value.evaluationContractVersion === undefined
+            ? {}
+            : { evaluationContractVersion: value.evaluationContractVersion }),
         },
         tx,
         'read',

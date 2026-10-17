@@ -1,0 +1,33 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |dom| test/unit/presentation/platform/public-economic-preparation.test.tsx (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/platform/public-economic-preparation.test.tsx [ test/unit/presentation/platform/public-economic-preparation.test.tsx ]
+Error: Failed to resolve import "@/app/settings/data/public-economic-preparation" from "test/unit/presentation/platform/public-economic-preparation.test.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/unit/presentation/platform/public-economic-preparation.test.tsx:4:42
+  2  |  import userEvent from "@testing-library/user-event";
+  3  |  import { expect, it, vi } from "vitest";
+  4  |  import { PublicEconomicPreparation } from "@/app/settings/data/public-economic-preparation";
+     |                                             ^
+  5  |  import { PlatformApiClient, PlatformApiError } from "@/infrastructure/api-client/platform-api-client";
+  6  |  var _jsxFileName = "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/unit/presentation/plat...
+ ❯ TransformPluginContext._formatLog node_modules/.pnpm/vite@8.3.1_@types+node@22.20.4_esbuild@0.28.2_tsx@4.23.15/node_modules/vite/dist/node/chunks/node.js:8736:39
+ ❯ TransformPluginContext.error node_modules/.pnpm/vite@8.3.1_@types+node@22.20.4_esbuild@0.28.2_tsx@4.23.15/node_modules/vite/dist/node/chunks/node.js:8733:14
+ ❯ normalizeUrl node_modules/.pnpm/vite@8.3.1_@types+node@22.20.4_esbuild@0.28.2_tsx@4.23.15/node_modules/vite/dist/node/chunks/node.js:26423:18
+ ❯ node_modules/.pnpm/vite@8.3.1_@types+node@22.20.4_esbuild@0.28.2_tsx@4.23.15/node_modules/vite/dist/node/chunks/node.js:26493:30
+ ❯ TransformPluginContext.transform node_modules/.pnpm/vite@8.3.1_@types+node@22.20.4_esbuild@0.28.2_tsx@4.23.15/node_modules/vite/dist/node/chunks/node.js:26459:4
+ ❯ EnvironmentPluginContainer.transform node_modules/.pnpm/vite@8.3.1_@types+node@22.20.4_esbuild@0.28.2_tsx@4.23.15/node_modules/vite/dist/node/chunks/node.js:8515:14
+ ❯ loadAndTransform node_modules/.pnpm/vite@8.3.1_@types+node@22.20.4_esbuild@0.28.2_tsx@4.23.15/node_modules/vite/dist/node/chunks/node.js:19998:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  06:13:11
+   Duration  1.38s (environment 76%, setup 22%, transform 2%, worker 1%)
+

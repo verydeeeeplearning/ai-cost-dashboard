@@ -1,5 +1,7 @@
 'use client'
 
+import type { SupplyChainEvidenceSelection } from '@/application/enterprise/dtos/supply-chain-evidence-selection'
+
 import Link from 'next/link'
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 import type { CostValueDto, MoneyDto } from '@/application/dtos/common'
@@ -76,6 +78,8 @@ interface HardwareComparisonScreenProps<T extends ScenarioInput | DecisionDraft>
   readonly onStartWithDefault?: () => void
   /** 하드웨어를 조합에 적용해 바뀐 시나리오를 받는다. 없으면, 조합에 적용 버튼을 표시하지 않는다. */
   readonly onScenarioChange?: (scenario: T) => void
+  /** 고정 공개 참조를 읽기로 선택합니다. null은 이전 측정의 선택 해제입니다. */
+  readonly onEvidenceSelection?: (selection: SupplyChainEvidenceSelection | null) => void
   /** 적용한 시나리오로 조합 화면을 여는 주소를 만든다. */
   readonly mixHrefFor?: (scenario: T) => string
   readonly crossoverHrefFor?: (scenario: T, settings: CrossoverSettings) => string
@@ -119,6 +123,7 @@ export function HardwareComparisonScreen<T extends ScenarioInput | DecisionDraft
   chartLoader,
   onStartWithDefault,
   onScenarioChange,
+  onEvidenceSelection,
   mixHrefFor,
   crossoverHrefFor,
 }: HardwareComparisonScreenProps<T>) {
@@ -141,9 +146,18 @@ export function HardwareComparisonScreen<T extends ScenarioInput | DecisionDraft
       mounted.current = false
     }
   }, [])
+  const evidenceLifetime = useRef({ request, services, listener: onEvidenceSelection })
+  useEffect(() => {
+    evidenceLifetime.current = { request, services, listener: onEvidenceSelection }
+  }, [request, services, onEvidenceSelection])
   const [calculated, setCalculated] = useState<{
     request: Request<T>
     view: HardwareComparisonViewDto
+    services: HardwareComparisonServices<T>
+  }>()
+  const [selectedEvidence, setSelectedEvidence] = useState<{
+    selection: Extract<SupplyChainEvidenceSelection, { kind: 'gpu_recipe' }>
+    services: HardwareComparisonServices<T>
   }>()
   const [outcome, setOutcome] = useState<Outcome<T>>()
   const [evidenceId, setEvidenceId] = useState<string>()
@@ -158,7 +172,7 @@ export function HardwareComparisonScreen<T extends ScenarioInput | DecisionDraft
         return
       }
       if (result.ok) {
-        setCalculated({ request, view: result.value })
+        setCalculated({ request, view: result.value, services })
         setOutcome({ request })
       } else {
         setOutcome({ request, error: result.error })
@@ -168,6 +182,45 @@ export function HardwareComparisonScreen<T extends ScenarioInput | DecisionDraft
       cancelled = true
     }
   }, [request, services])
+
+  useEffect(() => {
+    if (selectedEvidence === undefined) return
+    const selection = selectedEvidence.selection
+    const ready = calculated?.request === request && calculated.services === services
+    const invalidated =
+      selectedEvidence.services !== services ||
+      (settings.modelKey !== undefined && settings.modelKey !== selection.benchmark.modelKey) ||
+      (settings.scenarioId !== undefined &&
+        settings.scenarioId !== selection.benchmark.scenarioId) ||
+      (settings.precision !== undefined && settings.precision !== selection.benchmark.precision) ||
+      (ready &&
+        calculated !== undefined &&
+        !calculated.view.hardware.some(
+          (row) =>
+            JSON.stringify(gpuEvidenceSelection(calculated.view, row)) ===
+            JSON.stringify(selection),
+        ))
+    if (onEvidenceSelection === undefined || invalidated) {
+      let active = true
+      queueMicrotask(() => {
+        if (!active) return
+        setSelectedEvidence((current) => (current === selectedEvidence ? undefined : current))
+        if (invalidated) onEvidenceSelection?.(null)
+      })
+      return () => {
+        active = false
+      }
+    }
+  }, [
+    selectedEvidence,
+    services,
+    request,
+    calculated,
+    settings.modelKey,
+    settings.scenarioId,
+    settings.precision,
+    onEvidenceSelection,
+  ])
 
   useEffect(() => {
     onStateChange?.({ metric, hidden, settings })
@@ -313,12 +366,30 @@ export function HardwareComparisonScreen<T extends ScenarioInput | DecisionDraft
   const sliderMax = Math.ceil(
     Math.max(...spec.series.map(({ range }) => range.max), Number(view.operatingPoint)),
   )
+  const evidenceReady =
+    calculated.request === request && calculated.services === services && error === undefined
+  const selectEvidence = (
+    selection: Extract<SupplyChainEvidenceSelection, { kind: 'gpu_recipe' }>,
+  ) => {
+    const lifetime = evidenceLifetime.current
+    if (
+      !evidenceReady ||
+      !mounted.current ||
+      lifetime.request !== request ||
+      lifetime.services !== services ||
+      lifetime.listener === undefined
+    )
+      return
+    setSelectedEvidence({ selection, services })
+    lifetime.listener(selection)
+  }
 
   return (
     <div className={styles.screen}>
       <p>
-        GPU 비교 조작은 참고 분석에만 사용한다. ‘조합에 적용’은 대상 업무의 대안·측정
-        곡선·가격·운영점을 현재 입력에 반영한다.
+        GPU 비교 조작은 참고 분석에만 사용한다.
+        {canApply &&
+          ' ‘조합에 적용’은 대상 업무의 대안·측정 곡선·가격·운영점을 현재 입력에 반영한다.'}
       </p>
       {view.costBasis === undefined ? null : (
         <p>
@@ -567,29 +638,44 @@ export function HardwareComparisonScreen<T extends ScenarioInput | DecisionDraft
             <ApplyResult outcome={applyOutcome} onDismiss={() => setApplyOutcome(undefined)} />
           ) : null}
           <ul aria-label={copy.measuredList} className={styles.rows}>
-            {orderedRows(measured).map((row) => (
-              <HardwareValueRow
-                key={row.hardwareId}
-                row={row}
-                measurementSource={hardwareMeasurementSource(row, view.source.name)}
-                setting={settings.hardware?.[row.hardwareId] ?? {}}
-                onChange={updateHardware}
-                onShowEvidence={setEvidenceId}
-                {...(canApply && isApplicable(row)
-                  ? {
-                      apply: {
-                        label: copy.applyLabel(
-                          row.name,
-                          view.workloads.find(({ id }) => id === view.workloadId)?.name ??
-                            view.workloadId,
-                        ),
-                        busy: applying !== undefined || calculating,
-                        onApply: () => void apply(row.hardwareId, view),
-                      },
-                    }
-                  : {})}
-              />
-            ))}
+            {orderedRows(measured).map((row) => {
+              const selection =
+                onEvidenceSelection === undefined ? undefined : gpuEvidenceSelection(view, row)
+              return (
+                <HardwareValueRow
+                  key={row.hardwareId}
+                  row={row}
+                  measurementSource={hardwareMeasurementSource(row, view.source.name)}
+                  setting={settings.hardware?.[row.hardwareId] ?? {}}
+                  onChange={updateHardware}
+                  onShowEvidence={setEvidenceId}
+                  {...(selection === undefined
+                    ? {}
+                    : {
+                        readSelection: {
+                          busy: !evidenceReady || applying !== undefined,
+                          selected:
+                            JSON.stringify(selectedEvidence?.selection) ===
+                            JSON.stringify(selection),
+                          onSelect: () => selectEvidence(selection),
+                        },
+                      })}
+                  {...(canApply && isApplicable(row)
+                    ? {
+                        apply: {
+                          label: copy.applyLabel(
+                            row.name,
+                            view.workloads.find(({ id }) => id === view.workloadId)?.name ??
+                              view.workloadId,
+                          ),
+                          busy: applying !== undefined || calculating,
+                          onApply: () => void apply(row.hardwareId, view),
+                        },
+                      }
+                    : {})}
+                />
+              )
+            })}
           </ul>
           {estimated.length === 0 ? null : (
             <section aria-labelledby={estimatedHeadingId} className={styles.estimated}>
@@ -656,6 +742,45 @@ export function HardwareComparisonScreen<T extends ScenarioInput | DecisionDraft
       )}
     </div>
   )
+}
+
+function gpuEvidenceSelection(
+  view: HardwareComparisonViewDto,
+  row: HardwareRowDto,
+): Extract<SupplyChainEvidenceSelection, { kind: 'gpu_recipe' }> | undefined {
+  if (
+    row.measurement !== 'curve' ||
+    row.curve === undefined ||
+    !/^[a-f0-9]{64}$/.test(view.source.contentHash) ||
+    [
+      view.source.snapshotId,
+      view.model.key,
+      view.scenario.id,
+      view.precision,
+      row.hardwareId,
+      row.curve.id,
+    ].some((value) => value.trim().length === 0)
+  )
+    return undefined
+  const entry = row.price?.entry
+  return {
+    kind: 'gpu_recipe',
+    benchmark: {
+      snapshotId: view.source.snapshotId,
+      contentHash: view.source.contentHash,
+      modelKey: view.model.key,
+      scenarioId: view.scenario.id,
+      precision: view.precision,
+      hardwareId: row.hardwareId,
+      curveId: row.curve.id,
+    },
+    price:
+      entry === undefined ||
+      entry.id.trim().length === 0 ||
+      view.priceCatalog.catalogId.trim().length === 0
+        ? null
+        : { catalogId: view.priceCatalog.catalogId, entryId: entry.id },
+  }
 }
 
 /**
@@ -757,6 +882,11 @@ interface HardwareValueRowProps {
     value: string | boolean | undefined,
   ) => void
   readonly onShowEvidence: (hardwareId: string) => void
+  readonly readSelection?: {
+    readonly busy: boolean
+    readonly selected: boolean
+    readonly onSelect: () => void
+  }
   /** 조합에 적용 버튼이다. 적용할 수 없는 하드웨어는 없다. */
   readonly apply?: {
     readonly label: string
@@ -779,6 +909,7 @@ function HardwareValueRow({
   setting,
   onChange,
   onShowEvidence,
+  readSelection,
   apply,
 }: HardwareValueRowProps) {
   const copy = COPY.hardwarePage
@@ -859,6 +990,18 @@ function HardwareValueRow({
         >
           {copy.evidenceShort}
         </button>
+        {readSelection === undefined ? null : (
+          <button
+            type="button"
+            className={styles.apply}
+            aria-label={`${row.name} 검토 근거 선택`}
+            aria-pressed={readSelection.selected}
+            disabled={readSelection.busy}
+            onClick={readSelection.onSelect}
+          >
+            검토 근거 선택
+          </button>
+        )}
         {apply === undefined ? null : (
           <button
             type="button"

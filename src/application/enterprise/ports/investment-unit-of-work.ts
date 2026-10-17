@@ -10,7 +10,11 @@ import type { InvestmentPlanRepository } from './investment-plan-repository'
 export interface EnterpriseInvestmentReadPorts {
   readonly investmentPlans: Pick<
     InvestmentPlanRepository,
-    'getCapitalPlan' | 'getConsumption' | 'getCapitalRevision' | 'getConsumptionRevision'
+    | 'getCapitalPlan'
+    | 'getConsumption'
+    | 'getCapitalRevision'
+    | 'getCapitalRevisionForProcessing'
+    | 'getConsumptionRevision'
   >
   readonly resources: Pick<
     ResourcePoolRepository,
@@ -31,9 +35,15 @@ export interface EnterpriseInvestmentReadPorts {
   >
   readonly budgetLinks: Pick<
     PortfolioBudgetLinkRepository,
-    'listAllocationPayments' | 'readFixedApprovedBaseline' | 'listAuthorizationLinks'
+    | 'listAllocationPayments'
+    | 'readFixedApprovedBaseline'
+    | 'listAuthorizationLinks'
+    | 'listCurrentProjectBaselines'
   >
-  readonly baselineMappings: Pick<ProjectBaselineMappingRepository, 'getMappingRevision'>
+  readonly baselineMappings: Pick<
+    ProjectBaselineMappingRepository,
+    'getMappingRevision' | 'readMappingEvidenceTargets'
+  >
 }
 
 export interface EnterpriseInvestmentWritePorts {

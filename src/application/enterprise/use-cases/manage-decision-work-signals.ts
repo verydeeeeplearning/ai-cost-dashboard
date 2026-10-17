@@ -25,6 +25,8 @@ import type {
 } from '../ports/observation-unit-of-work'
 import type { StoredDecisionWorkSignal } from '../ports/decision-work-signal-store'
 import { enterpriseRevisionHash } from '../revision-hash'
+import { ManageDecisionFollowupComparison } from './manage-decision-followup-comparison'
+import type { DecisionMonitorCapture } from '../dtos/decision-monitor-samples'
 const policyBody = {
   version: 'decision-work-signal/1',
   clearAfterMs: 86400000,
@@ -38,6 +40,7 @@ export class ManageDecisionWorkSignals {
       capabilities?: EnterpriseCapabilities
       hasher: Hasher
       ids: IdGenerator
+      requestNow?: () => Date
     },
   ) {}
   private async policy(condition: {
@@ -58,7 +61,8 @@ export class ManageDecisionWorkSignals {
     ids: readonly string[],
     tx: ObservationReadPorts,
     purpose: 'read' | 'process',
-  ) {
+    signal?: StoredDecisionWorkSignal,
+  ): Promise<{ comparable: boolean; reasonCodes: string[] } | void> {
     assertEnterpriseScope(scope)
     await tx.currentAccess.requireReadAccess({
       actor: c.actor,
@@ -66,7 +70,51 @@ export class ManageDecisionWorkSignals {
       action: 'enterprise.read',
     })
     const checked = new Set<string>()
+    let comparable = true
+    const reasonCodes = new Set<string>()
     for (const id of ids) {
+      if (signal?.version === 3) {
+        const binding = signal.sampleBindings?.find((b) => b.comparisonId === id)
+        if (!binding || !tx.followupComparisons) throw new PlatformError('INTEGRITY_VIOLATION')
+        const reader = new ManageDecisionFollowupComparison({
+          unitOfWork: {
+            readSnapshot: (work) => work(tx.followupComparisons!),
+            writeSnapshot: async () => {
+              throw new PlatformError('INTEGRITY_VIOLATION')
+            },
+          },
+          hasher: this.deps.hasher,
+          ids: this.deps.ids,
+          writerEnabled: false,
+        })
+        const sample = await reader.readSampleInSnapshot(
+          c,
+          scope,
+          { comparisonId: id, metric: binding.metric },
+          tx.followupComparisons,
+          purpose,
+        )
+        if (
+          sample.sourceComparisonHash !== binding.comparisonHash ||
+          sample.economicSampleKey !== binding.economicSampleKey ||
+          sample.observedAt !== binding.observedAt ||
+          sample.serviceId !== signal.serviceId
+        )
+          throw new PlatformError('INTEGRITY_VIOLATION')
+        if (sample.status !== 'calculated') {
+          comparable = false
+          sample.reasonCodes.forEach((code) => reasonCodes.add(code))
+        }
+        await tx.observationReferences.require(
+          scope,
+          signal.serviceId,
+          'target_revision',
+          signal.targetRevisionId,
+          c,
+          purpose,
+        )
+        continue
+      }
       const s = await tx.observations.getRevision(scope, 'review_signal', id)
       if (!s || s.recordKind !== 'review_signal') throw new PlatformError('NOT_FOUND')
       const condition = await tx.observations.getRevision(
@@ -112,12 +160,84 @@ export class ManageDecisionWorkSignals {
       action: purpose === 'read' ? 'enterprise.read' : 'enterprise.write',
       references: tx.observationReferences.requiredReadReferences?.() ?? [],
     })
+    return { comparable, reasonCodes: [...reasonCodes].sort() }
+  }
+  async captureSample(
+    c: RequestContext,
+    tx: ObservationTransactionalPorts,
+    capture: DecisionMonitorCapture,
+  ) {
+    const prior =
+      (await tx.workSignals?.find(capture.monitor, capture.occurrence.bundleKey)) ?? null
+    if (
+      (prior?.workflowRevisionId ?? null) !== capture.expectedRevisionId ||
+      (prior?.generation ?? 0) !== capture.expectedGeneration
+    )
+      throw new PlatformError('REVISION_CONFLICT')
+    const sample = capture.sample
+    if (sample.observedAt === null) throw new PlatformError('INTEGRITY_VIOLATION')
+    if (prior && prior.version !== 3) throw new PlatformError('INTEGRITY_VIOLATION')
+    const sources = [
+      ...(prior?.sources ?? []),
+      {
+        revisionId: sample.sourceComparisonId,
+        payloadHash: sample.sourceComparisonHash,
+        entityId: sample.sourceComparisonId,
+      },
+    ].sort((a, b) => a.revisionId.localeCompare(b.revisionId))
+    const sampleBindings = [
+      ...(prior?.sampleBindings ?? []),
+      {
+        comparisonId: sample.sourceComparisonId,
+        comparisonHash: sample.sourceComparisonHash,
+        metric: sample.metric,
+        economicSampleKey: sample.economicSampleKey,
+        observedAt: sample.observedAt,
+      },
+    ]
+    return this.save(
+      c,
+      tx,
+      {
+        organizationId: capture.monitor.organizationId,
+        dataMode: capture.monitor.dataMode,
+        serviceId: capture.monitor.serviceId,
+        targetRevisionId: capture.monitor.targetRevisionId,
+        conditionRevisionId: capture.monitor.conditionRevisionId,
+        format: 'ai-cost-dashboard/decision-work-signal',
+        version: 3,
+        monitorId: capture.monitor.id,
+        workItemId: prior?.workItemId ?? this.deps.ids.next(),
+        syntheticDependency: sample.syntheticDependency,
+        causeRevisionId: capture.monitor.targetRevisionId,
+        policy: capture.monitor.policy,
+        occurrence: capture.occurrence,
+        sources,
+        sampleBindings,
+        ...(prior?.management
+          ? {
+              management: advanceWorkItemManagement(
+                prior.management,
+                capture.occurrence.occurrence,
+                capture.transition === 'resume',
+              ),
+            }
+          : {}),
+        transition: capture.transition,
+        notify: capture.notify,
+        commandId: null,
+        commandHash: null,
+      },
+      prior,
+      capture.restrictionCode,
+    )
   }
   private async save(
     c: RequestContext,
     tx: ObservationTransactionalPorts,
     value: Omit<StoredDecisionWorkSignal, 'workflowRevisionId' | 'generation' | 'payloadHash'>,
     prior: StoredDecisionWorkSignal | null,
+    restrictionCode?: string,
   ) {
     if (!tx.workSignals || !tx.workflow) throw new PlatformError('UNSUPPORTED_SCHEMA_VERSION')
     const head = await tx.workflow.getById(value, value.workItemId)
@@ -183,9 +303,10 @@ export class ManageDecisionWorkSignals {
         assigneeUserId: fields?.assigneeUserId ?? null,
         dueAt: fields?.dueAt ?? null,
         deferUntil: value.occurrence.deferUntil,
-        reason:
-          fields?.reason ??
-          '고정 원천·정책에 따른 변화 신호입니다. 안건 결정·승인을 뜻하지 않습니다.',
+        reason: restrictionCode
+          ? `정상 유지 시간을 재확인합니다. ${restrictionCode}`
+          : (fields?.reason ??
+            '고정 원천·정책에 따른 변화 신호입니다. 안건 결정·승인을 뜻하지 않습니다.'),
         signalKeys: value.sources.map((s) => s.revisionId),
       },
     }
@@ -314,6 +435,7 @@ export class ManageDecisionWorkSignals {
         prior.sources.map((s) => s.revisionId),
         tx,
         'process',
+        prior,
       )
       if (canonicalJson(prior.policy) !== canonicalJson(policy))
         throw new PlatformError('INTEGRITY_VIOLATION')
@@ -396,6 +518,7 @@ export class ManageDecisionWorkSignals {
         prior.sources.map((s) => s.revisionId),
         tx,
         'process',
+        prior,
       )
       await tx.currentAccess.requireWriteAccess({
         actor: c.actor,
@@ -423,7 +546,7 @@ export class ManageDecisionWorkSignals {
         tx,
         {
           ...prior,
-          ...(prior.version === 2
+          ...(prior.version === 2 || prior.version === 3
             ? {
                 management: {
                   stateOverride: 'waiting' as const,
@@ -466,24 +589,28 @@ export class ManageDecisionWorkSignals {
       v.sources.map((s) => s.revisionId),
       tx,
       'process',
+      v,
     )
   }
   async read(c: RequestContext, input: { scope: EnterpriseScope; workItemId: string }) {
-    const check = async (tx: ObservationReadPorts) => {
+    const check = async (tx: ObservationReadPorts, context: RequestContext = c) => {
       const v = await tx.workSignals?.get(input.scope, input.workItemId)
       if (!v) throw new PlatformError('NOT_FOUND')
       await this.requireSourceAccess(
-        c,
+        context,
         input.scope,
         v.sources.map((s) => s.revisionId),
         tx,
         'read',
+        v,
       )
       return v
     }
     if (!this.deps.unitOfWork) throw new PlatformError('INTEGRITY_VIOLATION')
     const first = await this.deps.unitOfWork.readSnapshot(check),
-      second = await this.deps.unitOfWork.readSnapshot(check)
+      second = await this.deps.unitOfWork.readSnapshot((tx) =>
+        check(tx, { ...c, now: this.deps.requestNow?.() ?? c.now }),
+      )
     if (first.payloadHash !== second.payloadHash) throw new PlatformError('FINGERPRINT_CHANGED')
     return second
   }

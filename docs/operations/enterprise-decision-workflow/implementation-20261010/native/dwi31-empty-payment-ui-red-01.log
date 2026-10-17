@@ -1,0 +1,159 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |dom| test/unit/presentation/enterprise/decision-review-screen.test.tsx (4 tests | 1 failed) 392ms
+   × 지급 자료가 없으면 미분류 건수를 0으로 표시하거나 빈 그래프를 만들지 않습니다 27ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/decision-review-screen.test.tsx > 지급 자료가 없으면 미분류 건수를 0으로 표시하거나 빈 그래프를 만들지 않습니다
+TestingLibraryElementError: Unable to find an element with the text: 지급 자료 미확인. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<table[39m
+  [33maria-label[39m=[32m"현행 상담 지원 지급 분류"[39m
+  [33mclass[39m=[32m"_table_ab6d17"[39m
+[36m>[39m
+  [36m<thead>[39m
+    [36m<tr>[39m
+      [36m<th[39m
+        [33mscope[39m=[32m"col"[39m
+      [36m>[39m
+        [0m평가기간 내 분류[0m
+      [36m</th>[39m
+      [36m<th[39m
+        [33mscope[39m=[32m"col"[39m
+      [36m>[39m
+        [0m고정 지급액[0m
+      [36m</th>[39m
+      [36m<th[39m
+        [33mscope[39m=[32m"col"[39m
+      [36m>[39m
+        [0m미분류 지급 사건[0m
+      [36m</th>[39m
+    [36m</tr>[39m
+  [36m</thead>[39m
+  [36m<tbody>[39m
+    [36m<tr>[39m
+      [36m<th[39m
+        [33mdata-label[39m=[32m"평가기간 내 분류"[39m
+        [33mscope[39m=[32m"row"[39m
+      [36m>[39m
+        [0m초기 지급[0m
+      [36m</th>[39m
+      [36m<td[39m
+        [33mdata-label[39m=[32m"고정 지급액"[39m
+      [36m>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"_value_331e76"[39m
+          [33mdata-status[39m=[32m"unknown"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"_state_331e76"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"_icon_331e76"[39m
+              [33mdata-icon[39m=[32m"unknown"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"_icon_a9a990"[39m
+                [33mfocusable[39m=[32m"false"[39m
+                [33mviewBox[39m=[32m"0 0 16 16"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M8 1.9a6.1 6.1 0 1 0 0 12.2A6.1 6.1 0 0 0 8 1.9Z M6.3 6.4a1.8 1.8 0 1 1 2.4 1.7c-.5.2-.7.6-.7 1.1v.3 M8 11.4v.1"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+            [36m</span>[39m
+            [36m<span>[39m
+              [0m미산정[0m
+            [36m</span>[39m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"_reason_331e76"[39m
+          [36m>[39m
+            [0m초기 단계가 확인되지 않은 지급이 있습니다.[0m
+          [36m</span>[39m
+        [36m</span>[39m
+      [36m</td>[39m
+      [36m<td[39m
+        [33mdata-label[39m=[32m"미분류 지급 사건"[39m
+      [36m>[39m
+        [0m0[0m
+        [0m건[0m
+      [36m</td>[39m
+    [36m</tr>[39m
+    [36m<tr>[39m
+      [36m<th[39m
+        [33mdata-label[39m=[32m"평가기간 내 분류"[39m
+        [33mscope[39m=[32m"row"[39m
+      [36m>[39m
+        [0m자본 지급[0m
+      [36m</th>[39m
+      [36m<td[39m
+        [33mdata-label[39m=[32m"고정 지급액"[39m
+      [36m>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"_value_331e76"[39m
+          [33mdata-status[39m=[32m"unknown"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"_state_331e76"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"_icon_331e76"[39m
+              [33mdata-icon[39m=[32m"unknown"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"_icon_a9a990"[39m
+                [33mfocusable[39m=[32m"false"[39m
+                [33mviewBox[39m=[32m"0 0 16 16"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M8 1.9a6.1 6.1 0 1 0 0 12.2A6.1 6.1 0 0 0 8 1.9Z M6.3 6.4a1.8 1.8 0 1 1 2.4 1.7c-.5.2-.7.6-.7 1.1v.3 M8 11.4v.1"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+            [36m</span>[39m
+            [36m<span>[39m
+              [0m미산정[0m
+            [36m</span>[39m
+          [36m</span>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"_reason_331e76"[39m
+          [36m>[39m
+            [0m자본 성격이 확인되지 않은 지급이 있습니다.[0m
+          [36m</span>[39m
+        [36m</span>[39m
+      [36m</td>[39m
+      [36m<td[39m
+        [33mdata-label[39m=[32m"미분류 지급 사건"[39m
+      [36m>[39m
+        [0m0[0m
+        [0m건[0m
+      [36m</td>[39m
+    [36m</tr>[39m
+  [36m</tbody>[39m
+[36m</table>[39m
+ ❯ Object.getElementError node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:109:15
+ ❯ test/unit/presentation/enterprise/decision-review-screen.test.tsx:63:24
+     61|   render(<DecisionReviewScreen view={{ ...view, g06: { ...view.g06, al…
+     62|   const table = screen.getByRole('table', { name: '현행 상담 지원 지급 분류' })
+     63|   expect(within(table).getAllByText('지급 자료 미확인')).toHaveLength(2)
+       |                        ^
+     64|   expect(within(table).queryByText('0건')).toBeNull()
+     65|   expect(screen.queryByRole('figure')).toBeNull()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  23:12:49
+   Duration  2.77s (environment 45%, transform 17%, tests 15%, setup 14%, import 8%)
+

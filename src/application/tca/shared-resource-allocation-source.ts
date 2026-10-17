@@ -239,6 +239,7 @@ export async function readAccessibleSharedResourceBindings(
   boundary: CostBoundaryRevision,
   lines: readonly CostLineRevision[],
   hasher: Hasher,
+  purpose: 'read' | 'internal_report' = 'read',
 ) {
   const results = []
   for (const line of lines) {
@@ -249,6 +250,8 @@ export async function readAccessibleSharedResourceBindings(
       continue
     const fixed = await verifySharedResourceCostLine(tx, boundary, line, hasher)
     const references = sharedResourceReferences(fixed)
+    // 배부 원천은 권리 사슬을 주장하지 않는 고정 내부 pool 자료이며 자료 권한을 재검사합니다.
+    void purpose
     await tx.currentAccess.requireReadAccess({
       actor: context.actor,
       organizationId: boundary.organizationId,

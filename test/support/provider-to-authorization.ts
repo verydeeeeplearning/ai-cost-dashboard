@@ -26,8 +26,8 @@ import { recordEnterpriseObservationAudit } from '@/infrastructure/enterprise/ob
 import { FIXED_PROVIDER_ENTRIES } from './enterprise-evidence-provider-full-oracle'
 const base = `/api/organizations/${ORG_ID}/enterprise`
 /** 공개 고정 단가와 합성 사용량·경계를 실제 SQL/TCA/workflow/HTTP로 연결합니다. */
-export async function createProviderToAuthorizationFixture() {
-  const f = await createInvestmentFixture('USD', 'demo')
+export async function createProviderToAuthorizationFixture(onQuery?: (query: string) => void) {
+  const f = await createInvestmentFixture('USD', 'demo', onQuery)
   const routes = createEnterpriseInvestmentRoutes({
     ...f.dependencies,
     requestNow: () => new Date(f.time),
@@ -188,7 +188,7 @@ export async function createProviderToAuthorizationFixture() {
     })
     const provider = providerProductionEnvironment(f, f.context)
     const consumerUow = new DrizzleEnterpriseObservationUnitOfWork(f.database.db)
-    const consumers = new ProviderInputConsumers({
+    const consumerDeps = {
       ...f.dependencies,
       unitOfWork: consumerUow,
       capabilities: enterpriseCapabilities({
@@ -199,7 +199,8 @@ export async function createProviderToAuthorizationFixture() {
       measurementParser: new EnterpriseMeasurementParser(),
       revenueParser: new EnterpriseRevenueParser(),
       recordObservationAudit: recordEnterpriseObservationAudit,
-    })
+    }
+    const consumers = new ProviderInputConsumers(consumerDeps)
     const tcaEvaluations = []
     const providerInputs = []
     for (const [index, alternative] of caseView.alternatives.entries()) {
@@ -389,6 +390,7 @@ export async function createProviderToAuthorizationFixture() {
       workflow: de,
       providerAmounts,
       providerInputs,
+      consumerDeps,
     }
   } catch (error) {
     await f.database.close()

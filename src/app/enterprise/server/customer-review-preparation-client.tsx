@@ -1,4 +1,5 @@
 'use client'
+import { ServerCommandErrorView } from '@/presentation/enterprise/server-command-error-view'
 import { ServerCustomerReviewMaterialsPanel } from './server-customer-review-materials-panel'
 import { ServerCustomerReviewInitialPanel } from './server-customer-review-initial-panel'
 import { useState } from 'react'
@@ -55,7 +56,7 @@ export function CustomerReviewPreparationClient() {
         서버 업무 요약으로 돌아가기
       </ScreenLink>
       <ScreenPanel title="복제할 구조의 입력서">
-        {command.error && <p role="alert">{command.error}</p>}
+        <ServerCommandErrorView error={command.error} details={command.errorDetails} />
         <label>
           합성 구조 선택
           <select
@@ -69,10 +70,20 @@ export function CustomerReviewPreparationClient() {
             ))}
           </select>
         </label>
-        <ScreenAction unavailable={command.busy || !state} onClick={() => setConfirm('prepare')}>
+        <ScreenAction
+          unavailable={command.busy || !state}
+          unavailableReason={
+            command.busy ? '요청을 처리하고 있습니다.' : '현재 준비 상태를 먼저 확인하세요.'
+          }
+          onClick={() => setConfirm('prepare')}
+        >
           새 빈 검토 입력서 준비 확인
         </ScreenAction>
-        <ScreenAction unavailable={command.busy} onClick={() => void command.run(load)}>
+        <ScreenAction
+          unavailable={command.busy}
+          unavailableReason={'요청을 처리하고 있습니다.'}
+          onClick={() => void command.run(load)}
+        >
           브라우저 준비서 다시 조회
         </ScreenAction>
         <p>브라우저 초안은 서버 초기 입력서와 별도 기록 · CUSTOMER-01~05 보류</p>
@@ -109,6 +120,9 @@ export function CustomerReviewPreparationClient() {
             ))}
             <ScreenAction
               unavailable={command.busy || !Object.values(drafts).some((x) => x.trim())}
+              unavailableReason={
+                command.busy ? '요청을 처리하고 있습니다.' : '준비할 자료 내용을 입력하세요.'
+              }
               onClick={() => setConfirm('mock')}
             >
               일부 합성 입력서 기록 확인
@@ -131,11 +145,18 @@ export function CustomerReviewPreparationClient() {
             합성 내부 값과 관측을 고객 실적으로 복제하지 않습니다. 서버 저장·고객 공간 생성은
             실행하지 않습니다.
           </p>
-          <ScreenAction unavailable={command.busy} onClick={() => setConfirm(null)}>
+          <ScreenAction
+            unavailable={command.busy}
+            unavailableReason={'요청을 처리하고 있습니다.'}
+            onClick={() => setConfirm(null)}
+          >
             입력서 기록 취소
           </ScreenAction>
           <ScreenAction
             unavailable={command.busy || !state}
+            unavailableReason={
+              command.busy ? '요청을 처리하고 있습니다.' : '현재 준비 상태를 먼저 확인하세요.'
+            }
             onClick={() =>
               void command.run(async (signal) => {
                 if (!state) return

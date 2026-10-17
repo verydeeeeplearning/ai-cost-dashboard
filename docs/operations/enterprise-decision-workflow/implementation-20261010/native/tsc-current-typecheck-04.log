@@ -1,0 +1,9 @@
+
+> ai-cost-dashboard@0.1.0 typecheck C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> tsc --noEmit
+
+src/infrastructure/db/repositories/enterprise-review-reader.ts(830,35): error TS2345: Argument of type '"SOURCE_USE_RESTRICTED"' is not assignable to parameter of type 'PlatformErrorCode'.
+test/support/token-supply-chain-demo-journey.ts(249,43): error TS2322: Type 'string' is not assignable to type 'readonly string[]'.
+test/support/token-supply-chain-demo-journey.ts(249,82): error TS2322: Type 'string' is not assignable to type 'readonly string[]'.
+test/unit/application/enterprise/read-supply-chain-home.test.ts(23,42): error TS2741: Property 'run' is missing in type '{ readSnapshot: <T>(work: (tx: ObservationReadPorts) => Promise<T>) => Promise<T>; writeSnapshot: Mock<Procedure>; }' but required in type 'EnterpriseObservationUnitOfWork'.
+ ELIFECYCLE  Command failed with exit code 2.

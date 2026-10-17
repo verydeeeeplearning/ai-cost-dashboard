@@ -1,3 +1,8 @@
+import * as currentUi from './current-ui-flows'
+import {
+  enterpriseUiOrigin,
+  enterpriseUiOutputRoot,
+} from '../../support/enterprise-ui-runtime-paths'
 import { test, expect } from '@playwright/test'
 import { randomUUID, createHash } from 'node:crypto'
 import { canonicalJson } from '@/application/mappers/canonical-json'
@@ -15,7 +20,7 @@ test('기존 mapping GET: 고정 참조 적용·무쓰기·재방문·current re
     await request.get(`/api/projects/${b.projectId}/budget-baselines`, { headers })
   ).json()
   const approved = await request.post(`/api/projects/${b.projectId}/budget-baselines`, {
-    headers: { ...headers, Origin: 'http://127.0.0.1:3192', 'Idempotency-Key': randomUUID() },
+    headers: { ...headers, Origin: enterpriseUiOrigin(3192), 'Idempotency-Key': randomUUID() },
     data: {
       runId: source.sourceRunId,
       reason: '합성 mapping read fixture의 독립 원래 계획 기준선',
@@ -44,7 +49,7 @@ test('기존 mapping GET: 고정 참조 적용·무쓰기·재방문·current re
       ],
     }
   const saved = await request.post(`${base}/baseline-mappings`, {
-    headers: { ...headers, Origin: 'http://127.0.0.1:3192', 'Idempotency-Key': randomUUID() },
+    headers: { ...headers, Origin: enterpriseUiOrigin(3192), 'Idempotency-Key': randomUUID() },
     data: { dataMode: 'demo', fields },
   })
   expect(saved.status(), await saved.text()).toBe(201)
@@ -55,6 +60,7 @@ test('기존 mapping GET: 고정 참조 적용·무쓰기·재방문·current re
   expect(read.headers()['cache-control']).toContain('no-store')
   expect(await read.json()).toEqual(mapping)
   await page.goto('/enterprise/synthetic-server/screens/portfolio')
+  await currentUi.completePortfolioChoices(page, request)
   await page.getByRole('button', { name: '서버 조합 개정 저장', exact: true }).click()
   await expect(page.getByTestId('investment-revision')).toBeVisible()
   await page.getByLabel('기간·비용 기준 매핑 고정 개정', { exact: true }).fill(mapping.id)
@@ -80,7 +86,7 @@ test('기존 mapping GET: 고정 참조 적용·무쓰기·재방문·current re
   const restored = await panel.innerText(),
     afterRevisit = await (await request.get('/__ui-fixture/stats', { headers })).json()
   expect(afterRevisit.counts).toEqual(before.counts)
-  const out = `${process.env.ENTERPRISE_UI_REPAIR_OUTPUT}/baseline-mapping`
+  const out = `${enterpriseUiOutputRoot('output/enterprise-ui-v6v7/final')}/baseline-mapping`
   await mkdir(out, { recursive: true })
   await page.screenshot({ path: `${out}/desktop.png`, fullPage: true })
   await page.setViewportSize({ width: 390, height: 844 })

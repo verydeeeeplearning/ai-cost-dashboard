@@ -1,0 +1,28 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/application/enterprise/decision-comparison-qualities.test.ts (2 tests | 1 failed) 34ms
+   ❯ 대안별 고정 품질과 비용 비교 (2)
+     × 960/1000·955/1000·미확인을 각 대안의 그래프와 표에 같은 값으로 전달합니다 29ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/application/enterprise/decision-comparison-qualities.test.ts > 대안별 고정 품질과 비용 비교 > 960/1000·955/1000·미확인을 각 대안의 그래프와 표에 같은 값으로 전달합니다
+TypeError: Cannot read properties of undefined (reading 'workflowEvaluationId')
+ ❯ decisionComparisonGraphs src/application/enterprise/mappers/decision-comparison-graphs.ts:63:27
+     61|   if (
+     62|     quality &&
+     63|     (quality.fixedSources.workflowEvaluationId !== record.id ||
+       |                           ^
+     64|       quality.fixedSources.workflowFingerprint !== document.fingerprin…
+     65|       quality.result.alternativeRevisionId !==
+ ❯ test/unit/application/enterprise/decision-comparison-qualities.test.ts:39:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  02:16:17
+   Duration  487ms (transform 67%, import 20%, tests 11%, worker 2%)
+

@@ -1,8 +1,11 @@
 'use client'
+import { ServerCommandErrorView } from '@/presentation/enterprise/server-command-error-view'
 import { ServerBaselineMappingEditor } from './server-baseline-mapping-editor'
 import { ServerContractTransitionPanel } from './server-contract-transition-panel'
+import { ServerContractPrepaymentPanel } from './server-contract-prepayment-panel'
 import { ServerSharedResourceLedgerPanel } from './server-shared-resource-ledger-panel'
 import { useState, useRef } from 'react'
+import { usePresentationNavigation } from '@/presentation/enterprise/presentation-navigation-context'
 import { editorNonNegative } from '@/application/enterprise/ui-number-input'
 import {
   EnterpriseInvestmentWorkflowsApiClient,
@@ -18,7 +21,7 @@ import type {
   InvestmentServerView,
   PortfolioServerEvaluation,
 } from '@/infrastructure/api-client/enterprise-investment-api-client'
-import type { ServerWorkspaceBootstrap } from './server-workspace-types'
+import type { EnterpriseScope } from '@/domain/enterprise/context'
 import {
   serverWorkspaceApi,
   useServerCommand,
@@ -36,7 +39,19 @@ import { ScreenDialog } from '@/presentation/enterprise/screen-dialog'
 import { ServerCommandRecovery } from '@/presentation/enterprise/server-command-recovery'
 import { InvestmentComparisonResult } from '@/presentation/enterprise/investment-comparison-result'
 import styles from '@/presentation/enterprise/screens.module.css'
+import type { InvestmentBudgetTarget } from '@/application/enterprise/dtos/investment-command-options'
+import { usePresentationEditGuard } from '@/presentation/enterprise/presentation-edit-guard'
 const api = new EnterpriseInvestmentWorkflowsApiClient(serverWorkspaceApi)
+const approvalBasisLabels = {
+  cash: '현금 지출',
+  period_cost: '기간 원가',
+  commitment: '잔여 의무',
+} as const
+const approvalScopeLabels = {
+  full_tca: '전체원가(TCA) 범위',
+  direct_only: '직접비 범위',
+  unknown: '비용 범위 미확인',
+} satisfies Record<PortfolioServerEvaluation['document']['result']['costScope'], string>
 type Selection = Awaited<ReturnType<EnterpriseInvestmentWorkflowsApiClient['currentDecision']>>
 type BaselineMapping = Awaited<
   ReturnType<EnterpriseInvestmentWorkflowsApiClient['readBaselineMapping']>
@@ -49,15 +64,26 @@ export function ServerInvestmentWorkflowsPanel({
   selection,
   onRevision,
   parentBusy,
+  budgetTargets,
 }: {
   readonly parentBusy: boolean
-  readonly bootstrap: ServerWorkspaceBootstrap
+  readonly budgetTargets?: readonly InvestmentBudgetTarget[]
+  readonly bootstrap: {
+    readonly scenario: { readonly tca: EnterpriseScope }
+    readonly operatingService: { readonly revision: { readonly id: string } }
+    readonly projectId?: string
+    readonly contractChoices?: readonly InvestmentServerView[]
+    readonly transitionAsOf?: string
+    readonly initialAllocation?: InvestmentAllocation
+    readonly ledgerScenario?: import('@/application/tca/documents').ScenarioInput7
+  }
   readonly view: InvestmentServerView
   readonly kind: 'resource' | 'contract' | 'portfolio'
   readonly evaluation: PortfolioServerEvaluation | null
   readonly selection: Selection
   readonly onRevision: (view: InvestmentServerView) => void
 }) {
+  const presentation = usePresentationNavigation()
   const scope = b.scenario.tca,
     revision = view.revision
   const [allocation, setAllocation] = useState<InvestmentAllocation | null>(null),
@@ -75,6 +101,12 @@ export function ServerInvestmentWorkflowsPanel({
     [sourceChoices, setSourceChoices] = useState<
       Record<string, { kind: 'direct' | 'shared'; removed: boolean; removable: boolean | null }>
     >({})
+  const [allocationPolicy, setAllocationPolicy] = useState<'fixed_ratio' | 'weighted'>(
+      'fixed_ratio',
+    ),
+    [extraRecipients, setExtraRecipients] = useState<
+      { serviceRevisionId: string; weight: string }[]
+    >([])
   const [approvalLimit, setApprovalLimit] = useState(''),
     [approvalReason, setApprovalReason] = useState(''),
     [approvalConditions, setApprovalConditions] = useState(''),
@@ -85,7 +117,7 @@ export function ServerInvestmentWorkflowsPanel({
   const [reserveAmount, setReserveAmount] = useState(''),
     [allocationId, setAllocationId] = useState(''),
     [baselineId, setBaselineId] = useState(''),
-    [projectId, setProjectId] = useState(b.projectId),
+    [projectId, setProjectId] = useState(b.projectId ?? ''),
     [mappingId, setMappingId] = useState(''),
     [mapping, setMapping] = useState<BaselineMapping | null>(null)
   const command = useServerCommand(() => {
@@ -114,7 +146,9 @@ export function ServerInvestmentWorkflowsPanel({
       head?.fingerprint !== current.authorization?.fingerprint ||
       head?.portfolioRevisionId !== current.authorization?.portfolioRevisionId
     )
-      throw new Error('승인 head가 조회 중 바뀌었습니다. 현재 승인·예산 상태를 다시 읽어 주세요.')
+      throw new Error(
+        '현재 승인 참조가 조회 중 바뀌었습니다. 현재 승인·예산 상태를 다시 읽어 주세요.',
+      )
     setAuthorization(head)
     setPreviousAuthorization(head?.id ?? '')
     setBudgetState(current)
@@ -149,11 +183,14 @@ export function ServerInvestmentWorkflowsPanel({
         ),
       )
     }
-    const id = serverRef(`allocationRevision-${view.identity.id}`)
+    const id =
+      serverRef(`allocationRevision-${view.identity.id}`) ?? b.initialAllocation?.revision.id
     if (kind === 'resource' && id) {
       const v = await api.readAllocation(scope, id, signal)
       signal.throwIfAborted()
       setAllocation(v)
+      setAllocationPolicy(v.revision.policy.kind)
+      setExtraRecipients(v.revision.recipients.slice(2).map((r) => ({ ...r })))
       if (v.revision.recipients[0]) {
         setRecipientA(v.revision.recipients[0].serviceRevisionId)
         setWeightA(v.revision.recipients[0].weight)
@@ -176,6 +213,10 @@ export function ServerInvestmentWorkflowsPanel({
   }
   useServerInitialLoad(read, command.run)
   const blocked = parentBusy || command.busy
+  usePresentationEditGuard(
+    !!(approvalLimit || approvalReason || approvalConditions || reserveAmount),
+    command.busy,
+  )
   const selectedBudgetLink = budgetState
       ? (budgetState.links.find(
           (link) => link.allocationId === allocationId && link.status !== 'superseded',
@@ -187,6 +228,8 @@ export function ServerInvestmentWorkflowsPanel({
     evaluation?.document.result.status === 'feasible' &&
     evaluation.document.result.costScope === 'full_tca' &&
     !!selection &&
+    selection.evaluationRunId === evaluation?.id &&
+    selection.fingerprint === evaluation?.document.fingerprint &&
     (selection.disposition === undefined || selection.disposition === 'selected')
   const approvalCost = evaluation?.document.result.costs[approvalBasis]
   const approvalAmountReady =
@@ -199,13 +242,14 @@ export function ServerInvestmentWorkflowsPanel({
         kind === 'resource'
           ? '공유 배부·한 업무 중단 검토'
           : kind === 'contract'
-            ? '유지·전환 시점 비교'
+            ? '지급·기간 원가·전환 검토'
             : '선행 검토·독립 투자 승인·예산 연결'
       }
     >
-      {command.error && <p role="alert">{command.error}</p>}
+      <ServerCommandErrorView error={command.error} details={command.errorDetails} />
       <ServerCommandRecovery
         error={command.error}
+        errorDetails={command.errorDetails}
         busy={blocked}
         onRead={() => void command.run(read)}
         onRetry={command.retry}
@@ -221,12 +265,27 @@ export function ServerInvestmentWorkflowsPanel({
           )}
           <>
             <label className={styles.form}>
+              배부 방식
+              <select
+                value={allocationPolicy}
+                disabled={blocked}
+                onChange={(e) => {
+                  setAllocationPolicy(e.target.value as typeof allocationPolicy)
+                  setResourceResult(null)
+                }}
+              >
+                <option value="fixed_ratio">고정 비율 · 남은 금액은 미배분</option>
+                <option value="weighted">가중치 · 원천 금액 전체 배부</option>
+              </select>
+            </label>
+            <label className={styles.form}>
               배부 업무 A 고정 개정
               <select value={recipientA} onChange={(event) => setRecipientA(event.target.value)}>
                 <option value="">같은 기간 업무 선택</option>
                 {services.map((item) => (
                   <option key={item.revision.id} value={item.revision.id}>
-                    {item.revision.name} · {item.revision.id}
+                    {item.revision.name}
+                    {!presentation && ` · ${item.revision.id}`}
                   </option>
                 ))}
               </select>
@@ -243,7 +302,8 @@ export function ServerInvestmentWorkflowsPanel({
                   .filter((item) => item.revision.id !== recipientA)
                   .map((item) => (
                     <option key={item.revision.id} value={item.revision.id}>
-                      {item.revision.name} · {item.revision.id}
+                      {item.revision.name}
+                      {!presentation && ` · ${item.revision.id}`}
                     </option>
                   ))}
               </select>
@@ -252,6 +312,64 @@ export function ServerInvestmentWorkflowsPanel({
               배부 비율 · 업무 B
               <input value={weightB} onChange={(event) => setWeightB(event.target.value)} />
             </label>
+            {extraRecipients.map((recipient, index) => (
+              <fieldset key={index}>
+                <legend>추가 배부 업무 {index + 3}</legend>
+                <label className={styles.form}>
+                  배부 업무 · {index + 3}
+                  <select
+                    value={recipient.serviceRevisionId}
+                    disabled={blocked}
+                    onChange={(e) => {
+                      setExtraRecipients(
+                        extraRecipients.map((r, i) =>
+                          i === index ? { ...r, serviceRevisionId: e.target.value } : r,
+                        ),
+                      )
+                      setResourceResult(null)
+                    }}
+                  >
+                    <option value="">업무 선택</option>
+                    {services.map((s) => (
+                      <option key={s.revision.id} value={s.revision.id}>
+                        {s.revision.name}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label className={styles.form}>
+                  배부 값 · {index + 3}
+                  <input
+                    value={recipient.weight}
+                    disabled={blocked}
+                    onChange={(e) => {
+                      setExtraRecipients(
+                        extraRecipients.map((r, i) =>
+                          i === index ? { ...r, weight: e.target.value } : r,
+                        ),
+                      )
+                      setResourceResult(null)
+                    }}
+                  />
+                </label>
+                <button
+                  type="button"
+                  disabled={blocked}
+                  onClick={() => setExtraRecipients(extraRecipients.filter((_, i) => i !== index))}
+                >
+                  배부 업무 제거
+                </button>
+              </fieldset>
+            ))}
+            <button
+              type="button"
+              disabled={blocked || extraRecipients.length >= 10}
+              onClick={() =>
+                setExtraRecipients([...extraRecipients, { serviceRevisionId: '', weight: '1' }])
+              }
+            >
+              배부 업무 추가
+            </button>
             <ScreenAction
               unavailable={
                 blocked ||
@@ -266,10 +384,11 @@ export function ServerInvestmentWorkflowsPanel({
                   const fields = {
                     poolRevisionId: revision.id,
                     sourceCostLineId: revision.costLines[0]!.id,
-                    policy: { kind: 'fixed_ratio' as const, minorUnit: '1' },
+                    policy: { kind: allocationPolicy, minorUnit: '1' },
                     recipients: [
                       { serviceRevisionId: recipientA, weight: weightA },
                       { serviceRevisionId: recipientB, weight: weightB },
+                      ...extraRecipients,
                     ],
                   }
                   const current =
@@ -293,6 +412,7 @@ export function ServerInvestmentWorkflowsPanel({
             </ScreenAction>
             <ScreenAction
               unavailable={blocked}
+              unavailableReason={'요청을 처리하고 있습니다.'}
               onClick={() => {
                 setWeightA('0')
                 // 다른 업무 배부를 자동으로 증가시키지 않습니다.
@@ -303,6 +423,7 @@ export function ServerInvestmentWorkflowsPanel({
             </ScreenAction>
             <ScreenAction
               unavailable={blocked}
+              unavailableReason={'요청을 처리하고 있습니다.'}
               onClick={() => {
                 setWeightB('0')
                 setResourceResult(null)
@@ -318,7 +439,9 @@ export function ServerInvestmentWorkflowsPanel({
                 <ScreenTable label="고정 공유 비용 배부" headings={['업무 고정 개정', '배부 금액']}>
                   {allocation.result.allocations.map((row) => (
                     <tr key={row.id}>
-                      <th scope="row">{row.id}</th>
+                      <th scope="row">
+                        {services.find((s) => s.revision.id === row.id)?.revision.name ?? row.id}
+                      </th>
                       <td>
                         {row.amount.amount} {row.amount.currency}
                       </td>
@@ -329,13 +452,15 @@ export function ServerInvestmentWorkflowsPanel({
                   원천 합계 {allocation.result.total.amount} {allocation.result.total.currency} ·
                   미배분 {allocation.result.unallocated.amount}
                 </p>
-                <ServerSharedResourceLedgerPanel
-                  bootstrap={b}
-                  poolId={view.identity.id}
-                  poolRevisionId={revision.id}
-                  allocationRevisionId={allocation.revision.id}
-                  parentBusy={blocked}
-                />
+                {b.ledgerScenario && (
+                  <ServerSharedResourceLedgerPanel
+                    bootstrap={{ scenario: b.ledgerScenario }}
+                    poolId={view.identity.id}
+                    poolRevisionId={revision.id}
+                    allocationRevisionId={allocation.revision.id}
+                    parentBusy={blocked}
+                  />
+                )}
               </>
             )}
             {revision.costLines.map((line, index) => {
@@ -406,7 +531,9 @@ export function ServerInvestmentWorkflowsPanel({
                           }}
                         >
                           <option value="unknown">미확인</option>
-                          <option value="yes">제거 가능 합성 가정</option>
+                          <option value="yes">
+                            {presentation ? '제거 가능 가정' : '제거 가능 합성 가정'}
+                          </option>
                           <option value="no">제거 불가</option>
                         </select>
                       </label>
@@ -417,6 +544,9 @@ export function ServerInvestmentWorkflowsPanel({
             })}
             <ScreenAction
               unavailable={blocked || !allocation}
+              unavailableReason={
+                blocked ? '요청을 처리하고 있습니다.' : '공유 배부 결과를 먼저 확인하세요.'
+              }
               onClick={() =>
                 void command.run(async (signal) => {
                   const p = await api.resourceChange(
@@ -462,17 +592,27 @@ export function ServerInvestmentWorkflowsPanel({
         </>
       )}
       {kind === 'contract' && 'paymentEvents' in revision && (
-        <ServerContractTransitionPanel
-          key={`${scope.organizationId}:${scope.dataMode}:${revision.id}`}
-          scope={scope}
-          contract={revision}
-          parentBusy={parentBusy || command.busy}
-        />
+        <>
+          <ServerContractPrepaymentPanel
+            scope={scope}
+            contract={revision}
+            parentBusy={parentBusy || command.busy}
+          />
+          <ServerContractTransitionPanel
+            key={`${scope.organizationId}:${scope.dataMode}:${revision.id}`}
+            scope={scope}
+            contract={revision}
+            parentBusy={parentBusy || command.busy}
+            options={b.contractChoices?.map((v) => v.revision).filter((v) => 'paymentEvents' in v)}
+            initialAsOf={b.transitionAsOf}
+          />
+        </>
       )}
       {kind === 'portfolio' && 'choices' in revision && (
         <>
           <ScreenAction
             unavailable={blocked}
+            unavailableReason={'요청을 처리하고 있습니다.'}
             onClick={() =>
               void command.run(async (signal) => {
                 const p = await api.dependencies(
@@ -496,6 +636,9 @@ export function ServerInvestmentWorkflowsPanel({
               </p>
               <ScreenAction
                 unavailable={blocked || !dependency.addedChoiceIds.length}
+                unavailableReason={
+                  blocked ? '요청을 처리하고 있습니다.' : '추가할 후보를 먼저 선택하세요.'
+                }
                 onClick={() =>
                   void command.run(async (signal) => {
                     const v = await api.includeDependencies(
@@ -524,7 +667,8 @@ export function ServerInvestmentWorkflowsPanel({
             </>
           )}
           <ScreenNotice title="선택과 승인·예산은 별도입니다">
-            미확인·직접비만 확인한 고정 평가를 승인하지 않습니다. 합성 승인·예산 기록은 실제
+            미확인·직접비만 확인한 고정 평가를 승인하지 않습니다.{' '}
+            {presentation ? '승인·예산 기록은 실제' : '합성 승인·예산 기록은 실제'}
             집행·지급·고객 효과가 아닙니다.
           </ScreenNotice>
           <label className={styles.form}>
@@ -533,9 +677,9 @@ export function ServerInvestmentWorkflowsPanel({
               value={approvalBasis}
               onChange={(event) => setApprovalBasis(event.target.value as typeof approvalBasis)}
             >
-              <option value="cash">현금</option>
-              <option value="period_cost">기간 비용</option>
-              <option value="commitment">확정 지급 가정</option>
+              <option value="cash">{approvalBasisLabels.cash}</option>
+              <option value="period_cost">{approvalBasisLabels.period_cost}</option>
+              <option value="commitment">{approvalBasisLabels.commitment}</option>
             </select>
           </label>
           <label className={styles.form}>
@@ -547,12 +691,29 @@ export function ServerInvestmentWorkflowsPanel({
           </label>
           <p data-testid="investment-approval-amount-preview">
             승인 한도 입력 {editorNonNegative(approvalLimit) ? approvalLimit : '미확인'}{' '}
-            {revision.currency} · 기준 {approvalBasis} · 평가 비용{' '}
+            {revision.currency} · 기준 {approvalBasisLabels[approvalBasis]} · 평가 비용{' '}
             {approvalCost?.status === 'calculated'
               ? `${approvalCost.value.amount} ${approvalCost.value.currency}`
               : '미산정'}{' '}
-            · 평가 범위 {evaluation?.document.result.costScope ?? '미확인'}
+            · 평가 범위{' '}
+            {evaluation ? approvalScopeLabels[evaluation.document.result.costScope] : '미확인'}
           </p>
+          <details>
+            <summary>승인 조건 원문</summary>
+            <p>
+              기준 <code>{approvalBasis}</code> · 평가 상태{' '}
+              <code>{evaluation?.document.result.status ?? 'null'}</code>
+            </p>
+            <p>
+              평가 범위 <code>{evaluation?.document.result.costScope ?? 'null'}</code>
+            </p>
+            <p>
+              필요한 판정 <code>feasible</code> · 필요한 범위 <code>full_tca</code>
+            </p>
+            <p>
+              현재 승인 참조 <code>head</code> · <code>{authorization?.id ?? 'null'}</code>
+            </p>
+          </details>
           <label className={styles.form}>
             투자 승인 이유
             <textarea
@@ -576,15 +737,15 @@ export function ServerInvestmentWorkflowsPanel({
               !approvalReason.trim() ||
               (!!previousAuthorization && !authorization)
             }
-            unavailableReason="선택된 feasible/full_tca 고정 평가와 현재 승인 head 조회가 필요합니다. unknown/direct_only는 승인할 수 없습니다."
+            unavailableReason="조건이 충족된 고정 평가를 선택하고, 전체원가(TCA) 범위와 현재 승인·예산 상태를 확인하세요. 미확인 상태이거나 직접비만 확인한 평가는 승인할 수 없습니다."
             onClick={() => setApprovalDialog(true)}
           >
             독립 투자 승인 확인
           </ScreenAction>
           {!eligible && (
             <p>
-              승인 보류 · 선택된 완전 비용·필수 조건 확인 전입니다. unknown/direct_only를 full_tca로
-              바꾸지 않습니다.
+              승인 보류 · 선택한 고정 평가의 필수 조건과 전체 비용 범위를 확인해야 합니다. 미확인
+              상태와 직접비 범위는 전체원가(TCA)로 간주하지 않습니다.
             </p>
           )}
           {previousAuthorization && !authorization && (
@@ -595,20 +756,28 @@ export function ServerInvestmentWorkflowsPanel({
           )}
           <ScreenDialog
             open={approvalDialog}
-            title="합성 투자 승인 저장 확인"
+            title={presentation ? '투자 승인 저장 확인' : '합성 투자 승인 저장 확인'}
             onCancel={() => setApprovalDialog(false)}
           >
             <p>
-              같은 고정 평가·선택·현재 승인 head를 서버에서 다시 확인합니다. 실제 지급 승인이
+              같은 고정 평가·선택·현재 승인 참조를 서버에서 다시 확인합니다. 실제 지급 승인이
               아닙니다.
             </p>
             <p data-testid="investment-approval-confirm-amount">
-              저장할 승인 한도 {approvalLimit} {revision.currency} · {approvalBasis} · 평가{' '}
-              {evaluation?.id ?? '없음'} · 지문 {evaluation?.document.fingerprint ?? '없음'}
+              저장할 승인 한도 {approvalLimit} {revision.currency} ·{' '}
+              {approvalBasisLabels[approvalBasis]} · 평가 {evaluation?.id ?? '없음'} · 지문{' '}
+              {evaluation?.document.fingerprint ?? '없음'}
             </p>
             <ScreenAction onClick={() => setApprovalDialog(false)}>투자 승인 취소</ScreenAction>
             <ScreenAction
               unavailable={blocked || !eligible || !approvalAmountReady}
+              unavailableReason={
+                blocked
+                  ? '요청을 처리하고 있습니다.'
+                  : !eligible
+                    ? '현재 승인에 필요한 조건을 먼저 확인하세요.'
+                    : '승인 금액과 통화를 먼저 확인하세요.'
+              }
               onClick={() => {
                 setApprovalDialog(false)
                 void command.run(async (signal) => {
@@ -627,22 +796,32 @@ export function ServerInvestmentWorkflowsPanel({
                     scope,
                     view.identity.id,
                     input,
-                    command.key('authorize', input),
+                    command.key('authorize', {
+                      input,
+                      currentBudgetLinks: budgetState?.links.map(({ id, status }) => ({
+                        id,
+                        status,
+                      })),
+                    }),
                     signal,
                   )
                   signal.throwIfAborted()
                   await readPortfolioState(signal)
+                  setApprovalLimit('')
+                  setApprovalReason('')
+                  setApprovalConditions('')
                 })
               }}
             >
-              합성 투자 승인 저장
+              {presentation ? '투자 승인 저장' : '합성 투자 승인 저장'}
             </ScreenAction>
           </ScreenDialog>
           {authorization && (
             <section aria-label="현재 고정 투자 승인">
               <p data-testid="investment-authorization">
-                합성 투자 승인 {authorization.id} · {authorization.budgetBasis} ·{' '}
-                {authorization.limit.amount} {authorization.limit.currency} · {authorization.reason}
+                {presentation ? '투자 승인' : '합성 투자 승인'} {authorization.id} ·{' '}
+                {authorization.budgetBasis} · {authorization.limit.amount}{' '}
+                {authorization.limit.currency} · {authorization.reason}
               </p>
               <p data-testid="investment-authorization-target">
                 승인 대상 조합 개정 {authorization.portfolioRevisionId} · 평가{' '}
@@ -657,6 +836,7 @@ export function ServerInvestmentWorkflowsPanel({
           )}
           <ScreenAction
             unavailable={blocked}
+            unavailableReason={'요청을 처리하고 있습니다.'}
             onClick={() => void command.run((signal) => readPortfolioState(signal))}
           >
             현재 권한으로 승인·예산 다시 조회
@@ -744,6 +924,17 @@ export function ServerInvestmentWorkflowsPanel({
               !!selectedBudgetLink ||
               !reserveAmount.trim()
             }
+            unavailableReason={
+              blocked
+                ? '요청을 처리하고 있습니다.'
+                : !budgetState
+                  ? '현재 예산를 먼저 확인하세요.'
+                  : !authorization
+                    ? '투자 한도 승인를 먼저 확인하세요.'
+                    : !!selectedBudgetLink
+                      ? '이미 연결한 예산 예약이 있습니다. 현재 연결을 확인하세요.'
+                      : '예산 예약 금액를 먼저 확인하세요.'
+            }
             onClick={() =>
               void command.run(async (signal) => {
                 if (!authorization) return
@@ -766,47 +957,88 @@ export function ServerInvestmentWorkflowsPanel({
                 await readPortfolioState(signal, v.link.allocationId)
                 signal.throwIfAborted()
                 setBudget(v)
+                setReserveAmount('')
               })
             }
           >
             승인 한도에서 예산 가정 예약
           </ScreenAction>
-          <label className={styles.form}>
-            예산 기준선 ID
-            <input value={baselineId} onChange={(event) => setBaselineId(event.target.value)} />
-          </label>
-          <label className={styles.form}>
-            예산 프로젝트 ID
-            <input value={projectId} onChange={(event) => setProjectId(event.target.value)} />
-          </label>
-          <ServerBaselineMappingEditor
-            scope={scope}
-            projectId={projectId}
-            period={authorization?.period ?? revision.period}
-            currency={revision.currency}
-            budgetBasis={authorization?.budgetBasis ?? 'period_cost'}
-            parentBusy={blocked}
-            onSaved={(fixed) => {
-              setMapping(fixed)
-              setMappingId(fixed.id)
-              setBaselineId(fixed.baselineId)
-              setProjectId(fixed.projectId)
-              rememberServerRef(`baselineMapping-${view.identity.id}`, fixed.id)
-            }}
-          />
-          <label className={styles.form}>
-            기간·비용 기준 매핑 고정 개정
-            <input
-              disabled={blocked}
-              value={mappingId}
-              onChange={(event) => {
-                setMappingId(event.target.value)
-                setMapping(null)
-              }}
-            />
-          </label>
+          {presentation && budgetTargets && (
+            <label className={styles.form}>
+              예산 연결 대상
+              <select
+                disabled={blocked}
+                value={String(
+                  budgetTargets.findIndex(
+                    (target) => target.baselineId === baselineId && target.projectId === projectId,
+                  ),
+                )}
+                onChange={(e) => {
+                  const target = budgetTargets[Number(e.target.value)]
+                  if (!target) return
+                  setBaselineId(target.baselineId)
+                  setProjectId(target.projectId)
+                  setMappingId(target.periodMappingRevisionId ?? '')
+                  setMapping(null)
+                }}
+              >
+                <option value="-1">예산 원본을 선택하세요</option>
+                {budgetTargets.map((target, index) => (
+                  <option
+                    key={target.baselineId + ':' + target.periodMappingRevisionId}
+                    value={index}
+                  >
+                    {target.projectName} · {target.amount?.amount ?? '금액 미확인'}{' '}
+                    {target.amount?.currency ?? ''}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
+          <details open={!presentation}>
+            <summary>예산 원본·기간 매핑·고정 참조</summary>
+            <label className={styles.form}>
+              예산 기준선 ID
+              <input value={baselineId} onChange={(event) => setBaselineId(event.target.value)} />
+            </label>
+            <label className={styles.form}>
+              예산 프로젝트 ID
+              <input value={projectId} onChange={(event) => setProjectId(event.target.value)} />
+            </label>
+            {(!presentation || !!projectId) && (
+              <ServerBaselineMappingEditor
+                scope={scope}
+                projectId={projectId}
+                period={authorization?.period ?? revision.period}
+                currency={revision.currency}
+                budgetBasis={authorization?.budgetBasis ?? 'period_cost'}
+                parentBusy={blocked}
+                onSaved={(fixed) => {
+                  setMapping(fixed)
+                  setMappingId(fixed.id)
+                  setBaselineId(fixed.baselineId)
+                  setProjectId(fixed.projectId)
+                  rememberServerRef(`baselineMapping-${view.identity.id}`, fixed.id)
+                }}
+              />
+            )}
+            <label className={styles.form}>
+              기간·비용 기준 매핑 고정 개정
+              <input
+                disabled={blocked}
+                value={mappingId}
+                onChange={(event) => {
+                  setMappingId(event.target.value)
+                  setMapping(null)
+                }}
+              />
+            </label>
+          </details>
           <ScreenAction
             unavailable={blocked || !mappingId.trim()}
+            unavailableReason={
+              blocked ? '요청을 처리하고 있습니다.' : '경제성 연결 ID를 먼저 확인하세요.'
+            }
             onClick={() =>
               void command.run(async (signal) => {
                 setMapping(null)
@@ -816,7 +1048,7 @@ export function ServerInvestmentWorkflowsPanel({
               })
             }
           >
-            현재 권한으로 기간·비용 매핑 조회
+            {presentation ? '선택한 예산 근거 확인' : '현재 권한으로 기간·비용 매핑 조회'}
           </ScreenAction>
           {mapping && (
             <section aria-label="고정 예산 기간·비용 매핑">
@@ -837,6 +1069,7 @@ export function ServerInvestmentWorkflowsPanel({
               </p>
               <ScreenAction
                 unavailable={blocked}
+                unavailableReason={'요청을 처리하고 있습니다.'}
                 onClick={() => {
                   setBaselineId(mapping.baselineId)
                   setProjectId(mapping.projectId)
@@ -862,6 +1095,25 @@ export function ServerInvestmentWorkflowsPanel({
               mapping.id !== mappingId ||
               mapping.baselineId !== baselineId ||
               mapping.projectId !== projectId
+            }
+            unavailableReason={
+              blocked
+                ? '요청을 처리하고 있습니다.'
+                : !authorization
+                  ? '투자 한도 승인를 먼저 확인하세요.'
+                  : !selectedBudgetLink
+                    ? '예산 예약을 먼저 선택하세요.'
+                    : selectedBudgetLink.status !== 'reserved'
+                      ? '예약 상태의 예산 연결이 필요합니다.'
+                      : !baselineId
+                        ? '고정 예산 기준안를 먼저 확인하세요.'
+                        : !mapping
+                          ? '경제성 연결 자료를 먼저 확인하세요.'
+                          : mapping.id !== mappingId
+                            ? '경제성 연결의 ID·기준안·프로젝트가 현재 선택과 일치해야 합니다.'
+                            : mapping.baselineId !== baselineId
+                              ? '경제성 연결의 ID·기준안·프로젝트가 현재 선택과 일치해야 합니다.'
+                              : '경제성 연결의 ID·기준안·프로젝트가 현재 선택과 일치해야 합니다.'
             }
             onClick={() =>
               void command.run(async (signal) => {
@@ -897,6 +1149,15 @@ export function ServerInvestmentWorkflowsPanel({
               !authorization ||
               !selectedBudgetLink ||
               !['reserved', 'linked'].includes(selectedBudgetLink.status)
+            }
+            unavailableReason={
+              blocked
+                ? '요청을 처리하고 있습니다.'
+                : !authorization
+                  ? '투자 한도 승인를 먼저 확인하세요.'
+                  : !selectedBudgetLink
+                    ? '예산 예약을 먼저 선택하세요.'
+                    : '예약 또는 연결 상태의 예산을 선택하세요.'
             }
             onClick={() =>
               void command.run(async (signal) => {

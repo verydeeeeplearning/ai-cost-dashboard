@@ -32,12 +32,17 @@ describe('승인한 전사 11개 화면의 데모 흐름', () => {
     ['고정 투자안 검토', DemoReviewClient],
     ['실적 자료와 후속 검토', DemoActualsClient],
     ['AI 상품 제공 조건', DemoProductClient],
-  ])('%s 화면은 고유 제목·합성 표시·전사 탐색과 본문을 제공한다', (title, Client) => {
+  ])('%s 화면은 고유 제목·자료 근거·전사 탐색과 본문을 제공한다', (title, Client) => {
     render(<Client />)
     expect(screen.getByRole('heading', { level: 1, name: title })).toBeInTheDocument()
-    expect(screen.getByText('합성 시연 데이터')).toBeInTheDocument()
+    expect(screen.queryByText('합성 시연 데이터')).not.toBeInTheDocument()
+    const origin = screen.getByText('자료 근거').closest('details')
+    expect(origin).not.toHaveAttribute('open')
+    expect(origin).toHaveTextContent(
+      '예시 입력이며 실제 고객 계약·승인·지급·실현 성과를 뜻하지 않습니다.',
+    )
     expect(screen.getByRole('main')).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: '전사 현황' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: '결정 현황' })).toHaveAttribute(
       'href',
       '/enterprise/demo',
     )
@@ -96,7 +101,7 @@ describe('승인한 전사 11개 화면의 데모 흐름', () => {
     await user.clear(quantity)
     await user.type(quantity, '0')
     await user.click(screen.getByRole('button', { name: '제공 조건 비교' }))
-    const summary = screen.getByRole('region', { name: '예상 비용 및 수익 (합성 예시)' })
+    const summary = screen.getByRole('region', { name: '예상 비용 및 수익' })
     expect(summary).toHaveTextContent('미산정')
     expect(summary).toHaveTextContent('-9,000,000원')
     await user.clear(quantity)

@@ -3,6 +3,7 @@ import { readTcaSupportBindings } from '@/application/tca/fixed-support-charges'
 import { DrizzleSupportChargeRepository } from './support-charge-repository'
 import { DrizzleLegacyPlanProjectionRepository } from './legacy-plan-projection-repository'
 import 'server-only'
+import { memoReadonlyFixedProof } from '../readonly-query-snapshot'
 import { TCA_ENGINE_ARTIFACT_HASH } from '@/application/tca/engine-artifact'
 import { createHash } from 'node:crypto'
 import { sql } from 'drizzle-orm'
@@ -296,7 +297,10 @@ export class DrizzleTcaEvaluationRepository implements TcaEvaluationRepository {
     const result = await this.database.execute(
       sql`select * from tca_evaluations where organization_id=${scope.organizationId} and data_mode=${scope.dataMode} and id=${id}`,
     )
-    return result.rows[0] === undefined ? null : this.read(result.rows[0])
+    const row = result.rows[0]
+    return row === undefined
+      ? null
+      : memoReadonlyFixedProof(this.database, 'tca', row, () => this.read(row))
   }
   async findByInputHash(
     scope: EnterpriseScope,
@@ -305,6 +309,9 @@ export class DrizzleTcaEvaluationRepository implements TcaEvaluationRepository {
     const result = await this.database.execute(
       sql`select * from tca_evaluations where organization_id=${scope.organizationId} and data_mode=${scope.dataMode} and engine_version=${TCA_ENGINE_VERSION} and policy_version=${TCA_POLICY_VERSION} and input_hash=${inputHash}`,
     )
-    return result.rows[0] === undefined ? null : this.read(result.rows[0])
+    const row = result.rows[0]
+    return row === undefined
+      ? null
+      : memoReadonlyFixedProof(this.database, 'tca', row, () => this.read(row))
   }
 }

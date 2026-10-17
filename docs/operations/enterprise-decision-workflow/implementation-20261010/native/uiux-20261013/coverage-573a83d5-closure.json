@@ -1,0 +1,121 @@
+{
+  "utc": "2026-10-14T05:19:58.084283+00:00",
+  "stage": "coverage",
+  "exitCode": 1,
+  "terminalHandleObserved": 82143,
+  "utcStart": "2026-10-14T03:38:02Z",
+  "utcEnd": "2026-10-14T05:07:37Z",
+  "seconds": 5375.543345689774,
+  "files": {
+    "total": 1203,
+    "passed": 1177,
+    "failed": 10,
+    "skipped": 16
+  },
+  "tests": {
+    "total": 10316,
+    "passed": 10245,
+    "failed": 11,
+    "skipped": 60
+  },
+  "jsonSuiteCountsIncludeNestedSuites": true,
+  "coverageThresholdFailures": [
+    "ERROR: Coverage for branches (89.86%) does not meet \"src/domain/**\" threshold (90%)",
+    "ERROR: Coverage for statements (88.98%) does not meet \"src/application/**\" threshold (90%)",
+    "ERROR: Coverage for branches (83.07%) does not meet \"src/application/**\" threshold (90%)",
+    "ERROR: Coverage for branches (79.28%) does not meet \"src/infrastructure/**\" threshold (80%)"
+  ],
+  "failures": [
+    {
+      "file": "test/integration/db/support-charge-repository.test.ts",
+      "test": "support charge fixed policy, ledger and output persistence formal migrations store a monthly 200k support line and restore all fixed references",
+      "failureMessages": [
+        "Error: ENOENT: no such file or directory, open 'C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\drizzle\\meta\\0080_snapshot.json'\n    at open (node:internal/fs/promises:641:25)\n    at readFile (node:internal/fs/promises:1245:14)\n    at C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/integration/db/support-charge-repository.test.ts:215:7\n    at file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/run.C5UmxDPh.js:2783:20"
+      ]
+    },
+    {
+      "file": "test/integration/http/billing-counterfactual.test.ts",
+      "test": "청구 반사실 production HTTP·동일 엔진·불변 저장 정식0048의 실행·mapping v2·TC를 암호화 백업의 strict reader로 복원한다",
+      "failureMessages": [
+        "Error: ENOENT: no such file or directory, open 'C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\drizzle\\meta\\0080_snapshot.json'\n    at open (node:internal/fs/promises:641:25)\n    at readFile (node:internal/fs/promises:1245:14)\n    at C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/integration/http/billing-counterfactual.test.ts:486:7\n    at file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/run.C5UmxDPh.js:2783:20"
+      ]
+    },
+    {
+      "file": "test/integration/http/billing-ledger-materialization.test.ts",
+      "test": "확정 청구에서 고정 native TC 원장을 생성한다 암호화 backup의 최신 정식 schema 전체 복원에서 새 proof strict reader도 실행한다",
+      "failureMessages": [
+        "Error: ENOENT: no such file or directory, open 'C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\drizzle\\meta\\0080_snapshot.json'\n    at readFileSync (node:fs:441:20)\n    at C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/integration/http/billing-ledger-materialization.test.ts:864:33\n    at file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/run.C5UmxDPh.js:2783:20"
+      ]
+    },
+    {
+      "file": "test/integration/http/customer-review-material-production.test.ts",
+      "test": "J08 production material commands/native engine/strict SQL encrypted full backup restores via strict material and native readers",
+      "failureMessages": [
+        "Error: ENOENT: no such file or directory, open 'C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\drizzle\\meta\\0080_snapshot.json'\n    at open (node:internal/fs/promises:641:25)\n    at readFile (node:internal/fs/promises:1245:14)\n    at expectedPublicTables (C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/integration/http/customer-review-material-production.test.ts:34:5)\n    at C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/integration/http/customer-review-material-production.test.ts:259:15\n    at file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/run.C5UmxDPh.js:2783:20"
+      ]
+    },
+    {
+      "file": "test/integration/http/customer-review-material-production.test.ts",
+      "test": "J08 production material commands/native engine/strict SQL native typed partial materials produce a newly stored Economic1 without fabricated ROI",
+      "failureMessages": [
+        "Error: ENOENT: no such file or directory, open 'C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\drizzle\\meta\\0080_snapshot.json'\n    at open (node:internal/fs/promises:641:25)\n    at readFile (node:internal/fs/promises:1245:14)\n    at expectedPublicTables (C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/integration/http/customer-review-material-production.test.ts:34:5)\n    at C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/integration/http/customer-review-material-production.test.ts:415:15\n    at file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/run.C5UmxDPh.js:2783:20"
+      ]
+    },
+    {
+      "file": "test/integration/http/provider-offerings-production.test.ts",
+      "test": "공급상품 정식 저장·고정 권리 및 독립 채널 정식 최신 table backup는 실제 엄격 reader로 복원하며 고정 공급상품을 포함한다",
+      "failureMessages": [
+        "Error: ENOENT: no such file or directory, open 'C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\drizzle\\meta\\0080_snapshot.json'\n    at readFileSync (node:fs:441:20)\n    at C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/integration/http/provider-offerings-production.test.ts:248:31\n    at file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/run.C5UmxDPh.js:2783:20"
+      ]
+    },
+    {
+      "file": "test/integration/db/enterprise/decision-workflow-restore.test.ts",
+      "test": "추가 이행 전 0076의 고정 workflow·품질 원천을 기존 복원 명령으로 재현합니다",
+      "failureMessages": [
+        "AssertionError: expected [ 77, 78, 79, 80 ] to deeply equal [ 77, 78 ]\n    at C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/integration/db/enterprise/decision-workflow-restore.test.ts:143:46\n    at processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/run.C5UmxDPh.js:2783:20"
+      ]
+    },
+    {
+      "file": "test/integration/db/enterprise/workload-mapping-production-cross-check.test.ts",
+      "test": "실제 0034·운영 UoW·엄격 복원 교차검증 135개 public table과 실제 0034 적용 해시·복합 FK·읽기 포트를 확인한다",
+      "failureMessages": [
+        "Error: ENOENT: no such file or directory, open 'C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\drizzle\\meta\\0080_snapshot.json'\n    at open (node:internal/fs/promises:641:25)\n    at readFile (node:internal/fs/promises:1245:14)\n    at C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/integration/db/enterprise/workload-mapping-production-cross-check.test.ts:106:7\n    at file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/run.C5UmxDPh.js:2783:20"
+      ]
+    },
+    {
+      "file": "test/integration/http/enterprise/decision-execution-plans.test.ts",
+      "test": "합성 실행 계획 SQL·HTTP 고정 선택과 계획·적용 증거를 분리하고 충돌·정정·재전송을 보존합니다",
+      "failureMessages": [
+        "Error: Test timed out in 30000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".\n    at task (file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/run.C5UmxDPh.js:2681:43)\n    at Object.<anonymous> (file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/run.C5UmxDPh.js:2698:16)\n    at Object.<anonymous> (file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/run.C5UmxDPh.js:2471:28)\n    at chain (file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/run.C5UmxDPh.js:1859:14)\n    at C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/integration/http/enterprise/decision-execution-plans.test.ts:15:3\n    at file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/run.C5UmxDPh.js:2763:52\n    at runWithSuite (file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/run.C5UmxDPh.js:3248:8)\n    at Object.collect (file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/run.C5UmxDPh.js:2763:22)\n    at Object.collect (file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/run.C5UmxDPh.js:2768:51)\n    at processTicksAndRejections (node:internal/process/task_queues:105:5)"
+      ]
+    },
+    {
+      "file": "test/integration/http/enterprise/payment-classifications.test.ts",
+      "test": "고정 지급 분류 SQL·HTTP 합성 원천이 저장한 두 차원을 명시 선택하고 과거 문서·미분류·원금을 유지합니다",
+      "failureMessages": [
+        "Error: Test timed out in 30000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".\n    at task (file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/run.C5UmxDPh.js:2681:43)\n    at Object.<anonymous> (file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/run.C5UmxDPh.js:2698:16)\n    at Object.<anonymous> (file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/run.C5UmxDPh.js:2471:28)\n    at chain (file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/run.C5UmxDPh.js:1859:14)\n    at C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/integration/http/enterprise/payment-classifications.test.ts:19:3\n    at file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/run.C5UmxDPh.js:2763:52\n    at runWithSuite (file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/run.C5UmxDPh.js:3248:8)\n    at Object.collect (file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/run.C5UmxDPh.js:2763:22)\n    at Object.collect (file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/run.C5UmxDPh.js:2768:51)\n    at processTicksAndRejections (node:internal/process/task_queues:105:5)"
+      ]
+    },
+    {
+      "file": "test/integration/http/enterprise/portfolio-workflow-costs.test.ts",
+      "test": "워크플로 실제 부분 원가의 투자조합 HTTP 고정·복원 실제 E1 원가로 preview·freeze하고 component를 더하지 않으며 현금은 미확인입니다",
+      "failureMessages": [
+        "Error: Test timed out in 30000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".\n    at task (file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/run.C5UmxDPh.js:2681:43)\n    at Object.<anonymous> (file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/run.C5UmxDPh.js:2698:16)\n    at Object.<anonymous> (file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/run.C5UmxDPh.js:2471:28)\n    at chain (file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/run.C5UmxDPh.js:1859:14)\n    at C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/integration/http/enterprise/portfolio-workflow-costs.test.ts:154:3\n    at file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/run.C5UmxDPh.js:2763:52\n    at runWithSuite (file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/run.C5UmxDPh.js:3248:8)\n    at Object.collect (file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/run.C5UmxDPh.js:2763:22)\n    at Object.collect (file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/run.C5UmxDPh.js:2768:51)\n    at processTicksAndRejections (node:internal/process/task_queues:105:5)"
+      ]
+    }
+  ],
+  "sourceCount": 177,
+  "sourceUnchanged": true,
+  "protectedArtifacts": 156,
+  "protectedArtifactsUnchanged": true,
+  "threeFixedOutputsRestored": true,
+  "newOutputCopiesRetained": true,
+  "preservationReceipt": "output/token-supply-chain-final-quality-20261013/native/573a83d5-837a-4dc0-85a0-4e5d08351362/preserved/preservation.json",
+  "maxObservedBytes": 61070301368,
+  "postflightTotalBytes": 60556610218,
+  "capBytes": 80000000000,
+  "guardStopped": false,
+  "wholeQualityPassed": false,
+  "implementationAccepted": false,
+  "preIncidentIdentityUncertaintyRetained": true
+}

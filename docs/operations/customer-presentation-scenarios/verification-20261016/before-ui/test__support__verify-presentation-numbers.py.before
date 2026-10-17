@@ -1,0 +1,152 @@
+"""일반 API 입력으로 독립 계산합니다. 제품의 계산 함수나 결과 캐시를 가져오지 않습니다."""
+from pathlib import Path
+from decimal import Decimal, localcontext, ROUND_FLOOR, ROUND_HALF_EVEN
+import json
+import sys
+import hashlib
+import uuid
+
+D = Decimal
+root = Path(sys.argv[1]).resolve()
+base = Path('docs/operations/customer-presentation-scenarios/verification-20261016').resolve()
+assert root.is_relative_to(base) and root.name.startswith('readbacks-')
+checks, errors, completed = [], [], []
+
+
+def check(case, path, actual, expected, basis):
+    if isinstance(expected, Decimal):
+        passed = actual is not None and abs(D(str(actual)) - expected) <= D('0.000000000001')
+        expected = str(expected)
+    else:
+        passed = actual == expected
+    row = dict(case=case, path=path, actual=actual, expected=expected, basis=basis, passed=passed)
+    checks.append(row)
+    if not passed:
+        errors.append(row)
+
+
+def number(v):
+    return D(str(v))
+
+
+def operating(case, sections):
+    for section in sections:
+        v = section['value']
+        r = v.get('revision', {})
+        if r.get('kind') != 'operating_model':
+            continue
+        p, result = r['assisted'], v['summary']['time']
+        n, q = number(p['demand']['value']), number(p['acceptedFraction'])
+        retry = p['retryPolicy']
+        calls = n * sum((number(retry['retryFraction']) ** i for i in range(retry['maxAdditionalAttempts'] + 1)), D(0))
+        expected = {
+            'inquiries': n, 'calls': calls,
+            'inputTokens': calls * number(p['inputTokensPerCall']),
+            'outputTokens': calls * number(p['outputTokensPerCall']),
+            'acceptedItems': n*q, 'fallbackItems': n*(1-q),
+            'baselineMinutes': n*number(p['baselineMinutesPerItem']),
+            'reviewMinutes': n*number(p['reviewMinutesPerItem']),
+            'acceptedAdjustmentMinutes': n*q*number(p['acceptedAdjustmentMinutesPerItem']),
+            'fallbackMinutes': n*(1-q)*number(p['fallbackMinutesPerItem']),
+            'operationsMinutes': number(p['operationsMinutes']),
+        }
+        expected['alternativeMinutes'] = sum(expected[k] for k in ['reviewMinutes','acceptedAdjustmentMinutes','fallbackMinutes','operationsMinutes'])
+        expected['netMinutes'] = expected['baselineMinutes'] - expected['alternativeMinutes']
+        for k, value in expected.items():
+            check(case, section['key']+'.summary.time.'+k, result[k], value, '건수×분기별 단위 공수; 유한 재시도 횟수×건당 토큰')
+        threshold = (number(p['reviewMinutesPerItem'])+number(p['fallbackMinutesPerItem'])+number(p['operationsMinutes'])/n-number(p['baselineMinutesPerItem']))/(number(p['fallbackMinutesPerItem'])-number(p['acceptedAdjustmentMinutesPerItem']))
+        check(case, section['key']+'.threshold', v['summary']['humanTimeThreshold'].get('fraction'), threshold, '비교 공수=기준 공수 방정식')
+        check(case, section['key']+'.availableRedeploymentMinutes', v['summary']['availableRedeploymentMinutes'], max(expected['netMinutes'],D(0)), '순공수가 양수일 때만 재투입 가능')
+
+
+def allocation(case, sections):
+    pools = {s['value']['revision']['id']:s['value']['revision'] for s in sections if 'costLines' in s['value'].get('revision',{})}
+    for section in sections:
+        v = section['value']; r = v.get('revision',{})
+        if 'sourceCostLineId' not in r:
+            continue
+        pool = pools[r['poolRevisionId']]
+        line = next(x for x in pool['costLines'] if x['id']==r['sourceCostLineId'])
+        amount = number(line['cost']['value']['amount']); minor=number(r['policy']['minorUnit'])
+        weights = {x['serviceRevisionId']:number(x['weight']) for x in r['recipients']}
+        divisor = sum(weights.values()) if r['policy']['kind']=='weighted' else D(1)
+        exact = {k:amount*w/divisor/minor for k,w in weights.items()}
+        units = {k:x.to_integral_value(rounding=ROUND_FLOOR) for k,x in exact.items()}
+        target = sum(exact.values()).to_integral_value(rounding=ROUND_HALF_EVEN)
+        order = sorted(exact,key=lambda k:(-(exact[k]-units[k]),k))
+        for k in order[:int(target-sum(units.values()))]:
+            units[k]+=1
+        actual = {x['id']:x['amount']['amount'] for x in v['result']['allocations']}
+        for k in sorted(weights):
+            check(case, section['key']+'.allocations.'+k, actual[k], units[k]*minor, '원천 금액×비율/가중치; 최소 단위 아래 절사 후 최대 나머지와 고정 ID 순서')
+        check(case, section['key']+'.total',v['result']['total']['amount'],amount,'원천 비용 입력')
+        check(case, section['key']+'.unallocated',v['result']['unallocated']['amount'],amount-target*minor,'원천 총액−배부 합계')
+
+
+def measurement(case, sections):
+    for section in sections:
+        v=section['value'];r=v.get('revision',{});kind=r.get('measurementKind')
+        if not kind:
+            continue
+        if kind=='quality':
+            if any(row['sampleMethod']!='full_population' and number(row['eligibleCount'])<number(row['populationCount']) for row in r['records']):
+                check(case,section['key']+'.outcome.reasonCode',v['outcome'].get('reasonCode'),'SAMPLE_SCOPE_INCOMPLETE','표본 400개는 모집단 1,000개의 전수 공동 결과가 아님')
+            elif all(row['jointPassedCount'] is not None and row['jointBasis']=='direct_joint' for row in r['records']):
+                expected=sum((number(row['jointPassedCount']) for row in r['records']),D(0))
+                check(case,section['key']+'.outcome',v['outcome'].get('value'),expected,'직접 공동 판정의 통과 건수 합계')
+            else:
+                check(case,section['key']+'.outcome.status',v['outcome']['status'],'unknown','공동 판정이 없으면 주변 비율을 곱하지 않음')
+        elif kind=='outcome':
+            accepted={row['outcomeId'] for row in r['records'] if row['status']=='accepted' and row['qualityPassed'] is True and row['sloPassed'] is True}
+            check(case,section['key']+'.outcome',v['outcome'].get('value'),D(len(accepted)),'성공 시도의 결과 ID 집합을 한 번씩 집계')
+        else:
+            check(case,section['key']+'.outcome.status',v['outcome']['status'],'unknown','공수 자료를 완료 건수로 사용하지 않음')
+
+
+def commercial(case, sections):
+    p=next(s['value']['revision']['fields'] for s in sections if s['key']=='inputs')
+    result=next(s['value']['result'] for s in sections if s['key']=='plan')
+    reason = 'UNIT_MAPPING_UNKNOWN' if p['unit']!='effective_completion' and not p.get('outcomeUnitsPerBillingUnit') else 'WILLINGNESS_TO_PAY_UNKNOWN' if p['priceBasis']=='public_competitor' else None
+    if reason:
+        check(case,'plan.reasonCode',result.get('reasonCode'),reason,'단위 대응과 고객 지불 의사의 근거 조건')
+        return
+    delivered=number(p['demand'])*number(p['qualityRate'])
+    if p['overagePolicy']=='block' and p['unitLimit'] is not None:
+        delivered=min(delivered,number(p['unitLimit']))
+    billable=max(D(0),delivered-number(p['includedUnits']))
+    charge=D(0); lower=D(0); remaining=billable
+    if p.get('priceTiers'):
+        for tier in p['priceTiers']:
+            width=remaining if tier['upTo'] is None else number(tier['upTo'])-lower
+            quantity=min(remaining,width);charge+=quantity*number(tier['price']);remaining-=quantity
+            if tier['upTo'] is not None:lower=number(tier['upTo'])
+            if remaining<=0:break
+    else:charge=billable*number(p['price'])
+    revenue=number(p['baseFee'])+charge-number(p['discount'])-number(p['refund'])
+    total=number(p['cost']['amount'])+(D(0) if p['cost']['supportIncluded'] or p['supportCost'] is None else number(p['supportCost']))
+    effective=delivered*(D(1) if p['unit']=='effective_completion' else number(p['outcomeUnitsPerBillingUnit']))
+    expected={'deliveredUnits':delivered,'effectiveCompletionUnits':effective,'expectedRevenue':revenue,'scopeMargin':revenue-total,'unitCost':total/delivered if delivered else None,'costPerEffectiveCompletion':total/effective if effective else None}
+    for k,x in expected.items():check(case,'plan.result.'+k,result.get(k),x,'품질 반영 제공량·포함량·누진 구간·할인/환불·지원비 중복 제외')
+    for section in sections:
+        if not section['key'].startswith('revenue-'):continue
+        r=section['value']['revision'];expected=sum((number(x['recognized']) for x in r['records'] if x['recognitionPolicy']=='service_period'),D(0))
+        observed=next(x['value']['revenue'] for x in sections if x['key']=='observed-'+section['key'].split('-')[-1])
+        check(case,section['key']+'.recognizedRevenue',observed.get('revenue'),expected,'고정 거래 행의 지정 인식 기준 금액 합계')
+
+
+with localcontext() as context:
+    context.prec=60
+    for file in sorted(root.glob('CS-*.json')):
+        document=json.loads(file.read_text(encoding='utf-8'));case=document['item']['key'];family=document['item']['family']
+        function={'B':operating,'D':allocation,'H':measurement,'I':commercial}.get(family)
+        if function:
+            try:function(case,document['sections']);completed.append(case)
+            except Exception as error:errors.append({'case':case,'error':str(error)})
+    output={'kind':'independent-numeric-checks-partial','inputManifest':str(root/'manifest.json'),
+        'sourceHash':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),'casesChecked':completed,
+        'remainingFamilies':['A','C','E','F','G','J'],'checks':checks,'errors':errors,
+        'whole60Verified':False,'note':'이 중간 검사만으로 사례 전체 또는 84개 기준을 완료 처리하지 않습니다.'}
+    target=base/('numbers-partial-'+str(uuid.uuid4())+'.json')
+    target.write_text(json.dumps(output,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    print(json.dumps({'output':str(target),'cases':len(completed),'checks':len(checks),'errors':errors},ensure_ascii=True))
+    sys.exit(1 if errors else 0)

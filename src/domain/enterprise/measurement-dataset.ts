@@ -21,6 +21,10 @@ import {
 import { assertEnterpriseMeasurement, type EnterpriseMeasurement } from './measurement-record'
 import { assertEnterpriseText } from './business-service'
 import {
+  assertWorkloadResultMetadata,
+  type WorkloadResultMetadata,
+} from './workload-result-binding'
+import {
   assertEnterpriseCaptureSpec,
   type EnterpriseCaptureSpec,
   type EnterpriseSourceRightsRevision,
@@ -56,6 +60,7 @@ export interface MeasurementDatasetRevision extends EnterpriseScope, EnterpriseR
   readonly supersedesRevisionId: string | null
   readonly completeness: MeasurementCompleteness
   readonly records: readonly EnterpriseMeasurement[]
+  readonly workloadResultMetadata?: WorkloadResultMetadata
 }
 export interface MeasurementImport extends EnterpriseScope {
   readonly id: string
@@ -82,6 +87,7 @@ export interface MeasurementImport extends EnterpriseScope {
   readonly datumBasis: 'assumed' | 'observed'
   readonly provenance: EnterpriseProvenance
   readonly completeness: MeasurementCompleteness
+  readonly workloadResultMetadata?: WorkloadResultMetadata
 }
 export function assertMeasurementDatasetRevision(
   value: MeasurementDatasetRevision,
@@ -110,6 +116,25 @@ function assertMeasurementObservation(
   assertOutcomeDefinitionRevision(definition)
   assertSameEnterpriseScope(definition, value)
   assertEnterpriseProvenance(value.provenance)
+  if (value.workloadResultMetadata !== undefined) {
+    const metadata = value.workloadResultMetadata
+    assertWorkloadResultMetadata(metadata)
+    if (metadata.sourceHash !== value.sourceHash || metadata.cohortId !== value.cohort.cohortId)
+      throw new InvalidInputError(
+        'workloadResultMetadata',
+        '결과 metadata는 같은 원천 hash와 등록 cohort를 참조해야 합니다.',
+      )
+    if (
+      metadata.basis === 'observed' &&
+      (value.dataMode === 'demo' ||
+        value.datumBasis !== 'observed' ||
+        value.provenance.syntheticDependency)
+    )
+      throw new InvalidInputError(
+        'basis',
+        '합성·가정 평가 조건을 실제 관측으로 승격할 수 없습니다.',
+      )
+  }
   for (const field of ['serviceId', 'definitionRevisionId', 'mappingRevisionId'] as const)
     assertEnterpriseUuid(value[field], field)
   if (

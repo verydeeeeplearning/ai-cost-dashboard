@@ -18,6 +18,8 @@ import type {
 } from '@/application/enterprise/ports/public-economic-references'
 import { InspectPublicEconomicReference } from '@/application/enterprise/use-cases/inspect-public-economic-reference'
 import { ReadPublicEconomicInputs } from '@/application/enterprise/use-cases/read-public-economic-inputs'
+import { PreviewObservedApiCost } from '@/application/enterprise/use-cases/preview-observed-api-cost'
+import { PreviewObservedGpuCost } from '@/application/enterprise/use-cases/preview-observed-gpu-cost'
 import {
   enterpriseDataModeSchema,
   enterprisePeriodSchema,
@@ -59,6 +61,66 @@ const bodySchema = querySchema.extend({
 const inputsSchema = bodySchema
   .omit({ reference: true })
   .extend({ kind: z.enum(PUBLIC_ECONOMIC_KINDS) })
+const apiReference = bodySchema.shape.reference.extend({ kind: z.literal('api_price') })
+const apiQuantity = z.string().min(1).max(24)
+const apiCostSchema = z.strictObject({
+  dataMode: enterpriseDataModeSchema,
+  service: z.strictObject({ entityId: enterpriseUuidSchema, revisionId: enterpriseUuidSchema }),
+  period: enterprisePeriodSchema,
+  requests: apiQuantity,
+  inputTokensPerRequest: apiQuantity,
+  outputTokensPerRequest: apiQuantity,
+  policy: z.literal('observed_snapshot/1'),
+  billing: z.strictObject({
+    cacheReadShare: z.string().min(1).max(24),
+    cacheWriteShare: z.string().min(1).max(24),
+    batchShare: z.string().min(1).max(24),
+  }),
+  prices: z.strictObject({
+    input: apiReference,
+    output: apiReference,
+    cache: z
+      .strictObject({
+        read: apiReference,
+        write: apiReference,
+        ttlSeconds: z.union([z.literal(300), z.literal(3600)]),
+      })
+      .nullable(),
+    batch: z.strictObject({ input: apiReference, output: apiReference }).nullable(),
+  }),
+})
+const gpuCostSchema = z.strictObject({
+  dataMode: enterpriseDataModeSchema,
+  service: z.strictObject({ entityId: enterpriseUuidSchema, revisionId: enterpriseUuidSchema }),
+  period: enterprisePeriodSchema,
+  policy: z.literal('observed_snapshot/1'),
+  benchmarkReference: bodySchema.shape.reference.extend({ kind: z.literal('benchmark') }),
+  priceReference: bodySchema.shape.reference.extend({ kind: z.literal('gpu_price') }),
+  priceConditions: z.strictObject({
+    provider: z.string().min(1).max(100),
+    channel: z.string().min(1).max(100),
+    region: z.string().min(1).max(100),
+    instanceType: z.string().min(1).max(100),
+    pricingCondition: z.literal('on_demand'),
+  }),
+  workload: z.strictObject({
+    model: z.string().min(1).max(100),
+    hardwareId: z.string().min(1).max(100),
+    framework: z.string().min(1).max(100),
+    precision: z.string().min(1).max(100),
+    inputTokens: apiQuantity,
+    outputTokens: apiQuantity,
+  }),
+  operatingPoint: z.strictObject({
+    userTokensPerSecond: apiQuantity,
+    concurrency: z.number().int().min(1).max(1000000),
+  }),
+  requests: apiQuantity,
+  hours: apiQuantity,
+  utilization: apiQuantity,
+  headroomFactor: apiQuantity,
+  peakWindow: z.strictObject({ requests: apiQuantity, seconds: apiQuantity }).nullable(),
+})
 function scope(params: RouteParams, dataMode: 'demo' | 'customer'): EnterpriseScope {
   const parsed = enterpriseUuidSchema.safeParse(params.organizationId)
   if (!parsed.success) throw new PlatformError('MALFORMED_REQUEST')
@@ -77,6 +139,49 @@ export function createPublicEconomicReferenceRoutes(d: PublicEconomicReferenceAp
       }),
     )
   return {
+    gpuCostPreview: defineMutationRoute(
+      {
+        method: 'POST',
+        route: base + '/gpu-cost-preview',
+        schema: gpuCostSchema,
+        idempotencyExempt: true,
+        authorizeReplay: async () => {},
+        handle: async (c) => {
+          const hasher = d.idempotency?.hasher
+          if (!hasher) throw new PlatformError('PLATFORM_NOT_CONFIGURED')
+          const { dataMode, ...input } = c.body
+          return {
+            status: 200,
+            headers,
+            body: await new PreviewObservedGpuCost({ ...d, hasher }).execute(c, {
+              ...input,
+              scope: scope(c.params, dataMode),
+            }),
+          }
+        },
+      },
+      d,
+    ),
+    apiCostPreview: defineMutationRoute(
+      {
+        method: 'POST',
+        route: base + '/api-cost-preview',
+        schema: apiCostSchema,
+        idempotencyExempt: true,
+        authorizeReplay: async () => {},
+        handle: async (c) => {
+          const hasher = d.idempotency?.hasher
+          if (!hasher) throw new PlatformError('PLATFORM_NOT_CONFIGURED')
+          const { dataMode, ...input } = c.body
+          const body = await new PreviewObservedApiCost({ ...d, hasher }).execute(c, {
+            ...input,
+            scope: scope(c.params, dataMode),
+          })
+          return { status: 200, body, headers }
+        },
+      },
+      d,
+    ),
     inputs: defineMutationRoute(
       {
         method: 'POST',

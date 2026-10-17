@@ -1,5 +1,5 @@
 /*
- * 디자인 토큰이다. 왼쪽 검토 노선 메뉴는 깊은 남색, 본문은 흰 판과 옅은 회청색 바탕을 사용한다. 선택 강조는 파랑 하나이며,
+ * 디자인 토큰이다. ACP 제품군의 밝은 메뉴와 흰 분석 영역, 옅은 녹색 바탕을 사용한다. 선택 강조는 짙은 녹색이며,
  * 그래프 계열은 서로 구분되는 색을 사용한다. 상태는 색과 함께 기호, 문구, 빗금 패턴으로 구분한다.
  */
 /* 입력 오류로 세로 스크롤 막대가 나타나도 입력 칸의 가로 위치를 유지한다. */
@@ -15,34 +15,36 @@ html {
 
 :root {
   color-scheme: light;
-  --bg: #f2f4f7;
+  --brand: #86bc25;
+  --on-brand: #111713;
+  --bg: #f5f6f4;
   --surface: #ffffff;
-  --surface-2: #f5f7fa;
-  --surface-3: #e9edf2;
-  --ink: #14181d;
-  --ink-2: #3a424d;
+  --surface-2: #f7f9f6;
+  --surface-3: #edf2eb;
+  --ink: #111713;
+  --ink-2: #36463b;
   /* 보조 문구 색이다. 배경(--bg, --surface, --surface-2, --surface-3) 위에서 명암비 4.5:1 이상이다. */
-  --muted: #535b66;
-  --line: #d9dee5;
-  --line-strong: #b9c1cc;
-  --accent: #0052a4;
-  --accent-weak: #e6eef8;
-  --accent-ink: #003f80;
+  --muted: #59615b;
+  --line: #dce1dc;
+  --line-strong: #7d8e81;
+  --accent: #046a38;
+  --accent-weak: #eaf2e9;
+  --accent-ink: #046a38;
   --on-accent: #ffffff;
-  --good: #00a84d;
-  --good-ink: #00703a;
-  --good-weak: #e3f5eb;
-  --warn: #ef7c1c;
-  --warn-ink: #9a4a00;
-  --warn-weak: #fdf0e3;
-  --crit: #d4003b;
-  --crit-ink: #b8002f;
-  --crit-weak: #fbe6ec;
+  --good: #2f603e;
+  --good-ink: #046a38;
+  --good-weak: #eaf2e9;
+  --warn: #a36500;
+  --warn-ink: #7a4c00;
+  --warn-weak: #fff3d6;
+  --crit: #aa2825;
+  --crit-ink: #aa2825;
+  --crit-weak: #fff0ee;
   /* 그래프 계열 색이다. 흰 바탕 위에서 그래프 표시의 명암비 3:1 이상이다. */
-  --series-1: #0052a4;
-  --series-2: #00a84d;
-  --series-3: #d96a0e;
-  --series-4: #0094c8;
+  --series-1: #046a38;
+  --series-2: #0076a8;
+  --series-3: #b75a0b;
+  --series-4: #00807a;
   --series-5: #996cac;
   /* 하드웨어 비교 그래프는 하드웨어 10종을 구분하므로, 계열 색 5개를 더 둔다. */
   --series-6: #e6186c;
@@ -51,18 +53,18 @@ html {
   --series-9: #958650;
   --series-10: #6b7280;
   /* 검토 노선 메뉴의 색이다. 메뉴 글자는 메뉴 바탕 위에서 명암비 7:1 이상이다. */
-  --rail: #0b2a4f;
+  --rail: #ffffff;
   /* 결론 판의 바탕과 위쪽 띠다. 어두운 테마에서는 페이지 바탕과 구분되도록 바탕을 밝히고 띠를 표시한다. */
   --conclusion-bg: var(--rail);
   --conclusion-edge: transparent;
-  --rail-2: #123761;
-  --on-rail: #ffffff;
-  --rail-muted: #a9bbd3;
-  --rail-line: #2f527c;
-  --rail-route: #5aa9ff;
+  --rail-2: #edf2eb;
+  --on-rail: #111713;
+  --rail-muted: #59615b;
+  --rail-line: #dce1dc;
+  --rail-route: #046a38;
   /* 남색 안내판 위의 상태 글자 색이다. 안내판 바탕 위에서 명암비 4.5:1 이상이다. */
-  --rail-warn: #ffb35c;
-  --rail-good: #4fd18b;
+  --rail-warn: #7a4c00;
+  --rail-good: #046a38;
   /* 미산정·조건 충돌처럼 값을 비교할 수 없는 칸은 색에 더해 빗금으로 표시한다. */
   --hatch-ink: rgb(83 91 102 / 22%);
   --hatch: repeating-linear-gradient(135deg, var(--hatch-ink) 0 1px, transparent 1px 7px);
@@ -83,16 +85,16 @@ html {
   --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
   /* 글자 크기 단계다. 본문은 16px, 표와 보조 문구는 14px, 가장 작은 표지는 12px이다. */
   --text-xs: 12px;
-  --text-sm: 13px;
+  --text-sm: 14px;
   --text-md: 14px;
   --text-base: 16px;
   --text-lg: 18px;
   --text-xl: 22px;
   --text-2xl: 28px;
-  --text-3xl: 36px;
+  --text-3xl: 32px;
   --text-display: 44px;
   /* 공통 틀과 격자 크기다. 1920×1080을 기준으로 정하고 좁은 화면에서 줄인다. */
-  --nav-width: 232px;
+  --nav-width: 240px;
   --bar-height: 60px;
   /*
    * 문맥 막대의 실제 높이다. 막대는 화면 폭과 표시 항목에 따라 여러 줄이 되므로, 문맥 막대가 측정한 높이로 바꾼다
@@ -101,8 +103,8 @@ html {
   --bar-offset: var(--bar-height);
   --page-gutter: 36px;
   --grid-gap: 20px;
-  --radius-sm: 6px;
-  --card-radius: 10px;
+  --radius-sm: 5px;
+  --card-radius: 8px;
   --card-padding: 18px 20px;
   --summary-width: 340px;
   --shadow-1: 0 1px 2px rgb(11 42 79 / 6%), 0 1px 3px rgb(11 42 79 / 4%);
@@ -137,51 +139,100 @@ html {
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
     color-scheme: dark;
-    --bg: #0c1015;
-    --surface: #141a21;
-    --surface-2: #1a212a;
-    --surface-3: #232c37;
-    --ink: #eef1f5;
-    --ink-2: #c3cad4;
-    --muted: #a2abb7;
-    --line: #27303b;
-    --line-strong: #3a4552;
-    --accent: #6aa7ff;
-    --accent-weak: #10233d;
-    --accent-ink: #9cc6ff;
-    --on-accent: #06182f;
-    --good: #21c26a;
-    --good-ink: #4fd18b;
-    --good-weak: #0e2a1c;
-    --warn: #ff9a45;
-    --warn-ink: #ffb35c;
-    --warn-weak: #33220f;
-    --crit: #ff5c7a;
-    --crit-ink: #ff7a8f;
-    --crit-weak: #3a1420;
-    --series-1: #4b93ff;
-    --series-2: #21c26a;
+    --bg: #101713;
+    --surface: #19221c;
+    --surface-2: #202c24;
+    --surface-3: #27362b;
+    --ink: #f1f5f0;
+    --ink-2: #d3ded1;
+    --muted: #bec8c0;
+    --line: #38433b;
+    --line-strong: #708574;
+    --accent: #b9e579;
+    --accent-weak: #273d28;
+    --accent-ink: #b9e579;
+    --on-accent: #111713;
+    --good: #a2d47a;
+    --good-ink: #b9e579;
+    --good-weak: #27362b;
+    --warn: #eab968;
+    --warn-ink: #f4cf91;
+    --warn-weak: #392b12;
+    --crit: #ff8f89;
+    --crit-ink: #ffb5af;
+    --crit-weak: #402320;
+    --series-1: #a2d47a;
+    --series-2: #60b8e0;
     --series-3: #ff9a45;
-    --series-4: #2bc0ef;
+    --series-4: #63c4bc;
     --series-5: #b994cc;
     --series-6: #ff5c96;
     --series-7: #a7b52a;
     --series-8: #2fc4a2;
     --series-9: #cfc08a;
     --series-10: #9aa1ab;
-    --rail: #071a33;
-    --conclusion-bg: #11335e;
+    --rail: #19221c;
+    --conclusion-bg: #27362b;
     --conclusion-edge: var(--rail-route);
-    --rail-2: #0d2647;
-    --on-rail: #ffffff;
-    --rail-muted: #8ea3c0;
-    --rail-line: #24426a;
-    --rail-route: #6aa7ff;
+    --rail-2: #27362b;
+    --on-rail: #f1f5f0;
+    --rail-muted: #bec8c0;
+    --rail-line: #38433b;
+    --rail-route: #b9e579;
     --hatch-ink: rgb(162 171 183 / 22%);
     --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%23a2abb7' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
     --shadow-1: 0 1px 2px rgb(0 0 0 / 30%);
     --shadow-2: 0 6px 20px rgb(0 0 0 / 40%);
   }
+}
+
+/* 개인의 명시적 다크 모드는 시스템 테마보다 우선합니다. */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #101713;
+  --surface: #19221c;
+  --surface-2: #202c24;
+  --surface-3: #27362b;
+  --ink: #f1f5f0;
+  --ink-2: #d3ded1;
+  --muted: #bec8c0;
+  --line: #38433b;
+  --line-strong: #708574;
+  --accent: #b9e579;
+  --accent-weak: #273d28;
+  --accent-ink: #b9e579;
+  --on-accent: #111713;
+  --good: #a2d47a;
+  --good-ink: #b9e579;
+  --good-weak: #27362b;
+  --warn: #eab968;
+  --warn-ink: #f4cf91;
+  --warn-weak: #392b12;
+  --crit: #ff8f89;
+  --crit-ink: #ffb5af;
+  --crit-weak: #402320;
+  --series-1: #a2d47a;
+  --series-2: #60b8e0;
+  --series-3: #ff9a45;
+  --series-4: #63c4bc;
+  --series-5: #b994cc;
+  --series-6: #ff5c96;
+  --series-7: #a7b52a;
+  --series-8: #2fc4a2;
+  --series-9: #cfc08a;
+  --series-10: #9aa1ab;
+  --rail: #19221c;
+  --conclusion-bg: #27362b;
+  --conclusion-edge: var(--rail-route);
+  --rail-2: #27362b;
+  --on-rail: #f1f5f0;
+  --rail-muted: #bec8c0;
+  --rail-line: #38433b;
+  --rail-route: #b9e579;
+  --hatch-ink: rgb(162 171 183 / 22%);
+  --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%23a2abb7' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --shadow-1: 0 1px 2px rgb(0 0 0 / 30%);
+  --shadow-2: 0 6px 20px rgb(0 0 0 / 40%);
 }
 
 *,
@@ -312,7 +363,7 @@ input[type='radio'] {
 
 /*
  * 누를 수 있는 기본 컨트롤은 누르는 순간 살짝 줄어들어 입력을 받았음을 알린다. 화면 크기 변화가 아니라 눌림 표시이므로,
- * 움직임 줄이기 설정에서는 아래 규칙이 전환 효과를 끈다.
+ * 움직임 줄이기 설정에서는 아래 규칙이 전환 효과와 눌림 크기 변화를 끈다.
  */
 button:not(:disabled) {
   transition:
@@ -327,6 +378,10 @@ button:not(:disabled):active {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  button:not(:disabled):active {
+    transform: none !important;
+  }
+
   *,
   *::before,
   *::after {
@@ -351,30 +406,30 @@ button:not(:disabled):active {
     color-scheme: light;
     --bg: #ffffff;
     --surface: #ffffff;
-    --surface-2: #f5f7fa;
-    --surface-3: #e9edf2;
-    --ink: #14181d;
-    --ink-2: #3a424d;
-    --muted: #535b66;
-    --line: #d9dee5;
-    --line-strong: #b9c1cc;
-    --accent: #0052a4;
-    --accent-weak: #e6eef8;
-    --accent-ink: #003f80;
+    --surface-2: #f7f9f6;
+    --surface-3: #edf2eb;
+    --ink: #111713;
+    --ink-2: #36463b;
+    --muted: #59615b;
+    --line: #dce1dc;
+    --line-strong: #7d8e81;
+    --accent: #046a38;
+    --accent-weak: #eaf2e9;
+    --accent-ink: #046a38;
     --on-accent: #ffffff;
-    --good: #00a84d;
-    --good-ink: #00703a;
-    --good-weak: #e3f5eb;
-    --warn: #ef7c1c;
-    --warn-ink: #9a4a00;
-    --warn-weak: #fdf0e3;
-    --crit: #d4003b;
-    --crit-ink: #b8002f;
-    --crit-weak: #fbe6ec;
-    --series-1: #0052a4;
-    --series-2: #00a84d;
-    --series-3: #d96a0e;
-    --series-4: #0094c8;
+    --good: #2f603e;
+    --good-ink: #046a38;
+    --good-weak: #eaf2e9;
+    --warn: #a36500;
+    --warn-ink: #7a4c00;
+    --warn-weak: #fff3d6;
+    --crit: #aa2825;
+    --crit-ink: #aa2825;
+    --crit-weak: #fff0ee;
+    --series-1: #046a38;
+    --series-2: #0076a8;
+    --series-3: #b75a0b;
+    --series-4: #00807a;
     --series-5: #996cac;
     --series-6: #e6186c;
     --series-7: #747f00;

@@ -338,7 +338,7 @@ export function TcaLedgerEditor({
                 })
               }
             >
-              <option value="calculated">금액 확인 · 합성 가정</option>
+              <option value="calculated">금액 확인 · 비용 가정</option>
               <option value="unknown">미확인</option>
               <option value="not_applicable">적용 불가</option>
             </select>
@@ -539,11 +539,12 @@ export function TcaLedgerEditor({
           )}
           <p>
             원통화 {draft.boundary.reportingCurrency} · 담당 {line.ownerRole} ·{' '}
-            {draft.boundary.recognitionBasis} · 합성 가정 · {line.scope.kind}
+            {draft.boundary.recognitionBasis} · 비용 가정 · {line.scope.kind}
           </p>
           {draft.lines.length > 1 && (
             <ScreenAction
               unavailable={busy}
+              unavailableReason={'요청을 처리하고 있습니다.'}
               onClick={() => update({ ...draft, lines: draft.lines.filter((_, i) => i !== index) })}
             >
               이 비용 행 삭제 · {tcaCategoryNames[line.categoryId]}
@@ -566,6 +567,9 @@ export function TcaLedgerEditor({
       </label>
       <ScreenAction
         unavailable={busy || !draft.lines.length}
+        unavailableReason={
+          busy ? '요청을 처리하고 있습니다.' : '원장 비용 항목을 하나 이상 추가하세요.'
+        }
         onClick={() => {
           const template = draft.lines[0]!
           const line: Line = {
@@ -615,14 +619,25 @@ export function TcaLedgerEditor({
         비용 행 추가
       </ScreenAction>
       <div className={styles.actions}>
-        <ScreenAction unavailable={busy} onClick={save}>
+        <ScreenAction
+          unavailable={busy}
+          unavailableReason={'요청을 처리하고 있습니다.'}
+          onClick={save}
+        >
           비용 가정 원장 개정 저장
         </ScreenAction>
-        <ScreenAction unavailable={busy} onClick={() => setReset(true)}>
+        <ScreenAction
+          unavailable={busy}
+          unavailableReason={'요청을 처리하고 있습니다.'}
+          onClick={() => setReset(true)}
+        >
           비용 초안 초기화
         </ScreenAction>
         <ScreenAction
           unavailable={busy || !undoAvailable}
+          unavailableReason={
+            busy ? '요청을 처리하고 있습니다.' : '되돌릴 이전 변경를 먼저 확인하세요.'
+          }
           onClick={() => {
             const previous = history.current.pop()
             if (previous) {

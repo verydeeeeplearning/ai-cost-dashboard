@@ -7,6 +7,7 @@ import type { ModelPerformanceRepository } from '@/application/ports/model-perfo
 import type { ReferenceDataRepository } from '@/application/ports/reference-data-repository'
 
 export interface ResolveCurrentDataBundleDependencies {
+  readonly allowFallback?: () => boolean
   readonly current: CurrentDataRepository
   /** 조회 장애 때 사용하는 번들 자료다. 사용한 대체 버전의 ID를 그대로 반환한다. */
   readonly fallback: {
@@ -29,6 +30,7 @@ export class ResolveCurrentDataBundle {
     try {
       return currentDataBundleDto(await this.dependencies.current.getCurrent())
     } catch (error) {
+      if (this.dependencies.allowFallback?.() === false) throw error
       const reason = error instanceof ApplicationError ? error.code : 'REFERENCE_DATA_UNAVAILABLE'
       const { referenceData, benchmarks, gpuPrices, modelPerformance } = this.dependencies.fallback
       const [priceReleaseId, benchmark, prices, performance] = await Promise.all([

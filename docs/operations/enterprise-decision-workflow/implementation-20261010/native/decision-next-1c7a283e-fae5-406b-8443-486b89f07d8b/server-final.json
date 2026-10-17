@@ -1,0 +1,82 @@
+{
+  "pid": 73900,
+  "requests": [
+    {
+      "path": "/enterprise/00000000-0000-4000-8000-000000000201/decision-cases/bbf3d720-22ee-81e7-8ab7-0f111dd9b0e6/workspace?dataMode=demo&evaluationRunId=902effa5-26f1-855d-8107-d498dd076a35",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 13734
+    },
+    {
+      "path": "/api/me",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 17543
+    },
+    {
+      "path": "/api/me",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 42
+    },
+    {
+      "path": "/enterprise/00000000-0000-4000-8000-000000000201/decision-cases/bbf3d720-22ee-81e7-8ab7-0f111dd9b0e6/workspace?dataMode=demo&evaluationRunId=902effa5-26f1-855d-8107-d498dd076a35&_rsc=oZvlR1JuYfgFnRSf",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 271
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/decision-cases/bbf3d720-22ee-81e7-8ab7-0f111dd9b0e6?dataMode=demo&evaluationRunId=902effa5-26f1-855d-8107-d498dd076a35",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 11796
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/bbf3d720-22ee-81e7-8ab7-0f111dd9b0e6/review-requests?dataMode=demo&evaluationRunId=902effa5-26f1-855d-8107-d498dd076a35",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 16826
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/bbf3d720-22ee-81e7-8ab7-0f111dd9b0e6?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 16827
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/bbf3d720-22ee-81e7-8ab7-0f111dd9b0e6/analysis-jobs?dataMode=demo&evaluationRunId=902effa5-26f1-855d-8107-d498dd076a35",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 16834
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/decision-cases/bbf3d720-22ee-81e7-8ab7-0f111dd9b0e6/public-electricity?dataMode=demo&evaluationRunId=902effa5-26f1-855d-8107-d498dd076a35&fingerprint=904a497379fa5af0a668c8d0c71d329e277b6873d5da56421fab721d474be976&alternativeRevisionId=27161185-2ab4-8ae4-8347-876c680455c3",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 5259
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/bbf3d720-22ee-81e7-8ab7-0f111dd9b0e6/evaluations/902effa5-26f1-855d-8107-d498dd076a35/public-electricity/from-profile",
+      "method": "POST",
+      "status": 403,
+      "durationMs": 4735
+    }
+  ],
+  "before": {
+    "audits": 14,
+    "evaluations": 1,
+    "decisions": 0,
+    "tca": 1,
+    "ledgers": 1
+  },
+  "after": {
+    "audits": 14,
+    "evaluations": 1,
+    "decisions": 0,
+    "tca": 1,
+    "ledgers": 1
+  },
+  "containerReads": 14,
+  "databaseReads": 12,
+  "syntheticAuth": true
+}

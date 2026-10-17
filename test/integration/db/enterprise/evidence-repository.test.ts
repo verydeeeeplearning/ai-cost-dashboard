@@ -1,4 +1,5 @@
-import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { sql, type SQL } from 'drizzle-orm'
 import { createHash } from 'node:crypto'
 import { canonicalJson } from '@/application/mappers/canonical-json'
 import { assertEnterpriseSourcePublication } from '@/domain/enterprise/source-rights'
@@ -21,6 +22,10 @@ import {
 } from '../../../support/enterprise-evidence'
 import type { PlatformDatabase } from '@/infrastructure/db/repositories/platform-database'
 import type { Actor } from '@/domain/platform/access/authorize'
+import { createReadonlyQuerySnapshot } from '@/infrastructure/db/readonly-query-snapshot'
+import { prepareReadonlyEvidenceSourceBatch } from '@/infrastructure/db/readonly-evidence-source-batch'
+import { enterpriseEvidenceScopeKey } from '@/domain/enterprise/evidence-source'
+import { enterpriseEvidenceSourceSchema } from '@/infrastructure/persistence/enterprise-evidence-schema'
 
 describe('전사 출처·원문·권리의 고정 저장과 현재 제한', () => {
   let db: TestDatabase
@@ -54,6 +59,79 @@ describe('전사 출처·원문·권리의 고정 저장과 현재 제한', () =
       await repo.insertCapture(evidenceCapture, evidenceBytes)
       await repo.insertEvidence(evidenceRevision)
     })
+  it('읽기 snapshot의 일괄 원시 자료를 기존 검증으로 읽으며 새 snapshot은 다시 검사합니다', async () => {
+    await seed()
+    const read = async (repo: DrizzleEnterpriseEvidenceRepository) => ({
+      source: await repo.getSourceRevision(evidenceContext, evidenceSource.id),
+      rights: await repo.getRightsRevision(evidenceContext, evidenceRights.id),
+      state: await repo.getSourceState(evidenceContext, evidenceAvailable.id),
+      control: await repo.getSourceControl(evidenceContext, evidenceSource.id),
+    })
+    const expected = await read(
+      new DrizzleEnterpriseEvidenceRepository(db.db as unknown as PlatformDatabase),
+    )
+    const parser = vi.spyOn(enterpriseEvidenceSourceSchema, 'safeParse')
+    try {
+      for (let run = 0; run < 2; run++) {
+        await db.db.transaction(async (tx) => {
+          await tx.execute(sql`set transaction isolation level repeatable read read only`)
+          const execute = vi.fn((statement: SQL) => tx.execute(statement))
+          const snapshot = createReadonlyQuerySnapshot({ execute } as unknown as PlatformDatabase)
+          try {
+            await prepareReadonlyEvidenceSourceBatch(snapshot.database, [
+              {
+                scopeKey: enterpriseEvidenceScopeKey(evidenceContext),
+                sourceRevisionId: evidenceSource.id,
+                rightsRevisionId: evidenceRights.id,
+                sourceStateRevisionId: evidenceAvailable.id,
+              },
+            ])
+            expect(execute).toHaveBeenCalledTimes(4)
+            const repo = new DrizzleEnterpriseEvidenceRepository(snapshot.database)
+            expect(await read(repo)).toEqual(expected)
+            expect(await read(repo)).toEqual(expected)
+            expect(execute).toHaveBeenCalledTimes(4)
+          } finally {
+            snapshot.close()
+          }
+        })
+        expect(parser).toHaveBeenCalledTimes(run + 1)
+      }
+    } finally {
+      parser.mockRestore()
+    }
+  })
+  it('일괄 준비는 손상된 payload를 먼저 해석하지 않고 실제 소비 때 무결성 오류를 냅니다', async () => {
+    await seed()
+    const execute = vi.fn(async (statement: SQL) => {
+      const result = await db.db.execute(statement)
+      return {
+        ...result,
+        rows: result.rows.map((row) =>
+          row.id === evidenceSource.id ? { ...row, payload: { invalid: true } } : row,
+        ),
+      }
+    })
+    const snapshot = createReadonlyQuerySnapshot({ execute } as unknown as PlatformDatabase)
+    try {
+      await expect(
+        prepareReadonlyEvidenceSourceBatch(snapshot.database, [
+          {
+            scopeKey: enterpriseEvidenceScopeKey(evidenceContext),
+            sourceRevisionId: evidenceSource.id,
+          },
+        ]),
+      ).resolves.toBeUndefined()
+      await expect(
+        new DrizzleEnterpriseEvidenceRepository(snapshot.database).getSourceRevision(
+          evidenceContext,
+          evidenceSource.id,
+        ),
+      ).rejects.toMatchObject({ code: 'INTEGRITY_VIOLATION' })
+    } finally {
+      snapshot.close()
+    }
+  })
   it('기존 공개 원문을 복제하지 않고 실제 원문·정규화 고정 개정에 연결한다', async () => {
     const catalogId = evidenceId(2401),
       runId = evidenceId(2402),

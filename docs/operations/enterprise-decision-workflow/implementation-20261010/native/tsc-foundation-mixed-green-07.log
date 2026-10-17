@@ -1,0 +1,48 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/infrastructure/persistence/token-supply-chain-job-schema.test.ts (3 tests | 2 failed) 37ms
+   ❯ 공급망 초안 작업의 명시 저장 분기 (3)
+     × 평가를 위조하지 않고 초안 format1과 entity2를 각각 고정합니다 11ms
+     × 새 결과2는 같은 projection·source를 보존하며 구형 결과1로 위장하지 않습니다 23ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/infrastructure/persistence/token-supply-chain-job-schema.test.ts > 공급망 초안 작업의 명시 저장 분기 > 평가를 위조하지 않고 초안 format1과 entity2를 각각 고정합니다
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/unit/infrastructure/persistence/token-supply-chain-job-schema.test.ts:26:71
+     24|   it('평가를 위조하지 않고 초안 format1과 entity2를 각각 고정합니다', () => {
+     25|     const input = draft()
+     26|     expect(decisionAnalysisFixedInputSchema.safeParse(input).success).…
+       |                                                                       ^
+     27|     const fields = { state: 'queued', commandId: uid(80), requestedBy:…
+     28|       requestHash: analysisJobHash({ input, requestedBy: uid(81) }), i…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |node| test/unit/infrastructure/persistence/token-supply-chain-job-schema.test.ts > 공급망 초안 작업의 명시 저장 분기 > 새 결과2는 같은 projection·source를 보존하며 구형 결과1로 위장하지 않습니다
+PlatformError: INTEGRITY_VIOLATION
+ ❯ parseDecisionAnalysisJobResult src/infrastructure/persistence/decision-analysis-job-schema.ts:233:30
+    231| export function parseDecisionAnalysisJobResult(raw: unknown): Decision…
+    232|   const parsed = resultSchema.safeParse(raw)
+    233|   if (!parsed.success) throw new PlatformError('INTEGRITY_VIOLATION')
+       |                              ^
+    234|   const value = parsed.data,
+    235|     { payloadHash, ...payload } = value,
+ ❯ test/unit/infrastructure/persistence/token-supply-chain-job-schema.test.ts:57:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 12 passed (13)
+      Tests  2 failed | 73 passed (75)
+   Start at  04:51:39
+   Duration  4.48s (transform 51%, import 31%, tests 16%, worker 2%)
+

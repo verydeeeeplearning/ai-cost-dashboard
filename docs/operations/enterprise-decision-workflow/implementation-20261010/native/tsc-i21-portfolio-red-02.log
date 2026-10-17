@@ -1,0 +1,28 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/application/enterprise/supply-chain-portfolio-reference.test.ts (2 tests | 1 failed) 40ms
+   ❯ 기존 X01의 명시 공급망 고정 참조 (2)
+     × 새 문서를 구형으로 바꾸지 않고 참조하되 전체 TCA pin 없는 제공원가는 미확인으로 둔다 32ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/application/enterprise/supply-chain-portfolio-reference.test.ts > 기존 X01의 명시 공급망 고정 참조 > 새 문서를 구형으로 바꾸지 않고 참조하되 전체 TCA pin 없는 제공원가는 미확인으로 둔다
+TypeError: Cannot use 'in' operator to search for 'caseInput' in undefined
+ ❯ evaluatePortfolioReview src/application/enterprise/use-cases/evaluate-portfolio.ts:63:23
+     61|     const { document } = matches[0]!
+     62|     const manifest = document.result.inputManifest
+     63|     const caseInput = 'caseInput' in manifest ? manifest.caseInput : m…
+       |                       ^
+     64|     assertSameEnterpriseScope(input.portfolio, document.result)
+     65|     const manifestHash = await hasher.sha256Hex(canonicalJson(document…
+ ❯ test/unit/application/enterprise/supply-chain-portfolio-reference.test.ts:22:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  07:15:34
+   Duration  1.30s (transform 75%, import 22%, tests 3%)
+

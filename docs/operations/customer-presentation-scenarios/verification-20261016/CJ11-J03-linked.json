@@ -1,0 +1,74 @@
+{
+  "status": 201,
+  "value": {
+    "link": {
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "dataMode": "demo",
+      "id": "e0507b25-df31-4621-9347-5050447b63c5",
+      "allocationId": "915b814f-c568-454d-8ed5-55789875d25b",
+      "authorizationId": "da80d9bd-e14b-4e42-afd1-99389de47dfe",
+      "portfolioRevisionId": "c60d2b55-703e-480a-a94b-7d4dc711bf60",
+      "amount": {
+        "amount": "72836.064",
+        "currency": "USD"
+      },
+      "period": {
+        "start": "2026-10-01T00:00:00+09:00",
+        "end": "2027-01-01T00:00:00+09:00",
+        "timeZone": "Asia/Seoul"
+      },
+      "budgetBasis": "cash",
+      "status": "linked",
+      "baseline": {
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "dataMode": "demo",
+        "id": "99acaf8e-5455-42a8-81ef-25f2037bda97",
+        "projectId": "2c20ac06-e4f5-4fe3-b4b1-8abab476e9d7",
+        "status": "approved",
+        "amount": {
+          "amount": "72836.064",
+          "currency": "USD"
+        },
+        "period": {
+          "start": "2026-10-01T00:00:00+09:00",
+          "end": "2027-01-01T00:00:00+09:00",
+          "timeZone": "Asia/Seoul"
+        },
+        "budgetBasis": "cash"
+      },
+      "supersedesLinkId": "6fd11312-e0db-4355-bbb3-bb49d87e17df"
+    },
+    "summary": {
+      "limit": {
+        "amount": "85000",
+        "currency": "USD"
+      },
+      "limitUsed": {
+        "amount": "72836.064",
+        "currency": "USD"
+      },
+      "cashPaid": {
+        "amount": "0",
+        "currency": "USD"
+      },
+      "remaining": {
+        "amount": "12163.936",
+        "currency": "USD"
+      }
+    },
+    "baselineReapproved": false
+  },
+  "request": {
+    "url": "http://localhost:56632/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/804a5e9e-b5fc-4abd-b980-6f26dc84f133/budget-links",
+    "body": {
+      "expectedAuthorizationId": "da80d9bd-e14b-4e42-afd1-99389de47dfe",
+      "allocationId": "915b814f-c568-454d-8ed5-55789875d25b",
+      "expectedCurrentLinkId": "6fd11312-e0db-4355-bbb3-bb49d87e17df",
+      "command": "link",
+      "baselineId": "99acaf8e-5455-42a8-81ef-25f2037bda97",
+      "projectId": "2c20ac06-e4f5-4fe3-b4b1-8abab476e9d7",
+      "periodMappingRevisionId": "b60e61ee-b185-4498-b406-83ef01d9b437",
+      "dataMode": "demo"
+    }
+  }
+}

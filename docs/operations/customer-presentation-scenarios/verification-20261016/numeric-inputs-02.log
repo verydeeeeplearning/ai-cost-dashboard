@@ -1,0 +1,20 @@
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: {"path":"/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases?dataMode=demo&limit=99","value":{"code":"EVIDENCE_ACCESS_REVOKED","message":"참조 자료를 현재 이용할 수 없습니다. 허용된 범위를 다시 확인합니다.","retryable":false,"requestId":"77e4a08b-b131-4b0b-bf5e-4e172415011b"}}
+
+403 !== 200
+
+    at get (file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/support/read-presentation-numeric-inputs.mjs:15:10)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/support/read-presentation-numeric-inputs.mjs:23:15 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 403,
+  expected: 200,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.20.0

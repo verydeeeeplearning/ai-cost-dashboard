@@ -1,0 +1,32 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ × |node| test/unit/presentation/enterprise/portfolio-choice-draft.test.ts > 투자 후보 임시 편집 > 현재 권리로 확인한 동일 네 참조 표시만 목록 밖 저장 후보로 복원합니다 6ms
+   → expected undefined to be true // Object.is equality
+ ✓ |node| test/unit/presentation/enterprise/portfolio-choice-draft.test.ts > 투자 후보 임시 편집 > 빈 후보는 평가 참조를 만들어 내거나 저장 후보로 변환하지 않습니다 0ms
+ ✓ |node| test/unit/presentation/enterprise/portfolio-choice-draft.test.ts > 투자 후보 임시 편집 > 대안이 하나여도 평가 선택만으로 저장 참조가 완성되지 않습니다 1ms
+ ✓ |node| test/unit/presentation/enterprise/portfolio-choice-draft.test.ts > 투자 후보 임시 편집 > 평가를 바꾸면 대안을 비우고 기존 자원 참조를 재확인하게 합니다 0ms
+ ✓ |node| test/unit/presentation/enterprise/portfolio-choice-draft.test.ts > 투자 후보 임시 편집 > 다른 후보가 의존하는 후보는 관계를 해제하기 전까지 제거하지 않습니다 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/presentation/enterprise/portfolio-choice-draft.test.ts > 투자 후보 임시 편집 > 현재 권리로 확인한 동일 네 참조 표시만 목록 밖 저장 후보로 복원합니다
+AssertionError: expected undefined to be true // Object.is equality
+
+- Expected:
+true
+
++ Received:
+undefined
+
+ ❯ test/unit/presentation/enterprise/portfolio-choice-draft.test.ts:29:41
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  23:26:34
+   Duration  207ms (transform 50%, import 27%, tests 15%, worker 8%)
+

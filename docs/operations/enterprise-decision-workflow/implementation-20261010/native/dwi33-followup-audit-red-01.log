@@ -1,0 +1,68 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/domain/platform/audit/audit-action.test.ts (2 tests | 1 failed) 14ms
+   ❯ 감사 동작 표 (2)
+     × 계획의 모든 동작에 대상 종류와 details 항목이 정의되어 있다 9ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/domain/platform/audit/audit-action.test.ts > 감사 동작 표 > 계획의 모든 동작에 대상 종류와 details 항목이 정의되어 있다
+AssertionError: expected [ 'actuals.periods_created', …(135) ] to deeply equal [ 'actuals.periods_created', …(138) ]
+
+- Expected
++ Received
+
+@@ -21,11 +21,10 @@
+    "catalog_evidence.downloaded",
+    "comparison.created",
+    "enterprise.analysis_job_requested",
+    "enterprise.analysis_job_transitioned",
+    "enterprise.analysis_model_fixed",
+-   "enterprise.application_coverage_recorded",
+    "enterprise.baseline_mapping_revised",
+    "enterprise.billing_demo_admitted",
+    "enterprise.billing_scope_mapping_revised",
+    "enterprise.capital_plan_revised",
+    "enterprise.commercial_contract_revised",
+@@ -53,11 +52,10 @@
+    "enterprise.execution_plan_changed",
+    "enterprise.fact_batch_recorded",
+    "enterprise.feed_mapping_revised",
+    "enterprise.feed_sync_requested",
+    "enterprise.feed_sync_transitioned",
+-   "enterprise.followup_comparison_recorded",
+    "enterprise.measurement.confirmed",
+    "enterprise.measurement.previewed",
+    "enterprise.measurement.rejected",
+    "enterprise.measurement.replaced",
+    "enterprise.measurement.validated",
+@@ -91,11 +89,10 @@
+    "enterprise.service.created",
+    "enterprise.service.revised",
+    "enterprise.support_charge_recorded",
+    "enterprise.support_policy_revised",
+    "enterprise.tca_evaluated",
+-   "enterprise.value_attribution_recorded",
+    "enterprise.work_item_managed",
+    "enterprise.work_signal_changed",
+    "enterprise.workload_binding_revised",
+    "enterprise.workload_split_policy_revised",
+    "fx.manual_created",
+
+ ❯ test/unit/domain/platform/audit/audit-action.test.ts:530:52
+    528| describe('감사 동작 표', () => {
+    529|   it('계획의 모든 동작에 대상 종류와 details 항목이 정의되어 있다', () => {
+    530|     expect(Object.keys(AUDIT_ACTION_SPECS).sort()).toEqual(Object.keys…
+       |                                                    ^
+    531|     for (const [action, specification] of Object.entries(expected)) {
+    532|       expect(AUDIT_ACTION_SPECS[action as keyof typeof AUDIT_ACTION_SP…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  23:59:45
+   Duration  228ms (transform 57%, import 21%, tests 16%, worker 5%)
+

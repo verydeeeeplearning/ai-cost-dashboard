@@ -235,7 +235,14 @@ describe('정식0045 청구 매핑 저장 경계', () => {
     })
     const after = await snapshot()
     expect(after.signals).toBe(before.signals + 1)
-    expect(after.audits).toBe(before.audits + 2)
+    expect(after.workSignals).toBe(before.workSignals + 1)
+    expect(after.audits).toBe(before.audits + 3)
+    for (const action of [
+      'billing.import_confirmed',
+      'enterprise.observation.revised',
+      'enterprise.work_signal_changed',
+    ])
+      expect(after.auditActions[action]).toBe((before.auditActions[action] ?? 0) + 1)
     const row = (
       await f.database.db.execute(
         sql`select payload from observation_revisions where record_kind='review_signal'`,
@@ -303,8 +310,14 @@ describe('정식0045 청구 매핑 저장 경계', () => {
   }, 180000)
 })
 async function snapshot() {
-  const rows = await f.database.client.query<{ heads: unknown; signals: number; audits: number }>(
-    `select (select jsonb_agg(to_jsonb(h) order by range_start) from billing_dataset_heads h) heads,(select count(*)::int from observation_revisions where record_kind='review_signal') signals,(select count(*)::int from audit_events) audits`,
+  const rows = await f.database.client.query<{
+    heads: unknown
+    signals: number
+    workSignals: number
+    audits: number
+    auditActions: Record<string, number>
+  }>(
+    `select (select jsonb_agg(to_jsonb(h) order by range_start) from billing_dataset_heads h) heads,(select count(*)::int from observation_revisions where record_kind='review_signal') signals,(select count(*)::int from enterprise_work_signal_revisions) "workSignals",(select count(*)::int from audit_events) audits,(select coalesce(jsonb_object_agg(action,n),'{}') from (select action,count(*)::int n from audit_events group by action) a) "auditActions"`,
   )
   return rows.rows[0]!
 }

@@ -1,0 +1,440 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/domain/enterprise/supply-chain-capacity.test.ts (34 tests | 33 failed) 17ms
+   ❯ 등록 goodput과 선언 공급안의 정수 용량 (34)
+     × E04 수요 201의 필요 칩 3와 확보 제안 4를 보존합니다 5ms
+     × E04 수요 401의 필요 칩 5와 확보 제안 8를 보존합니다 1ms
+     × E04 수요 0의 필요 칩 0와 확보 제안 4를 보존합니다 0ms
+     × V04 replica 8칩의 160업무/시간은 2 replica·16칩입니다 0ms
+     × 같은 물리 칩의 MIG 7 slice를 7개 칩으로 세지 않습니다 0ms
+     × 올림 직전 소수 경계와 replica·임대 묶음을 따로 적용합니다 0ms
+     × 고정 recipe의 물리 칩 집계만으로 inventory 연결 없이 판정합니다 0ms
+     × MIG slice 수만 있는 자료는 물리 칩 수 미확인입니다 0ms
+     × 공동 근거 marginal_only는 주변 비율로 메우지 않습니다 1ms
+     × 공동 근거 unknown는 주변 비율로 메우지 않습니다 0ms
+     × 양수 수요의 용량 0는 unknown입니다 0ms
+     × 양수 수요의 용량 null는 unknown입니다 0ms
+     × 전체 관측량을 replica와 시간으로 다시 확대하지 않습니다 0ms
+     × 등록 결과가 related 또는 metadata 미확인이면 직접 용량으로 쓰지 않습니다 0ms
+     × 등록된 추가 network 손실은 한 번만 반영합니다 0ms
+     × 길이·동시성·권한 scope·기간이 다른 측정을 사용하지 않습니다 0ms
+     × 공개 성능이 있어도 tenant 확보량 미확인은 unknown입니다 1ms
+     × 공개 quota의 숫자를 tenant 확보량으로 승격하지 않습니다 0ms
+     × 실제 확보량 부족과 메모리 탑재 불가를 적격으로 선택하지 않습니다 0ms
+     × 저렴한 batch도 종단 마감 위반이면 제외합니다 0ms
+     × 저렴한 flex도 종단 마감 위반이면 제외합니다 0ms
+     × 저렴한 reserve도 종단 마감 위반이면 제외합니다 0ms
+     × 저렴한 fallback도 종단 마감 위반이면 제외합니다 0ms
+     × median를 요구 p95로 바꾸지 않습니다 0ms
+     × mean를 요구 p95로 바꾸지 않습니다 0ms
+     × p99를 요구 p95로 바꾸지 않습니다 0ms
+     × maximum를 요구 p95로 바꾸지 않습니다 0ms
+     × fallback 다음 호출 1초는 첫 실패와 대기 포함 종단 p95 12초를 보증하지 않습니다 0ms
+     × 공개 p99 parser가 있어도 실제 p99 값이 없으면 기술 SLO는 unknown입니다 0ms
+     × 칩이 없는 API 경로에 가짜 GPU 용량을 만들지 않습니다 0ms
+     × E08 직접 종단 p95 12초는 trace 없이도 유효하며 최대 조건으로 승격하지 않습니다 0ms
+     × 브랜드가 달라도 같은 failure domain을 독립 복구로 보장하지 않습니다 0ms
+     × 0 수요에서도 minimum 약정·최소 임대 시간을 유지합니다 0ms
+ ❯ |node| test/unit/domain/enterprise/token-supply-chain-cost.test.ts (19 tests | 3 failed) 48ms
+   ❯ 전체 청구와 같은 집단의 직접 공동 결과 원가 (12)
+     × 미확인 예상 credit으로 확인 청구액을 줄이지 않습니다 7ms
+     × 하나의 고정 사건을 대사 목록에서 두 번 참조할 수 없습니다 1ms
+   ❯ cache와 reasoning의 포함 관계 과금 (7)
+     × 양수 사용량의 미확인 단가를 알려진 0원으로 채우지 않습니다 1ms
+ ❯ |node| test/unit/application/enterprise/supply-chain-domestic-costs.test.ts (11 tests | 1 failed) 29ms
+   ❯ 등록 공급 구성의 국내 원가와 별도 현금 (11)
+     × 전력 추가 금지 임대와 별도 전력 청구를 같은 공급안으로 확정하지 않습니다 8ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 37 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/application/enterprise/supply-chain-domestic-costs.test.ts > 등록 공급 구성의 국내 원가와 별도 현금 > 전력 추가 금지 임대와 별도 전력 청구를 같은 공급안으로 확정하지 않습니다
+AssertionError: expected [Function] to throw an error
+ ❯ test/unit/application/enterprise/supply-chain-domestic-costs.test.ts:66:66
+     64|     expect(() => projectSupplyChainDomesticCosts(input({ period: power…
+     65|       gpu: gpu(power.period), electricity: { id: 'power', input: power,
+     66|         evidenceRefs: evidence, costScope: 'full_invoice' } }))).toThr…
+       |                                                                  ^
+     67|   })
+     68|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/37]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/supply-chain-capacity.test.ts > 등록 goodput과 선언 공급안의 정수 용량 > E04 수요 201의 필요 칩 3와 확보 제안 4를 보존합니다
+ FAIL  |node| test/unit/domain/enterprise/supply-chain-capacity.test.ts > 등록 goodput과 선언 공급안의 정수 용량 > E04 수요 401의 필요 칩 5와 확보 제안 8를 보존합니다
+ FAIL  |node| test/unit/domain/enterprise/supply-chain-capacity.test.ts > 등록 goodput과 선언 공급안의 정수 용량 > E04 수요 0의 필요 칩 0와 확보 제안 4를 보존합니다
+InvalidInputError: 등록 용량과 선언한 공급안의 판정이 필요합니다.
+ ❯ evaluateSupplyChainCapacity src/domain/enterprise/supply-chain-capacity.ts:114:9
+    112| export function evaluateSupplyChainCapacity(input: SupplyChainCapacity…
+    113|   void input
+    114|   throw new InvalidInputError('capacity', '등록 용량과 선언한 공급안의 판정이 필요합니다.')
+       |         ^
+    115| }
+    116|
+ ❯ test/unit/domain/enterprise/supply-chain-capacity.test.ts:54:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/37]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/supply-chain-capacity.test.ts > 등록 goodput과 선언 공급안의 정수 용량 > V04 replica 8칩의 160업무/시간은 2 replica·16칩입니다
+InvalidInputError: 등록 용량과 선언한 공급안의 판정이 필요합니다.
+ ❯ evaluateSupplyChainCapacity src/domain/enterprise/supply-chain-capacity.ts:114:9
+    112| export function evaluateSupplyChainCapacity(input: SupplyChainCapacity…
+    113|   void input
+    114|   throw new InvalidInputError('capacity', '등록 용량과 선언한 공급안의 판정이 필요합니다.')
+       |         ^
+    115| }
+    116|
+ ❯ test/unit/domain/enterprise/supply-chain-capacity.test.ts:61:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/37]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/supply-chain-capacity.test.ts > 등록 goodput과 선언 공급안의 정수 용량 > 같은 물리 칩의 MIG 7 slice를 7개 칩으로 세지 않습니다
+InvalidInputError: 등록 용량과 선언한 공급안의 판정이 필요합니다.
+ ❯ evaluateSupplyChainCapacity src/domain/enterprise/supply-chain-capacity.ts:114:9
+    112| export function evaluateSupplyChainCapacity(input: SupplyChainCapacity…
+    113|   void input
+    114|   throw new InvalidInputError('capacity', '등록 용량과 선언한 공급안의 판정이 필요합니다.')
+       |         ^
+    115| }
+    116|
+ ❯ test/unit/domain/enterprise/supply-chain-capacity.test.ts:71:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/37]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/supply-chain-capacity.test.ts > 등록 goodput과 선언 공급안의 정수 용량 > 올림 직전 소수 경계와 replica·임대 묶음을 따로 적용합니다
+InvalidInputError: 등록 용량과 선언한 공급안의 판정이 필요합니다.
+ ❯ evaluateSupplyChainCapacity src/domain/enterprise/supply-chain-capacity.ts:114:9
+    112| export function evaluateSupplyChainCapacity(input: SupplyChainCapacity…
+    113|   void input
+    114|   throw new InvalidInputError('capacity', '등록 용량과 선언한 공급안의 판정이 필요합니다.')
+       |         ^
+    115| }
+    116|
+ ❯ test/unit/domain/enterprise/supply-chain-capacity.test.ts:81:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/37]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/supply-chain-capacity.test.ts > 등록 goodput과 선언 공급안의 정수 용량 > 고정 recipe의 물리 칩 집계만으로 inventory 연결 없이 판정합니다
+InvalidInputError: 등록 용량과 선언한 공급안의 판정이 필요합니다.
+ ❯ evaluateSupplyChainCapacity src/domain/enterprise/supply-chain-capacity.ts:114:9
+    112| export function evaluateSupplyChainCapacity(input: SupplyChainCapacity…
+    113|   void input
+    114|   throw new InvalidInputError('capacity', '등록 용량과 선언한 공급안의 판정이 필요합니다.')
+       |         ^
+    115| }
+    116|
+ ❯ test/unit/domain/enterprise/supply-chain-capacity.test.ts:89:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/37]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/supply-chain-capacity.test.ts > 등록 goodput과 선언 공급안의 정수 용량 > MIG slice 수만 있는 자료는 물리 칩 수 미확인입니다
+InvalidInputError: 등록 용량과 선언한 공급안의 판정이 필요합니다.
+ ❯ evaluateSupplyChainCapacity src/domain/enterprise/supply-chain-capacity.ts:114:9
+    112| export function evaluateSupplyChainCapacity(input: SupplyChainCapacity…
+    113|   void input
+    114|   throw new InvalidInputError('capacity', '등록 용량과 선언한 공급안의 판정이 필요합니다.')
+       |         ^
+    115| }
+    116|
+ ❯ test/unit/domain/enterprise/supply-chain-capacity.test.ts:95:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/37]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/supply-chain-capacity.test.ts > 등록 goodput과 선언 공급안의 정수 용량 > 공동 근거 marginal_only는 주변 비율로 메우지 않습니다
+ FAIL  |node| test/unit/domain/enterprise/supply-chain-capacity.test.ts > 등록 goodput과 선언 공급안의 정수 용량 > 공동 근거 unknown는 주변 비율로 메우지 않습니다
+InvalidInputError: 등록 용량과 선언한 공급안의 판정이 필요합니다.
+ ❯ evaluateSupplyChainCapacity src/domain/enterprise/supply-chain-capacity.ts:114:9
+    112| export function evaluateSupplyChainCapacity(input: SupplyChainCapacity…
+    113|   void input
+    114|   throw new InvalidInputError('capacity', '등록 용량과 선언한 공급안의 판정이 필요합니다.')
+       |         ^
+    115| }
+    116|
+ ❯ test/unit/domain/enterprise/supply-chain-capacity.test.ts:100:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/37]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/supply-chain-capacity.test.ts > 등록 goodput과 선언 공급안의 정수 용량 > 양수 수요의 용량 0는 unknown입니다
+ FAIL  |node| test/unit/domain/enterprise/supply-chain-capacity.test.ts > 등록 goodput과 선언 공급안의 정수 용량 > 양수 수요의 용량 null는 unknown입니다
+InvalidInputError: 등록 용량과 선언한 공급안의 판정이 필요합니다.
+ ❯ evaluateSupplyChainCapacity src/domain/enterprise/supply-chain-capacity.ts:114:9
+    112| export function evaluateSupplyChainCapacity(input: SupplyChainCapacity…
+    113|   void input
+    114|   throw new InvalidInputError('capacity', '등록 용량과 선언한 공급안의 판정이 필요합니다.')
+       |         ^
+    115| }
+    116|
+ ❯ test/unit/domain/enterprise/supply-chain-capacity.test.ts:104:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/37]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/supply-chain-capacity.test.ts > 등록 goodput과 선언 공급안의 정수 용량 > 전체 관측량을 replica와 시간으로 다시 확대하지 않습니다
+InvalidInputError: 등록 용량과 선언한 공급안의 판정이 필요합니다.
+ ❯ evaluateSupplyChainCapacity src/domain/enterprise/supply-chain-capacity.ts:114:9
+    112| export function evaluateSupplyChainCapacity(input: SupplyChainCapacity…
+    113|   void input
+    114|   throw new InvalidInputError('capacity', '등록 용량과 선언한 공급안의 판정이 필요합니다.')
+       |         ^
+    115| }
+    116|
+ ❯ test/unit/domain/enterprise/supply-chain-capacity.test.ts:108:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/37]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/supply-chain-capacity.test.ts > 등록 goodput과 선언 공급안의 정수 용량 > 등록 결과가 related 또는 metadata 미확인이면 직접 용량으로 쓰지 않습니다
+InvalidInputError: 등록 용량과 선언한 공급안의 판정이 필요합니다.
+ ❯ evaluateSupplyChainCapacity src/domain/enterprise/supply-chain-capacity.ts:114:9
+    112| export function evaluateSupplyChainCapacity(input: SupplyChainCapacity…
+    113|   void input
+    114|   throw new InvalidInputError('capacity', '등록 용량과 선언한 공급안의 판정이 필요합니다.')
+       |         ^
+    115| }
+    116|
+ ❯ test/unit/domain/enterprise/supply-chain-capacity.test.ts:115:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/37]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/supply-chain-capacity.test.ts > 등록 goodput과 선언 공급안의 정수 용량 > 등록된 추가 network 손실은 한 번만 반영합니다
+InvalidInputError: 등록 용량과 선언한 공급안의 판정이 필요합니다.
+ ❯ evaluateSupplyChainCapacity src/domain/enterprise/supply-chain-capacity.ts:114:9
+    112| export function evaluateSupplyChainCapacity(input: SupplyChainCapacity…
+    113|   void input
+    114|   throw new InvalidInputError('capacity', '등록 용량과 선언한 공급안의 판정이 필요합니다.')
+       |         ^
+    115| }
+    116|
+ ❯ test/unit/domain/enterprise/supply-chain-capacity.test.ts:122:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/37]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/supply-chain-capacity.test.ts > 등록 goodput과 선언 공급안의 정수 용량 > 길이·동시성·권한 scope·기간이 다른 측정을 사용하지 않습니다
+InvalidInputError: 등록 용량과 선언한 공급안의 판정이 필요합니다.
+ ❯ evaluateSupplyChainCapacity src/domain/enterprise/supply-chain-capacity.ts:114:9
+    112| export function evaluateSupplyChainCapacity(input: SupplyChainCapacity…
+    113|   void input
+    114|   throw new InvalidInputError('capacity', '등록 용량과 선언한 공급안의 판정이 필요합니다.')
+       |         ^
+    115| }
+    116|
+ ❯ test/unit/domain/enterprise/supply-chain-capacity.test.ts:128:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/37]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/supply-chain-capacity.test.ts > 등록 goodput과 선언 공급안의 정수 용량 > 공개 성능이 있어도 tenant 확보량 미확인은 unknown입니다
+InvalidInputError: 등록 용량과 선언한 공급안의 판정이 필요합니다.
+ ❯ evaluateSupplyChainCapacity src/domain/enterprise/supply-chain-capacity.ts:114:9
+    112| export function evaluateSupplyChainCapacity(input: SupplyChainCapacity…
+    113|   void input
+    114|   throw new InvalidInputError('capacity', '등록 용량과 선언한 공급안의 판정이 필요합니다.')
+       |         ^
+    115| }
+    116|
+ ❯ test/unit/domain/enterprise/supply-chain-capacity.test.ts:139:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/37]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/supply-chain-capacity.test.ts > 등록 goodput과 선언 공급안의 정수 용량 > 공개 quota의 숫자를 tenant 확보량으로 승격하지 않습니다
+InvalidInputError: 등록 용량과 선언한 공급안의 판정이 필요합니다.
+ ❯ evaluateSupplyChainCapacity src/domain/enterprise/supply-chain-capacity.ts:114:9
+    112| export function evaluateSupplyChainCapacity(input: SupplyChainCapacity…
+    113|   void input
+    114|   throw new InvalidInputError('capacity', '등록 용량과 선언한 공급안의 판정이 필요합니다.')
+       |         ^
+    115| }
+    116|
+ ❯ test/unit/domain/enterprise/supply-chain-capacity.test.ts:146:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/37]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/supply-chain-capacity.test.ts > 등록 goodput과 선언 공급안의 정수 용량 > 실제 확보량 부족과 메모리 탑재 불가를 적격으로 선택하지 않습니다
+InvalidInputError: 등록 용량과 선언한 공급안의 판정이 필요합니다.
+ ❯ evaluateSupplyChainCapacity src/domain/enterprise/supply-chain-capacity.ts:114:9
+    112| export function evaluateSupplyChainCapacity(input: SupplyChainCapacity…
+    113|   void input
+    114|   throw new InvalidInputError('capacity', '등록 용량과 선언한 공급안의 판정이 필요합니다.')
+       |         ^
+    115| }
+    116|
+ ❯ test/unit/domain/enterprise/supply-chain-capacity.test.ts:154:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/37]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/supply-chain-capacity.test.ts > 등록 goodput과 선언 공급안의 정수 용량 > 저렴한 batch도 종단 마감 위반이면 제외합니다
+ FAIL  |node| test/unit/domain/enterprise/supply-chain-capacity.test.ts > 등록 goodput과 선언 공급안의 정수 용량 > 저렴한 flex도 종단 마감 위반이면 제외합니다
+ FAIL  |node| test/unit/domain/enterprise/supply-chain-capacity.test.ts > 등록 goodput과 선언 공급안의 정수 용량 > 저렴한 reserve도 종단 마감 위반이면 제외합니다
+ FAIL  |node| test/unit/domain/enterprise/supply-chain-capacity.test.ts > 등록 goodput과 선언 공급안의 정수 용량 > 저렴한 fallback도 종단 마감 위반이면 제외합니다
+InvalidInputError: 등록 용량과 선언한 공급안의 판정이 필요합니다.
+ ❯ evaluateSupplyChainCapacity src/domain/enterprise/supply-chain-capacity.ts:114:9
+    112| export function evaluateSupplyChainCapacity(input: SupplyChainCapacity…
+    113|   void input
+    114|   throw new InvalidInputError('capacity', '등록 용량과 선언한 공급안의 판정이 필요합니다.')
+       |         ^
+    115| }
+    116|
+ ❯ test/unit/domain/enterprise/supply-chain-capacity.test.ts:161:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/37]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/supply-chain-capacity.test.ts > 등록 goodput과 선언 공급안의 정수 용량 > median를 요구 p95로 바꾸지 않습니다
+ FAIL  |node| test/unit/domain/enterprise/supply-chain-capacity.test.ts > 등록 goodput과 선언 공급안의 정수 용량 > mean를 요구 p95로 바꾸지 않습니다
+ FAIL  |node| test/unit/domain/enterprise/supply-chain-capacity.test.ts > 등록 goodput과 선언 공급안의 정수 용량 > p99를 요구 p95로 바꾸지 않습니다
+ FAIL  |node| test/unit/domain/enterprise/supply-chain-capacity.test.ts > 등록 goodput과 선언 공급안의 정수 용량 > maximum를 요구 p95로 바꾸지 않습니다
+InvalidInputError: 등록 용량과 선언한 공급안의 판정이 필요합니다.
+ ❯ evaluateSupplyChainCapacity src/domain/enterprise/supply-chain-capacity.ts:114:9
+    112| export function evaluateSupplyChainCapacity(input: SupplyChainCapacity…
+    113|   void input
+    114|   throw new InvalidInputError('capacity', '등록 용량과 선언한 공급안의 판정이 필요합니다.')
+       |         ^
+    115| }
+    116|
+ ❯ test/unit/domain/enterprise/supply-chain-capacity.test.ts:167:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/37]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/supply-chain-capacity.test.ts > 등록 goodput과 선언 공급안의 정수 용량 > fallback 다음 호출 1초는 첫 실패와 대기 포함 종단 p95 12초를 보증하지 않습니다
+InvalidInputError: 등록 용량과 선언한 공급안의 판정이 필요합니다.
+ ❯ evaluateSupplyChainCapacity src/domain/enterprise/supply-chain-capacity.ts:114:9
+    112| export function evaluateSupplyChainCapacity(input: SupplyChainCapacity…
+    113|   void input
+    114|   throw new InvalidInputError('capacity', '등록 용량과 선언한 공급안의 판정이 필요합니다.')
+       |         ^
+    115| }
+    116|
+ ❯ test/unit/domain/enterprise/supply-chain-capacity.test.ts:171:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/37]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/supply-chain-capacity.test.ts > 등록 goodput과 선언 공급안의 정수 용량 > 공개 p99 parser가 있어도 실제 p99 값이 없으면 기술 SLO는 unknown입니다
+InvalidInputError: 등록 용량과 선언한 공급안의 판정이 필요합니다.
+ ❯ evaluateSupplyChainCapacity src/domain/enterprise/supply-chain-capacity.ts:114:9
+    112| export function evaluateSupplyChainCapacity(input: SupplyChainCapacity…
+    113|   void input
+    114|   throw new InvalidInputError('capacity', '등록 용량과 선언한 공급안의 판정이 필요합니다.')
+       |         ^
+    115| }
+    116|
+ ❯ test/unit/domain/enterprise/supply-chain-capacity.test.ts:176:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/37]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/supply-chain-capacity.test.ts > 등록 goodput과 선언 공급안의 정수 용량 > 칩이 없는 API 경로에 가짜 GPU 용량을 만들지 않습니다
+InvalidInputError: 등록 용량과 선언한 공급안의 판정이 필요합니다.
+ ❯ evaluateSupplyChainCapacity src/domain/enterprise/supply-chain-capacity.ts:114:9
+    112| export function evaluateSupplyChainCapacity(input: SupplyChainCapacity…
+    113|   void input
+    114|   throw new InvalidInputError('capacity', '등록 용량과 선언한 공급안의 판정이 필요합니다.')
+       |         ^
+    115| }
+    116|
+ ❯ test/unit/domain/enterprise/supply-chain-capacity.test.ts:185:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/37]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/supply-chain-capacity.test.ts > 등록 goodput과 선언 공급안의 정수 용량 > E08 직접 종단 p95 12초는 trace 없이도 유효하며 최대 조건으로 승격하지 않습니다
+InvalidInputError: 등록 용량과 선언한 공급안의 판정이 필요합니다.
+ ❯ evaluateSupplyChainCapacity src/domain/enterprise/supply-chain-capacity.ts:114:9
+    112| export function evaluateSupplyChainCapacity(input: SupplyChainCapacity…
+    113|   void input
+    114|   throw new InvalidInputError('capacity', '등록 용량과 선언한 공급안의 판정이 필요합니다.')
+       |         ^
+    115| }
+    116|
+ ❯ test/unit/domain/enterprise/supply-chain-capacity.test.ts:191:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/37]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/supply-chain-capacity.test.ts > 등록 goodput과 선언 공급안의 정수 용량 > 브랜드가 달라도 같은 failure domain을 독립 복구로 보장하지 않습니다
+InvalidInputError: 등록 용량과 선언한 공급안의 판정이 필요합니다.
+ ❯ evaluateSupplyChainCapacity src/domain/enterprise/supply-chain-capacity.ts:114:9
+    112| export function evaluateSupplyChainCapacity(input: SupplyChainCapacity…
+    113|   void input
+    114|   throw new InvalidInputError('capacity', '등록 용량과 선언한 공급안의 판정이 필요합니다.')
+       |         ^
+    115| }
+    116|
+ ❯ test/unit/domain/enterprise/supply-chain-capacity.test.ts:197:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/37]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/supply-chain-capacity.test.ts > 등록 goodput과 선언 공급안의 정수 용량 > 0 수요에서도 minimum 약정·최소 임대 시간을 유지합니다
+InvalidInputError: 등록 용량과 선언한 공급안의 판정이 필요합니다.
+ ❯ evaluateSupplyChainCapacity src/domain/enterprise/supply-chain-capacity.ts:114:9
+    112| export function evaluateSupplyChainCapacity(input: SupplyChainCapacity…
+    113|   void input
+    114|   throw new InvalidInputError('capacity', '등록 용량과 선언한 공급안의 판정이 필요합니다.')
+       |         ^
+    115| }
+    116|
+ ❯ test/unit/domain/enterprise/supply-chain-capacity.test.ts:203:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/37]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/token-supply-chain-cost.test.ts > 전체 청구와 같은 집단의 직접 공동 결과 원가 > 미확인 예상 credit으로 확인 청구액을 줄이지 않습니다
+AssertionError: expected { …(17) } to match object { totalCost: null, …(2) }
+(14 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "knownSubtotal": "5.5",
+-   "totalCost": null,
+-   "valueStatus": "partial",
++   "knownSubtotal": "5",
++   "totalCost": "5",
++   "valueStatus": "calculated",
+  }
+
+ ❯ test/unit/domain/enterprise/token-supply-chain-cost.test.ts:111:72
+    109|     const credit = billing('credit', '-0.5')
+    110|     const assumed = makeDecisionFact({ ...credit, data: { ...credit.da…
+    111|     expect(calculate([billing('invoice', '5.5'), assumed, outcome()]))…
+       |                                                                        ^
+    112|       totalCost: null, knownSubtotal: '5.5', valueStatus: 'partial',
+    113|     })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/37]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/token-supply-chain-cost.test.ts > 전체 청구와 같은 집단의 직접 공동 결과 원가 > 하나의 고정 사건을 대사 목록에서 두 번 참조할 수 없습니다
+AssertionError: expected [Function] to throw an error
+ ❯ test/unit/domain/enterprise/token-supply-chain-cost.test.ts:119:9
+    117|     expect(() => calculate([invoice, outcome()], {
+    118|       eventRelations: [{ refs: [ref(invoice), ref(invoice)], relation:…
+    119|     })).toThrow()
+       |         ^
+    120|   })
+    121|   it('basis와 통화를 다른 합계에 섞지 않습니다', () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/37]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/token-supply-chain-cost.test.ts > cache와 reasoning의 포함 관계 과금 > 양수 사용량의 미확인 단가를 알려진 0원으로 채우지 않습니다
+AssertionError: expected { valueStatus: 'partial', …(4) } to match object { valueStatus: 'unknown', …(2) }
+(2 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "amount": null,
+-   "knownSubtotal": null,
+-   "valueStatus": "unknown",
++   "knownSubtotal": "0",
++   "valueStatus": "partial",
+  }
+
+ ❯ test/unit/domain/enterprise/token-supply-chain-cost.test.ts:171:58
+    169|   it('양수 사용량의 미확인 단가를 알려진 0원으로 채우지 않습니다', () => {
+    170|     const missingPrice = { ...price, input: null, output: null, cacheR…
+    171|     expect(priceSupplyChainTokens(tokens, missingPrice)).toMatchObject…
+       |                                                          ^
+    172|       valueStatus: 'unknown', amount: null, knownSubtotal: null,
+    173|     })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/37]⎯
+
+
+ Test Files  3 failed (3)
+      Tests  37 failed | 27 passed (64)
+   Start at  03:49:07
+   Duration  1.19s (transform 61%, import 22%, tests 14%, worker 2%)
+

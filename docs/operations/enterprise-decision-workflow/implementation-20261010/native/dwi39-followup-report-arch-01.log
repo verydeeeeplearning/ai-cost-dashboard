@@ -1,0 +1,41 @@
+
+> ai-cost-dashboard@0.1.0 lint:arch C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> depcruise src --config .dependency-cruiser.cjs
+
+
+  error no-circular: src/application/enterprise/use-cases/observations.ts → 
+      src/application/enterprise/ports/observation-unit-of-work.ts →
+      src/application/enterprise/ports/synthetic-company-registry.ts →
+      src/application/enterprise/dtos/synthetic-company-settings.ts →
+      src/application/enterprise/prepared-commercial-feed.ts →
+      src/application/enterprise/use-cases/read-decision-commercial-plan.ts →
+      src/application/enterprise/use-cases/observations.ts
+  error no-circular: src/application/enterprise/use-cases/manage-decision-work-signals.ts → 
+      src/application/enterprise/ports/observation-unit-of-work.ts →
+      src/application/enterprise/ports/synthetic-company-registry.ts →
+      src/application/enterprise/dtos/synthetic-company-settings.ts →
+      src/application/enterprise/prepared-commercial-feed.ts →
+      src/application/enterprise/use-cases/read-decision-commercial-plan.ts →
+      src/application/enterprise/use-cases/observations.ts →
+      src/application/enterprise/use-cases/manage-decision-work-signals.ts
+  error no-circular: src/application/enterprise/ports/observation-unit-of-work.ts → 
+      src/application/enterprise/ports/synthetic-company-registry.ts →
+      src/application/enterprise/ports/observation-unit-of-work.ts
+  error no-circular: src/application/enterprise/observation-audit.ts → 
+      src/application/enterprise/ports/observation-unit-of-work.ts →
+      src/application/enterprise/ports/synthetic-company-registry.ts →
+      src/application/enterprise/dtos/synthetic-company-settings.ts →
+      src/application/enterprise/prepared-commercial-feed.ts →
+      src/application/enterprise/use-cases/read-decision-commercial-plan.ts →
+      src/application/enterprise/use-cases/observations.ts →
+      src/application/enterprise/observation-audit.ts
+  error no-circular: src/application/enterprise/dtos/synthetic-company-settings.ts → 
+      src/application/enterprise/prepared-commercial-feed.ts →
+      src/application/enterprise/use-cases/read-decision-commercial-plan.ts →
+      src/application/enterprise/ports/observation-unit-of-work.ts →
+      src/application/enterprise/ports/synthetic-company-registry.ts →
+      src/application/enterprise/dtos/synthetic-company-settings.ts
+
+x 5 dependency violations (5 errors, 0 warnings). 2221 modules, 12312 dependencies cruised.
+
+ ELIFECYCLE  Command failed with exit code 5.

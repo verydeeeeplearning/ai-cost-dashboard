@@ -1,3 +1,4 @@
+import { readDecisionInputWithReferences } from '../ports/decision-service-input-snapshots'
 import type { Hasher } from '@/application/ports/hasher'
 import type { IdGenerator } from '@/application/ports/id-generator'
 import type { Clock } from '@/application/ports/clock'
@@ -46,13 +47,16 @@ async function sourceFreshness(
     return unknown('FIXED_SOURCE_COLLECTION_NOT_AVAILABLE')
   const sourceIds = new Set<string>()
   for (const boundaryId of new Set(boundaryIds)) {
-    const snapshot = await tx.inputSnapshots.getByBoundary(scope, boundaryId)
+    const fixed = await readDecisionInputWithReferences(tx.inputSnapshots, scope, {
+      boundaryRevisionId: boundaryId,
+    })
+    const snapshot = fixed?.snapshot
     if (!snapshot) return unknown('FIXED_INPUT_SNAPSHOT_NOT_STORED')
     await tx.currentAccess.requireReadAccess({
       actor: context.actor,
       organizationId: scope.organizationId,
       action: 'enterprise.read',
-      references: await tx.inputSnapshots.requiredReferences(snapshot),
+      references: fixed!.references,
     })
     for (const source of snapshot.inputManifest.backlog) sourceIds.add(source.sourceId)
     for (const lineage of snapshot.inputManifest.lineages)
@@ -138,39 +142,19 @@ export class ReadDecisionWorkspace {
         input.scope,
         record.document.result.inputManifest.tcaInputs.map((v) => v.boundaryRevisionId),
       )
-      let qualityBoundaryCount = 0
-      if (target?.type === 'service') {
-        for (const ref of record.document.result.inputManifest.tcaInputs.filter(
-          (value) =>
-            value.alternativeRevisionId === fixedCase.revision.baselineAlternativeRevisionId,
-        )) {
-          const boundary = await tx.costLedgers.getBoundaryRevision(
-            input.scope,
-            ref.boundaryRevisionId,
-          )
-          if (!boundary) throw new PlatformError('INTEGRITY_VIOLATION')
-          if (
-            (boundary.recognitionBasis === 'nominal_cash' ? 'cash' : 'period_cost') ===
-            fixedCase.revision.costBasis
-          )
-            qualityBoundaryCount++
-        }
-      }
       const modelCostOrigins = this.deps.modelCostProjector
         ? await readDecisionModelCostOrigins(tx, record, this.deps.modelCostProjector)
         : []
-      return { identity, canWrite, service, collection, qualityBoundaryCount, modelCostOrigins }
+      return { identity, canWrite, service, collection, modelCostOrigins }
     })
     const checked = await decisions.readWorkflowEvaluation(context, input, clock)
     if (checked.document.fingerprint !== record.document.fingerprint)
       throw new PlatformError('INTEGRITY_VIOLATION')
-    const quality =
-      current.qualityBoundaryCount === 1
-        ? await new HydrateDecisionServiceQuality({
-            ...this.deps,
-            workflowReader: decisions,
-          }).execute(context, input)
-        : null
+    const quality = await new HydrateDecisionServiceQuality({
+      ...this.deps,
+      workflowReader: decisions,
+      requestNow: () => new Date(clock.now()),
+    }).executeAll(context, input)
     const graphs = decisionComparisonGraphs(record, quality, current.modelCostOrigins)
     const reasons: string[] = []
     if (!current.canWrite) reasons.push('CURRENT_WRITE_PERMISSION_REQUIRED')

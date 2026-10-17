@@ -1,4 +1,5 @@
 import { decisionSensitivityDocumentSchema } from './decision-sensitivity-document-schema'
+import { decisionMultiAxisSensitivityDocumentSchema } from './decision-multi-axis-sensitivity-document-schema'
 import { decisionCostGraphDocumentSchema } from './decision-cost-graph-document-schema'
 import { createHash } from 'node:crypto'
 import { z } from 'zod'
@@ -15,6 +16,10 @@ import {
   ANALYSIS_JOB_STATES,
 } from '@/domain/enterprise/analysis-job'
 import type { DecisionAnalysisJobResult } from '@/application/enterprise/dtos/decision-analysis-jobs'
+import {
+  supplyChainCanonicalInputSchema,
+  supplyChainComparisonSchema,
+} from './token-supply-chain-schema'
 
 const uuid = z.uuid().transform((value) => value.toLowerCase())
 const hash = z.string().regex(/^[a-f0-9]{64}$/)
@@ -32,27 +37,100 @@ const decimal = z
   })
   .transform((value) => parseEnterpriseDecimal(value).toString())
 export const decisionAnalysisParametersSchema = z.strictObject({
-  axis: z.enum(['none', 'monthly_demand']),
+  axis: z.enum([
+    'none',
+    'monthly_demand',
+    'wage_multiplier',
+    'fx_rate',
+    'gpu_utilization',
+    'assumption_scenarios',
+  ]),
   values: z.array(decimal).max(256),
   searchResolution: decimal.nullable(),
+  scenarioIds: z.array(z.string().min(1).max(200)).min(1).max(32).optional(),
 })
-export const decisionAnalysisFixedInputSchema: z.ZodType<DecisionAnalysisFixedInput> = z
+export const decisionAxisPolicyPinSchema = z.strictObject({
+  evidenceRevisionId: uuid,
+  payloadHash: hash,
+  modelSourceManifestHash: hash,
+})
+const legacyDecisionAnalysisFixedInputSchema = z.strictObject({
+  ...scope,
+  caseId: uuid,
+  caseRevisionId: uuid,
+  evaluationRunId: uuid,
+  evaluationFingerprint: hash,
+  comparisonEvaluationRunId: uuid.nullable(),
+  comparisonEvaluationFingerprint: hash.nullable(),
+  sourceManifestHash: hash,
+  engineArtifactHash: hash,
+  engineVersion: z.string().min(1).max(120),
+  policyVersion: z.string().min(1).max(120),
+  analysisKind: z.enum(['cost_graphs', 'sensitivity']),
+  parameters: decisionAnalysisParametersSchema,
+  axisPolicyPin: decisionAxisPolicyPinSchema.optional(),
+})
+export const supplyChainDraftInputSchema = z
   .strictObject({
     ...scope,
+    format: z.literal('token-supply-chain-draft'),
+    version: z.literal(1),
     caseId: uuid,
     caseRevisionId: uuid,
-    evaluationRunId: uuid,
-    evaluationFingerprint: hash,
-    comparisonEvaluationRunId: uuid.nullable(),
-    comparisonEvaluationFingerprint: hash.nullable(),
+    evaluationRunId: z.null(),
+    evaluationFingerprint: z.null(),
+    comparisonEvaluationRunId: z.null(),
+    comparisonEvaluationFingerprint: z.null(),
     sourceManifestHash: hash,
     engineArtifactHash: hash,
-    engineVersion: z.string().min(1).max(120),
-    policyVersion: z.string().min(1).max(120),
-    analysisKind: z.enum(['cost_graphs', 'sensitivity']),
-    parameters: decisionAnalysisParametersSchema,
+    engineVersion: z.literal('token-supply-chain/1'),
+    policyVersion: z.literal('token-supply-chain/1'),
+    analysisKind: z.literal('supply_chain_comparison'),
+    parameters: z.strictObject({
+      axis: z.literal('none'),
+      values: z.tuple([]),
+      searchResolution: z.null(),
+    }),
+    scenarioIds: z
+      .array(uuid)
+      .max(16)
+      .refine((v) => new Set(v).size === v.length),
+    scenarioSelection: z.enum(['automatic', 'explicit']),
+    canonicalInput: supplyChainCanonicalInputSchema,
   })
+  .superRefine((v, ctx) => {
+    const fixed = v.canonicalInput
+    const manifest = {
+      caseRevisionId: fixed.caseRevision.id,
+      casePayloadHash: fixed.caseRevision.payloadHash,
+      alternatives: fixed.alternatives.map(({ id, payloadHash }) => ({ id, payloadHash })),
+      publicEvidence: fixed.publicEvidence,
+      resultBindings: fixed.registeredResults.map(({ alternativeRevisionId, packet }) => ({
+        alternativeRevisionId,
+        binding: packet.binding,
+      })),
+      observationSources: fixed.observationCosts.map(({ alternativeRevisionId, value }) => ({
+        alternativeRevisionId,
+        sourceRefs: value.sourceRefs,
+      })),
+      capacity: fixed.capacity,
+    }
+    if (
+      v.organizationId !== fixed.caseRevision.organizationId ||
+      v.dataMode !== fixed.caseRevision.dataMode ||
+      v.caseId !== fixed.caseRevision.entityId ||
+      v.caseRevisionId !== fixed.caseRevision.id ||
+      analysisJobHash(manifest) !== v.sourceManifestHash
+    )
+      ctx.addIssue({
+        code: 'custom',
+        message: '초안의 같은 안건·모드·원천 manifest 고정이 필요합니다.',
+      })
+  })
+export const decisionAnalysisFixedInputSchema: z.ZodType<DecisionAnalysisFixedInput> = z
+  .union([legacyDecisionAnalysisFixedInputSchema, supplyChainDraftInputSchema])
   .superRefine((value, ctx) => {
+    if (value.analysisKind === 'supply_chain_comparison') return
     const fail = (message: string) => ctx.addIssue({ code: 'custom', message })
     if (
       (value.comparisonEvaluationRunId === null) !==
@@ -63,14 +141,42 @@ export const decisionAnalysisFixedInputSchema: z.ZodType<DecisionAnalysisFixedIn
       if (
         value.parameters.axis !== 'none' ||
         value.parameters.values.length ||
-        value.parameters.searchResolution !== null
+        value.parameters.searchResolution !== null ||
+        value.axisPolicyPin ||
+        value.parameters.scenarioIds
       )
         fail('비용 그래프에는 민감도 값을 넣지 않습니다.')
+    } else if (value.engineVersion === 'decision-multi-axis-sensitivity/1') {
+      if (
+        !value.axisPolicyPin ||
+        value.comparisonEvaluationRunId !== null ||
+        !['wage_multiplier', 'fx_rate', 'gpu_utilization', 'assumption_scenarios'].includes(
+          value.parameters.axis,
+        )
+      )
+        fail('새 축에는 현재 고정 정책 pin이 필요합니다.')
+      if (value.parameters.axis === 'assumption_scenarios') {
+        if (
+          value.parameters.values.length ||
+          value.parameters.searchResolution !== null ||
+          !value.parameters.scenarioIds?.length ||
+          new Set(value.parameters.scenarioIds).size !== value.parameters.scenarioIds.length
+        )
+          fail('가정 범위에는 명시 조합 ID만 사용합니다.')
+      } else if (
+        !value.parameters.values.length ||
+        !value.parameters.searchResolution ||
+        parseEnterpriseDecimal(value.parameters.searchResolution).isZero() ||
+        value.parameters.scenarioIds
+      )
+        fail('숫자 축에는 값과 양의 정밀도만 사용합니다.')
     } else if (
       value.parameters.axis !== 'monthly_demand' ||
       !value.parameters.values.length ||
       value.parameters.searchResolution === null ||
-      parseEnterpriseDecimal(value.parameters.searchResolution).isZero()
+      parseEnterpriseDecimal(value.parameters.searchResolution).isZero() ||
+      value.axisPolicyPin ||
+      value.parameters.scenarioIds
     )
       fail('민감도에는 월 수요 값과 양의 탐색 정밀도가 필요합니다.')
     if (new Set(value.parameters.values).size !== value.parameters.values.length)
@@ -89,7 +195,7 @@ export const decisionAnalysisJobRevisionSchema: z.ZodType<DecisionAnalysisJobRev
     createdBy: uuid,
     kind: z.literal('analysis_job'),
     caseRevisionId: uuid,
-    evaluationRunId: uuid,
+    evaluationRunId: uuid.nullable(),
     decisionRecordId: z.null(),
     syntheticDependency: z.boolean(),
     fields: z.strictObject({
@@ -164,10 +270,13 @@ const outputSchema = z.discriminatedUnion('analysisKind', [
   }),
   z.strictObject({
     analysisKind: z.literal('sensitivity'),
-    document: decisionSensitivityDocumentSchema,
+    document: z.union([
+      decisionSensitivityDocumentSchema,
+      decisionMultiAxisSensitivityDocumentSchema,
+    ]),
   }),
 ])
-const resultSchema = z.strictObject({
+const legacyResultSchema = z.strictObject({
   ...scope,
   format: z.literal('ai-cost-dashboard/decision-analysis-job-result'),
   version: z.literal(1),
@@ -182,12 +291,34 @@ const resultSchema = z.strictObject({
   createdBy: uuid,
   createdAt: time,
 })
+const supplyChainResultSchema = legacyResultSchema
+  .omit({ version: true, analysisKind: true, output: true })
+  .extend({
+    version: z.literal(2),
+    analysisKind: z.literal('supply_chain_comparison'),
+    output: z.strictObject({
+      analysisKind: z.literal('supply_chain_comparison'),
+      document: supplyChainComparisonSchema,
+    }),
+  })
+const resultSchema = z.union([legacyResultSchema, supplyChainResultSchema])
 export function parseDecisionAnalysisJobResult(raw: unknown): DecisionAnalysisJobResult {
   const parsed = resultSchema.safeParse(raw)
   if (!parsed.success) throw new PlatformError('INTEGRITY_VIOLATION')
   const value = parsed.data,
-    { payloadHash, ...payload } = value,
-    document = value.output.document
+    { payloadHash, ...payload } = value
+  if (value.version === 2) {
+    if (
+      value.analysisKind !== value.output.analysisKind ||
+      analysisJobHash(payload) !== payloadHash ||
+      analysisJobHash(value.output) !== value.resultHash ||
+      value.organizationId !== value.output.document.context.organizationId ||
+      value.dataMode !== value.output.document.context.dataMode
+    )
+      throw new PlatformError('INTEGRITY_VIOLATION')
+    return value
+  }
+  const document = value.output.document
   if (
     value.analysisKind !== value.output.analysisKind ||
     value.engineArtifactHash !== document.engineArtifactHash ||

@@ -1,0 +1,127 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |dom| test/unit/presentation/components/metr-time-horizon-reference.test.tsx (3 tests | 3 failed) 121ms
+   × 전문가 과제 길이·성공 수준·scaffold·CI·방법론·갱신 종료와 권리 미확인을 각각 표시합니다 111ms
+   × 80% 선택은 실제 p80 원값을 표시하고 latency 분위수·기업 성공률로 바꾸지 않습니다 5ms
+   × 16시간 초과는 원값을 보존하고 측정 신뢰성 제한을 표시하며 외삽 여부를 임의 확정하지 않습니다 4ms
+ ❯ |node| test/unit/infrastructure/ingestion/metr/normalize.test.ts (7 tests | 3 failed) 9ms
+   ❯ METR 고정 원값 정규화 (7)
+     × 실제 TH1.1의 50/80 성공 수준·전문가 분·scaffold·원값 CI와 미확인 평가일·권리를 보존합니다 4ms
+     × TH1.0과 TH1.1을 다른 suite로 보존하며 1.0 값을 1.1 값으로 채우지 않습니다 1ms
+     × 합성 경계 반례의 원값 0과 누락·CI 미제공은 구분합니다 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/components/metr-time-horizon-reference.test.tsx > 전문가 과제 길이·성공 수준·scaffold·CI·방법론·갱신 종료와 권리 미확인을 각각 표시합니다
+TestingLibraryElementError: Unable to find an accessible element with the role "heading" and name "METR 외부 과제 참고"
+
+There are no accessible roles. But there might be some inaccessible roles. If you wish to access them, then set the `hidden` option to `true`. Learn more about this here: https://testing-library.com/docs/dom-testing-library/api-queries#byrole
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+[36m</body>[39m
+ ❯ Object.getElementError node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ test/unit/presentation/components/metr-time-horizon-reference.test.tsx:35:17
+     33| it('전문가 과제 길이·성공 수준·scaffold·CI·방법론·갱신 종료와 권리 미확인을 각각 표시합니다', () => {
+     34|   render(<MetrTimeHorizonReference reference={reference} />)
+     35|   expect(screen.getByRole('heading', { name: 'METR 외부 과제 참고' })).toBeV…
+       |                 ^
+     36|   expect(screen.getByText(/전문가.*과제 길이/)).toBeVisible()
+     37|   expect(screen.getByText(/11\.395377/)).toBeVisible()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  |dom| test/unit/presentation/components/metr-time-horizon-reference.test.tsx > 80% 선택은 실제 p80 원값을 표시하고 latency 분위수·기업 성공률로 바꾸지 않습니다
+TestingLibraryElementError: Unable to find an accessible element with the role "combobox" and name "성공 수준"
+
+There are no accessible roles. But there might be some inaccessible roles. If you wish to access them, then set the `hidden` option to `true`. Learn more about this here: https://testing-library.com/docs/dom-testing-library/api-queries#byrole
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+[36m</body>[39m
+ ❯ Object.getElementError node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ test/unit/presentation/components/metr-time-horizon-reference.test.tsx:50:40
+     48| it('80% 선택은 실제 p80 원값을 표시하고 latency 분위수·기업 성공률로 바꾸지 않습니다', async () =>…
+     49|   render(<MetrTimeHorizonReference reference={reference} />)
+     50|   await userEvent.selectOptions(screen.getByRole('combobox', { name: '…
+       |                                        ^
+     51|   expect(screen.getByText(/1\.671757/)).toBeVisible()
+     52|   expect(screen.getByText(/API 지연.*agent 실행 시간.*고객 성공률/)).toBeVisible()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  |dom| test/unit/presentation/components/metr-time-horizon-reference.test.tsx > 16시간 초과는 원값을 보존하고 측정 신뢰성 제한을 표시하며 외삽 여부를 임의 확정하지 않습니다
+TestingLibraryElementError: Unable to find an element with the text: /1000/. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+[36m</body>[39m
+ ❯ Object.getElementError node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ test/unit/presentation/components/metr-time-horizon-reference.test.tsx:59:17
+     57|   const beyond = { ...reference, models: [{ ...reference.models[0]!, m…
+     58|   render(<MetrTimeHorizonReference reference={beyond} />)
+     59|   expect(screen.getByText(/1000/)).toBeVisible()
+       |                 ^
+     60|   expect(screen.getByText(/16시간.*신뢰/)).toBeVisible()
+     61|   expect(screen.getByText(/측정·외삽 구분 미확인/)).toBeVisible()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  |node| test/unit/infrastructure/ingestion/metr/normalize.test.ts > METR 고정 원값 정규화 > 실제 TH1.1의 50/80 성공 수준·전문가 분·scaffold·원값 CI와 미확인 평가일·권리를 보존합니다
+ApplicationError: METR 시간 지평 정규화가 필요합니다.
+ ❯ normalizeMetrTimeHorizons src/infrastructure/ingestion/metr/normalize.ts:15:9
+     13|   _source: MetrPinnedSource,
+     14| ): unknown {
+     15|   throw new ApplicationError('REFERENCE_DATA_INVALID', 'METR 시간 지평 정규화…
+       |         ^
+     16| }
+     17|
+ ❯ test/unit/infrastructure/ingestion/metr/normalize.test.ts:16:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  |node| test/unit/infrastructure/ingestion/metr/normalize.test.ts > METR 고정 원값 정규화 > TH1.0과 TH1.1을 다른 suite로 보존하며 1.0 값을 1.1 값으로 채우지 않습니다
+ApplicationError: METR 시간 지평 정규화가 필요합니다.
+ ❯ normalizeMetrTimeHorizons src/infrastructure/ingestion/metr/normalize.ts:15:9
+     13|   _source: MetrPinnedSource,
+     14| ): unknown {
+     15|   throw new ApplicationError('REFERENCE_DATA_INVALID', 'METR 시간 지평 정규화…
+       |         ^
+     16| }
+     17|
+ ❯ test/unit/infrastructure/ingestion/metr/normalize.test.ts:43:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  |node| test/unit/infrastructure/ingestion/metr/normalize.test.ts > METR 고정 원값 정규화 > 합성 경계 반례의 원값 0과 누락·CI 미제공은 구분합니다
+ApplicationError: METR 시간 지평 정규화가 필요합니다.
+ ❯ normalizeMetrTimeHorizons src/infrastructure/ingestion/metr/normalize.ts:15:9
+     13|   _source: MetrPinnedSource,
+     14| ): unknown {
+     15|   throw new ApplicationError('REFERENCE_DATA_INVALID', 'METR 시간 지평 정규화…
+       |         ^
+     16| }
+     17|
+ ❯ test/unit/infrastructure/ingestion/metr/normalize.test.ts:52:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  6 failed | 4 passed (10)
+   Start at  10:50:13
+   Duration  3.96s (import 44%, environment 36%, setup 12%, transform 4%, tests 4%)
+

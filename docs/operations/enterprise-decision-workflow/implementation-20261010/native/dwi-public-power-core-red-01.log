@@ -1,0 +1,24 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/domain/enterprise/historical-electricity-reference.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/domain/enterprise/historical-electricity-reference.test.ts [ test/unit/domain/enterprise/historical-electricity-reference.test.ts ]
+Error: Cannot find package '@/domain/enterprise/historical-electricity-reference' imported from C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/unit/domain/enterprise/historical-electricity-reference.test.ts
+ ❯ test/unit/domain/enterprise/historical-electricity-reference.test.ts:2:1
+      1| import { expect, it } from 'vitest'
+      2| import { calculateHistoricalElectricityReference } from '@/domain/ente…
+       | ^
+      3| import { electricityInput, electricityTariff } from '../../../support/…
+      4| import { Decimal } from '@/domain/value-objects/decimal'
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  03:23:38
+   Duration  278ms (worker 97%, environment 3%)
+

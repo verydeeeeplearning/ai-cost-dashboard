@@ -1,0 +1,11 @@
+
+Running 4 tests using 1 worker
+
+(node:7224) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 test\e2e\uiux\recovery.spec.ts:59:5 › J08 실제 저장 후 응답만 유실되어도 같은 키·본문으로 한 개정을 다시 확인합니다 (13.2s)
+  ok 2 test\e2e\uiux\recovery.spec.ts:120:5 › J03 두 후보에서 평가 GET의 합성 403을 받으면 모든 이름·cursor·참조를 가립니다 (6.2s)
+  ok 3 test\e2e\uiux\recovery.spec.ts:196:5 › J08 422 뒤 이름을 수정하면 허용된 초안으로 실제 서버에 저장합니다 (9.0s)
+  ok 4 test\e2e\uiux\recovery.spec.ts:245:5 › J08 실제 경쟁 개정 409 뒤 최신 기준을 명시 선택하고 같은 초안을 저장합니다 (8.1s)
+
+  4 passed (38.1s)

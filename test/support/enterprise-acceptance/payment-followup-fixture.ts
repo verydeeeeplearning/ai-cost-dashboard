@@ -5,6 +5,7 @@ import { callRoute } from '../http'
 import { ORG_ID } from '../platform-db'
 import { createAcceptanceAuthorizationFixture } from './authorization-fixture'
 import { digest } from './numeric-oracles'
+import { prepareSyntheticBaselineMappingProof } from '../enterprise-baseline-mapping-proof'
 
 /** 실제 HTTP 승인·기준선·기간 매핑·서로 다른 두 배정을 만드는 합성 시험이다. */
 export async function createPaymentFollowupFixture() {
@@ -34,6 +35,7 @@ export async function createPaymentFollowupFixture() {
       amount: string
       linkId: string
     }[] = []
+    const mappingProof = await prepareSyntheticBaselineMappingProof(f)
     for (let index = 0; index < 2; index++) {
       const project = await f.project(),
         scenario = await f.scenario(project.id)
@@ -70,14 +72,7 @@ export async function createPaymentFollowupFixture() {
             period: f.period,
             budgetBasis: 'period_cost',
             interpretation: '합성 연간 검토 매핑이며 원본 승인 변경 없음',
-            evidence: [
-              {
-                scope: 'public',
-                dataType: 'user_assumption',
-                revisionId: 'synthetic-payment-period-v1',
-                applicabilityRevisionId: 'demo-only-v1',
-              },
-            ],
+            evidence: [mappingProof],
           },
         }),
         { organizationId: ORG_ID },

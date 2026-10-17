@@ -67,7 +67,7 @@ export function TcDetailPanel({
   }
   return (
     <ScreenPanel title="TC 비용·공급·기술·Goodput 상세">
-      <ScreenNotice title="DEMO-TC-DETAIL-r1 · 2026년 10월 · 별도 합성 원장">
+      <ScreenNotice title="별도 비용 원장 · 2026년 10월">
         B 직접 현금 및 PF-Q4와 합산하지 않습니다. 공급 후보는 가상 조건이고 공개 기술 측정은 실제
         고정 스냅숏입니다. 공개 측정이 고객 품질·지원·SLA를 증명하지 않습니다.
       </ScreenNotice>
@@ -123,7 +123,7 @@ export function TcDetailPanel({
               {preview.fields.basis === 'period_cost'
                 ? '2026년 10월 기간 원가'
                 : '2026년 10월 첫 달 지급'}{' '}
-              · {cost(preview.total)} · 합성 가정
+              · {cost(preview.total)} · 비용 가정
             </p>
             <ScreenTable
               label="별도 TC 비용 원장"
@@ -136,7 +136,7 @@ export function TcDetailPanel({
                   <td>{r.included ? '합산 행' : '상위 행 포함 · 추가 합산 없음'}</td>
                   <td>
                     <button type="button" className={styles.link} onClick={() => setDetail(r)}>
-                      합성 행 상세 · {r.name}
+                      비용 행 상세 · {r.name}
                     </button>
                   </td>
                 </tr>
@@ -155,16 +155,13 @@ export function TcDetailPanel({
               공개 벤치마크를 해당 후보의 실제 성능으로 복사하지 않습니다. 검토 대상 지정은 실제
               구매·계약 결정이 아닙니다.
             </ScreenNotice>
-            <ScreenTable
-              label="합성 공급 조건 비교"
-              headings={['조건', '가상 후보 A', '가상 후보 B']}
-            >
+            <ScreenTable label="공급 조건 비교" headings={['조건', '가상 후보 A', '가상 후보 B']}>
               {[
                 ['GPU 임대 월 비용', '24,000,000원 · 가정', '20,000,000원 · 가정'],
                 ['네트워크', '단가 포함 · 가정', '별도 요금 · 미확인'],
                 ['지원 범위', '업무 시간 지원 · 가정', '미확인'],
                 ['운영 공수', '미확인', '미확인'],
-                ['지역', '서울 · 합성 조건', '도쿄 · 합성 조건'],
+                ['지역', '서울 · 공급 가정', '도쿄 · 공급 가정'],
                 ['최소 임대 단위', '1 GPU · 가정', '8 GPU · 가정'],
                 ['공개 기술 적용', '고객 구성 미검증', '고객 구성 미검증'],
               ].map((r) => (
@@ -176,7 +173,7 @@ export function TcDetailPanel({
               ))}
             </ScreenTable>
             <label className={styles.form}>
-              합성 공급 검토 대상
+              공급 검토 대상
               <select
                 value={provider}
                 onChange={(e) => setProvider(e.target.value as 'DEMO-A' | 'DEMO-B')}
@@ -292,7 +289,7 @@ export function TcDetailPanel({
         )}
         {tab === 'Goodput·업무 결과' && (
           <>
-            <ScreenNotice title="품질·SLO 동시 통과율의 합성 가정">
+            <ScreenNotice title="품질·SLO 동시 통과율 가정">
               같은 고유 문의 결과 ID의 교집합을 가정합니다. 품질률×SLO율이나 공개 기술 처리량을 업무
               성공률로 쓰지 않습니다.
             </ScreenNotice>
@@ -341,7 +338,7 @@ export function TcDetailPanel({
               </div>
               <div>
                 <dt>고유 동시 통과 결과</dt>
-                <dd>{amount(preview.uniqueResults)}건 · 합성 가정</dd>
+                <dd>{amount(preview.uniqueResults)}건 · 비용 가정</dd>
               </div>
               <div>
                 <dt>분자 비용</dt>
@@ -376,7 +373,7 @@ export function TcDetailPanel({
               })
             }
           >
-            TC 시연 검토 저장 · 브라우저
+            TC 검토 저장 · 브라우저
           </ScreenAction>
           <ScreenAction
             unavailable
@@ -387,17 +384,17 @@ export function TcDetailPanel({
         </div>
         {saved && (
           <p>
-            저장된 TC 시연 검토 · {saved.providerId} ·{' '}
+            저장된 TC 검토 · {saved.providerId} ·{' '}
             {saved.preview.fields.basis === 'period_cost' ? '기간 원가' : '첫 달 현금'} ·{' '}
             {cost(saved.preview.total)} · 기록 {doc?.id}
           </p>
         )}
-        <ScreenDialog open={!!detail} title="TC 합성 비용 행 상세" onCancel={() => setDetail(null)}>
+        <ScreenDialog open={!!detail} title="TC 비용 행 상세" onCancel={() => setDetail(null)}>
           {detail && (
             <>
               <h3>{detail.name}</h3>
               <p>
-                {cost(detail.cost)} · {detail.recognition} · 합성 가정
+                {cost(detail.cost)} · {detail.recognition} · 비용 가정
               </p>
               <p>
                 원천 키 {detail.key} ·{' '}

@@ -1,0 +1,86 @@
+{
+  "stage": "exports",
+  "hostname": "127.0.0.1",
+  "origin": "http://127.0.0.1:3306",
+  "exitCode": 1,
+  "ready": true,
+  "transportVerified": true,
+  "expectedIds": [
+    "ed6538ccb007460ec5954ecd3a62365f73d673fe91a00b875e2ca34ace29d35e",
+    "b9190f51f736cf228d93482d52f8b417410019d7e71b74f8e1593adec8dc2c0e",
+    "217e7606f600968d5f37d9ed3a9cf06a3cdc787cae7d966ceb9a5634c6d6736a",
+    "0c56967863b8b4cac734cc3f108dfea50a96cd0b9e6eb83f64047116a1abb860",
+    "c652b93bf6a2719109b7a960deef1588d9acab5cb6ac5e236df256d4830f8bc1"
+  ],
+  "selectedFile": null,
+  "stageExpectedIds": [
+    "ed6538ccb007460ec5954ecd3a62365f73d673fe91a00b875e2ca34ace29d35e",
+    "b9190f51f736cf228d93482d52f8b417410019d7e71b74f8e1593adec8dc2c0e",
+    "217e7606f600968d5f37d9ed3a9cf06a3cdc787cae7d966ceb9a5634c6d6736a",
+    "0c56967863b8b4cac734cc3f108dfea50a96cd0b9e6eb83f64047116a1abb860",
+    "c652b93bf6a2719109b7a960deef1588d9acab5cb6ac5e236df256d4830f8bc1"
+  ],
+  "requiredCount": 380,
+  "preflight": {
+    "registeredDatabase": true,
+    "counts": {
+      "receipts": 0,
+      "artifacts": 0,
+      "shares": 0,
+      "share_events": 0,
+      "tca": 1,
+      "imports": 0,
+      "datasets": 0,
+      "economic": 0,
+      "audit": 18,
+      "completed_keys": 2
+    },
+    "durable": true,
+    "dataDirectory": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\.data\\enterprise-test-runs\\607a1e58-4e64-4483-ad63-b3bbdaba92e7\\disk-3-ui-export"
+  },
+  "nativeProof": null,
+  "bundler": {
+    "requested": "webpack",
+    "owningWebpackFlag": "1",
+    "inheritedOtherBundler": false
+  },
+  "failure": "기존 서버의 정상 종료 증거가 부족합니다.",
+  "serverExitCode": null,
+  "serverSignalCode": "SIGKILL",
+  "serverPid": 328572,
+  "serverParentPid": 292812,
+  "owner": {
+    "pid": 328572,
+    "ppid": 292812,
+    "utc": "2026-10-15T18:45:39.229Z",
+    "entry": "enterprise-ui-export-server.ts",
+    "hostname": "127.0.0.1",
+    "port": 3306,
+    "origin": "http://127.0.0.1:3306",
+    "tsconfigPath": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\support\\enterprise-ui-server-tsconfig.json",
+    "owningWebpackFlag": "1"
+  },
+  "shutdownPhases": [
+    {
+      "phase": "journal_written",
+      "utc": "2026-10-15T18:50:24.396Z",
+      "pid": 328572,
+      "ppid": 292812,
+      "dataDirectory": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\.data\\enterprise-test-runs\\607a1e58-4e64-4483-ad63-b3bbdaba92e7\\disk-3-ui-export"
+    },
+    {
+      "phase": "fixture_budget_closed",
+      "missing": true
+    },
+    {
+      "phase": "next_closed",
+      "missing": true
+    },
+    {
+      "phase": "normal_exit",
+      "missing": true
+    }
+  ],
+  "existingPorts3192And3193": "untouched",
+  "customerIntegration": "held"
+}

@@ -1,0 +1,530 @@
+/*
+ * 문맥 막대는 왼쪽의 기준 안내판(지금 보는 기준정보, 견적 방식, 가격 상태, 단가 조건, 통화, 실행 ID)과 오른쪽의 저장·공유
+ * 행동 묶음으로 나눈다. 안내판 항목은 작은 이름표 아래에 값을 두고, 항목 사이를 1px 구분선으로 나눈다.
+ */
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 28px;
+  min-height: var(--bar-height);
+  padding: 10px var(--page-gutter);
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  box-shadow: var(--shadow-1);
+}
+
+.placeholder {
+  margin: 0;
+  font-size: var(--text-md);
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+/*
+ * 막대 끝의 묶음이다. 저장·공유 행동, 프로젝트 저장, 계정 영역을 순서대로 두고 오른쪽에 정렬한다. 묶음이 기준 안내판과
+ * 한 줄에 들어가지 않으면 묶음 전체가 다음 줄로 내려가고, 묶음 안에서 줄이 바뀌어도 오른쪽 정렬을 유지한다.
+ */
+.trail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  min-width: 0;
+  margin-left: auto;
+}
+
+.trail:empty {
+  display: none;
+}
+
+/* 묶음 안의 버튼 묶음은 자동 여백을 두지 않는다. 줄이 바뀌어도 묶음 사이 간격은 8px로 같다. */
+.trail > .actions {
+  margin-left: 0;
+}
+
+/*
+ * 계정 영역은 묶음의 마지막에 둔다. 폭을 고정해 로그인 전후(Clerk 로드 전후)의 크기가 같게 하고, 로그인 버튼(56px)과
+ * 사용자 버튼이 모두 들어가는 가장 작은 폭으로 두어 앞 버튼과의 간격이 넓어지지 않게 한다.
+ */
+.accountArea {
+  position: relative;
+  display: flex;
+  flex: 0 0 64px;
+  align-items: center;
+  justify-content: flex-end;
+  width: 64px;
+  min-height: 32px;
+}
+
+/*
+ * 항목 영역의 기본 폭을 480px로 두어, 항목이 한 줄을 넘어도 넓은 화면에서는 버튼이 오른쪽에 남게 한다. 폭이 좁아
+ * 480px과 버튼을 한 줄에 둘 수 없으면 버튼은 다음 줄로 내려간다.
+ */
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 6px 0;
+  flex: 1 1 480px;
+  min-width: 0;
+  margin: 0;
+}
+
+.fact {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1px;
+  min-width: 0;
+  padding: 0 18px;
+  border-left: 1px solid var(--line);
+}
+
+.fact:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.term {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.value {
+  margin: 0;
+  font-size: var(--text-md);
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.value[data-mono='true'] {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+.select {
+  font: inherit;
+  font-size: var(--text-md);
+  font-weight: 700;
+  max-width: 240px;
+  min-height: 30px;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-left: auto;
+}
+
+/*
+ * 작업 알림과 공유 링크 창의 묶음이다. 막대 아래 끝에서 8px 떨어진 곳에 막대 본문의 오른쪽 끝에 맞춰 겹쳐 표시하므로,
+ * 알림이 나타나도 막대 높이가 바뀌지 않는다. 묶음의 빈 영역이 아래 화면의 누름을 막지 않도록 묶음은 포인터 입력을
+ * 받지 않고, 알림과 창만 받는다.
+ */
+.overlay {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: var(--page-gutter);
+  z-index: 30;
+  display: grid;
+  justify-items: end;
+  gap: 8px;
+  width: min(560px, calc(100vw - 2 * var(--page-gutter)));
+  pointer-events: none;
+}
+
+.overlay > * {
+  pointer-events: auto;
+}
+
+/* 공백 없는 긴 시나리오 이름도 묶음 폭 안에서 줄을 바꾼다. */
+.message {
+  max-width: 100%;
+  margin: 0;
+  padding: 6px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 8%);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+
+/* 비어 있어도 알림 영역은 접근성 트리에 남기고, 화면에서는 자리를 차지하지 않게 한다. */
+.message:empty {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.button {
+  font: inherit;
+  font-size: var(--text-md);
+  font-weight: 600;
+  min-height: 36px;
+  padding: 6px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .button:hover {
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+}
+
+.button[aria-expanded='true'] {
+  background: var(--accent-weak);
+  border-color: transparent;
+  color: var(--accent-ink);
+}
+
+.sharePanel {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 12%);
+}
+
+.shareLabel {
+  display: grid;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+}
+
+.shareInput {
+  font: inherit;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  width: 100%;
+  padding: 6px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-strong);
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+.close {
+  font: inherit;
+  font-size: var(--text-sm);
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink-2);
+  cursor: pointer;
+}
+
+/*
+ * 좁은 화면에서는 문맥 막대가 여러 줄이 되므로 상단에 고정하지 않는다. 작업 알림과 공유 링크 창의 위치 기준이 되도록
+ * 막대의 위치 지정은 유지한다.
+ */
+@media (width < 1024px) {
+  .bar {
+    position: relative;
+  }
+}
+
+.currency {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+}
+
+/*
+ * 환율 묶음의 항목 사이 간격은 열 간격(column-gap) 대신 항목의 왼쪽 여백으로 둔다. 열 간격은 1024px 미만에서 오류 문구가
+ * 추가될 때 묶음의 폭을 6px 늘려, 줄 경계에 가까운 폭에서 입력 칸을 다음 줄로 옮긴다.
+ */
+.rate {
+  position: relative;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 0;
+}
+
+.rateInput,
+.rateTag {
+  margin-inline-start: 6px;
+}
+
+/*
+ * 환율 입력 오류다. 1024px 미만에서는 막대가 여러 줄이고 고정되지 않으므로 입력 칸 다음 줄에 표시한다. 이때 오류
+ * 문구의 길이가 환율 묶음의 폭을 늘리지 않게 해, 오류가 나타나도 입력 칸이 다른 줄로 옮겨지지 않게 한다.
+ * 막대를 고정하는 1024px 이상에서는 막대 높이를 바꾸지 않도록 입력 칸 아래에 겹쳐 표시하되, 입력 칸에 초점이
+ * 있을 때만 화면에 보인다. 초점을 옮기면 오류 상자를 화면에서만 숨겨 다른 정보를 가리지 않고, 입력 칸 옆의
+ * '적용하지 않음' 표시로 거부 상태를 보여준다. 숨긴 오류 문구는 보조 기술에 남으므로, 칸을 벗어날 때 거부한 입력도
+ * 알림으로 전달한다.
+ */
+/*
+ * 환율 기준 선택지는 값과 기준일을 함께 표시하므로, 넓은 화면에서는 일반 선택 상자보다 넓게 표시한다. 좁은 화면에서는 이름표와
+ * 같은 줄에 두기 위해 일반 선택 상자의 너비 제한을 유지한다.
+ */
+@media (min-width: 768px) {
+  .fxSelect {
+    max-width: 440px;
+  }
+}
+
+.fxNote {
+  flex-basis: 100%;
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+.rateError {
+  flex-basis: 100%;
+  contain: inline-size;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--warn-ink);
+}
+
+@media (width >= 1024px) {
+  .rateError {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    z-index: 1;
+    contain: none;
+    width: max-content;
+    max-width: calc(100vw - 2 * var(--page-gutter));
+    padding: 4px 8px;
+    border: 1px solid var(--warn-ink);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+  }
+
+  .rate:not(:focus-within) .rateError {
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    clip-path: inset(50%);
+  }
+}
+
+.rateLabel {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.rateInput {
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  width: 9ch;
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.rateInput[aria-invalid='true'] {
+  border-color: var(--warn-ink);
+}
+
+/*
+ * 입력 칸 옆 표시는 문구 3개를 한 격자 칸에 겹쳐 두고, 현재 문구가 아닌 문구는 visibility로 숨긴다. 숨긴 문구도 폭을
+ * 차지하므로 표시 폭은 상태와 관계없이 가장 긴 문구의 폭이다.
+ */
+.rateTag {
+  display: inline-grid;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.rateTagText {
+  grid-area: 1 / 1;
+}
+
+.rateTagText[data-current='false'] {
+  visibility: hidden;
+}
+
+.rateTagText[data-rate-label='rejected'] {
+  font-weight: 600;
+  color: var(--warn-ink);
+}
+
+/*
+ * 보고서가 아닌 화면을 인쇄하면 계산 기록(기준정보, 가격 기준, 단가 조건, 표시 통화, 계산 실행 ID)이 남도록 문맥 막대를
+ * 첫 쪽 위에 인쇄하고, 작업 버튼은 인쇄하지 않는다. 반면 보고서는 제목 아래 줄과 계산 기준 절에 같은 정보를 기록하므로
+ * 문맥 막대를 인쇄하지 않는다.
+ */
+@media print {
+  .bar {
+    position: static;
+  }
+
+  .actions {
+    display: none;
+  }
+
+  :global(html:has([data-print-document])) .bar {
+    display: none;
+  }
+}
+
+.version {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+}
+
+.versionStatus {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* 새 버전, 철회, 조회 실패, 로그인 필요 상태는 강조 색으로 표시한다. */
+.versionStatus:is(
+  [data-version-status='newer'],
+  [data-version-status='withdrawn'],
+  [data-version-status='unavailable'],
+  [data-version-status='contract_signed_out']
+) {
+  color: var(--accent-ink);
+}
+
+/* 버전 변경 확인 창이다. 막대 아래에 겹쳐 표시하므로 막대 높이를 바꾸지 않는다. */
+.versionConfirm {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: var(--page-gutter);
+  z-index: 30;
+  display: grid;
+  gap: 8px;
+  width: min(480px, calc(100vw - 2 * var(--page-gutter)));
+  padding: 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 12%);
+  font-weight: 400;
+}
+
+.versionConfirmText {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.versionConfirmActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/*
+ * 휴대폰 너비에서는 저장·공유 버튼을 한 줄에 두고, 줄을 넘는 버튼은 가로로 스크롤해 표시한다. 따라서 버튼이 여러 줄로
+ * 늘어나 결론이 첫 화면 밖으로 밀리지 않는다. 초점 테두리가 스크롤 영역에서 잘리지 않도록 안쪽 여백을 둔다. 작업 알림과
+ * 공유 링크 창은 막대를 위치 기준으로 사용하므로, 버튼 영역의 스크롤에 잘리지 않는다.
+ */
+@media (max-width: 720px) {
+  .bar {
+    gap: 8px 16px;
+    padding-block: 8px;
+  }
+
+  /* 기준정보는 두 열에 유지해, 긴 선택값 때문에 항목 전체가 한 줄씩 밀리지 않게 한다. */
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 12px;
+    flex-basis: 100%;
+  }
+
+  .fact {
+    padding: 0;
+    border-left: 0;
+  }
+
+  /* 환율 입력과 현재 상태 표시는 같은 줄에 두고, 일반 통화 선택은 두 열 배치를 유지한다. */
+  .fact:has(.rate) {
+    grid-column: 1 / -1;
+  }
+
+  .select {
+    max-width: 100%;
+  }
+
+  /* 막대 끝의 묶음은 전체 폭을 사용해, 저장·공유 버튼 묶음의 가로 스크롤 영역이 화면 폭에 맞게 한다. */
+  .trail {
+    flex: 1 1 100%;
+  }
+
+  /* 프로젝트 저장 버튼 묶음도 같은 클래스를 사용하므로, 저장·공유 버튼 묶음만 한 줄 스크롤로 바꾼다. */
+  .actions[data-testid='context-actions'] {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    width: calc(100% + 8px);
+    padding: 4px;
+    margin-inline: -4px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+
+  .actions[data-testid='context-actions'] > .button {
+    flex: none;
+  }
+}

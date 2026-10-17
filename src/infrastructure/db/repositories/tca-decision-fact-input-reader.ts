@@ -159,11 +159,50 @@ export class DrizzleTcaDecisionFactInputReader {
     const references: EnterpriseDataReference[] = []
     const facts = new DrizzleDecisionFactRepository(this.db)
     const mappings = new DrizzleDecisionFeedMappingRepository(this.db)
+    // 이 함수 안에는 쓰기가 없습니다. 조회만 공유하고 각 pin/line의 무결성·시각 대사는 유지합니다.
+    const pinnedFacts = new Map<string, ReturnType<DrizzleDecisionFactRepository['getFact']>>()
+    const pinnedMappings = new Map<
+      string,
+      ReturnType<DrizzleDecisionFeedMappingRepository['getRevision']>
+    >()
+    const groups = new Map<string, DecisionFactCostPin[]>()
+    for (const line of lines) {
+      const source = line.sourceDecisionFact
+      if (!source || source.policyVersion !== 'decision-fact-costs/1') continue
+      for (const ref of [source.fact, ...source.dependencies, ...source.history]) {
+        const group = groups.get(ref.sourceId) ?? []
+        group.push(ref)
+        groups.set(ref.sourceId, group)
+      }
+    }
+    for (const [sourceId, refs] of groups) {
+      const values = await facts.getFacts(boundary, sourceId, refs)
+      refs.forEach((ref, index) =>
+        pinnedFacts.set(
+          canonicalJson([ref.sourceId, ref.sourceRecordKey, ref.sourceRevision]),
+          Promise.resolve(values[index] ?? null),
+        ),
+      )
+    }
+    const getMapping = (revisionId: string) => {
+      let pending = pinnedMappings.get(revisionId)
+      if (!pending) {
+        pending = mappings.getRevision(boundary, revisionId)
+        pinnedMappings.set(revisionId, pending)
+      }
+      return pending
+    }
     function fail(): never {
       throw new PlatformError('INTEGRITY_VIOLATION')
     }
     const pin = async (ref: DecisionFactCostPin & { recordId?: string }, at: string) => {
-      const captured = await facts.getFact(boundary, ref.sourceId, ref)
+      const identity = canonicalJson([ref.sourceId, ref.sourceRecordKey, ref.sourceRevision])
+      let pending = pinnedFacts.get(identity)
+      if (!pending) {
+        pending = facts.getFact(boundary, ref.sourceId, ref)
+        pinnedFacts.set(identity, pending)
+      }
+      const captured = await pending
       if (
         !captured ||
         captured.fact.payloadHash !== ref.payloadHash ||
@@ -192,7 +231,7 @@ export class DrizzleTcaDecisionFactInputReader {
         source.dependencies.map((ref) => pin(ref, line.createdAt)),
       )
       const history = await Promise.all(source.history.map((ref) => pin(ref, line.createdAt)))
-      const mapping = await mappings.getRevision(boundary, source.mapping.revisionId)
+      const mapping = await getMapping(source.mapping.revisionId)
       if (
         !mapping ||
         mapping.payloadHash !== source.mapping.payloadHash ||

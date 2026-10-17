@@ -14,7 +14,7 @@ export interface DecisionAnalysisPublicInputs {
       readonly temporalPolicy: 'snapshot_reference'
       readonly priceIds: readonly string[]
       readonly fxId: string | null
-      readonly purpose: 'read' | 'process'
+      readonly purpose: 'read' | 'process' | 'internal_report'
     },
     tx: EnterpriseReadPorts,
   ): Promise<{

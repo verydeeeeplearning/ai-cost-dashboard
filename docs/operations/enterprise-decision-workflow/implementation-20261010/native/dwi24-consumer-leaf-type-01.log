@@ -1,0 +1,20 @@
+
+> ai-cost-dashboard@0.1.0 typecheck C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> tsc --noEmit
+
+src/domain/enterprise/decision-followup-comparison.ts(106,3): error TS2554: Expected 2 arguments, but got 1.
+src/domain/enterprise/decision-followup-comparison.ts(107,44): error TS2554: Expected 2 arguments, but got 1.
+src/domain/enterprise/decision-followup-comparison.ts(112,5): error TS2554: Expected 2 arguments, but got 1.
+src/domain/enterprise/decision-followup-comparison.ts(125,46): error TS2554: Expected 2 arguments, but got 1.
+test/unit/application/enterprise/decision-followup-comparison.test.ts(3,50): error TS2307: Cannot find module '@/application/enterprise/use-cases/manage-decision-followup-comparison' or its corresponding type declarations.
+test/unit/application/enterprise/decision-followup-comparison.test.ts(15,47): error TS2322: Type '{ requireReadAccess: Mock<() => Promise<{ kind: "user"; userId: string; email: null; platformRoles: never[]; }>>; requireWriteAccess: Mock<() => Promise<{ kind: "user"; userId: string; email: null; platformRoles: never[]; }>>; }' is not assignable to type 'EnterpriseCurrentWriteAccessReader'.
+  The types returned by 'requireWriteAccess(...)' are incompatible between these types.
+    Type 'Promise<{ kind: "user"; userId: string; email: null; platformRoles: never[]; }>' is not assignable to type 'Promise<{ readonly kind: "user"; readonly userId: string; readonly verifiedEmail: string | null; readonly memberships: readonly ActiveMembership[]; readonly platformRoles: readonly ("price_publisher" | "platform_admin")[]; }>'.
+      Type '{ kind: "user"; userId: string; email: null; platformRoles: never[]; }' is missing the following properties from type '{ readonly kind: "user"; readonly userId: string; readonly verifiedEmail: string | null; readonly memberships: readonly ActiveMembership[]; readonly platformRoles: readonly ("price_publisher" | "platform_admin")[]; }': verifiedEmail, memberships
+test/unit/application/enterprise/decision-followup-comparison.test.ts(19,103): error TS7006: Parameter 'input' implicitly has an 'any' type.
+test/unit/application/enterprise/decision-followup-comparison.test.ts(46,75): error TS2322: Type 'null' is not assignable to type 'string'.
+test/unit/application/enterprise/decision-followup-comparison.test.ts(46,193): error TS2322: Type 'null' is not assignable to type 'string'.
+test/unit/application/enterprise/decision-followup-comparison.test.ts(50,56): error TS2345: Argument of type '(c: any) => Promise<void>' is not assignable to parameter of type '() => Promise<void>'.
+  Target signature provides too few arguments. Expected 1 or more, but got 0.
+test/unit/application/enterprise/decision-followup-comparison.test.ts(50,63): error TS7006: Parameter 'c' implicitly has an 'any' type.
+ ELIFECYCLE  Command failed with exit code 2.

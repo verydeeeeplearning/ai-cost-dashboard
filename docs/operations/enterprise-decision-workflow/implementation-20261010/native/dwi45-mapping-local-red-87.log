@@ -1,0 +1,39 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/application/enterprise/read-decision-service-inputs.test.ts (3 tests | 2 failed) 30ms
+   × 동일 호출의 같은 원천·업무 키만 매핑 조회를 공유하고 각 근거 권리는 다시 검사합니다 24ms
+   × 같은 reader와 같은 transaction의 다음 호출에는 current 매핑을 다시 조회합니다 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/application/enterprise/read-decision-service-inputs.test.ts > 동일 호출의 같은 원천·업무 키만 매핑 조회를 공유하고 각 근거 권리는 다시 검사합니다
+AssertionError: expected "vi.fn()" to be called 1 times, but got 2 times
+ ❯ test/unit/application/enterprise/read-decision-service-inputs.test.ts:43:21
+     41|   const value = await f.reader.execute(f.context, f.input)
+     42|   expect(value.entries).toHaveLength(2)
+     43|   expect(f.current).toHaveBeenCalledTimes(1)
+       |                     ^
+     44|   expect(f.access).toHaveBeenCalledTimes(5)
+     45|   expect(f.readSnapshot).toHaveBeenCalledTimes(2)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |node| test/unit/application/enterprise/read-decision-service-inputs.test.ts > 같은 reader와 같은 transaction의 다음 호출에는 current 매핑을 다시 조회합니다
+AssertionError: expected "vi.fn()" to be called 2 times, but got 4 times
+ ❯ test/unit/application/enterprise/read-decision-service-inputs.test.ts:52:21
+     50|   f.current.mockResolvedValueOnce({ ...f.mapping, id: id(40), payloadH…
+     51|   const next = await f.reader.execute(f.context, f.input, f.tx)
+     52|   expect(f.current).toHaveBeenCalledTimes(2)
+       |                     ^
+     53|   expect(next.entries.every(entry => entry.mapping?.id === id(40))).to…
+     54| })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed (3)
+   Start at  11:53:41
+   Duration  384ms (transform 66%, import 19%, tests 13%, worker 2%)
+

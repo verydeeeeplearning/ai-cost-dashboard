@@ -19,11 +19,11 @@ import {
   agreementText,
   channelLabel,
   channelPriceRows,
-  formatUnitPrice,
   metricLabel,
   tokenPriceText,
   priceRecordCount,
   displayTokenPrice,
+  latestObservedPriceDate,
 } from '@/presentation/view-models/catalog-view'
 import { tierLabel } from '@/presentation/view-models/format'
 import { settle, type ScreenErrorDto } from '@/presentation/view-models/screen-result'
@@ -214,6 +214,7 @@ export function CatalogScreen({
       ) : null}
       {catalog === undefined ? null : (
         <div className={styles.results}>
+          <PriceAsOf catalog={catalog} />
           <div className={styles.board}>
             <section className={styles.card}>
               {models.length === 0 ? (
@@ -246,6 +247,34 @@ export function CatalogScreen({
         </div>
       )}
     </div>
+  )
+}
+
+/** 목록의 가격 기준 릴리스, 검증 상태, 수집 가격의 최근 확인일이다. 필터와 관계없이 전체 모델을 기준으로 한다. */
+function PriceAsOf({ catalog }: { readonly catalog: ModelCatalogDto }) {
+  const observedDate = latestObservedPriceDate(catalog.models)
+  const { release } = catalog
+  return (
+    <section aria-label={copy.asOf.label} className={styles.asOf}>
+      <dl>
+        <div>
+          <dt>{copy.asOf.priceBasis}</dt>
+          <dd>{copy.asOf.priceBasisValue(release.title, release.priceAsOf)}</dd>
+        </div>
+        <div>
+          <dt>{copy.asOf.verification}</dt>
+          <dd>{COPY.record[release.verification]}</dd>
+        </div>
+        <div>
+          <dt>{copy.asOf.observed}</dt>
+          <dd>
+            {observedDate === undefined
+              ? copy.asOf.noObserved
+              : copy.asOf.observedDate(observedDate)}
+          </dd>
+        </div>
+      </dl>
+    </section>
   )
 }
 

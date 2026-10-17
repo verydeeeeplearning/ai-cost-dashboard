@@ -1,0 +1,42 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/infrastructure/db/readonly-query-snapshot.test.ts (9 tests | 2 failed) 52ms
+   × 진행 중 cached 질의는 snapshot 종료 뒤 늦은 자료를 반환하지 않습니다 12ms
+   × 진행 중 uncached 질의는 snapshot 종료 뒤 늦은 자료를 반환하지 않습니다 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/infrastructure/db/readonly-query-snapshot.test.ts > 진행 중 cached 질의는 snapshot 종료 뒤 늦은 자료를 반환하지 않습니다
+ FAIL  |node| test/unit/infrastructure/db/readonly-query-snapshot.test.ts > 진행 중 uncached 질의는 snapshot 종료 뒤 늦은 자료를 반환하지 않습니다
+AssertionError: promise resolved "{ rows: [ { value: 'late-result' } ] }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "rows": [
++     {
++       "value": "late-result",
++     },
++   ],
+  }
+
+ ❯ test/unit/infrastructure/db/readonly-query-snapshot.test.ts:144:35
+    142|   const query = kind === 'cached' ? sql`select * from enterprise_evide…
+    143|   const pending = snapshot.database.execute(query)
+    144|   const rejected = expect(pending).rejects.toThrow('Readonly snapshot …
+       |                                   ^
+    145|   snapshot.close()
+    146|   finish({ rows: [{ value: 'late-result' }] })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 7 passed (9)
+   Start at  12:47:30
+   Duration  3.21s (import 95%, transform 3%, tests 2%)
+

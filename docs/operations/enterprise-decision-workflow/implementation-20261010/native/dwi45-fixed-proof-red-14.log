@@ -1,0 +1,39 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/infrastructure/db/readonly-fixed-proof-snapshot.test.ts (2 tests | 2 failed) 6ms
+   × 같은 RO snapshot의 정확한 원문만 공유하며 반환 값과 현재 권리 판단은 분리합니다 4ms
+   × 실패·종료·새 snapshot과 쓰기 원본 경로는 검증 결과를 공유하지 않습니다 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/infrastructure/db/readonly-fixed-proof-snapshot.test.ts > 같은 RO snapshot의 정확한 원문만 공유하며 반환 값과 현재 권리 판단은 분리합니다
+TypeError: memoReadonlyFixedProof is not a function
+ ❯ test/unit/infrastructure/db/readonly-fixed-proof-snapshot.test.ts:12:5
+     10|   const load = vi.fn(async () => ({ values: ['fixed'], amount: Decimal…
+     11|   const [first, second] = await Promise.all([
+     12|     memoReadonlyFixedProof(snapshot.database, 'workflow', row, load),
+       |     ^
+     13|     memoReadonlyFixedProof(snapshot.database, 'workflow', row, load),
+     14|   ])
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |node| test/unit/infrastructure/db/readonly-fixed-proof-snapshot.test.ts > 실패·종료·새 snapshot과 쓰기 원본 경로는 검증 결과를 공유하지 않습니다
+TypeError: memoReadonlyFixedProof is not a function
+ ❯ test/unit/infrastructure/db/readonly-fixed-proof-snapshot.test.ts:39:16
+     37|   const snapshot = createReadonlyQuerySnapshot(db)
+     38|   const load = vi.fn().mockRejectedValueOnce(new Error('invalid body')…
+     39|   await expect(memoReadonlyFixedProof(snapshot.database, 'workflow', {…
+       |                ^
+     40|   await memoReadonlyFixedProof(snapshot.database, 'workflow', { id: 'o…
+     41|   await memoReadonlyFixedProof(snapshot.database, 'workflow', { id: 'o…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  05:20:36
+   Duration  575ms (import 84%, transform 13%, tests 1%, worker 1%)
+

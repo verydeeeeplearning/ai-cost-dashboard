@@ -1,4 +1,18 @@
+import type { SyntheticCompanyRegistryTransaction } from './synthetic-company-registry'
 import type { DecisionWorkItemReader, DecisionWorkItemStore } from './decision-work-items'
+import type {
+  DecisionFollowupReadPorts,
+  DecisionFollowupWritePorts,
+} from './decision-followup-comparisons'
+import type {
+  DecisionValueAttributionReadPorts,
+  DecisionValueAttributionWritePorts,
+} from './decision-value-attributions'
+import type { DecisionMonitorRegistrationTransaction } from './decision-monitor-registration'
+import type {
+  DecisionApplicationCoverageReadPorts,
+  DecisionApplicationCoverageWritePorts,
+} from './decision-application-coverages'
 import type {
   DecisionWorkSignalReader,
   DecisionWorkSignalStore,
@@ -17,7 +31,7 @@ export interface ObservationSourceRightsReader {
   current(
     scope: EnterpriseScope,
     sourceRevisionId: string,
-    purpose?: 'read' | 'process',
+    purpose?: 'read' | 'process' | 'internal_report',
   ): Promise<EnterpriseSourceRightsRevision>
 }
 export interface ObservationReferenceReader {
@@ -37,10 +51,13 @@ export interface ObservationReferenceReader {
     kind: 'target_revision' | 'evaluation_run' | 'value_evidence',
     revisionId: string,
     context?: RequestContext,
-    purpose?: 'read' | 'process',
+    purpose?: 'read' | 'process' | 'internal_report',
   ): Promise<void>
 }
 export interface ObservationReadPorts extends EnterpriseReadPorts {
+  readonly applicationCoverages?: DecisionApplicationCoverageReadPorts
+  readonly followupComparisons?: DecisionFollowupReadPorts
+  readonly valueAttributions?: DecisionValueAttributionReadPorts
   readonly workItems?: DecisionWorkItemReader
   readonly workSignals?: DecisionWorkSignalReader
   readonly observations: Pick<
@@ -51,6 +68,11 @@ export interface ObservationReadPorts extends EnterpriseReadPorts {
   readonly observationReferences: ObservationReferenceReader
 }
 export interface ObservationTransactionalPorts extends EnterpriseTransactionalPorts {
+  readonly applicationCoverages?: DecisionApplicationCoverageWritePorts
+  readonly syntheticCompanyRegistry?: SyntheticCompanyRegistryTransaction
+  readonly decisionMonitors?: DecisionMonitorRegistrationTransaction
+  readonly followupComparisons?: DecisionFollowupWritePorts
+  readonly valueAttributions?: DecisionValueAttributionWritePorts
   readonly workItems?: DecisionWorkItemStore
   readonly workSignals?: DecisionWorkSignalStore
   readonly observations: EnterpriseObservationRepository

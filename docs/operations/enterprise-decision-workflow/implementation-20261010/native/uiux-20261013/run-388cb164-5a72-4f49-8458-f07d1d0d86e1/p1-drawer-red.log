@@ -1,0 +1,40 @@
+
+Running 1 test using 1 worker
+
+(node:327864) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 test\e2e\uiux\names.spec.ts:13:5 › UXA035 실제 서로 다른 두 고정 개정의 이름·기간·후보 참조를 혼합하지 않습니다 (7.3s)
+
+
+  1) test\e2e\uiux\names.spec.ts:13:5 › UXA035 실제 서로 다른 두 고정 개정의 이름·기간·후보 참조를 혼합하지 않습니다 ────────────
+
+    Error: expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 374
+    Received:    643
+
+      142 |       }
+      143 |     })
+    > 144 |     expect(initialDrawer.scrollWidth).toBeLessThanOrEqual(initialDrawer.clientWidth)
+          |                                       ^
+      145 |     expect(initialDrawer.scrollLeft).toBe(0)
+      146 |     expect(initialDrawer.left).toBeGreaterThanOrEqual(0)
+      147 |     expect(initialDrawer.right).toBeLessThanOrEqual(initialDrawer.viewportWidth)
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\uiux\names.spec.ts:144:39
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\playwright\388cb164-5a72-4f49-8458-f07d1d0d86e1\uiux\browser\names-UXA035-실제-서로-다른-두-고정-개정의-이름·기간·후보-참조를-혼합하지-않습니다\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\playwright\388cb164-5a72-4f49-8458-f07d1d0d86e1\uiux\browser\names-UXA035-실제-서로-다른-두-고정-개정의-이름·기간·후보-참조를-혼합하지-않습니다\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\playwright\388cb164-5a72-4f49-8458-f07d1d0d86e1\uiux\browser\names-UXA035-실제-서로-다른-두-고정-개정의-이름·기간·후보-참조를-혼합하지-않습니다\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\playwright\388cb164-5a72-4f49-8458-f07d1d0d86e1\uiux\browser\names-UXA035-실제-서로-다른-두-고정-개정의-이름·기간·후보-참조를-혼합하지-않습니다\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    test\e2e\uiux\names.spec.ts:13:5 › UXA035 실제 서로 다른 두 고정 개정의 이름·기간·후보 참조를 혼합하지 않습니다 ─────────────

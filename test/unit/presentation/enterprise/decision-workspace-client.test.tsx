@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { DecisionWorkspaceClient } from '@/app/enterprise/decision-workspace-client'
 import { PlatformApiClient } from '@/infrastructure/api-client/platform-api-client'
@@ -12,6 +12,7 @@ vi.mock('next/link', () => ({
 }))
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } })
+afterEach(() => vi.restoreAllMocks())
 
 const reviewList = (view: DecisionWorkspaceDto) => ({
   ...view.context,
@@ -22,7 +23,46 @@ const reviewList = (view: DecisionWorkspaceDto) => ({
   reviewedMeans: 'review_only',
 })
 describe('안건 화면의 요청·권한·재시도', () => {
+  it('검토 요청 직접 링크는 고정 평가를 유지하고 기록 상세를 펼칩니다', async () => {
+    const view = await decisionWorkspaceScreenFixture()
+    const previous = window.location.href
+    window.history.replaceState(null, '', '#review-requests')
+    try {
+      const fetcher = vi.fn(async (url: string | URL | Request) =>
+        json(
+          String(url).includes('/review-requests')
+            ? reviewList(view)
+            : String(url)
+                  .split('?')[0]!
+                  .endsWith(`/enterprise/decision-cases/${view.context.caseId}`)
+              ? view.decisionCase
+              : view,
+        ),
+      )
+      const api = new PlatformApiClient({ getToken: async () => 'synthetic', fetcher })
+      render(
+        <DecisionWorkspaceClient
+          api={api}
+          scope={view.context}
+          caseId={view.context.caseId}
+          evaluationRunId={view.context.evaluationRunId}
+          identityKey="direct-review"
+          canEvaluate
+          onEvaluation={vi.fn()}
+        />,
+      )
+      await screen.findByText('아직 검토 요청이 없습니다.')
+      expect(screen.getByText('선택 기록·검토 요청').closest('details')).toHaveAttribute('open')
+      expect(screen.getByRole('region', { name: '고정 평가 검토 요청' }).id).toBe('review-requests')
+      expect(
+        fetcher.mock.calls.some(([url]) => String(url).includes(view.context.evaluationRunId)),
+      ).toBe(true)
+    } finally {
+      window.history.replaceState(null, '', previous)
+    }
+  })
   it('검토 요청 GET 409에서도 열린 그래프와 근거를 지웁니다', async () => {
+    const consoleError = vi.spyOn(console, 'error')
     const view = await decisionWorkspaceScreenFixture()
     let denied = false
     const api = new PlatformApiClient({
@@ -59,12 +99,25 @@ describe('안건 화면의 요청·권한·재시도', () => {
         scope={view.context}
         caseId={view.context.caseId}
         evaluationRunId={view.context.evaluationRunId}
+        macroSelection={{
+          alternativeRevisionId: view.decisionCase.alternatives[0]!.id,
+          policyId: '00000000-0000-4000-8000-000000000810',
+        }}
         identityKey="session"
         canEvaluate
         onEvaluation={vi.fn()}
       />,
     )
     await screen.findByText('아직 검토 요청이 없습니다.')
+    fireEvent.click(screen.getByText('선택 기록·검토 요청'))
+    fireEvent.click(screen.getByText('공개 자료·임금·GPU·전력 설정'))
+    expect(screen.getByRole('region', { name: '클라우드 GPU 임대 검토' })).toBeTruthy()
+    expect(consoleError.mock.calls.some((call) => String(call[0]).includes('same key'))).toBe(false)
+    const reviewHref = screen
+      .getByRole('link', { name: '이 고정 평가로 결정 검토' })
+      .getAttribute('href')!
+    expect(reviewHref).toContain(`macroAlternativeId=${view.decisionCase.alternatives[0]!.id}`)
+    expect(reviewHref).toContain('macroPolicyId=00000000-0000-4000-8000-000000000810')
     fireEvent.click(await screen.findByRole('button', { name: '현행 상담 지원 비용 근거' }))
     await screen.findByRole('heading', { name: '현행 상담 지원 · 비용 근거' })
     denied = true
@@ -128,6 +181,7 @@ describe('안건 화면의 요청·권한·재시도', () => {
       />,
     )
     expect(await screen.findByText('아직 검토 요청이 없습니다.')).toBeTruthy()
+    fireEvent.click(screen.getByText('선택 기록·검토 요청'))
     expect(screen.getByRole('region', { name: '고정 평가 검토 요청' }).id).toBe('review-requests')
     fireEvent.click(await screen.findByRole('button', { name: '현행 상담 지원 비용 근거' }))
     await screen.findByRole('alert')

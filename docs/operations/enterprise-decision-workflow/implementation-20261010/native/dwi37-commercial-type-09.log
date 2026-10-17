@@ -1,0 +1,7 @@
+
+> ai-cost-dashboard@0.1.0 typecheck C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> tsc --noEmit
+
+test/integration/http/enterprise/decision-monitor-samples.test.ts(21,301): error TS2339: Property 'currency' does not exist on type '{ payloadHash: string; target: { readonly type: "service"; readonly serviceId: string; readonly serviceRevisionId: string; } | { readonly type: "project"; readonly projectId: string; readonly workloadIds: readonly string[]; }; ... 17 more ...; createdBy: string; }'.
+test/unit/presentation/enterprise/decision-commercial-page.test.tsx(3,18): error TS2307: Cannot find module '@/app/enterprise/[organizationId]/commercial-plans/[planRevisionId]/page' or its corresponding type declarations.
+ ELIFECYCLE  Command failed with exit code 2.

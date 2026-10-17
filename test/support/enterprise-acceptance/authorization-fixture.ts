@@ -237,7 +237,16 @@ export async function createAcceptanceAuthorizationFixture() {
     expectedGeneration: 1,
     previewFingerprint: (preview.body as { fingerprint: string }).fingerprint,
   })
-  expect(frozen.status).toBe(201)
+  const responseBody: unknown = frozen.body
+  const responseCode =
+    typeof responseBody === 'object' &&
+    responseBody !== null &&
+    'code' in responseBody &&
+    typeof responseBody.code === 'string' &&
+    /^[A-Za-z][A-Za-z0-9_]{0,79}$/.test(responseBody.code)
+      ? responseBody.code
+      : null
+  expect(frozen.status, JSON.stringify({ responseCode })).toBe(201)
   const e = frozen.body as { id: string; document: { fingerprint: string } }
   const fixed = { evaluationRunId: e.id, fingerprint: e.document.fingerprint }
   return {

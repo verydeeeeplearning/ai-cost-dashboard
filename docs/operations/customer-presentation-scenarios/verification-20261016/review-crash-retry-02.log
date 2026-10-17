@@ -1,0 +1,32 @@
+REVIEW_CRASH_START 6026e9b2-8d26-41b3-87a6-c169b9e9f0ba
+BASELINE_RETRY {"code":"REVISION_CONFLICT","message":"자료 준비 명령 assumption-evidence (CS-J06:original:input)을 완료하지 못했습니다: REVISION_CONFLICT."}
+C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\support\http.ts:19
+  const response = await handler(request, { params: Promise.resolve(params) })
+                         ^
+
+
+TypeError: handler is not a function
+    at callRoute (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\support\http.ts:2:940)
+    at read (file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/support/presentation-review-crash.mjs:73:28)
+    at file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/support/presentation-review-crash.mjs:74:26
+
+Node.js v22.20.0
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+1 !== 0
+
+    at file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/support/verify-presentation-review-crash.mjs:18:8
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 1,
+  expected: 0,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.20.0

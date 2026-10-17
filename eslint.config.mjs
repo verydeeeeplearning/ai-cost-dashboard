@@ -12,6 +12,11 @@ const eslintConfig = defineConfig([
     rules: { 'react/no-danger': 'error' },
   },
   globalIgnores([
+    // 보존한 검증 도구·생성 번들과 고정 아카이브는 실행·hash 검증으로 대사합니다.
+    'output/**',
+    'src/infrastructure/enterprise/archives/**',
+    'src/infrastructure/tca/archives/**',
+    'src/infrastructure/import/archives/**',
     '**/.design-autopilot/**',
     '_DELETE_REVIEW/**',
     '.data/**',
@@ -27,6 +32,8 @@ const eslintConfig = defineConfig([
     'test-results/**',
     'test-results-platform/**',
     'sources/**',
+    // 실행 증거의 생성 번들은 원본 해시로 대사하며 제품 소스 검사는 그대로 유지한다.
+    'docs/operations/enterprise-decision-workflow/implementation-20261010/native/**',
     // 원본 SHA로 검증하는 생성 validator·컴파일·실행 증거 사본을 보존한다.
     'docs/operations/enterprise-ai-economics/resume-20261010/native/main-reuse-browser-cache/**',
     'docs/operations/enterprise-ai-economics/resume-20261010/native/main-reuse-static-preview/**',

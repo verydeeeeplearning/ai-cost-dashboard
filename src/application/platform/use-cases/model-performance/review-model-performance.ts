@@ -19,6 +19,7 @@ import { sameScope, organizationIdOf } from '../publication/change-set-support'
 import { recordAuditEvent } from '@/application/platform/audit-recorder'
 import { withIdentityTransaction } from '../organizations/with-identity-transaction'
 import { canonicalJson } from '@/application/mappers/canonical-json'
+import { pipelineRightsAllowed } from '@/domain/reference-data/pipeline-policy'
 
 export interface PerformanceReviewRequest {
   readonly sourceId: string
@@ -239,10 +240,23 @@ export class ModelPerformanceReview {
     context: RequestContext,
     request: PerformanceReviewRequest,
     publish = false,
+    automatic = false,
   ) {
     const source = await tx.ingestion.findSource(request.sourceId)
     if (source === null || source.kind !== 'model_performance') throw new PlatformError('NOT_FOUND')
-    await this.access(tx, context, source.scope, publish ? 'publish' : 'edit')
+    if (automatic) {
+      const policy = await tx.pipeline?.policy(source.connectorType)
+      if (
+        context.actor.kind !== 'system' ||
+        context.actor.source !== 'auto_publish_policy' ||
+        source.scope.kind !== 'public' ||
+        !source.enabled ||
+        !source.autoPublish ||
+        !policy?.autoPublish ||
+        !pipelineRightsAllowed(policy, context.now.toISOString())
+      )
+        throw new PlatformError('FORBIDDEN')
+    } else await this.access(tx, context, source.scope, publish ? 'publish' : 'edit')
     const run = await tx.ingestion.findRun(request.runId, publish)
     if (run === null || run.sourceId !== source.id || !sameScope(run.scope, source.scope))
       throw new PlatformError('NOT_FOUND')
@@ -402,7 +416,104 @@ export class ModelPerformanceReview {
     })
   }
 
-  async publish(
+  async autoPublish(
+    context: RequestContext,
+    input: { readonly sourceId: string; readonly runId: string },
+    transaction?: CatalogTransactionalPorts | null,
+  ) {
+    return withIdentityTransaction(this.dependencies.unitOfWork, transaction, async (tx) => {
+      const expectedHead = await tx.modelPerformance.head({ kind: 'public' }, input.sourceId, true)
+      const request = { ...input, expectedHead, excluded: [], acknowledgedWarnings: [] }
+      const read = await this.load(tx, context, request, true, true)
+      const previous = expectedHead?.publicationId
+        ? await tx.modelPerformance.find({ kind: 'public' }, expectedHead.publicationId)
+        : null
+      if (!previous || previous.withdrawal)
+        throw new PlatformError('VALIDATION_FAILED', 'INITIAL_MEASUREMENT_REVIEW_REQUIRED')
+      const old = await tx.ingestion.findCandidates(previous.candidateIds)
+      const byKey = new Map(old.map((row) => [row.logicalKey, row]))
+      const whole = await tx.ingestion.listCandidates(read.run.id)
+      const models = whole.filter((row) => row.kind === 'model')
+      const trustedModels = (await tx.pipeline?.reviewedModels(read.source.id, read.run.id)) ?? []
+      const modelSignature = (payload: Readonly<Record<string, unknown>>) =>
+        canonicalJson(
+          Object.fromEntries(
+            Object.entries(payload).filter(([key]) => key !== 'modelMappingReleaseId'),
+          ),
+        )
+      if (
+        whole.length !== read.run.recordCount ||
+        whole.some((row) => !['model', 'model_performance'].includes(row.kind)) ||
+        new Set(models.map((row) => row.logicalKey)).size !== models.length
+      )
+        throw new PlatformError('VALIDATION_FAILED', 'MEASUREMENT_VALIDATION_FAILED')
+      for (const row of models) {
+        if (
+          row.issues.length ||
+          (await contentHash(
+            { payload: row.payload, issues: row.issues },
+            this.dependencies.hasher,
+          )) !== row.contentHash ||
+          !read.candidates.some((performance) =>
+            [
+              'providerModelId',
+              'channel',
+              'region',
+              'modelId',
+              'modelRevisionId',
+              'modelAliasId',
+            ].every((key) => performance.payload[key] === row.payload[key]),
+          )
+        )
+          throw new PlatformError('VALIDATION_FAILED', 'MEASUREMENT_VALIDATION_FAILED')
+        if (
+          !trustedModels.some(
+            (old) =>
+              old.logicalKey === row.logicalKey &&
+              modelSignature(old.payload) === modelSignature(row.payload),
+          )
+        )
+          throw new PlatformError('VALIDATION_FAILED', 'NEW_MODEL_OR_MAPPING_REVIEW_REQUIRED')
+      }
+      if (
+        read.warnings.length ||
+        old.some((row) => !read.candidates.some((next) => next.logicalKey === row.logicalKey))
+      )
+        throw new PlatformError('VALIDATION_FAILED', 'MEASUREMENT_CORRECTION_REVIEW_REQUIRED')
+      let changed = 0
+      const stable = (payload: Readonly<Record<string, unknown>>) =>
+        Object.fromEntries(
+          Object.entries(payload).filter(
+            ([key]) => !['scores', 'rawHash', 'sourceRows', 'modelMappingReleaseId'].includes(key),
+          ),
+        )
+      for (const row of read.candidates) {
+        const before = byKey.get(row.logicalKey)
+        if (!before || canonicalJson(stable(before.payload)) !== canonicalJson(stable(row.payload)))
+          throw new PlatformError('VALIDATION_FAILED', 'NEW_MODEL_OR_MAPPING_REVIEW_REQUIRED')
+        const scores = row.payload.scores as readonly Record<string, unknown>[]
+        const prior = before.payload.scores as readonly Record<string, unknown>[]
+        if (
+          prior.some(
+            (score) => !scores.some((next) => canonicalJson(next) === canonicalJson(score)),
+          )
+        )
+          throw new PlatformError('VALIDATION_FAILED', 'MEASUREMENT_CORRECTION_REVIEW_REQUIRED')
+        if (scores.length > prior.length) changed++
+      }
+      if (!changed) return previous
+      if (changed * 5 > read.candidates.length)
+        throw new PlatformError('VALIDATION_FAILED', 'BULK_CHANGE')
+      const compiled = await this.dependencies.compiler.compile({ ...read, excluded: [] })
+      const validationHash = await contentHash(
+        { binding: read.binding, contentHash: compiled.contentHash },
+        this.dependencies.hasher,
+      )
+      return this.publishInternal(context, { ...request, validationHash, reviewed: true }, tx, true)
+    })
+  }
+
+  publish(
     context: RequestContext,
     request: PerformanceReviewRequest & {
       readonly validationHash: string
@@ -410,10 +521,22 @@ export class ModelPerformanceReview {
     },
     transaction?: CatalogTransactionalPorts | null,
   ) {
+    return this.publishInternal(context, request, transaction)
+  }
+
+  private async publishInternal(
+    context: RequestContext,
+    request: PerformanceReviewRequest & {
+      readonly validationHash: string
+      readonly reviewed: boolean
+    },
+    transaction?: CatalogTransactionalPorts | null,
+    automatic = false,
+  ) {
     if (!request.reviewed)
       throw new PlatformError('VALIDATION_FAILED', '검증한 성능 자료의 명시적인 검토가 필요하다.')
     return withIdentityTransaction(this.dependencies.unitOfWork, transaction, async (tx) => {
-      const read = await this.load(tx, context, request, true)
+      const read = await this.load(tx, context, request, true, automatic)
       let compiled
       try {
         compiled = await this.dependencies.compiler.compile({ ...read, excluded: request.excluded })
@@ -444,7 +567,8 @@ export class ModelPerformanceReview {
           throw new PlatformError('VALIDATION_FAILED', '철회한 성능 자료를 다시 발행할 수 없다.')
         return existing
       }
-      if (context.actor.kind !== 'user') throw new PlatformError('UNAUTHENTICATED')
+      if (!automatic && context.actor.kind !== 'user') throw new PlatformError('UNAUTHENTICATED')
+      const actorUserId = context.actor.kind === 'user' ? context.actor.userId : null
       const publication = {
         id: this.dependencies.ids.next(),
         snapshotId: compiled.snapshotId,
@@ -459,14 +583,15 @@ export class ModelPerformanceReview {
         runId: read.run.id,
         candidateIds: read.candidates.map((row) => row.id),
         review: {
+          ...(automatic ? { actorSource: 'auto_publish_policy' } : {}),
           binding: read.binding,
           sourceMetadata: compiled.sourceMetadata,
           excluded: request.excluded,
           acknowledgedWarnings: request.acknowledgedWarnings,
         },
         validationHash,
-        reviewedBy: context.actor.userId,
-        publishedBy: context.actor.userId,
+        reviewedBy: actorUserId,
+        publishedBy: actorUserId,
         publishedAt: context.now,
         payload: compiled.payload,
         contentHash: compiled.contentHash,
@@ -478,10 +603,44 @@ export class ModelPerformanceReview {
         read.source.id,
         publication.id,
         current,
-        context.actor.userId,
+        actorUserId,
         context.now,
       )
       await tx.publications.includeCandidates(publication.candidateIds)
+      if (read.source.scope.kind === 'public') {
+        const models = (await tx.ingestion.listCandidates(read.run.id)).filter(
+          (row) =>
+            row.kind === 'model' &&
+            row.issues.length === 0 &&
+            read.candidates.some((performance) =>
+              [
+                'providerModelId',
+                'channel',
+                'region',
+                'modelId',
+                'modelRevisionId',
+                'modelAliasId',
+              ].every((key) => performance.payload[key] === row.payload[key]),
+            ),
+        )
+        for (const model of models)
+          if (
+            (await contentHash(
+              { payload: model.payload, issues: model.issues },
+              this.dependencies.hasher,
+            )) !== model.contentHash
+          )
+            throw new PlatformError('INTEGRITY_VIOLATION')
+        await tx.publications.includeCandidates(models.map((row) => row.id))
+        if (models.length)
+          await tx.pipeline?.event(
+            read.run.id,
+            context.requestId,
+            'performance_model_observations_verified',
+            { candidateIds: models.map((row) => row.id) },
+            context.now,
+          )
+      }
       await recordAuditEvent(
         context,
         {

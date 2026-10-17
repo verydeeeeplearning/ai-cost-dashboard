@@ -1,0 +1,36 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+stderr | test/integration/http/enterprise/decision-monitor-samples.test.ts > 고정 comparison의 실제 SQL monitor 소비 > 합성 feed 정상 등록 후 같은 transaction에서 실제 관측시각으로 작업을 저장하고 재수집으로 정상 기간을 늘리지 않습니다
+monitor SQL 진단 {"message":"column reference \"cp.payload\" is ambiguous","code":"42702","where":"PL/pgSQL function validate_decision_work_signal_v3() line 27 at SQL statement"}
+
+ ❯ |db| test/integration/http/enterprise/decision-monitor-samples.test.ts (1 test | 1 failed) 19875ms
+   ❯ 고정 comparison의 실제 SQL monitor 소비 (1)
+     × 합성 feed 정상 등록 후 같은 transaction에서 실제 관측시각으로 작업을 저장하고 재수집으로 정상 기간을 늘리지 않습니다 19874ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-monitor-samples.test.ts > 고정 comparison의 실제 SQL monitor 소비 > 합성 feed 정상 등록 후 같은 transaction에서 실제 관측시각으로 작업을 저장하고 재수집으로 정상 기간을 늘리지 않습니다
+AssertionError: {"code":"INTERNAL_ERROR","message":"작업을 완료하지 못했다. 문제가 계속되면, 관리자에게 요청 ID를 전달한다.","retryable":false,"requestId":"project-http-9"}
+
+500 !== 201
+
+
+- Expected
++ Received
+
+- 201
++ 500
+
+ ❯ createDecisionFollowupSqlFixture test/support/decision-followup-sql.ts:34:12
+
+ ❯ test/integration/http/enterprise/decision-monitor-samples.test.ts:19:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  00:37:19
+   Duration  28.78s (tests 69%, transform 24%, import 7%)
+

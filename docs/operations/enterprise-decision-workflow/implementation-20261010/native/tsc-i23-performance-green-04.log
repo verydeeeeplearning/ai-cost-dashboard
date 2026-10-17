@@ -1,0 +1,48 @@
+{
+  "output": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\enterprise-decision-workflow\\implementation-20261010\\native\\tsc-i23-performance-1791849503232-71181498-2fd4-4358-a670-91bc7d980d3e.json",
+  "status": "failed",
+  "seedMs": 132954.2683,
+  "batchMs": 79524.65109999999,
+  "results": [
+    {
+      "operation": "summary",
+      "samples": 7,
+      "expectedSamples": 7,
+      "correctSamples": 7,
+      "p95Ms": 77479.17260000002,
+      "targetMs": 2000,
+      "status": "failed",
+      "targetPassed": false,
+      "errors": []
+    },
+    {
+      "operation": "preview",
+      "samples": 7,
+      "expectedSamples": 7,
+      "correctSamples": 7,
+      "p95Ms": 77848.071,
+      "targetMs": 3000,
+      "status": "failed",
+      "targetPassed": false,
+      "errors": []
+    },
+    {
+      "operation": "enqueue",
+      "samples": 6,
+      "expectedSamples": 6,
+      "correctSamples": 6,
+      "p95Ms": 79523.63279999999,
+      "targetMs": 2000,
+      "status": "failed",
+      "targetPassed": false,
+      "errors": []
+    }
+  ],
+  "failure": null,
+  "failureStackFrames": [],
+  "seedProgress": {
+    "stage": "ready",
+    "workloadIndex": null,
+    "completedWorkloads": 50
+  }
+}

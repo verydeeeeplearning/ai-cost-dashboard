@@ -1,0 +1,25 @@
+PRESENTATION_BUILD {"runId":"21cc9af4-5c58-4265-a726-4edbf10a2c81","workspace":"C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\.data\\enterprise-test-runs\\21cc9af4-5c58-4265-a726-4edbf10a2c81\\build-workspace"}
+▲ Next.js 16.3.8 (webpack)
+⚠ Warning: Next.js inferred your workspace root, but it may not be correct.
+ We detected multiple lockfiles and selected the directory of C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\pnpm-lock.yaml as the root directory.
+ To silence this warning, set `outputFileTracingRoot` in your Next.js config, or consider removing one of the lockfiles if it's not needed.
+   See https://nextjs.org/docs/app/api-reference/config/next-config-js/output#caveats for more information.
+ Detected additional lockfiles: 
+   * C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\.data\enterprise-test-runs\21cc9af4-5c58-4265-a726-4edbf10a2c81\build-workspace\pnpm-lock.yaml
+
+✓ Running next.config.ts took 84ms
+- Experiments (use with caution):
+  · cpus: 2
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 2.1min
+  Running TypeScript ...
+next.config.ts(8,33): error TS2345: Argument of type 'string | undefined' is not assignable to parameter of type 'string'.
+  Type 'undefined' is not assignable to type 'string'.
+next.config.ts(8,66): error TS2345: Argument of type 'string | undefined' is not assignable to parameter of type 'string'.
+  Type 'undefined' is not assignable to type 'string'.
+next.config.ts(9,108): error TS7006: Parameter 'resource' implicitly has an 'any' type.
+next.config.ts(11,36): error TS18048: 'source' is possibly 'undefined'.
+Failed to type check.
+
+PRESENTATION_BUILD_RESULT {"runId":"21cc9af4-5c58-4265-a726-4edbf10a2c81","workspace":"C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\.data\\enterprise-test-runs\\21cc9af4-5c58-4265-a726-4edbf10a2c81\\build-workspace","code":1,"bytes":1756885191}

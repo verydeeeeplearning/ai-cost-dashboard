@@ -1,0 +1,22 @@
+{
+  "status": "actual_postgres_green_source_frozen",
+  "run": "dwi44-analysis-lease-pg-red-01",
+  "actualRed": false,
+  "tests": 2,
+  "passed": true,
+  "vitestSeconds": 63.07,
+  "fixtures": 2,
+  "maxActiveFixtures": 1,
+  "databasePrefix": "dwi44_",
+  "databasePreserved": true,
+  "productsChanged": false,
+  "actualLockBarrier": true,
+  "sameSnapshotRetry": "existing UoW",
+  "currentAuthorityReplayDenied": true,
+  "receiptRollback": true,
+  "sourceHashes": {
+    "test/integration/db/enterprise/decision-analysis-job-concurrency.test.ts": "a0dd1104f14e6ae166763dcd6b988a9ff9fe9b3afa8c9e301d4e3559c83220a3"
+  },
+  "format": "dwi18-model-purpose-format-21",
+  "lint": "dwi18-model-receipt-lint-24"
+}

@@ -10,8 +10,7 @@ import type {
 import type { EvaluatePortfolioInput } from '@/application/enterprise/dtos/portfolio-evaluation'
 import type { AlternativeRevision } from '@/domain/enterprise/alternative'
 import type { ResourcePoolRevision, ResourceUsageRevision } from '@/domain/enterprise/resource-pool'
-import { evaluatePortfolioReview } from '@/application/enterprise/use-cases/evaluate-portfolio'
-import { evaluateArchivedPortfolioReview } from '@/infrastructure/enterprise/archives/enterprise-portfolio-v1.mjs'
+import { evaluatePortfolioAtArtifact } from '@/infrastructure/enterprise/portfolio-engine-registry'
 import { DrizzleTcaEvaluationRepository } from './tca-evaluation-repository'
 import { DrizzleCostLedgerRepository } from './tca-ledger-repository'
 import { NodeSha256Hasher } from '@/infrastructure/hashing/node-sha256-hasher'
@@ -91,9 +90,18 @@ export class DrizzleEnterprisePortfolioRepository implements PortfolioRepository
       const alternative = await cases.getAlternativeRevision(value, choice.alternativeRevisionId),
         evaluation =
           (await evaluations.getById(value, choice.evaluationRunId)) ??
-          (await evaluations.getWorkflowById(value, choice.evaluationRunId))
-      const manifest = evaluation?.document.result.inputManifest
-      const caseInput = manifest && ('caseInput' in manifest ? manifest.caseInput : manifest)
+          (await evaluations.getWorkflowById(value, choice.evaluationRunId)) ??
+          (await evaluations.getSupplyChainById(value, choice.evaluationRunId))
+      const caseInput =
+        evaluation?.document.format === 'ai-cost-dashboard/token-supply-chain-evaluation'
+          ? {
+              alternativeRevisions:
+                evaluation.document.inputManifest.input.canonicalInput.alternatives,
+            }
+          : evaluation?.document.result.inputManifest &&
+            ('caseInput' in evaluation.document.result.inputManifest
+              ? evaluation.document.result.inputManifest.caseInput
+              : evaluation.document.result.inputManifest)
       if (
         !alternative ||
         !evaluation ||
@@ -313,9 +321,11 @@ export class DrizzleEnterprisePortfolioRepository implements PortfolioRepository
       document.result.inputManifest.portfolioPayloadHash !== portfolio.payloadHash
     )
       throw new PlatformError('INTEGRITY_VIOLATION')
-    const recomputed = await (
-      document.version === 1 ? evaluateArchivedPortfolioReview : evaluatePortfolioReview
-    )(await this.inputs(portfolio), new NodeSha256Hasher())
+    const recomputed = await evaluatePortfolioAtArtifact(
+      document,
+      await this.inputs(portfolio),
+      new NodeSha256Hasher(),
+    )
     assertInvestmentRows(document, recomputed)
     return document
   }
@@ -467,6 +477,16 @@ export class DrizzleEnterprisePortfolioRepository implements PortfolioRepository
       evaluation = await this.getEvaluation(value, value.evaluationRunId)
     if (!portfolio || !evaluation) throw new PlatformError('NOT_FOUND')
     await this.lockPortfolio(value, portfolio.entityId)
+    const identity = await this.getById(
+      { organizationId: value.organizationId, dataMode: value.dataMode },
+      portfolio.entityId,
+    )
+    if (
+      !identity ||
+      identity.archivedAt !== null ||
+      !sameInvestmentId(identity.currentRevisionId, value.portfolioRevisionId)
+    )
+      throw new PlatformError('STALE_REVISION')
     const current = await this.getCurrentAuthorization(value, portfolio.entityId)
     if (!sameInvestmentId(current?.id ?? null, input.expectedCurrentAuthorizationId)) return false
     const active = (
@@ -548,6 +568,16 @@ export class DrizzleEnterprisePortfolioRepository implements PortfolioRepository
       evaluation = await this.getEvaluation(value, value.evaluationRunId)
     if (!portfolio || !evaluation) throw new PlatformError('NOT_FOUND')
     await this.lockPortfolio(value, portfolio.entityId)
+    const identity = await this.getById(
+      { organizationId: value.organizationId, dataMode: value.dataMode },
+      portfolio.entityId,
+    )
+    if (
+      !identity ||
+      identity.archivedAt !== null ||
+      !sameInvestmentId(identity.currentRevisionId, value.portfolioRevisionId)
+    )
+      throw new PlatformError('STALE_REVISION')
     const head = (
       await this.database.execute(
         sql`select decision_record_id from enterprise_portfolio_authorization_heads where portfolio_id=${portfolio.entityId}`,

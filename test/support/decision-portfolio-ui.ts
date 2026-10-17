@@ -46,9 +46,24 @@ export function decisionPortfolioUiFixture(): DecisionPortfolioView {
     portfolioRevisionId: revision.id,
     createdAt: '2026-10-11T00:00:00Z',
     document,
+    display: {
+      portfolioName: revision.name,
+      portfolioRevisionNo: revision.revisionNo,
+      period: revision.period,
+      currency: revision.currency,
+      selectedChoiceCount: revision.selectedChoiceIds.length,
+    },
     choices: revision.choices.map((choice) => ({
       ...choice,
       selected: revision.selectedChoiceIds.includes(choice.id),
+      display: {
+        caseId: portfolioAlternatives.find((row) => row.id === choice.alternativeRevisionId)!
+          .caseRevisionId,
+        caseName: `고정 안건 ${revision.choices.indexOf(choice) + 1}`,
+        alternativeName: portfolioAlternatives.find(
+          (row) => row.id === choice.alternativeRevisionId,
+        )!.name,
+      },
     })),
     g08: {
       period: revision.period,
@@ -79,12 +94,14 @@ export function decisionPortfolioUiFixture(): DecisionPortfolioView {
           portfolioRevisionId: revision.id,
           createdAt: evaluation.createdAt,
           document,
+          display: evaluation.display,
         },
         {
           id: uid(701),
           portfolioRevisionId: revision.id,
           createdAt: evaluation.createdAt,
           document: { ...document, fingerprint: 'e'.repeat(64) },
+          display: evaluation.display,
         },
       ],
       nextCursor: null,

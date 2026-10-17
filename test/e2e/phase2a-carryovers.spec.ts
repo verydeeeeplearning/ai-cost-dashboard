@@ -1,4 +1,5 @@
 import { openExample } from '../support/example-page'
+import { enterpriseTestArtifactDirectory } from '../support/enterprise-test-storage'
 import { mkdir } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { expect, test } from '@playwright/test'
@@ -19,7 +20,7 @@ test('요약 재계산 실패의 현재 표시와 흐림 표시를 비교용으�
   await form.getByLabel('누적 예산(USD)').fill('2000000')
   await form.getByRole('button', { name: '적용' }).click()
   await expect(page.getByRole('alert').filter({ hasText: '이전 입력 기준' })).toBeVisible()
-  const directory = resolve('captures/phase2b-5-9')
+  const directory = enterpriseTestArtifactDirectory('main-summary-failure')
   await mkdir(directory, { recursive: true })
   await page.screenshot({ path: resolve(directory, 'summary-failure-current.png') })
   await page.addStyleTag({
@@ -77,7 +78,7 @@ test('스크롤 막대 공간을 확보한 공개 화면 6개를 해상도 5개�
   page,
 }) => {
   test.setTimeout(120_000)
-  const directory = resolve('captures/phase2b-5-9/public')
+  const directory = enterpriseTestArtifactDirectory('main-public-layout')
   await mkdir(directory, { recursive: true })
   for (const [width, height] of [
     [2560, 1440],

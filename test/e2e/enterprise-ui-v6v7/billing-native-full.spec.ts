@@ -1,4 +1,9 @@
+import {
+  enterpriseUiOrigin,
+  enterpriseUiOutputRoot,
+} from '../../support/enterprise-ui-runtime-paths'
 import { test, expect, type Page, type APIRequestContext } from '@playwright/test'
+import { expectServerErrorDetails } from './server-error-details'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { createHash } from 'node:crypto'
@@ -11,7 +16,7 @@ const org = '00000000-0000-4000-8000-000000000201',
   base = `/api/organizations/${org}/enterprise`,
   headers = { Authorization: 'Bearer synthetic-session', 'x-ui-next-http': '1' },
   output = resolve(
-    process.env.ENTERPRISE_UI_REPAIR_OUTPUT ?? 'output/enterprise-ui-v6v7/j07-j08-native/browser',
+    enterpriseUiOutputRoot('output/enterprise-ui-v6v7/j07-j08-native/browser'),
     'billing-native',
   )
 test.skip(process.env.ENTERPRISE_UI_J07_NATIVE !== 'true', '전용 same-service native fixture 필요')
@@ -293,7 +298,7 @@ test('J07 같은 청구 업무 공수·품질/가치→native 원장→새 TC/Ec
   const replay = await request.post(materializeCommand.path, {
     headers: {
       ...headers,
-      Origin: 'http://localhost:3192',
+      Origin: enterpriseUiOrigin(3192, 'localhost'),
       'Idempotency-Key': materializeCommand.key!,
     },
     data: materializeCommand.body,
@@ -308,7 +313,7 @@ test('J07 같은 청구 업무 공수·품질/가치→native 원장→새 TC/Ec
   const deniedReplay = await request.post(materializeCommand.path, {
     headers: {
       ...headers,
-      Origin: 'http://localhost:3192',
+      Origin: enterpriseUiOrigin(3192, 'localhost'),
       'Idempotency-Key': materializeCommand.key!,
     },
     data: materializeCommand.body,
@@ -327,7 +332,8 @@ test('J07 같은 청구 업무 공수·품질/가치→native 원장→새 TC/Ec
   await page.setViewportSize({ width: 390, height: 844 })
   await page.reload()
   await expect(page.getByTestId('server-native-economic')).toContainText(secondEconomicId)
-  await page.getByRole('link', { name: '업무·검토 요약', exact: true }).click()
+  await page.getByRole('button', { name: '전사 메뉴', exact: true }).click()
+  await page.getByRole('link', { name: '결정 현황', exact: true }).click()
   await page.waitForURL('**/screens/overview*')
   await page.goBack()
   await expect(page.getByTestId('server-native-economic')).toContainText(secondEconomicId)
@@ -335,7 +341,7 @@ test('J07 같은 청구 업무 공수·품질/가치→native 원장→새 TC/Ec
   await page.screenshot({ path: resolve(output, 'billing-native-mobile.png'), fullPage: true })
   await request.post('/__ui-fixture/control', { headers, data: { memberStatus: 'removed' } })
   await billing.getByRole('button', { name: '현재 권한으로 청구 다시 조회', exact: true }).click()
-  await expect(billing.getByRole('alert')).toContainText('HTTP 404')
+  await expectServerErrorDetails(billing, 'HTTP 404')
   await expect(page.getByTestId('billing-native-ledger')).toHaveCount(0)
   await expect(page.getByTestId('billing-native-tc')).toHaveCount(0)
   await expect(page.getByTestId('server-native-economic')).toHaveCount(0)

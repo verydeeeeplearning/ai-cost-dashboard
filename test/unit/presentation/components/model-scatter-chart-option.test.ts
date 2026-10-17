@@ -103,4 +103,44 @@ describe('scatterOptionOf', () => {
   it('정보 상자의 문구를 HTML로 해석하지 않도록 바꾼다', () => {
     expect(scatterTooltipHtml(tooltip)).toContain('A&#60;b&#62; · Lab')
   })
+
+  it('밀집한 점의 좌표와 전체 이름을 보존하고, 겹치는 이름표를 숨겨도 강조 상태에서 확인할 수 있습니다', () => {
+    const denseSpec: ModelScatterSpec = {
+      ...spec,
+      points: spec.points.map((point) => ({
+        ...point,
+        x: 0.1,
+        y: 140,
+        name: `${point.name} 전체 모델 이름`,
+        tooltip: { ...point.tooltip, model: `${point.name} 전체 모델 이름` },
+      })),
+    }
+    const option = scatterOptionOf(denseSpec, colors) as {
+      series: {
+        labelLayout?: { hideOverlap: boolean }
+        emphasis?: { label: { show: boolean } }
+        data: {
+          value: number[]
+          name: string
+          tooltip: typeof tooltip
+          label: { formatter: string }
+        }[]
+      }[]
+      tooltip: { formatter: (params: { data: { tooltip: typeof tooltip } }) => string }
+    }
+    const scatter = option.series.slice(1)
+
+    expect(option.series[0]!.data).toEqual(spec.frontier.map(({ x, y }) => [x, y]))
+    expect(scatter.every((series) => series.labelLayout?.hideOverlap)).toBe(true)
+    expect(scatter.every((series) => series.emphasis?.label.show)).toBe(true)
+    const points = scatter.flatMap((series) => series.data)
+    expect(points).toHaveLength(denseSpec.points.length)
+    for (const point of denseSpec.points) {
+      const rendered = points.find(({ name }) => name === point.name)!
+      expect(rendered.value).toEqual([point.x, point.y])
+      expect(rendered.label.formatter).toBe(point.name)
+      expect(rendered.tooltip).toEqual(point.tooltip)
+      expect(option.tooltip.formatter({ data: rendered })).toContain(point.name)
+    }
+  })
 })

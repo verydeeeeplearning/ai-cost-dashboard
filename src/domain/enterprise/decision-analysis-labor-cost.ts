@@ -5,7 +5,7 @@ import { unknownCost } from '@/domain/value-objects/cost-value'
 
 /** 표시용 시간당 단가를 다시 곱하지 않고 원래 임금·시간 분모로 최종 비용을 계산합니다. */
 export function decisionAnalysisLaborCost(
-  basis: DecisionAnalysisLaborBasis,
+  basis: Pick<DecisionAnalysisLaborBasis, 'selection' | 'reference' | 'pinHash'>,
   period: EnterprisePeriod,
   minutes: string,
   syntheticDependency: boolean,

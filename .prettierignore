@@ -42,6 +42,16 @@ reviewed-sources.json
 # 수집 커넥터 계약 시험의 실제 공개 응답이다. 원문 바이트를 유지한다(2D 7-1).
 test/support/ingestion/
 
+# 고정 METR 원문과 별도 숫자·날짜 투영의 출처 해시를 유지합니다.
+test/fixtures/model-performance/metr-20261013/
+src/infrastructure/reference-data/model-benchmarks/metr/2026-10-13-pinned.json
+
+# 원문 복원 stage와 guard·coverage 원기록은 실행 당시 bytes를 유지합니다.
+output/legacy-projection-78258-preservation-20261013/
+output/token-supply-chain-final-quality-20261013/native/
+# 기존 비밀값 가림 실행기의 config 경로만 바꾼 검증용 사본입니다.
+output/token-supply-chain-final-quality-20261013/platform-runner.mjs
+
 # TCA 설계의 고정 원문·독립 시안·검토 증거는 원본 바이트를 유지한다.
 docs/design/tca-clustermax/
 
@@ -257,6 +267,7 @@ docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi2
 docs/operations/enterprise-ai-economics/provider-input-consumers/native/**
 
 # 재개 전후의 RED/GREEN 원본 출력과 저장 감시 기록을 보존합니다.
+docs/operations/enterprise-decision-workflow/implementation-20261010/native/**
 docs/operations/enterprise-ai-economics/canonical-bridge-seed/native/**
 docs/operations/enterprise-ai-economics/resume-20261010/native/**
 docs/operations/enterprise-decision-workflow/implementation-20261010/native/dwi23-browser/**
@@ -292,3 +303,43 @@ src/infrastructure/enterprise/archives/enterprise-portfolio-v1.mjs
 src/infrastructure/enterprise/archives/enterprise-portfolio-v1.json
 # 생성기가 원문 바이트를 대사하는 portfolio manifest입니다.
 src/application/enterprise/portfolio-engine-artifact.json
+
+# 저장한 실행 증거·검증 도구·복원 사본은 원래 바이트와 기록된 SHA256을 보존합니다.
+docs/operations/enterprise-decision-workflow/implementation-20261010/**/*.json
+docs/operations/enterprise-decision-workflow/full-delivery-20261011/*.json
+docs/handoff/20261011-pause/*.json
+docs/operations/enterprise-decision-workflow/plan-20261010/validation.json
+docs/operations/enterprise-decision-workflow/plan-detail-20261010/validation.json
+docs/operations/enterprise-decision-workflow/plan-execution-detail-20261010/*.json
+output/
+
+# 고정 공개 원문과 생성 계산 아카이브는 parser·artifact 검사로 검증합니다.
+src/infrastructure/reference-data/public-economic/**/*.json
+src/infrastructure/enterprise/archives/
+src/infrastructure/tca/archives/
+src/infrastructure/import/archives/
+src/application/enterprise/decision-multi-axis-engine-artifact.json
+
+# ACP UI 변경 전 원문·SHA와 검증 원문은 기록한 바이트를 보존합니다.
+docs/operations/acp-ui-20261012/
+docs/operations/acp-analysis-20261012/
+# 이전 Main E2E의 잘못된 출력 경로에 남은 원문도 삭제·재서식하지 않습니다.
+undefined/shell-context/mobile.json
+
+# 공급망 구현 전에 보존한 원문·bundle은 SHA 검증을 따릅니다.
+src/infrastructure/enterprise/archives/decision-analysis-e6ea.mjs
+src/infrastructure/enterprise/archives/decision-analysis-e6ea.json
+src/infrastructure/enterprise/archives/decision-workflow-f22c.mjs
+src/infrastructure/enterprise/archives/decision-workflow-f22c.json
+src/infrastructure/enterprise/archives/enterprise-portfolio-e5787.mjs
+src/infrastructure/enterprise/archives/enterprise-portfolio-e5787.json
+src/infrastructure/enterprise/archives/decision-multi-axis-26e4.mjs
+src/infrastructure/enterprise/archives/decision-multi-axis-26e4.json
+
+# 과거 6e7e61 계산의 캡처 원문은 기록한 바이트를 보존합니다.
+test/support/fixtures/supply-chain-6e7e61-replay.json
+
+# 검산 입력·실행 응답·소스 체크포인트와 복원 기록은 기록한 원문 바이트를 보존합니다.
+docs/operations/customer-presentation-scenarios/**/*.json
+docs/plans/customer-presentation-scenarios/plan-validation.json
+docs/maintenance/repository-cleanup/**/*.json

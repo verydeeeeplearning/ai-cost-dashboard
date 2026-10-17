@@ -405,7 +405,7 @@ export class DrizzleBillingLedgerMaterializationRepository implements BillingLed
       return
     }
     // A new composed ledger may reference an immutable billing line without changing its original proof.
-    for (const line of ledger.lines) await this.verifyLine(line, ancestors)
+    await this.verifyLines(ledger.lines, ancestors)
   }
   /** Current adoption only: do not rewrite or invalidate a historical v1 read. */
   async validateEconomicEvents(ledger: CostLedgerRevision) {
@@ -465,6 +465,72 @@ export class DrizzleBillingLedgerMaterializationRepository implements BillingLed
         if (seen.has(eventId))
           throw new PlatformError('VALIDATION_FAILED', 'DUPLICATE_ECONOMIC_EVENT')
         seen.add(eventId)
+      }
+    }
+  }
+  /** 같은 검증 호출의 조회만 묶습니다. 없는 binding은 다음 호출에 저장하지 않습니다. */
+  async verifyLines(
+    lines: readonly CostLineRevision[],
+    ancestors: ReadonlySet<string> = new Set(),
+  ) {
+    const groups = new Map<string, CostLineRevision[]>()
+    for (const line of lines) {
+      const key = canonicalJson([line.organizationId, line.dataMode])
+      const group = groups.get(key) ?? []
+      group.push(line)
+      groups.set(key, group)
+    }
+    for (const group of groups.values()) {
+      const scope = group[0]!
+      const ids = [...new Set(group.map((line) => line.id))]
+      const bindings = new Map<string, Set<string>>()
+      for (let offset = 0; offset < ids.length; offset += 500) {
+        const chunk = ids.slice(offset, offset + 500)
+        const result = await this.db.execute(sql`
+          select id,organization_id,data_mode,payload->'lines' as bound_lines from billing_ledger_materializations
+          where organization_id=${scope.organizationId} and data_mode=${scope.dataMode} and (${sql.join(
+            chunk.map(
+              (id) =>
+                sql`payload->'lines' @> ${JSON.stringify([{ costLineRevisionId: id }])}::jsonb`,
+            ),
+            sql` or `,
+          )})
+        `)
+        for (const row of result.rows) {
+          if (
+            row.organization_id !== scope.organizationId ||
+            row.data_mode !== scope.dataMode ||
+            !Array.isArray(row.bound_lines)
+          )
+            fail()
+          let matched = false
+          for (const binding of row.bound_lines) {
+            if (typeof binding !== 'object' || binding === null) fail()
+            const id = (binding as Record<string, unknown>).costLineRevisionId
+            if (typeof id !== 'string' || !chunk.includes(id)) continue
+            matched = true
+            const found = bindings.get(id) ?? new Set<string>()
+            found.add(String(row.id))
+            bindings.set(id, found)
+          }
+          if (!matched) fail()
+        }
+      }
+      for (const line of group) {
+        const matching = bindings.get(line.id)
+        if (!matching?.size) {
+          if (
+            line.sourceLineKey.startsWith('billing:') ||
+            line.tags.some((tag) => tag.startsWith('billing_'))
+          )
+            fail()
+          continue
+        }
+        for (const id of matching) {
+          const value = await this.load(line, id, ancestors)
+          if (!value) fail()
+          await this.checkLine(value, line)
+        }
       }
     }
   }

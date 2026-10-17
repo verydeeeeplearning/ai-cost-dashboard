@@ -1,0 +1,34 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/db/enterprise/supply-chain-backup-restore.test.ts (2 tests | 1 failed | 1 skipped) 17199ms
+   ❯ 실제 격리 PostgreSQL의 새 명령 저장 경쟁 (1)
+     × 서로 다른 연결의 동일 N06·N07 key와 case CAS가 중복·부분 쓰기를 남기지 않습니다 17196ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/db/enterprise/supply-chain-backup-restore.test.ts > 실제 격리 PostgreSQL의 새 명령 저장 경쟁 > 서로 다른 연결의 동일 N06·N07 key와 case CAS가 중복·부분 쓰기를 남기지 않습니다
+AssertionError: expected NaN to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ NaN
+
+ ❯ test/integration/db/enterprise/supply-chain-backup-restore.test.ts:428:75
+    426|         const beforeEdit = await counts()
+    427|         expect(beforeEdit.evaluations - initial.evaluations).toBe(1)
+    428|         expect(beforeEdit.evaluationLinks - beforeFreeze.evaluationLin…
+       |                                                                           ^
+    429|         expect(beforeEdit.audits - beforeFreeze.audits).toBe(1)
+    430|         const fields = supplyChainCaseRevisionFields(f.view)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 skipped (2)
+   Start at  08:50:12
+   Duration  26.82s (tests 64%, transform 27%, import 8%)
+

@@ -241,7 +241,7 @@ export function OverviewScreen({
             <p>{memo.length} / 500 · 메모는 현재 화면의 초안입니다.</p>
             <ScreenNotice title={demo ? '품질 자료 확인 필요' : '자료 연결 미입수'}>
               {demo
-                ? '고객 실행·성과를 확인한 자료가 아닙니다. 모든 수치는 합성 시연 자료입니다.'
+                ? '고객 실행·성과를 확인한 자료가 아닙니다.'
                 : '해당 업무·안건의 원가, 완료 기준과 측정 자료를 연결해야 합니다.'}
             </ScreenNotice>
             <div className={styles.actions}>

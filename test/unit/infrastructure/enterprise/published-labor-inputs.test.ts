@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { PublishedPublicEconomicRegistry } from '@/infrastructure/enterprise/published-public-economic-registry'
+import { kepcoElectricitySnapshot } from '@/infrastructure/enterprise/kepco-public-electricity-leaf'
 import { ReadPublicEconomicInputs } from '@/application/enterprise/use-cases/read-public-economic-inputs'
 import { calculateLaborCostReference } from '@/domain/enterprise/labor-cost-reference'
 import { evidenceRights, fixedEvidenceRevision } from '../../../support/enterprise-evidence'
@@ -30,9 +31,30 @@ describe('공통 공개 자료 경로의 고용노동부 임금 입력', () => {
       expectedUnit: 'KRW/kWh',
       conditions: { country: 'KR' },
     })
-    expect(result.items).toHaveLength(1)
-    expect(result.items[0]).toMatchObject({ input: null, inputStatus: 'restricted' })
-    expect(result.items[0]!.assessment.reasons).toContain('EFFECTIVE_PERIOD_UNCONFIRMED')
+    expect(result.items.map((item) => item.metadata.revisionId).sort()).toEqual([
+      'kepco-general-a2-2026-05-26',
+      'kepco-tariff-2024-07-01',
+    ])
+    for (const item of result.items) {
+      expect(item).toMatchObject({
+        input: null,
+        inputStatus: 'restricted',
+        assessment: { canEstimate: false },
+      })
+      expect(item.assessment.reasons).toContain('EFFECTIVE_PERIOD_UNCONFIRMED')
+    }
+    expect(kepcoElectricitySnapshot().rights).toMatchObject({
+      purposeScope: 'enterprise_commercial_reuse',
+      decisionBasis: 'product_policy_blocks_enterprise_reuse_without_separate_permission',
+      permissions: {
+        read: 'unconfirmed',
+        store: 'denied',
+        process: 'denied',
+        internal_report: 'denied',
+        external_report: 'denied',
+        redistribute: 'denied',
+      },
+    })
   })
   it('자료가 등록되어도 출처와 현재 권리 확인 전에는 계산값을 반환하지 않는다', async () => {
     const registry = new PublishedPublicEconomicRegistry({ findSourceRevision: async () => null })

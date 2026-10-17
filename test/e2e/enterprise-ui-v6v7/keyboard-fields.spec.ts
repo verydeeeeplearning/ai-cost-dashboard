@@ -1,3 +1,4 @@
+import { enterpriseUiOutputRoot } from '../../support/enterprise-ui-runtime-paths'
 import { test, expect } from '@playwright/test'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { MAX_DECIMAL_TEXT_LENGTH } from '@/application/enterprise/ui-number-input'
@@ -49,7 +50,7 @@ test('소유 키보드·오류 복원: Goodput 음수/자릿수·작은 양수/�
   await expect(actual).toBeFocused()
   await page.reload()
   await expect(actual).toHaveAttribute('aria-selected', 'true')
-  const out = `${process.env.ENTERPRISE_UI_REPAIR_OUTPUT}/keyboard-fields`
+  const out = `${enterpriseUiOutputRoot('output/enterprise-ui-v6v7/final')}/keyboard-fields`
   await mkdir(out, { recursive: true })
   await page.screenshot({ path: `${out}/review-view.png`, fullPage: true })
   await writeFile(

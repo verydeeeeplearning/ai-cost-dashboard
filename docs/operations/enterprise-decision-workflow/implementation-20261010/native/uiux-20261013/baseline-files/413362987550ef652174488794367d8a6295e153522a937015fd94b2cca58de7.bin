@@ -1,0 +1,103 @@
+{
+  "name": "ai-cost-dashboard",
+  "version": "0.1.0",
+  "private": true,
+  "description": "의사결정 중심 AI 비용 대시보드",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "packageManager": "pnpm@10.29.2",
+  "scripts": {
+    "graft": "node scripts/graft.mjs",
+    "graft:build": "node scripts/graft.mjs build",
+    "graft:check": "node scripts/graft.mjs check",
+    "graft:map": "node scripts/graft.mjs map",
+    "dev": "next dev",
+    "dev:platform": "node --env-file=.env.platform.local node_modules/next/dist/bin/next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint:arch": "depcruise src --config .dependency-cruiser.cjs",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "test:scraping": "uv run --with scrapling[fetchers]==0.4.15 python -X utf8 -m unittest discover -s test/python -v",
+    "test:e2e": "playwright test",
+    "test:e2e:platform": "playwright test --config playwright.platform.config.ts",
+    "screens": "node scripts/capture-screens.mjs",
+    "db:generate": "drizzle-kit generate",
+    "decision:artifact:check": "node scripts/decision-workflow-artifact.mjs",
+    "db:check": "drizzle-kit check && tsx scripts/db-drift-check.ts",
+    "benchmarks:snapshot": "tsx scripts/benchmark-snapshot.ts",
+    "models:snapshot": "tsx scripts/model-performance-snapshot.ts",
+    "models:cross-check": "node --env-file-if-exists=.env.local --import tsx scripts/model-cross-check.ts",
+    "check:static": "node scripts/check-static-routes.mjs && node scripts/check-client-bundle.mjs && node scripts/tca-engine-artifact.mjs && node scripts/archive-tca-engine.mjs && node scripts/archive-tca-95fe-engine.mjs && node scripts/archive-tca-979377-engine.mjs && node scripts/archive-legacy-projection-92e21d.mjs && node scripts/legacy-plan-projection-artifact.mjs && node scripts/archive-tca-953320-engine.mjs && node scripts/archive-legacy-projection-aaa49a.mjs && node scripts/archive-tca-11a0b9-engine.mjs && node scripts/archive-tca-63f660-engine.mjs && node scripts/archive-legacy-projection-7bf631.mjs && node scripts/billing-parser-artifact.mjs && node scripts/decision-workflow-artifact.mjs && node scripts/archive-tca-a9065b-engine.mjs && node scripts/archive-legacy-projection-b93c41.mjs && node scripts/archive-tca-5aca7d-engine.mjs && node scripts/archive-legacy-projection-735568.mjs && node scripts/archive-tca-e2b887-engine.mjs && node scripts/archive-legacy-projection-aed0b3.mjs && node scripts/decision-analysis-artifact.mjs && node scripts/decision-multi-axis-artifact.mjs && node scripts/archive-decision-analysis-b03f-engine.mjs && node scripts/archive-tca-c613be-engine.mjs && node scripts/archive-legacy-projection-789f16.mjs && node scripts/archive-decision-analysis-f411-engine.mjs --check && node scripts/archive-decision-analysis-72a3-engine.mjs && node scripts/archive-decision-analysis-2bfe-engine.mjs && node scripts/archive-decision-analysis-f999-engine.mjs && node scripts/archive-tca-b37661-engine.mjs && node scripts/archive-tca-44ec57-engine.mjs && node scripts/archive-legacy-projection-47ffee.mjs && node scripts/archive-legacy-projection-475de5.mjs && node scripts/portfolio-engine-artifact.mjs && node scripts/archive-enterprise-portfolio-v1-engine.mjs && node scripts/supply-chain-artifact.mjs && node scripts/archive-decision-analysis-e6ea-engine.mjs && node scripts/archive-decision-workflow-f22c-engine.mjs && node scripts/archive-enterprise-portfolio-e5787-engine.mjs && node scripts/archive-decision-multi-axis-26e4-engine.mjs && node scripts/archive-token-supply-chain-format-pins.mjs && node scripts/archive-legacy-projection-78258.mjs",
+    "tca:artifact:check": "node scripts/tca-engine-artifact.mjs && node scripts/archive-tca-95fe-engine.mjs && node scripts/archive-tca-979377-engine.mjs && node scripts/archive-legacy-projection-92e21d.mjs && node scripts/legacy-plan-projection-artifact.mjs && node scripts/archive-tca-953320-engine.mjs && node scripts/archive-legacy-projection-aaa49a.mjs && node scripts/archive-tca-11a0b9-engine.mjs && node scripts/archive-legacy-projection-7bf631.mjs && node scripts/archive-tca-a9065b-engine.mjs && node scripts/archive-legacy-projection-b93c41.mjs && node scripts/archive-tca-5aca7d-engine.mjs && node scripts/archive-legacy-projection-735568.mjs && node scripts/archive-tca-e2b887-engine.mjs && node scripts/archive-legacy-projection-aed0b3.mjs && node scripts/archive-tca-c613be-engine.mjs && node scripts/archive-legacy-projection-789f16.mjs && node scripts/archive-tca-b37661-engine.mjs && node scripts/archive-tca-44ec57-engine.mjs && node scripts/archive-legacy-projection-47ffee.mjs && node scripts/archive-legacy-projection-475de5.mjs && node scripts/archive-legacy-projection-78258.mjs",
+    "db:deploy": "tsx scripts/db-deploy.ts",
+    "db:local": "tsx scripts/db-local.ts",
+    "db:backup": "node --conditions=react-server --import tsx scripts/db-backup.ts",
+    "db:restore-check": "node --conditions=react-server --import tsx scripts/db-restore-check.ts",
+    "decision:analysis:artifact:check": "node scripts/decision-analysis-artifact.mjs && node scripts/decision-multi-axis-artifact.mjs && node scripts/archive-decision-analysis-b03f-engine.mjs && node scripts/archive-decision-analysis-f411-engine.mjs --check && node scripts/archive-decision-analysis-72a3-engine.mjs && node scripts/archive-decision-analysis-2bfe-engine.mjs && node scripts/archive-decision-analysis-f999-engine.mjs",
+    "decision:analysis-consumer:local": "tsx scripts/decision-analysis-consumer.ts",
+    "portfolio:artifact:check": "node scripts/portfolio-engine-artifact.mjs && node scripts/archive-enterprise-portfolio-v1-engine.mjs"
+  },
+  "dependencies": {
+    "@aws-sdk/client-pricing": "3.1143.0",
+    "@clerk/localizations": "4.20.0",
+    "@clerk/nextjs": "7.9.7",
+    "@vercel/functions": "3.9.9",
+    "drizzle-orm": "0.45.3",
+    "echarts": "6.1.0",
+    "next": "16.3.8",
+    "pg": "8.23.0",
+    "playwright": "1.63.0",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "server-only": "0.0.1",
+    "zod": "4.6.5"
+  },
+  "devDependencies": {
+    "@clerk/testing": "2.2.39",
+    "@electric-sql/pglite": "0.5.8",
+    "@electric-sql/pglite-socket": "0.2.11",
+    "@electric-sql/pglite-tools": "0.4.8",
+    "@nanonets/graft": "0.21.1",
+    "@playwright/test": "1.63.0",
+    "@testing-library/jest-dom": "7.0.1",
+    "@testing-library/react": "16.3.3",
+    "@testing-library/user-event": "14.6.7",
+    "@types/node": "22.20.4",
+    "@types/pg": "8.23.1",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.1.1",
+    "@vitest/coverage-v8": "5.0.2",
+    "dependency-cruiser": "18.4.0",
+    "drizzle-kit": "0.31.11",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.3.8",
+    "fast-check": "4.10.2",
+    "jsdom": "30.1.1",
+    "prettier": "3.9.9",
+    "standardwebhooks": "1.1.1",
+    "tsx": "4.23.15",
+    "typescript": "6.0.3",
+    "vite": "8.3.1",
+    "vitest": "5.0.2"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "unrs-resolver"
+    ],
+    "patchedDependencies": {
+      "@nanonets/graft@0.21.1": "patches/@nanonets__graft@0.21.1.patch"
+    },
+    "overrides": {
+      "source-map-js": "1.2.2",
+      "sharp": "0.35.5"
+    }
+  }
+}

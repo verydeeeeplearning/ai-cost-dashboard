@@ -1,18 +1,24 @@
 import type { HydrateDecisionSensitivity } from './hydrate-decision-sensitivity'
+import type { HydrateDecisionMultiAxisSensitivity } from './hydrate-decision-multi-axis-sensitivity'
 import { PlatformError } from '@/application/platform/platform-errors'
 import type { RequestContext } from '@/application/platform/request-context'
-import type { DecisionAnalysisFixedInput } from '@/domain/enterprise/analysis-job'
+import type {
+  DecisionAnalysisFixedInput,
+  LegacyDecisionAnalysisFixedInput,
+} from '@/domain/enterprise/analysis-job'
 import { DECISION_COST_DRIVER_POLICY } from '@/domain/enterprise/decision-cost-drivers'
 import type {
   DecisionAnalysisInputResolver,
   DecisionAnalysisJobExecutor,
   EnqueueDecisionAnalysisJobInput,
+  LegacyEnqueueDecisionAnalysisJobInput,
 } from '../ports/decision-analysis-executor'
 import type { EnterpriseReadPorts } from '../ports/enterprise-unit-of-work'
 import type { EnterpriseDecisions } from './decisions'
 import type { HydrateDecisionCostGraphs } from './hydrate-decision-cost-graphs'
 import { DECISION_ANALYSIS_ENGINE_ARTIFACT_HASH } from '../decision-analysis-engine-artifact'
 import { DECISION_COST_GRAPH_ENGINE } from '../decision-cost-graphs'
+import type { ResolveSupplyChainAnalysisJob } from './resolve-supply-chain-analysis-job'
 
 /** 고정 평가에서 조립한 입력만 분석 작업으로 넘깁니다. */
 export class ResolveDecisionAnalysisJob
@@ -23,9 +29,13 @@ export class ResolveDecisionAnalysisJob
       readonly decisions: EnterpriseDecisions
       readonly costGraphs: HydrateDecisionCostGraphs
       readonly sensitivity?: HydrateDecisionSensitivity
+      readonly multiAxis?: HydrateDecisionMultiAxisSensitivity
+      readonly supplyChain?: ResolveSupplyChainAnalysisJob
     },
   ) {}
-  private selection(input: EnqueueDecisionAnalysisJobInput | DecisionAnalysisFixedInput) {
+  private selection(
+    input: LegacyEnqueueDecisionAnalysisJobInput | LegacyDecisionAnalysisFixedInput,
+  ) {
     return {
       scope:
         'scope' in input
@@ -42,7 +52,18 @@ export class ResolveDecisionAnalysisJob
     context: RequestContext,
     input: EnqueueDecisionAnalysisJobInput,
   ): Promise<DecisionAnalysisFixedInput> {
+    if (input.analysisKind === 'supply_chain_comparison') {
+      if (!this.deps.supplyChain) throw new PlatformError('ENGINE_VERSION_UNAVAILABLE')
+      return this.deps.supplyChain.prepare(context, input)
+    }
     if (input.analysisKind === 'sensitivity') {
+      if (input.parameters.axis !== 'monthly_demand') {
+        if (!this.deps.multiAxis)
+          throw new PlatformError('VALIDATION_REQUIRED', 'FIXED_AXIS_POLICY_REQUIRED')
+        return this.deps.multiAxis.prepare(context, input)
+      }
+      if (input.axisPolicyPin || input.parameters.scenarioIds)
+        throw new PlatformError('MALFORMED_REQUEST')
       if (!this.deps.sensitivity || input.comparisonEvaluationRunId)
         throw new PlatformError('VALIDATION_REQUIRED', 'FIXED_SENSITIVITY_MODEL_REQUIRED')
       const fixed = await this.deps.sensitivity.readFixed(
@@ -117,7 +138,16 @@ export class ResolveDecisionAnalysisJob
     tx: EnterpriseReadPorts,
     purpose: 'read' | 'process',
   ) {
+    if (input.analysisKind === 'supply_chain_comparison') {
+      if (!this.deps.supplyChain) throw new PlatformError('ENGINE_VERSION_UNAVAILABLE')
+      return this.deps.supplyChain.requireAccess(context, input, tx, purpose)
+    }
     if (input.analysisKind === 'sensitivity') {
+      if (input.engineVersion === 'decision-multi-axis-sensitivity/1') {
+        if (!this.deps.multiAxis) throw new PlatformError('ENGINE_VERSION_UNAVAILABLE')
+        await this.deps.multiAxis.requireAccess(context, input, tx, purpose)
+        return
+      }
       if (!this.deps.sensitivity) throw new PlatformError('UNSUPPORTED_SCHEMA_VERSION')
       const fixed = await this.deps.sensitivity.requireAccess(context, input, tx, purpose)
       if (input.policyVersion !== fixed.modelPolicy) throw new PlatformError('INTEGRITY_VIOLATION')
@@ -148,14 +178,41 @@ export class ResolveDecisionAnalysisJob
       if (comparison.document.fingerprint !== input.comparisonEvaluationFingerprint)
         throw new PlatformError('INTEGRITY_VIOLATION')
     }
+    // G02의 조건부 기준 모델은 workflow/TCA 밖 공개·운영 원천도 소비합니다.
+    // 읽기·처리는 별도 목적이며 보고 허용을 대신 요구하지 않습니다.
+    if (tx.analysisModels) {
+      for (const evaluationRunId of [input.evaluationRunId, input.comparisonEvaluationRunId].filter(
+        (id): id is string => id !== null,
+      )) {
+        const model = await tx.analysisModels.getByEvaluation(selection.scope, evaluationRunId)
+        if (!model) continue
+        if (!this.deps.sensitivity) throw new PlatformError('UNSUPPORTED_SCHEMA_VERSION')
+        await this.deps.sensitivity.requireFixedAccess(context, model, tx, purpose)
+      }
+    }
   }
   async execute(context: RequestContext, input: DecisionAnalysisFixedInput) {
+    if (input.analysisKind === 'supply_chain_comparison') {
+      if (!this.deps.supplyChain) throw new PlatformError('ENGINE_VERSION_UNAVAILABLE')
+      return this.deps.supplyChain.execute(context, input)
+    }
+    if (
+      input.analysisKind === 'sensitivity' &&
+      input.engineVersion === 'decision-multi-axis-sensitivity/1'
+    ) {
+      if (!this.deps.multiAxis) throw new PlatformError('ENGINE_VERSION_UNAVAILABLE')
+      return this.deps.multiAxis.execute(context, input)
+    }
     if (input.analysisKind === 'sensitivity') {
       if (
         !this.deps.sensitivity ||
         input.engineArtifactHash !== DECISION_ANALYSIS_ENGINE_ARTIFACT_HASH ||
         input.engineVersion !== 'decision-sensitivity-search/1' ||
-        !['decision-analysis-model/1', 'decision-analysis-model/2'].includes(input.policyVersion)
+        ![
+          'decision-analysis-model/1',
+          'decision-analysis-model/2',
+          'decision-analysis-model/3',
+        ].includes(input.policyVersion)
       )
         throw new PlatformError('ENGINE_VERSION_UNAVAILABLE')
       const hydrated = await this.deps.sensitivity.execute(context, {

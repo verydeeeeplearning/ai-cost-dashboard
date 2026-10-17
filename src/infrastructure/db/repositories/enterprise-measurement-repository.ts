@@ -1,4 +1,5 @@
 import 'server-only'
+import { memoReadonlyFixedProof } from '../readonly-query-snapshot'
 import { createHash } from 'node:crypto'
 import { sql } from 'drizzle-orm'
 import {
@@ -133,6 +134,19 @@ export class DrizzleEnterpriseMeasurementRepository implements EnterpriseMeasure
     )
     const row = result.rows[0]
     if (row === undefined) return null
+    return memoReadonlyFixedProof(
+      this.database,
+      'measurement',
+      {
+        kind: 'outcome_definition/1',
+        organizationId: scope.organizationId,
+        dataMode: scope.dataMode,
+        row,
+      },
+      () => this.outcomeDefinitionProof(row),
+    )
+  }
+  private async outcomeDefinitionProof(row: Row): Promise<OutcomeDefinitionRevision> {
     const parsed = outcomeDefinitionRevisionSchema.safeParse(row.payload)
     if (!parsed.success) throw new PlatformError('INTEGRITY_VIOLATION')
     this.verified(row, parsed.data)
@@ -167,6 +181,22 @@ export class DrizzleEnterpriseMeasurementRepository implements EnterpriseMeasure
     )
     const row = result.rows[0]
     if (row === undefined) return null
+    return memoReadonlyFixedProof(
+      this.database,
+      'measurement',
+      {
+        kind: 'workload_requirement/1',
+        organizationId: scope.organizationId,
+        dataMode: scope.dataMode,
+        row,
+      },
+      () => this.requirementProof(row, scope),
+    )
+  }
+  private async requirementProof(
+    row: Row,
+    scope: EnterpriseScope,
+  ): Promise<WorkloadRequirementRevision> {
     const parsed = workloadRequirementRevisionSchema.safeParse(row.payload)
     if (!parsed.success) throw new PlatformError('INTEGRITY_VIOLATION')
     const definition = await this.getOutcomeDefinition(scope, parsed.data.definitionRevisionId)
@@ -306,7 +336,19 @@ export class DrizzleEnterpriseMeasurementRepository implements EnterpriseMeasure
     const result = await this.database.execute(
       sql`select * from measurement_imports where id=${importId} and organization_id=${scope.organizationId} and data_mode=${scope.dataMode}`,
     )
-    return result.rows[0] === undefined ? null : this.importRow(result.rows[0], scope)
+    const row = result.rows[0]
+    if (row === undefined) return null
+    return memoReadonlyFixedProof(
+      this.database,
+      'measurement',
+      {
+        kind: 'measurement_import/1',
+        organizationId: scope.organizationId,
+        dataMode: scope.dataMode,
+        row,
+      },
+      () => this.importRow(row, scope),
+    )
   }
   private async lockImport(scope: EnterpriseScope, importId: string): Promise<MeasurementImport> {
     const result = await this.database.execute(
@@ -414,6 +456,9 @@ export class DrizzleEnterpriseMeasurementRepository implements EnterpriseMeasure
       provenance: value.provenance,
       completeness: value.completeness,
       records: value.records,
+      ...(value.workloadResultMetadata !== undefined
+        ? { workloadResultMetadata: value.workloadResultMetadata }
+        : {}),
     })
     if (
       canonicalJson(comparable(record)) !== canonicalJson(comparable(revision)) ||
@@ -469,28 +514,35 @@ export class DrizzleEnterpriseMeasurementRepository implements EnterpriseMeasure
     )
     const row = result.rows[0]
     if (row === undefined) return null
-    const parsed = measurementDatasetRevisionSchema.safeParse(row.payload)
-    if (!parsed.success) throw new PlatformError('INTEGRITY_VIOLATION')
-    const value = parsed.data
-    this.verified(row, value)
-    if (
-      !sameId(row.definition_revision_id, value.definitionRevisionId) ||
-      !sameId(row.source_import_id, value.sourceImportId) ||
-      row.source_hash !== value.sourceHash ||
-      !sameId(row.mapping_revision_id, value.mappingRevisionId) ||
-      !nullableId(row.supersedes_revision_id, value.supersedesRevisionId) ||
-      row.datum_basis !== value.datumBasis ||
-      row.synthetic_dependency !== value.provenance.syntheticDependency
+    return memoReadonlyFixedProof(
+      this.database,
+      'measurement',
+      { organizationId: scope.organizationId, dataMode: scope.dataMode, row },
+      async () => {
+        const parsed = measurementDatasetRevisionSchema.safeParse(row.payload)
+        if (!parsed.success) throw new PlatformError('INTEGRITY_VIOLATION')
+        const value = parsed.data
+        this.verified(row, value)
+        if (
+          !sameId(row.definition_revision_id, value.definitionRevisionId) ||
+          !sameId(row.source_import_id, value.sourceImportId) ||
+          row.source_hash !== value.sourceHash ||
+          !sameId(row.mapping_revision_id, value.mappingRevisionId) ||
+          !nullableId(row.supersedes_revision_id, value.supersedesRevisionId) ||
+          row.datum_basis !== value.datumBasis ||
+          row.synthetic_dependency !== value.provenance.syntheticDependency
+        )
+          throw new PlatformError('INTEGRITY_VIOLATION')
+        const definition = await this.getOutcomeDefinition(scope, value.definitionRevisionId)
+        if (definition === null) throw new PlatformError('INTEGRITY_VIOLATION')
+        try {
+          assertMeasurementDatasetRevision(value, definition)
+        } catch {
+          throw new PlatformError('INTEGRITY_VIOLATION')
+        }
+        return value
+      },
     )
-      throw new PlatformError('INTEGRITY_VIOLATION')
-    const definition = await this.getOutcomeDefinition(scope, value.definitionRevisionId)
-    if (definition === null) throw new PlatformError('INTEGRITY_VIOLATION')
-    try {
-      assertMeasurementDatasetRevision(value, definition)
-    } catch {
-      throw new PlatformError('INTEGRITY_VIOLATION')
-    }
-    return value
   }
   async currentDataset(
     scope: EnterpriseScope,

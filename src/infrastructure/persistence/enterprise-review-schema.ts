@@ -3,6 +3,7 @@ import { canonicalJson } from '@/application/mappers/canonical-json'
 import { parsePortfolioEvaluationDocument } from './enterprise-portfolio-evaluation-schema'
 import { parseEnterpriseDecisionEvaluationDocument } from './enterprise-evaluation-schema'
 import { parseDecisionWorkflowEvaluation } from './decision-workflow-evaluation-schema'
+import { parseSupplyChainEvaluation } from './supply-chain-evaluation-schema'
 import { parseTcaResultDocument } from './tca-result-schema'
 import { economicEvaluationResult1Schema } from './economic-evaluation-schema'
 import { z } from 'zod'
@@ -84,13 +85,17 @@ export const enterpriseReviewFixedRefSchema = z
     const [format, version, basis] = contract[v.kind]
     const workflow =
       v.kind === 'decision' && v.format === 'ai-cost-dashboard/decision-workflow-evaluation'
+    const supplyChain =
+      v.kind === 'decision' &&
+      v.format === 'ai-cost-dashboard/token-supply-chain-evaluation' &&
+      v.engineVersion === 'token-supply-chain/1'
     const currentPortfolio =
       v.kind === 'portfolio' &&
       v.format === format &&
       v.version === 2 &&
       v.engineVersion === 'enterprise-portfolio-2.0.0'
     if (
-      (!workflow && v.format !== format) ||
+      (!workflow && !supplyChain && v.format !== format) ||
       (v.version !== version && !currentPortfolio) ||
       v.fingerprintBasis !== basis
     )
@@ -107,6 +112,8 @@ const fixedDocument = z.unknown().superRefine((raw, c) => {
       parseEnterpriseDecisionEvaluationDocument(raw)
     else if (format === 'ai-cost-dashboard/decision-workflow-evaluation')
       parseDecisionWorkflowEvaluation(raw)
+    else if (format === 'ai-cost-dashboard/token-supply-chain-evaluation')
+      parseSupplyChainEvaluation(raw)
     else if (format === 'ai-cost-dashboard/result') parseTcaResultDocument(raw)
     else if (format === 'ai-cost-dashboard/economic-evaluation')
       economicEvaluationResult1Schema.parse(raw)

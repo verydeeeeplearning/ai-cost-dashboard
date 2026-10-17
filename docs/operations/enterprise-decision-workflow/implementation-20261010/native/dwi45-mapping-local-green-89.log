@@ -1,0 +1,36 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/application/enterprise/read-decision-service-inputs.test.ts (6 tests | 1 failed) 41ms
+   × 다른 업무 키의 매핑과 그 대상 개정은 별도로 확인합니다 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/application/enterprise/read-decision-service-inputs.test.ts > 다른 업무 키의 매핑과 그 대상 개정은 별도로 확인합니다
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   "00000000-0000-4000-8000-000000000010",
+    "00000000-0000-4000-8000-000000000040",
++   "00000000-0000-4000-8000-000000000010",
+  ]
+
+ ❯ test/unit/application/enterprise/read-decision-service-inputs.test.ts:69:57
+     67|   const value = await f.reader.execute(f.context, f.input)
+     68|   expect(f.current).toHaveBeenCalledTimes(2)
+     69|   expect(value.entries.map(entry => entry.mapping?.id)).toEqual([f.map…
+       |                                                         ^
+     70|   expect(f.tx.services.getRevision).toHaveBeenCalledTimes(3)
+     71| })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  1 failed | 28 passed (29)
+   Start at  11:55:34
+   Duration  6.58s (import 66%, transform 32%, tests 2%)
+

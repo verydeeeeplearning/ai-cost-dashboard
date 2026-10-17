@@ -1,0 +1,82 @@
+{
+  "schema_version": "0.3",
+  "journeys": [
+    {
+      "name": "투자 후보 연결",
+      "steps": [
+        "안건 선택",
+        "고정 평가 선택",
+        "포함된 대안 선택",
+        "후보 설정",
+        "기존 API 저장"
+      ]
+    },
+    {
+      "name": "화면 탐색",
+      "steps": [
+        "화면 이동 펼치기",
+        "목적지 링크 선택",
+        "미저장 변경 시 명시적으로 결정"
+      ]
+    }
+  ],
+  "screens": [
+    {
+      "id": "S",
+      "purpose": "기존 서버 11개 업무 화면의 이름 기반 입력과 탐색",
+      "states": [
+        "loading",
+        "empty",
+        "error",
+        "forbidden",
+        "stale",
+        "ready",
+        "saving"
+      ],
+      "mobile_rule": "접힌 native 메뉴와 실제 링크, 취소 가능한 미저장 이동"
+    },
+    {
+      "id": "D02",
+      "purpose": "서버 projection의 판단 범위·차단 조건·근거 표시",
+      "states": [
+        "pending_validation",
+        "excluded",
+        "eligible",
+        "previous_result",
+        "empty"
+      ],
+      "mobile_rule": "요약 먼저, 표 영역만 스크롤"
+    },
+    {
+      "id": "D03/D04/X01/PUBLIC",
+      "purpose": "고정 이름·자료 범위·다음 행동·접근성 유지",
+      "states": [
+        "loading",
+        "empty",
+        "error",
+        "ready"
+      ],
+      "mobile_rule": "긴 이름과 수치를 읽을 수 있도록 줄바꿈"
+    }
+  ],
+  "copy": {
+    "speech_level": "합니다체",
+    "source": "docs/plans/uiux-diagnostic-improvements/02-screen-and-interaction-spec.md"
+  },
+  "data": {
+    "fixtures": "격리 합성 DB와 기존 공개 고정 자료",
+    "extreme_cases": [
+      "긴 이름",
+      "모든 상태 미확인",
+      "0",
+      "음수",
+      "동일 좌표",
+      "권리 회수",
+      "동률 시간 cursor",
+      "이전 응답 도착"
+    ]
+  },
+  "mocked": [
+    "실제 고객 연동 보류, synthetic 고객 모드 fixture는 고객 검증 완료가 아닙니다."
+  ]
+}

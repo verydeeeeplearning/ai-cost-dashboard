@@ -1,0 +1,75 @@
+{
+  "entry": "http://localhost:3198/enterprise/00000000-0000-4000-8000-000000000201/decision-cases/5729fec4-507f-8402-83ff-3d59b9ca7ec2/workspace?dataMode=demo&evaluationRunId=82a6ce61-029a-81ba-816d-f4dbb531f6e4",
+  "pages": [
+    "http://localhost:3198/enterprise/00000000-0000-4000-8000-000000000201/decision-cases/5729fec4-507f-8402-83ff-3d59b9ca7ec2/review?dataMode=demo&evaluationRunId=82a6ce61-029a-81ba-816d-f4dbb531f6e4"
+  ],
+  "viewports": [
+    320,
+    390,
+    1440
+  ],
+  "scenarios": [
+    {
+      "name": "fixed-comparison-evidence",
+      "steps": [
+        {
+          "expect_text": "12,320,000 KRW"
+        },
+        {
+          "expect_text": "전체 비용 순위를 정할 수 없습니다."
+        },
+        {
+          "expect_text": "품질 수치 미확인"
+        }
+      ]
+    },
+    {
+      "name": "same-evaluation-review",
+      "steps": [
+        {
+          "click": "role=link[name=\"이 고정 평가로 결정 검토\"]"
+        },
+        {
+          "expect_text": "현재 선택"
+        },
+        {
+          "expect_text": "선택 기록 없음"
+        }
+      ]
+    },
+    {
+      "name": "authorized-notification-view",
+      "steps": [
+        {
+          "click": "role=button[name=\"알림\"]"
+        },
+        {
+          "expect_text": "권한 내 작업의 현재 조회 페이지입니다."
+        },
+        {
+          "click": "role=button[name=\"알림 닫기\"]"
+        },
+        {
+          "expect_hidden": "role=complementary[name=\"알림\"]"
+        }
+      ]
+    },
+    {
+      "name": "explicit-theme-switch",
+      "steps": [
+        {
+          "click": "role=button[name=\"다크 모드\"]"
+        },
+        {
+          "expect_text": "라이트 모드"
+        },
+        {
+          "click": "role=button[name=\"라이트 모드\"]"
+        },
+        {
+          "expect_text": "다크 모드"
+        }
+      ]
+    }
+  ]
+}

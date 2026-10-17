@@ -1,0 +1,29 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/db/enterprise/analysis-artifact-storage.test.ts (3 tests | 1 failed) 9376ms
+   × 현재와 b7b562 보존 producer의 실제 직접비 원값을 각 artifact로 SQL에 저장합니다 66ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/db/enterprise/analysis-artifact-storage.test.ts > 현재와 b7b562 보존 producer의 실제 직접비 원값을 각 artifact로 SQL에 저장합니다
+PlatformError: VALIDATION_REQUIRED
+ ❯ projectDecisionModelCandidateCosts src/infrastructure/enterprise/archives/decision-analysis-b7b562.mjs:1848:13
+    1846|     const { alternativeRevisionId, ...classification } = entry;
+    1847|     if (selected.has(alternativeRevisionId) || !policy.alternativeIds.…
+    1848|       throw new PlatformError("VALIDATION_REQUIRED");
+       |             ^
+    1849|     const alternative = segment.alternatives.find((a) => a.id === alte…
+    1850|     if (!alternative?.fixedCash?.flows.some(
+ ❯ projectArchivedDecisionModelCandidateCosts src/infrastructure/enterprise/archives/decision-analysis-b7b562.mjs:3217:32
+ ❯ projectDecisionModelCostsAtArtifact src/infrastructure/enterprise/decision-analysis-engine-registry.ts:215:21
+ ❯ test/integration/db/enterprise/analysis-artifact-storage.test.ts:21:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 4 passed (5)
+      Tests  1 failed | 8 passed (9)
+   Start at  14:36:37
+   Duration  94.71s (tests 71%, import 16%, transform 12%)
+

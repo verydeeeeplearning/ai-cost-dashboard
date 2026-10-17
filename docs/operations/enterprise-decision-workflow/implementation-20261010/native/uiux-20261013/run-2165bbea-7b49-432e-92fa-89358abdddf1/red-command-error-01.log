@@ -1,0 +1,144 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ × |dom| test/unit/presentation/enterprise/server-workspace-command-error.test.tsx > S 명령 오류와 원래 재전송 정책 > HTTP 401를 업무문장과 기술근거로 나누고 기존 clear를 유지합니다 19ms
+   → expected 'UNAUTHORIZED · HTTP 401 · 요청 fixed-re…' to contain '현재 권한'
+ × |dom| test/unit/presentation/enterprise/server-workspace-command-error.test.tsx > S 명령 오류와 원래 재전송 정책 > HTTP 403를 업무문장과 기술근거로 나누고 기존 clear를 유지합니다 3ms
+   → expected 'FORBIDDEN · HTTP 403 · 요청 fixed-reque…' to contain '현재 권한'
+ × |dom| test/unit/presentation/enterprise/server-workspace-command-error.test.tsx > S 명령 오류와 원래 재전송 정책 > HTTP 409를 업무문장과 기술근거로 나누고 기존 clear를 유지합니다 3ms
+   → expected 'REVISION_CONFLICT · HTTP 409 · 요청 fix…' to contain '다른 변경'
+ × |dom| test/unit/presentation/enterprise/server-workspace-command-error.test.tsx > S 명령 오류와 원래 재전송 정책 > HTTP 422를 업무문장과 기술근거로 나누고 기존 clear를 유지합니다 2ms
+   → expected 'INVALID_INPUT · HTTP 422 · 요청 fixed-r…' not to contain 'HTTP'
+ × |dom| test/unit/presentation/enterprise/server-workspace-command-error.test.tsx > S 명령 오류와 원래 재전송 정책 > HTTP 500를 업무문장과 기술근거로 나누고 기존 clear를 유지합니다 3ms
+   → expected 'INTERNAL_ERROR · HTTP 500 · 요청 fixed-…' to contain '서버'
+ × |dom| test/unit/presentation/enterprise/server-workspace-command-error.test.tsx > S 명령 오류와 원래 재전송 정책 > 응답 유실은 결과 미확정으로 표시하며 같은 요청의 키와 본문을 재사용합니다 2ms
+   → expected 'Failed to fetch' to contain '처리 결과를 확인하지 못했습니다'
+ ✓ |dom| test/unit/presentation/enterprise/server-workspace-command-error.test.tsx > S 명령 오류와 원래 재전송 정책 > 언마운트 뒤 늦은 실패는 clear와 오류표시를 실행하지 않습니다 2ms
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/server-command-error-view.test.tsx [ test/unit/presentation/enterprise/server-command-error-view.test.tsx ]
+Error: Failed to resolve import "@/presentation/enterprise/server-command-error-view" from "test/unit/presentation/enterprise/server-command-error-view.test.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/unit/presentation/enterprise/server-command-error-view.test.tsx:3:39
+  1  |  import { render, screen, within } from "@testing-library/react";
+  2  |  import { expect, it } from "vitest";
+  3  |  import { ServerCommandErrorView } from "@/presentation/enterprise/server-command-error-view";
+     |                                          ^
+  4  |  import { ServerCommandRecovery } from "@/presentation/enterprise/server-command-recovery";
+  5  |  var _jsxFileName = "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/unit/presentation/ente...
+ ❯ TransformPluginContext._formatLog node_modules/.pnpm/vite@8.3.1_@types+node@22.20.4_esbuild@0.28.2_tsx@4.23.15/node_modules/vite/dist/node/chunks/node.js:8736:39
+ ❯ TransformPluginContext.error node_modules/.pnpm/vite@8.3.1_@types+node@22.20.4_esbuild@0.28.2_tsx@4.23.15/node_modules/vite/dist/node/chunks/node.js:8733:14
+ ❯ normalizeUrl node_modules/.pnpm/vite@8.3.1_@types+node@22.20.4_esbuild@0.28.2_tsx@4.23.15/node_modules/vite/dist/node/chunks/node.js:26423:18
+ ❯ node_modules/.pnpm/vite@8.3.1_@types+node@22.20.4_esbuild@0.28.2_tsx@4.23.15/node_modules/vite/dist/node/chunks/node.js:26493:30
+ ❯ TransformPluginContext.transform node_modules/.pnpm/vite@8.3.1_@types+node@22.20.4_esbuild@0.28.2_tsx@4.23.15/node_modules/vite/dist/node/chunks/node.js:26459:4
+ ❯ EnvironmentPluginContainer.transform node_modules/.pnpm/vite@8.3.1_@types+node@22.20.4_esbuild@0.28.2_tsx@4.23.15/node_modules/vite/dist/node/chunks/node.js:8515:14
+ ❯ loadAndTransform node_modules/.pnpm/vite@8.3.1_@types+node@22.20.4_esbuild@0.28.2_tsx@4.23.15/node_modules/vite/dist/node/chunks/node.js:19998:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/server-workspace-command-error.test.tsx > S 명령 오류와 원래 재전송 정책 > HTTP 401를 업무문장과 기술근거로 나누고 기존 clear를 유지합니다
+AssertionError: expected 'UNAUTHORIZED · HTTP 401 · 요청 fixed-re…' to contain '현재 권한'
+
+Expected: "현재 권한"
+Received: "UNAUTHORIZED · HTTP 401 · 요청 fixed-request · 입력 보존"
+
+ ❯ test/unit/presentation/enterprise/server-workspace-command-error.test.tsx:21:34
+     19|     expect(work).toHaveBeenCalledTimes(1)
+     20|     expect(result.current.busy).toBe(false)
+     21|     expect(result.current.error).toContain(phrase)
+       |                                  ^
+     22|     expect(result.current.error).not.toContain('HTTP')
+     23|     expect(result.current.error).not.toContain('입력 보존')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/server-workspace-command-error.test.tsx > S 명령 오류와 원래 재전송 정책 > HTTP 403를 업무문장과 기술근거로 나누고 기존 clear를 유지합니다
+AssertionError: expected 'FORBIDDEN · HTTP 403 · 요청 fixed-reque…' to contain '현재 권한'
+
+Expected: "현재 권한"
+Received: "FORBIDDEN · HTTP 403 · 요청 fixed-request · 입력 보존"
+
+ ❯ test/unit/presentation/enterprise/server-workspace-command-error.test.tsx:21:34
+     19|     expect(work).toHaveBeenCalledTimes(1)
+     20|     expect(result.current.busy).toBe(false)
+     21|     expect(result.current.error).toContain(phrase)
+       |                                  ^
+     22|     expect(result.current.error).not.toContain('HTTP')
+     23|     expect(result.current.error).not.toContain('입력 보존')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/server-workspace-command-error.test.tsx > S 명령 오류와 원래 재전송 정책 > HTTP 409를 업무문장과 기술근거로 나누고 기존 clear를 유지합니다
+AssertionError: expected 'REVISION_CONFLICT · HTTP 409 · 요청 fix…' to contain '다른 변경'
+
+Expected: "다른 변경"
+Received: "REVISION_CONFLICT · HTTP 409 · 요청 fixed-request · 입력 보존"
+
+ ❯ test/unit/presentation/enterprise/server-workspace-command-error.test.tsx:21:34
+     19|     expect(work).toHaveBeenCalledTimes(1)
+     20|     expect(result.current.busy).toBe(false)
+     21|     expect(result.current.error).toContain(phrase)
+       |                                  ^
+     22|     expect(result.current.error).not.toContain('HTTP')
+     23|     expect(result.current.error).not.toContain('입력 보존')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/server-workspace-command-error.test.tsx > S 명령 오류와 원래 재전송 정책 > HTTP 422를 업무문장과 기술근거로 나누고 기존 clear를 유지합니다
+AssertionError: expected 'INVALID_INPUT · HTTP 422 · 요청 fixed-r…' not to contain 'HTTP'
+
+Expected: "HTTP"
+Received: "INVALID_INPUT · HTTP 422 · 요청 fixed-request · 입력 보존"
+
+ ❯ test/unit/presentation/enterprise/server-workspace-command-error.test.tsx:22:38
+     20|     expect(result.current.busy).toBe(false)
+     21|     expect(result.current.error).toContain(phrase)
+     22|     expect(result.current.error).not.toContain('HTTP')
+       |                                      ^
+     23|     expect(result.current.error).not.toContain('입력 보존')
+     24|     expect(result.current.errorDetails).toEqual({ code, status, reques…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/server-workspace-command-error.test.tsx > S 명령 오류와 원래 재전송 정책 > HTTP 500를 업무문장과 기술근거로 나누고 기존 clear를 유지합니다
+AssertionError: expected 'INTERNAL_ERROR · HTTP 500 · 요청 fixed-…' to contain '서버'
+
+Expected: "서버"
+Received: "INTERNAL_ERROR · HTTP 500 · 요청 fixed-request · 입력 보존"
+
+ ❯ test/unit/presentation/enterprise/server-workspace-command-error.test.tsx:21:34
+     19|     expect(work).toHaveBeenCalledTimes(1)
+     20|     expect(result.current.busy).toBe(false)
+     21|     expect(result.current.error).toContain(phrase)
+       |                                  ^
+     22|     expect(result.current.error).not.toContain('HTTP')
+     23|     expect(result.current.error).not.toContain('입력 보존')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/server-workspace-command-error.test.tsx > S 명령 오류와 원래 재전송 정책 > 응답 유실은 결과 미확정으로 표시하며 같은 요청의 키와 본문을 재사용합니다
+AssertionError: expected 'Failed to fetch' to contain '처리 결과를 확인하지 못했습니다'
+
+Expected: "처리 결과를 확인하지 못했습니다"
+Received: "Failed to fetch"
+
+ ❯ test/unit/presentation/enterprise/server-workspace-command-error.test.tsx:33:34
+     31|     const work = vi.fn(async () => { throw new TypeError('Failed to fe…
+     32|     await act(async () => { await result.current.run(work) })
+     33|     expect(result.current.error).toContain('처리 결과를 확인하지 못했습니다')
+       |                                  ^
+     34|     expect(work).toHaveBeenCalledTimes(1)
+     35|     expect(result.current.key('save', body)).toBe(key)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  6 failed | 1 passed (7)
+   Start at  23:21:34
+   Duration  2.93s (environment 75%, setup 21%, transform 2%, tests 1%)
+

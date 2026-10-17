@@ -1,0 +1,745 @@
+{
+  "updatedAt": "2026-10-16T00:28:18.013369+00:00",
+  "focusedRegression": {
+    "runId": "fc91743f-28a1-4bef-a5fa-7adbf61026ff",
+    "files": 30,
+    "passed": 200,
+    "failed": 0,
+    "rawPipelineUnchanged": true,
+    "pipelineImplementationFilesUnchanged": true
+  },
+  "architecture": {
+    "runId": "e7faf40b-0874-435f-95a9-8079203a2b5d",
+    "exitCode": 0
+  },
+  "savedEcbReplay": {
+    "qualityRunId": "1a27fe72-4d57-4d1a-a427-ff51bea262b9",
+    "verificationId": "997f216b-b0bd-4e33-b77f-595ebcea08d5",
+    "status": "passed",
+    "freshExternalFetch": false
+  },
+  "ownedLint": {
+    "runId": "88a8f62d-3f4e-4eb7-982b-8cf71afb41a6",
+    "exitCode": 0,
+    "warnings": 0,
+    "ownedInventoryCountAtRun": 136,
+    "commandRecord": "output/reference-data-pipeline-20261015/final-code-commands-5241f639-2a56-4e61-9b6b-4d2788ea37bd/results.json"
+  },
+  "ownedFormat": {
+    "runId": "9433ecb7-1cc0-476b-943b-287ad4388fbc",
+    "status": "passed",
+    "exitCode": 0,
+    "ownedInventoryCount": 136,
+    "boundary": "supported formats; SQL covered by DB check",
+    "commandRecord": "output/reference-data-pipeline-20261015/final-finish-commands-d2e9d55b-3f0e-4d33-a1cb-badd5d1f9bd7/results.json",
+    "previousFailedRun": "fa3790fa-2166-49e8-b2d1-56d4e480c2e4",
+    "previousFailureReason": "Windows command-line length before formatter execution",
+    "batchSize": 32,
+    "batchCount": 5
+  },
+  "productionBuild": {
+    "runId": "19b76e93-e7f6-4d77-9cc9-161bd96854cf",
+    "status": "passed",
+    "exitCode": 0,
+    "pipelineUnchanged": true,
+    "settingsRestored": true,
+    "buildRecord": "output/token-supply-chain-final-quality-20261013/native/19b76e93-e7f6-4d77-9cc9-161bd96854cf/build-ready.json",
+    "boundary": "pipeline production files unchanged after this build; concurrent unrelated source changes remain separately recorded"
+  },
+  "fullCoverage": {
+    "status": "failed-diagnostic-source-amended",
+    "interruptedRuns": [
+      "83e66278-5681-4fbe-9335-1d76e8f1220c",
+      "e939f596-567a-439f-9d91-3b943afce126",
+      "deb3b5d2-e058-4f5b-b049-25c21977da5b"
+    ],
+    "runId": "9a961a0a-801c-4cb9-8c59-6773ee5db568",
+    "maxWorkers": 2,
+    "previousInterruptionReason": "TEST_STORAGE_LINK",
+    "sourceAmendedDuringDiagnosticRun": true,
+    "finalFrozenSourcePass": false,
+    "files": 1240,
+    "fileSummary": {
+      "passed": 1216,
+      "failed": 8,
+      "skipped": 16
+    },
+    "tests": {
+      "numTotalTests": 10531,
+      "numPassedTests": 10463,
+      "numFailedTests": 8,
+      "numPendingTests": 60
+    },
+    "seconds": 8543.138835191727,
+    "guardStopped": false,
+    "coverageSummaryExists": false,
+    "thresholdsVerified": false,
+    "followup": {
+      "oldCsvDisplayRegression": "fixed without changing original canonical assertion; focus198 and UI/storage41 passed",
+      "fiveTimeoutCases": {
+        "runId": "8b1b2e2c-16e3-4319-9fb3-0b8f561769a9",
+        "result": "5 passed with unchanged original limits, no coverage; not a coverage gate pass"
+      },
+      "remainingAssertions": [
+        "commercial plan credit-unit missing mapping draft is accepted (expected rejection)",
+        "commercial derived GET403 after internal_report denied (expected200)"
+      ],
+      "remainingAssertionsResolved": false
+    }
+  },
+  "operationalActions": false,
+  "static": {
+    "runId": "c033603a-cdbc-42b5-8191-aa76fdde446b",
+    "exitCode": 0
+  },
+  "browser": {
+    "runId": "9f711797-99d8-4937-b08b-01d8507cfad2",
+    "status": "passed",
+    "databaseCloseCount": 1,
+    "settingsRestored": true
+  },
+  "type": {
+    "runId": "88a8f62d-3f4e-4eb7-982b-8cf71afb41a6",
+    "exitCode": 0,
+    "commandRecord": "output/reference-data-pipeline-20261015/final-code-commands-5241f639-2a56-4e61-9b6b-4d2788ea37bd/results.json",
+    "previousFailedRun": "ff2c977e-c65f-45b3-b2be-c6ca79f5f197"
+  },
+  "lint": {
+    "runId": "e264c2a0-3ed2-4a5a-8b7a-a46af4e7ded6",
+    "exitCode": 0
+  },
+  "requiredE2e": {
+    "suiteId": "607a1e58-4e64-4483-ad63-b3bbdaba92e7",
+    "status": "failed",
+    "requiredCount": 380,
+    "priorInterruptedSuite": "b7e593e5-5649-4fe6-b89d-7b8335470bf3",
+    "main": {
+      "passed": 252,
+      "failed": 0,
+      "stage": "passed"
+    },
+    "apiFirstPass": {
+      "passed": 2,
+      "failed": 1,
+      "reason": "report dev compilation 5.7s before a 5s visibility assertion",
+      "followup": "API3 passed in selected suite 5c2c96bc-7080-41f8-9bb4-9d091e405f34 after compile preparation"
+    },
+    "stageEvidence": [
+      {
+        "stage": "main",
+        "passed": 252,
+        "failed": 0,
+        "skipped": 0,
+        "stageExitCode": 0,
+        "serverExitCode": null,
+        "failure": null
+      },
+      {
+        "stage": "api",
+        "passed": 2,
+        "failed": 1,
+        "skipped": 0,
+        "stageExitCode": 1,
+        "serverExitCode": null,
+        "failure": null
+      },
+      {
+        "stage": "demo",
+        "passed": 18,
+        "failed": 0,
+        "skipped": 0,
+        "stageExitCode": 0,
+        "serverExitCode": null,
+        "failure": null
+      },
+      {
+        "stage": "security",
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0,
+        "stageExitCode": 0,
+        "serverExitCode": null,
+        "failure": null
+      },
+      {
+        "stage": "evidence",
+        "passed": 6,
+        "failed": 0,
+        "skipped": 0,
+        "stageExitCode": 1,
+        "serverExitCode": null,
+        "failure": "기존 서버의 정상 종료 증거가 부족합니다."
+      },
+      {
+        "stage": "shares",
+        "passed": 4,
+        "failed": 0,
+        "skipped": 0,
+        "stageExitCode": 1,
+        "serverExitCode": null,
+        "failure": "기존 서버의 정상 종료 증거가 부족합니다."
+      },
+      {
+        "stage": "exports",
+        "passed": 5,
+        "failed": 0,
+        "skipped": 0,
+        "stageExitCode": 1,
+        "serverExitCode": null,
+        "failure": "기존 서버의 정상 종료 증거가 부족합니다."
+      },
+      {
+        "stage": "final",
+        "passed": 5,
+        "failed": 1,
+        "skipped": 0,
+        "stageExitCode": 1,
+        "serverExitCode": null,
+        "failure": "기존 서버의 정상 종료 증거가 부족합니다."
+      },
+      {
+        "stage": "server",
+        "passed": 9,
+        "failed": 0,
+        "skipped": 0,
+        "stageExitCode": 1,
+        "serverExitCode": null,
+        "failure": "기존 서버의 정상 종료 증거가 부족합니다."
+      },
+      {
+        "stage": "server-demo",
+        "passed": 16,
+        "failed": 2,
+        "skipped": 0,
+        "stageExitCode": 1,
+        "serverExitCode": null,
+        "failure": "기존 서버의 정상 종료 증거가 부족합니다."
+      },
+      {
+        "stage": "v6",
+        "passed": 26,
+        "failed": 6,
+        "skipped": 0,
+        "stageExitCode": 1,
+        "serverExitCode": 134,
+        "failure": "전용 DB·journal을 보존하는 정상 종료가 확인되지 않았습니다."
+      },
+      {
+        "stage": "native",
+        "passed": 3,
+        "failed": 1,
+        "skipped": 0,
+        "stageExitCode": 1,
+        "serverExitCode": 0,
+        "failure": null
+      },
+      {
+        "stage": "canonical",
+        "passed": 4,
+        "failed": 1,
+        "skipped": 0,
+        "stageExitCode": 1,
+        "serverExitCode": 0,
+        "failure": null
+      },
+      {
+        "stage": "lineage",
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "stageExitCode": 0,
+        "serverExitCode": 0,
+        "failure": null
+      },
+      {
+        "stage": "billing",
+        "passed": 0,
+        "failed": 2,
+        "skipped": 0,
+        "stageExitCode": 1,
+        "serverExitCode": 0,
+        "failure": null
+      },
+      {
+        "stage": "full-followup",
+        "passed": 2,
+        "failed": 1,
+        "skipped": 0,
+        "stageExitCode": 1,
+        "serverExitCode": 0,
+        "failure": null
+      },
+      {
+        "stage": "counter",
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0,
+        "stageExitCode": 0,
+        "serverExitCode": 0,
+        "failure": null
+      }
+    ],
+    "fixtureRuntimeAmendment": {
+      "filesystemThreadpoolSize": 32,
+      "heapOldSpaceMiB": 6144,
+      "scope": "new QA child processes only",
+      "shutdownTimeoutMs": 30000,
+      "storageChecks": "unchanged",
+      "firstSixGiBStage": "canonical"
+    },
+    "observedUniqueCount": 376,
+    "passed": 358,
+    "failed": 18,
+    "unexecuted": 4,
+    "allRequiredPassed": false,
+    "sourceAmendedDuringDiagnosticRun": true,
+    "selectedStageRerun": {
+      "status": "completed-partial-diagnostics",
+      "whole380PassClaimed": false,
+      "runs": [
+        {
+          "suiteId": "5c2c96bc-7080-41f8-9bb4-9d091e405f34",
+          "requiredCount": 380,
+          "observedUniqueCount": 33,
+          "passed": 30,
+          "failed": 3,
+          "unexecuted": 347,
+          "allRequiredPassed": false,
+          "stages": [
+            {
+              "stage": "api",
+              "passed": 3,
+              "failed": 0,
+              "stageExitCode": 0,
+              "serverExitCode": null,
+              "serverSignalCode": "SIGTERM",
+              "transportVerified": true,
+              "failure": null
+            },
+            {
+              "stage": "billing",
+              "passed": 1,
+              "failed": 1,
+              "stageExitCode": 1,
+              "serverExitCode": 0,
+              "serverSignalCode": null,
+              "transportVerified": true,
+              "failure": null
+            },
+            {
+              "stage": "final",
+              "passed": 5,
+              "failed": 1,
+              "stageExitCode": 1,
+              "serverExitCode": 0,
+              "serverSignalCode": null,
+              "transportVerified": true,
+              "failure": null
+            },
+            {
+              "stage": "native",
+              "passed": 3,
+              "failed": 1,
+              "stageExitCode": 1,
+              "serverExitCode": 0,
+              "serverSignalCode": null,
+              "transportVerified": true,
+              "failure": null
+            },
+            {
+              "stage": "server-demo",
+              "passed": 18,
+              "failed": 0,
+              "stageExitCode": 0,
+              "serverExitCode": 0,
+              "serverSignalCode": null,
+              "transportVerified": true,
+              "failure": null
+            },
+            {
+              "stage": "v6",
+              "passed": 0,
+              "failed": 0,
+              "stageExitCode": 1,
+              "serverExitCode": 0,
+              "serverSignalCode": null,
+              "transportVerified": true,
+              "failure": null
+            }
+          ]
+        },
+        {
+          "suiteId": "f8659856-9a14-4d59-b8ea-ff0e4d6b4749",
+          "requiredCount": 380,
+          "observedUniqueCount": 44,
+          "passed": 37,
+          "failed": 7,
+          "unexecuted": 336,
+          "allRequiredPassed": false,
+          "stages": [
+            {
+              "stage": "billing",
+              "passed": 0,
+              "failed": 2,
+              "stageExitCode": 1,
+              "serverExitCode": 0,
+              "serverSignalCode": null,
+              "transportVerified": true,
+              "failure": null
+            },
+            {
+              "stage": "final",
+              "passed": 6,
+              "failed": 0,
+              "stageExitCode": 0,
+              "serverExitCode": 0,
+              "serverSignalCode": null,
+              "transportVerified": true,
+              "failure": null
+            },
+            {
+              "stage": "native",
+              "passed": 3,
+              "failed": 1,
+              "stageExitCode": 1,
+              "serverExitCode": 0,
+              "serverSignalCode": null,
+              "transportVerified": true,
+              "failure": null
+            },
+            {
+              "stage": "v6",
+              "passed": 28,
+              "failed": 4,
+              "stageExitCode": 1,
+              "serverExitCode": 0,
+              "serverSignalCode": null,
+              "transportVerified": true,
+              "failure": null
+            }
+          ]
+        },
+        {
+          "suiteId": "b7493db1-f263-43d0-b692-c683813882ee",
+          "requiredCount": 380,
+          "observedUniqueCount": 38,
+          "passed": 35,
+          "failed": 3,
+          "unexecuted": 342,
+          "allRequiredPassed": false,
+          "stages": [
+            {
+              "stage": "billing",
+              "passed": 2,
+              "failed": 0,
+              "stageExitCode": 0,
+              "serverExitCode": 0,
+              "serverSignalCode": null,
+              "transportVerified": true,
+              "failure": null
+            },
+            {
+              "stage": "native",
+              "passed": 3,
+              "failed": 1,
+              "stageExitCode": 1,
+              "serverExitCode": 0,
+              "serverSignalCode": null,
+              "transportVerified": true,
+              "failure": null
+            },
+            {
+              "stage": "v6",
+              "passed": 30,
+              "failed": 2,
+              "stageExitCode": 1,
+              "serverExitCode": 0,
+              "serverSignalCode": null,
+              "transportVerified": true,
+              "failure": null
+            }
+          ]
+        },
+        {
+          "suiteId": "9398d09b-602f-4646-a9bb-f5ccb816d24d",
+          "requiredCount": 380,
+          "observedUniqueCount": 1,
+          "passed": 1,
+          "failed": 0,
+          "unexecuted": 379,
+          "allRequiredPassed": false,
+          "stages": [
+            {
+              "stage": "v6",
+              "passed": 1,
+              "failed": 0,
+              "stageExitCode": 0,
+              "serverExitCode": 0,
+              "serverSignalCode": null,
+              "transportVerified": true,
+              "failure": null
+            }
+          ]
+        },
+        {
+          "suiteId": "8b3948ea-f2b9-45d9-9f97-4b97137d9e95",
+          "requiredCount": 380,
+          "observedUniqueCount": 1,
+          "passed": 1,
+          "failed": 0,
+          "unexecuted": 379,
+          "allRequiredPassed": false,
+          "stages": [
+            {
+              "stage": "v6",
+              "passed": 1,
+              "failed": 0,
+              "stageExitCode": 0,
+              "serverExitCode": 0,
+              "serverSignalCode": null,
+              "transportVerified": true,
+              "failure": null
+            }
+          ]
+        },
+        {
+          "suiteId": "abfb5a29-039c-4f5c-b6a5-d6d84b89c2b9",
+          "requiredCount": 380,
+          "observedUniqueCount": 1,
+          "passed": 1,
+          "failed": 0,
+          "unexecuted": 379,
+          "allRequiredPassed": false,
+          "stages": [
+            {
+              "stage": "native",
+              "passed": 1,
+              "failed": 0,
+              "stageExitCode": 0,
+              "serverExitCode": 0,
+              "serverSignalCode": null,
+              "transportVerified": true,
+              "failure": null
+            }
+          ]
+        }
+      ],
+      "boundary": "different selected executions and source versions are not merged into one whole-380 pass"
+    }
+  },
+  "cli": {
+    "verificationId": "d2a81035-f244-41e7-9fc0-0e436c5641ec",
+    "status": "passed",
+    "boundary": "actual-pnpm-loopback-fixture-isolated-cache",
+    "includesWhole403ThenIndependentSource": true
+  },
+  "latestBoundaryTests": {
+    "runId": "491d9d6d-c168-4a7f-805a-6460ca600736",
+    "files": 8,
+    "passed": 41,
+    "failed": 0,
+    "scope": "CSV identity binding, current metadata, drawer rights/focus, unchanged original masking, CJS Playwright collection, storage protections"
+  },
+  "previous3201Server": {
+    "listeningAtCheck": false,
+    "terminationCause": "unconfirmed",
+    "restarted": false
+  },
+  "globalTypeCompatibility": {
+    "file": "test/integration/http/enterprise/presentation-contract-seed.test.ts",
+    "change": "SQL count result type annotation only",
+    "beforeCopy": "output/reference-data-pipeline-20261015/compatibility-before/presentation-contract-seed.test.ts"
+  },
+  "latestFocus": {
+    "runId": "fc91743f-28a1-4bef-a5fa-7adbf61026ff",
+    "status": "passed"
+  },
+  "database": {
+    "runId": "9041caed-e69f-411f-a2c2-2110dfc878fc",
+    "exitCode": 0,
+    "boundary": "local combined journal through 0086; pipeline migrations 0081-0084; no production migration"
+  },
+  "scriptsTypecheck": {
+    "exitCode": 0
+  },
+  "graft": {
+    "runId": "88a8f62d-3f4e-4eb7-982b-8cf71afb41a6",
+    "exitCode": 0,
+    "files": 4146,
+    "nodes": 30670,
+    "edges": 97109,
+    "commandRecord": "output/reference-data-pipeline-20261015/final-code-commands-5241f639-2a56-4e61-9b6b-4d2788ea37bd/results.json"
+  },
+  "platform": {
+    "status": "blocked",
+    "reason": "missing Clerk test keys and five test-account emails; .env.platform.local absent"
+  },
+  "globalFormat": {
+    "runId": "ff2c977e-c65f-45b3-b2be-c6ca79f5f197",
+    "exitCode": 1,
+    "failedFileCount": 21,
+    "failedFiles": [
+      "docs/maintenance/repository-cleanup/uiux-cache-20261014-37a824ee/move-plan.json",
+      "docs/maintenance/repository-cleanup/uiux-cache-20261014-37a824ee/move-result.json",
+      "docs/maintenance/repository-cleanup/uiux-cache-20261014-37a824ee/postflight.json",
+      "docs/operations/customer-presentation-scenarios/implementation-20261016/baseline.json",
+      "docs/operations/customer-presentation-scenarios/implementation-20261016/before-actuals/journal.json",
+      "docs/operations/customer-presentation-scenarios/implementation-20261016/before-api-prices/manifest.json",
+      "docs/operations/customer-presentation-scenarios/implementation-20261016/before-capital-assumptions/manifest.json",
+      "docs/operations/customer-presentation-scenarios/implementation-20261016/before-commercial-account/manifest.json",
+      "docs/operations/customer-presentation-scenarios/implementation-20261016/before-contract-assumptions/manifest.json",
+      "docs/operations/customer-presentation-scenarios/implementation-20261016/before-monthly-observations/manifest.json",
+      "docs/operations/customer-presentation-scenarios/implementation-20261016/before-organizational-units/manifest.json",
+      "docs/operations/customer-presentation-scenarios/implementation-20261016/before-processing-rights/manifest.json",
+      "docs/operations/customer-presentation-scenarios/implementation-20261016/before-renewal/manifest.json",
+      "docs/operations/customer-presentation-scenarios/implementation-20261016/before-response-time/manifest.json",
+      "docs/operations/customer-presentation-scenarios/implementation-20261016/before-tca-cases/manifest.json",
+      "docs/operations/customer-presentation-scenarios/implementation-20261016/commercial-legacy-profile-preservation.json",
+      "docs/operations/customer-presentation-scenarios/implementation-20261016/source-checkpoint-01.json",
+      "docs/operations/customer-presentation-scenarios/implementation-20261016/source-checkpoint-02.json",
+      "docs/operations/customer-presentation-scenarios/implementation-20261016/storage-baseline.json",
+      "docs/plans/customer-presentation-scenarios/plan-validation.json",
+      "tsconfig.json"
+    ],
+    "ownedFilesPassedAtRun": true,
+    "boundary": "preserved cleanup records, concurrent delivery records, tsconfig; unchanged by this task"
+  },
+  "uiRecovery": {
+    "before": "output/reference-data-pipeline-20261015/ui-recovery-before-cde52d1f-8957-46c0-8b09-ab80b0d744c6/manifest.json",
+    "red": {
+      "runId": "b2ebadc9-7e0f-4d63-980a-dfd890c1bf3b",
+      "files": 2,
+      "failed": 3,
+      "passed": 10
+    },
+    "firstGreen": {
+      "runId": "ded9e6e3-602e-4dd9-8b7a-f1657436a5da",
+      "failed": 1,
+      "passed": 13,
+      "reason": "Testing Library query method typo; corrected; followup pending"
+    },
+    "status": "passed-in-focused-regression",
+    "rightsGuard": "current read completes after drawer closes; cached projection is not restored before permission result",
+    "finalFocusRunId": "69d3a8f7-fb42-4b8e-ba01-f0eaa5042831",
+    "focusedUiPassed": 14
+  },
+  "storageRecovery": {
+    "before": "output/reference-data-pipeline-20261015/storage-close-before-7acaac22-8864-4dbf-a785-ab7c18121aae/manifest.json",
+    "redRunId": "45be4999-92cd-4f13-b6a9-127293f3baa7",
+    "greenRunId": "ec656543-2e69-453d-994e-a6ec1d74539f",
+    "files": 3,
+    "passed": 16,
+    "failed": 0,
+    "guardAlgorithmAndLimitsChanged": false,
+    "postflightChildTimeoutMs": 25000,
+    "parentShutdownTimeoutMs": 30000
+  },
+  "shutdownRecovery": {
+    "qualityRunId": "b9cdcf7e-6c29-403a-a341-3dbe5e90db24",
+    "fixtureSuiteId": "88e72dd3-9400-4523-8033-7d4513ed945b",
+    "status": "selected-stage-passed",
+    "functionalPassed": 6,
+    "stageExitCode": 0,
+    "serverExitCode": 0,
+    "serverSignalCode": null,
+    "transportVerified": true,
+    "outerGuardHealthy": true,
+    "guardLogicalBytes": 41106148256,
+    "guardDurationMs": 7499.0193,
+    "selectionOverallExitCode": 1,
+    "selectionBoundary": "374 required IDs remain unexecuted in this selected-stage run; this is not a whole-380 pass"
+  },
+  "csvReferenceRecovery": {
+    "before": "output/reference-data-pipeline-20261015/csv-binding-before-267593c2-f4ac-4e3c-868c-384d343a9073/manifest.json",
+    "redRunId": "1e543641-0aa5-4687-af9e-09ec1051972f",
+    "redFailed": 2,
+    "greenRunId": "08d9885d-87a8-4bde-9088-57f45936ae33",
+    "files": 4,
+    "passed": 23,
+    "existingMaskingOraclePreserved": true
+  },
+  "audit": {
+    "runId": "a50a23a1-c2ec-4317-9c37-5dd8dd21cdfa",
+    "exitCode": 0,
+    "result": "No known vulnerabilities found"
+  },
+  "latestUiAndLoader": {
+    "runId": "491d9d6d-c168-4a7f-805a-6460ca600736",
+    "files": 8,
+    "passed": 41,
+    "failed": 0,
+    "scope": "CSV identity binding, current metadata, drawer rights/focus, unchanged original masking, CJS Playwright collection, storage protections"
+  },
+  "coverageTimeoutReplay": {
+    "runId": "8b1b2e2c-16e3-4319-9fb3-0b8f561769a9",
+    "files": 5,
+    "passed": 5,
+    "filtered": 10,
+    "limitsChanged": false,
+    "coverageEnabled": false,
+    "fullCoveragePassed": false
+  },
+  "coverageRemainingContracts": {
+    "runId": "1fb8bade-6e3b-40bb-907d-f32386e02b5b",
+    "failed": 2,
+    "filtered": 29,
+    "resolved": false,
+    "cases": [
+      "credit-unit missing-mapping commercial draft accepted; old test expects rejection",
+      "derived commercial GET403 after internal_report denied; old test expects200"
+    ],
+    "boundary": "outside pipeline implementation; tests and production rights guards not weakened"
+  },
+  "currentActions": {
+    "productionCollection": false,
+    "productionPublication": false,
+    "productionMigration": false,
+    "environmentChanged": false,
+    "push": false,
+    "deployment": false,
+    "customerConnection": false
+  },
+  "fullLint": {
+    "runId": "fa3790fa-2166-49e8-b2d1-56d4e480c2e4",
+    "status": "passed",
+    "exitCode": 0,
+    "commandRecord": "output/reference-data-pipeline-20261015/final-finish-commands-91959143-71ba-4040-9635-8f86c17c5cc7/results.json",
+    "warnings": 52
+  },
+  "selectedFileSuiteIds": [
+    "9398d09b-602f-4646-a9bb-f5ccb816d24d",
+    "8b3948ea-f2b9-45d9-9f97-4b97137d9e95",
+    "abfb5a29-039c-4f5c-b6a5-d6d84b89c2b9"
+  ],
+  "fixtureCleanupRecovery": {
+    "redQualityRunId": "030640f6-d782-4f71-b71b-f6bc86d07c30",
+    "redSuiteId": "bc5f21e4-45fc-43ad-9045-77f04b126b22",
+    "greenQualityRunId": "93c9c68f-686e-4dd7-845b-3ee7d076dc1c",
+    "greenSuiteId": "8b3948ea-f2b9-45d9-9f97-4b97137d9e95",
+    "passed": 1,
+    "productionWithdrawalGuardChanged": false,
+    "withdrawalPreservedAfterPermissionRecovery": true,
+    "before": "output/reference-data-pipeline-20261015/fixture-cleanup-before-68f5ef8f-20da-4fca-b95b-b8d948698e0b/manifest.json"
+  },
+  "responseTimeTypeCompatibility": {
+    "file": "test/e2e/uiux/integration.spec.ts",
+    "change": "add existing response_time_ms display label; no assertion or production change",
+    "before": "output/reference-data-pipeline-20261015/type-compatibility-before-ef34411c-50c1-440b-9e86-69490acc2282/manifest.json",
+    "redQualityRunId": "ff2c977e-c65f-45b3-b2be-c6ca79f5f197",
+    "greenQualityRunId": "88a8f62d-3f4e-4eb7-982b-8cf71afb41a6"
+  },
+  "previousValidationCopy": "output/reference-data-pipeline-20261015/report-before-83823cc4-4cf7-4cee-a8ef-780205c8449f/docs/operations/reference-data-pipeline-20261015/validation-status.json",
+  "browserTestContractRecovery": {
+    "before": "output/reference-data-pipeline-20261015/e2e-state-before-c02fbe0d-ef73-4157-ad18-b655f065bef6/manifest.json",
+    "changes": [
+      "existing removed-membership404 contract and fixture cleanup",
+      "open collapsed mobile screen navigation before selecting destination",
+      "actual Next transport header and response proof for read-only compile preparation"
+    ],
+    "productionGuardsChanged": false,
+    "original380IdsChanged": false,
+    "testTimeoutsChanged": false
+  },
+  "ownedInventoryCount": 136,
+  "completionAnnotationBoundary": "only this validation record is annotated after the commands; executable source must remain unchanged"
+}

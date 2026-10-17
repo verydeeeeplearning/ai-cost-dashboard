@@ -1,0 +1,108 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/application/platform/model-performance-review.test.ts (34 tests | 2 failed | 32 skipped) 5308ms
+   ❯ 성능 후보의 명시적 검토·원자 발행·철회 (34)
+     × 저장 발행의 undefined 본문과 상태 GET 모두 거부하고 현재 상태를 노출하지 않는다 4461ms
+     × 저장 발행의 undefined 본문과 상태 GET 모두 거부하고 현재 상태를 노출하지 않는다 845ms
+ ❯ |node| test/unit/infrastructure/reference-data/model-performance-snapshot-schema.test.ts (18 tests | 3 failed | 6 skipped) 51ms
+   ❯ 명시적인 모델 성능 형식3과 구형 원문 보호 (12)
+     × 내용 해시가 유효해도 undefined 형식3 reader가 의미 불일치를 거부합니다 8ms
+     × 내용 해시가 유효해도 undefined 형식3 reader가 의미 불일치를 거부합니다 2ms
+     × 내용 해시가 유효해도 undefined 형식3 reader가 의미 불일치를 거부합니다 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/application/platform/model-performance-review.test.ts > 성능 후보의 명시적 검토·원자 발행·철회 > 저장 발행의 undefined 본문과 상태 GET 모두 거부하고 현재 상태를 노출하지 않는다
+AssertionError: expected { status: 200, …(2) } to match object { status: 422, …(1) }
+(8 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "body": {
+-     "code": "UNSUPPORTED_SCHEMA_VERSION",
++     "current": true,
++     "publicationId": "a8537677-4e27-4773-8772-84f296ef8883",
++     "scope": {
++       "kind": "public",
++     },
++     "snapshotId": "mperf-epoch-8f45dca73454c5c1368c33d22de2775865fb2125842393e3cdcac0f27d370a67",
++     "sourceId": "92fe0106-b6e1-4fa1-80b0-acd4184e4466",
++     "withdrawal": null,
+    },
+-   "status": 422,
++   "status": 200,
+  }
+
+ ❯ test/integration/application/platform/model-performance-review.test.ts:227:19
+    225|     expect(body).toMatchObject({ status, body: { code } })
+    226|     const state = await callRoute(handlers.status, f.request(path + '/…
+    227|     expect(state).toMatchObject({ status, body: { code } })
+       |                   ^
+    228|     expect(state.body).not.toHaveProperty('current')
+    229|     expect(state.body).not.toHaveProperty('publicationId')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  |db| test/integration/application/platform/model-performance-review.test.ts > 성능 후보의 명시적 검토·원자 발행·철회 > 저장 발행의 undefined 본문과 상태 GET 모두 거부하고 현재 상태를 노출하지 않는다
+AssertionError: expected { status: 200, …(2) } to match object { status: 500, …(1) }
+(8 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "body": {
+-     "code": "INTERNAL_ERROR",
++     "current": true,
++     "publicationId": "1b9f9f44-2043-4dba-bd35-f3ce2ce7c829",
++     "scope": {
++       "kind": "public",
++     },
++     "snapshotId": "mperf-epoch-871abe5d0992743d91d601d1db5c0b2236217537ac06bc5927726620d0017f99",
++     "sourceId": "0d043b70-9e13-4fb2-a401-2d44d58c284f",
++     "withdrawal": null,
+    },
+-   "status": 500,
++   "status": 200,
+  }
+
+ ❯ test/integration/application/platform/model-performance-review.test.ts:227:19
+    225|     expect(body).toMatchObject({ status, body: { code } })
+    226|     const state = await callRoute(handlers.status, f.request(path + '/…
+    227|     expect(state).toMatchObject({ status, body: { code } })
+       |                   ^
+    228|     expect(state.body).not.toHaveProperty('current')
+    229|     expect(state.body).not.toHaveProperty('publicationId')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  |node| test/unit/infrastructure/reference-data/model-performance-snapshot-schema.test.ts > 명시적인 모델 성능 형식3과 구형 원문 보호 > 내용 해시가 유효해도 undefined 형식3 reader가 의미 불일치를 거부합니다
+ FAIL  |node| test/unit/infrastructure/reference-data/model-performance-snapshot-schema.test.ts > 명시적인 모델 성능 형식3과 구형 원문 보호 > 내용 해시가 유효해도 undefined 형식3 reader가 의미 불일치를 거부합니다
+ FAIL  |node| test/unit/infrastructure/reference-data/model-performance-snapshot-schema.test.ts > 명시적인 모델 성능 형식3과 구형 원문 보호 > 내용 해시가 유효해도 undefined 형식3 reader가 의미 불일치를 거부합니다
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ test/unit/infrastructure/reference-data/model-performance-snapshot-schema.test.ts:232:69
+    230|       createHash('sha256').update(canonicalJson(modelPerformanceConten…
+    231|     ).toBe(fixed.contentHash)
+    232|     expect(modelPerformanceSnapshotSchema.safeParse(fixed).success).to…
+       |                                                                     ^
+    233|     await expect(parseModelPerformanceSnapshot(fixed.snapshotId, fixed…
+    234|       code: 'REFERENCE_DATA_INVALID',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  5 failed | 9 passed | 38 skipped (52)
+   Start at  11:50:30
+   Duration  14.46s (tests 38%, import 37%, transform 25%)
+

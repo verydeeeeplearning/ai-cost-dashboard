@@ -1,0 +1,28 @@
+
+> ai-cost-dashboard@0.1.0 build C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> next build "--webpack"
+
+▲ Next.js 16.3.8 (webpack)
+✓ Running next.config.ts took 205ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 2.9min
+  Running TypeScript ...
+
+  We detected TypeScript in your project and reconfigured your tsconfig.json file for you.
+  The following suggested values were added to your tsconfig.json. These values can be changed to fit your project's needs:
+
+  	- include was updated to add '.data/enterprise-test-runs/1c4e6622-86d4-46ed-9dcd-cce2321ce944/build/types/**/*.ts'
+  	- include was updated to add '.data/enterprise-test-runs/1c4e6622-86d4-46ed-9dcd-cce2321ce944/build/dev/types/**/*.ts'
+
+.data/enterprise-test-runs/1c4e6622-86d4-46ed-9dcd-cce2321ce944/build/types/app/api/enterprise/evidence/assumption-documents/route.ts(172,7): error TS2344: Type '{ __tag__: "POST"; __param_position__: "second"; __param_type__: { readonly params?: Promise<Readonly<Record<string, string | string[]>>> | undefined; }; }' does not satisfy the constraint 'ParamCheck<RouteContext>'.
+  The types of '__param_type__.params' are incompatible between these types.
+    Type 'Promise<Readonly<Record<string, string | string[]>>> | undefined' is not assignable to type 'Promise<any>'.
+      Type 'undefined' is not assignable to type 'Promise<any>'.
+.data/enterprise-test-runs/1c4e6622-86d4-46ed-9dcd-cce2321ce944/build/types/app/api/organizations/[organizationId]/enterprise/resource-usage-summaries/route.ts(172,7): error TS2344: Type '{ __tag__: "POST"; __param_position__: "second"; __param_type__: { readonly params?: Promise<Readonly<Record<string, string | string[]>>> | undefined; }; }' does not satisfy the constraint 'ParamCheck<RouteContext>'.
+  The types of '__param_type__.params' are incompatible between these types.
+    Type 'Promise<Readonly<Record<string, string | string[]>>> | undefined' is not assignable to type 'Promise<any>'.
+      Type 'undefined' is not assignable to type 'Promise<any>'.
+Failed to type check.
+
+ ELIFECYCLE  Command failed with exit code 1.

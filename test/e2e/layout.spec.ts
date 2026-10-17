@@ -1,4 +1,5 @@
 import { openExample } from '../support/example-page'
+import { enterpriseTestArtifactDirectory } from '../support/enterprise-test-storage'
 import { expect, test, type Locator, type Page } from '@playwright/test'
 import { mkdir } from 'node:fs/promises'
 import { resolve } from 'node:path'
@@ -13,7 +14,7 @@ test('새 검토 흐름은 5해상도·2테마·동작 줄이기에서 가로 �
   page,
 }) => {
   test.setTimeout(180_000)
-  const directory = resolve('captures/decision-workflow/dw7-3/local')
+  const directory = enterpriseTestArtifactDirectory('main-layout')
   await mkdir(directory, { recursive: true })
   const screens = [
     ['home', '/', () => page.getByRole('heading', { name: '검토할 안을 선택한다', exact: true })],
@@ -116,6 +117,7 @@ interface LayoutMetrics {
   readonly scrollWidth: number
   readonly clientWidth: number
   readonly nav: Box
+  readonly utility: Box
   readonly bar: Box
   readonly main: Box
   /** 본문의 좌우 여백을 뺀 폭이다. */
@@ -138,6 +140,7 @@ async function measure(page: Page): Promise<LayoutMetrics> {
       }
     }
     const main = document.querySelector('main')
+    const bar = document.querySelector('header[aria-label="시나리오 정보"]')
     const style = main === null ? undefined : getComputedStyle(main)
     const paddingInline =
       style === undefined
@@ -147,7 +150,8 @@ async function measure(page: Page): Promise<LayoutMetrics> {
       scrollWidth: document.documentElement.scrollWidth,
       clientWidth: document.documentElement.getBoundingClientRect().width,
       nav: box(document.querySelector('nav[aria-label="화면"]')),
-      bar: box(document.querySelector('header[aria-label="시나리오 정보"]')),
+      utility: box(bar?.previousElementSibling ?? null),
+      bar: box(bar),
       main: box(main),
       contentWidth: (main?.clientWidth ?? Number.NaN) - paddingInline,
       paddingInline,
@@ -178,7 +182,10 @@ test.describe('넓은 화면 공통 틀', () => {
         expect(metrics.nav.height).toBeCloseTo(viewport.height, 0)
         expect(metrics.bar.left).toBeCloseTo(metrics.nav.right, 0)
         expect(metrics.bar.right).toBeCloseTo(metrics.clientWidth, 0)
-        expect(metrics.bar.top).toBe(0)
+        expect(metrics.utility.top).toBe(0)
+        expect(metrics.utility.left).toBeCloseTo(metrics.nav.right, 0)
+        expect(metrics.utility.right).toBeCloseTo(metrics.clientWidth, 0)
+        expect(metrics.bar.top).toBeCloseTo(metrics.utility.top + metrics.utility.height, 0)
         expect(metrics.main.left).toBeCloseTo(metrics.nav.right, 0)
         expect(metrics.main.right).toBeCloseTo(metrics.clientWidth, 0)
         expect(metrics.contentWidth).toBeCloseTo(
@@ -677,24 +684,26 @@ test.describe('카드 안 문단의 글자 규칙', () => {
 
     const error = table.getByText('0보다 큰 숫자로 입력한다')
     await expect(error).toBeVisible()
-    expect(await textStyle(error, '--crit-ink')).toEqual(expectedStyle('13px'))
+    expect(await textStyle(error, '--crit-ink')).toEqual(
+      await expectedTokenStyle(page, '--text-sm'),
+    )
     // 두 업무의 배수 기준값이 모두 1.1이므로, 오류가 없는 생산성·운영 행의 설명을 확인한다.
     const productivity = table.getByRole('row').filter({ hasText: '생산성·운영' })
     expect(await textStyle(productivity.getByText('기준값 1.1'), '--accent-ink')).toEqual(
-      expectedStyle('13px'),
+      await expectedTokenStyle(page, '--text-sm'),
     )
     expect(
       await textStyle(page.getByText(/^수요 가정의 기준값은 워크북 값이다/), '--muted'),
-    ).toEqual(expectedStyle('13px'))
+    ).toEqual(await expectedTokenStyle(page, '--text-sm'))
     expect(await textStyle(page.getByText(/^선택 시 합계가 같거나 낮고/), '--muted')).toEqual(
-      expectedStyle('13px'),
+      await expectedTokenStyle(page, '--text-sm'),
     )
     expect(
       await textStyle(page.getByRole('status').filter({ hasText: '숨겼다' }), '--ink-2'),
-    ).toEqual(expectedStyle('13px'))
+    ).toEqual(await expectedTokenStyle(page, '--text-sm'))
     expect(
       await textStyle(page.getByText(/^모든 GPU 임대 대안에 같은 단가 조건을 적용한다/), '--muted'),
-    ).toEqual(expectedStyle('13px'))
+    ).toEqual(await expectedTokenStyle(page, '--text-sm'))
   })
 
   test('1920×1080 요약 화면의 민감도 차트 설명과 값은 카드 본문 규칙이 아니라 자기 글자 크기와 색으로 표시한다', async ({
@@ -705,10 +714,10 @@ test.describe('카드 안 문단의 글자 규칙', () => {
     const note = page.getByText(/^가정을 낮음 값과 높음 값으로 바꿔/)
     await expect(note).toBeVisible()
 
-    // 차트 설명은 결론을 설명하는 문장이므로 본문 크기(16px)로, 값 줄은 보조 정보이므로 13px로 표시한다.
+    // 차트 설명은 본문 크기로, 값 줄은 ACP 보조 정보 토큰 크기로 표시한다.
     expect(await textStyle(note, '--muted')).toEqual(expectedStyle('16px'))
     expect(await textStyle(page.getByText(/^낮음 값 /).first(), '--ink-2')).toEqual(
-      expectedStyle('13px'),
+      await expectedTokenStyle(page, '--text-sm'),
     )
   })
 
@@ -752,6 +761,15 @@ function textStyle(locator: Locator, colorVariable: string) {
 
 function expectedStyle(fontSize: string) {
   return { fontSize, colorMatches: true }
+}
+
+/** 카드의 실제 글자 규칙과 독립적으로 공통 ACP 크기 토큰을 읽는다. */
+async function expectedTokenStyle(page: Page, variable: '--text-sm') {
+  const fontSize = await page.evaluate(
+    (token) => getComputedStyle(document.documentElement).getPropertyValue(token).trim(),
+    variable,
+  )
+  return expectedStyle(fontSize)
 }
 
 /**

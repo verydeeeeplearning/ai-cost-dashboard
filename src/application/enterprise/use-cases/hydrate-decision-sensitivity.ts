@@ -1,3 +1,9 @@
+import { calculateDecisionRoleLabor } from '@/domain/enterprise/decision-role-labor'
+import type { DecisionAnalysisRolePhaseBinding } from '@/domain/enterprise/decision-labor-phase'
+import {
+  requireEvidenceReferenceAccess,
+  evidenceTargets,
+} from '@/application/enterprise/evidence-reference-access'
 import { canonicalJson } from '@/application/mappers/canonical-json'
 import type { Hasher } from '@/application/ports/hasher'
 import type { IdGenerator } from '@/application/ports/id-generator'
@@ -13,6 +19,7 @@ import { sameEnterprisePeriod } from '@/domain/enterprise/alternative'
 import {
   DECISION_ANALYSIS_MODEL_POLICY,
   DECISION_ANALYSIS_LABOR_MODEL_POLICY,
+  DECISION_ANALYSIS_ROLE_LABOR_MODEL_POLICY,
   type DecisionAnalysisModel,
   type FixDecisionAnalysisModelInput,
 } from '@/domain/enterprise/decision-analysis-model'
@@ -90,9 +97,18 @@ export class HydrateDecisionSensitivity {
     selection: FixDecisionAnalysisModelInput,
     period: DecisionAnalysisModel['policy']['period'],
     tx: EnterpriseReadPorts,
-    purpose: 'read' | 'process',
+    purpose: 'read' | 'process' | 'internal_report',
   ) {
+    if (selection.rolePhaseBindings?.length && !selection.laborSelections?.length)
+      throw new PlatformError('VALIDATION_REQUIRED', 'ROLE_WAGE_SELECTION_REQUIRED')
     if (!selection.laborSelections?.length) return []
+    if (
+      !selection.rolePhaseBindings?.length &&
+      (selection.laborSelections.some((item) => item.phases !== undefined) ||
+        new Set(selection.laborSelections.map((item) => item.alternativeRevisionId)).size !==
+          selection.laborSelections.length)
+    )
+      throw new PlatformError('COMPARISON_SCOPE_MISMATCH')
     if (!this.deps.publicLaborReferences) throw new PlatformError('EVIDENCE_UNAVAILABLE')
     if (
       selection.laborSelections.some(
@@ -110,6 +126,47 @@ export class HydrateDecisionSensitivity {
       { scope: selection.scope, period, selections: selection.laborSelections, purpose },
       tx,
     )
+  }
+  private async roleBinding(
+    context: RequestContext,
+    scope: EnterpriseScope,
+    op: OperatingModelRecord,
+    binding: DecisionAnalysisRolePhaseBinding,
+    tx: EnterpriseReadPorts,
+    purpose: 'read' | 'process' | 'internal_report',
+  ) {
+    if (!tx.rolePhaseBindings)
+      throw new PlatformError('VALIDATION_REQUIRED', 'ROLE_PHASE_SOURCE_UNAVAILABLE')
+    const current = await tx.rolePhaseBindings.read(
+      context,
+      scope,
+      {
+        serviceId: op.serviceId,
+        operatingRevisionId: op.id,
+        operatingHash: op.payloadHash,
+        period: op.model.period,
+      },
+      purpose,
+    )
+    if (!current) throw new PlatformError('VALIDATION_REQUIRED', 'ROLE_PHASE_SOURCE_UNAVAILABLE')
+    const { dataReferences, ...fixed } = current
+    if (canonicalJson(fixed) !== canonicalJson(binding))
+      throw new PlatformError('FINGERPRINT_CHANGED')
+    const roles = op.model.steps
+      .filter((step) => step.executionMode !== 'automated')
+      .map((step) => step.roleId)
+    if (
+      binding.phases.some((item) => !roles.includes(item.roleId)) ||
+      new Set(binding.phases.map((item) => item.phase)).size !== binding.phases.length
+    )
+      throw new PlatformError('COMPARISON_SCOPE_MISMATCH')
+    await tx.currentAccess.requireReadAccess({
+      actor: context.actor,
+      organizationId: scope.organizationId,
+      action: 'enterprise.read',
+      references: dataReferences,
+    })
+    return binding
   }
   private publicConversion(
     input: Awaited<ReturnType<DecisionAnalysisPublicInputs['read']>>,
@@ -170,7 +227,7 @@ export class HydrateDecisionSensitivity {
     context: RequestContext,
     fixed: DecisionAnalysisModel,
     tx: EnterpriseReadPorts,
-    purpose: 'read' | 'process',
+    purpose: 'read' | 'process' | 'internal_report',
   ) {
     const selection = fixed.selection,
       scope = selection.scope
@@ -179,7 +236,7 @@ export class HydrateDecisionSensitivity {
       { scope, caseId: selection.caseId, evaluationRunId: selection.evaluationRunId },
       { now: () => context.now.toISOString() },
       tx,
-      purpose,
+      purpose === 'process' ? 'process' : 'read',
     )
     if (
       evaluation.caseRevisionId !== selection.caseRevisionId ||
@@ -202,6 +259,21 @@ export class HydrateDecisionSensitivity {
         alt.currency !== fixed.policy.currency
       )
         throw new PlatformError('INTEGRITY_VIOLATION')
+      if (purpose === 'internal_report') {
+        const owner = await tx.cases.getRevision(scope, selection.caseRevisionId)
+        if (!owner) throw new PlatformError('NOT_FOUND')
+        await requireEvidenceReferenceAccess(
+          tx,
+          context,
+          scope,
+          alt.evidence,
+          evidenceTargets([
+            ...owner.targets,
+            ...alt.components.flatMap((component) => (component.target ? [component.target] : [])),
+          ]),
+          purpose,
+        )
+      }
       if (binding.operatingRevisionId) {
         const op = await tx.operations.getRevision(scope, binding.operatingRevisionId)
         if (
@@ -211,7 +283,24 @@ export class HydrateDecisionSensitivity {
             fixed.sourcePins.find((p) => p.kind === 'operating' && p.id === op.id)?.hash
         )
           throw new PlatformError('INTEGRITY_VIOLATION')
-        references.push(...(await tx.operations.validateSources(op, purpose)))
+        references.push(
+          ...(await tx.operations.validateSources(op, purpose === 'process' ? 'process' : 'read')),
+        )
+        if (purpose === 'internal_report')
+          await requireEvidenceReferenceAccess(
+            tx,
+            context,
+            scope,
+            op.evidenceRefs,
+            [
+              {
+                type: 'business_service',
+                entityId: op.serviceId,
+                revisionId: op.serviceRevisionId,
+              },
+            ],
+            purpose,
+          )
       }
     }
     references.push(
@@ -266,41 +355,56 @@ export class HydrateDecisionSensitivity {
     )
       throw new PlatformError('INTEGRITY_VIOLATION')
     const labor = await this.labor(context, selection, fixed.policy.period, tx, purpose)
-    const storedLabor = fixed.model.segments[0]!.alternatives.flatMap((a) =>
-      a.laborBasis ? [a.laborBasis] : [],
+    const storedLabor = fixed.model.segments[0]!.alternatives.flatMap(
+      (a) => a.roleLaborBases ?? (a.laborBasis ? [a.laborBasis] : []),
     )
     if (
       canonicalJson(
         storedLabor.toSorted((a, b) =>
-          a.selection.alternativeRevisionId.localeCompare(b.selection.alternativeRevisionId),
+          `${a.selection.alternativeRevisionId}:${a.selection.roleId}`.localeCompare(
+            `${b.selection.alternativeRevisionId}:${b.selection.roleId}`,
+          ),
         ),
       ) !==
         canonicalJson(
           labor.toSorted((a, b) =>
-            a.selection.alternativeRevisionId.localeCompare(b.selection.alternativeRevisionId),
+            `${a.selection.alternativeRevisionId}:${a.selection.roleId}`.localeCompare(
+              `${b.selection.alternativeRevisionId}:${b.selection.roleId}`,
+            ),
           ),
         ) ||
       labor.some(
         (basis) =>
           fixed.sourcePins.find(
             (pin) =>
-              pin.kind === 'public_labor' && pin.id === basis.selection.alternativeRevisionId,
+              pin.kind === 'public_labor' &&
+              pin.id ===
+                (fixed.version === 3
+                  ? `${basis.selection.alternativeRevisionId}:${basis.selection.roleId}`
+                  : basis.selection.alternativeRevisionId),
           )?.hash !== basis.pinHash,
       ) ||
       fixed.sourcePins.filter((pin) => pin.kind === 'public_labor').length !== labor.length ||
-      fixed.version !== (labor.length ? 2 : 1) ||
+      fixed.version !== (fixed.selection.rolePhaseBindings?.length ? 3 : labor.length ? 2 : 1) ||
       fixed.modelPolicy !==
-        (labor.length ? DECISION_ANALYSIS_LABOR_MODEL_POLICY : DECISION_ANALYSIS_MODEL_POLICY)
+        (fixed.selection.rolePhaseBindings?.length
+          ? DECISION_ANALYSIS_ROLE_LABOR_MODEL_POLICY
+          : labor.length
+            ? DECISION_ANALYSIS_LABOR_MODEL_POLICY
+            : DECISION_ANALYSIS_MODEL_POLICY)
     )
       throw new PlatformError('INTEGRITY_VIOLATION')
-    await this.verifyProjection(fixed, prices, tx)
+    await this.verifyProjection(fixed, prices, tx, context, purpose)
     return fixed
   }
   private async verifyProjection(
     fixed: DecisionAnalysisModel,
     publicInputs: Awaited<ReturnType<DecisionAnalysisPublicInputs['read']>>,
     tx: EnterpriseReadPorts,
+    context: RequestContext,
+    purpose: 'read' | 'process' | 'internal_report',
   ) {
+    const scope = fixed.selection.scope
     const model = fixed.model,
       selection = fixed.selection,
       c = await tx.cases.getRevision(fixed, selection.caseRevisionId),
@@ -367,6 +471,26 @@ export class HydrateDecisionSensitivity {
         !derived.operating.additionalCost.isZero()
       )
         throw new PlatformError('INTEGRITY_VIOLATION')
+      if (derived.roleLaborBases) {
+        const roleBinding = selection.rolePhaseBindings?.find(
+          (binding) => binding.operatingRevisionId === op.id,
+        )
+        if (!roleBinding || canonicalJson(roleBinding) !== canonicalJson(derived.rolePhaseBinding))
+          throw new PlatformError('INTEGRITY_VIOLATION')
+        await this.roleBinding(context, scope, op, roleBinding, tx, purpose)
+        calculateDecisionRoleLabor({
+          period: c.period,
+          assisted: op.assisted,
+          declaredRoles: op.model.steps
+            .filter((step) => step.executionMode !== 'automated')
+            .map((step) => step.roleId!),
+          roles: derived.roleLaborBases.map((basis) => ({
+            basis,
+            phases: basis.selection.phases!,
+          })),
+          syntheticDependency: fixed.model.syntheticDependency,
+        })
+      }
       if (derived.laborBasis) {
         const roles = [
           ...new Set(
@@ -526,7 +650,9 @@ export class HydrateDecisionSensitivity {
       for (const basis of labor)
         pins.push({
           kind: 'public_labor',
-          id: basis.selection.alternativeRevisionId,
+          id: input.rolePhaseBindings?.length
+            ? `${basis.selection.alternativeRevisionId}:${basis.selection.roleId}`
+            : basis.selection.alternativeRevisionId,
           hash: basis.pinHash,
         })
       for (const p of publicInputs.prices) {
@@ -584,7 +710,54 @@ export class HydrateDecisionSensitivity {
           ],
         })
         pins.push({ kind: 'operating', id: op.id, hash: op.payloadHash })
-        const laborBasis = labor.find((basis) => basis.selection.alternativeRevisionId === alt.id)
+        const selectedRoleBinding = input.rolePhaseBindings?.find(
+          (binding) => binding.operatingRevisionId === op.id,
+        )
+        const roleLaborBases = selectedRoleBinding
+          ? labor.filter((basis) => basis.selection.alternativeRevisionId === alt.id)
+          : undefined
+        let rolePhaseBinding: DecisionAnalysisRolePhaseBinding | undefined
+        if (roleLaborBases?.length) {
+          if (!selectedRoleBinding)
+            throw new PlatformError('VALIDATION_REQUIRED', 'ROLE_PHASE_SOURCE_UNAVAILABLE')
+          rolePhaseBinding = await this.roleBinding(
+            context,
+            input.scope,
+            op,
+            selectedRoleBinding,
+            tx,
+            'process',
+          )
+          syntheticDependency ||= rolePhaseBinding.syntheticDependency
+          for (const basis of roleLaborBases) {
+            const phases = rolePhaseBinding.phases
+              .filter((item) => item.roleId === basis.selection.roleId)
+              .map((item) => item.phase)
+            if (
+              canonicalJson([...phases].sort()) !==
+                canonicalJson([...(basis.selection.phases ?? [])].sort()) ||
+              basis.reference.currency !== sourceCurrency
+            )
+              throw new PlatformError('COMPARISON_SCOPE_MISMATCH')
+          }
+          calculateDecisionRoleLabor({
+            period: c.period,
+            assisted: op.assisted,
+            declaredRoles: op.model.steps
+              .filter((step) => step.executionMode !== 'automated')
+              .map((step) => step.roleId!),
+            roles: roleLaborBases.map((basis) => ({ basis, phases: basis.selection.phases! })),
+            syntheticDependency,
+          })
+          pins.push({
+            kind: 'role_phase_binding',
+            id: rolePhaseBinding.sourcePin.id,
+            hash: rolePhaseBinding.sourcePin.payloadHash,
+          })
+        }
+        const laborBasis = roleLaborBases
+          ? undefined
+          : labor.find((basis) => basis.selection.alternativeRevisionId === alt.id)
         if (laborBasis) {
           const roles = [
             ...new Set(
@@ -653,6 +826,7 @@ export class HydrateDecisionSensitivity {
         alternatives.push({
           id: alt.id,
           ...(laborBasis ? { laborBasis } : {}),
+          ...(roleLaborBases?.length ? { roleLaborBases, rolePhaseBinding } : {}),
           operating: {
             id: alt.id,
             assumptions: op.assisted,
@@ -794,7 +968,11 @@ export class HydrateDecisionSensitivity {
       const body = {
         ...input.scope,
         format: 'ai-cost-dashboard/decision-analysis-model' as const,
-        version: labor.length ? (2 as const) : (1 as const),
+        version: input.rolePhaseBindings?.length
+          ? (3 as const)
+          : labor.length
+            ? (2 as const)
+            : (1 as const),
         id,
         createdAt: context.now.toISOString(),
         createdBy: actor.userId,
@@ -804,9 +982,11 @@ export class HydrateDecisionSensitivity {
         publicSnapshotHash: publicInputs.snapshotHash,
         publicSources: publicInputs.sources,
         publicConversion: this.publicConversion(publicInputs, c.currency),
-        modelPolicy: labor.length
-          ? DECISION_ANALYSIS_LABOR_MODEL_POLICY
-          : DECISION_ANALYSIS_MODEL_POLICY,
+        modelPolicy: input.rolePhaseBindings?.length
+          ? DECISION_ANALYSIS_ROLE_LABOR_MODEL_POLICY
+          : labor.length
+            ? DECISION_ANALYSIS_LABOR_MODEL_POLICY
+            : DECISION_ANALYSIS_MODEL_POLICY,
         model,
         policy,
       }
@@ -837,7 +1017,7 @@ export class HydrateDecisionSensitivity {
     context: RequestContext,
     input: DecisionAnalysisFixedInput,
     tx: EnterpriseReadPorts,
-    purpose: 'read' | 'process',
+    purpose: 'read' | 'process' | 'internal_report',
   ) {
     const fixed = await tx.analysisModels?.getByManifestHash(input, input.sourceManifestHash)
     if (
@@ -871,7 +1051,7 @@ export class HydrateDecisionSensitivity {
   async readFixed(
     context: RequestContext,
     input: { scope: EnterpriseScope; caseId: string; evaluationRunId: string },
-    purpose: 'read' | 'process' = 'read',
+    purpose: 'read' | 'process' | 'internal_report' = 'read',
   ): Promise<DecisionAnalysisModel | null> {
     const first = await this.deps.unitOfWork.readSnapshot(async (tx) => {
       await this.deps.decisions.readWorkflowEvaluationInSnapshot(
@@ -879,7 +1059,7 @@ export class HydrateDecisionSensitivity {
         input,
         { now: () => context.now.toISOString() },
         tx,
-        purpose,
+        purpose === 'process' ? 'process' : 'read',
       )
       if (!tx.analysisModels) throw new PlatformError('UNSUPPORTED_SCHEMA_VERSION')
       const fixed = await tx.analysisModels.getByEvaluation(input.scope, input.evaluationRunId)
@@ -893,7 +1073,7 @@ export class HydrateDecisionSensitivity {
         input,
         { now: () => context.now.toISOString() },
         tx,
-        purpose,
+        purpose === 'process' ? 'process' : 'read',
       )
       const current = await tx.analysisModels?.getByEvaluation(input.scope, input.evaluationRunId)
       if (!first) {

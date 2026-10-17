@@ -1,0 +1,34 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |dom| test/unit/presentation/enterprise/public-analysis-client.test.tsx (6 tests | 1 failed | 5 skipped) 295ms
+   ❯ Enterprise 공개 분석 진입 (6)
+     × 이전 출처 화면의 뒤늦은 상태 기록은 전환 뒤 모델 설정을 덮지 않는다 293ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/public-analysis-client.test.tsx > Enterprise 공개 분석 진입 > 이전 출처 화면의 뒤늦은 상태 기록은 전환 뒤 모델 설정을 덮지 않는다
+AssertionError: expected '{"settings":{"snapshotId":"epoch-2026…' to be null
+
+- Expected:
+null
+
++ Received:
+"{\"settings\":{\"snapshotId\":\"epoch-2026-09-30\",\"metric\":\"eci\"}}"
+
+ ❯ test/unit/presentation/enterprise/public-analysis-client.test.tsx:101:44
+     99|     const current = new URL(window.location.href)
+    100|     expect(current.searchParams.get('source')).toBe('artificial-analys…
+    101|     expect(current.searchParams.get('mp')).toBeNull()
+       |                                            ^
+    102|     expect(current.searchParams.get('hw')).toBe('retained')
+    103|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 skipped (6)
+   Start at  19:53:42
+   Duration  4.26s (transform 49%, environment 24%, import 12%, tests 7%, setup 7%)
+

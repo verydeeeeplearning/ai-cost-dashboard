@@ -1,0 +1,49 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ✓ |dom| test/unit/presentation/enterprise/portfolio-choice-options.test.tsx > 투자 후보 조회 문맥 > 조직과 세션 변경 뒤 도착한 이전 목록을 버립니다 40ms
+ ✓ |dom| test/unit/presentation/enterprise/portfolio-choice-options.test.tsx > 투자 후보 조회 문맥 > 案건 변경 직전의 실패는 새 안건의 오류로 표시하지 않습니다 30ms
+ ✓ |dom| test/unit/presentation/enterprise/portfolio-choice-selector.test.tsx > 이름으로 고정 후보 선택 > 평가가 하나여도 선택 전에는 대안이나 참조를 채우지 않습니다 199ms
+ × |dom| test/unit/presentation/enterprise/decision-portfolio-screen.test.tsx > 저장된 투자 조합 그래프 > 평가 목록은 고정 당시 이름·기간·개정으로 구분하고 목록 순번으로 이름을 만들지 않습니다 167ms
+   → expect(element).toHaveTextContent()
+
+Expected element to have text content:
+  과거 고정 조합 이름
+Received:
+  저장 평가 1 · 2026-10-11T00:00:00Z · enterprise-portfolio-2.0.0
+ ✓ |dom| test/unit/presentation/enterprise/decision-portfolio-screen.test.tsx > 저장된 투자 조합 그래프 > 선택 후보와 고정 제약을 먼저 보여주고 현재 승인 기록은 별도 상세로 둡니다 45ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-portfolio-screen.test.tsx > 저장된 투자 조합 그래프 > 고정 제약과 선택 대안을 한국어로 설명하고 원문은 근거에 보존합니다 123ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-portfolio-screen.test.tsx > 저장된 투자 조합 그래프 > 비교 제한 COMPARISON_PERIOD_MISMATCH를 한국어로 설명합니다 27ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-portfolio-screen.test.tsx > 저장된 투자 조합 그래프 > 비교 제한 COMPARISON_CURRENCY_MISMATCH를 한국어로 설명합니다 24ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-portfolio-screen.test.tsx > 저장된 투자 조합 그래프 > 비교 제한 COMPARISON_COST_SCOPE_MISMATCH를 한국어로 설명합니다 23ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-portfolio-screen.test.tsx > 저장된 투자 조합 그래프 > 비교 제한 COMPARISON_COST_SCOPE_UNCONFIRMED를 한국어로 설명합니다 21ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-portfolio-screen.test.tsx > 저장된 투자 조합 그래프 > 조회 링크가 현재 선택을 보존하고 선택을 초기화하는 조합 self link는 제공하지 않습니다 28ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-portfolio-screen.test.tsx > 저장된 투자 조합 그래프 > 선택과 승인 일치를 각각 표시하고 승인 한도와 배정 잔액을 대사한다 26ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-portfolio-screen.test.tsx > 저장된 투자 조합 그래프 > 평가 미선택과 빈 저장 목록에서 금액이나 최신 평가를 만들지 않는다 10ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-portfolio-screen.test.tsx > 저장된 투자 조합 그래프 > 미확인 전체와 확인 부분을 구분하고 같은 그래프의 표와 고정 근거를 연다 113ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-portfolio-screen.test.tsx > 저장된 투자 조합 그래프 > 명시 선택만 요청하고 제한된 비교를 비용 차액·최적 순위로 바꾸지 않는다 87ms
+ ✓ |node| test/unit/presentation/enterprise/portfolio-choice-draft.test.ts > 투자 후보 임시 편집 > 빈 후보는 평가 참조를 만들어 내거나 저장 후보로 변환하지 않습니다 2ms
+ ✓ |node| test/unit/presentation/enterprise/portfolio-choice-draft.test.ts > 투자 후보 임시 편집 > 대안이 하나여도 평가 선택만으로 저장 참조가 완성되지 않습니다 2ms
+ ✓ |node| test/unit/presentation/enterprise/portfolio-choice-draft.test.ts > 투자 후보 임시 편집 > 평가를 바꾸면 대안을 비우고 기존 자원 참조를 재확인하게 합니다 0ms
+ ✓ |node| test/unit/presentation/enterprise/portfolio-choice-draft.test.ts > 투자 후보 임시 편집 > 다른 후보가 의존하는 후보는 관계를 해제하기 전까지 제거하지 않습니다 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/decision-portfolio-screen.test.tsx > 저장된 투자 조합 그래프 > 평가 목록은 고정 당시 이름·기간·개정으로 구분하고 목록 순번으로 이름을 만들지 않습니다
+Error: expect(element).toHaveTextContent()
+
+Expected element to have text content:
+  과거 고정 조합 이름
+Received:
+  저장 평가 1 · 2026-10-11T00:00:00Z · enterprise-portfolio-2.0.0
+ ❯ test/unit/presentation/enterprise/decision-portfolio-screen.test.tsx:19:24
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  1 failed | 18 passed (19)
+   Start at  23:20:46
+   Duration  6.39s (environment 51%, tests 17%, setup 14%, transform 10%, import 7%)
+

@@ -1,12 +1,11 @@
+import { enterpriseUiOutputRoot } from '../../support/enterprise-ui-runtime-paths'
 import { test, expect, type APIRequestContext, type Page } from '@playwright/test'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import type { TcaEvaluationView } from '@/application/tca/evaluations'
 const headers = { Authorization: 'Bearer synthetic-session', 'x-ui-next-http': '1' },
   base = '/api/organizations/00000000-0000-4000-8000-000000000201/enterprise',
-  out = resolve(
-    process.env.ENTERPRISE_UI_REPAIR_OUTPUT ?? 'output/enterprise-ui-v6v7/tca-lineage/browser-r1',
-  )
+  out = resolve(enterpriseUiOutputRoot('output/enterprise-ui-v6v7/tca-lineage/browser-r1'))
 async function control(request: APIRequestContext, body: unknown) {
   const r = await request.post('/__ui-fixture/control', { headers, data: body })
   expect(r.status(), await r.text()).toBe(200)

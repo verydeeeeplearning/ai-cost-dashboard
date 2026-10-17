@@ -17,10 +17,12 @@ export function formatTcaCost(value: ResultDocument3['result']['total']): string
 export function TcaResultDetail({
   document: doc,
   preview = false,
+  discloseInputOrigin = true,
   ledger,
 }: {
   readonly document: ResultDocument3
   readonly preview?: boolean
+  readonly discloseInputOrigin?: boolean
   readonly ledger?: TcaLedgerDetailDto | null
 }) {
   const [detail, setDetail] = useState<string | null>(null)
@@ -43,8 +45,10 @@ export function TcaResultDetail({
       <p>
         비용 기준 {result.recognitionBasis} · 포함 범위{' '}
         {result.completeness.status === 'complete' ? '확인' : '부분'} · 누락{' '}
-        {result.completeness.missingFields.length}개 · 합성 의존{' '}
-        {result.syntheticDependency ? '있음' : '없음'}
+        {result.completeness.missingFields.length}개
+        {discloseInputOrigin && (
+          <> · 예시 입력 의존 {result.syntheticDependency ? '있음' : '없음'}</>
+        )}
       </p>
       <p data-testid={preview ? 'tc-preview-total' : 'tc-fixed-total'}>
         총비용 {formatTcaCost(result.total)}
@@ -61,7 +65,7 @@ export function TcaResultDetail({
       <p>
         Goodput{' '}
         {outcome.status === 'calculated'
-          ? `${formatScreenAmount(outcome.quantity.value)} ${outcome.quantity.unit} · ${outcome.measurementKind} · ${outcome.quantity.period.start} ~ ${outcome.quantity.period.end} · ${outcome.quantity.populationId} · ${outcome.cohortComplete ? '코호트 완료' : '코호트 미완료'} · 합성 가정`
+          ? `${formatScreenAmount(outcome.quantity.value)} ${outcome.quantity.unit} · ${outcome.measurementKind} · ${outcome.quantity.period.start} ~ ${outcome.quantity.period.end} · ${outcome.quantity.populationId} · ${outcome.cohortComplete ? '코호트 완료' : '코호트 미완료'}${discloseInputOrigin ? ' · 예시 입력' : ''}`
           : `${outcome.status} · ${outcome.reasonCode}`}
       </p>
       <p data-testid={preview ? 'tc-preview-unit-cost' : 'tc-fixed-unit-cost'}>
@@ -210,7 +214,7 @@ export function TcaResultDetail({
           ))
         ) : (
           <p>
-            이 행은 사용자 합성 가정입니다. 외부 원문 근거를 임의로 만들지 않습니다. 구체
+            이 행은 사용자 입력 가정입니다. 외부 원문 근거를 임의로 만들지 않습니다. 구체
             담당·가정·인식 정책은 이 고정 원장 개정을 조회해 확인합니다.
           </p>
         )}

@@ -73,6 +73,8 @@
 }
 
 .source {
+  /* TCO!AE36처럼 공백 없는 셀 위치의 기본 폭을 확보하고, 긴 주소·ID는 계속 줄 바꾼다. */
+  min-width: 8ch;
   font-family: var(--font-mono);
   color: var(--ink-2);
   overflow-wrap: anywhere;

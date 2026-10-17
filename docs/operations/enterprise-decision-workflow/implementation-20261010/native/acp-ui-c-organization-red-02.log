@@ -1,0 +1,618 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |dom| test/unit/presentation/enterprise/decision-organization-context.test.tsx (1 test | 1 failed) 1042ms
+   × 허용된 조직명을 셸에 전달하고 세션 교체 때 이전 조직명을 남기지 않습니다 1041ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/decision-organization-context.test.tsx > 허용된 조직명을 셸에 전달하고 세션 교체 때 이전 조직명을 남기지 않습니다
+TestingLibraryElementError: Unable to find an element with the text: 허용된 합성 기업. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div>[39m
+      [36m<span>[39m
+        [0m조직명 미제공[0m
+      [36m</span>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"_stack_ab6d17 _workspace_d42619"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33maria-label[39m=[32m"지금 검토할 작업"[39m
+          [33mclass[39m=[32m"_summary_d42619"[39m
+        [36m>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"_eyebrow_d42619"[39m
+          [36m>[39m
+            [0m결정 현황 · 현재 조회 범위[0m
+          [36m</p>[39m
+          [36m<h2>[39m
+            [0m어떤 안건을 왜 먼저 검토해야 하나요?[0m
+          [36m</h2>[39m
+          [36m<p>[39m
+            [0m발생 이유·기한·담당을 확인하고 연결된 안건을 엽니다. 작업 상태 변경은 선택·승인과 별개입니다.[0m
+          [36m</p>[39m
+        [36m</section>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"_notice_ab6d17"[39m
+        [36m>[39m
+          [36m<div>[39m
+            [36m<strong>[39m
+              [0m조회 가능한 결정할 일[0m
+            [36m</strong>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"_noticeBody_ab6d17"[39m
+            [36m>[39m
+              [0m이번 조회에서 접근 가능한 작업을 서버 우선순위 순서로 보여줍니다.[0m
+              [0m [0m
+              [0m일부 범위입니다. 목록 밖 작업의 상태는 미확인입니다.[0m
+              [0m [0m
+              [0m금액 영향은 미확인입니다.[0m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<p>[39m
+          [0m확인 시각: [0m
+          [0m26. 10. 11. 오전 10:00[0m
+          [0m · 서울 시간[0m
+        [36m</p>[39m
+        [36m<div[39m
+          [33maria-label[39m=[32m"작업 목록 범위"[39m
+          [33mclass[39m=[32m"_actions_ab6d17"[39m
+          [33mrole[39m=[32m"group"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"_button_ab6d17"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0m우선 작업[0m
+            [0m (2)[0m
+            [0m · 현재[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"_button_ab6d17"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0m내 담당[0m
+            [0m (0)[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"_button_ab6d17"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0m역할 미배정[0m
+            [0m (2)[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"_button_ab6d17"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0m기한 경과[0m
+            [0m (1)[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"_button_ab6d17"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0m목록 다시 조회[0m
+          [36m</button>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"_twoColumns_ab6d17"[39m
+        [36m>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"우선 작업"[39m
+            [33mclass[39m=[32m"_panel_ab6d17 "[39m
+          [36m>[39m
+            [36m<h2>[39m
+              [0m우선 작업[0m
+            [36m</h2>[39m
+            [36m<div[39m
+              [33maria-label[39m=[32m"우선 작업 가로 스크롤"[39m
+              [33mclass[39m=[32m"_tableScroll_ab6d17"[39m
+              [33mrole[39m=[32m"region"[39m
+              [33mtabindex[39m=[32m"0"[39m
+            [36m>[39m
+              [36m<table[39m
+                [33maria-label[39m=[32m"우선 작업"[39m
+                [33mclass[39m=[32m"_table_ab6d17"[39m
+              [36m>[39m
+                [36m<thead>[39m
+                  [36m<tr>[39m
+                    [36m<th[39m
+                      [33mscope[39m=[32m"col"[39m
+                    [36m>[39m
+                      [0m작업[0m
+                    [36m</th>[39m
+                    [36m<th[39m
+                      [33mscope[39m=[32m"col"[39m
+                    [36m>[39m
+                      [0m우선순위 근거[0m
+                    [36m</th>[39m
+                    [36m<th[39m
+                      [33mscope[39m=[32m"col"[39m
+                    [36m>[39m
+                      [0m담당[0m
+                    [36m</th>[39m
+                    [36m<th[39m
+                      [33mscope[39m=[32m"col"[39m
+                    [36m>[39m
+                      [0m기한 (서울 시간)[0m
+                    [36m</th>[39m
+                    [36m<th[39m
+                      [33mscope[39m=[32m"col"[39m
+                    [36m>[39m
+                      [0m작업 상태[0m
+                    [36m</th>[39m
+                    [36m<th[39m
+                      [33mscope[39m=[32m"col"[39m
+                    [36m>[39m
+                      [0m원천 상태[0m
+                    [36m</th>[39m
+                    [36m<th[39m
+                      [33mscope[39m=[32m"col"[39m
+                    [36m>[39m
+                      [0m안건[0m
+                    [36m</th>[39m
+                  [36m</tr>[39m
+                [36m</thead>[39m
+                [36m<tbody>[39m
+                  [36m<tr>[39m
+                    [36m<th[39m
+                      [33mdata-label[39m=[32m"작업"[39m
+                      [33mscope[39m=[32m"row"[39m
+                    [36m>[39m
+                      [36m<button[39m
+                        [33mclass[39m=[32m"_button_ab6d17"[39m
+                        [33mtype[39m=[32m"button"[39m
+                      [36m>[39m
+                        [0m청구 정정 확인[0m
+                      [36m</button>[39m
+                      [36m<p>[39m
+                        [0m합성 시연 자료[0m
+                      [36m</p>[39m
+                      [36m<p>[39m
+                        [0m합성 시연의 검토 작업[0m
+                      [36m</p>[39m
+                    [36m</th>[39m
+                    [36m<td[39m
+                      [33mdata-label[39m=[32m"우선순위 근거"[39m
+                    [36m>[39m
+                      [0m기한 경과[0m
+                    [36m</td>[39m
+                    [36m<td[39m
+                      [33mdata-label[39m=[32m"담당"[39m
+                    [36m>[39m
+                      [0m개인 미배정[0m
+                      [0m ·[0m
+                      [0m [0m
+                      [0m검토 역할[0m
+                    [36m</td>[39m
+                    [36m<td[39m
+                      [33mdata-label[39m=[32m"기한 (서울 시간)"[39m
+                    [36m>[39m
+                      [0m26. 10. 10. 오전 10:00[0m
+                    [36m</td>[39m
+                    [36m<td[39m
+                      [33mdata-label[39m=[32m"작업 상태"[39m
+                    [36m>[39m
+                      [0m확인 필요[0m
+                    [36m</td>[39m
+                    [36m<td[39m
+                      [33mdata-label[39m=[32m"원천 상태"[39m
+                    [36m>[39m
+                      [0m원천 신호 유지[0m
+                    [36m</td>[39m
+                    [36m<td[39m
+                      [33mdata-label[39m=[32m"안건"[39m
+                    [36m>[39m
+                      [36m<a[39m
+                        [33mclass[39m=[32m"_button_ab6d17"[39m
+                        [33mhref[39m=[32m"/enterprise/11111111-1111-4111-8111-000000000020/decision-cases/11111111-1111-4111-8111-000000000030/workspace?dataMode=demo&evaluationRunId=11111111-1111-4111-8111-000000000031"[39m
+                      [36m>[39m
+                        [0m상담 지원 구성 검토[0m
+                        [0m 안건 열기[0m
+                      [36m</a>[39m
+                      [36m<p>[39m
+                        [0m합성 자료의 비용과 품질 근거를 검토합니다.[0m
+                      [36m</p>[39m
+                    [36m</td>[39m
+                  [36m</tr>[39m
+                  [36m<tr>[39m
+                    [36m<th[39m
+                      [33mdata-label[39m=[32m"작업"[39m
+                      [33mscope[39m=[32m"row"[39m
+                    [36m>[39m
+                      [36m<button[39m
+                        [33mclass[39m=[32m"_button_ab6d17"[39m
+                        [33mtype[39m=[32m"button"[39m
+                      [36m>[39m
+                        [0m품질 근거 확인[0m
+                      [36m</button>[39m
+                      [36m<p>[39m
+                        [0m합성 시연 자료[0m
+                      [36m</p>[39m
+                      [36m<p>[39m
+                        [0m합성 시연의 검토 작업[0m
+                      [36m</p>[39m
+                    [36m</th>[39m
+                    [36m<td[39m
+                      [33mdata-label[39m=[32m"우선순위 근거"[39m
+                    [36m>[39m
+                      [0m정책 위험 확인[0m
+                    [36m</td>[39m
+                    [36m<td[39m
+                      [33mdata-label[39m=[32m"담당"[39m
+                    [36m>[39m
+                      [0m개인 미배정[0m
+                      [0m ·[0m
+                      [0m [0m
+                      [0m검토 역할[0m
+                    [36m</td>[39m
+                    [36m<td[39m
+                      [33mdata-label[39m=[32m"기한 (서울 시간)"[39m
+                    [36m>[39m
+                      [0m26. 10. 10. 오전 10:00[0m
+                    [36m</td>[39m
+                    [36m<td[39m
+                      [33mdata-label[39m=[32m"작업 상태"[39m
+                    [36m>[39m
+                      [0m확인 필요[0m
+                    [36m</td>[39m
+                    [36m<td[39m
+                      [33mdata-label[39m=[32m"원천 상태"[39m
+                    [36m>[39m
+                      [0m원천 신호 유지[0m
+                    [36m</td>[39m
+                    [36m<td[39m
+                      [33mdata-label[39m=[32m"안건"[39m
+                    [36m>[39m
+                      [0m연결 안건 미확인[0m
+                    [36m</td>[39m
+                  [36m</tr>[39m
+                [36m</tbody>[39m
+              [36m</table>[39m
+            [36m</div>[39m
+          [36m</section>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"작업 관리"[39m
+            [33mclass[39m=[32m"_panel_ab6d17 "[39m
+          [36m>[39m
+            [36m<h2>[39m
+              [0m작업 관리[0m
+            [36m</h2>[39m
+            [36m<p>[39m
+              [0m작업을 열면 담당·기한·보류·상태를 확인하고 변경할 수 있습니다.[0m
+            [36m</p>[39m
+          [36m</section>[39m
+        [36m</div>[39m
+        [36m<section[39m
+          [33maria-label[39m=[32m"비용 추이 미확인"[39m
+          [33mclass[39m=[32m"_panel_ab6d17 "[39m
+        [36m>[39m
+          [36m<h2>[39m
+            [0m비용 추이 미확인[0m
+          [36m</h2>[39m
+          [36m<p>[39m
+            [0m현재 목록의 연결 안건에서 조회 가능한 저장 비용 추이가 없습니다.[0m
+          [36m</p>[39m
+        [36m</section>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div>[39m
+      [36m<span>[39m
+        [0m조직명 미제공[0m
+      [36m</span>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"_stack_ab6d17 _workspace_d42619"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33maria-label[39m=[32m"지금 검토할 작업"[39m
+          [33mclass[39m=[32m"_summary_d42619"[39m
+        [36m>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"_eyebrow_d42619"[39m
+          [36m>[39m
+            [0m결정 현황 · 현재 조회 범위[0m
+          [36m</p>[39m
+          [36m<h2>[39m
+            [0m어떤 안건을 왜 먼저 검토해야 하나요?[0m
+          [36m</h2>[39m
+          [36m<p>[39m
+            [0m발생 이유·기한·담당을 확인하고 연결된 안건을 엽니다. 작업 상태 변경은 선택·승인과 별개입니다.[0m
+          [36m</p>[39m
+        [36m</section>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"_notice_ab6d17"[39m
+        [36m>[39m
+          [36m<div>[39m
+            [36m<strong>[39m
+              [0m조회 가능한 결정할 일[0m
+            [36m</strong>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"_noticeBody_ab6d17"[39m
+            [36m>[39m
+              [0m이번 조회에서 접근 가능한 작업을 서버 우선순위 순서로 보여줍니다.[0m
+              [0m [0m
+              [0m일부 범위입니다. 목록 밖 작업의 상태는 미확인입니다.[0m
+              [0m [0m
+              [0m금액 영향은 미확인입니다.[0m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<p>[39m
+          [0m확인 시각: [0m
+          [0m26. 10. 11. 오전 10:00[0m
+          [0m · 서울 시간[0m
+        [36m</p>[39m
+        [36m<div[39m
+          [33maria-label[39m=[32m"작업 목록 범위"[39m
+          [33mclass[39m=[32m"_actions_ab6d17"[39m
+          [33mrole[39m=[32m"group"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"_button_ab6d17"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0m우선 작업[0m
+            [0m (2)[0m
+            [0m · 현재[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"_button_ab6d17"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0m내 담당[0m
+            [0m (0)[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"_button_ab6d17"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0m역할 미배정[0m
+            [0m (2)[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"_button_ab6d17"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0m기한 경과[0m
+            [0m (1)[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"_button_ab6d17"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0m목록 다시 조회[0m
+          [36m</button>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"_twoColumns_ab6d17"[39m
+        [36m>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"우선 작업"[39m
+            [33mclass[39m=[32m"_panel_ab6d17 "[39m
+          [36m>[39m
+            [36m<h2>[39m
+              [0m우선 작업[0m
+            [36m</h2>[39m
+            [36m<div[39m
+              [33maria-label[39m=[32m"우선 작업 가로 스크롤"[39m
+              [33mclass[39m=[32m"_tableScroll_ab6d17"[39m
+              [33mrole[39m=[32m"region"[39m
+              [33mtabindex[39m=[32m"0"[39m
+            [36m>[39m
+              [36m<table[39m
+                [33maria-label[39m=[32m"우선 작업"[39m
+                [33mclass[39m=[32m"_table_ab6d17"[39m
+              [36m>[39m
+                [36m<thead>[39m
+                  [36m<tr>[39m
+                    [36m<th[39m
+                      [33mscope[39m=[32m"col"[39m
+                    [36m>[39m
+                      [0m작업[0m
+                    [36m</th>[39m
+                    [36m<th[39m
+                      [33mscope[39m=[32m"col"[39m
+                    [36m>[39m
+                      [0m우선순위 근거[0m
+                    [36m</th>[39m
+                    [36m<th[39m
+                      [33mscope[39m=[32m"col"[39m
+                    [36m>[39m
+                      [0m담당[0m
+                    [36m</th>[39m
+                    [36m<th[39m
+                      [33mscope[39m=[32m"col"[39m
+                    [36m>[39m
+                      [0m기한 (서울 시간)[0m
+                    [36m</th>[39m
+                    [36m<th[39m
+                      [33mscope[39m=[32m"col"[39m
+                    [36m>[39m
+                      [0m작업 상태[0m
+                    [36m</th>[39m
+                    [36m<th[39m
+                      [33mscope[39m=[32m"col"[39m
+                    [36m>[39m
+                      [0m원천 상태[0m
+                    [36m</th>[39m
+                    [36m<th[39m
+                      [33mscope[39m=[32m"col"[39m
+                    [36m>[39m
+                      [0m안건[0m
+                    [36m</th>[39m
+                  [36m</tr>[39m
+                [36m</thead>[39m
+                [36m<tbody>[39m
+                  [36m<tr>[39m
+                    [36m<th[39m
+                      [33mdata-label[39m=[32m"작업"[39m
+                      [33mscope[39m=[32m"row"[39m
+                    [36m>[39m
+                      [36m<button[39m
+                        [33mclass[39m=[32m"_button_ab6d17"[39m
+                        [33mtype[39m=[32m"button"[39m
+                      [36m>[39m
+                        [0m청구 정정 확인[0m
+                      [36m</button>[39m
+                      [36m<p>[39m
+                        [0m합성 시연 자료[0m
+                      [36m</p>[39m
+                      [36m<p>[39m
+                        [0m합성 시연의 검토 작업[0m
+                      [36m</p>[39m
+                    [36m</th>[39m
+                    [36m<td[39m
+                      [33mdata-label[39m=[32m"우선순위 근거"[39m
+                    [36m>[39m
+                      [0m기한 경과[0m
+                    [36m</td>[39m
+                    [36m<td[39m
+                      [33mdata-label[39m=[32m"담당"[39m
+                    [36m>[39m
+                      [0m개인 미배정[0m
+                      [0m ·[0m
+                      [0m [0m
+                      [0m검토 역할[0m
+                    [36m</td>[39m
+                    [36m<td[39m
+                      [33mdata-label[39m=[32m"기한 (서울 시간)"[39m
+                    [36m>[39m
+                      [0m26. 10. 10. 오전 10:00[0m
+                    [36m</td>[39m
+                    [36m<td[39m
+                      [33mdata-label[39m=[32m"작업 상태"[39m
+                    [36m>[39m
+                      [0m확인 필요[0m
+                    [36m</td>[39m
+                    [36m<td[39m
+                      [33mdata-label[39m=[32m"원천 상태"[39m
+                    [36m>[39m
+                      [0m원천 신호 유지[0m
+                    [36m</td>[39m
+                    [36m<td[39m
+                      [33mdata-label[39m=[32m"안건"[39m
+                    [36m>[39m
+                      [36m<a[39m
+                        [33mclass[39m=[32m"_button_ab6d17"[39m
+                        [33mhref[39m=[32m"/enterprise/11111111-1111-4111-8111-000000000020/decision-cases/11111111-1111-4111-8111-000000000030/workspace?dataMode=demo&evaluationRunId=11111111-1111-4111-8111-000000000031"[39m
+                      [36m>[39m
+                        [0m상담 지원 구성 검토[0m
+                        [0m 안건 열기[0m
+                      [36m</a>[39m
+                      [36m<p>[39m
+                        [0m합성 자료의 비용과 품질 근거를 검토합니다.[0m
+                      [36m</p>[39m
+                    [36m</td>[39m
+                  [36m</tr>[39m
+                  [36m<tr>[39m
+                    [36m<th[39m
+                      [33mdata-label[39m=[32m"작업"[39m
+                      [33mscope[39m=[32m"row"[39m
+                    [36m>[39m
+                      [36m<button[39m
+                        [33mclass[39m=[32m"_button_ab6d17"[39m
+                        [33mtype[39m=[32m"button"[39m
+                      [36m>[39m
+                        [0m품질 근거 확인[0m
+                      [36m</button>[39m
+                      [36m<p>[39m
+                        [0m합성 시연 자료[0m
+                      [36m</p>[39m
+                      [36m<p>[39m
+                        [0m합성 시연의 검토 작업[0m
+                      [36m</p>[39m
+                    [36m</th>[39m
+                    [36m<td[39m
+                      [33mdata-label[39m=[32m"우선순위 근거"[39m
+                    [36m>[39m
+                      [0m정책 위험 확인[0m
+                    [36m</td>[39m
+                    [36m<td[39m
+                      [33mdata-label[39m=[32m"담당"[39m
+                    [36m>[39m
+                      [0m개인 미배정[0m
+                      [0m ·[0m
+                      [0m [0m
+                      [0m검토 역할[0m
+                    [36m</td>[39m
+                    [36m<td[39m
+                      [33mdata-label[39m=[32m"기한 (서울 시간)"[39m
+                    [36m>[39m
+                      [0m26. 10. 10. 오전 10:00[0m
+                    [36m</td>[39m
+                    [36m<td[39m
+                      [33mdata-label[39m=[32m"작업 상태"[39m
+                    [36m>[39m
+                      [0m확인 필요[0m
+                    [36m</td>[39m
+                    [36m<td[39m
+                      [33mdata-label[39m=[32m"원천 상태"[39m
+                    [36m>[39m
+                      [0m원천 신호 유지[0m
+                    [36m</td>[39m
+                    [36m<td[39m
+                      [33mdata-label[39m=[32m"안건"[39m
+                    [36m>[39m
+                      [0m연결 안건 미확인[0m
+                    [36m</td>[39m
+                  [36m</tr>[39m
+                [36m</tbody>[39m
+              [36m</table>[39m
+            [36m</div>[39m
+          [36m</section>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"작업 관리"[39m
+            [33mclass[39m=[32m"_panel_ab6d17 "[39m
+          [36m>[39m
+            [36m<h2>[39m
+              [0m작업 관리[0m
+            [36m</h2>[39m
+            [36m<p>[39m
+              [0m작업을 열면 담당·기한·보류·상태를 확인하고 변경할 수 있습니다.[0m
+            [36m</p>[39m
+          [36m</section>[39m
+        [36m</div>[39m
+        [36m<section[39m
+          [33maria-label[39m=[32m"비용 추이 미확인"[39m
+          [33mclass[39m=[32m"_panel_ab6d17 "[39m
+        [36m>[39m
+          [36m<h2>[39m
+            [0m비용 추이 미확인[0m
+          [36m</h2>[39m
+          [36m<p>[39m
+            [0m현재 목록의 연결 안건에서 조회 가능한 저장 비용 추이가 없습니다.[0m
+          [36m</p>[39m
+        [36m</section>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ test/unit/presentation/enterprise/decision-organization-context.test.tsx:18:23
+     16|   const props = { api, scope: home.context, identityKey: 'allowed-sess…
+     17|   const ui = render(<DecisionHomeClient {...props} />)
+     18|   expect(await screen.findByText('허용된 합성 기업')).toBeInTheDocument()
+       |                       ^
+     19|   ui.rerender(<DecisionHomeClient {...props} identityKey="changed-sess…
+     20|   expect(screen.queryByText('허용된 합성 기업')).toBeNull()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  15:29:05
+   Duration  3.10s (tests 35%, environment 33%, transform 16%, setup 11%, import 4%)
+

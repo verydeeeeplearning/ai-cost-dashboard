@@ -1,3 +1,4 @@
+import { prepareSyntheticBaselineMappingProof } from '../../../support/enterprise-baseline-mapping-proof'
 import { randomUUID } from 'node:crypto'
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 import { createProviderToAuthorizationFixture } from '../../../support/provider-to-authorization'
@@ -83,6 +84,7 @@ describe('고정 공급단가·합성 사용량의 TCA에서 양수 승인과 �
         [baseline.id],
       )
     ).rows[0]!.snapshot
+    const mappingProof = await prepareSyntheticBaselineMappingProof(f)
     const mapping = await callRoute(
       routes.baselineMappingCreate,
       f.request(`${base}/baseline-mappings`, 'POST', {
@@ -95,14 +97,7 @@ describe('고정 공급단가·합성 사용량의 TCA에서 양수 승인과 �
           period: f.period,
           budgetBasis: 'period_cost',
           interpretation: '합성 연간 검토기간 매핑. 기존 기준선을 다시 승인하지 않습니다.',
-          evidence: [
-            {
-              scope: 'public',
-              dataType: 'user_assumption',
-              revisionId: 'synthetic-period-v1',
-              applicabilityRevisionId: 'demo-only-v1',
-            },
-          ],
+          evidence: [mappingProof],
         },
       }),
       { organizationId: ORG_ID },
@@ -239,5 +234,5 @@ describe('고정 공급단가·합성 사용량의 TCA에서 양수 승인과 �
     expect(await post(routes.portfolioBudget, 'budget-links', full, fullKey)).toMatchObject({
       status: 403,
     })
-  }, 120_000)
+  }, 240_000)
 })

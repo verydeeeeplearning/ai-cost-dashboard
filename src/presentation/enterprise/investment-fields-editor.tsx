@@ -4,8 +4,10 @@ import type {
   ContractFields,
   PortfolioFields,
 } from '@/application/enterprise/use-cases/investments'
+import type { ReactNode } from 'react'
 import type { UiWire } from '@/application/enterprise/dtos/ui-editing'
 import { ScreenAction } from './screen-primitives'
+import { ServerReadableState } from './server-readable-state'
 import styles from './screens.module.css'
 import editor from './enterprise-editor.module.css'
 
@@ -14,10 +16,12 @@ export function InvestmentFieldsEditor({
   draft,
   onChange,
   busy,
+  candidateEditor,
 }: {
   readonly draft: InvestmentDraft
   readonly onChange: (draft: InvestmentDraft) => void
   readonly busy: boolean
+  readonly candidateEditor?: ReactNode
 }) {
   if ('capacity' in draft)
     return (
@@ -102,13 +106,14 @@ export function InvestmentFieldsEditor({
               </select>
             </label>
             <p>
-              원천 사건 {line.economicEventId} · 합성 가정. 배부 변화는 원천 전체 비용을 제거하지
+              원천 사건 {line.economicEventId} · 비용 가정. 배부 변화는 원천 전체 비용을 제거하지
               않습니다.
             </p>
           </fieldset>
         ))}
         <ScreenAction
           unavailable={busy}
+          unavailableReason="자원 개정을 처리하고 있습니다. 처리가 끝나면 비용 행을 추가할 수 있습니다."
           onClick={() =>
             onChange({
               ...draft,
@@ -188,10 +193,11 @@ export function InvestmentFieldsEditor({
             />
           </label>
         ))}
-        <p>
-          상태 {draft.status} · {draft.currency} · {draft.effectivePeriod.start} ~{' '}
-          {draft.effectivePeriod.end}. 가정 계약은 실제 체결·지급이 아닙니다.
-        </p>
+        <div>
+          상태 <ServerReadableState kind="contract" value={draft.status} /> · {draft.currency} ·{' '}
+          {draft.effectivePeriod.start} ~ {draft.effectivePeriod.end}. 가정 계약은 실제 체결·지급이
+          아닙니다.
+        </div>
         {draft.paymentEvents.map((event, index) => (
           <fieldset className={editor.fieldset} key={event.id}>
             <legend>가정 지급 일정 {index + 1}</legend>
@@ -230,6 +236,7 @@ export function InvestmentFieldsEditor({
             </label>
             <ScreenAction
               unavailable={busy}
+              unavailableReason="계약 개정을 처리하고 있습니다. 처리가 끝나면 가정 지급 일정을 삭제할 수 있습니다."
               onClick={() =>
                 onChange({
                   ...draft,
@@ -240,12 +247,13 @@ export function InvestmentFieldsEditor({
               가정 지급 일정 삭제 · {index + 1}
             </ScreenAction>
             <p>
-              상태 {event.paymentStatus} · 신뢰 {event.confidence} · 합성 계약 가정
+              상태 {event.paymentStatus} · 신뢰 {event.confidence} · 계약 가정
             </p>
           </fieldset>
         ))}
         <ScreenAction
           unavailable={busy}
+          unavailableReason="계약 개정을 처리하고 있습니다. 처리가 끝나면 가정 지급 일정을 추가할 수 있습니다."
           onClick={() =>
             onChange({
               ...draft,
@@ -277,131 +285,7 @@ export function InvestmentFieldsEditor({
           onChange={(event) => onChange({ ...draft, purpose: event.target.value })}
         />
       </label>
-      {draft.choices.map((choice, index) => (
-        <fieldset className={editor.fieldset} key={choice.id}>
-          <legend>
-            고정 후보 {index + 1} · {choice.id}
-          </legend>
-          <label>
-            <input
-              type="checkbox"
-              checked={draft.selectedChoiceIds.includes(choice.id)}
-              onChange={(event) =>
-                onChange({
-                  ...draft,
-                  selectedChoiceIds: event.target.checked
-                    ? [...draft.selectedChoiceIds, choice.id]
-                    : draft.selectedChoiceIds.filter((id) => id !== choice.id),
-                })
-              }
-            />{' '}
-            선택 안건 · 후보 {index + 1}
-          </label>
-          {(
-            [
-              'caseRevisionId',
-              'alternativeRevisionId',
-              'evaluationRunId',
-              'evaluationFingerprint',
-              'startsAt',
-              'readyAt',
-              'scale',
-              'laborRoleId',
-            ] as const
-          ).map((field) => (
-            <label className={styles.form} key={field}>
-              {
-                (
-                  {
-                    caseRevisionId: '검토 고정 개정',
-                    alternativeRevisionId: '대안 고정 개정',
-                    evaluationRunId: '평가 실행',
-                    evaluationFingerprint: '평가 지문',
-                    startsAt: '시작 시각',
-                    readyAt: '준비 시각',
-                    scale: '적용 규모',
-                    laborRoleId: '공수 역할',
-                  } as const
-                )[field]
-              }{' '}
-              · 후보 {index + 1}
-              <input
-                value={choice[field] ?? ''}
-                onChange={(event) =>
-                  onChange({
-                    ...draft,
-                    choices: draft.choices.map((row, i) =>
-                      i === index
-                        ? {
-                            ...row,
-                            [field]:
-                              field === 'readyAt' && !event.target.value
-                                ? null
-                                : event.target.value,
-                          }
-                        : row,
-                    ),
-                  })
-                }
-              />
-            </label>
-          ))}
-          <label className={styles.form}>
-            선행 후보 · {index + 1}
-            <select
-              multiple
-              value={[...choice.dependsOnChoiceIds]}
-              onChange={(event) =>
-                onChange({
-                  ...draft,
-                  choices: draft.choices.map((row, i) =>
-                    i === index
-                      ? {
-                          ...row,
-                          dependsOnChoiceIds: Array.from(
-                            event.target.selectedOptions,
-                            (option) => option.value,
-                          ),
-                        }
-                      : row,
-                  ),
-                })
-              }
-            >
-              {draft.choices
-                .filter((row) => row.id !== choice.id)
-                .map((row) => (
-                  <option key={row.id} value={row.id}>
-                    후보 {draft.choices.indexOf(row) + 1} · {row.id}
-                  </option>
-                ))}
-            </select>
-          </label>
-        </fieldset>
-      ))}
-      <ScreenAction
-        unavailable={busy || !draft.choices.length}
-        onClick={() =>
-          onChange({
-            ...draft,
-            choices: [
-              ...draft.choices,
-              {
-                ...draft.choices[0]!,
-                id: crypto.randomUUID(),
-                dependsOnChoiceIds: [],
-                required: false,
-              },
-            ],
-          })
-        }
-      >
-        새 고정 후보 입력
-      </ScreenAction>
-      <p>
-        선행 후보는 미리보기·명시적 포함을 거쳐 새 조합 개정에 반영합니다. 누락 후보를 자동
-        구매·승인하지 않습니다.
-      </p>
+      {candidateEditor ?? <p>고정 후보 선택기를 연결한 화면에서 후보를 편집하세요.</p>}
       {draft.constraints.map((constraint, index) =>
         constraint.kind === 'cash' ||
         constraint.kind === 'period_cost' ||

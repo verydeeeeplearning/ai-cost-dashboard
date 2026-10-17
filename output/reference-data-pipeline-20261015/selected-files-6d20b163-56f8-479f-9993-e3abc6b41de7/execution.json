@@ -1,0 +1,25 @@
+{
+  "rows": [
+    {
+      "name": "e2e-lineage-current",
+      "stage": "v6",
+      "file": "enterprise-ui-v6v7/tca-lineage.spec.ts",
+      "exitCode": 1
+    },
+    {
+      "name": "e2e-rights-current",
+      "stage": "v6",
+      "file": "enterprise-ui-v6v7/zz-current-rights.spec.ts",
+      "exitCode": 1
+    },
+    {
+      "name": "e2e-public-candidates-current",
+      "stage": "native",
+      "file": "enterprise-ui-v6v7/public-api-candidates.spec.ts",
+      "exitCode": 1
+    }
+  ],
+  "requiredCount": 380,
+  "whole380Passed": false,
+  "boundary": "each file is a separate guarded isolated fixture; required IDs outside the selected file remain unexecuted"
+}

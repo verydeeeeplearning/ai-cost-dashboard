@@ -1,0 +1,224 @@
+{
+  "status": "in_progress",
+  "sourceCheckpoint": "v14 child relation local batch/P3 closed wait guard/bounded SQL collection",
+  "sourceFrozen": true,
+  "goalSatisfied": false,
+  "full50Concurrency20Satisfied": false,
+  "newChangesActualPGVerified": false,
+  "boundedPrepImplemented": false,
+  "verifiedRuns": [
+    "dwi45-readonly-late-close-green-106",
+    "dwi45-decision-child-batch-green-107",
+    "dwi45-child-counter-final-green-109",
+    "dwi45-child-counter-format-108",
+    "dwi45-child-counter-final-format-110",
+    "dwi45-child-counter-lint-111",
+    "dwi45-child-counter-proof-format-112"
+  ],
+  "failedRunsPreserved": [
+    "dwi45-readonly-late-close-red-104",
+    "dwi45-decision-child-batch-red-105"
+  ],
+  "privateBeforeCheckpoint": "output/enterprise-decision-implementation-20261010/dwi45-v14-before-child-batch-checkpoint.json",
+  "sourceHashes": [
+    {
+      "path": "src/infrastructure/db/readonly-query-snapshot.ts",
+      "sha256": "f7d0bf42f9d421480e8ef8d2ecd0473ed027adafa1fbeeed4383f5232a919f59"
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evaluation-repository.ts",
+      "sha256": "3917e48b95fcbb02c5a1597ccfb90d425101c1a1b8e8ce93c701bea67131ad67"
+    },
+    {
+      "path": "src/infrastructure/db/repositories/tca-evaluation-repository.ts",
+      "sha256": "693db461756c6abc744f16ed4d6193684009271eb4ba114d07857041691719e4"
+    },
+    {
+      "path": "test/unit/infrastructure/db/readonly-query-snapshot.test.ts",
+      "sha256": "7319da5b24f91fa85e09909c95898e341009c6b4f86aaf275dcdd2a8db9a0324"
+    },
+    {
+      "path": "test/unit/infrastructure/db/readonly-fixed-proof-snapshot.test.ts",
+      "sha256": "6907c6e7408d216da92061d5e3572bfb00db1ac3584b5bb2c4ee7455b097c80f"
+    },
+    {
+      "path": "test/support/decision-views-load.ts",
+      "sha256": "806956c9e26f818aea5029ba30c6440d32310b74875cb6377016d7f55f5da9c2"
+    },
+    {
+      "path": "test/integration/performance/enterprise-decision-views.test.ts",
+      "sha256": "9e2ccb4481bc00022b32c4f6b18b6317a17738cf40aa576cb27a447cdb68d253"
+    },
+    {
+      "path": "test/integration/performance/enterprise-rich-decision-views.test.ts",
+      "sha256": "2730e5de2daa49f43e711c4e48780da53996911fa81ecdc7da7f2be0102e0d47"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/review-portfolio-20261011/DWI-45-performance-next.md",
+      "sha256": "54b84ae5e1a97bcb6017416312520d3b9b64623815e3d7e39ee6aa500f0b359f"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/review-portfolio-20261011/DWI-45-fixed-proof-boundary.md",
+      "sha256": "c1b8812892a915115d901d2fd602e58753f7936cb80406633da67cbe2d19489d"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/review-portfolio-20261011/DWI-45-rich-baseline-partial-result.json",
+      "sha256": "218098d39323666247a3f3265e38f747d3b4b49aba2752f4585a0943dfa39ad2"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/review-portfolio-20261011/DWI-45-rich-raw-cache-result.json",
+      "sha256": "9be771249f6898f74dc87efcafbde8e5617c0170f73fda75f084c1204cf10c8f"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/review-portfolio-20261011/DWI-45-rich-proof-partial-result.json",
+      "sha256": "87794a8726e1f71f8f2ce398ccf631e82f16ab6dd6ff544348c71a6315487b64"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/review-portfolio-20261011/DWI-45-rich-actor-result.json",
+      "sha256": "fa9ff509ca85e64dacc210a4a8f1a30a9c8b535a5d077823b307cdfee3617a25"
+    },
+    {
+      "path": "src/infrastructure/db/repositories/provider-offering-repository.ts",
+      "sha256": "f123752e73415293d402f365a3b0ff096a0498dfb80703458f94a9558f9cf502"
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-measurement-repository.ts",
+      "sha256": "c21f5e97cb6d1a81a468698f6439ddc54f020a5ea5fa070470ed8480b740ac30"
+    },
+    {
+      "path": "test/unit/infrastructure/db/readonly-repository-hydration.test.ts",
+      "sha256": "f6a76a1ec0fa4a6df02123262175a74e869bbd7f65dfc91968ccbefacab2a82f"
+    },
+    {
+      "path": "src/infrastructure/db/repositories/tca-decision-fact-input-reader.ts",
+      "sha256": "10e09ef2c7d40098a5b4b2f98948220ba116c24913a7102a07c9ee1af07b816a"
+    },
+    {
+      "path": "test/unit/infrastructure/db/tca-decision-fact-validation-dedup.test.ts",
+      "sha256": "1d8ce89aa4c8c3ba9fbfa81778970f7bac7bd6eea51b046aad8e5d1199b2541e"
+    },
+    {
+      "path": "test/integration/performance/enterprise-decision-seed-profile.test.ts",
+      "sha256": "7cbff607a58e249fce65697d5e6f3428371c241f52e3bdb503ae059a7664fbb7"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/review-portfolio-20261011/DWI-45-seed-one-dedup-result.json",
+      "sha256": "25da2f237fbea09e8a7985ce318a07185f4755d189253013974139afe2dd6c27"
+    },
+    {
+      "path": "src/application/enterprise/ports/decision-service-input-snapshots.ts",
+      "sha256": "07bb02d60a05b69be4929e3d0ab9ebc59b918f29f35b6ce32fc96960c2bb3b40"
+    },
+    {
+      "path": "src/infrastructure/db/repositories/decision-service-input-snapshots.ts",
+      "sha256": "a389229ac42f207d49d7385944cf5eaf9edbff479a0f8d9c25a88137f12589d6"
+    },
+    {
+      "path": "src/application/tca/decision-input-access.ts",
+      "sha256": "04d552df004959a3d7a3ecc1291a0f0b518ded225ce55ef5644b040f0a3628a4"
+    },
+    {
+      "path": "src/application/enterprise/use-cases/read-decision-workspace.ts",
+      "sha256": "65cb30aae991f4c0e1a62622debfbdeb067ab3cce2c6f661303853d0878d3022"
+    },
+    {
+      "path": "src/application/enterprise/use-cases/materialize-decision-service-costs.ts",
+      "sha256": "867da77565e152be88656fdd76aa8d9f863e11545355e490e0851ba37b2c150a"
+    },
+    {
+      "path": "test/unit/application/tca/decision-fact-access.test.ts",
+      "sha256": "365259e36e1e85a6553fbcb4c0c2946726b9eb9261065ad88d91980976392304"
+    },
+    {
+      "path": "docs\\operations\\enterprise-decision-workflow\\implementation-20261010\\review-portfolio-20261011\\DWI-45-seed-one-batch-result.json",
+      "sha256": "73b55e586fac9011fef6a516abbebed202bb0e40fdb29ad2f773207bc8fa7f64"
+    },
+    {
+      "path": "src/infrastructure/db/repositories/decision-fact-repository.ts",
+      "sha256": "f26196b3795e6ed5112d4cce29693ae50484cf94d19e1dc6c4dfaac21c2d95a6"
+    },
+    {
+      "path": "test/unit/infrastructure/db/decision-fact-batch.test.ts",
+      "sha256": "cee2cdc5e964c0a9056e0beb5318401abe94af634d6147af01e4378275d5942e"
+    },
+    {
+      "path": "docs\\operations\\enterprise-decision-workflow\\implementation-20261010\\review-portfolio-20261011\\DWI-45-seed-one-fact-batch-result.json",
+      "sha256": "51218fd6f2611bd2b9dc4736116cb5c0a129ff1f7f4f6eddc6cfcbb0a2173365"
+    },
+    {
+      "path": "src/infrastructure/db/repositories/tca-ledger-store.ts",
+      "sha256": "080a8820fdc7460ddd3d531cde78fb8d1aa11d63decf2a8b8aae195fe2d84965"
+    },
+    {
+      "path": "test/unit/infrastructure/db/tca-ledger-fact-batch.test.ts",
+      "sha256": "514becdc8cf57c3d5c1326d1323af92ee4b13164d9375017477c8e810b1117ac"
+    },
+    {
+      "path": "src/infrastructure/db/repositories/billing-ledger-materialization-repository.ts",
+      "sha256": "4a3194f94f2aabaa89db7934252a588a889796ff9d1fbf85a681e8a577fc4edc"
+    },
+    {
+      "path": "src/infrastructure/db/repositories/tca-ledger-repository.ts",
+      "sha256": "f1d64b94cb444653e9a02d84c12145ec6d74c5b7aef6a4478e352c166ecc990c"
+    },
+    {
+      "path": "test/unit/infrastructure/db/billing-line-batch.test.ts",
+      "sha256": "b898020178c81ac5f8c25ff68b4f1b51fb6eb1aab93844f3f8dc7dc76c166d67"
+    },
+    {
+      "path": "src/application/enterprise/use-cases/read-decision-service-inputs.ts",
+      "sha256": "c9ca57760ef2dc1742935c0882b8c07d0f9943a04fa666359b4f00930c563793"
+    },
+    {
+      "path": "test/unit/application/enterprise/read-decision-service-inputs.test.ts",
+      "sha256": "8579a6293419c7f0ea5b31cadefcec35329e64587fda57c52ced841ba500be34"
+    },
+    {
+      "path": "test/integration/performance/enterprise-billing-batch-postgres.test.ts",
+      "sha256": "5b077e7c8dbcbec7f6f284ee061d240b3a2922e28d234ef7b7ebd0a6d68084b5"
+    },
+    {
+      "path": "test/unit/infrastructure/db/readonly-fact-hydration.test.ts",
+      "sha256": "a949d52af650264329f9bd509d60540f07e397b2b6f012e5e2bc3614f7ef8d0d"
+    },
+    {
+      "path": "test/support/decision-rich-fixed-core.ts",
+      "sha256": "eabbdd1d041c4eb8fb6d6200d6dc44a66ec4d0a7761b1ecd9a74d3453a3f980a"
+    },
+    {
+      "path": "test/unit/application/enterprise/decision-rich-fixed-core.test.ts",
+      "sha256": "e68715f5c1914db223fc949e019a82f67ef9a33f49014ce43bbab4b445c564e5"
+    },
+    {
+      "path": "src/infrastructure/db/repositories/decision-case-repository.ts",
+      "sha256": "26f2f359307a3e912046f8d8d709051c6880675944f0795ea3198e542ed52a8b"
+    },
+    {
+      "path": "test/unit/infrastructure/db/decision-case-child-batch.test.ts",
+      "sha256": "6c9273899a7eea3d81e05c2d7a85c782b3aad608113d452234cdb6c5b96bb5e3"
+    },
+    {
+      "path": "test/support/performance-query-counter.ts",
+      "sha256": "134c32e4d3b3f3693e1ae4e759e115815c8b307a08c73001cf66d7230f94722f"
+    },
+    {
+      "path": "test/unit/infrastructure/performance-query-counter.test.ts",
+      "sha256": "60f16b38f3ae5959bc3e2785a0393cb7a7ca565a8cd76132144dafba8a340727"
+    }
+  ],
+  "CDependencyOwnership": [
+    "test/support/performance-query-counter.ts",
+    "test/unit/infrastructure/performance-query-counter.test.ts"
+  ],
+  "boundaries": [
+    "no current rights/head/target/policy/component-source memo",
+    "no snapshot merge",
+    "no stored document or engine hash changes",
+    "per-list original child rows only; next list requery",
+    "late cached and uncached await both reject after close",
+    "counter logger callbacks are not every PG wire SQL;512signature/1024preview;overflow explicit"
+  ],
+  "fixtureTestTypeNote": "Row[] annotation made explicit after runtime GREEN; no runtime semantic change",
+  "benchmarkState": "old raw array removed from3A-owned helper/performance files; current seed/full UNRUN; bounded2 draft only",
+  "DBState": "A DB0; root coverage resource slot respected"
+}

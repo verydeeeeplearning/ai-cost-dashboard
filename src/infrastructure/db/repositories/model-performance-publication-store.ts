@@ -28,8 +28,8 @@ interface PublicationRow {
   candidate_ids: string[]
   review: Record<string, unknown>
   validation_hash: string
-  reviewed_by: string
-  published_by: string
+  reviewed_by: string | null
+  published_by: string | null
   published_at: Date | string
   payload: Record<string, unknown>
   content_hash: string
@@ -164,6 +164,8 @@ export class DrizzleModelPerformancePublicationStore implements ModelPerformance
 
   async insert(value: Omit<ModelPerformancePublication, 'withdrawal'>): Promise<void> {
     const key = scopeKey(value.scope)
+    if (value.publishedBy === null && value.review.actorSource !== 'auto_publish_policy')
+      throw new PlatformError('FORBIDDEN')
     if ((await new Sha256Hasher().sha256Hex(canonicalJson(value.payload))) !== value.contentHash)
       throw new PlatformError('INTEGRITY_VIOLATION', '성능 발행 원문 해시가 다르다.')
     const existing = await this.database.execute(
@@ -180,8 +182,8 @@ export class DrizzleModelPerformancePublicationStore implements ModelPerformance
       throw new PlatformError('INTEGRITY_VIOLATION')
     if (row === undefined) {
       await this.database
-        .execute(sql`insert into reference_revisions (id,scope,scope_key,organization_id,kind,logical_key,payload_version,payload,content_hash,evidence_ids,created_by,created_at)
-        values (${value.revisionId},${value.scope.kind},${key},${organizationId(value.scope)},'model_performance',${'model-performance:' + value.sourceId},2,${JSON.stringify(value.payload)}::jsonb,${value.contentHash},${uuidArray(value.evidenceIds)},${value.publishedBy},${value.publishedAt})`)
+        .execute(sql`insert into reference_revisions (id,scope,scope_key,organization_id,kind,logical_key,payload_version,payload,content_hash,evidence_ids,created_by,created_by_source,created_at)
+        values (${value.revisionId},${value.scope.kind},${key},${organizationId(value.scope)},'model_performance',${'model-performance:' + value.sourceId},2,${JSON.stringify(value.payload)}::jsonb,${value.contentHash},${uuidArray(value.evidenceIds)},${value.publishedBy},${value.publishedBy === null ? 'auto_publish_policy' : null},${value.publishedAt})`)
       for (const id of value.evidenceIds)
         await this.database
           .execute(sql`insert into reference_revision_evidence (revision_id,evidence_id,scope_key,organization_id)
@@ -197,7 +199,7 @@ export class DrizzleModelPerformancePublicationStore implements ModelPerformance
     sourceId: string,
     publicationId: string | null,
     expected: ModelPerformanceHead | null,
-    actorUserId: string,
+    actorUserId: string | null,
     now: Date,
   ): Promise<void> {
     const result =

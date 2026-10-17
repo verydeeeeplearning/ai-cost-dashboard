@@ -1,0 +1,25 @@
+import { render, screen, within } from '@testing-library/react'
+import { describe, expect, it, vi } from 'vitest'
+import { PortfolioResultDetail } from '@/presentation/enterprise/portfolio-result-detail'
+import { decisionPortfolioUiFixture } from '../../../support/decision-portfolio-ui'
+
+describe('고정 조합 제약의 여러 판정', () => {
+  it('같은 후보의 비용·품질 판정을 모두 유지하며 중복 React key를 만들지 않습니다', () => {
+    const document = decisionPortfolioUiFixture().evaluation!.document
+    const id = document.result.inputManifest.choices[0]!.id
+    const errors = vi.spyOn(console, 'error').mockImplementation(() => undefined)
+    try {
+      render(<PortfolioResultDetail document={{ ...document, result: { ...document.result, constraints: [
+        { id, status: 'unknown', reasonCode: 'COST_BOUNDARY_UNCONFIRMED' },
+        { id, status: 'unknown', reasonCode: 'QUALITY_REQUIREMENT_UNCONFIRMED' },
+      ] } }} />)
+      const table = screen.getByRole('table', { name: '고정 조합 제약' })
+      expect(within(table).getAllByRole('row')).toHaveLength(3)
+      expect(table).toHaveTextContent('COST_BOUNDARY_UNCONFIRMED')
+      expect(table).toHaveTextContent('QUALITY_REQUIREMENT_UNCONFIRMED')
+      expect(errors.mock.calls.flatMap((args) => args.map(String)).join(' ')).not.toMatch(/same key/i)
+    } finally {
+      errors.mockRestore()
+    }
+  })
+})

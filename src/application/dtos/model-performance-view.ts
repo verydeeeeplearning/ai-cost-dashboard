@@ -9,6 +9,45 @@ import type {
   ModelPerformanceMetricId,
   ModelPerformanceSource,
 } from '@/application/reference-data/model-performance-snapshot'
+import type {
+  ModelPerformanceSnapshotV3,
+  ModelPerformanceMeasurementV3,
+} from '@/application/reference-data/model-performance-v3'
+
+export interface ModelPerformanceMeasurementV3Dto extends Omit<
+  ModelPerformanceMeasurementV3,
+  'value' | 'low' | 'high' | 'confidence' | 'conditions'
+> {
+  readonly value: string | null
+  readonly low: string | null
+  readonly high: string | null
+  readonly confidence: {
+    readonly level: string | null
+    readonly method: string | null
+    readonly sourceRef: string | null
+  } | null
+  readonly conditions: Omit<ModelPerformanceMeasurementV3['conditions'], 'successThreshold'> & {
+    readonly successThreshold: string | null
+  }
+}
+export interface ModelPerformanceV3ViewDto {
+  readonly schemaVersion: 3
+  readonly source: Omit<ModelPerformanceSnapshotV3['source'], 'reliabilityLimit'> & {
+    readonly snapshotId: string
+    readonly snapshotHash: string
+    readonly reliabilityLimit?: {
+      readonly value: string
+      readonly unit: string
+      readonly reason: string
+    } | null
+  }
+  readonly metrics: ModelPerformanceSnapshotV3['metrics']
+  readonly models: readonly (Omit<ModelPerformanceSnapshotV3['models'][number], 'measurements'> & {
+    readonly key: string
+    readonly measurements: readonly ModelPerformanceMeasurementV3Dto[]
+  })[]
+  readonly excluded: ModelPerformanceSnapshotV3['excluded']
+}
 
 export type { ModelPerformanceMetricId }
 

@@ -1,0 +1,37 @@
+{
+  "runId": "52a58ad3-feae-4f35-bcff-0ae01e230e7c",
+  "status": "failed",
+  "boundary": "actual-pnpm-cli-loopback-fixture-isolated-cache-no-customer-or-provider-fetch",
+  "cwd": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\.data\\enterprise-test-runs\\52a58ad3-feae-4f35-bcff-0ae01e230e7c\\reference-sync-cli",
+  "cache": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\.data\\enterprise-test-runs\\52a58ad3-feae-4f35-bcff-0ae01e230e7c\\reference-sync-cli\\.data\\reference-data",
+  "firstSnapshotId": "edcd6fb1-d087-4732-baa8-c48cf952c808",
+  "currentSnapshotId": "04551a7c-9eae-4fcc-8602-30de8860ecbd",
+  "steps": [
+    {
+      "mode": "initial",
+      "daily": false,
+      "code": 1,
+      "event": {
+        "event": "reference_data_sync",
+        "status": "offline",
+        "restricted": false
+      },
+      "stdout": "\n> ai-cost-dashboard@0.1.0 data:sync C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\.data\\enterprise-test-runs\\52a58ad3-feae-4f35-bcff-0ae01e230e7c\\reference-sync-cli\n> node --import tsx scripts/data-sync.mts \"--url\" \"http://127.0.0.1:60648\"\n\n{\"event\":\"reference_data_sync\",\"status\":\"offline\",\"restricted\":false}\n ELIFECYCLE  Command failed with exit code 1.\n WARN   Local package.json exists, but node_modules missing, did you mean to install?\n",
+      "stderr": ""
+    }
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/api/reference-data/current",
+      "mode": "initial"
+    },
+    {
+      "method": "GET",
+      "path": "/api/reference-data/snapshots/edcd6fb1-d087-4732-baa8-c48cf952c808",
+      "mode": "initial"
+    }
+  ],
+  "serverClosed": true,
+  "error": "Expected values to be strictly equal:\n+ actual - expected\n\n+ 'offline'\n- 'synced'\n"
+}

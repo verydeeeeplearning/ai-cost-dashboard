@@ -32,6 +32,7 @@ describe('JsonModelPerformanceRepository', () => {
     const kimi = performanceOf(snapshot, { kind: 'catalog', catalogModelId: 'kimi-k2-5' })
     const eci = kimi?.scores.find(({ metric }) => metric === 'eci')
     expect(eci?.value).toBeInstanceOf(Decimal)
+    expect(kimi?.referenceValues).toBeUndefined()
     expect(eci?.low?.compare(eci.value)).toBeLessThanOrEqual(0)
     expect(Object.isFrozen(snapshot.models)).toBe(true)
   })

@@ -1,0 +1,60 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/application/enterprise/read-supply-chain-home.test.ts (2 tests | 2 failed) 53ms
+   × D01 영향 안건은 같은 새 고정 ID와 fingerprint로 열고 구형 원가 추세를 붙이지 않습니다 38ms
+   × 반환 전 새 고정 근거의 현재 권리가 회수되면 이전 연결과 fingerprint를 버립니다 14ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/application/enterprise/read-supply-chain-home.test.ts > D01 영향 안건은 같은 새 고정 ID와 fingerprint로 열고 구형 원가 추세를 붙이지 않습니다
+AssertionError: expected "vi.fn()" to be called 2 times, but got 1 times
+ ❯ test/unit/application/enterprise/read-supply-chain-home.test.ts:81:29
+     79|   expect(link?.href).toContain('contractVersion=token-supply-chain%2F1…
+     80|   expect(link?.href).toContain(`fingerprint=${f.stored.document.finger…
+     81|   expect(f.readSupplyChain).toHaveBeenCalledTimes(2)
+       |                             ^
+     82|   expect(f.readLegacy).not.toHaveBeenCalled()
+     83|   expect(f.latest).not.toHaveBeenCalled()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |node| test/unit/application/enterprise/read-supply-chain-home.test.ts > 반환 전 새 고정 근거의 현재 권리가 회수되면 이전 연결과 fingerprint를 버립니다
+AssertionError: expected { …(1) } to deeply equal {}
+
+- Expected
++ Received
+
+- {}
++ {
++   "11111111-1111-4111-8111-000000000950": {
++     "caseId": "11111111-1111-4111-8111-000000000003",
++     "contractVersion": "token-supply-chain/1",
++     "evaluationRunId": "11111111-1111-4111-8111-000000000910",
++     "href": "/enterprise/11111111-1111-4111-8111-000000000100/decision-cases/11111111-1111-4111-8111-000000000003/workspace?dataMode=demo&evaluationRunId=11111111-1111-4111-8111-000000000910&fingerprint=ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff&contractVersion=token-supply-chain%2F1",
++     "name": "문의 처리 방식",
++     "period": {
++       "end": "2026-10-01T00:00:00Z",
++       "start": "2026-09-01T00:00:00Z",
++       "timeZone": "UTC",
++     },
++     "purpose": "대안 비교",
++   },
++ }
+
+ ❯ test/unit/application/enterprise/read-supply-chain-home.test.ts:94:26
+     92|     .mockRejectedValueOnce(new PlatformError('EVIDENCE_ACCESS_REVOKED'…
+     93|   const home = await f.service.execute(f.context, { scope: f.scope, fi…
+     94|   expect(home.caseLinks).toEqual({})
+       |                          ^
+     95|   expect(JSON.stringify(home)).not.toContain(f.stored.document.fingerp…
+     96|   expect(f.writes).not.toHaveBeenCalled()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 5 passed (6)
+      Tests  2 failed | 26 passed (28)
+   Start at  09:17:33
+   Duration  9.50s (transform 57%, import 40%, tests 2%)
+

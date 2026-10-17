@@ -5,6 +5,7 @@ import type { EnterpriseReviewReport } from '@/application/enterprise/dtos/enter
 import type { EnterpriseReviewPdfRenderer } from '@/application/enterprise/ports/enterprise-review-reader'
 import type { EnterpriseCostValueDto } from '@/application/enterprise/dtos/context'
 import { Decimal } from '@/domain/value-objects/decimal'
+import { supplyChainReviewSummary } from '@/application/enterprise/mappers/supply-chain-review-summary'
 
 const escapeHtml = (value: string) =>
   value
@@ -25,6 +26,8 @@ function costText(value: EnterpriseCostValueDto): string {
 function reviewSummary(report: EnterpriseReviewReport): readonly (readonly [string, string])[] {
   const doc = report.document
   if (doc === null) return [['자료 권한', '금액·비율·순위·출처 상세를 표시할 수 없습니다.']]
+  if (doc.format === 'ai-cost-dashboard/token-supply-chain-evaluation')
+    return supplyChainReviewSummary(doc)
   if (doc.format === 'ai-cost-dashboard/result') {
     return [
       ['비용 기준', doc.result.recognitionBasis === 'nominal_cash' ? '현금' : '기간 원가'],

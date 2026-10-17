@@ -1,0 +1,129 @@
+{
+  "runId": "6673ab68-3611-4b36-99a2-6a43f33d9496",
+  "status": "passed",
+  "boundary": "actual-pnpm-cli-loopback-fixture-isolated-cache-no-customer-or-provider-fetch",
+  "cwd": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\.data\\enterprise-test-runs\\6673ab68-3611-4b36-99a2-6a43f33d9496\\reference-sync-cli",
+  "cache": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\.data\\enterprise-test-runs\\6673ab68-3611-4b36-99a2-6a43f33d9496\\reference-sync-cli\\.data\\reference-data",
+  "firstSnapshotId": "3c2bd923-fbf4-4616-9e4c-6644ffb8d155",
+  "currentSnapshotId": "3d94d9e4-1ea4-4532-8f54-08e705032b28",
+  "steps": [
+    {
+      "mode": "initial",
+      "daily": false,
+      "code": 0,
+      "event": {
+        "event": "reference_data_sync",
+        "status": "synced",
+        "snapshotId": "3c2bd923-fbf4-4616-9e4c-6644ffb8d155",
+        "contentHash": "72b000029d120b5f9cdf3e174981dd6f171b1627167d3e94dceae3c9c7e14b33"
+      },
+      "stdout": "\n> ai-cost-dashboard@0.1.0 data:sync C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\.data\\enterprise-test-runs\\6673ab68-3611-4b36-99a2-6a43f33d9496\\reference-sync-cli\n> node --import tsx scripts/data-sync.mts \"--url\" \"http://127.0.0.1:53200\"\n\n{\"event\":\"reference_data_sync\",\"status\":\"synced\",\"snapshotId\":\"3c2bd923-fbf4-4616-9e4c-6644ffb8d155\",\"contentHash\":\"72b000029d120b5f9cdf3e174981dd6f171b1627167d3e94dceae3c9c7e14b33\"}\n",
+      "stderr": ""
+    },
+    {
+      "mode": "offline",
+      "daily": false,
+      "code": 1,
+      "event": {
+        "event": "reference_data_sync",
+        "status": "offline",
+        "restricted": false
+      },
+      "stdout": "\n> ai-cost-dashboard@0.1.0 data:sync C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\.data\\enterprise-test-runs\\6673ab68-3611-4b36-99a2-6a43f33d9496\\reference-sync-cli\n> node --import tsx scripts/data-sync.mts \"--url\" \"http://127.0.0.1:53200\"\n\n{\"event\":\"reference_data_sync\",\"status\":\"offline\",\"restricted\":false}\n ELIFECYCLE  Command failed with exit code 1.\n WARN   Local package.json exists, but node_modules missing, did you mean to install?\n",
+      "stderr": ""
+    },
+    {
+      "mode": "partial",
+      "daily": false,
+      "code": 0,
+      "event": {
+        "event": "reference_data_sync",
+        "status": "synced",
+        "snapshotId": "3d94d9e4-1ea4-4532-8f54-08e705032b28",
+        "contentHash": "c73b332dc54e869a5dcb0d9f92d5c5d9a2a3d12357c001e9c6aee3fbe93ae1d3"
+      },
+      "stdout": "\n> ai-cost-dashboard@0.1.0 data:sync C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\.data\\enterprise-test-runs\\6673ab68-3611-4b36-99a2-6a43f33d9496\\reference-sync-cli\n> node --import tsx scripts/data-sync.mts \"--url\" \"http://127.0.0.1:53200\"\n\n{\"event\":\"reference_data_sync\",\"status\":\"synced\",\"snapshotId\":\"3d94d9e4-1ea4-4532-8f54-08e705032b28\",\"contentHash\":\"c73b332dc54e869a5dcb0d9f92d5c5d9a2a3d12357c001e9c6aee3fbe93ae1d3\"}\n",
+      "stderr": ""
+    },
+    {
+      "mode": "offline",
+      "daily": false,
+      "code": 1,
+      "event": {
+        "event": "reference_data_sync",
+        "status": "offline",
+        "restricted": false
+      },
+      "stdout": "\n> ai-cost-dashboard@0.1.0 data:sync C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\.data\\enterprise-test-runs\\6673ab68-3611-4b36-99a2-6a43f33d9496\\reference-sync-cli\n> node --import tsx scripts/data-sync.mts \"--url\" \"http://127.0.0.1:53200\"\n\n{\"event\":\"reference_data_sync\",\"status\":\"offline\",\"restricted\":false}\n ELIFECYCLE  Command failed with exit code 1.\n WARN   Local package.json exists, but node_modules missing, did you mean to install?\n",
+      "stderr": ""
+    },
+    {
+      "mode": "restored",
+      "daily": false,
+      "code": 0,
+      "event": {
+        "event": "reference_data_sync",
+        "status": "synced",
+        "snapshotId": "3d94d9e4-1ea4-4532-8f54-08e705032b28",
+        "contentHash": "082e19c33eea1e936b7ac7b89411e775c20b3f16a922bad28c17f8dd4ae76a8a"
+      },
+      "stdout": "\n> ai-cost-dashboard@0.1.0 data:sync C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\.data\\enterprise-test-runs\\6673ab68-3611-4b36-99a2-6a43f33d9496\\reference-sync-cli\n> node --import tsx scripts/data-sync.mts \"--url\" \"http://127.0.0.1:53200\"\n\n{\"event\":\"reference_data_sync\",\"status\":\"synced\",\"snapshotId\":\"3d94d9e4-1ea4-4532-8f54-08e705032b28\",\"contentHash\":\"082e19c33eea1e936b7ac7b89411e775c20b3f16a922bad28c17f8dd4ae76a8a\"}\n",
+      "stderr": ""
+    },
+    {
+      "mode": "restored",
+      "daily": true,
+      "code": 0,
+      "event": {
+        "event": "reference_data_sync",
+        "status": "already_checked"
+      },
+      "stdout": "\n> ai-cost-dashboard@0.1.0 data:sync C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\.data\\enterprise-test-runs\\6673ab68-3611-4b36-99a2-6a43f33d9496\\reference-sync-cli\n> node --import tsx scripts/data-sync.mts \"--url\" \"http://127.0.0.1:53200\" \"--daily\"\n\n{\"event\":\"reference_data_sync\",\"status\":\"already_checked\"}\n",
+      "stderr": ""
+    }
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/api/reference-data/current",
+      "mode": "initial"
+    },
+    {
+      "method": "GET",
+      "path": "/api/reference-data/snapshots/3c2bd923-fbf4-4616-9e4c-6644ffb8d155",
+      "mode": "initial"
+    },
+    {
+      "method": "GET",
+      "path": "/api/reference-data/current",
+      "mode": "offline"
+    },
+    {
+      "method": "GET",
+      "path": "/api/reference-data/current",
+      "mode": "partial"
+    },
+    {
+      "method": "GET",
+      "path": "/api/reference-data/snapshots/3d94d9e4-1ea4-4532-8f54-08e705032b28",
+      "mode": "partial"
+    },
+    {
+      "method": "GET",
+      "path": "/api/reference-data/current",
+      "mode": "offline"
+    },
+    {
+      "method": "GET",
+      "path": "/api/reference-data/current",
+      "mode": "restored"
+    },
+    {
+      "method": "GET",
+      "path": "/api/reference-data/snapshots/3d94d9e4-1ea4-4532-8f54-08e705032b28",
+      "mode": "restored"
+    }
+  ],
+  "serverClosed": true,
+  "error": null
+}

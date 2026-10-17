@@ -1,0 +1,48 @@
+
+Running 18 tests using 1 worker
+
+(node:57624) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 [chromium] › test\e2e\enterprise-ui-server-demo\followup.spec.ts:20:5 › EE-UX-08 모바일 전환 동시 갱신·고정·재방문·취소·반복 클릭 (25.4s)
+  ok  2 [chromium] › test\e2e\enterprise-ui-server-demo\followup.spec.ts:67:5 › EE-UX-13 수요 초과 보존·정책 고정·재방문·두 탭 충돌 후 입력 유지 (9.9s)
+  ok  3 [chromium] › test\e2e\enterprise-ui-server-demo\followup.spec.ts:117:5 › EE-UX-14 중복 배정·역할 불일치·별도 단계·관측 선행·재방문 (4.6s)
+  ok  4 [chromium] › test\e2e\enterprise-ui-server-demo\followup.spec.ts:167:5 › TC 원장·현금·공급 검토 저장·공개 출처·0분모·키보드 상세 (5.0s)
+  x   5 [chromium] › test\e2e\enterprise-ui-server-demo\followup.spec.ts:231:5 › 후속 패널의 실제 Chrome 200%·Tab/ShiftTab·모바일 폭·초점 복귀 (4.0m)
+(node:43348) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  6 [chromium] › test\e2e\enterprise-ui-server-demo\screens.spec.ts:32:7 › 11화면의 1920x1080 실제 Chromium 범위·넘침 (50.3s)
+  ok  7 [chromium] › test\e2e\enterprise-ui-server-demo\screens.spec.ts:32:7 › 11화면의 2560x1440 실제 Chromium 범위·넘침 (20.2s)
+  ok  8 [chromium] › test\e2e\enterprise-ui-server-demo\screens.spec.ts:32:7 › 11화면의 1440x900 실제 Chromium 범위·넘침 (20.7s)
+  ok  9 [chromium] › test\e2e\enterprise-ui-server-demo\screens.spec.ts:32:7 › 11화면의 1536x864 실제 Chromium 범위·넘침 (21.1s)
+  ok 10 [chromium] › test\e2e\enterprise-ui-server-demo\screens.spec.ts:32:7 › 11화면의 390x844 실제 Chromium 범위·넘침 (21.0s)
+  ok 11 [chromium] › test\e2e\enterprise-ui-server-demo\screens.spec.ts:32:7 › 11화면의 320x844 실제 Chromium 범위·넘침 (20.1s)
+  ok 12 [chromium] › test\e2e\enterprise-ui-server-demo\screens.spec.ts:32:7 › 11화면의 768x900 실제 Chromium 범위·넘침 (23.9s)
+  ok 13 [chromium] › test\e2e\enterprise-ui-server-demo\screens.spec.ts:59:5 › S10 실제 저장·재방문·정정·반복 클릭·취소·뒤로가기·ESC (5.9s)
+  ok 14 [chromium] › test\e2e\enterprise-ui-server-demo\screens.spec.ts:99:5 › S11 조건 저장과 재방문·미산정 입력 (3.3s)
+  ok 15 [chromium] › test\e2e\enterprise-ui-server-demo\screens.spec.ts:113:5 › S08/S09 저장·고정·선택 기록과 P01 일치 (5.2s)
+  ok 16 [chromium] › test\e2e\enterprise-ui-server-demo\screens.spec.ts:147:5 › S11 합성 매출 확정·정정은 청구와 다른 저장 범위 (4.1s)
+  ok 17 [chromium] › test\e2e\enterprise-ui-server-demo\screens.spec.ts:170:5 › K07 다중 탭 충돌·K09 저장 실패에도 입력·미리보기를 보존 (6.8s)
+  ok 18 [chromium] › test\e2e\enterprise-ui-server-demo\screens.spec.ts:208:5 › 11화면의 실제 브라우저 200% 확대·키보드·reduced motion (22.9s)
+
+
+  1) [chromium] › test\e2e\enterprise-ui-server-demo\followup.spec.ts:231:5 › 후속 패널의 실제 Chrome 200%·Tab/ShiftTab·모바일 폭·초점 복귀 
+
+    Test timeout of 240000ms exceeded.
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\server-demo\browser\enterprise-ui-server-demo--6faad-0-·Tab-ShiftTab·모바일-폭·초점-복귀-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\token-supply-chain-final-quality-20261013\native\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\server-demo\browser\enterprise-ui-server-demo--6faad-0-·Tab-ShiftTab·모바일-폭·초점-복귀-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\server-demo\browser\enterprise-ui-server-demo--6faad-0-·Tab-ShiftTab·모바일-폭·초점-복귀-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\token-supply-chain-final-quality-20261013\native\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\server-demo\browser\enterprise-ui-server-demo--6faad-0-·Tab-ShiftTab·모바일-폭·초점-복귀-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [chromium] › test\e2e\enterprise-ui-server-demo\followup.spec.ts:231:5 › 후속 패널의 실제 Chrome 200%·Tab/ShiftTab·모바일 폭·초점 복귀 
+  17 passed (8.6m)

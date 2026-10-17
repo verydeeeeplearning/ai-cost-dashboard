@@ -1,0 +1,29 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/supply-chain-persistence.test.ts (1 test | 1 failed) 6708ms
+   ❯ 공급 초안과 동일 완료 receipt의 실제 SQL·HTTP 저장 (1)
+     × 한 메모리 DB에서 null 평가 초안 → 결과2 → 고정 → 재열람하고 구형 원본·CAS·취소·lease·현재 권리를 보존합니다 6706ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/supply-chain-persistence.test.ts > 공급 초안과 동일 완료 receipt의 실제 SQL·HTTP 저장 > 한 메모리 DB에서 null 평가 초안 → 결과2 → 고정 → 재열람하고 구형 원본·CAS·취소·lease·현재 권리를 보존합니다
+PlatformError: UNSUPPORTED_SCHEMA_VERSION
+ ❯ ReadSupplyChainEvaluation.readInSnapshot src/application/enterprise/use-cases/read-supply-chain-evaluation.ts:14:51
+     12|     readonly caseId: string; readonly evaluationRunId: string }, tx: E…
+     13|     await tx.currentAccess.requireReadAccess({ actor: context.actor, o…
+     14|     if (!tx.evaluations.getSupplyChainById) throw new PlatformError('U…
+       |                                                   ^
+     15|     const record = await tx.evaluations.getSupplyChainById(input.scope…
+     16|     if (!record) throw new PlatformError('NOT_FOUND')
+ ❯ src/infrastructure/db/enterprise-unit-of-work.ts:439:18
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/base.ts:514:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  06:27:37
+   Duration  15.50s (tests 44%, transform 43%, import 13%)
+

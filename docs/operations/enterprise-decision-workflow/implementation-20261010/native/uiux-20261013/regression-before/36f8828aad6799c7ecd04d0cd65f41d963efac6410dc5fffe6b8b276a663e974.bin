@@ -1,0 +1,405 @@
+"""기존 Main 380개 검사에 전용 실행 문맥을 배정합니다. 실행은 root guard만 담당합니다."""
+from pathlib import Path
+import argparse
+import contextlib
+import hashlib
+import io
+import json
+import re
+import runpy
+import sys
+
+ROOT = Path(__file__).resolve().parents[2]
+HERE = Path(__file__).resolve().parent
+BASELINE = HERE / 'native/9dff610b-30d1-41a9-a0f1-1f75df77e66d/playwright-results.json'
+BASELINE_SHA = '971d488cff386a5a3a38d25c146554f328de68f7f747912da4c2221c2fb63ed9'
+SUPPORT = 'test/support/'
+STAGES = {
+    'main': ('playwright.config.ts', None, 3300),
+    'api': ('playwright.config.ts', 'next-http-catalog', 3301),
+    'demo': (SUPPORT + 'enterprise-ui-playwright.config.ts', None, 3302),
+    'security': (SUPPORT + 'enterprise-evidence-security-playwright.config.ts', None, 3303),
+    'evidence': (SUPPORT + 'enterprise-evidence-acceptance-playwright.config.ts', 'enterprise-ui-export-server.ts', 3304),
+    'shares': (SUPPORT + 'enterprise-local-share-playwright.config.ts', 'enterprise-ui-export-server.ts', 3305),
+    'exports': (SUPPORT + 'enterprise-ui-export-playwright.config.ts', 'enterprise-ui-export-server.ts', 3306),
+    'final': (SUPPORT + 'enterprise-ui-final-playwright.config.ts', 'enterprise-ui-export-server.ts', 3307),
+    'server': (SUPPORT + 'enterprise-ui-server-playwright.config.ts', 'enterprise-ui-server.ts', 3308),
+    'server-demo': (SUPPORT + 'enterprise-ui-server-demo-playwright.config.ts', 'enterprise-ui-server.ts', 3309),
+    'v6': (SUPPORT + 'enterprise-ui-v6v7-playwright.config.ts', 'enterprise-ui-v6v7-server.ts', 3308),
+    'native': (SUPPORT + 'enterprise-ui-j01-playwright.config.ts', 'enterprise-ui-next-http-entry.ts', 3308),
+    'canonical': (SUPPORT + 'enterprise-ui-canonical-playwright.config.ts', 'enterprise-ui-canonical-next-entry.ts', 3308),
+    'lineage': (SUPPORT + 'enterprise-ui-lineage-playwright.config.ts', 'enterprise-ui-lineage-next-entry.ts', 3308),
+    'billing': (SUPPORT + 'enterprise-ui-j07-playwright.config.ts', 'enterprise-ui-next-http-entry.ts', 3308),
+    'materials': (SUPPORT + 'enterprise-ui-j08-material-playwright.config.ts', 'enterprise-ui-next-http-entry.ts', 3308),
+    'full-followup': (SUPPORT + 'enterprise-ui-j07-j08-native-playwright.config.ts', 'enterprise-ui-next-http-entry.ts', 3308),
+    'counter': (SUPPORT + 'enterprise-ui-counter-shared-playwright.config.ts', 'enterprise-ui-next-http-entry.ts', 3308),
+    'disabled': (SUPPORT + 'enterprise-ui-v6v7-playwright.config.ts', 'enterprise-ui-next-http-entry.ts', 3308),
+}
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def save(path, value):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open('x', encoding='utf-8', newline='\n') as stream:
+        stream.write(json.dumps(value, ensure_ascii=False, indent=2) + '\n')
+
+
+def observations(document):
+    rows = []
+    def walk(suite, parents):
+        titles = parents + ([suite['title']] if suite.get('line', 0) else [])
+        for spec in suite.get('specs', []):
+            for test in spec.get('tests', []):
+                rows.append({'file': spec['file'].replace('\\', '/'), 'line': spec['line'],
+                             'title': spec['title'], 'suiteTitles': titles,
+                             'project': test.get('projectName', ''), 'status': test['status'],
+                             'results': [r['status'] for r in test.get('results', [])]})
+        for child in suite.get('suites', []):
+            walk(child, titles)
+    for suite in document.get('suites', []):
+        walk(suite, [])
+    return rows
+
+
+def identity(row, with_line=True):
+    fields = [row['file'], row['title'], row['project']]
+    if with_line:
+        fields.insert(1, str(row['line']))
+    return json.dumps(fields, ensure_ascii=False, separators=(',', ':'))
+
+
+def assign(row):
+    file, title = row['file'], row['title']
+    if file == 'api-candidate.spec.ts':
+        return 'api'
+    groups = {'enterprise-ui': 'demo', 'enterprise-evidence-followup': 'security',
+              'enterprise-evidence-acceptance': 'evidence', 'enterprise-local-shares': 'shares',
+              'enterprise-ui-exports': 'exports', 'enterprise-ui-final': 'final',
+              'enterprise-ui-server': 'server', 'enterprise-ui-server-demo': 'server-demo'}
+    prefix = file.split('/')[0]
+    if prefix in groups:
+        return groups[prefix]
+    if prefix != 'enterprise-ui-v6v7':
+        if prefix.startswith('enterprise-'):
+            raise ValueError('등록하지 않은 전용 suite: ' + file)
+        return 'main'
+    name = file.split('/')[-1]
+    if 'writer 비활성' in title:
+        return 'disabled'
+    if name.startswith('canonical-'):
+        return 'canonical'
+    if name == 'fixed-tca-lineage.spec.ts':
+        return 'lineage'
+    if name in ['public-api-candidates.spec.ts', 'next-http.spec.ts']:
+        return 'native'
+    if name in ['billing-scope.spec.ts', 'billing-measurement-regression.spec.ts']:
+        return 'billing'
+    if name in ['customer-materials.spec.ts', 'customer-review-server.spec.ts', 'customer-preparation.spec.ts']:
+        return 'materials'
+    if name in ['billing-native-full.spec.ts', 'customer-materials-full-followup.spec.ts']:
+        return 'full-followup'
+    if name == 'counter-shared-native.spec.ts':
+        return 'counter'
+    return 'v6'
+
+
+def baseline_rows():
+    raw = BASELINE.read_bytes()
+    if sha(raw) != BASELINE_SHA:
+        raise ValueError('원 Main JSON의 SHA가 다릅니다.')
+    rows = observations(json.loads(raw))
+    if len(rows) != 380 or len({identity(r) for r in rows}) != 380:
+        raise ValueError('원 380개 검사 ID가 보존되지 않았습니다.')
+    if len({identity(r, False) for r in rows}) != 380:
+        raise ValueError('줄 번호 없는 조회 키가 겹칩니다.')
+    for row in rows:
+        row['id'] = sha(identity(row, False).encode())
+        row['stage'] = assign(row)
+    return rows
+
+
+def stage_env(name, output, run_id, build):
+    port = STAGES[name][2]
+    env = {'ENTERPRISE_TEST_STORAGE_RUN_ID': run_id, 'ENTERPRISE_UI_SERVER_PORT': str(port),
+           'ENTERPRISE_UI_RUN_ROOT': str(output), 'ENTERPRISE_UI_OUTPUT_DIRECTORY': str(output / 'server'),
+           'ENTERPRISE_UI_REPAIR_OUTPUT': str(output / 'evidence'), 'TSC_FIXTURE_STAGE': name,
+           'TSC_FIXTURE_STAGE_ROOT': str(output), 'TSC_FIXTURE_PLAN': str(output.parent / 'required-suite-plan.json'),
+           'DATABASE_URL': '', 'DATABASE_URL_UNPOOLED': '', 'CLERK_SECRET_KEY': '',
+           'NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY': '', 'CLERK_PUBLISHABLE_KEY': '',
+           'CLERK_WEBHOOK_SIGNING_SECRET': '', 'VERCEL_OIDC_TOKEN': '', 'PLATFORM_REQUIRED': '',
+           'NEXT_PUBLIC_CATALOG_MODE': 'http' if name == 'api' else 'bundled',
+           'DECISION_HTTP_E2E': '1' if name == 'api' else '0',
+           'NODE_ENV': 'production' if STAGES[name][1] is None else 'development',
+           'ENTERPRISE_TOKEN_SUPPLY_CHAIN_NEXT_PREVIEW': 'false', 'ENTERPRISE_DECISION_NEXT_PREVIEW': 'false',
+           'NEXT_PUBLIC_ENTERPRISE_SYNTHETIC_PORT': str(port)}
+    env['NEXT_DIST_DIR'] = build['distDir'] if STAGES[name][1] is None else f'.data/enterprise-test-runs/{run_id}/fixture-{name}-next'
+    if STAGES[name][1] not in [None, 'next-http-catalog']:
+        env['IS_WEBPACK_TEST'] = '1'
+    features = ['ENTERPRISE_UI_NEXT_HTTP', 'ENTERPRISE_UI_NEXT_HTTP_TEST', 'ENTERPRISE_UI_PROVIDER_INPUTS',
+                'ENTERPRISE_UI_CANONICAL_BRIDGE', 'ENTERPRISE_UI_J01', 'ENTERPRISE_UI_J07',
+                'ENTERPRISE_UI_J07_NATIVE', 'ENTERPRISE_UI_J08_MATERIALS', 'ENTERPRISE_UI_J08_FULL_FOLLOWUP',
+                'ENTERPRISE_UI_COUNTER_SHARED', 'ENTERPRISE_BILLING_SCOPE_WRITES_ENABLED',
+                'ENTERPRISE_CUSTOMER_REVIEW_WRITES_ENABLED', 'ENTERPRISE_REVIEW_EXPORT_WRITES_ENABLED']
+    fixture = name in ['v6', 'native', 'canonical', 'lineage', 'billing', 'materials', 'full-followup', 'counter', 'disabled']
+    for key in features:
+        env[key] = 'true' if fixture else 'false'
+    if name == 'v6':
+        env['ENTERPRISE_UI_NEXT_HTTP'] = env['ENTERPRISE_UI_NEXT_HTTP_TEST'] = 'false'
+    for key in ['ENTERPRISE_UI_BILLING_TEST', 'ENTERPRISE_UI_CUSTOMER_MATERIAL_TEST', 'ENTERPRISE_UI_CUSTOMER_REVIEW_TEST']:
+        env[key] = 'disabled' if name == 'disabled' else 'enabled'
+    if name == 'disabled':
+        env['ENTERPRISE_BILLING_SCOPE_WRITES_ENABLED'] = env['ENTERPRISE_CUSTOMER_REVIEW_WRITES_ENABLED'] = 'false'
+    return env
+
+
+def prepare(output, run_id, build):
+    rows = baseline_rows()
+    stages = []
+    for name, (config, entry, port) in STAGES.items():
+        assigned = [r for r in rows if r['stage'] == name]
+        if not assigned:
+            raise ValueError('빈 stage는 실행하지 않습니다: ' + name)
+        if not (ROOT / config).is_file() or (entry and entry != 'next-http-catalog' and not (ROOT / SUPPORT / entry).is_file()):
+            raise ValueError('기존 실행 계약 파일이 없습니다: ' + name)
+        stage_root = output / name
+        stage_root.mkdir(parents=True, exist_ok=False)
+        stages.append({'name': name, 'config': config, 'entry': entry, 'port': port,
+                       'root': str(stage_root), 'expectedIds': [r['id'] for r in assigned],
+                       'env': stage_env(name, stage_root, run_id, build)})
+    plan = {'format': 'token-supply-chain-required-ui-suites/1', 'baseline': str(BASELINE),
+            'baselineSha256': BASELINE_SHA, 'runId': run_id, 'build': build,
+            'requiredCount': 380, 'rows': rows, 'stages': stages,
+            'customerIntegration': 'held', 'existingPorts3192And3193': 'untouched',
+            'policy': '원 ID별 단일 문맥 배정; skipped는 통과가 아니며 전체 완료를 막습니다.'}
+    save(output / 'required-suite-plan.json', plan)
+    return plan
+
+
+def outer_guard_passed(result):
+    return (isinstance(result, dict)
+            and type(result.get('exitCode')) is int and result['exitCode'] == 0
+            and result.get('guardStopped') is False
+            and not result.get('postflightError')
+            and isinstance(result.get('postflight'), dict))
+
+
+def required_suite_passed(observed_count, remaining, problems, guards, interrupted):
+    return (observed_count == 380 and not remaining and not problems and not interrupted
+            and len(guards) == len(STAGES) and all(outer_guard_passed(result) for result in guards))
+
+
+def fixture_server_passed(stage, proof):
+    if stage['entry'] in [None, 'next-http-catalog']:
+        return True
+    owner = proof.get('owner')
+    if (type(proof.get('serverExitCode')) is not int or proof['serverExitCode'] != 0
+            or 'serverSignalCode' not in proof or proof['serverSignalCode'] is not None
+            or not isinstance(owner, dict) or type(proof.get('serverPid')) is not int
+            or owner.get('pid') != proof['serverPid']
+            or owner.get('ppid') != proof.get('serverParentPid')):
+        return False
+    if stage['entry'] != 'enterprise-ui-export-server.ts':
+        return True
+    phases = proof.get('shutdownPhases')
+    names = ['journal_written', 'fixture_budget_closed', 'next_closed', 'normal_exit']
+    preflight = proof.get('preflight')
+    directory = preflight.get('dataDirectory') if isinstance(preflight, dict) else None
+    return (isinstance(directory, str) and isinstance(phases, list) and len(phases) == 4
+            and all(isinstance(row, dict) for row in phases)
+            and [row.get('phase') for row in phases] == names
+            and all(not row.get('missing') and row.get('pid') == owner['pid']
+                    and row.get('ppid') == owner['ppid']
+                    and row.get('dataDirectory') == directory
+                    and isinstance(row.get('utc'), str) for row in phases)
+            and [row['utc'] for row in phases] == sorted(row['utc'] for row in phases))
+
+
+def aggregate(output, plan):
+    if plan.get('rows') != baseline_rows() or plan.get('requiredCount') != 380:
+        raise ValueError('aggregate의 원장 ID·배정·원 line이 바뀌었습니다.')
+    if [stage['name'] for stage in plan['stages']] != list(STAGES):
+        raise ValueError('전체 stage 문맥이 보존되지 않았습니다.')
+    for stage in plan['stages']:
+        assigned = [r['id'] for r in plan['rows'] if r['stage'] == stage['name']]
+        if stage['expectedIds'] != assigned or Path(stage['root']) != output / stage['name']:
+            raise ValueError('stage ID 또는 출력 배정이 다릅니다.')
+    remaining, results, problems, guards = [], [], [], []
+    interrupted = (output / 'suite-interruption.json').exists()
+    if interrupted:
+        problems.append({'reason': '전체 실행 중단 기록 있음'})
+    expected_keys = {identity(r, False): r for r in plan['rows']}
+    seen = set()
+    for stage in plan['stages']:
+        root = Path(stage['root'])
+        guard_file = output / ('fixture-' + stage['name'] + '-result.json')
+        guard_result = json.loads(guard_file.read_text(encoding='utf-8')) if guard_file.exists() else None
+        guards.append(guard_result)
+        if not outer_guard_passed(guard_result):
+            problems.append({'stage': stage['name'], 'reason': '외부 guard 정상 종료 증거 없음',
+                             'resultFile': str(guard_file),
+                             'exitCode': None if not isinstance(guard_result, dict) else guard_result.get('exitCode'),
+                             'guardStopped': None if not isinstance(guard_result, dict) else guard_result.get('guardStopped'),
+                             'postflightError': None if not isinstance(guard_result, dict) else guard_result.get('postflightError')})
+        result_file, proof_file = root / 'playwright-results.json', root / 'stage-proof.json'
+        if not result_file.exists() or not proof_file.exists():
+            remaining.extend(stage['expectedIds'])
+            problems.append({'stage': stage['name'], 'reason': '실행 또는 종료 증거 없음'})
+            continue
+        proof = json.loads(proof_file.read_text(encoding='utf-8'))
+        if not proof.get('transportVerified') or proof.get('exitCode') != 0:
+            problems.append({'stage': stage['name'], 'reason': '전송 경계 또는 실행 실패', 'proof': proof})
+        if not fixture_server_passed(stage, proof):
+            problems.append({'stage': stage['name'], 'reason': '소유 서버·같은 DB의 정상 종료 증거 없음'})
+        actual = observations(json.loads(result_file.read_text(encoding='utf-8')))
+        for row in actual:
+            old = expected_keys.get(identity(row, False))
+            if not old or old['stage'] != stage['name'] or old['id'] in seen:
+                problems.append({'stage': stage['name'], 'reason': '미배정·중복·잘못된 문맥', 'actual': row})
+                continue
+            seen.add(old['id'])
+            passed = row['status'] == 'expected' and row['results'] == ['passed']
+            if not passed:
+                problems.append({'stage': stage['name'], 'reason': '실패 또는 건너뜀', 'id': old['id'], 'actual': row})
+            results.append({'id': old['id'], 'baselineLine': old['line'], 'actualLine': row['line'],
+                            'stage': stage['name'], 'status': row['status'], 'passed': passed})
+    remaining = sorted(set(remaining) | ({r['id'] for r in plan['rows']} - seen))
+    report = {'format': 'token-supply-chain-required-ui-aggregate/1', 'baselineSha256': BASELINE_SHA,
+              'requiredCount': 380, 'observedUniqueCount': len(seen), 'results': results,
+              'remainingIds': remaining, 'problems': problems,
+              'outerGuardPassedCount': sum(outer_guard_passed(result) for result in guards),
+              'interrupted': interrupted,
+              'allRequiredPassed': required_suite_passed(len(seen), remaining, problems, guards, interrupted)}
+    save(output / 'required-suite-aggregate.json', report)
+    return report
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('action', choices=['self-check', 'run', 'aggregate'])
+    parser.add_argument('--build-record')
+    parser.add_argument('--root')
+    parser.add_argument('--stage', choices=list(STAGES))
+    args = parser.parse_args()
+    if args.action == 'self-check':
+        rows = baseline_rows()
+        assert len([r for r in rows if r['stage'] == 'disabled']) == 3
+        assert len([r for r in rows if r['stage'] == 'api']) == 3
+        assert set(r['stage'] for r in rows) == set(STAGES)
+        assert all(3300 <= p <= 3309 for _, _, p in STAGES.values())
+        assert len({r['id'] for r in rows}) == 380
+        moved = {**rows[0], 'line': rows[0]['line'] + 17}
+        assert identity(moved, False) == identity(rows[0], False)
+        assert identity(moved) != identity(rows[0])
+        unsupported = {**rows[0], 'file': 'enterprise-unregistered/missing.spec.ts'}
+        try:
+            assign(unsupported)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError('미등록 전용 scope가 통과했습니다.')
+        assert len({identity(r, False) for r in [rows[0], moved]}) == 1
+        for name, (_, entry, _) in STAGES.items():
+            environment = stage_env(name, HERE / 'self-check' / name, '00000000-0000-4000-8000-000000000000', {'distDir': 'unused-build'})
+            assert not any(environment.get(key) for key in ['TURBOPACK', 'IS_TURBOPACK_TEST', 'NEXT_RSPACK'])
+            assert environment.get('IS_WEBPACK_TEST') == ('1' if entry not in [None, 'next-http-catalog'] else None)
+        entry_source = (HERE / 'fixture-server-entry.ts').read_text(encoding='utf-8')
+        assert entry_source.index("process.env.IS_WEBPACK_TEST = '1'") < entry_source.index('await import(')
+        runner_source = (HERE / 'fixture-stage-runner.mjs').read_text(encoding='utf-8')
+        compact_runner = re.sub(r'\s+', '', runner_source)
+        assert "require.resolve('tsx/cli')" not in compact_runner
+        assert "['--require',require.resolve('tsx/preflight'),'--import',pathToFileURL(require.resolve('tsx')).href" in compact_runner
+        assert "env.TSX_TSCONFIG_PATH=resolve(root,'test/support/enterprise-ui-server-tsconfig.json')" in compact_runner
+        assert "'dev','--webpack','--hostname','127.0.0.1'" in compact_runner
+        normal_server = {'serverExitCode': 0, 'serverSignalCode': None, 'serverPid': 2,
+                         'serverParentPid': 1, 'owner': {'pid': 2, 'ppid': 1},
+                         'preflight': {'dataDirectory': 'same-registered-db'},
+                         'shutdownPhases': [{'phase': phase, 'pid': 2, 'ppid': 1,
+                            'dataDirectory': 'same-registered-db', 'utc': f'2026-10-13T00:00:0{index}Z'}
+                            for index, phase in enumerate(['journal_written', 'fixture_budget_closed', 'next_closed', 'normal_exit'])]}
+        export_stage = {'entry': 'enterprise-ui-export-server.ts'}
+        assert fixture_server_passed(export_stage, normal_server)
+        assert not fixture_server_passed(export_stage, {**normal_server, 'serverSignalCode': 'SIGKILL'})
+        assert not fixture_server_passed(export_stage, {**normal_server, 'serverExitCode': None})
+        assert not fixture_server_passed(export_stage, {**normal_server, 'owner': {'pid': 3, 'ppid': 2}})
+        assert not fixture_server_passed(export_stage, {**normal_server, 'shutdownPhases': normal_server['shutdownPhases'][:1]})
+        assert not fixture_server_passed(export_stage, {**normal_server, 'preflight': {'dataDirectory': 'other-db'}})
+        normal_guard = {'exitCode': 0, 'guardStopped': False, 'postflight': {}}
+        normal_guards = [normal_guard.copy() for _ in STAGES]
+        assert required_suite_passed(380, [], [], normal_guards, False)
+        for invalid in [None, {}, {'exitCode': 0, 'guardStopped': False},
+                        {**normal_guard, 'exitCode': 1}, {**normal_guard, 'guardStopped': True},
+                        {**normal_guard, 'postflightError': 'TEST_STORAGE_LINK'}]:
+            guards = [*normal_guards[:-1], invalid]
+            assert not required_suite_passed(380, [], [], guards, False)
+        assert not required_suite_passed(380, [], [], normal_guards, True)
+        assert not required_suite_passed(379, ['missing'], [], normal_guards, False)
+        assert not required_suite_passed(380, [], [{'reason': '실패 또는 건너뜀'}], normal_guards, False)
+        print(json.dumps({'baselineSha256': BASELINE_SHA, 'requiredCount': 380, 'stageCounts':
+                          {n: sum(r['stage'] == n for r in rows) for n in STAGES},
+                          'disabledContexts': 3, 'apiContext': 3, 'lineAliasPreserved': True,
+                          'unknownScopeRejected': True, 'ambiguousTitleDetected': True,
+                          'owningWebpackSelectedBeforeImport': True,
+                          'directFixtureLoaderArgvPreserved': True,
+                          'sameDatabaseShutdownPhasesRequired': True,
+                          'signalledFixtureNeverPasses': True,
+                          'all380PassStillRejectsOuterGuardFailure': True,
+                          'all380PassStillRejectsPostflightFailure': True,
+                          'all380PassStillRejectsInterruption': True,
+                          'noExecution': True}, ensure_ascii=False))
+        return 0
+    if args.action == 'aggregate':
+        output = Path(args.root).resolve()
+        if not output.is_relative_to(HERE):
+            raise ValueError('aggregate 경로는 전용 output 아래여야 합니다.')
+        plan = json.loads((output / 'required-suite-plan.json').read_text(encoding='utf-8'))
+        if plan['baselineSha256'] != BASELINE_SHA:
+            raise ValueError('원장 SHA가 다릅니다.')
+        return 0 if aggregate(output, plan)['allRequiredPassed'] else 1
+    if not args.build_record:
+        parser.error('run에는 실제 fresh build-ready.json이 필요합니다.')
+    # 기존 root guard와 build 검증기를 재사용하며 모든 stage가 같은 run ID/DB 슬롯을 공유합니다.
+    original_argv = sys.argv[:]
+    try:
+        sys.argv = ['run-enterprise-resume-20261010.py', 'measure']
+        with contextlib.redirect_stdout(io.StringIO()):
+            inherited = runpy.run_path(str(ROOT.parent / 'run-enterprise-resume-20261010.py'))
+        adapter = runpy.run_path(str(HERE / 'run.py'))
+    finally:
+        sys.argv = original_argv
+    g = inherited['g']
+    _, build = adapter['read_build_record'](args.build_record)
+    output = HERE / 'native' / ('fixture-suites-' + g.run_id)
+    if not any(HERE == path or path in HERE.parents for path in g.roots):
+        g.roots.append(HERE)
+    g.report = output
+    g.guard(1024**3)
+    output.mkdir(parents=True, exist_ok=False)
+    plan = prepare(output, g.run_id, build)
+    print('OUTPUT', output, flush=True)
+    snapshots = adapter['capture'](['tsconfig.json', 'next-env.d.ts'], output / 'preserved')
+    try:
+        for stage in plan['stages']:
+            if args.stage and stage['name'] != args.stage:
+                continue
+            code = g.execute('fixture-' + stage['name'], ['exec', 'node', str(HERE / 'fixture-stage-runner.mjs')],
+                             1024**3, stage['env'])
+            result = json.loads((output / ('fixture-' + stage['name'] + '-result.json')).read_text(encoding='utf-8'))
+            if code or result.get('guardStopped') or result.get('postflightError'):
+                print('STAGE_FAILED', stage['name'], flush=True)
+            g.guard()
+    except Exception as error:
+        save(output / 'suite-interruption.json', {'reason': str(error), 'allRequiredPassed': False,
+             'policy': 'guard 또는 준비 실패 뒤 나머지 ID는 미실행으로 남깁니다.'})
+        print('SUITE_INTERRUPTED', str(error), flush=True)
+    finally:
+        adapter['restore'](snapshots, output / 'preserved')
+    report = aggregate(output, plan)
+    print('REQUIRED_AGGREGATE', report['observedUniqueCount'], report['allRequiredPassed'], flush=True)
+    return 0 if report['allRequiredPassed'] else 1
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

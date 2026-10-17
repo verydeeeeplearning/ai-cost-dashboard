@@ -1,0 +1,169 @@
+.figure {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  min-width: 0;
+  margin: 0;
+}
+
+.caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* 구역 제목이다. 판 제목(summary-card의 .label)과 같은 파란 점과 크기를 사용한다. */
+.title {
+  display: flex;
+  margin: 0;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--text-lg);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.title::before {
+  content: '';
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+}
+
+.legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.swatch {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+.swatch[data-legend='low'],
+.bar[data-side='low'] {
+  background: var(--series-1);
+}
+
+/* 높음 값은 비용이 늘어나는 방향일 수 있으므로, 절감과 정상을 뜻하는 녹색 대신 중립 회색으로 표시한다. */
+.swatch[data-legend='high'],
+.bar[data-side='high'] {
+  background: var(--series-10);
+}
+
+.baseSwatch {
+  flex: none;
+  width: 2px;
+  height: 12px;
+  background: var(--ink);
+}
+
+.note {
+  margin: 0;
+  font-size: var(--text-base);
+  color: var(--muted);
+}
+
+.rows {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(120px, 0.9fr) minmax(0, 2fr);
+  grid-template-areas:
+    'head track'
+    'head values';
+  gap: 4px 14px;
+  align-items: center;
+}
+
+.head {
+  grid-area: head;
+  display: grid;
+  gap: 4px;
+  align-content: center;
+}
+
+.name {
+  margin: 0;
+  font-size: var(--text-base);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.flag {
+  width: fit-content;
+  padding: 1px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--warn);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--warn-ink);
+}
+
+.track {
+  grid-area: track;
+  position: relative;
+  height: 18px;
+  border-radius: 4px;
+  background: var(--surface-2);
+}
+
+.bar {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  min-width: 2px;
+  border-radius: 3px;
+}
+
+.baseLine {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--ink);
+}
+
+.unknown {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--warn-ink);
+}
+
+.values {
+  grid-area: values;
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}

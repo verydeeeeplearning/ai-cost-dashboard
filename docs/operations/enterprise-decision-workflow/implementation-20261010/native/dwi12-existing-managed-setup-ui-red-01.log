@@ -1,0 +1,127 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |dom| test/unit/presentation/enterprise/decision-workspace-gpu.test.tsx (6 tests | 1 failed) 575ms
+   × 기존 관리형 대안이 있어도 회사 GPU 대안은 별도로 준비할 수 있습니다 25ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/decision-workspace-gpu.test.tsx > 기존 관리형 대안이 있어도 회사 GPU 대안은 별도로 준비할 수 있습니다
+TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "회사 클라우드 대안 준비"
+
+Here are the accessible roles:
+
+  region:
+
+  Name "클라우드 GPU 임대 검토":
+  [36m<section[39m
+    [33maria-label[39m=[32m"클라우드 GPU 임대 검토"[39m
+    [33mclass[39m=[32m"_form_ab6d17"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  heading:
+
+  Name "클라우드 GPU 임대 검토":
+  [36m<h3 />[39m
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  [36m<p />[39m
+
+  --------------------------------------------------
+  combobox:
+
+  Name "클라우드 대안":
+  [36m<select />[39m
+
+  --------------------------------------------------
+  option:
+
+  Name "클라우드 GPU 임대":
+  [36m<option[39m
+    [33mvalue[39m=[32m"11111111-1111-4111-8111-000000000008"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  button:
+
+  Name "클라우드 GPU 비용 검토":
+  [36m<button[39m
+    [33mclass[39m=[32m"_button_ab6d17"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "GPU 설정으로 새 평가":
+  [36m<button[39m
+    [33mclass[39m=[32m"_button_ab6d17"[39m
+    [33mdisabled[39m=[32m""[39m
+    [33mtitle[39m=[32m"현재 권한과 사용 가능한 회사 설정을 확인하세요."[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<section[39m
+      [33maria-label[39m=[32m"클라우드 GPU 임대 검토"[39m
+      [33mclass[39m=[32m"_form_ab6d17"[39m
+    [36m>[39m
+      [36m<h3>[39m
+        [0m클라우드 GPU 임대 검토[0m
+      [36m</h3>[39m
+      [36m<p>[39m
+        [0m공개 임대 가격과 회사의 합성 사용 계획으로 비교합니다. 계약 할인과 실제 처리 용량은 미확인입니다. 전력비를 따로 더하지 않습니다.[0m
+      [36m</p>[39m
+      [36m<label[39m
+        [33mclass[39m=[32m"_stack_8e1a84"[39m
+      [36m>[39m
+        [0m클라우드 대안[0m
+        [36m<select>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"11111111-1111-4111-8111-000000000008"[39m
+          [36m>[39m
+            [0m클라우드 GPU 임대[0m
+          [36m</option>[39m
+        [36m</select>[39m
+      [36m</label>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"_actions_ab6d17"[39m
+      [36m>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"_button_ab6d17"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m클라우드 GPU 비용 검토[0m
+        [36m</button>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"_button_ab6d17"[39m
+          [33mdisabled[39m=[32m""[39m
+          [33mtitle[39m=[32m"현재 권한과 사용 가능한 회사 설정을 확인하세요."[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0mGPU 설정으로 새 평가[0m
+        [36m</button>[39m
+      [36m</div>[39m
+    [36m</section>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ Object.getElementError node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ test/unit/presentation/enterprise/decision-workspace-gpu.test.tsx:176:32
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Start at  09:55:00
+   Duration  24.98s (environment 70%, setup 15%, import 8%, transform 4%, tests 2%)
+

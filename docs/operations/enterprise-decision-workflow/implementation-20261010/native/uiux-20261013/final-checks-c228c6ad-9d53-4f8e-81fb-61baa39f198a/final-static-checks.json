@@ -1,0 +1,63 @@
+[
+  {
+    "name": "final-typecheck",
+    "arguments": [
+      "typecheck"
+    ],
+    "exitCode": 0,
+    "seconds": 97.61000000000058,
+    "wrapperLog": "final-typecheck-wrapper.log",
+    "startedAfterGuard": true
+  },
+  {
+    "name": "final-lint",
+    "arguments": [
+      "lint"
+    ],
+    "exitCode": 0,
+    "seconds": 137.67199999999866,
+    "wrapperLog": "final-lint-wrapper.log",
+    "startedAfterGuard": true
+  },
+  {
+    "name": "final-format-check",
+    "arguments": [
+      "format:check"
+    ],
+    "exitCode": 1,
+    "seconds": 84.0619999999999,
+    "wrapperLog": "final-format-check-wrapper.log",
+    "startedAfterGuard": true
+  },
+  {
+    "name": "final-lint-arch",
+    "arguments": [
+      "lint:arch"
+    ],
+    "exitCode": 0,
+    "seconds": 44.03100000000086,
+    "wrapperLog": "final-lint-arch-wrapper.log",
+    "startedAfterGuard": true
+  },
+  {
+    "name": "final-db-check",
+    "arguments": [
+      "db:check"
+    ],
+    "exitCode": 0,
+    "seconds": 24.031999999999243,
+    "wrapperLog": "final-db-check-wrapper.log",
+    "startedAfterGuard": true
+  },
+  {
+    "name": "final-audit-prod",
+    "arguments": [
+      "audit",
+      "--prod"
+    ],
+    "exitCode": 0,
+    "seconds": 20.5,
+    "wrapperLog": "final-audit-prod-wrapper.log",
+    "startedAfterGuard": true
+  }
+]

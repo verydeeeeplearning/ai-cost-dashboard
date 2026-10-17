@@ -1,0 +1,1470 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\node_modules\\.pnpm\\@playwright+test@1.63.0\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--config",
+      "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\fixture-stage.config.ts"
+    ],
+    "configFile": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\fixture-stage.config.ts",
+    "rootDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/output/token-supply-chain-final-quality-20261013/native/fixture-suites-f8659856-9a14-4d59-b8ea-ff0e4d6b4749/v6/browser",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "enterprise-ui-v6v7/baseline-mapping.spec.ts",
+          "enterprise-ui-v6v7/boundaries.spec.ts",
+          "enterprise-ui-v6v7/budget-link-journey.spec.ts",
+          "enterprise-ui-v6v7/journeys.spec.ts",
+          "enterprise-ui-v6v7/keyboard-fields.spec.ts",
+          "enterprise-ui-v6v7/native-zoom.spec.ts",
+          "enterprise-ui-v6v7/operations-policy.spec.ts",
+          "enterprise-ui-v6v7/product-conditions.spec.ts",
+          "enterprise-ui-v6v7/product-revenue.spec.ts",
+          "enterprise-ui-v6v7/project-budget.spec.ts",
+          "enterprise-ui-v6v7/repair.spec.ts",
+          "enterprise-ui-v6v7/shell-context.spec.ts",
+          "enterprise-ui-v6v7/source-adoption.spec.ts",
+          "enterprise-ui-v6v7/states.spec.ts",
+          "enterprise-ui-v6v7/tca-lineage.spec.ts",
+          "enterprise-ui-v6v7/zz-current-rights.spec.ts"
+        ],
+        "timeout": 300000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-f8659856-9a14-4d59-b8ea-ff0e4d6b4749\\v6\\playwright-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "enterprise-ui-v6v7\\baseline-mapping.spec.ts",
+      "file": "enterprise-ui-v6v7/baseline-mapping.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "기존 mapping GET: 고정 참조 적용·무쓰기·재방문·current read 회수 시 상세 숨김",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 49408,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T22:39:25.533Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dde6412c75d20695259c-6dbcd67f5aa784c6c8ef",
+          "file": "enterprise-ui-v6v7/baseline-mapping.spec.ts",
+          "line": 13,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "enterprise-ui-v6v7\\boundaries.spec.ts",
+      "file": "enterprise-ui-v6v7/boundaries.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "V6 U01: 11 실제 화면을 다섯 viewport로 읽고 본문 넘침을 계측한다",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 600000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 143000,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T22:40:15.960Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dff649f4e1a426a6ef39-72a882d020c1fe0f493e",
+          "file": "enterprise-ui-v6v7/boundaries.spec.ts",
+          "line": 119,
+          "column": 5
+        },
+        {
+          "title": "V6 U04: 200% CSS 확대·긴 한국어·회색조에서 핵심 본문을 계측한다",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 40050,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T22:42:38.985Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dff649f4e1a426a6ef39-3f65543d4dadb603afdb",
+          "file": "enterprise-ui-v6v7/boundaries.spec.ts",
+          "line": 148,
+          "column": 5
+        },
+        {
+          "title": "V6 UX02: 모바일 메뉴 Escape·현재 항목 재선택·초점 복귀 원래 oracle",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3195,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T22:43:19.052Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dff649f4e1a426a6ef39-b170cd9730c8bfff2646",
+          "file": "enterprise-ui-v6v7/boundaries.spec.ts",
+          "line": 221,
+          "column": 5
+        },
+        {
+          "title": "V6 TC: 키보드 취소·한 번 저장·재방문·비용 입력 오류·빈/부분/전체 행동 원래 oracle",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 16940,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T22:43:22.261Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dff649f4e1a426a6ef39-f5d6f74eb4547ef18658",
+          "file": "enterprise-ui-v6v7/boundaries.spec.ts",
+          "line": 244,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "enterprise-ui-v6v7\\budget-link-journey.spec.ts",
+      "file": "enterprise-ui-v6v7/budget-link-journey.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "J06 같은 USD 고정 원본: 두 독립 승인→명시적 canonical 기간 매핑→예약→연결→재방문·CAS·권한",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 36577,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T22:43:39.245Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b4320e633ed0758ff5b4-14560717dce6f789aa07",
+          "file": "enterprise-ui-v6v7/budget-link-journey.spec.ts",
+          "line": 12,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "enterprise-ui-v6v7\\journeys.spec.ts",
+      "file": "enterprise-ui-v6v7/journeys.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "J02 정확 공수 260/3→−80시간과 J13 수요·J14 계획 저장의 actual HTTP 참조",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6785,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T22:44:15.863Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "406540c8bb068e1f68e3-4ba6f562f2f7314aef83",
+          "file": "enterprise-ui-v6v7/journeys.spec.ts",
+          "line": 86,
+          "column": 5
+        },
+        {
+          "title": "J01/J03/J04/J05/J06 원래 여정에 필요한 실제 조작 포트의 재현",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 23197,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T22:44:22.665Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "406540c8bb068e1f68e3-7fdd6b482aa74b0955f9",
+          "file": "enterprise-ui-v6v7/journeys.spec.ts",
+          "line": 157,
+          "column": 5
+        },
+        {
+          "title": "J07 일부 결과 실적 정정은 새 개정·경제 평가를 만들고 과거 결과를 보존한다",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9943,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T22:44:45.879Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "406540c8bb068e1f68e3-40cb2d6ac30b3b08c9a2",
+          "file": "enterprise-ui-v6v7/journeys.spec.ts",
+          "line": 262,
+          "column": 5
+        },
+        {
+          "title": "J09 상품 수요·요금·한도·미확인 비용과 예상 매출의 actual 고정 개정",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7264,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T22:44:55.842Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "406540c8bb068e1f68e3-c2b68f3cce6c17ebce1e",
+          "file": "enterprise-ui-v6v7/journeys.spec.ts",
+          "line": 349,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "enterprise-ui-v6v7\\keyboard-fields.spec.ts",
+      "file": "enterprise-ui-v6v7/keyboard-fields.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "소유 키보드·오류 복원: Goodput 음수/자릿수·작은 양수/빈 값, 상세 보기 Arrow/Home/End·재방문",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 21549,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T22:45:03.226Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b06838586f273ada938d-1967ead1114cf2fce3f9",
+          "file": "enterprise-ui-v6v7/keyboard-fields.spec.ts",
+          "line": 7,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "enterprise-ui-v6v7\\native-zoom.spec.ts",
+      "file": "enterprise-ui-v6v7/native-zoom.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "native Chrome 200%: 전용 persistent profile에서 실제 탭 zoom과 11화면 reflow",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 34972,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T22:45:25.398Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ab0dc58dc6f7338e94cc-e17a1fabe119ef5e101a",
+          "file": "enterprise-ui-v6v7/native-zoom.spec.ts",
+          "line": 17,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "enterprise-ui-v6v7\\operations-policy.spec.ts",
+      "file": "enterprise-ui-v6v7/operations-policy.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "운영 수요: 대기·거절·대체와 변경 한도의 실제 고정 개정, 운영 적용 구분",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3958,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T22:46:00.417Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "613949610fd1b57162b4-f9fbaa6849e455b04475",
+          "file": "enterprise-ui-v6v7/operations-policy.spec.ts",
+          "line": 6,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "enterprise-ui-v6v7\\product-conditions.spec.ts",
+      "file": "enterprise-ui-v6v7/product-conditions.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "J09 상품 전체 조건: 지원·증분·품질·요금 실제 저장/복원·고정 preview·유리/불리/미확인·invalid 무쓰기",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10758,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T22:46:04.434Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1fab6912f2d77b86e319-26fbee988bf2e64004e5",
+          "file": "enterprise-ui-v6v7/product-conditions.spec.ts",
+          "line": 11,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "enterprise-ui-v6v7\\product-revenue.spec.ts",
+      "file": "enterprise-ui-v6v7/product-revenue.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "상품 매출 mock: 실제 import·validate·취소·반복 확정·동일자료 정정/재방문·부분 미산정·실매출 분리",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 11525,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T22:46:15.251Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2790f249746215d875de-2b7d989bdf9aaf47cd5c",
+          "file": "enterprise-ui-v6v7/product-revenue.spec.ts",
+          "line": 7,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "enterprise-ui-v6v7\\project-budget.spec.ts",
+      "file": "enterprise-ui-v6v7/project-budget.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "독립 원래 계획 예산: 취소·중복 클릭·실제 CAS/read·재방문·Enterprise 승인 별도",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6971,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T22:46:26.854Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f187f994d2b16c17c277-af6c77c93c07c36d7190",
+          "file": "enterprise-ui-v6v7/project-budget.spec.ts",
+          "line": 8,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "enterprise-ui-v6v7\\repair.spec.ts",
+      "file": "enterprise-ui-v6v7/repair.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "수리 TC: 900만×6개월·미확인1·0.001·작은 양수·큰 금액·drawer·과거 고정 보존",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 16291,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T22:46:34.015Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ae82549d17d3e2ec64f6-4e35d9dca93be6f07fbb",
+          "file": "enterprise-ui-v6v7/repair.spec.ts",
+          "line": 54,
+          "column": 5
+        },
+        {
+          "title": "수리 실적: 공수·품질 종류별 HTTP 저장·정정·재방문과 합성 계획",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 41063,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeEnabled\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('button', { name: '합성 측정 계획 저장', exact: true })\nExpected: enabled\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeEnabled\" getByRole('button', { name: '합성 측정 계획 저장', exact: true }) with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: '합성 측정 계획 저장', exact: true })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeEnabled\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('button', { name: '합성 측정 계획 저장', exact: true })\nExpected: enabled\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeEnabled\" getByRole('button', { name: '합성 측정 계획 저장', exact: true }) with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: '합성 측정 계획 저장', exact: true })\u001b[22m\n\n    at click (C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\repair-flows.ts:4:24)\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\repair.spec.ts:201:14",
+                    "location": {
+                      "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\repair-flows.ts",
+                      "column": 24,
+                      "line": 4
+                    },
+                    "snippet": "\u001b[90m   at \u001b[39menterprise-ui-v6v7\\repair-flows.ts:4\n\n  2 | export async function click(page: Page, name: string) {\n  3 |   const button = page.getByRole('button', { name, exact: true })\n> 4 |   await expect(button).toBeEnabled()\n    |                        ^\n  5 |   await button.click()\n  6 | }\n  7 | async function categoryScope(page: Page, included: string[]) {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\repair-flows.ts",
+                        "column": 24,
+                        "line": 4
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeEnabled\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('button', { name: '합성 측정 계획 저장', exact: true })\nExpected: enabled\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeEnabled\" getByRole('button', { name: '합성 측정 계획 저장', exact: true }) with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: '합성 측정 계획 저장', exact: true })\u001b[22m\n\n\n   at enterprise-ui-v6v7\\repair-flows.ts:4\n\n  2 | export async function click(page: Page, name: string) {\n  3 |   const button = page.getByRole('button', { name, exact: true })\n> 4 |   await expect(button).toBeEnabled()\n    |                        ^\n  5 |   await button.click()\n  6 | }\n  7 | async function categoryScope(page: Page, included: string[]) {\n    at click (C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\repair-flows.ts:4:24)\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\repair.spec.ts:201:14"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T22:46:50.324Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-f8659856-9a14-4d59-b8ea-ff0e4d6b4749\\v6\\browser\\enterprise-ui-v6v7-repair--18ff8-질-종류별-HTTP-저장·정정·재방문과-합성-계획-chromium\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-f8659856-9a14-4d59-b8ea-ff0e4d6b4749\\v6\\browser\\enterprise-ui-v6v7-repair--18ff8-질-종류별-HTTP-저장·정정·재방문과-합성-계획-chromium\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-f8659856-9a14-4d59-b8ea-ff0e4d6b4749\\v6\\browser\\enterprise-ui-v6v7-repair--18ff8-질-종류별-HTTP-저장·정정·재방문과-합성-계획-chromium\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\repair-flows.ts",
+                    "column": 24,
+                    "line": 4
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "ae82549d17d3e2ec64f6-4f96a465a3dc6f6666b0",
+          "file": "enterprise-ui-v6v7/repair.spec.ts",
+          "line": 156,
+          "column": 5
+        },
+        {
+          "title": "수리 공유 자원: 300만 60/30 배부·중단·900만→700만 조직 비용",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6588,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T22:47:35.709Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ae82549d17d3e2ec64f6-2a814cab3cd65583b482",
+          "file": "enterprise-ui-v6v7/repair.spec.ts",
+          "line": 211,
+          "column": 5
+        },
+        {
+          "title": "수리 독립 승인: 완전 비용 고정 참조·취소·선택·승인·예약·해제·현재 재조회·과거 승인 불변",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 41724,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T22:47:42.673Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ae82549d17d3e2ec64f6-8c1d38d3dcd7c7acd0c9",
+          "file": "enterprise-ui-v6v7/repair.spec.ts",
+          "line": 271,
+          "column": 5
+        },
+        {
+          "title": "수리 P01: A+C+S 1000만·130시간 → B+C+S 1100만·150시간과 선행 명시 포함",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 27029,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T22:48:24.416Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ae82549d17d3e2ec64f6-bd15df304481cb636e64",
+          "file": "enterprise-ui-v6v7/repair.spec.ts",
+          "line": 403,
+          "column": 5
+        },
+        {
+          "title": "수리 계약: 해지불가 3개월 가정 잔여 지급·전환 누락 의무·과거 고정 보존",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10651,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T22:48:51.466Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ae82549d17d3e2ec64f6-99607559e3d834d59a8a",
+          "file": "enterprise-ui-v6v7/repair.spec.ts",
+          "line": 465,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "enterprise-ui-v6v7\\shell-context.spec.ts",
+      "file": "enterprise-ui-v6v7/shell-context.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "shell 모바일 320/390·Escape·항목 재선택·키보드 초점·다른 경로와 뒤로가기",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6435,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T22:49:02.189Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1ddff57e383266fb7b46-27dc913f4698ee950528",
+          "file": "enterprise-ui-v6v7/shell-context.spec.ts",
+          "line": 10,
+          "column": 5
+        },
+        {
+          "title": "TC header 기준 전환: 취소 무쓰기·새 경계·서버 미리보기/고정/CSV·과거 불변·재방문",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 14285,
+                  "error": {
+                    "message": "TypeError: Cannot read properties of undefined (reading 'id')",
+                    "stack": "TypeError: Cannot read properties of undefined (reading 'id')\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\shell-context.spec.ts:99:84",
+                    "location": {
+                      "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\shell-context.spec.ts",
+                      "column": 84,
+                      "line": 99
+                    },
+                    "snippet": "   97 |     ).json()\n   98 |   expect(newView.document.result.recognitionBasis).toBe('nominal_cash')\n>  99 |   expect(newView.document.scenario.tca.boundaryRevisionId).toBe(newLedger.boundary.id)\n      |                                                                                    ^\n  100 |   expect(newLedger.boundary.id).not.toBe(oldLedger.boundary.id)\n  101 |   expect(newView.fingerprint).not.toBe(oldView.fingerprint)\n  102 |   await click(page, '서버 전체 CSV 받기')"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\shell-context.spec.ts",
+                        "column": 84,
+                        "line": 99
+                      },
+                      "message": "TypeError: Cannot read properties of undefined (reading 'id')\n\n   97 |     ).json()\n   98 |   expect(newView.document.result.recognitionBasis).toBe('nominal_cash')\n>  99 |   expect(newView.document.scenario.tca.boundaryRevisionId).toBe(newLedger.boundary.id)\n      |                                                                                    ^\n  100 |   expect(newLedger.boundary.id).not.toBe(oldLedger.boundary.id)\n  101 |   expect(newView.fingerprint).not.toBe(oldView.fingerprint)\n  102 |   await click(page, '서버 전체 CSV 받기')\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\shell-context.spec.ts:99:84"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T22:49:08.641Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-f8659856-9a14-4d59-b8ea-ff0e4d6b4749\\v6\\browser\\enterprise-ui-v6v7-shell-c-0ccb9-경계·서버-미리보기-고정-CSV·과거-불변·재방문-chromium\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-f8659856-9a14-4d59-b8ea-ff0e4d6b4749\\v6\\browser\\enterprise-ui-v6v7-shell-c-0ccb9-경계·서버-미리보기-고정-CSV·과거-불변·재방문-chromium\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-f8659856-9a14-4d59-b8ea-ff0e4d6b4749\\v6\\browser\\enterprise-ui-v6v7-shell-c-0ccb9-경계·서버-미리보기-고정-CSV·과거-불변·재방문-chromium\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\shell-context.spec.ts",
+                    "column": 84,
+                    "line": 99
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "1ddff57e383266fb7b46-d348ad77ddec74311c9b",
+          "file": "enterprise-ui-v6v7/shell-context.spec.ts",
+          "line": 52,
+          "column": 5
+        },
+        {
+          "title": "서버 고정 header 문맥 320/390/768/1440/1920·문맥 포함 링크·재방문",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 16919,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T22:49:27.701Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1ddff57e383266fb7b46-8c6a5356ef64facfdc69",
+          "file": "enterprise-ui-v6v7/shell-context.spec.ts",
+          "line": 139,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "enterprise-ui-v6v7\\source-adoption.spec.ts",
+      "file": "enterprise-ui-v6v7/source-adoption.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "UX09 actual TCP producer: empty·explicit mapping·preview cancel·single adoption·separate TC freeze·revisit preserve original",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 61820,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T22:49:45.261Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ebf27c2be94a522c9cfe-507808fa2be712b538ba",
+          "file": "enterprise-ui-v6v7/source-adoption.spec.ts",
+          "line": 6,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "enterprise-ui-v6v7\\states.spec.ts",
+      "file": "enterprise-ui-v6v7/states.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "V6 미입수 비용·작은 양수·Goodput·근거 상세의 원래 접근 조작 oracle",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10268,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T22:50:47.151Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dacd0692c09aef179927-22a274039f36d26cf769",
+          "file": "enterprise-ui-v6v7/states.spec.ts",
+          "line": 59,
+          "column": 5
+        },
+        {
+          "title": "EE-UX02 기존 일곱 URL과 UX11 고객 보류 화면은 demo 금액을 자동 주입하지 않는다",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 102066,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T22:50:57.436Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dacd0692c09aef179927-8f6474148e01aaf2bfaa",
+          "file": "enterprise-ui-v6v7/states.spec.ts",
+          "line": 107,
+          "column": 5
+        },
+        {
+          "title": "V6 UX12 새 탭 재방문 복원·C10 내부 자료 없는 측정 계획·UX14 충돌 복구 원래 oracle",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8618,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T22:52:39.521Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dacd0692c09aef179927-26fdd75e0639fadc2d4b",
+          "file": "enterprise-ui-v6v7/states.spec.ts",
+          "line": 147,
+          "column": 5
+        },
+        {
+          "title": "C10 지원 시연 계획 재방문과 EE-UX09 상품 favorable/adverse/unknown 같은 엔진",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 17211,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T22:52:48.156Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "dacd0692c09aef179927-d250b36fdfd4a8a0a374",
+          "file": "enterprise-ui-v6v7/states.spec.ts",
+          "line": 228,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "enterprise-ui-v6v7\\tca-lineage.spec.ts",
+      "file": "enterprise-ui-v6v7/tca-lineage.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC 고정 원장 상세: 동일revision/hash의 담당·가정·수량단가·기간·세금·포함·배부, 정정 후 과거 상세 불변",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 52576,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('dialog', { name: '총비용 고정 근거', exact: true })\nExpected substring: \u001b[32m\"이 결과와 같은 고정 원장 개정의 현재 읽기가 필요합니다.\"\u001b[39m\nReceived string:    \u001b[31m\"총비용 고정 근거총비용 고정 근거고정 실행 d4aaaa99-ab93-45cd-8296-92ff1fc9bf8e · 지문 accc27361f2c4f7fde2ed167fddb794853817004e085103ac86ef183500a0698 · 원장 9d3bef30-e399-423e-997e-eb2bc55d5777 · 9691469eb95161c894a6b42dec39f29aa5e0f42ed000d9834f2e38f6a9dec0da · 경계 e94a1133-a8f6-42f3-b3b9-cadaf82a57a7산식: 같은 고정 비용 행에 포함 관계·인식 기간·세금·환율 정책을 적용해 한 번씩 합산합니다. 유효 결과당 비용 = 동일 총비용 ÷ 동일 정의·기간의 Goodput.미배분 미산정 · AMOUNT_UNCONFIRMED · 확인 부분 54,000,000 KRW · period_cost · 계산 정책 tca-recognition/1 · 세금 정책 exclude · 배부 정책 미지정personnel-0dbaf339-c1ae-402b-8a71-b9a29a342dec고정 행 52041aff-a700-4661-a804-f4470efb2acb · ffaaa44e50519408223a9b1577bea453ba812ba5d54fbe54ec1be02b579e7c44 · 원천 사건 bce40a45-bad6-455e-9bfb-9ec969602457결과 금액 54,000,000 KRW · 원래 금액 54,000,000 KRW · 총비용 포함출처 manual_assumption · assumed · 책임 역할 finance · 예시 입력 의존 있음포함 관계 separate · 포함 부모 없음 · 분류 personnel / included · 근거 고정 포함 정책수량 6 month ÷ 단가 분모 1 × 단가 9000000 KRW · 보고 원금의 인식 정책 as_reported서비스 기간 2026-10-01T00:00:00.000Z ~ 2027-04-01T00:00:00.000Z / UTC · 현금 일자 미확인 · 반복 recurring · 회수 가능 세금 미확인 · 환율 환율 적용 없음배부 범위 unallocated · 미배부 원천 유지고정 가정 인력 비용 · 합성 사용자 가정change_management-1f80d49a-b294-4005-ac4a-9d904abbaaa2고정 행 c04e561e-13a3-4956-835e-02545cbd423d · 4e4b88202743650ad747c818f29c422ffeaec2dd896109bd0f452610228f5024 · 원천 사건 ca456c1b-5300-4762-bca0-b89fcaa7c58f결과 금액 미산정 · AMOUNT_UNCONFIRMED · 원래 금액 미산정 · AMOUNT_UNCONFIRMED · 총비용 포함출처 manual_assumption · assumed · 책임 역할 finance · 예시 입력 의존 있음포함 관계 separate · 포함 부모 없음 · 분류 change_management / included · 근거 고정 포함 정책수량 미지정 ÷ 단가 분모 미지정 × 단가 미지정 · 보고 원금의 인식 정책 as_reported서비스 기간 2026-10-01T00:00:00.000Z ~ 2026-11-01T00:00:00.000Z / UTC · 현금 일자 미확인 · 반복 recurring · 회수 가능 세금 미확인 · 환율 환율 적용 없음배부 범위 unallocated · 미배부 원천 유지고정 가정 교육비 비용 · 합성 사용자 가정외부 근거 binding 없음. 고정 가정·엔진 투영·배부 proof를 확인합니다.고정 근거 닫기\"\u001b[39m\nTimeout: 30000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('dialog', { name: '총비용 고정 근거', exact: true }) with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog', { name: '총비용 고정 근거', exact: true })\u001b[22m\n\u001b[2m    3 × locator resolved to <dialog open=\"\" aria-labelledby=\"_r_1m_\" class=\"screens_dialog__yxImr\">…</dialog>\u001b[22m\n\u001b[2m      - unexpected value \"총비용 고정 근거총비용 고정 근거현재 권한과 고정 근거를 조회합니다.고정 근거 닫기\"\u001b[22m\n\u001b[2m    59 × locator resolved to <dialog open=\"\" aria-labelledby=\"_r_1m_\" class=\"screens_dialog__yxImr\">…</dialog>\u001b[22m\n\u001b[2m       - unexpected value \"총비용 고정 근거총비용 고정 근거고정 실행 d4aaaa99-ab93-45cd-8296-92ff1fc9bf8e · 지문 accc27361f2c4f7fde2ed167fddb794853817004e085103ac86ef183500a0698 · 원장 9d3bef30-e399-423e-997e-eb2bc55d5777 · 9691469eb95161c894a6b42dec39f29aa5e0f42ed000d9834f2e38f6a9dec0da · 경계 e94a1133-a8f6-42f3-b3b9-cadaf82a57a7산식: 같은 고정 비용 행에 포함 관계·인식 기간·세금·환율 정책을 적용해 한 번씩 합산합니다. 유효 결과당 비용 = 동일 총비용 ÷ 동일 정의·기간의 Goodput.미배분 미산정 · AMOUNT_UNCONFIRMED · 확인 부분 54,000,000 KRW · period_cost · 계산 정책 tca-recognition/1 · 세금 정책 exclude · 배부 정책 미지정personnel-0dbaf339-c1ae-402b-8a71-b9a29a342dec고정 행 52041aff-a700-4661-a804-f4470efb2acb · ffaaa44e50519408223a9b1577bea453ba812ba5d54fbe54ec1be02b579e7c44 · 원천 사건 bce40a45-bad6-455e-9bfb-9ec969602457결과 금액 54,000,000 KRW · 원래 금액 54,000,000 KRW · 총비용 포함출처 manual_assumption · assumed · 책임 역할 finance · 예시 입력 의존 있음포함 관계 separate · 포함 부모 없음 · 분류 personnel / included · 근거 고정 포함 정책수량 6 month ÷ 단가 분모 1 × 단가 9000000 KRW · 보고 원금의 인식 정책 as_reported서비스 기간 2026-10-01T00:00:00.000Z ~ 2027-04-01T00:00:00.000Z / UTC · 현금 일자 미확인 · 반복 recurring · 회수 가능 세금 미확인 · 환율 환율 적용 없음배부 범위 unallocated · 미배부 원천 유지고정 가정 인력 비용 · 합성 사용자 가정change_management-1f80d49a-b294-4005-ac4a-9d904abbaaa2고정 행 c04e561e-13a3-4956-835e-02545cbd423d · 4e4b88202743650ad747c818f29c422ffeaec2dd896109bd0f452610228f5024 · 원천 사건 ca456c1b-5300-4762-bca0-b89fcaa7c58f결과 금액 미산정 · AMOUNT_UNCONFIRMED · 원래 금액 미산정 · AMOUNT_UNCONFIRMED · 총비용 포함출처 manual_assumption · assumed · 책임 역할 finance · 예시 입력 의존 있음포함 관계 separate · 포함 부모 없음 · 분류 change_management / included · 근거 고정 포함 정책수량 미지정 ÷ 단가 분모 미지정 × 단가 미지정 · 보고 원금의 인식 정책 as_reported서비스 기간 2026-10-01T00:00:00.000Z ~ 2026-11-01T00:00:00.000Z / UTC · 현금 일자 미확인 · 반복 recurring · 회수 가능 세금 미확인 · 환율 환율 적용 없음배부 범위 unallocated · 미배부 원천 유지고정 가정 교육비 비용 · 합성 사용자 가정외부 근거 binding 없음. 고정 가정·엔진 투영·배부 proof를 확인합니다.고정 근거 닫기\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('dialog', { name: '총비용 고정 근거', exact: true })\nExpected substring: \u001b[32m\"이 결과와 같은 고정 원장 개정의 현재 읽기가 필요합니다.\"\u001b[39m\nReceived string:    \u001b[31m\"총비용 고정 근거총비용 고정 근거고정 실행 d4aaaa99-ab93-45cd-8296-92ff1fc9bf8e · 지문 accc27361f2c4f7fde2ed167fddb794853817004e085103ac86ef183500a0698 · 원장 9d3bef30-e399-423e-997e-eb2bc55d5777 · 9691469eb95161c894a6b42dec39f29aa5e0f42ed000d9834f2e38f6a9dec0da · 경계 e94a1133-a8f6-42f3-b3b9-cadaf82a57a7산식: 같은 고정 비용 행에 포함 관계·인식 기간·세금·환율 정책을 적용해 한 번씩 합산합니다. 유효 결과당 비용 = 동일 총비용 ÷ 동일 정의·기간의 Goodput.미배분 미산정 · AMOUNT_UNCONFIRMED · 확인 부분 54,000,000 KRW · period_cost · 계산 정책 tca-recognition/1 · 세금 정책 exclude · 배부 정책 미지정personnel-0dbaf339-c1ae-402b-8a71-b9a29a342dec고정 행 52041aff-a700-4661-a804-f4470efb2acb · ffaaa44e50519408223a9b1577bea453ba812ba5d54fbe54ec1be02b579e7c44 · 원천 사건 bce40a45-bad6-455e-9bfb-9ec969602457결과 금액 54,000,000 KRW · 원래 금액 54,000,000 KRW · 총비용 포함출처 manual_assumption · assumed · 책임 역할 finance · 예시 입력 의존 있음포함 관계 separate · 포함 부모 없음 · 분류 personnel / included · 근거 고정 포함 정책수량 6 month ÷ 단가 분모 1 × 단가 9000000 KRW · 보고 원금의 인식 정책 as_reported서비스 기간 2026-10-01T00:00:00.000Z ~ 2027-04-01T00:00:00.000Z / UTC · 현금 일자 미확인 · 반복 recurring · 회수 가능 세금 미확인 · 환율 환율 적용 없음배부 범위 unallocated · 미배부 원천 유지고정 가정 인력 비용 · 합성 사용자 가정change_management-1f80d49a-b294-4005-ac4a-9d904abbaaa2고정 행 c04e561e-13a3-4956-835e-02545cbd423d · 4e4b88202743650ad747c818f29c422ffeaec2dd896109bd0f452610228f5024 · 원천 사건 ca456c1b-5300-4762-bca0-b89fcaa7c58f결과 금액 미산정 · AMOUNT_UNCONFIRMED · 원래 금액 미산정 · AMOUNT_UNCONFIRMED · 총비용 포함출처 manual_assumption · assumed · 책임 역할 finance · 예시 입력 의존 있음포함 관계 separate · 포함 부모 없음 · 분류 change_management / included · 근거 고정 포함 정책수량 미지정 ÷ 단가 분모 미지정 × 단가 미지정 · 보고 원금의 인식 정책 as_reported서비스 기간 2026-10-01T00:00:00.000Z ~ 2026-11-01T00:00:00.000Z / UTC · 현금 일자 미확인 · 반복 recurring · 회수 가능 세금 미확인 · 환율 환율 적용 없음배부 범위 unallocated · 미배부 원천 유지고정 가정 교육비 비용 · 합성 사용자 가정외부 근거 binding 없음. 고정 가정·엔진 투영·배부 proof를 확인합니다.고정 근거 닫기\"\u001b[39m\nTimeout: 30000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('dialog', { name: '총비용 고정 근거', exact: true }) with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog', { name: '총비용 고정 근거', exact: true })\u001b[22m\n\u001b[2m    3 × locator resolved to <dialog open=\"\" aria-labelledby=\"_r_1m_\" class=\"screens_dialog__yxImr\">…</dialog>\u001b[22m\n\u001b[2m      - unexpected value \"총비용 고정 근거총비용 고정 근거현재 권한과 고정 근거를 조회합니다.고정 근거 닫기\"\u001b[22m\n\u001b[2m    59 × locator resolved to <dialog open=\"\" aria-labelledby=\"_r_1m_\" class=\"screens_dialog__yxImr\">…</dialog>\u001b[22m\n\u001b[2m       - unexpected value \"총비용 고정 근거총비용 고정 근거고정 실행 d4aaaa99-ab93-45cd-8296-92ff1fc9bf8e · 지문 accc27361f2c4f7fde2ed167fddb794853817004e085103ac86ef183500a0698 · 원장 9d3bef30-e399-423e-997e-eb2bc55d5777 · 9691469eb95161c894a6b42dec39f29aa5e0f42ed000d9834f2e38f6a9dec0da · 경계 e94a1133-a8f6-42f3-b3b9-cadaf82a57a7산식: 같은 고정 비용 행에 포함 관계·인식 기간·세금·환율 정책을 적용해 한 번씩 합산합니다. 유효 결과당 비용 = 동일 총비용 ÷ 동일 정의·기간의 Goodput.미배분 미산정 · AMOUNT_UNCONFIRMED · 확인 부분 54,000,000 KRW · period_cost · 계산 정책 tca-recognition/1 · 세금 정책 exclude · 배부 정책 미지정personnel-0dbaf339-c1ae-402b-8a71-b9a29a342dec고정 행 52041aff-a700-4661-a804-f4470efb2acb · ffaaa44e50519408223a9b1577bea453ba812ba5d54fbe54ec1be02b579e7c44 · 원천 사건 bce40a45-bad6-455e-9bfb-9ec969602457결과 금액 54,000,000 KRW · 원래 금액 54,000,000 KRW · 총비용 포함출처 manual_assumption · assumed · 책임 역할 finance · 예시 입력 의존 있음포함 관계 separate · 포함 부모 없음 · 분류 personnel / included · 근거 고정 포함 정책수량 6 month ÷ 단가 분모 1 × 단가 9000000 KRW · 보고 원금의 인식 정책 as_reported서비스 기간 2026-10-01T00:00:00.000Z ~ 2027-04-01T00:00:00.000Z / UTC · 현금 일자 미확인 · 반복 recurring · 회수 가능 세금 미확인 · 환율 환율 적용 없음배부 범위 unallocated · 미배부 원천 유지고정 가정 인력 비용 · 합성 사용자 가정change_management-1f80d49a-b294-4005-ac4a-9d904abbaaa2고정 행 c04e561e-13a3-4956-835e-02545cbd423d · 4e4b88202743650ad747c818f29c422ffeaec2dd896109bd0f452610228f5024 · 원천 사건 ca456c1b-5300-4762-bca0-b89fcaa7c58f결과 금액 미산정 · AMOUNT_UNCONFIRMED · 원래 금액 미산정 · AMOUNT_UNCONFIRMED · 총비용 포함출처 manual_assumption · assumed · 책임 역할 finance · 예시 입력 의존 있음포함 관계 separate · 포함 부모 없음 · 분류 change_management / included · 근거 고정 포함 정책수량 미지정 ÷ 단가 분모 미지정 × 단가 미지정 · 보고 원금의 인식 정책 as_reported서비스 기간 2026-10-01T00:00:00.000Z ~ 2026-11-01T00:00:00.000Z / UTC · 현금 일자 미확인 · 반복 recurring · 회수 가능 세금 미확인 · 환율 환율 적용 없음배부 범위 unallocated · 미배부 원천 유지고정 가정 교육비 비용 · 합성 사용자 가정외부 근거 binding 없음. 고정 가정·엔진 투영·배부 proof를 확인합니다.고정 근거 닫기\"\u001b[22m\n\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\tca-lineage.spec.ts:83:26",
+                    "location": {
+                      "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\tca-lineage.spec.ts",
+                      "column": 26,
+                      "line": 83
+                    },
+                    "snippet": "  81 |     await expect(page.getByTestId('tca-fingerprint')).toHaveText(fingerprint)\n  82 |     await button.click()\n> 83 |     await expect(drawer).toContainText('이 결과와 같은 고정 원장 개정의 현재 읽기가 필요합니다.')\n     |                          ^\n  84 |     await expect(drawer).not.toContainText(`책임 역할 ${labor.ownerRole}`)\n  85 |     await expect(drawer.getByTestId(`fixed-line-details-${labor.sourceLineKey}`)).toHaveCount(0)\n  86 |     mismatches.push({ binding, detailedFieldsHidden: true, fingerprintPreserved: fingerprint })"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\tca-lineage.spec.ts",
+                        "column": 26,
+                        "line": 83
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('dialog', { name: '총비용 고정 근거', exact: true })\nExpected substring: \u001b[32m\"이 결과와 같은 고정 원장 개정의 현재 읽기가 필요합니다.\"\u001b[39m\nReceived string:    \u001b[31m\"총비용 고정 근거총비용 고정 근거고정 실행 d4aaaa99-ab93-45cd-8296-92ff1fc9bf8e · 지문 accc27361f2c4f7fde2ed167fddb794853817004e085103ac86ef183500a0698 · 원장 9d3bef30-e399-423e-997e-eb2bc55d5777 · 9691469eb95161c894a6b42dec39f29aa5e0f42ed000d9834f2e38f6a9dec0da · 경계 e94a1133-a8f6-42f3-b3b9-cadaf82a57a7산식: 같은 고정 비용 행에 포함 관계·인식 기간·세금·환율 정책을 적용해 한 번씩 합산합니다. 유효 결과당 비용 = 동일 총비용 ÷ 동일 정의·기간의 Goodput.미배분 미산정 · AMOUNT_UNCONFIRMED · 확인 부분 54,000,000 KRW · period_cost · 계산 정책 tca-recognition/1 · 세금 정책 exclude · 배부 정책 미지정personnel-0dbaf339-c1ae-402b-8a71-b9a29a342dec고정 행 52041aff-a700-4661-a804-f4470efb2acb · ffaaa44e50519408223a9b1577bea453ba812ba5d54fbe54ec1be02b579e7c44 · 원천 사건 bce40a45-bad6-455e-9bfb-9ec969602457결과 금액 54,000,000 KRW · 원래 금액 54,000,000 KRW · 총비용 포함출처 manual_assumption · assumed · 책임 역할 finance · 예시 입력 의존 있음포함 관계 separate · 포함 부모 없음 · 분류 personnel / included · 근거 고정 포함 정책수량 6 month ÷ 단가 분모 1 × 단가 9000000 KRW · 보고 원금의 인식 정책 as_reported서비스 기간 2026-10-01T00:00:00.000Z ~ 2027-04-01T00:00:00.000Z / UTC · 현금 일자 미확인 · 반복 recurring · 회수 가능 세금 미확인 · 환율 환율 적용 없음배부 범위 unallocated · 미배부 원천 유지고정 가정 인력 비용 · 합성 사용자 가정change_management-1f80d49a-b294-4005-ac4a-9d904abbaaa2고정 행 c04e561e-13a3-4956-835e-02545cbd423d · 4e4b88202743650ad747c818f29c422ffeaec2dd896109bd0f452610228f5024 · 원천 사건 ca456c1b-5300-4762-bca0-b89fcaa7c58f결과 금액 미산정 · AMOUNT_UNCONFIRMED · 원래 금액 미산정 · AMOUNT_UNCONFIRMED · 총비용 포함출처 manual_assumption · assumed · 책임 역할 finance · 예시 입력 의존 있음포함 관계 separate · 포함 부모 없음 · 분류 change_management / included · 근거 고정 포함 정책수량 미지정 ÷ 단가 분모 미지정 × 단가 미지정 · 보고 원금의 인식 정책 as_reported서비스 기간 2026-10-01T00:00:00.000Z ~ 2026-11-01T00:00:00.000Z / UTC · 현금 일자 미확인 · 반복 recurring · 회수 가능 세금 미확인 · 환율 환율 적용 없음배부 범위 unallocated · 미배부 원천 유지고정 가정 교육비 비용 · 합성 사용자 가정외부 근거 binding 없음. 고정 가정·엔진 투영·배부 proof를 확인합니다.고정 근거 닫기\"\u001b[39m\nTimeout: 30000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('dialog', { name: '총비용 고정 근거', exact: true }) with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('dialog', { name: '총비용 고정 근거', exact: true })\u001b[22m\n\u001b[2m    3 × locator resolved to <dialog open=\"\" aria-labelledby=\"_r_1m_\" class=\"screens_dialog__yxImr\">…</dialog>\u001b[22m\n\u001b[2m      - unexpected value \"총비용 고정 근거총비용 고정 근거현재 권한과 고정 근거를 조회합니다.고정 근거 닫기\"\u001b[22m\n\u001b[2m    59 × locator resolved to <dialog open=\"\" aria-labelledby=\"_r_1m_\" class=\"screens_dialog__yxImr\">…</dialog>\u001b[22m\n\u001b[2m       - unexpected value \"총비용 고정 근거총비용 고정 근거고정 실행 d4aaaa99-ab93-45cd-8296-92ff1fc9bf8e · 지문 accc27361f2c4f7fde2ed167fddb794853817004e085103ac86ef183500a0698 · 원장 9d3bef30-e399-423e-997e-eb2bc55d5777 · 9691469eb95161c894a6b42dec39f29aa5e0f42ed000d9834f2e38f6a9dec0da · 경계 e94a1133-a8f6-42f3-b3b9-cadaf82a57a7산식: 같은 고정 비용 행에 포함 관계·인식 기간·세금·환율 정책을 적용해 한 번씩 합산합니다. 유효 결과당 비용 = 동일 총비용 ÷ 동일 정의·기간의 Goodput.미배분 미산정 · AMOUNT_UNCONFIRMED · 확인 부분 54,000,000 KRW · period_cost · 계산 정책 tca-recognition/1 · 세금 정책 exclude · 배부 정책 미지정personnel-0dbaf339-c1ae-402b-8a71-b9a29a342dec고정 행 52041aff-a700-4661-a804-f4470efb2acb · ffaaa44e50519408223a9b1577bea453ba812ba5d54fbe54ec1be02b579e7c44 · 원천 사건 bce40a45-bad6-455e-9bfb-9ec969602457결과 금액 54,000,000 KRW · 원래 금액 54,000,000 KRW · 총비용 포함출처 manual_assumption · assumed · 책임 역할 finance · 예시 입력 의존 있음포함 관계 separate · 포함 부모 없음 · 분류 personnel / included · 근거 고정 포함 정책수량 6 month ÷ 단가 분모 1 × 단가 9000000 KRW · 보고 원금의 인식 정책 as_reported서비스 기간 2026-10-01T00:00:00.000Z ~ 2027-04-01T00:00:00.000Z / UTC · 현금 일자 미확인 · 반복 recurring · 회수 가능 세금 미확인 · 환율 환율 적용 없음배부 범위 unallocated · 미배부 원천 유지고정 가정 인력 비용 · 합성 사용자 가정change_management-1f80d49a-b294-4005-ac4a-9d904abbaaa2고정 행 c04e561e-13a3-4956-835e-02545cbd423d · 4e4b88202743650ad747c818f29c422ffeaec2dd896109bd0f452610228f5024 · 원천 사건 ca456c1b-5300-4762-bca0-b89fcaa7c58f결과 금액 미산정 · AMOUNT_UNCONFIRMED · 원래 금액 미산정 · AMOUNT_UNCONFIRMED · 총비용 포함출처 manual_assumption · assumed · 책임 역할 finance · 예시 입력 의존 있음포함 관계 separate · 포함 부모 없음 · 분류 change_management / included · 근거 고정 포함 정책수량 미지정 ÷ 단가 분모 미지정 × 단가 미지정 · 보고 원금의 인식 정책 as_reported서비스 기간 2026-10-01T00:00:00.000Z ~ 2026-11-01T00:00:00.000Z / UTC · 현금 일자 미확인 · 반복 recurring · 회수 가능 세금 미확인 · 환율 환율 적용 없음배부 범위 unallocated · 미배부 원천 유지고정 가정 교육비 비용 · 합성 사용자 가정외부 근거 binding 없음. 고정 가정·엔진 투영·배부 proof를 확인합니다.고정 근거 닫기\"\u001b[22m\n\n\n  81 |     await expect(page.getByTestId('tca-fingerprint')).toHaveText(fingerprint)\n  82 |     await button.click()\n> 83 |     await expect(drawer).toContainText('이 결과와 같은 고정 원장 개정의 현재 읽기가 필요합니다.')\n     |                          ^\n  84 |     await expect(drawer).not.toContainText(`책임 역할 ${labor.ownerRole}`)\n  85 |     await expect(drawer.getByTestId(`fixed-line-details-${labor.sourceLineKey}`)).toHaveCount(0)\n  86 |     mismatches.push({ binding, detailedFieldsHidden: true, fingerprintPreserved: fingerprint })\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\tca-lineage.spec.ts:83:26"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T22:53:05.420Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-f8659856-9a14-4d59-b8ea-ff0e4d6b4749\\v6\\browser\\enterprise-ui-v6v7-tca-lin-96a53-가·기간·세금·포함·배부-정정-후-과거-상세-불변-chromium\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-f8659856-9a14-4d59-b8ea-ff0e4d6b4749\\v6\\browser\\enterprise-ui-v6v7-tca-lin-96a53-가·기간·세금·포함·배부-정정-후-과거-상세-불변-chromium\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-f8659856-9a14-4d59-b8ea-ff0e4d6b4749\\v6\\browser\\enterprise-ui-v6v7-tca-lin-96a53-가·기간·세금·포함·배부-정정-후-과거-상세-불변-chromium\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\tca-lineage.spec.ts",
+                    "column": 26,
+                    "line": 83
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "532975bd8a5f9c81613a-37d6824cb01bcbb50f7f",
+          "file": "enterprise-ui-v6v7/tca-lineage.spec.ts",
+          "line": 8,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "enterprise-ui-v6v7\\zz-current-rights.spec.ts",
+      "file": "enterprise-ui-v6v7/zz-current-rights.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "J10 현재 권리·타 조직·실패·철회와 회색조 제한 상태를 실제 read로 확인한다",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 9336,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('p[role=alert]')\nExpected: \u001b[32m\"서버 오류로 처리 결과를 확인하지 못했습니다. 표시 결과를 초기화했습니다. 현재 기록을 조회하고 필요한 경우 같은 요청으로 다시 확인하세요.\"\u001b[39m\nError: strict mode violation: locator('p[role=alert]') resolved to 3 elements:\n    1) <p role=\"alert\">서버 오류로 처리 결과를 확인하지 못했습니다. 표시 결과를 초기화했습니다. 현재 기록을 …</p> aka getByRole('region', { name: '문의 초안 · 고정 공개 API 두 후보' }).getByText('서버 오류로 처리 결과를 확인하지 못했습니다. 표시 결과를 초기화했습니다. 현재 기록을 조회하고 필요한 경우 같은 요청으로 다시 확인하세요')\n    2) <p role=\"alert\">요청을 처리하지 못했습니다. 표시 결과를 초기화했습니다. 현재 권한과 기록을 다시 확인하…</p> aka getByText('요청을 처리하지 못했습니다. 표시 결과를 초기화했습니다. 현재 권한과 기록을 다시 확인하세요')\n    3) <p role=\"alert\">서버 오류로 처리 결과를 확인하지 못했습니다. 표시 결과를 초기화했습니다. 현재 기록을 …</p> aka getByRole('region', { name: '서버 비용 가정 원장 편집' }).getByText('서버 오류로 처리 결과를 확인하지 못했습니다. 표시 결과를 초기화했습니다. 현재 기록을 조회하고 필요한 경우 같은 요청으로 다시 확인하세요')\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" locator('p[role=alert]') with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for locator('p[role=alert]')\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('p[role=alert]')\nExpected: \u001b[32m\"서버 오류로 처리 결과를 확인하지 못했습니다. 표시 결과를 초기화했습니다. 현재 기록을 조회하고 필요한 경우 같은 요청으로 다시 확인하세요.\"\u001b[39m\nError: strict mode violation: locator('p[role=alert]') resolved to 3 elements:\n    1) <p role=\"alert\">서버 오류로 처리 결과를 확인하지 못했습니다. 표시 결과를 초기화했습니다. 현재 기록을 …</p> aka getByRole('region', { name: '문의 초안 · 고정 공개 API 두 후보' }).getByText('서버 오류로 처리 결과를 확인하지 못했습니다. 표시 결과를 초기화했습니다. 현재 기록을 조회하고 필요한 경우 같은 요청으로 다시 확인하세요')\n    2) <p role=\"alert\">요청을 처리하지 못했습니다. 표시 결과를 초기화했습니다. 현재 권한과 기록을 다시 확인하…</p> aka getByText('요청을 처리하지 못했습니다. 표시 결과를 초기화했습니다. 현재 권한과 기록을 다시 확인하세요')\n    3) <p role=\"alert\">서버 오류로 처리 결과를 확인하지 못했습니다. 표시 결과를 초기화했습니다. 현재 기록을 …</p> aka getByRole('region', { name: '서버 비용 가정 원장 편집' }).getByText('서버 오류로 처리 결과를 확인하지 못했습니다. 표시 결과를 초기화했습니다. 현재 기록을 조회하고 필요한 경우 같은 요청으로 다시 확인하세요')\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" locator('p[role=alert]') with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for locator('p[role=alert]')\u001b[22m\n\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\zz-current-rights.spec.ts:104:47",
+                    "location": {
+                      "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\zz-current-rights.spec.ts",
+                      "column": 47,
+                      "line": 104
+                    },
+                    "snippet": "  102 |   await page.getByLabel('TC 검토 이름').fill('v7-valid-draft')\n  103 |   await click(page, '서버 TC 미리보기')\n> 104 |   await expect(page.locator('p[role=alert]')).toHaveText(\n      |                                               ^\n  105 |     '서버 오류로 처리 결과를 확인하지 못했습니다. 표시 결과를 초기화했습니다. 현재 기록을 조회하고 필요한 경우 같은 요청으로 다시 확인하세요.',\n  106 |   )\n  107 |   await expect(page.getByLabel('TC 검토 이름')).toHaveValue('v7-valid-draft')"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\zz-current-rights.spec.ts",
+                        "column": 47,
+                        "line": 104
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('p[role=alert]')\nExpected: \u001b[32m\"서버 오류로 처리 결과를 확인하지 못했습니다. 표시 결과를 초기화했습니다. 현재 기록을 조회하고 필요한 경우 같은 요청으로 다시 확인하세요.\"\u001b[39m\nError: strict mode violation: locator('p[role=alert]') resolved to 3 elements:\n    1) <p role=\"alert\">서버 오류로 처리 결과를 확인하지 못했습니다. 표시 결과를 초기화했습니다. 현재 기록을 …</p> aka getByRole('region', { name: '문의 초안 · 고정 공개 API 두 후보' }).getByText('서버 오류로 처리 결과를 확인하지 못했습니다. 표시 결과를 초기화했습니다. 현재 기록을 조회하고 필요한 경우 같은 요청으로 다시 확인하세요')\n    2) <p role=\"alert\">요청을 처리하지 못했습니다. 표시 결과를 초기화했습니다. 현재 권한과 기록을 다시 확인하…</p> aka getByText('요청을 처리하지 못했습니다. 표시 결과를 초기화했습니다. 현재 권한과 기록을 다시 확인하세요')\n    3) <p role=\"alert\">서버 오류로 처리 결과를 확인하지 못했습니다. 표시 결과를 초기화했습니다. 현재 기록을 …</p> aka getByRole('region', { name: '서버 비용 가정 원장 편집' }).getByText('서버 오류로 처리 결과를 확인하지 못했습니다. 표시 결과를 초기화했습니다. 현재 기록을 조회하고 필요한 경우 같은 요청으로 다시 확인하세요')\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" locator('p[role=alert]') with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for locator('p[role=alert]')\u001b[22m\n\n\n  102 |   await page.getByLabel('TC 검토 이름').fill('v7-valid-draft')\n  103 |   await click(page, '서버 TC 미리보기')\n> 104 |   await expect(page.locator('p[role=alert]')).toHaveText(\n      |                                               ^\n  105 |     '서버 오류로 처리 결과를 확인하지 못했습니다. 표시 결과를 초기화했습니다. 현재 기록을 조회하고 필요한 경우 같은 요청으로 다시 확인하세요.',\n  106 |   )\n  107 |   await expect(page.getByLabel('TC 검토 이름')).toHaveValue('v7-valid-draft')\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\zz-current-rights.spec.ts:104:47"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-15T22:54:00.508Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-f8659856-9a14-4d59-b8ea-ff0e4d6b4749\\v6\\browser\\enterprise-ui-v6v7-zz-curr-cf9dd-회와-회색조-제한-상태를-실제-read로-확인한다-chromium\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-f8659856-9a14-4d59-b8ea-ff0e4d6b4749\\v6\\browser\\enterprise-ui-v6v7-zz-curr-cf9dd-회와-회색조-제한-상태를-실제-read로-확인한다-chromium\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-f8659856-9a14-4d59-b8ea-ff0e4d6b4749\\v6\\browser\\enterprise-ui-v6v7-zz-curr-cf9dd-회와-회색조-제한-상태를-실제-read로-확인한다-chromium\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\zz-current-rights.spec.ts",
+                    "column": 47,
+                    "line": 104
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "98cdc53217086940547a-c8b0ca279ba1fcb69d84",
+          "file": "enterprise-ui-v6v7/zz-current-rights.spec.ts",
+          "line": 64,
+          "column": 5
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-15T22:39:23.548Z",
+    "duration": 887387.965,
+    "expected": 28,
+    "skipped": 0,
+    "unexpected": 4,
+    "flaky": 0
+  }
+}

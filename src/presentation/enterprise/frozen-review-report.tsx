@@ -27,13 +27,15 @@ export function FrozenReviewReport({
   return (
     <ScreenPanel title="AI 투자 검토서" className={styles.reportRoot}>
       <p>
-        합성 시연 데이터 · {review ? '브라우저 고정 저장본' : '고정 검토 예시'} · 2026년 4분기 ·{' '}
+        {review ? '브라우저 고정 저장본' : '고정 검토 예시'} · 2026년 4분기 ·{' '}
         {fixed.codes.join('+')} · 초기 현금 기준 · KRW
       </p>
-      <p>
-        입력 원천: PF-Q4-r1 · 후보/공통 비용 합성 가정 · 품질 정의 미확인 · 엔진{' '}
-        {review?.evaluation.engineVersion ?? '참고 예시'}
-      </p>
+      <details open>
+        <summary>보고서 자료 근거</summary>
+        <p>입력 원천: PF-Q4-r1 · 후보·공통 비용의 예시 입력 · 품질 정의 미확인</p>
+        <p>실제 고객 계약·승인·지급·실현 성과를 뜻하지 않습니다.</p>
+        <p>엔진 {review?.evaluation.engineVersion ?? '참고 예시'}</p>
+      </details>
       <dl className={styles.definition}>
         <div>
           <dt>추가 현금 계획</dt>

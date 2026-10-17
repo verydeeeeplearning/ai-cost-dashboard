@@ -1,0 +1,33 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/domain/enterprise/decision-followup-cohort.test.ts (5 tests | 1 failed) 32ms
+   ❯ 실제 적용 범위에 고정한 후속 비교 (5)
+     × 집계 자료의 실제 모집단 수와 선언한 분모가 다르면 품질 비율을 확정하지 않습니다 25ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/domain/enterprise/decision-followup-cohort.test.ts > 실제 적용 범위에 고정한 후속 비교 > 집계 자료의 실제 모집단 수와 선언한 분모가 다르면 품질 비율을 확정하지 않습니다
+AssertionError: expected { status: 'calculated', …(5) } to match object { status: 'unknown', …(1) }
+(5 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "reasonCode": "QUALITY_DENOMINATOR_MISMATCH",
+-   "status": "unknown",
++   "status": "calculated",
+  }
+
+ ❯ test/unit/domain/enterprise/decision-followup-cohort.test.ts:8:180
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  00:37:27
+   Duration  353ms (transform 59%, import 24%, tests 15%, worker 2%)
+

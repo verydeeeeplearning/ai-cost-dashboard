@@ -2,6 +2,7 @@ import 'server-only'
 import { z } from 'zod'
 import { EnterpriseDecisions } from '@/application/enterprise/use-cases/decisions'
 import { readDecisionComparisonGraphs } from '@/application/enterprise/use-cases/read-decision-comparison-graphs'
+import { HydrateDecisionServiceQuality } from '@/application/enterprise/use-cases/hydrate-decision-service-quality'
 import { PlatformError } from '@/application/platform/platform-errors'
 import {
   enterpriseDataModeSchema,
@@ -53,6 +54,7 @@ export function createDecisionComparisonGraphRoutes(
               evaluationRunId: id(context.params, 'evaluationRunId'),
             },
             { now: () => (dependencies.requestNow?.() ?? new Date()).toISOString() },
+            new HydrateDecisionServiceQuality({ ...dependencies, workflowReader: decisions }),
           )
           const pointId = parsed.data.pointId?.toLowerCase()
           const points =

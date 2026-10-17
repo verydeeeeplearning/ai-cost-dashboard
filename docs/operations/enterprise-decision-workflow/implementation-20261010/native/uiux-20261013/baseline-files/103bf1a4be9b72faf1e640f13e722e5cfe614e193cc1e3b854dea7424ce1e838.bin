@@ -1,0 +1,185 @@
+.summary {
+  display: grid;
+  gap: 16px;
+}
+
+/* 판 제목이다. 요약 화면의 판 제목과 같은 크기와 파란 점을 사용한다. */
+.heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.heading::before {
+  content: '';
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* 합계마다 이름을 첫 줄에, 금액과 근거 버튼을 둘째 줄에 둔다. */
+.totals {
+  display: grid;
+  gap: 12px;
+}
+
+.totals > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 2px 8px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.label {
+  grid-column: 1 / -1;
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+.total {
+  font-size: var(--text-2xl);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.delta {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  align-items: baseline;
+}
+
+.amount {
+  font-family: var(--font-num);
+  font-size: var(--text-base);
+  font-weight: 600;
+}
+
+.rate {
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+}
+
+.caption {
+  text-align: left;
+  font-size: var(--text-sm);
+  color: var(--muted);
+  padding-bottom: 4px;
+}
+
+.periods {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: var(--text-sm);
+}
+
+.periods th,
+.periods td {
+  text-align: left;
+  padding: 5px 8px 5px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.periods td,
+.periods thead th:not(:first-child) {
+  text-align: right;
+}
+
+.composition {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.composition li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'name amount'
+    'workloads workloads';
+  gap: 0 10px;
+  align-items: baseline;
+  font-size: var(--text-sm);
+}
+
+.composition li > :last-child {
+  grid-area: amount;
+}
+
+.optionName {
+  grid-area: name;
+  font-weight: 600;
+}
+
+.optionWorkloads {
+  grid-area: workloads;
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.check {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 14px;
+  background: var(--surface-2);
+  font-size: var(--text-md);
+}
+
+.check[data-comparable='false'] {
+  border-color: var(--warn);
+}
+
+.check p {
+  margin: 0;
+}
+
+.check ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+}
+
+.evidenceSlot {
+  justify-self: end;
+}
+
+/* 합계를 조합 표 위에 가로로 배치할 때는 합계, 기간별 비용, 구성, 비교 조건을 한 줄에 나란히 둔다. */
+@container (min-width: 760px) {
+  .summary {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      'heading heading heading heading'
+      'totals periods composition check';
+    align-items: start;
+    column-gap: 28px;
+  }
+
+  .heading {
+    grid-area: heading;
+  }
+
+  .totals {
+    grid-area: totals;
+  }
+
+  .periods {
+    grid-area: periods;
+  }
+
+  .composition {
+    grid-area: composition;
+  }
+
+  .check {
+    grid-area: check;
+  }
+}

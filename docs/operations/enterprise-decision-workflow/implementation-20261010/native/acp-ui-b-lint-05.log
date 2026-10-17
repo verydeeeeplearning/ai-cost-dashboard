@@ -1,0 +1,22 @@
+
+C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\src\presentation\components\acp-header-tools.tsx
+   89:5  error    Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\src\presentation\components\acp-header-tools.tsx:89:5
+  87 |   const active = panel?.scope === props.scopeKey ? panel.kind : null
+  88 |   useEffect(() => {
+> 89 |     setPanel(null)
+     |     ^^^^^^^^ Avoid calling setState() directly within an effect
+  90 |     setHelp(false)
+  91 |   }, [props.scopeKey])
+  92 |   useEffect(() => {  react-hooks/set-state-in-effect
+  208:7  warning  The attribute aria-description is not supported by the role button. This role is implicit on the element button                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            jsx-a11y/role-supports-aria-props
+
+✖ 2 problems (1 error, 1 warning)
+

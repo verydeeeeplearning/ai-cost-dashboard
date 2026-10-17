@@ -128,11 +128,15 @@
   margin-top: 1px;
 }
 .notice p,
-.warning p {
+.warning p,
+.noticeBody {
   margin: 5px 0 0;
   font-size: 14px;
   line-height: 1.6;
   color: var(--enterprise-muted);
+}
+.noticeBody > :first-child {
+  margin-top: 0;
 }
 .tableScroll {
   overflow-x: auto;
@@ -378,10 +382,11 @@
 }
 @media (hover: hover) and (pointer: fine) {
   .button:not(:disabled):hover {
-    background: #edf5ff;
+    background: var(--enterprise-blue-light);
   }
-  .primary:hover {
-    background: #004899;
+  .primary:not(:disabled):hover {
+    background: var(--enterprise-blue-light);
+    color: var(--enterprise-blue);
   }
   .link:hover {
     text-decoration: underline;

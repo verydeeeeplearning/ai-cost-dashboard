@@ -1,0 +1,30 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise-legacy-plan-ledgers.test.ts (11 tests | 1 failed | 10 skipped) 6905ms
+   ❯ server fixed legacy source producer HTTP (5)
+     × preview is read-only and stable; create/replay/read then explicit TC freeze preserve original run 6904ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise-legacy-plan-ledgers.test.ts > server fixed legacy source producer HTTP > preview is read-only and stable; create/replay/read then explicit TC freeze preserve original run
+PlatformError: ENGINE_VERSION_UNAVAILABLE
+ ❯ requireTcaLedgerReadAccess src/application/tca/ledger-read-access.ts:87:17
+     85|       if (purpose === 'internal_report') {
+     86|         if (!tx.legacyPlanProjections.requireCurrentReporting)
+     87|           throw new PlatformError('ENGINE_VERSION_UNAVAILABLE')
+       |                 ^
+     88|         await tx.legacyPlanProjections.requireCurrentReporting(project…
+     89|       }
+ ❯ test/integration/http/enterprise-legacy-plan-ledgers.test.ts:201:7
+ ❯ src/infrastructure/db/enterprise-unit-of-work.ts:370:18
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/base.ts:514:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 10 skipped (11)
+   Start at  01:40:59
+   Duration  13.45s (tests 52%, transform 35%, import 13%)
+

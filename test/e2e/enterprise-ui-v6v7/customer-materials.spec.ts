@@ -1,4 +1,9 @@
+import {
+  enterpriseUiOrigin,
+  enterpriseUiOutputRoot,
+} from '../../support/enterprise-ui-runtime-paths'
 import { test, expect, type APIRequestContext, type Page } from '@playwright/test'
+import { expectServerErrorDetails } from './server-error-details'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import type {
@@ -12,7 +17,7 @@ const headers = { Authorization: 'Bearer synthetic-session', 'x-ui-next-http': '
   base = `/api/organizations/${org}/enterprise/customer-reviews`,
   disabled = process.env.ENTERPRISE_UI_CUSTOMER_MATERIAL_TEST === 'disabled',
   output = resolve(
-    process.env.ENTERPRISE_UI_REPAIR_OUTPUT ?? 'output/enterprise-ui-v6v7/j08-materials/browser',
+    enterpriseUiOutputRoot('output/enterprise-ui-v6v7/j08-materials/browser'),
     'customer-materials',
   )
 const stats = async (request: APIRequestContext) =>
@@ -110,7 +115,7 @@ test('J08 자료 writer 비활성 actual Next 422는 native 자료·평가를 �
     const response = await request.post(`${base}/${id}/${path}`, {
       headers: {
         ...headers,
-        Origin: 'http://localhost:3192',
+        Origin: enterpriseUiOrigin(3192, 'localhost'),
         'Idempotency-Key': crypto.randomUUID(),
       },
       data: body,
@@ -174,7 +179,7 @@ test('J08 부분 원장 교체·새 TC·과거 불변·응답유실·CAS 초안�
     })
   })
   await confirm(page, 'material', true)
-  await expect(p.getByRole('alert')).toContainText('HTTP 503')
+  await expectServerErrorDetails(p, 'HTTP 503')
   expect(network).toHaveLength(1)
   const afterLostMaterial = await stats(request)
   expect(afterLostMaterial.counts.customer_materials).toBe(
@@ -216,7 +221,7 @@ test('J08 부분 원장 교체·새 TC·과거 불변·응답유실·CAS 초안�
     })
   })
   await confirm(page, 'evaluation', true)
-  await expect(p.getByRole('alert')).toContainText('HTTP 503')
+  await expectServerErrorDetails(p, 'HTTP 503')
   const afterLostEval = await stats(request)
   expect(afterLostEval.counts.customer_evaluations).toBe(
     afterLostMaterial.counts.customer_evaluations + 1,
@@ -249,7 +254,7 @@ test('J08 부분 원장 교체·새 TC·과거 불변·응답유실·CAS 초안�
   const external = await request.post(`${base}/${first.review}/material-revisions`, {
     headers: {
       ...headers,
-      Origin: 'http://localhost:3192',
+      Origin: enterpriseUiOrigin(3192, 'localhost'),
       'Idempotency-Key': crypto.randomUUID(),
     },
     data: {
@@ -290,21 +295,29 @@ test('J08 부분 원장 교체·새 TC·과거 불변·응답유실·CAS 초안�
   const evalRequest = network.at(-1)!
   const beforeReplay = await stats(request)
   const replay = await request.post(evalRequest.path, {
-    headers: { ...headers, Origin: 'http://localhost:3192', 'Idempotency-Key': evalRequest.key! },
+    headers: {
+      ...headers,
+      Origin: enterpriseUiOrigin(3192, 'localhost'),
+      'Idempotency-Key': evalRequest.key!,
+    },
     data: evalRequest.body,
   })
   expect(replay.status()).toBe(201)
   expect(await replay.json()).toEqual(secondEval)
   expect((await stats(request)).counts).toEqual(beforeReplay.counts)
   const conflict = await request.post(evalRequest.path, {
-    headers: { ...headers, Origin: 'http://localhost:3192', 'Idempotency-Key': evalRequest.key! },
+    headers: {
+      ...headers,
+      Origin: enterpriseUiOrigin(3192, 'localhost'),
+      'Idempotency-Key': evalRequest.key!,
+    },
     data: { ...(evalRequest.body as object), evaluationKind: 'economic' },
   })
   expect(conflict.status()).toBe(409)
   await p.getByLabel('새 평가 종류', { exact: true }).selectOption('economic')
   const beforeBlocked = await stats(request)
   await confirm(page, 'evaluation')
-  await expect(p.getByRole('alert')).toContainText('HTTP 422')
+  await expectServerErrorDetails(p, 'HTTP 422')
   await expect(p.getByTestId('customer-material-blocked')).toContainText('outcomeDatasetRevisionId')
   expect((await stats(request)).counts).toEqual(beforeBlocked.counts)
   await p.getByRole('button', { name: '초기 입력서·고정 자료 다시 조회', exact: true }).click()
@@ -330,7 +343,7 @@ test('J08 부분 원장 교체·새 TC·과거 불변·응답유실·CAS 초안�
   expect(await native(request, firstEval)).toEqual(firstNative)
   await request.post('/__ui-fixture/control', { headers, data: { memberStatus: 'removed' } })
   await p.getByRole('button', { name: '초기 입력서·고정 자료 다시 조회', exact: true }).click()
-  await expect(p.getByRole('alert')).toContainText('HTTP 404')
+  await expectServerErrorDetails(p, 'HTTP 404')
   await expect(p.getByTestId('customer-evaluation-fixed')).toHaveCount(0)
   await expect(p.getByLabel('자료 업무 ID', { exact: true })).toHaveCount(0)
   await request.post('/__ui-fixture/control', { headers, data: { memberStatus: 'active' } })
@@ -343,7 +356,11 @@ test('J08 부분 원장 교체·새 TC·과거 불변·응답유실·CAS 초안�
   })
   const beforeDenied = await stats(request),
     denied = await request.post(evalRequest.path, {
-      headers: { ...headers, Origin: 'http://localhost:3192', 'Idempotency-Key': evalRequest.key! },
+      headers: {
+        ...headers,
+        Origin: enterpriseUiOrigin(3192, 'localhost'),
+        'Idempotency-Key': evalRequest.key!,
+      },
       data: evalRequest.body,
     })
   expect(denied.status()).toBe(422)
@@ -364,7 +381,8 @@ test('J08 부분 원장 교체·새 TC·과거 불변·응답유실·CAS 초안�
     data: { sourceId, purpose: 'read', permission: 'denied' },
   })
   await p.getByRole('button', { name: '초기 입력서·고정 자료 다시 조회', exact: true }).click()
-  await expect(p.getByRole('alert')).toContainText('HTTP 403')
+  await expect(p.getByRole('alert')).toContainText('현재 권한으로 이 자료를 확인할 수 없습니다.')
+  await expectServerErrorDetails(p, 'HTTP 403')
   await expect(p.getByTestId('customer-evaluation-fixed')).toHaveCount(0)
   expect(
     (

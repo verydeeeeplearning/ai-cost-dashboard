@@ -1,0 +1,3 @@
+ALTER TABLE "model_performance_publications" ALTER COLUMN "reviewed_by" DROP NOT NULL;--> statement-breakpoint
+ALTER TABLE "model_performance_publications" ALTER COLUMN "published_by" DROP NOT NULL;--> statement-breakpoint
+ALTER TABLE "model_performance_publications" ADD CONSTRAINT "ck_model_performance_publisher" CHECK (("model_performance_publications"."reviewed_by" is not null and "model_performance_publications"."published_by" is not null) or ("model_performance_publications"."scope_key"='public' and "model_performance_publications"."reviewed_by" is null and "model_performance_publications"."published_by" is null and coalesce("model_performance_publications"."review"->>'actorSource'='auto_publish_policy',false)));

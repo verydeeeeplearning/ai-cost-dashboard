@@ -92,7 +92,8 @@ export class DbEvidenceStore implements EvidenceStore {
     if (!UUID.test(evidenceId) || allowedScopes.length === 0) return Promise.resolve(null)
     return guarded(async () => {
       const scopeKeys = allowedScopes.map(scopeKeyOf)
-      const result = await this.database.execute(sql`select ${EVIDENCE_COLUMNS}, e.raw_bytes
+      const result = await this.database
+        .execute(sql`select ${EVIDENCE_COLUMNS}, coalesce(e.raw_bytes,(select b.raw_bytes from source_evidence_blobs b where b.scope_key=e.scope_key and b.raw_hash=e.raw_blob_hash)) as raw_bytes
         from source_evidence e
         where e.id=${evidenceId} and e.scope_key in (${sql.join(
           scopeKeys.map((key) => sql`${key}`),

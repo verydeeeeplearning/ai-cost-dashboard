@@ -1,0 +1,30 @@
+.button {
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 400;
+  line-height: 1.5;
+  padding: 1px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink-2);
+  cursor: pointer;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .button:hover {
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+}
+
+/* 휴대폰 너비에서는 손가락으로 누를 수 있도록 높이와 너비를 44px 이상으로 둔다. */
+@media (max-width: 720px) {
+  .button {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 4px 12px;
+  }
+}

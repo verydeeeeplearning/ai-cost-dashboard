@@ -1,0 +1,39 @@
+{
+  "case": "CS-I06",
+  "comparisonStatus": 200,
+  "comparisonPath": "http://localhost:56632/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/commercial-plans/a807f984-f7ad-4ceb-8e49-b9bd638b0549/preview?dataMode=demo&revenueRevisionId=42b35d20-35c4-4c27-8aab-1ddf10384ab7&recognitionPolicy=service_period",
+  "comparison": {
+    "planRevisionId": "a807f984-f7ad-4ceb-8e49-b9bd638b0549",
+    "result": {
+      "status": "calculated",
+      "unit": "effective_completion",
+      "deliveredUnits": "1000",
+      "effectiveCompletionUnits": "1000",
+      "costPerEffectiveCompletion": "150",
+      "unitCost": "150",
+      "expectedRevenue": "280000",
+      "scopeMargin": "130000",
+      "incrementalCost": "150000",
+      "observedRevenue": null,
+      "supportStatus": "specified",
+      "currency": "KRW",
+      "conclusion": "assumed_scope_margin"
+    },
+    "syntheticDependency": true,
+    "revenue": {
+      "status": "calculated",
+      "revenue": "240000",
+      "currency": "KRW",
+      "basis": "assumed",
+      "syntheticDependency": true,
+      "datasetRevisionId": "42b35d20-35c4-4c27-8aab-1ddf10384ab7",
+      "payloadHash": "d18303a9bfdcf2002f4846075b309c2ed2115b47ddb5c7bb9f8c036ec2c1e3c4"
+    }
+  },
+  "restored": {
+    "refund": "20000",
+    "recognized": "240000",
+    "parentUnlocked": true
+  },
+  "url": "http://localhost:56632/enterprise/presentation?organizationId=00000000-0000-4000-8000-000000000201&dataMode=demo&presentationSession=828ed404-1d8e-46c2-ae1e-8bdd94d52d64&dataset=enterprise-presentation%2F2026-10-v1&presentationCase=CS-I06&edit=1&productRevenueImport=7a890dc2-8ad9-4409-b8e7-8832fbde2c61&productRevenueEntity=864e6e91-7b31-415b-b08e-0b2ee66d73a1&productRevenueDataset=42b35d20-35c4-4c27-8aab-1ddf10384ab7"
+}

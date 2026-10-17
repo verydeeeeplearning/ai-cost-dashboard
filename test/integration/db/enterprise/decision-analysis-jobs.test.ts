@@ -14,7 +14,7 @@ import { enterpriseCapabilities } from '@/application/enterprise/capabilities'
 import type {
   DecisionAnalysisJobExecutor,
   DecisionAnalysisInputResolver,
-  EnqueueDecisionAnalysisJobInput,
+  LegacyEnqueueDecisionAnalysisJobInput as EnqueueDecisionAnalysisJobInput,
 } from '@/application/enterprise/ports/decision-analysis-executor'
 import { createDecisionWorkspaceBrowserFixture } from '../../../support/decision-workspace-browser-fixture'
 import { ORG_ID, USER_ID, SECOND_ORG_ID } from '../../../support/platform-db'
@@ -107,6 +107,7 @@ describe('고정 SQL 평가의 analysis job lease·재시도·불변 receipt', (
         }
       },
       requireAccess: async (ctx, fixed, tx, purpose) => {
+        if (fixed.analysisKind !== 'cost_graphs') throw new PlatformError('VALIDATION_REQUIRED')
         const read = await decisions.readWorkflowEvaluationInSnapshot(
           ctx,
           {
@@ -127,6 +128,7 @@ describe('고정 SQL 평가의 analysis job lease·재시도·불변 receipt', (
     }
     actual = {
       execute: async (ctx, fixed) => {
+        if (fixed.analysisKind !== 'cost_graphs') throw new PlatformError('VALIDATION_REQUIRED')
         const hydrated = await graph.execute(ctx, {
           scope: { organizationId: fixed.organizationId, dataMode: fixed.dataMode },
           caseId: fixed.caseId,

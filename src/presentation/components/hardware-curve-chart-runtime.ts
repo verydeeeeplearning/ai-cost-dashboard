@@ -10,7 +10,7 @@ export interface ChartHandlers {
 }
 
 export interface MountedChart {
-  readonly render: (spec: HardwareChartSpec) => void
+  readonly render: (spec: HardwareChartSpec, preserveView?: boolean) => void
   readonly resetZoom: () => void
   readonly resize: () => void
   readonly dispose: () => void

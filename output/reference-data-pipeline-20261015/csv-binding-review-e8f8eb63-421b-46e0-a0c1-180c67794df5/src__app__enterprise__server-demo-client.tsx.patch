@@ -1,0 +1,38 @@
+--- before/src/app/enterprise/server-demo-client.tsx
++++ current/src/app/enterprise/server-demo-client.tsx
+@@ -20,7 +20,10 @@
+   PlatformApiClient,
+   PlatformApiError,
+ } from '@/infrastructure/api-client/platform-api-client'
+-import { ServerTcaPanel } from '@/presentation/enterprise/server-tca-panel'
++import {
++  ServerTcaPanel,
++  type ServerTcaFileReference,
++} from '@/presentation/enterprise/server-tca-panel'
+ import { ServerBillingScopePanel } from './server/server-billing-scope-panel'
+ import { localSyntheticToken } from './server/server-workspace-session'
+ import { ServerMeasurementPanel } from '@/presentation/enterprise/server-measurement-panel'
+@@ -56,6 +59,7 @@
+     [view, setView] = useState<TcaEvaluationView | null>(null),
+     [preview, setPreview] = useState<ResultDocument3 | null>(null),
+     [file, setFile] = useState<ExportedFile | null>(null),
++    [fileReference, setFileReference] = useState<ServerTcaFileReference | null>(null),
+     [imported, setImported] = useState<MeasurementImportViewDto | null>(null),
+     [dataset, setDataset] = useState<MeasurementDatasetViewDto | null>(null),
+     [economic, setEconomic] = useState<ObservationViewDto | null>(null)
+@@ -245,6 +249,7 @@
+             outcomeContext={bootstrap.measurement.fields}
+             view={view}
+             file={file}
++            fileReference={fileReference}
+             busy={busy}
+             preview={preview}
+             actions={{
+@@ -279,6 +284,7 @@
+                     projection,
+                     signal,
+                   )
++                  setFileReference({ runId: view.runId, fingerprint: view.fingerprint, projection })
+                   setFile(received)
+                   const blob = new Blob([received.content], { type: received.mimeType }),
+                     url = URL.createObjectURL(blob),

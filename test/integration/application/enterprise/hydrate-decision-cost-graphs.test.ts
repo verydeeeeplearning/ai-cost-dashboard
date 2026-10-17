@@ -29,6 +29,7 @@ describe('저장 SQL 평가에서 G01·G02 고정 원천 hydrate', () => {
     }
     reader = new HydrateDecisionCostGraphs({
       unitOfWork,
+      requestNow: () => context.now,
       hasher: f.f.deps.hasher,
       workflowReader: new EnterpriseDecisions({
         ...f.f.deps,

@@ -1,0 +1,188 @@
+.figure {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  margin: 0;
+}
+
+.caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* 구역 제목이다. 판 제목(summary-card의 .label)과 같은 파란 점과 크기를 사용한다. */
+.title {
+  display: flex;
+  margin: 0;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--text-lg);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.title::before {
+  content: '';
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.toggle {
+  display: inline-flex;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+}
+
+.toggleButton {
+  font: inherit;
+  font-size: var(--text-sm);
+  padding: 3px 12px;
+  border: 0;
+  background: var(--surface);
+  color: var(--ink-2);
+  cursor: pointer;
+}
+
+.toggleButton + .toggleButton {
+  border-left: 1px solid var(--line);
+}
+
+.toggleButton[aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+}
+
+.legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.swatch {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+.budgetSwatch {
+  flex: none;
+  width: 16px;
+  border-top: 2px dashed var(--ink);
+}
+
+.box {
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  overflow: visible;
+  font-family: var(--font-sans);
+}
+
+.svg text {
+  fill: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.grid {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.svg .totalLabel {
+  fill: var(--ink);
+  font-family: var(--font-num);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.svg .totalLabel[data-incomplete='true'] {
+  fill: var(--warn-ink);
+  font-family: var(--font-sans);
+}
+
+.svg .subLabel {
+  fill: var(--ink-2);
+  font-size: var(--text-sm);
+}
+
+.svg .axisLabel {
+  fill: var(--ink-2);
+  font-size: var(--text-sm);
+}
+
+.budgetLine {
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-dasharray: 5 4;
+}
+
+.barButton {
+  cursor: pointer;
+  outline: none;
+}
+
+.barButton:hover rect,
+.barButton:focus-visible rect {
+  opacity: 0.85;
+}
+
+.barButton:focus-visible .axisLabel {
+  fill: var(--accent-ink);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+
+.table th,
+.table td {
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.table thead th {
+  font-size: var(--text-sm);
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

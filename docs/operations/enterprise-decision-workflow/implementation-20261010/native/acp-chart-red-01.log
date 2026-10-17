@@ -1,0 +1,52 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/presentation/components/model-scatter-chart-option.test.ts (3 tests | 1 failed) 10ms
+   ❯ scatterOptionOf (3)
+     × 밀집한 점의 좌표와 전체 이름을 보존하고, 겹치는 이름표를 숨겨도 강조 상태에서 확인할 수 있습니다 5ms
+ ❯ |dom| test/unit/presentation/components/chart-theme-adapters.test.tsx (3 tests | 1 failed) 38ms
+   ❯ ECharts 테마 토큰 갱신 (3)
+     × 산점도는 겹치는 이름표를 숨기는 ECharts 모듈을 등록합니다 7ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/components/chart-theme-adapters.test.tsx > ECharts 테마 토큰 갱신 > 산점도는 겹치는 이름표를 숨기는 ECharts 모듈을 등록합니다
+AssertionError: expected "vi.fn()" to be called with arguments: [ ArrayContaining{…} ]
+
+Number of calls: 0
+
+ ❯ test/unit/presentation/components/chart-theme-adapters.test.tsx:29:29
+     27| describe('ECharts 테마 토큰 갱신', () => {
+     28|   it('산점도는 겹치는 이름표를 숨기는 ECharts 모듈을 등록합니다', () => {
+     29|     expect(registerModules).toHaveBeenCalledWith(
+       |                             ^
+     30|       expect.arrayContaining([ScatterChart, LabelLayout]),
+     31|     )
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |node| test/unit/presentation/components/model-scatter-chart-option.test.ts > scatterOptionOf > 밀집한 점의 좌표와 전체 이름을 보존하고, 겹치는 이름표를 숨겨도 강조 상태에서 확인할 수 있습니다
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/unit/presentation/components/model-scatter-chart-option.test.ts:130:68
+    128|     expect(option.series[0]!.data).toEqual(spec.frontier.map(({ x, y }…
+    129|     expect(scatter.every((series) => series.labelLayout?.hideOverlap))…
+    130|     expect(scatter.every((series) => series.emphasis?.label.show)).toB…
+       |                                                                    ^
+    131|     const points = scatter.flatMap((series) => series.data)
+    132|     expect(points).toHaveLength(denseSpec.points.length)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  2 failed | 4 passed (6)
+   Start at  19:48:34
+   Duration  10.73s (import 86%, environment 9%, setup 3%, transform 2%)
+

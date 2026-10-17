@@ -1,0 +1,226 @@
+.screen {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  min-width: 0;
+}
+
+.totals {
+  min-width: 0;
+}
+
+.totals[data-stale='true'],
+.effects[data-stale='true'] {
+  opacity: 0.6;
+}
+
+/*
+ * 실험 설정과 실험 효과의 배치는 결과 영역의 너비로 정한다. 좁은 폭에서는 실험 설정, 실험 효과 순서로 둔다. 넓은 폭에서는
+ * 실험 설정을 왼쪽 열에, 실험 효과를 오른쪽 열에 둔다. 문서 순서는 모든 폭에서 실험 설정, 실험 효과 순서다.
+ */
+.results {
+  min-width: 0;
+  container: experiments-results / inline-size;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+/*
+ * 이동 막대를 포함한 1366px 화면에서도 결과 영역은 약 1,070px이므로, 2열 배치의 기준을 1,040px로 둔다. 이때 실험 설정
+ * 열(480px)과 실험 효과 열(약 560px)을 나란히 표시할 수 있다.
+ */
+@container experiments-results (min-width: 1040px) {
+  .board {
+    grid-template-columns: minmax(0, 480px) minmax(0, 1fr);
+  }
+
+  /*
+   * 실험 설정을 내려 보는 동안 실험 효과를 문맥 막대 아래에 고정한다. 실험 효과가 화면보다 길면 영역의 높이를 화면
+   * 높이로 제한하고 영역 안에서 스크롤하게 해, 차트와 표가 화면 밖으로 밀려나지 않게 한다. 막대가 여러 줄이 되어도
+   * 가려지지 않도록 막대의 실제 높이(--bar-offset)를 기준으로 한다.
+   */
+  .effects {
+    position: sticky;
+    top: calc(var(--bar-offset) + 24px);
+    max-height: calc(100vh - var(--bar-offset) - 40px);
+    overflow-y: auto;
+    border-left: 1px solid var(--line);
+    padding-left: 28px;
+  }
+}
+
+@container experiments-results (min-width: 1500px) {
+  .board {
+    grid-template-columns: 540px minmax(0, 1fr);
+  }
+}
+
+/* 매우 넓은 화면에서는 실험 카드를 2열로 두어 실험 설정 열이 실험 효과 열보다 지나치게 길어지지 않게 한다. */
+@container experiments-results (min-width: 2100px) {
+  .board {
+    grid-template-columns: minmax(0, 1100px) minmax(0, 1fr);
+  }
+
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+.settings,
+.effects {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+  min-width: 0;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 26px;
+}
+
+.heading {
+  margin: 0;
+  font-size: var(--text-base);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.hint {
+  margin: -6px 0 0;
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.cards {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+/* 계산 상태는 실험 효과 제목 줄에 표시한다. 상태 문구가 없으면 공간을 차지하지 않는다. */
+.statusIdle {
+  display: inline-block;
+}
+
+.status {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  font-size: var(--text-sm);
+  color: var(--warn-ink);
+}
+
+.impacts {
+  display: grid;
+  gap: 6px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.subheading {
+  margin: 0;
+  font-size: var(--text-md);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.impactList {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding-left: 18px;
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+.impactKind {
+  margin-right: 6px;
+  padding: 0 6px;
+  border-radius: 4px;
+  background: var(--surface-2);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+/* 개선안 채택 묶음이다. 채택 상태 문장, 채택한 규칙 목록, 채택 버튼을 한 판에 둔다. */
+.adoption {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+  padding: 18px 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--card-radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+}
+
+.adoption p,
+.adoption ul {
+  margin: 0;
+}
+
+.adoptionStatus {
+  font-size: var(--text-base);
+  font-weight: 700;
+}
+
+.adopt {
+  min-height: 40px;
+  padding: 8px 18px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: var(--on-accent);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.adopt:disabled {
+  background: var(--surface-3);
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+@media (max-width: 720px) {
+  .adopt {
+    min-height: 44px;
+  }
+}
+
+.note {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+.record {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

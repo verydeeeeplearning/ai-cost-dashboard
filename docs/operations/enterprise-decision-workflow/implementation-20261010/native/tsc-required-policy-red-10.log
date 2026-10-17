@@ -1,0 +1,373 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/application/enterprise/supply-chain-comparison.test.ts (10 tests | 1 failed) 46ms
+   ❯ 공통 공급망 비교 fragment (10)
+     × 업무 QA를 통과해도 필수 예산 제약을 위반한 대안을 적격 순위로 만들지 않습니다 29ms
+ ❯ |node| test/unit/application/enterprise/resolve-supply-chain-analysis-job.test.ts (2 tests | 2 failed) 39ms
+   ❯ 초안 요구 원천의 현재 measurement 접근 (2)
+     × 요구 원값을 읽기 전에 기존 measurement 열람 권한을 확인합니다 33ms
+     × 고정된 초안의 이후 읽기도 요구 권리 회수를 우회하지 않습니다 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/application/enterprise/resolve-supply-chain-analysis-job.test.ts > 초안 요구 원천의 현재 measurement 접근 > 요구 원값을 읽기 전에 기존 measurement 열람 권한을 확인합니다
+AssertionError: promise resolved "{ …(18) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "analysisKind": "supply_chain_comparison",
++   "canonicalInput": {
++     "alternatives": [
++       {
++         "assumptions": [
++           {
++             "field": "quality",
++             "statement": "합성 품질 가정",
++           },
++         ],
++         "caseRevisionId": "11111111-1111-4111-8111-000000000004",
++         "changeType": "human",
++         "components": [
++           {
++             "appliedEffectRefs": [],
++             "costLines": [
++               {
++                 "cost": {
++                   "status": "calculated",
++                   "value": {
++                     "amount": "10000000",
++                     "currency": "KRW",
++                   },
++                 },
++                 "economicEventId": "11111111-1111-4111-8111-000000000056",
++                 "exclusionReason": null,
++                 "id": "11111111-1111-4111-8111-000000000046",
++                 "includedInEconomicEventId": null,
++                 "inclusion": "included",
++                 "period": {
++                   "end": "2026-10-01T00:00:00Z",
++                   "start": "2026-09-01T00:00:00Z",
++                   "timeZone": "UTC",
++                 },
++                 "provenance": {
++                   "sourceKind": "synthetic_fixture",
++                   "syntheticDependency": true,
++                 },
++                 "recognitionBasis": "period_cost",
++                 "sourceLineKey": "service-cost-6",
++               },
++             ],
++             "execution": null,
++             "humanMinutes": "7200",
++             "id": "11111111-1111-4111-8111-000000000036",
++             "period": {
++               "end": "2026-10-01T00:00:00Z",
++               "start": "2026-09-01T00:00:00Z",
++               "timeZone": "UTC",
++             },
++             "target": {
++               "dataMode": "demo",
++               "organizationId": "11111111-1111-4111-8111-000000000100",
++               "serviceId": "11111111-1111-4111-8111-000000000001",
++               "serviceRevisionId": "11111111-1111-4111-8111-000000000002",
++               "type": "service",
++             },
++           },
++         ],
++         "costCoverage": "full_tca",
++         "createdAt": "2026-10-07T00:00:00Z",
++         "createdBy": "11111111-1111-4111-8111-000000000101",
++         "currency": "KRW",
++         "dataMode": "demo",
++         "entityId": "11111111-1111-4111-8111-000000000005",
++         "evidence": [
++           {
++             "applicabilityRevisionId": "demo-case-v1",
++             "dataType": "synthetic_fixture",
++             "revisionId": "demo-cost-v1",
++             "scope": "public",
++           },
++         ],
++         "id": "11111111-1111-4111-8111-000000000006",
++         "missingCostFields": [],
++         "name": "대안 6",
++         "organizationId": "11111111-1111-4111-8111-000000000100",
++         "outcome": {
++           "cohortComplete": true,
++           "confidence": "assumed",
++           "definitionRevisionId": "11111111-1111-4111-8111-000000000020",
++           "measurementKind": "joint_quality_slo",
++           "quantity": {
++             "period": {
++               "end": "2026-10-01T00:00:00Z",
++               "start": "2026-09-01T00:00:00Z",
++               "timeZone": "UTC",
++             },
++             "populationId": "completed-inquiries",
++             "unit": "item",
++             "value": "10000",
++           },
++           "status": "calculated",
++         },
++         "outcomeDefinitionRevisionId": "11111111-1111-4111-8111-000000000020",
++         "parentRevisionId": null,
++         "payloadHash": "21f7c04c4fc7c9daf1c94a50e35520aca1c5e8c3d77e656624d2b0304ecf4529",
++         "period": {
++           "end": "2026-10-01T00:00:00Z",
++           "start": "2026-09-01T00:00:00Z",
++           "timeZone": "UTC",
++         },
++         "qualityRatio": "1",
++         "requirementRevisionId": "11111111-1111-4111-8111-000000000021",
++         "revisionNo": 1,
++         "schemaVersion": 1,
++         "syntheticDependency": true,
++       },
++       {
++         "assumptions": [
++           {
++             "field": "quality",
++             "statement": "합성 품질 가정",
++           },
++         ],
++         "caseRevisionId": "11111111-1111-4111-8111-000000000004",
++         "changeType": "human",
++         "components": [
++           {
++             "appliedEffectRefs": [],
++             "costLines": [
++               {
++                 "cost": {
++                   "status": "calculated",
++                   "value": {
++                     "amount": "10000000",
++                     "currency": "KRW",
++                   },
++                 },
++                 "economicEventId": "11111111-1111-4111-8111-000000000058",
++                 "exclusionReason": null,
++                 "id": "11111111-1111-4111-8111-000000000048",
++                 "includedInEconomicEventId": null,
++                 "inclusion": "included",
++                 "period": {
++                   "end": "2026-10-01T00:00:00Z",
++                   "start": "2026-09-01T00:00:00Z",
++                   "timeZone": "UTC",
++                 },
++                 "provenance": {
++                   "sourceKind": "synthetic_fixture",
++                   "syntheticDependency": true,
++                 },
++                 "recognitionBasis": "period_cost",
++                 "sourceLineKey": "service-cost-8",
++               },
++             ],
++             "execution": null,
++             "humanMinutes": "7200",
++             "id": "11111111-1111-4111-8111-000000000038",
++             "period": {
++               "end": "2026-10-01T00:00:00Z",
++               "start": "2026-09-01T00:00:00Z",
++               "timeZone": "UTC",
++             },
++             "target": {
++               "dataMode": "demo",
++               "organizationId": "11111111-1111-4111-8111-000000000100",
++               "serviceId": "11111111-1111-4111-8111-000000000001",
++               "serviceRevisionId": "11111111-1111-4111-8111-000000000002",
++               "type": "service",
++             },
++           },
++         ],
++         "costCoverage": "full_tca",
++         "createdAt": "2026-10-07T00:00:00Z",
++         "createdBy": "11111111-1111-4111-8111-000000000101",
++         "currency": "KRW",
++         "dataMode": "demo",
++         "entityId": "11111111-1111-4111-8111-000000000007",
++         "evidence": [
++           {
++             "applicabilityRevisionId": "demo-case-v1",
++             "dataType": "synthetic_fixture",
++             "revisionId": "demo-cost-v1",
++             "scope": "public",
++           },
++         ],
++         "id": "11111111-1111-4111-8111-000000000008",
++         "missingCostFields": [],
++         "name": "대안 8",
++         "organizationId": "11111111-1111-4111-8111-000000000100",
++         "outcome": {
++           "cohortComplete": true,
++           "confidence": "assumed",
++           "definitionRevisionId": "11111111-1111-4111-8111-000000000020",
++           "measurementKind": "joint_quality_slo",
++           "quantity": {
++             "period": {
++               "end": "2026-10-01T00:00:00Z",
++               "start": "2026-09-01T00:00:00Z",
++               "timeZone": "UTC",
++             },
++             "populationId": "completed-inquiries",
++             "unit": "item",
++             "value": "10000",
++           },
++           "status": "calculated",
++         },
++         "outcomeDefinitionRevisionId": "11111111-1111-4111-8111-000000000020",
++         "parentRevisionId": null,
++         "payloadHash": "0c9b9d948d2ff0c8e03d9f32b46f521c8ca081ad8866673dcdd9b2bb3e99b0ff",
++         "period": {
++           "end": "2026-10-01T00:00:00Z",
++           "start": "2026-09-01T00:00:00Z",
++           "timeZone": "UTC",
++         },
++         "qualityRatio": "1",
++         "requirementRevisionId": "11111111-1111-4111-8111-000000000021",
++         "revisionNo": 1,
++         "schemaVersion": 1,
++         "syntheticDependency": true,
++       },
++     ],
++     "capacity": null,
++     "caseRevision": {
++       "alternativeRevisionIds": [
++         "11111111-1111-4111-8111-000000000006",
++         "11111111-1111-4111-8111-000000000008",
++       ],
++       "baselineAlternativeRevisionId": "11111111-1111-4111-8111-000000000006",
++       "constraints": [],
++       "costBasis": "period_cost",
++       "costBoundaryRevisionId": "11111111-1111-4111-8111-000000000022",
++       "createdAt": "2026-10-07T00:00:00Z",
++       "createdBy": "11111111-1111-4111-8111-000000000101",
++       "currency": "KRW",
++       "dataMode": "demo",
++       "deadline": null,
++       "decisionType": "operating_model",
++       "entityId": "11111111-1111-4111-8111-000000000003",
++       "id": "11111111-1111-4111-8111-000000000004",
++       "name": "문의 처리 방식",
++       "organizationId": "11111111-1111-4111-8111-000000000100",
++       "outcomeDefinitionRevisionId": "11111111-1111-4111-8111-000000000020",
++       "ownerRole": "상담 운영 책임자",
++       "parentRevisionId": null,
++       "payloadHash": "d9cab37a3dbf6f92a48d9b8eb208e184cc6c2a32bef87f92eb1646d2ceae161e",
++       "period": {
++         "end": "2026-10-01T00:00:00Z",
++         "start": "2026-09-01T00:00:00Z",
++         "timeZone": "UTC",
++       },
++       "purpose": "대안 비교",
++       "requirementRevisionId": "11111111-1111-4111-8111-000000000021",
++       "reviewPolicyRevisionId": null,
++       "revisionNo": 1,
++       "schemaVersion": 1,
++       "state": "reviewing",
++       "targets": [
++         {
++           "dataMode": "demo",
++           "organizationId": "11111111-1111-4111-8111-000000000100",
++           "serviceId": "11111111-1111-4111-8111-000000000001",
++           "serviceRevisionId": "11111111-1111-4111-8111-000000000002",
++           "type": "service",
++         },
++       ],
++     },
++     "contractCash": null,
++     "contractVersion": "token-supply-chain/1",
++     "evidence": [],
++     "observationCosts": [],
++     "publicEvidence": [],
++     "registeredResults": [],
++   },
++   "caseId": "11111111-1111-4111-8111-000000000003",
++   "caseRevisionId": "11111111-1111-4111-8111-000000000004",
++   "comparisonEvaluationFingerprint": null,
++   "comparisonEvaluationRunId": null,
++   "dataMode": "demo",
++   "engineArtifactHash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
++   "engineVersion": "token-supply-chain/1",
++   "evaluationFingerprint": null,
++   "evaluationRunId": null,
++   "format": "token-supply-chain-draft",
++   "organizationId": "11111111-1111-4111-8111-000000000100",
++   "parameters": {
++     "axis": "none",
++     "searchResolution": null,
++     "values": [],
++   },
++   "policyVersion": "token-supply-chain/1",
++   "scenarioIds": [],
++   "sourceManifestHash": "481c3c927a4ba41fbe82b094df7b2d5fdc36a87bc4963acfdabbdb1a632468f7",
++   "version": 1,
+  }
+
+ ❯ test/unit/application/enterprise/resolve-supply-chain-analysis-job.test.ts:48:57
+     46|     const f = await fixture()
+     47|     f.deny()
+     48|     await expect(f.resolver.prepare(f.context, f.input)).rejects.toMat…
+       |                                                         ^
+     49|     expect(f.getRequirement).not.toHaveBeenCalled()
+     50|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |node| test/unit/application/enterprise/resolve-supply-chain-analysis-job.test.ts > 초안 요구 원천의 현재 measurement 접근 > 고정된 초안의 이후 읽기도 요구 권리 회수를 우회하지 않습니다
+AssertionError: promise resolved "undefined" instead of rejecting
+
+- Expected:
+Error {
+  "message": "rejected promise",
+}
+
++ Received:
+undefined
+
+ ❯ test/unit/application/enterprise/resolve-supply-chain-analysis-job.test.ts:55:75
+     53|     const fixed = await f.resolver.prepare(f.context, f.input)
+     54|     f.deny()
+     55|     await expect(f.resolver.requireAccess(f.context, fixed, f.tx, 'rea…
+       |                                                                           ^
+     56|   })
+     57| })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |node| test/unit/application/enterprise/supply-chain-comparison.test.ts > 공통 공급망 비교 fragment > 업무 QA를 통과해도 필수 예산 제약을 위반한 대안을 적격 순위로 만들지 않습니다
+AssertionError: expected { …(15) } to match object { eligibility: 'excluded', …(2) }
+(73 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "eligibility": "excluded",
+-   "executionEligible": false,
+-   "rank": null,
++   "eligibility": "eligible",
++   "executionEligible": true,
++   "rank": 2,
+  }
+
+ ❯ test/unit/application/enterprise/supply-chain-comparison.test.ts:112:30
+    110|       alternatives: value.alternatives.map((row) => ({ ...row, workloa…
+    111|       registeredResults: value.alternatives.map((row) => ({ alternativ…
+    112|     expect(document.rows[0]).toMatchObject({ eligibility: 'excluded', …
+       |                              ^
+    113|     expect(document.rows[1]).toMatchObject({ eligibility: 'eligible', …
+    114|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  3 failed | 9 passed (12)
+   Start at  05:38:21
+   Duration  873ms (transform 63%, import 21%, tests 15%, worker 2%)
+

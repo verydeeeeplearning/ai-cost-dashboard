@@ -46,6 +46,9 @@ export type InvestmentComparison = EnterpriseWire<
 export type InvestmentContractTransition = EnterpriseWire<
   Awaited<ReturnType<EnterpriseInvestmentComparisons['contractTransition']>>
 >
+export type InvestmentContractPrepayment = EnterpriseWire<
+  Awaited<ReturnType<EnterpriseInvestmentComparisons['contractPrepayment']>>
+>
 /** 기존 strict leaf의 저장·read·계산 명령을 구별하며 서버 DTO를 그대로 가져온다. */
 export class EnterpriseInvestmentWorkflowsApiClient {
   constructor(private readonly api: PlatformApiClient) {}
@@ -141,6 +144,15 @@ export class EnterpriseInvestmentWorkflowsApiClient {
     signal?: AbortSignal,
   ): Promise<InvestmentContractTransition> {
     return this.post(scope, 'contract-transition-previews', input, undefined, signal)
+  }
+  contractPrepayment(
+    scope: EnterpriseScopeDto,
+    input: EnterpriseWire<
+      Omit<Parameters<EnterpriseInvestmentComparisons['contractPrepayment']>[1], 'scope'>
+    >,
+    signal?: AbortSignal,
+  ): Promise<InvestmentContractPrepayment> {
+    return this.post(scope, 'contract-prepayment-previews', input, undefined, signal)
   }
   dependencies(
     scope: EnterpriseScopeDto,

@@ -1,0 +1,35 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/synthetic-company-execution-producer.test.ts (1 test | 1 failed) 27785ms
+   × 합성 실행 fact를 정상 plan·관측·coverage·비교로 소비하고 반복 자료는 재사용합니다 27782ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/synthetic-company-execution-producer.test.ts > 합성 실행 fact를 정상 plan·관측·coverage·비교로 소비하고 반복 자료는 재사용합니다
+PlatformError: INTEGRITY_VIOLATION
+ ❯ parseDecisionServiceInputSnapshot src/infrastructure/persistence/decision-service-input-snapshot-schema.ts:142:11
+    140|     })) !== value.boundaryRevisionId
+    141|   )
+    142|     throw new PlatformError('INTEGRITY_VIOLATION')
+       |           ^
+    143|   return value
+    144| }
+ ❯ DrizzleDecisionServiceInputSnapshotRepository.validate src/infrastructure/db/repositories/decision-service-input-snapshots.ts:36:19
+ ❯ DrizzleDecisionServiceInputSnapshotRepository.insert src/infrastructure/db/repositories/decision-service-input-snapshots.ts:316:23
+ ❯ materializeSyntheticCompanyUsageComparison src/application/enterprise/use-cases/materialize-synthetic-company-usage-comparison.ts:203:5
+ ❯ Object.comparisonSources src/infrastructure/enterprise/synthetic-company-comparison-sources.ts:66:23
+ ❯ SyncSyntheticCompanyExecution.compare src/application/enterprise/use-cases/sync-synthetic-company-execution.ts:148:17
+ ❯ SyncSyntheticCompanyExecution.consumeInSnapshot src/application/enterprise/use-cases/sync-synthetic-company-execution.ts:419:26
+ ❯ work src/application/enterprise/use-cases/sync-synthetic-company-execution.ts:467:22
+ ❯ test/integration/http/enterprise/synthetic-company-execution-producer.test.ts:152:9
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/base.ts:514:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  03:40:50
+   Duration  37.68s (tests 74%, transform 20%, import 6%)
+

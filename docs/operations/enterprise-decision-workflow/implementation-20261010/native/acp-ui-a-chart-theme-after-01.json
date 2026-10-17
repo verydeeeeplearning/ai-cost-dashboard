@@ -1,0 +1,43 @@
+{
+  "createdAt": "2026-10-12T06:12:19.523295+00:00",
+  "files": [
+    {
+      "path": "src/presentation/components/hardware-curve-chart.tsx",
+      "sha256": "0698325a9fdc5bcd42aa92b76b88958ad4f0ad29ff810e506662ad443d5c0126"
+    },
+    {
+      "path": "src/presentation/components/model-scatter-chart.tsx",
+      "sha256": "8b75f4df323ede05b5a8d81980d73769d6f3881fa11c0ec94411a9fd72c0f867"
+    },
+    {
+      "path": "src/presentation/components/hardware-curve-chart-runtime.ts",
+      "sha256": "82ab3b531a773f9b116151d21b0d1b24aec1362ab7b0222a16b90d2085586816"
+    },
+    {
+      "path": "src/presentation/components/hardware-curve-chart-echarts.ts",
+      "sha256": "7a799aade8746e708c84621e2482289453fd48df80e2722baa73dbfad64048ba"
+    },
+    {
+      "path": "test/unit/presentation/components/chart-theme.test.tsx",
+      "sha256": "a7a0e6c191302ddee485c250109ad843968e8a435c6c9625f04b45259933b237"
+    },
+    {
+      "path": "test/unit/presentation/components/chart-theme-adapters.test.tsx",
+      "sha256": "e2c73d72befd56ce5658764848e1ed512e6747670bf31b495f232cfe2e862d5e"
+    }
+  ],
+  "unchangedOriginalFiles": [
+    "src\\presentation\\components\\model-scatter-chart-runtime.ts",
+    "src\\presentation\\components\\model-scatter-chart-echarts.ts"
+  ],
+  "red": "acp-ui-a-chart-theme-red-01",
+  "green": "acp-ui-a-chart-theme-green-03",
+  "passedCases": 57,
+  "format": "passed",
+  "scopedEslint": "passed",
+  "pending": [
+    "root integrated typecheck",
+    "root actual ECharts browser light/dark verification"
+  ],
+  "notes": "Theme refresh uses current spec and existing instance; hardware omits dataZoom only on theme refresh."
+}

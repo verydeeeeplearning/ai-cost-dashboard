@@ -47,7 +47,12 @@ import { operatingRecordFixture } from './enterprise-operations-fixtures'
 /** 합성 원천을 실제 격리 SQL·HTTP 명령으로 저장합니다. 운영 고객·외부 feed는 연결하지 않습니다. */
 export async function createDecisionWorkspaceBrowserFixture(
   reconcilePartialInvoice = false,
-  options: { readonly planning?: boolean; readonly quality?: boolean } = {},
+  options: {
+    readonly planning?: boolean
+    readonly quality?: boolean
+    readonly multiRole?: boolean
+    readonly omitPublicMacroSource?: boolean
+  } = {},
 ) {
   const f = await createProjectHttpFixture()
   try {
@@ -434,6 +439,11 @@ export async function createDecisionWorkspaceBrowserFixture(
       }
       const publicSources = []
       for (const plan of preparePublishedPublicEconomicSources()) {
+        if (
+          options.omitPublicMacroSource &&
+          plan.revisionId === 'ecos-base-rate-722Y001-0101000-20241128-20261012'
+        )
+          continue
         const source = await new ReviseEnterpriseEvidence(evidenceDeps).execute(
           context.actor,
           { scope: 'public' },
@@ -607,7 +617,37 @@ export async function createDecisionWorkspaceBrowserFixture(
         'Flash Lite 대안 운영의 합성 가정',
       ].entries()) {
         const record = operatingRecordFixture()
-        const { scope: unusedModelScope, ...model } = record.model
+        let declaredModel = record.model
+        if (options.multiRole && index === 1) {
+          const step = record.model.steps[0]!
+          declaredModel = {
+            ...record.model,
+            steps: [
+              { ...step, roleId: 'reviewer' },
+              {
+                ...step,
+                id: 'support',
+                roleId: 'operator',
+                predecessorStepIds: [step.id],
+                retryPolicyId: null,
+              },
+            ],
+            capacities: [
+              {
+                ...record.model.capacities[0]!,
+                id: 'reviewer-capacity',
+                capacitySourceId: 'monthly-reviewer',
+                roleId: 'reviewer',
+              },
+              record.model.capacities[0]!,
+            ],
+            assignments: [
+              { stepId: step.id, capacityId: 'reviewer-capacity', minutes: '60000' },
+              { stepId: 'support', capacityId: 'operator-capacity', minutes: '60000' },
+            ],
+          }
+        }
+        const { scope: unusedModelScope, ...model } = declaredModel
         const { scope: unusedAssistedScope, ...assisted } = record.assisted
         void unusedModelScope
         void unusedAssistedScope
@@ -773,8 +813,10 @@ export async function createDecisionWorkspaceBrowserFixture(
 }
 
 /** 계획 검증 전용 SQL fixture입니다. 제품 bootstrap이나 고객 검증 완료를 의미하지 않습니다. */
-export async function createDecisionPlanningBrowserFixture() {
-  const fixture = await createDecisionWorkspaceBrowserFixture(true, { planning: true })
+export async function createDecisionPlanningBrowserFixture(
+  options: { readonly multiRole?: boolean; readonly omitPublicMacroSource?: boolean } = {},
+) {
+  const fixture = await createDecisionWorkspaceBrowserFixture(true, { planning: true, ...options })
   if (!fixture.planning || !fixture.hydrator) {
     await fixture.close()
     throw new Error('계획 fixture의 고정 원천이 없습니다.')

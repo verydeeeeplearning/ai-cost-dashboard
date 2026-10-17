@@ -11,9 +11,14 @@ import { defineRoute, type RouteParams } from '../route'
 import { createDecisionQualityBindingRoutes } from './enterprise-decision-quality-bindings-api'
 import { projectDecisionModelCostsAtArtifact } from '@/infrastructure/enterprise/decision-analysis-engine-registry'
 import { DECISION_ANALYSIS_ENGINE_ARTIFACT_HASH } from '@/application/enterprise/decision-analysis-engine-artifact'
+import { createDecisionAnalysisServices } from './enterprise-decision-analysis-jobs-api'
 
 const uuid = enterpriseUuidSchema.transform((value) => value.toLowerCase())
 const querySchema = z.strictObject({ dataMode: enterpriseDataModeSchema, evaluationRunId: uuid })
+const workspaceQuerySchema = z.union([
+  querySchema,
+  querySchema.extend({ contractVersion: z.literal('token-supply-chain/1') }),
+])
 const detailSchema = querySchema.extend({ pointId: uuid })
 function id(params: RouteParams, key: string) {
   const parsed = uuid.safeParse(params[key])
@@ -63,15 +68,22 @@ export function createEnterpriseDecisionViewRoutes(
         method: 'GET',
         route: base,
         requires: ['database', 'auth'],
-        handle: async (context) => ({
-          status: 200,
-          body: await useCase.execute(
-            await requestContext(context.requestId),
-            input(context.params, query(context.request, querySchema)),
-            clock,
-          ),
-          headers: { 'Cache-Control': 'private, no-store' },
-        }),
+        handle: async (context) => {
+          const parsed = query(context.request, workspaceQuerySchema)
+          const actor = await requestContext(context.requestId)
+          const selection = input(context.params, parsed)
+          return {
+            status: 200,
+            body:
+              'contractVersion' in parsed
+                ? await createDecisionAnalysisServices(dependencies).readSupplyChain.execute(
+                    actor,
+                    selection,
+                  )
+                : await useCase.execute(actor, selection, clock),
+            headers: { 'Cache-Control': 'private, no-store' },
+          }
+        },
       },
       dependencies,
     ),

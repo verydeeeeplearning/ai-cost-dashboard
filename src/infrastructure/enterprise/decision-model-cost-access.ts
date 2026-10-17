@@ -29,7 +29,8 @@ export class DecisionModelCostAccess implements DecisionModelCostAccessReader {
       DecisionModelCostAccessReader['requireAccess']
     >
   ) {
-    if (!['read', 'process'].includes(purpose)) throw new PlatformError('MALFORMED_REQUEST')
+    if (!['read', 'process', 'internal_report'].includes(purpose))
+      throw new PlatformError('MALFORMED_REQUEST')
     const native = lines.filter((line) => line.sourceDecisionModel !== undefined)
     if (!native.length) return
     const tx = this.deps.ports()
@@ -74,7 +75,7 @@ export class DecisionModelCostAccess implements DecisionModelCostAccessReader {
     fixed: DecisionAnalysisModel,
     tx: EnterpriseReadPorts,
     cache: SnapshotCache,
-    purpose: 'read' | 'process',
+    purpose: 'read' | 'process' | 'internal_report',
   ) {
     const path = this.active.getStore() ?? []
     const node = `${fixed.organizationId}:${fixed.dataMode}:${fixed.sourceManifestHash}`

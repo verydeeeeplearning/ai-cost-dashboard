@@ -1,0 +1,441 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/supply-chain-persistence.test.ts (1 test | 1 failed) 8707ms
+   ❯ 공급 초안과 동일 완료 receipt의 실제 SQL·HTTP 저장 (1)
+     × 한 메모리 DB에서 null 평가 초안 → 결과2 → 고정 → 재열람하고 구형 원본·CAS·취소·lease·현재 권리를 보존합니다 8705ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/supply-chain-persistence.test.ts > 공급 초안과 동일 완료 receipt의 실제 SQL·HTTP 저장 > 한 메모리 DB에서 null 평가 초안 → 결과2 → 고정 → 재열람하고 구형 원본·CAS·취소·lease·현재 권리를 보존합니다
+AssertionError: promise resolved "{ …(7) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "caseRevisionId": "51754bb7-fde9-8b6f-815d-c9acb0526564",
++   "createdAt": "2026-10-10T00:00:00.000Z",
++   "createdBy": "00000000-0000-4000-8000-000000000101",
++   "dataMode": "demo",
++   "document": {
++     "engineArtifactHash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
++     "engineVersion": "token-supply-chain/1",
++     "fingerprint": "34578c791dedbdf575c04cd7849acb30e8aa17ce8fc6bd3ea68495d5a89f9132",
++     "format": "ai-cost-dashboard/token-supply-chain-evaluation",
++     "inputManifest": {
++       "input": {
++         "analysisKind": "supply_chain_comparison",
++         "canonicalInput": {
++           "alternatives": [
++             {
++               "assumptions": [
++                 {
++                   "field": "manual_inputs",
++                   "statement": "사용자가 입력한 비용·공수 가정입니다.",
++                 },
++               ],
++               "caseRevisionId": "51754bb7-fde9-8b6f-815d-c9acb0526564",
++               "changeType": "status_quo",
++               "components": [
++                 {
++                   "appliedEffectRefs": [],
++                   "costLines": [],
++                   "execution": null,
++                   "humanMinutes": null,
++                   "id": "3d8791f7-3732-8296-8748-c1d07a53edbf",
++                   "period": {
++                     "end": "2026-10-01T00:00:00.000Z",
++                     "start": "2026-09-01T00:00:00.000Z",
++                     "timeZone": "Asia/Seoul",
++                   },
++                   "target": {
++                     "dataMode": "demo",
++                     "organizationId": "00000000-0000-4000-8000-000000000201",
++                     "serviceId": "fbc96869-792b-4eef-abd8-2cb559fef75f",
++                     "serviceRevisionId": "134c5c07-6566-4997-bbb0-9c5661395677",
++                     "type": "service",
++                   },
++                 },
++               ],
++               "costCoverage": "unknown",
++               "createdAt": "2026-10-10T00:00:00.000Z",
++               "createdBy": "00000000-0000-4000-8000-000000000101",
++               "currency": "KRW",
++               "dataMode": "demo",
++               "entityId": "96d20d5e-1d1f-8277-88c2-e07889288e81",
++               "evidence": [],
++               "id": "ad1bd2e9-cf9c-87f3-8e02-b0c4d03c4570",
++               "missingCostFields": [],
++               "name": "현행 상담 지원",
++               "organizationId": "00000000-0000-4000-8000-000000000201",
++               "outcome": {
++                 "reasonCode": "OUTCOME_UNCONFIRMED",
++                 "status": "unknown",
++               },
++               "outcomeDefinitionRevisionId": null,
++               "parentRevisionId": null,
++               "payloadHash": "fbeb2fd86c8eeeb03e4d7f620c11bcfb2fe87c5f62c70fbadb55067609942d9a",
++               "period": {
++                 "end": "2026-10-01T00:00:00.000Z",
++                 "start": "2026-09-01T00:00:00.000Z",
++                 "timeZone": "Asia/Seoul",
++               },
++               "qualityRatio": null,
++               "requirementRevisionId": null,
++               "revisionNo": 1,
++               "schemaVersion": 1,
++               "syntheticDependency": true,
++             },
++             {
++               "assumptions": [
++                 {
++                   "field": "manual_inputs",
++                   "statement": "사용자가 입력한 비용·공수 가정입니다.",
++                 },
++               ],
++               "caseRevisionId": "51754bb7-fde9-8b6f-815d-c9acb0526564",
++               "changeType": "api",
++               "components": [
++                 {
++                   "appliedEffectRefs": [],
++                   "costLines": [],
++                   "execution": null,
++                   "humanMinutes": null,
++                   "id": "bdc939a5-876d-84ed-886c-70e9f7f193ab",
++                   "period": {
++                     "end": "2026-10-01T00:00:00.000Z",
++                     "start": "2026-09-01T00:00:00.000Z",
++                     "timeZone": "Asia/Seoul",
++                   },
++                   "target": {
++                     "dataMode": "demo",
++                     "organizationId": "00000000-0000-4000-8000-000000000201",
++                     "serviceId": "fbc96869-792b-4eef-abd8-2cb559fef75f",
++                     "serviceRevisionId": "134c5c07-6566-4997-bbb0-9c5661395677",
++                     "type": "service",
++                   },
++                 },
++               ],
++               "costCoverage": "unknown",
++               "createdAt": "2026-10-10T00:00:00.000Z",
++               "createdBy": "00000000-0000-4000-8000-000000000101",
++               "currency": "KRW",
++               "dataMode": "demo",
++               "entityId": "7393cdbb-2f4d-8a6f-8fd5-c36271d175d2",
++               "evidence": [],
++               "id": "e5e2e974-4df4-87e2-8a98-d4dd54e6fecc",
++               "missingCostFields": [],
++               "name": "API 구성 개선",
++               "organizationId": "00000000-0000-4000-8000-000000000201",
++               "outcome": {
++                 "reasonCode": "OUTCOME_UNCONFIRMED",
++                 "status": "unknown",
++               },
++               "outcomeDefinitionRevisionId": null,
++               "parentRevisionId": null,
++               "payloadHash": "68162278637e7c36e4ecf764cb52b1d169b7b0ecf0b4e9956bccae48b8b0598d",
++               "period": {
++                 "end": "2026-10-01T00:00:00.000Z",
++                 "start": "2026-09-01T00:00:00.000Z",
++                 "timeZone": "Asia/Seoul",
++               },
++               "qualityRatio": null,
++               "requirementRevisionId": null,
++               "revisionNo": 1,
++               "schemaVersion": 1,
++               "syntheticDependency": true,
++             },
++           ],
++           "capacity": null,
++           "caseRevision": {
++             "alternativeRevisionIds": [
++               "ad1bd2e9-cf9c-87f3-8e02-b0c4d03c4570",
++               "e5e2e974-4df4-87e2-8a98-d4dd54e6fecc",
++             ],
++             "baselineAlternativeRevisionId": "ad1bd2e9-cf9c-87f3-8e02-b0c4d03c4570",
++             "constraints": [],
++             "costBasis": "period_cost",
++             "costBoundaryRevisionId": null,
++             "createdAt": "2026-10-10T00:00:00.000Z",
++             "createdBy": "00000000-0000-4000-8000-000000000101",
++             "currency": "KRW",
++             "dataMode": "demo",
++             "deadline": null,
++             "decisionType": "operating_model",
++             "entityId": "846a3239-8e56-812a-8508-1f9f489b5b2d",
++             "id": "51754bb7-fde9-8b6f-815d-c9acb0526564",
++             "name": "상담 지원 방식 검토",
++             "organizationId": "00000000-0000-4000-8000-000000000201",
++             "outcomeDefinitionRevisionId": null,
++             "ownerRole": "운영 책임자",
++             "parentRevisionId": null,
++             "payloadHash": "6a2036fb980af89611954fdbedb93ab1da35fc5dd84072b23791d5091d455b67",
++             "period": {
++               "end": "2026-10-01T00:00:00.000Z",
++               "start": "2026-09-01T00:00:00.000Z",
++               "timeZone": "Asia/Seoul",
++             },
++             "purpose": "상담 지원의 비용과 품질을 비교해 API 구성을 바꿀지 검토합니다.",
++             "requirementRevisionId": null,
++             "reviewPolicyRevisionId": null,
++             "revisionNo": 1,
++             "schemaVersion": 1,
++             "state": "reviewing",
++             "targets": [
++               {
++                 "dataMode": "demo",
++                 "organizationId": "00000000-0000-4000-8000-000000000201",
++                 "serviceId": "fbc96869-792b-4eef-abd8-2cb559fef75f",
++                 "serviceRevisionId": "134c5c07-6566-4997-bbb0-9c5661395677",
++                 "type": "service",
++               },
++             ],
++           },
++           "contractCash": null,
++           "contractVersion": "token-supply-chain/1",
++           "evidence": [],
++           "observationCosts": [],
++           "publicEvidence": [],
++           "registeredResults": [],
++         },
++         "caseId": "846a3239-8e56-812a-8508-1f9f489b5b2d",
++         "caseRevisionId": "51754bb7-fde9-8b6f-815d-c9acb0526564",
++         "comparisonEvaluationFingerprint": null,
++         "comparisonEvaluationRunId": null,
++         "dataMode": "demo",
++         "engineArtifactHash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
++         "engineVersion": "token-supply-chain/1",
++         "evaluationFingerprint": null,
++         "evaluationRunId": null,
++         "format": "token-supply-chain-draft",
++         "organizationId": "00000000-0000-4000-8000-000000000201",
++         "parameters": {
++           "axis": "none",
++           "searchResolution": null,
++           "values": [],
++         },
++         "policyVersion": "token-supply-chain/1",
++         "scenarioIds": [],
++         "sourceManifestHash": "2fa672917abc99ee5454380597959685845ec700dc85237757b05bc22098a576",
++         "version": 1,
++       },
++       "receipt": {
++         "engineArtifactHash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
++         "inputHash": "ba0324970c39dba9c3af6c64464c1c817202cbe41f225204fca301968d49cf7d",
++         "jobId": "68853e21-0a57-4e17-b9d8-09e140e17747",
++         "projectionHash": "0f25ab3492ebeae5713c37520327be83a06db874143b8b9e26ce80fdc159842f",
++         "resultHash": "db434112939981867caf395ec79fbd9c2511fb501ceede4f6b7797b997091e95",
++         "resultId": "f574d5c7-ded7-44b6-b8ae-ea7bc6ca865a",
++         "resultPayloadHash": "ee7cd589523992d46af371f12434b0cf89efb4c5a5c07b7f6588048f134ec13f",
++         "sourceManifestHash": "2fa672917abc99ee5454380597959685845ec700dc85237757b05bc22098a576",
++       },
++     },
++     "inputManifestHash": "732442fe0e340fcd8e0a151bfcff5be1153f648eb73e3c6c1d925f33459dc47d",
++     "result": {
++       "actions": {
++         "freezeForReview": true,
++         "selectionRequiresCurrentRecheck": true,
++       },
++       "availability": "partial",
++       "capacity": null,
++       "context": {
++         "caseId": "846a3239-8e56-812a-8508-1f9f489b5b2d",
++         "caseRevisionId": "51754bb7-fde9-8b6f-815d-c9acb0526564",
++         "costBasis": "period_cost",
++         "currency": "KRW",
++         "dataMode": "demo",
++         "organizationId": "00000000-0000-4000-8000-000000000201",
++         "period": {
++           "end": "2026-10-01T00:00:00.000Z",
++           "start": "2026-09-01T00:00:00.000Z",
++           "timeZone": "Asia/Seoul",
++         },
++       },
++       "contractCash": null,
++       "engineVersion": "token-supply-chain/1",
++       "format": "ai-cost-dashboard/token-supply-chain-comparison",
++       "projectionHash": "0f25ab3492ebeae5713c37520327be83a06db874143b8b9e26ce80fdc159842f",
++       "publicEvidence": [],
++       "requiresCurrentAccessCheck": true,
++       "rows": [
++         {
++           "alternativeRevisionId": "ad1bd2e9-cf9c-87f3-8e02-b0c4d03c4570",
++           "capacity": [],
++           "checks": [
++             {
++               "basis": "unknown",
++               "condition": "quality",
++               "reason": "같은 업무의 등록 결과와 필수 조건 확인이 필요합니다.",
++               "state": "unknown",
++             },
++             {
++               "basis": "unknown",
++               "condition": "slo",
++               "reason": "같은 업무의 등록 결과와 필수 조건 확인이 필요합니다.",
++               "state": "unknown",
++             },
++             {
++               "basis": "unknown",
++               "condition": "capability",
++               "reason": "같은 업무의 등록 결과와 필수 조건 확인이 필요합니다.",
++               "state": "unknown",
++             },
++             {
++               "basis": "unknown",
++               "condition": "policy",
++               "reason": "같은 업무의 등록 결과와 필수 조건 확인이 필요합니다.",
++               "state": "unknown",
++             },
++             {
++               "basis": "unknown",
++               "condition": "quality",
++               "reason": "같은 업무의 등록 결과와 필수 조건 확인이 필요합니다.",
++               "state": "unknown",
++             },
++           ],
++           "cost": {
++             "missingFields": [
++               "period_cost",
++             ],
++             "reasonCode": "COST_SCOPE_UNCONFIRMED",
++             "status": "unknown",
++           },
++           "costCoverage": "unknown",
++           "counts": null,
++           "eligibility": "pending_validation",
++           "executionEligible": false,
++           "missingEvidence": [
++             "capability",
++             "costCoverage",
++             "humanMinutes",
++             "outcome",
++             "period_cost",
++             "policy",
++             "quality",
++             "registered_result",
++             "slo",
++           ],
++           "name": "현행 상담 지원",
++           "providedCosts": null,
++           "quality": null,
++           "rank": null,
++           "requiredConstraints": [],
++           "resultBinding": null,
++           "unitCost": null,
++         },
++         {
++           "alternativeRevisionId": "e5e2e974-4df4-87e2-8a98-d4dd54e6fecc",
++           "capacity": [],
++           "checks": [
++             {
++               "basis": "unknown",
++               "condition": "quality",
++               "reason": "같은 업무의 등록 결과와 필수 조건 확인이 필요합니다.",
++               "state": "unknown",
++             },
++             {
++               "basis": "unknown",
++               "condition": "slo",
++               "reason": "같은 업무의 등록 결과와 필수 조건 확인이 필요합니다.",
++               "state": "unknown",
++             },
++             {
++               "basis": "unknown",
++               "condition": "capability",
++               "reason": "같은 업무의 등록 결과와 필수 조건 확인이 필요합니다.",
++               "state": "unknown",
++             },
++             {
++               "basis": "unknown",
++               "condition": "policy",
++               "reason": "같은 업무의 등록 결과와 필수 조건 확인이 필요합니다.",
++               "state": "unknown",
++             },
++             {
++               "basis": "unknown",
++               "condition": "quality",
++               "reason": "같은 업무의 등록 결과와 필수 조건 확인이 필요합니다.",
++               "state": "unknown",
++             },
++           ],
++           "cost": {
++             "missingFields": [
++               "period_cost",
++             ],
++             "reasonCode": "COST_SCOPE_UNCONFIRMED",
++             "status": "unknown",
++           },
++           "costCoverage": "unknown",
++           "counts": null,
++           "eligibility": "pending_validation",
++           "executionEligible": false,
++           "missingEvidence": [
++             "capability",
++             "costCoverage",
++             "humanMinutes",
++             "outcome",
++             "period_cost",
++             "policy",
++             "quality",
++             "registered_result",
++             "slo",
++           ],
++           "name": "API 구성 개선",
++           "providedCosts": null,
++           "quality": null,
++           "rank": null,
++           "requiredConstraints": [],
++           "resultBinding": null,
++           "unitCost": null,
++         },
++       ],
++       "selectionRecommended": false,
++       "sourceManifest": {
++         "alternatives": [
++           {
++             "id": "ad1bd2e9-cf9c-87f3-8e02-b0c4d03c4570",
++             "payloadHash": "fbeb2fd86c8eeeb03e4d7f620c11bcfb2fe87c5f62c70fbadb55067609942d9a",
++           },
++           {
++             "id": "e5e2e974-4df4-87e2-8a98-d4dd54e6fecc",
++             "payloadHash": "68162278637e7c36e4ecf764cb52b1d169b7b0ecf0b4e9956bccae48b8b0598d",
++           },
++         ],
++         "capacity": null,
++         "casePayloadHash": "6a2036fb980af89611954fdbedb93ab1da35fc5dd84072b23791d5091d455b67",
++         "caseRevisionId": "51754bb7-fde9-8b6f-815d-c9acb0526564",
++         "observationSources": [],
++         "publicEvidence": [],
++         "resultBindings": [],
++       },
++       "sourceManifestHash": "2fa672917abc99ee5454380597959685845ec700dc85237757b05bc22098a576",
++       "syntheticDependency": true,
++       "version": 1,
++     },
++     "resultHash": "7246c468fc3c9e84e307aeff1b970c64eec2761a6fd8b5fe89f36f68042c66ce",
++     "reviewOnly": true,
++     "version": 1,
++   },
++   "id": "c3598721-4e86-8385-81df-f7e22778f2a1",
++   "organizationId": "00000000-0000-4000-8000-000000000201",
+  }
+
+ ❯ test/integration/http/enterprise/supply-chain-persistence.test.ts:140:115
+    138|     await fixture.f.database.client.query("update memberships set role…
+    139|     const deniedCounts = await counts()
+    140|     await expect(reopened.readSupplyChain.execute(fixture.context, { s…
+       |                                                                                                                   ^
+    141|     const deniedReplay = await callRoute(routes.supplyChainFreeze, fix…
+    142|     expect(deniedReplay.status).toBe(403)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  06:32:44
+   Duration  17.40s (tests 50%, transform 38%, import 11%)
+

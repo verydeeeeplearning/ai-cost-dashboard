@@ -1,0 +1,37 @@
+UI_NEXT_CONFIG_INJECTED
+✓ Running next.config took 28ms
+
+  We detected TypeScript in your project and reconfigured your tsconfig.json file for you.
+  The following suggested values were added to your tsconfig.json. These values can be changed to fit your project's needs:
+
+  	- include was updated to add '.data/enterprise-test-runs/9f711797-99d8-4937-b08b-01d8507cfad2/reference-next/types/**/*.ts'
+  	- include was updated to add '.data/enterprise-test-runs/9f711797-99d8-4937-b08b-01d8507cfad2/reference-next/dev/types/**/*.ts'
+
+UI_NEXT_CONFIG_INJECTED
+{"event":"reference_qa_ready","runId":"9f711797-99d8-4937-b08b-01d8507cfad2","origin":"http://localhost:3217","out":"C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\reference-data-pipeline-20261015\\browser\\9f711797-99d8-4937-b08b-01d8507cfad2"}
+○ Compiling /api/reference-data/current ...
+ GET /api/reference-data/current 200 in 31.6s (next.js: 28.7s, proxy.ts: 693ms, application-code: 2.1s)
+ POST /api/reference-data/policies 422 in 4.3s (next.js: 2.2s, proxy.ts: 22ms, application-code: 2.1s)
+ POST /api/reference-data/policies 200 in 56ms (next.js: 9ms, proxy.ts: 18ms, application-code: 29ms)
+○ Compiling /settings/data/pipeline ...
+ GET /settings/data/pipeline 200 in 19.0s (next.js: 18.3s, application-code: 690ms)
+ GET /api/reference-data/current 200 in 2.5s (next.js: 764ms, proxy.ts: 35ms, application-code: 1731ms)
+ GET /api/reference-data/current 200 in 2.6s (next.js: 2.5s, proxy.ts: 36ms, application-code: 84ms)
+○ Compiling /api/me ...
+ GET /api/me 200 in 8.5s (next.js: 6.6s, proxy.ts: 36ms, application-code: 1861ms)
+ GET /api/me 200 in 2.7s (next.js: 14ms, proxy.ts: 2.6s, application-code: 31ms)
+ GET /api/me 200 in 2.7s (next.js: 55ms, proxy.ts: 2.6s, application-code: 39ms)
+ GET /api/me 200 in 2.8s (next.js: 103ms, proxy.ts: 2.6s, application-code: 38ms)
+ POST /api/me 200 in 2.8s (next.js: 149ms, proxy.ts: 2.6s, application-code: 45ms)
+ GET /api/reference-data/management 200 in 4.6s (next.js: 2.3s, proxy.ts: 212ms, application-code: 2.1s)
+ GET /api/reference-data/current 200 in 486ms (next.js: 409ms, proxy.ts: 9ms, application-code: 68ms)
+ POST /api/reference-data/policies 200 in 734ms (next.js: 697ms, proxy.ts: 13ms, application-code: 24ms)
+ GET /api/reference-data/management 200 in 164ms (next.js: 6ms, proxy.ts: 10ms, application-code: 148ms)
+ GET /api/reference-data/management 200 in 152ms (next.js: 6ms, proxy.ts: 9ms, application-code: 137ms)
+ POST /api/reference-data/runs/6040981d-f361-4f70-8d3d-0d5b4a4b7952/retry 200 in 10.9s (next.js: 8.9s, proxy.ts: 10ms, application-code: 2.1s)
+ GET /api/reference-data/management 200 in 828ms (next.js: 517ms, proxy.ts: 12ms, application-code: 299ms)
+ GET /api/reference-data/runs/8dd179a3-75c8-44e7-86db-ca45b927e43e/review-fx 200 in 8.0s (next.js: 5.8s, proxy.ts: 13ms, application-code: 2.2s)
+ POST /api/reference-data/runs/8dd179a3-75c8-44e7-86db-ca45b927e43e/review-fx 200 in 629ms (next.js: 33ms, proxy.ts: 14ms, application-code: 582ms)
+ GET /api/reference-data/current 200 in 735ms (next.js: 632ms, proxy.ts: 14ms, application-code: 89ms)
+ GET /api/reference-data/management 200 in 883ms (next.js: 555ms, proxy.ts: 16ms, application-code: 312ms)
+ GET /api/reference-data/snapshots/24adc199-a6a1-4446-bb88-fe605e2cd588 200 in 8.8s (next.js: 7.2s, proxy.ts: 13ms, application-code: 1544ms)

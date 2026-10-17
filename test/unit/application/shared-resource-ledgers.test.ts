@@ -1,3 +1,4 @@
+import { requireTcaLedgerReadAccess } from '@/application/tca/ledger-read-access'
 import { describe, expect, it } from 'vitest'
 import { createHash } from 'node:crypto'
 import { SharedResourceLedgerCommands } from '@/application/tca/shared-resource-ledger-commands'
@@ -202,6 +203,38 @@ describe('공유 자원에서 native 서비스 TC 원장으로 채택', () => {
     expect(line.originalAmount).toEqual(
       unknownCost('SOURCE_PARTIAL', ['invoice'], sharedMoney('1200000')),
     )
+  })
+  it('보고 목적은 고정 배부 원장 조회를 허용하고 자료 권리 회수 후 거부합니다', async () => {
+    const f = createSharedResourceMemoryFixture(),
+      commands = new SharedResourceLedgerCommands(f.deps)
+    const preview = await commands.preview(f.context, f.selection)
+    const saved = await f.uow.run((tx) =>
+      commands.save(
+        f.context,
+        { ...f.selection, previewFingerprint: preview.previewFingerprint },
+        tx,
+      ),
+    )
+    await requireTcaLedgerReadAccess(
+      f.tx,
+      f.context,
+      f.fixed.boundary,
+      saved.revision,
+      hasher,
+      'internal_report',
+    )
+    f.fail.access = true
+    await expect(
+      requireTcaLedgerReadAccess(
+        f.tx,
+        f.context,
+        f.fixed.boundary,
+        saved.revision,
+        hasher,
+        'internal_report',
+      ),
+    ).rejects.toMatchObject({ code: 'FORBIDDEN' })
+    expect(f.state.audits).toHaveLength(1)
   })
   it('preview는 저장 없이 안정적이며 save/재조회에서 원금·미배분 대사를 함께 반환한다', async () => {
     const f = createSharedResourceMemoryFixture(),

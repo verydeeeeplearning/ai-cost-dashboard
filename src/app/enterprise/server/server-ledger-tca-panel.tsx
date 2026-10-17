@@ -1,4 +1,5 @@
 'use client'
+import { ServerCommandErrorView } from '@/presentation/enterprise/server-command-error-view'
 import { ServerProviderInputPanel } from './server-provider-input-panel'
 import { ServerTcaLineageMount } from './server-tca-lineage-mount'
 import { ServerPublicApiCandidatesPanel } from './server-public-api-candidates-panel'
@@ -17,7 +18,10 @@ import {
 } from '@/infrastructure/api-client/enterprise-tca-ledger-api-client'
 import { EnterpriseTcaApiClient } from '@/infrastructure/api-client/enterprise-tca-api-client'
 import { EnterprisePostFileClient } from '@/infrastructure/api-client/enterprise-post-file-client'
-import { ServerTcaPanel } from '@/presentation/enterprise/server-tca-panel'
+import {
+  ServerTcaPanel,
+  type ServerTcaFileReference,
+} from '@/presentation/enterprise/server-tca-panel'
 import {
   ScreenAction,
   ScreenNotice,
@@ -49,6 +53,7 @@ export function ServerLedgerTcaPanel({ bootstrap: b }: { bootstrap: ServerWorksp
     [detailReadFailed, setDetailReadFailed] = useState(false),
     [preview, setPreview] = useState<ResultDocument3 | null>(null),
     [file, setFile] = useState<ExportedFile | null>(null),
+    [fileReference, setFileReference] = useState<ServerTcaFileReference | null>(null),
     [requestedBasis, setRequestedBasis] = useState<
       TcaServerLedgerDraft['boundary']['recognitionBasis'] | null
     >(null)
@@ -164,6 +169,7 @@ export function ServerLedgerTcaPanel({ bootstrap: b }: { bootstrap: ServerWorksp
         <ScreenAction onClick={() => setRequestedBasis(null)}>금액 기준 전환 취소</ScreenAction>
         <ScreenAction
           unavailable={command.busy}
+          unavailableReason={'요청을 처리하고 있습니다.'}
           onClick={() => {
             const basis = requestedBasis
             setRequestedBasis(null)
@@ -196,7 +202,7 @@ export function ServerLedgerTcaPanel({ bootstrap: b }: { bootstrap: ServerWorksp
           입력 금액은 합성 가정으로 저장합니다. 다른 포함 분류의 누락 비용을 0으로 확정하지
           않습니다. 원장 정정은 이전 고정 TC 결과를 변경하지 않습니다.
         </ScreenNotice>
-        {command.error && <p role="alert">{command.error}</p>}
+        <ServerCommandErrorView error={command.error} details={command.errorDetails} />
         <TcaLedgerEditor
           draft={draft}
           initial={b.ledgerDraft}
@@ -235,6 +241,7 @@ export function ServerLedgerTcaPanel({ bootstrap: b }: { bootstrap: ServerWorksp
         </ScreenAction>
         <ServerCommandRecovery
           error={command.error}
+          errorDetails={command.errorDetails}
           busy={command.busy}
           onRead={() => void command.run((signal) => load(signal, false))}
           onRetry={() => void command.run((signal) => load(signal, false))}
@@ -283,6 +290,7 @@ export function ServerLedgerTcaPanel({ bootstrap: b }: { bootstrap: ServerWorksp
         view={view}
         preview={preview}
         file={file}
+        fileReference={fileReference}
         busy={command.busy}
         fixedResult={
           <ServerTcaLineageMount
@@ -354,6 +362,7 @@ export function ServerLedgerTcaPanel({ bootstrap: b }: { bootstrap: ServerWorksp
               setFile(null)
               const f = await tca.exportCsv(scope, view.runId, view.fingerprint, projection, signal)
               signal.throwIfAborted()
+              setFileReference({ runId: view.runId, fingerprint: view.fingerprint, projection })
               setFile(f)
             }),
         }}

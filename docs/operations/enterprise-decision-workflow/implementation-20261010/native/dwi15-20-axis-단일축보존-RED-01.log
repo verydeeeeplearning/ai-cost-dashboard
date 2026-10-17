@@ -1,0 +1,39 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/infrastructure/decision-multi-axis-document.test.ts (3 tests | 1 failed) 132ms
+   × 임금 축의 기준점은 다른 고정 GPU 환율을 바꾸지 않습니다 28ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/infrastructure/decision-multi-axis-document.test.ts > 임금 축의 기준점은 다른 고정 GPU 환율을 바꾸지 않습니다
+AssertionError: expected { status: 'calculated', …(1) } to deeply equal { status: 'calculated', …(1) }
+
+- Expected
++ Received
+
+  {
+    "status": "calculated",
+    "value": {
+-     "amount": "1000",
++     "amount": "2200",
+      "currency": "KRW",
+    },
+  }
+
+ ❯ test/unit/infrastructure/decision-multi-axis-document.test.ts:52:69
+     50|   }, { axis: 'wage_multiplier', values: ['1'], searchResolution: '0.00…
+     51|   const base = result.result.points.find((p) => p.value === '1')!
+     52|   expect(base.alternatives.find((a) => a.id === 'candidate')!.cost).to…
+       |                                                                     ^
+     53|   expect(base.inputManifest.values.usdFxRate).toBeNull()
+     54| })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  09:52:12
+   Duration  1.00s (transform 65%, import 19%, tests 15%, worker 1%)
+

@@ -1,0 +1,115 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/application/enterprise/supply-chain-review-output.test.ts (5 tests | 2 failed) 90ms
+   ❯ 새 공급망 고정 문서의 기존 검토 출력 (5)
+     × decision kind에서 새 format을 검증하며 workflow 이름으로 위장하지 않는다 15ms
+     × PDF 요약은 제공 원가 범위·비용 기준·직접 joint·미확인·합성 의미를 함께 표시한다 6ms
+ ❯ |node| test/unit/infrastructure/db/supply-chain-review-reader.test.ts (3 tests | 3 failed) 45ms
+   ❯ 등록된 공급망 문서를 기존 decision report로 읽기 (3)
+     × 새 getter를 읽고 형식·fingerprint·원문·합성 표기를 그대로 유지한다 25ms
+     × 새 엔진 참조는 I14 현재 권리 reader를 호출하며 철회 오류를 통과시키지 않는다 13ms
+     × 새 엔진 권리 재확인에서 다른 고정 fingerprint가 반환되면 출력을 차단한다 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/application/enterprise/supply-chain-review-output.test.ts > 새 공급망 고정 문서의 기존 검토 출력 > decision kind에서 새 format을 검증하며 workflow 이름으로 위장하지 않는다
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/unit/application/enterprise/supply-chain-review-output.test.ts:18:70
+     16|   it('decision kind에서 새 format을 검증하며 workflow 이름으로 위장하지 않는다', async ()…
+     17|     const f = await supplyChainReviewFixture()
+     18|     expect(enterpriseReviewReportSchema.safeParse(f.report).success).t…
+       |                                                                      ^
+     19|     expect(enterpriseReviewReportSchema.safeParse({ ...f.report,
+     20|       document: { ...f.report.document, format: 'ai-cost-dashboard/dec…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  |node| test/unit/application/enterprise/supply-chain-review-output.test.ts > 새 공급망 고정 문서의 기존 검토 출력 > PDF 요약은 제공 원가 범위·비용 기준·직접 joint·미확인·합성 의미를 함께 표시한다
+TypeError: Cannot read properties of undefined (reading 'status')
+ ❯ reviewSummary src/infrastructure/enterprise/enterprise-review-pdf.ts:111:16
+    109|     [
+    110|       '비용',
+    111|       doc.cost.status === 'calculated'
+       |                ^
+    112|         ? `${doc.cost.amount} ${doc.currency}`
+    113|         : doc.cost.knownPartial === null
+ ❯ enterpriseReviewPdfHtml src/infrastructure/enterprise/enterprise-review-pdf.ts:154:719
+ ❯ test/unit/application/enterprise/supply-chain-review-output.test.ts:24:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  |node| test/unit/infrastructure/db/supply-chain-review-reader.test.ts > 등록된 공급망 문서를 기존 decision report로 읽기 > 새 getter를 읽고 형식·fingerprint·원문·합성 표기를 그대로 유지한다
+AssertionError: expected undefined to be 'ai-cost-dashboard/token-supply-chain-…' // Object.is equality
+
+- Expected:
+"ai-cost-dashboard/token-supply-chain-evaluation"
+
++ Received:
+undefined
+
+ ❯ test/unit/infrastructure/db/supply-chain-review-reader.test.ts:26:35
+     24|     const before = JSON.stringify(f.stored.document)
+     25|     const packet = await f.reader.getFixed(f.scope, 'decision', f.stor…
+     26|     expect(packet?.fixed?.format).toBe('ai-cost-dashboard/token-supply…
+       |                                   ^
+     27|     expect(packet?.document).toEqual(f.stored.document)
+     28|     expect(packet?.syntheticDependency).toBe(true)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  |node| test/unit/infrastructure/db/supply-chain-review-reader.test.ts > 등록된 공급망 문서를 기존 decision report로 읽기 > 새 엔진 참조는 I14 현재 권리 reader를 호출하며 철회 오류를 통과시키지 않는다
+AssertionError: promise resolved "undefined" instead of rejecting
+
+- Expected:
+Error {
+  "message": "rejected promise",
+}
+
++ Received:
+undefined
+
+ ❯ test/unit/infrastructure/db/supply-chain-review-reader.test.ts:36:114
+     34|       .mockRejectedValue(new PlatformError('EVIDENCE_ACCESS_REVOKED'))
+     35|     await expect(f.reader.requireSourceUses(f.packet, ['read', 'intern…
+     36|       { actor: { kind: 'anonymous' }, now: new Date('2026-10-13T01:00:…
+       |                                                                                                                  ^
+     37|     expect(read).toHaveBeenCalledTimes(1)
+     38|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  |node| test/unit/infrastructure/db/supply-chain-review-reader.test.ts > 등록된 공급망 문서를 기존 decision report로 읽기 > 새 엔진 권리 재확인에서 다른 고정 fingerprint가 반환되면 출력을 차단한다
+AssertionError: promise resolved "undefined" instead of rejecting
+
+- Expected:
+Error {
+  "message": "rejected promise",
+}
+
++ Received:
+undefined
+
+ ❯ test/unit/infrastructure/db/supply-chain-review-reader.test.ts:44:114
+     42|       document: { ...f.stored.document, fingerprint: '0'.repeat(64) } …
+     43|     await expect(f.reader.requireSourceUses(f.packet, ['read'], '2026-…
+     44|       { actor: { kind: 'anonymous' }, now: new Date('2026-10-13T01:00:…
+       |                                                                                                                  ^
+     45|   })
+     46| })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  5 failed | 3 passed (8)
+   Start at  07:14:19
+   Duration  9.06s (transform 64%, import 35%, tests 2%)
+

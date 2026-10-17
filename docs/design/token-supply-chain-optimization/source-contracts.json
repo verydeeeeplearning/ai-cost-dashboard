@@ -1,0 +1,606 @@
+{
+  "contractVersion": "proposal-2",
+  "designDate": "2026-10-13",
+  "status": "trimmed_design_inventory_not_runtime",
+  "runtimeConfiguration": false,
+  "customerConnections": "held_CUSTOMER_01_to_05",
+  "defaultRawPromptCollection": false,
+  "modes": {
+    "enterpriseDataMode": ["demo", "customer"],
+    "feedAdapterKind": ["synthetic", "customer"]
+  },
+  "proofStateMeaning": {
+    "research_observed": "연구 시점에 명시한 메타 또는 작은 공개 응답을 확인했습니다. 현재 운영 연결을 뜻하지 않습니다.",
+    "documented_not_called": "공식 계약이나 경로를 읽었습니다. 실제 응답·계정 가용성을 확인하지 않았습니다.",
+    "partial_research_observed": "선택한 경로·작은 표본만 확인했습니다. 전체 경로·행·필드 coverage가 아닙니다.",
+    "customer_held": "실제 고객 연결·자료 조회는 CUSTOMER-01~05로 보류합니다."
+  },
+  "commonEnvelope": [
+    "sourceId",
+    "sourceRevision",
+    "sourceRecordKey",
+    "retrievedAt",
+    "publishedAt",
+    "sourceUpdatedAt",
+    "observedPeriod",
+    "measurementWindow",
+    "effectivePeriod",
+    "query",
+    "rawHash",
+    "normalizedHash",
+    "parserVersion",
+    "methodologyRevisionRef",
+    "provenanceRefs",
+    "coverage",
+    "rightsRevisionRef",
+    "accessProofRef",
+    "retentionRuleRef"
+  ],
+  "implementationReuse": [
+    "registered-source-connectors",
+    "public-ingestion-ports",
+    "snapshot-parser-compiler-reader",
+    "source-rights-publication",
+    "DecisionFactFeed"
+  ],
+  "families": [
+    {
+      "familyId": "aa",
+      "featureIds": ["TSO-F01", "TSO-F02", "TSO-F03", "TSO-F07", "TSO-F14"],
+      "adapterPlan": "기존 Free parser/sourceValues에서 typed field 소비를 먼저 연결하고 Pro/Commercial을 조건부 확장합니다.",
+      "variants": [
+        {
+          "variantId": "language_free",
+          "resource": "https://artificialanalysis.ai/api/v2/language/models/free",
+          "proofState": "documented_not_called",
+          "access": "x-api-key_and_Free_or_above",
+          "coverage": "OpenAPI_only_no_authenticated_response"
+        },
+        {
+          "variantId": "language_pro",
+          "resource": "https://artificialanalysis.ai/api/v2/language/models",
+          "proofState": "documented_not_called",
+          "access": "x-api-key_and_Pro_or_Commercial",
+          "coverage": "OpenAPI_only"
+        },
+        {
+          "variantId": "provider_series",
+          "resource": "https://artificialanalysis.ai/api/v2/language/providers",
+          "proofState": "documented_not_called",
+          "access": "Commercial",
+          "coverage": "OpenAPI_only"
+        },
+        {
+          "variantId": "provider_measurements",
+          "resource": "https://artificialanalysis.ai/api/v2/language/providers/{slug}/measurements",
+          "proofState": "documented_not_called",
+          "access": "Commercial_and_requested_provider_grant",
+          "coverage": "OpenAPI_only"
+        },
+        {
+          "variantId": "media_11",
+          "resource": "https://artificialanalysis.ai/api/v2/openapi",
+          "proofState": "research_observed",
+          "access": "data_calls_need_x-api-key_and_operation_specific_tier",
+          "coverage": "11_media_families_schema_review_no_data_calls"
+        }
+      ],
+      "criticalSemantics": [
+        "nine_Free_indexes_not_customer_acceptance",
+        "33_evaluation_fields_tier_specific",
+        "18_evaluation_token_count_keys",
+        "CI_single_number_shape_unverified",
+        "model_aggregate_not_provider_SLA",
+        "median_time_series_not_P95"
+      ],
+      "rightsState": "operation_and_product_use_policy_required",
+      "retentionState": "contract_specific_unverified",
+      "evidenceRefs": [
+        "../../research/token-supply-chain-20261012/01-artificial-analysis-api.md",
+        "../../research/token-supply-chain-20261012/aa-api-inventory-20261012.json"
+      ],
+      "originalFeatureIds": [
+        "TSO-F01",
+        "TSO-F02",
+        "TSO-F03",
+        "TSO-F06",
+        "TSO-F07",
+        "TSO-F13",
+        "TSO-F14"
+      ],
+      "productRole": "selected_quality_price_performance",
+      "productScope": "Only selected language/model/provider facts with current access rights; all media and 31 operation activation are not required.",
+      "defaultFullActivation": false
+    },
+    {
+      "familyId": "epoch",
+      "featureIds": ["TSO-F01", "TSO-F02", "TSO-F03", "TSO-F14"],
+      "adapterPlan": "기존 ECI snapshot을 재사용하고 각 benchmark의 version/source와 CI 수준을 typed로 보강합니다.",
+      "variants": [
+        {
+          "variantId": "eci_csv",
+          "resource": "https://epoch.ai/data/eci_scores.csv",
+          "proofState": "research_observed",
+          "access": "public_no_key",
+          "coverage": "three_ECI_ECI_benchmarks_EDI_CSV_headers_and_small_responses"
+        }
+      ],
+      "criticalSemantics": [
+        "ECI_is_Epoch",
+        "90_percent_bootstrap_CI",
+        "model_versions_preserved",
+        "EDI_not_customer_workload_difficulty"
+      ],
+      "rightsState": "code_MIT_and_chart_CC_BY_4_0_do_not_prove_all_CSV_redistribution",
+      "retentionState": "source_policy_review_required",
+      "evidenceRefs": ["../../research/token-supply-chain-20261012/06-quality-workload.md"],
+      "originalFeatureIds": ["TSO-F01", "TSO-F02", "TSO-F03", "TSO-F05", "TSO-F14"],
+      "productRole": "selected_model_quality",
+      "productScope": "ECI and relevant benchmark versions; no universal workload difficulty map.",
+      "defaultFullActivation": false
+    },
+    {
+      "familyId": "metr",
+      "featureIds": ["TSO-F01"],
+      "adapterPlan": "해당 후보의 공개 시간 지평을 제한된 읽기 참고로 사용합니다. 고객 성공확률/시간/ROI나 H/A/M 비용 개선곡선 solver의 입력으로 사용하지 않습니다.",
+      "variants": [
+        {
+          "variantId": "horizon_yaml",
+          "resource": "https://metr.org/assets/benchmark_results_1_1.yaml",
+          "proofState": "research_observed",
+          "access": "public_no_key_static_file",
+          "coverage": "results_YAML_and_task_YAML_contract_observed"
+        },
+        {
+          "variantId": "raw_run_range",
+          "resource": "https://raw.githubusercontent.com/METR/eval-analysis-public/52cb829c7a2efb2d659285c4b1768d191d97f8d2/reports/time-horizon-1-1/data/raw/runs.jsonl",
+          "proofState": "partial_research_observed",
+          "access": "public_HTTP_Range",
+          "coverage": "first_16384_bytes_one_row_only_not_full_hash"
+        },
+        {
+          "variantId": "hcast_rebench",
+          "resource": "https://github.com/METR",
+          "proofState": "documented_not_called",
+          "access": "repo_code_and_task_asset_specific",
+          "coverage": "methodology_repository_review_no_evaluation"
+        }
+      ],
+      "criticalSemantics": [
+        "p50_p80_are_success_thresholds_not_latency_percentiles",
+        "human_minutes_not_agent_runtime",
+        "95_percent_hierarchical_bootstrap_CI_methodology_reference",
+        "raw_zero_generation_cost_unverified",
+        "tokens_count_billing_meaning_unverified",
+        "site_active_updates_stopped_2026_09_08",
+        "above_16_human_hours_reliability_limited"
+      ],
+      "maintenanceState": "updates_stopped",
+      "rightsState": "eval_analysis_public_license_unverified_HCAST_REBench_MIT_not_inherited",
+      "retentionState": "raw_and_derived_rights_review_required_no_existing_deletion_authorized",
+      "evidenceRefs": [
+        "../../research/token-supply-chain-20261012/10-metr-long-horizon.md",
+        "../../research/token-supply-chain-20261012/10-public-get-evidence.json"
+      ],
+      "originalFeatureIds": ["TSO-F01", "TSO-F02", "TSO-F04", "TSO-F05", "TSO-F06", "TSO-F14"],
+      "productRole": "reference_only",
+      "productScope": "Selected static horizon metadata as a limited public reference; no H/A/M curves, ROI or customer runtime inference.",
+      "defaultFullActivation": false
+    },
+    {
+      "familyId": "inferencex",
+      "featureIds": ["TSO-F01", "TSO-F02", "TSO-F03", "TSO-F09", "TSO-F11", "TSO-F14"],
+      "adapterPlan": "기존 공개 curve/goodput를 재사용하고 선택한 측정 recipe와 필요한 strictV2 전력만 소비합니다. 전체 trace/CollectiveX/Actions 진단 수집은 현재 제품 책임에서 제외합니다.",
+      "variants": [
+        {
+          "variantId": "core_measured",
+          "resource": "https://inferencex.semianalysis.com/api/v1/benchmarks",
+          "proofState": "partial_research_observed",
+          "access": "public_no_key_read",
+          "coverage": "selected_benchmark_and_19_strictV2_power_rows_not_all_50_GETs"
+        },
+        {
+          "variantId": "options",
+          "resource": "https://inferencex.semianalysis.com/api/v1/views/options",
+          "proofState": "research_observed",
+          "access": "public_no_key_read",
+          "coverage": "single_options_response"
+        },
+        {
+          "variantId": "diagnostic_artifacts",
+          "resource": "https://github.com/SemiAnalysisAI/InferenceX/actions",
+          "proofState": "documented_not_called",
+          "access": "artifact_download_may_require_GitHub_authentication",
+          "coverage": "selected_logs_or_artifacts_only_when_needed"
+        }
+      ],
+      "criticalSemantics": [
+        "availability_is_measurement_coverage_not_stock",
+        "disagg_false_prefill_decode_chip_overlap",
+        "strictV2_power_valid_1_schema_2",
+        "unprefixed_v2_joules_deployment_GPU_energy",
+        "IT_facility_PUE_boundaries",
+        "ITL_not_TPOT",
+        "views_may_include_interpolation_and_defaults"
+      ],
+      "rightsState": "API_data_dump_and_app_code_rights_separate_no_GPL_app_copy",
+      "retentionState": "Actions_introduction_90_day_scope_not_decision_deletion_policy",
+      "evidenceRefs": [
+        "../../research/token-supply-chain-20261012/02-inference-hardware.md",
+        "../../research/token-supply-chain-20261012/02b-inferencex-api-catalog.md"
+      ],
+      "originalFeatureIds": [
+        "TSO-F01",
+        "TSO-F03",
+        "TSO-F05",
+        "TSO-F09",
+        "TSO-F10",
+        "TSO-F11",
+        "TSO-F14"
+      ],
+      "productRole": "conditional_supply_recipe",
+      "productScope": "Matched measured recipes and optional strictV2 power; full action logs, trace/CollectiveX diagnostic collection excluded.",
+      "defaultFullActivation": false
+    },
+    {
+      "familyId": "pricing",
+      "featureIds": [
+        "TSO-F01",
+        "TSO-F02",
+        "TSO-F03",
+        "TSO-F07",
+        "TSO-F09",
+        "TSO-F11",
+        "TSO-F12",
+        "TSO-F14"
+      ],
+      "adapterPlan": "기존 models.dev/OpenRouter와 공식 공급 가격을 재사용하고 AWS/Azure 공개 가격과 국내 Scrapling 경로를 필요한 범위에서 보완합니다.",
+      "variants": [
+        {
+          "variantId": "models_and_endpoints",
+          "resource": "https://openrouter.ai/api/v1/models",
+          "proofState": "partial_research_observed",
+          "access": "public_GET_observed_authentication_contract_endpoint_specific",
+          "coverage": "models_and_selected_endpoint_samples"
+        },
+        {
+          "variantId": "public_cloud_prices",
+          "resource": "AWS_Bulk_and_Azure_Retail_registered_sources",
+          "proofState": "partial_research_observed",
+          "access": "public_files_or_documented_API",
+          "coverage": "source_specific_not_all_SKUs"
+        },
+        {
+          "variantId": "authenticated_catalogs",
+          "resource": "GCP_catalog_and_specialist_GPU_documented_APIs",
+          "proofState": "documented_not_called",
+          "access": "endpoint_specific_key_permission",
+          "coverage": "official_contract_only"
+        },
+        {
+          "variantId": "korea_provider_HTML",
+          "resource": "official_NAVER_KT_Kakao_NHN_pages",
+          "proofState": "partial_research_observed",
+          "access": "public_HTML_or_attachment",
+          "coverage": "some_missing_numbers_quote_required_preserved"
+        }
+      ],
+      "criticalSemantics": [
+        "list_price_not_contract_or_bill",
+        "meter_currency_VAT_effective_period",
+        "GPU_hour_instance_hour_node_hour_distinct",
+        "cache_reasoning_subsets_not_double_counted",
+        "minus_one_sentinel_not_negative_price",
+        "batch_discount_commitment_scope",
+        "availability_not_reservation"
+      ],
+      "rightsState": "per_provider_content_API_and_redistribution_policy_required",
+      "retentionState": "per_source_rights_and_snapshot_policy",
+      "evidenceRefs": ["../../research/token-supply-chain-20261012/03-supply-pricing.md"],
+      "originalFeatureIds": [
+        "TSO-F01",
+        "TSO-F03",
+        "TSO-F06",
+        "TSO-F07",
+        "TSO-F08",
+        "TSO-F10",
+        "TSO-F11",
+        "TSO-F12",
+        "TSO-F13",
+        "TSO-F14"
+      ],
+      "productRole": "selected_supply_price",
+      "productScope": "Applicable endpoint/SKU/meter/tier and fixed revision; no all-provider connector requirement.",
+      "defaultFullActivation": false
+    },
+    {
+      "familyId": "korea_labor",
+      "featureIds": ["TSO-F11", "TSO-F12", "TSO-F15"],
+      "adapterPlan": "KOSA 공표·첨부와 KOSIS/MOEL 메타의 직무·포함 비용·조사/적용 기간을 고정합니다.",
+      "variants": [
+        {
+          "variantId": "official_labor_statistics",
+          "resource": "KOSA_KOSIS_MOEL_official_release",
+          "proofState": "documented_not_called",
+          "access": "public_pages_attachments_KOSIS_API_requires_key",
+          "coverage": "official_documents_no_customer_payroll_no_key_API_response"
+        }
+      ],
+      "criticalSemantics": [
+        "role_reference_not_actual_salary",
+        "included_allowances_benefits_not_added_twice",
+        "survey_period_not_effective_year",
+        "time_value_not_cash_savings"
+      ],
+      "rightsState": "table_attachment_and_original_agency_specific",
+      "retentionState": "statistics_vintage_and_policy_required",
+      "evidenceRefs": ["../../research/token-supply-chain-20261012/04-korea-economics-energy.md"],
+      "originalFeatureIds": ["TSO-F04", "TSO-F06", "TSO-F11", "TSO-F12", "TSO-F15", "TSO-F16"],
+      "productRole": "conditional_tco_labor_estimate",
+      "productScope": "Public wage estimate for relevant supply operation or known review effort; no O*NET workforce optimization.",
+      "defaultFullActivation": false
+    },
+    {
+      "familyId": "korea_energy",
+      "featureIds": ["TSO-F02", "TSO-F09", "TSO-F11"],
+      "adapterPlan": "해당 공급 방식 비교의 국내 유효 요금과 고정 전력 가정을 연결합니다. 실제 전체 숫자 미확인은 partial로 두며 KPX/날씨/탄소 수집은 연구에만 남깁니다.",
+      "variants": [
+        {
+          "variantId": "retail_tariff",
+          "resource": "KEPCO_official_terms_and_tariff_attachment",
+          "proofState": "documented_not_called",
+          "access": "public_document_full_numeric_extraction_unverified",
+          "coverage": "change_notice_and_contract_shape_not_complete_tariff"
+        }
+      ],
+      "criticalSemantics": [
+        "voltage_option_time_band_basic_energy_tax_fund",
+        "SMP_not_retail_price",
+        "GPU_IT_facility_distinct",
+        "electricity_in_rental_not_added_twice",
+        "facility_meter_no_second_PUE"
+      ],
+      "rightsState": "attachment_specific_reuse_review_required",
+      "retentionState": "effective_tariff_revision_preserved",
+      "evidenceRefs": ["../../research/token-supply-chain-20261012/04-korea-economics-energy.md"],
+      "originalFeatureIds": ["TSO-F09", "TSO-F10", "TSO-F11", "TSO-F13"],
+      "productRole": "conditional_domestic_supply_tco",
+      "productScope": "Domestic valid tariff and declared energy assumptions for relevant supply comparisons; no BMS/weather/carbon integration requirement.",
+      "defaultFullActivation": false
+    },
+    {
+      "familyId": "fx_macro",
+      "featureIds": ["TSO-F01", "TSO-F11", "TSO-F12"],
+      "adapterPlan": "기존 환율 snapshot과 ECB 소규모 CSV를 재사용하고 필요한 ECOS/KOSIS vintage를 보완합니다.",
+      "variants": [
+        {
+          "variantId": "ecb_reference_fx",
+          "resource": "https://data-api.ecb.europa.eu/service/data/EXR/",
+          "proofState": "research_observed",
+          "access": "public_no_key",
+          "coverage": "2026_10_08_09_12_USD_EUR_and_KRW_EUR_six_rows"
+        },
+        {
+          "variantId": "korea_macro",
+          "resource": "ECOS_KOSIS_official_statistics",
+          "proofState": "documented_not_called",
+          "access": "registered_API_key",
+          "coverage": "official_document_contract_only"
+        }
+      ],
+      "criticalSemantics": [
+        "base_quote_direction_same_observation_date",
+        "cross_rate_is_derived",
+        "vintage_not_latest_backfill",
+        "reference_not_payment_rate",
+        "macro_not_customer_demand_or_discount_rate"
+      ],
+      "rightsState": "original_agency_and_third_party_exceptions",
+      "retentionState": "source_and_derived_revision_policy",
+      "evidenceRefs": [
+        "../../research/token-supply-chain-20261012/04-korea-economics-energy.md",
+        "../../research/token-supply-chain-20261012/04-ecb-fx-sample.csv"
+      ],
+      "originalFeatureIds": ["TSO-F01", "TSO-F11", "TSO-F12", "TSO-F16"],
+      "productRole": "fx_only_macro_research",
+      "productScope": "Fixed same-date FX only in economic calculations. Macro-demand/discount forecasting excluded.",
+      "defaultFullActivation": false
+    },
+    {
+      "familyId": "taskbench",
+      "featureIds": ["TSO-F01", "TSO-F02", "TSO-F07", "TSO-F09", "TSO-F14"],
+      "adapterPlan": "업무의 한국어/RAG/코드/tool/장문 요구에 맞는 공식 결과·메타만 선택하고 suite/metric/rights를 분리합니다.",
+      "variants": [
+        {
+          "variantId": "public_results_metadata",
+          "resource": "official_Arena_MTEB_HF_and_benchmark_repositories",
+          "proofState": "partial_research_observed",
+          "access": "source_specific_public_metadata_or_results",
+          "coverage": "selected_metadata_headers_and_one_row_samples_no_model_evaluation"
+        },
+        {
+          "variantId": "restricted_dataset",
+          "resource": "KMMLU_Redux_Pro_and_other_gated_or_restricted_assets",
+          "proofState": "partial_research_observed",
+          "access": "metadata_public_asset_permission_and_NC_ND_conditions",
+          "coverage": "metadata_success_does_not_prove_asset_access"
+        }
+      ],
+      "criticalSemantics": [
+        "benchmark_not_customer_acceptance",
+        "code_data_result_weights_licenses_separate",
+        "pass_at_k_not_pass_power_k",
+        "retrieval_score_not_final_answer_quality",
+        "KLEJ_not_Korean",
+        "suite_grader_revision_and_language_preserved"
+      ],
+      "rightsState": "per_asset_required_restricted_raw_import_held",
+      "retentionState": "asset_license_and_result_policy",
+      "evidenceRefs": ["../../research/token-supply-chain-20261012/06-quality-workload.md"],
+      "originalFeatureIds": [
+        "TSO-F01",
+        "TSO-F02",
+        "TSO-F04",
+        "TSO-F05",
+        "TSO-F08",
+        "TSO-F09",
+        "TSO-F13",
+        "TSO-F14"
+      ],
+      "productRole": "conditional_selected_task_reference",
+      "productScope": "Only an applicable published result or registered task validation reference; no benchmark runner/pack/holdout design service.",
+      "defaultFullActivation": false
+    },
+    {
+      "familyId": "status_policy",
+      "featureIds": ["TSO-F01", "TSO-F02", "TSO-F09", "TSO-F12", "TSO-F14"],
+      "adapterPlan": "공식 region/retention/lifecycle/status/quota 문서를 공급 option과 고정 연결합니다.",
+      "variants": [
+        {
+          "variantId": "public_policy",
+          "resource": "provider_official_policy_status_lifecycle_pages",
+          "proofState": "documented_not_called",
+          "access": "public_document_endpoint_specific",
+          "coverage": "documented_policy_not_organization_verified"
+        },
+        {
+          "variantId": "tenant_quota_capacity",
+          "resource": "customer_read_only_quota_reservation_API",
+          "proofState": "customer_held",
+          "access": "customer_authorization_and_narrow_read_scope",
+          "coverage": "not_connected"
+        }
+      ],
+      "criticalSemantics": [
+        "processing_region_not_storage_region",
+        "documented_not_observed",
+        "public_quota_not_tenant_allocation",
+        "status_not_customer_uptime",
+        "shared_upstream_fallback_dependency",
+        "catalogued_requestable_observed_available_contracted_running_distinct"
+      ],
+      "rightsState": "public_content_and_organization_policy_separate",
+      "retentionState": "provider_retention_not_decision_retention",
+      "evidenceRefs": ["../../research/token-supply-chain-20261012/07-governance-supply-risk.md"],
+      "originalFeatureIds": ["TSO-F01", "TSO-F10", "TSO-F12", "TSO-F13", "TSO-F14"],
+      "productRole": "selected_required_policy_and_material_changes",
+      "productScope": "Required path/retention/rights/quota and changes affecting pinned cases, not all source events.",
+      "defaultFullActivation": false
+    },
+    {
+      "familyId": "workforce_ref",
+      "featureIds": [],
+      "adapterPlan": "O*NET/Economic Index/GDPval/OSWorld 등의 직무·노동 참고는 연구 목록으로 보존합니다. 현재 제품에 직무 템플릿 연동·전수 분류·인력 최적화를 활성화하지 않습니다.",
+      "variants": [
+        {
+          "variantId": "onet",
+          "resource": "https://www.onetcenter.org/database.html",
+          "proofState": "documented_not_called",
+          "access": "public_versioned_download_API_registration_separate",
+          "coverage": "31_0_database_contract_review"
+        },
+        {
+          "variantId": "economic_index",
+          "resource": "https://huggingface.co/datasets/Anthropic/EconomicIndex",
+          "proofState": "partial_research_observed",
+          "access": "public_metadata_release_docs",
+          "coverage": "metadata_README_schema_no_full_CSV"
+        },
+        {
+          "variantId": "gdpval_osworld",
+          "resource": "official_openai_gdpval_and_xlangai_osworld_v2_tasks",
+          "proofState": "partial_research_observed",
+          "access": "metadata_public_some_assets_gated",
+          "coverage": "metadata_README_no_task_asset_download_or_run"
+        }
+      ],
+      "criticalSemantics": [
+        "O_NET_US_mapping_not_Korean_company_fact",
+        "Economic_Index_observed_month_not_repository_modified_date",
+        "human_only_hours_human_with_AI_minutes",
+        "data_CC_BY_code_MIT_distinct",
+        "GDPval_not_AA_GDPval_AA",
+        "OSWorld_environment_not_customer_UI_acceptance"
+      ],
+      "rightsState": "O_NET_download_CC_BY_4_0_Economic_Index_CC_BY_version_unspecified_GDPval_unverified_OSWorld_asset_specific",
+      "retentionState": "versioned_reference_and_asset_specific_policy",
+      "evidenceRefs": [
+        "../../research/token-supply-chain-20261012/14-workforce-agent-context.md",
+        "../../research/token-supply-chain-20261012/14-workforce-agent-source-check.json"
+      ],
+      "originalFeatureIds": ["TSO-F02", "TSO-F04", "TSO-F05", "TSO-F06", "TSO-F16"],
+      "productRole": "research_only",
+      "productScope": "O*NET/Economic Index/GDPval/OSWorld work taxonomy remains research; no current product activation.",
+      "defaultFullActivation": false
+    },
+    {
+      "familyId": "internal_feed",
+      "featureIds": ["TSO-F02", "TSO-F07", "TSO-F09", "TSO-F11", "TSO-F12", "TSO-F14", "TSO-F15"],
+      "adapterPlan": "기존 DecisionFactFeed와 9 kind를 유지합니다. v1 strict body를 보존하며 v2는 명시 협상 후 합성 fixture로 구현합니다.",
+      "factKinds": [
+        "usage",
+        "billing",
+        "outcome",
+        "labor",
+        "resource",
+        "contract",
+        "budget",
+        "execution",
+        "revenue"
+      ],
+      "variants": [
+        {
+          "variantId": "synthetic",
+          "resource": "registered_synthetic_DecisionFactFeed",
+          "proofState": "documented_not_called",
+          "access": "existing_organization_scope_and_permissions",
+          "coverage": "source_contract_review_not_new_runtime_verification"
+        },
+        {
+          "variantId": "customer_ci_gateway_finops",
+          "resource": "existing_CI_gateway_or_FinOps_narrow_read_feed",
+          "proofState": "customer_held",
+          "access": "customer_resume_instruction_required",
+          "coverage": "no_actual_customer_calls"
+        }
+      ],
+      "criticalSemantics": [
+        "demo_customer_mode_not_adapter_kind",
+        "nine_kinds_not_nine_connectors",
+        "workflow_attempt_token_subsets",
+        "quality_SLO_safety_joint_not_marginal_product",
+        "review_rework_not_policy_max_attempts",
+        "cursor_watermark_dataThrough_distinct",
+        "correct_cancel_no_record_overwrite",
+        "estimated_billed_same_event_reconciliation"
+      ],
+      "rightsState": "organization_mode_source_action_intersection",
+      "retentionState": "existing_evidence_policy_no_raw_prompt_default_no_disposal_authorized",
+      "evidenceRefs": [
+        "../../research/token-supply-chain-20261012/05-observability-integration.md",
+        "../../research/token-supply-chain-20261012/11-application-coverage.md",
+        "../../plans/enterprise-ai-economics/05-current-delivery-scope.md"
+      ],
+      "originalFeatureIds": [
+        "TSO-F04",
+        "TSO-F05",
+        "TSO-F06",
+        "TSO-F07",
+        "TSO-F08",
+        "TSO-F09",
+        "TSO-F10",
+        "TSO-F11",
+        "TSO-F12",
+        "TSO-F13",
+        "TSO-F14",
+        "TSO-F15",
+        "TSO-F16"
+      ],
+      "productRole": "minimal_existing_aggregate_feed",
+      "productScope": "Reuse service mapping, usage/billing, same-cohort outcomes; optional contract/resource/labor/budget/execution/revenue only when their decision needs it. No universal raw trace/histogram requirement.",
+      "defaultFullActivation": false
+    }
+  ],
+  "scopeAuthority": "scope-decisions.json",
+  "coreSourceCollectionRule": "Collect selected decision evidence; source inventory is not mandatory source activation."
+}

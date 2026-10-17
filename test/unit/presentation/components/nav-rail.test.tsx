@@ -133,7 +133,7 @@ describe('NavRail', () => {
 
     // Assert
     const nav = screen.getByRole('navigation', { name: '화면' })
-    expect(nav).toHaveTextContent('AI 비용 의사결정 대시보드')
+    expect(nav).toHaveTextContent('ACP Token Supply Chain Optimizer')
     const links = within(nav).getAllByRole('link')
     expect(links.map((link) => link.getAttribute('href'))).toEqual([
       '/?s=abc',

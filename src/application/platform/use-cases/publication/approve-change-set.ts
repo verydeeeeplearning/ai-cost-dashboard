@@ -105,7 +105,7 @@ export class ApproveChangeSet {
         warnings: (validation?.issues ?? []).filter((issue) => issue.severity === 'warning'),
       },
       request,
-      authorIds: [header.createdBy, revision.createdBy],
+      authorIds: [header.createdBy, revision.createdBy].filter((id): id is string => id !== null),
       approverId: approverId ?? `system:${approverSource}`,
       requireSeparateApprover: this.dependencies.requireSeparateApprover,
     })

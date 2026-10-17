@@ -1,0 +1,174 @@
+{
+  "run": "dwi45-seed-one-pg-38",
+  "status": "passed",
+  "rawLogSha256": "9e307962898a7a036d04b3567ca5ba34ff607566f160ce1f262142f5d2511c68",
+  "readP95Measured": false,
+  "full50BusinessGoalSatisfied": false,
+  "profile": {
+    "postgresDatabase": "dwi44_2033de00dd6345bd96dd52099990631c",
+    "actualCustomer": false,
+    "businessCount": 1,
+    "days": 365,
+    "sourceFacts": 730,
+    "seedMilliseconds": 189892.7242,
+    "totalExecutedSqlCount": 167221,
+    "stages": [
+      {
+        "phase": "services",
+        "completed": 1,
+        "total": 1,
+        "elapsedMilliseconds": 10821.1554
+      },
+      {
+        "phase": "facts",
+        "completed": 730,
+        "total": 730,
+        "elapsedMilliseconds": 12424.467
+      },
+      {
+        "phase": "evaluation_stage",
+        "stage": "case_create:start",
+        "completed": 0,
+        "total": 1,
+        "elapsedMilliseconds": 12424.542400000002,
+        "executedSqlCount": 0
+      },
+      {
+        "phase": "evaluation_stage",
+        "stage": "case_create",
+        "completed": 1,
+        "total": 1,
+        "elapsedMilliseconds": 12526.573900000003,
+        "stageMilliseconds": 102.047300000002,
+        "executedSqlCount": 42
+      },
+      {
+        "phase": "evaluation_stage",
+        "stage": "automatic_freeze",
+        "completed": 1,
+        "total": 1,
+        "elapsedMilliseconds": 114009.5152,
+        "stageMilliseconds": 101482.8697,
+        "executedSqlCount": 89244
+      },
+      {
+        "phase": "evaluation_stage",
+        "stage": "selection",
+        "completed": 1,
+        "total": 1,
+        "elapsedMilliseconds": 129047.20569999999,
+        "stageMilliseconds": 15037.522699999987,
+        "executedSqlCount": 14044
+      },
+      {
+        "phase": "evaluation_stage",
+        "stage": "review_condition",
+        "completed": 1,
+        "total": 1,
+        "elapsedMilliseconds": 129085.14129999999,
+        "stageMilliseconds": 37.881200000003446,
+        "executedSqlCount": 20
+      },
+      {
+        "phase": "evaluation_stage",
+        "stage": "review_signal",
+        "completed": 1,
+        "total": 1,
+        "elapsedMilliseconds": 189890.5173,
+        "stageMilliseconds": 60805.326,
+        "executedSqlCount": 61939
+      },
+      {
+        "phase": "evaluations",
+        "completed": 1,
+        "total": 1,
+        "elapsedMilliseconds": 189890.6199
+      }
+    ],
+    "topSqlSignatures": [
+      {
+        "sql": "select f.*, exists(select 1 from enterprise_fact_records p where p.organization_id=f.organization_id and p.data_mode=f.data_mode and p.source_id=f.source_id and p.identity_hash=f.parent_identity_hash) as parent_present from enterprise_fact_records f where f.organization_id=$1 and f.data_mode=$2 and f.source_id=$3 and f.identity_hash=$4",
+        "count": 104390
+      },
+      {
+        "sql": "select * from enterprise_feed_mapping_revisions where organization_id=$1 and data_mode=$2 and id=$3",
+        "count": 27766
+      },
+      {
+        "sql": "select id from billing_ledger_materializations where organization_id=$1 and data_mode=$2 and payload->'lines' @> $3::jsonb",
+        "count": 22995
+      },
+      {
+        "sql": "select u.id, u.email, u.deleted_at, m.roles from users u left join organizations o on o.id = $1 left join memberships m on m.organization_id = o.id and m.user_id = u.id and m.status = 'active' where u.id = $2",
+        "count": 2268
+      },
+      {
+        "sql": "select * from enterprise_feed_mapping_revisions where organization_id=$1 and data_mode=$2 and source_id=$3 and service_key=$4 order by revision_no desc limit 1",
+        "count": 1462
+      },
+      {
+        "sql": "with recursive connected(identity_hash,source_record_key) as ( select identity_hash,source_record_key from enterprise_fact_records where organization_id=$1 and data_mode=$2 and source_id=$3 and identity_hash=$4 union select n.identity_hash,n.source_record_key from connected c cross join lateral ( select f.identity_hash,f.source_record_key from enterprise_fact_records f where f.organization_id=$5 and f.data_mode=$6 and f.source_id=$7 and (f.source_record_key=c.source_record_key or f.parent_identity_hash=c.identity_hash) union select f.parent_identity_hash,f.payload->'supersedes'->>'sourceRecordKey' from enterprise_fact_records f where f.organization_id=$8 and f.data_mode=$9 and f.source_id=$10 and f.identity_hash=c.identity_hash and f.parent_identity_hash is not null ) n ), bounded as materialized (select * from connected limit $11) select f.* from bounded b left join enterprise_fact_records f on f.organization_id=$12 and f.data_mode=$13 and f.source_id=$14 and f.identity_hash=b.identity_hash",
+        "count": 1460
+      },
+      {
+        "sql": "select * from business_service_revisions where id=$1 and organization_id=$2 and data_mode=$3",
+        "count": 1415
+      },
+      {
+        "sql": "select * from tca_boundary_revisions where id=$1 and organization_id=$2 and data_mode=$3",
+        "count": 1225
+      },
+      {
+        "sql": "select l.*,w.project_workload_id as link_workload_id from tca_cost_line_revisions l left join tca_cost_line_workloads w on w.line_revision_id=l.id where l.id=$1 and l.organization_id=$2 and l.data_mode=$3",
+        "count": 730
+      },
+      {
+        "sql": "insert into tca_cost_line_revisions(id,organization_id,data_mode,entity_id,revision_no,parent_revision_id,schema_version,payload_hash,payload,created_by,created_at,boundary_revision_id,economic_event_id,source_line_key,category_id,inclusion,included_in_line_id,amount_state,original_amount,original_currency,projection_id,projection_row_key) values($1,$2,$3,$4,$5,$6,$7,$8,$9::jsonb,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22)",
+        "count": 365
+      },
+      {
+        "sql": "insert into tca_ledger_lines(organization_id,data_mode,ledger_revision_id,boundary_revision_id,line_revision_id,line_entity_id,parent_line_entity_id,source_line_key,economic_event_id,inclusion,position) values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)",
+        "count": 365
+      },
+      {
+        "sql": "insert into \"drizzle\".\"__drizzle_migrations\" (\"hash\", \"created_at\") values($1, $2)",
+        "count": 78
+      },
+      {
+        "sql": "select * from enterprise_decision_case_revisions where id=$1 and organization_id=$2 and data_mode=$3",
+        "count": 78
+      },
+      {
+        "sql": "select alternative_revision_id,display_order from enterprise_decision_case_alternatives where case_revision_id=$1 and organization_id=$2 and data_mode=$3 order by display_order",
+        "count": 78
+      },
+      {
+        "sql": "select service_id,service_revision_id from enterprise_decision_case_service_targets where case_revision_id=$1 and organization_id=$2 and data_mode=$3 order by service_id",
+        "count": 78
+      },
+      {
+        "sql": "select * from tca_ledger_revisions where id=$1 and organization_id=$2 and data_mode=$3",
+        "count": 59
+      },
+      {
+        "sql": "select l.*,w.project_workload_id as link_workload_id,m.position,m.line_entity_id,m.parent_line_entity_id,m.source_line_key as member_source,m.economic_event_id as member_event,m.inclusion as member_inclusion from tca_ledger_lines m join tca_cost_line_revisions l on l.id=m.line_revision_id left join tca_cost_line_workloads w on w.line_revision_id=l.id where m.ledger_revision_id=$1 and m.organization_id=$2 and m.data_mode=$3 order by m.position",
+        "count": 59
+      },
+      {
+        "sql": "select id from billing_ledger_materializations where organization_id=$1 and data_mode=$2 and ledger_revision_id=$3",
+        "count": 59
+      },
+      {
+        "sql": "select id,service_id,service_revision_id,execution_kind,calculation_run_id,scenario_revision_id,execution_result_hash from enterprise_decision_alternative_components where alternative_revision_id=$1 and organization_id=$2 and data_mode=$3 order by id",
+        "count": 48
+      },
+      {
+        "sql": "select component_id,binding_revision_id from enterprise_decision_run_classification_refs where alternative_revision_id=$1 and organization_id=$2 and data_mode=$3 order by component_id,binding_revision_id",
+        "count": 48
+      }
+    ],
+    "readP95Measured": false,
+    "full50BusinessGoalSatisfied": false,
+    "benchmarkKind": "normal product command fixture preparation only; no view GET performed"
+  }
+}

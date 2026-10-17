@@ -1,0 +1,33 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/db/enterprise/decision-investment-budget-commands.test.ts (1 test | 1 failed) 64892ms
+   × 실제 PostgreSQL에서 분할·프로젝트 연결·해제도 고정 승인과 기준선을 보존합니다 44784ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/db/enterprise/decision-investment-budget-commands.test.ts > 실제 PostgreSQL에서 분할·프로젝트 연결·해제도 고정 승인과 기준선을 보존합니다
+AssertionError: {"code":"VALIDATION_FAILED","message":"입력 항목을 확인한다.","retryable":false,"requestId":"project-http-14","fieldErrors":[{"path":"baseline","code":"INVALID_INPUT","message":"입력 값의 범위·단위·참조 관계를 확인합니다."}]}: expected 422 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 422
+
+ ❯ test/integration/db/enterprise/decision-investment-budget-commands.test.ts:87:56
+     85|       periodMappingRevisionId: fixture.mappingRevisionId,
+     86|     })
+     87|     expect(linked.status, JSON.stringify(linked.body)).toBe(201)
+       |                                                        ^
+     88|     expect(linked.body).toMatchObject({
+     89|       baselineReapproved: false,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  01:52:45
+   Duration  72.40s (tests 90%, transform 8%, import 2%)
+

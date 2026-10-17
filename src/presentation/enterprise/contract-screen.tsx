@@ -122,7 +122,11 @@ export function ContractScreen({ dto }: { readonly dto: CashPlanScreenDto }) {
                 </select>
               </label>
               <div className={styles.actions}>
-                <ScreenAction onClick={() => setCompared(true)} unavailable={!transition}>
+                <ScreenAction
+                  onClick={() => setCompared(true)}
+                  unavailable={!transition}
+                  unavailableReason="전환 시점을 선택하세요."
+                >
                   전환 시점 비교
                 </ScreenAction>
               </div>

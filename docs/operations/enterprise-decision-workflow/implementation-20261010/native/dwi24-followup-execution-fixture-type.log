@@ -1,0 +1,7 @@
+
+> ai-cost-dashboard@0.1.0 typecheck C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> tsc --noEmit
+
+test/unit/application/enterprise/decision-monitor-current-access.test.ts(11,18): error TS2352: Conversion of type '{ workItemId: string; sources: { revisionId: string; payloadHash: string; entityId: string; }[]; payloadHash: string; organizationId: string; dataMode: "demo"; }' to type 'StoredDecisionWorkSignal' may be a mistake because neither type sufficiently overlaps with the other. If this was intentional, convert the expression to 'unknown' first.
+  Type '{ workItemId: string; sources: { revisionId: string; payloadHash: string; entityId: string; }[]; payloadHash: string; organizationId: string; dataMode: "demo"; }' is missing the following properties from type 'StoredDecisionWorkSignal': format, version, workflowRevisionId, generation, and 11 more.
+ ELIFECYCLE  Command failed with exit code 2.

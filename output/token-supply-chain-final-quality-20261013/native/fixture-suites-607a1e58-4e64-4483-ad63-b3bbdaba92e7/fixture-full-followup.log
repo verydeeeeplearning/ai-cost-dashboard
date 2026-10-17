@@ -1,0 +1,52 @@
+
+Running 3 tests using 1 worker
+
+(node:318740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 [chromium] › test\e2e\enterprise-ui-v6v7\billing-native-full.spec.ts:43:5 › J07 같은 청구 업무 공수·품질/가치→native 원장→새 TC/Economic/CSV·정정·과거 보고 불변 (3.7m)
+(node:325916) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 2 [chromium] › test\e2e\enterprise-ui-v6v7\customer-materials-full-followup.spec.ts:99:5 › J08 공개 고정 pointer·Economic1·customer CSV·정정 후 과거 manifest를 실제 Next 브라우저로 대조 (2.3m)
+  ok 3 [chromium] › test\e2e\enterprise-ui-v6v7\customer-materials-full-followup.spec.ts:255:5 › J08 native 견적·가정 매출 선택은 미입수·합성·not_approved 상태를 보존한다 (21.5s)
+
+
+  1) [chromium] › test\e2e\enterprise-ui-v6v7\billing-native-full.spec.ts:43:5 › J07 같은 청구 업무 공수·품질/가치→native 원장→새 TC/Economic/CSV·정정·과거 보고 불변 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByRole('region', { name: '청구 원장 고정·새 TC·경제성', exact: true }).getByTestId('billing-native-ledger')
+    Expected substring: "9c17f586-2c4f-43c0-a418-bb168b28f37d"
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" getByRole('region', { name: '청구 원장 고정·새 TC·경제성', exact: true }).getByTestId('billing-native-ledger') with timeout 30000ms
+      - waiting for getByRole('region', { name: '청구 원장 고정·새 TC·경제성', exact: true }).getByTestId('billing-native-ledger')
+
+
+      207 |   const countsBeforeRevisit = (await stats(request)).counts
+      208 |   await page.reload()
+    > 209 |   await expect(native.getByTestId('billing-native-ledger')).toContainText(firstLedgerId)
+          |                                                             ^
+      210 |   await expect(page.getByTestId('server-native-economic')).toContainText(firstEconomicId)
+      211 |   expect((await stats(request)).counts).toEqual(countsBeforeRevisit)
+      212 |   // 같은 dataset에 품질을80→70으로 정정한다. 새 청구30은 별도 current billing mapping을 요구한다.
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\enterprise-ui-v6v7\billing-native-full.spec.ts:209:61
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-607a1e58-4e64-4483-ad63-b3bbdaba92e7\full-followup\browser\enterprise-ui-v6v7-billing-85aa0-TC-Economic-CSV·정정·과거-보고-불변-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\token-supply-chain-final-quality-20261013\native\fixture-suites-607a1e58-4e64-4483-ad63-b3bbdaba92e7\full-followup\browser\enterprise-ui-v6v7-billing-85aa0-TC-Economic-CSV·정정·과거-보고-불변-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-607a1e58-4e64-4483-ad63-b3bbdaba92e7\full-followup\browser\enterprise-ui-v6v7-billing-85aa0-TC-Economic-CSV·정정·과거-보고-불변-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\token-supply-chain-final-quality-20261013\native\fixture-suites-607a1e58-4e64-4483-ad63-b3bbdaba92e7\full-followup\browser\enterprise-ui-v6v7-billing-85aa0-TC-Economic-CSV·정정·과거-보고-불변-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [chromium] › test\e2e\enterprise-ui-v6v7\billing-native-full.spec.ts:43:5 › J07 같은 청구 업무 공수·품질/가치→native 원장→새 TC/Economic/CSV·정정·과거 보고 불변 
+  2 passed (6.4m)

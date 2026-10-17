@@ -2,6 +2,22 @@ import { describe, expect, it } from 'vitest'
 import { AUDIT_ACTION_SPECS } from '@/domain/platform/audit/audit-action'
 
 const expected: Readonly<Record<string, { target: string; details: readonly string[] }>> = {
+  'enterprise.followup_comparison_recorded': {
+    target: 'enterprise_followup_comparison',
+    details: ['evaluationRunId', 'fingerprint', 'syntheticDependency'],
+  },
+  'enterprise.application_coverage_recorded': {
+    target: 'enterprise_application_coverage',
+    details: ['executionObservationRevisionId', 'sourceFactRevisionId', 'syntheticDependency'],
+  },
+  'enterprise.value_attribution_recorded': {
+    target: 'enterprise_value_attribution',
+    details: ['comparisonId', 'valueClaimRevisionId', 'syntheticDependency'],
+  },
+  'enterprise.decision_monitor_registered': {
+    target: 'enterprise_decision_monitor',
+    details: ['conditionRevisionId', 'policyHash', 'syntheticDependency'],
+  },
   'enterprise.execution_plan_changed': {
     target: 'enterprise_execution_plan',
     details: ['revisionId', 'generation', 'state'],
@@ -19,6 +35,10 @@ const expected: Readonly<Record<string, { target: string; details: readonly stri
     details: ['revisionId', 'generation', 'occurrence', 'transition', 'notify'],
   },
   'enterprise.quality_binding_registered': { target: 'enterprise_quality_binding', details: [] },
+  'enterprise.payment_classification_recorded': {
+    target: 'enterprise_payment_classification',
+    details: ['evaluationRunId', 'fingerprint', 'lineCount'],
+  },
   'enterprise.quality_binding_withdrawn': { target: 'enterprise_quality_binding', details: [] },
   'enterprise.analysis_model_fixed': {
     target: 'enterprise_analysis_model',
@@ -265,6 +285,10 @@ const expected: Readonly<Record<string, { target: string; details: readonly stri
     details: ['revisionId', 'generation', 'dataMode'],
   },
   'enterprise.service.revised': { target: 'enterprise_service', details: ['fields', 'generation'] },
+  'enterprise.organizational_unit.registered': {
+    target: 'enterprise_organizational_unit',
+    details: ['dataMode'],
+  },
   'enterprise.decision_evaluated': {
     target: 'decision_evaluation',
     details: ['runId', 'inputHash', 'resultHash', 'schemaVersion', 'restrictionCodes'],
@@ -436,11 +460,16 @@ const expected: Readonly<Record<string, { target: string; details: readonly stri
 }
 
 const revisions: Readonly<Record<string, readonly [boolean, boolean]>> = {
+  'enterprise.decision_monitor_registered': [false, true],
+  'enterprise.followup_comparison_recorded': [false, true],
+  'enterprise.application_coverage_recorded': [false, true],
+  'enterprise.value_attribution_recorded': [false, true],
   'enterprise.execution_plan_changed': [false, true],
   'enterprise.review_request_changed': [false, true],
   'enterprise.work_item_managed': [true, true],
   'enterprise.work_signal_changed': [false, true],
   'enterprise.quality_binding_registered': [false, true],
+  'enterprise.payment_classification_recorded': [false, true],
   'enterprise.quality_binding_withdrawn': [true, true],
   'provider.offering.created': [false, true],
   'provider.offering.revised': [false, true],

@@ -1,0 +1,26 @@
+
+> ai-cost-dashboard@0.1.0 lint:arch C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> depcruise src --config .dependency-cruiser.cjs
+
+
+  error presentation-uses-application-dtos-only: src/presentation/enterprise/supply-chain-followup-comparison.tsx → src/domain/enterprise/supply-chain-followup.ts
+  error no-circular: src/infrastructure/reference-data/bundled-benchmarks.ts → 
+
+      src/infrastructure/reference-data/bundled-model-performance-projection.ts
+      →
+      src/infrastructure/reference-data/bundled-benchmarks.ts
+  error no-circular: src/application/enterprise/use-cases/decisions.ts → 
+
+      src/application/enterprise/use-cases/resolve-supply-chain-analysis-job.ts
+      →
+      src/application/enterprise/use-cases/decisions.ts
+  error no-circular: src/application/enterprise/registered-supply-chain-scenario-money.ts → 
+      src/application/enterprise/registered-supply-chain-scenarios.ts →
+      src/application/enterprise/registered-supply-chain-scenario-money.ts
+  error no-circular: src/application/enterprise/registered-supply-chain-scenario-capture.ts → 
+      src/application/enterprise/registered-supply-chain-scenarios.ts →
+      src/application/enterprise/registered-supply-chain-scenario-capture.ts
+
+x 5 dependency violations (5 errors, 0 warnings). 2454 modules, 14087 dependencies cruised.
+
+ ELIFECYCLE  Command failed with exit code 5.

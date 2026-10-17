@@ -1,4 +1,5 @@
 'use client'
+import { ServerCommandErrorView } from '@/presentation/enterprise/server-command-error-view'
 import { ServerPublicApiCandidatesPanel } from './server-public-api-candidates-panel'
 import { useState } from 'react'
 import type { BusinessServiceViewDto } from '@/application/enterprise/dtos/services'
@@ -90,7 +91,7 @@ export function ServerServicePanel({ bootstrap: b }: { bootstrap: ServerWorkspac
         <ScreenNotice title="합성 업무 · 실제 고정 개정">
           정의 정정과 업무 활성화를 별도로 저장합니다. 과거 업무와 실적의 고정 참조를 유지합니다.
         </ScreenNotice>
-        {command.error && <p role="alert">{command.error}</p>}
+        <ServerCommandErrorView error={command.error} details={command.errorDetails} />
         <label className={styles.form}>
           업무 이름
           <input value={name} onChange={(e) => setName(e.target.value)} />
@@ -101,7 +102,11 @@ export function ServerServicePanel({ bootstrap: b }: { bootstrap: ServerWorkspac
         </label>
         <div className={styles.actions}>
           <ScreenAction
-            unavailableReason="입력·선행 저장과 현재 처리 상태를 확인해 주세요."
+            unavailableReason={
+              command.busy
+                ? '요청을 처리하고 있습니다.'
+                : '필요한 입력과 선행 저장을 확인해 주세요.'
+            }
             unavailable={command.busy || !view || !name.trim()}
             onClick={() =>
               void command.run(async (signal) => {
@@ -126,7 +131,11 @@ export function ServerServicePanel({ bootstrap: b }: { bootstrap: ServerWorkspac
             업무 개정 저장
           </ScreenAction>
           <ScreenAction
-            unavailableReason="입력·선행 저장과 현재 처리 상태를 확인해 주세요."
+            unavailableReason={
+              command.busy
+                ? '요청을 처리하고 있습니다.'
+                : '필요한 입력과 선행 저장을 확인해 주세요.'
+            }
             unavailable={command.busy || !completion.trim()}
             onClick={() =>
               void command.run(async (signal) => {
@@ -154,7 +163,11 @@ export function ServerServicePanel({ bootstrap: b }: { bootstrap: ServerWorkspac
             완료 정의 고정 저장
           </ScreenAction>
           <ScreenAction
-            unavailableReason="입력·선행 저장과 현재 처리 상태를 확인해 주세요."
+            unavailableReason={
+              command.busy
+                ? '요청을 처리하고 있습니다.'
+                : '필요한 입력과 선행 저장을 확인해 주세요.'
+            }
             unavailable={command.busy || !definition}
             onClick={() =>
               void command.run(async (signal) => {
@@ -191,7 +204,11 @@ export function ServerServicePanel({ bootstrap: b }: { bootstrap: ServerWorkspac
             요구 조건 고정 저장
           </ScreenAction>
           <ScreenAction
-            unavailableReason="입력·선행 저장과 현재 처리 상태를 확인해 주세요."
+            unavailableReason={
+              command.busy
+                ? '요청을 처리하고 있습니다.'
+                : '필요한 입력과 선행 저장을 확인해 주세요.'
+            }
             unavailable={
               command.busy ||
               !view ||
@@ -204,7 +221,11 @@ export function ServerServicePanel({ bootstrap: b }: { bootstrap: ServerWorkspac
             고정 조건으로 업무 활성화
           </ScreenAction>
           <ScreenAction
-            unavailableReason="입력·선행 저장과 현재 처리 상태를 확인해 주세요."
+            unavailableReason={
+              command.busy
+                ? '요청을 처리하고 있습니다.'
+                : '필요한 입력과 선행 저장을 확인해 주세요.'
+            }
             unavailable={command.busy}
             onClick={() => void command.run(load)}
           >
@@ -231,13 +252,21 @@ export function ServerServicePanel({ bootstrap: b }: { bootstrap: ServerWorkspac
         <ScreenDialog open={confirm} title="업무 활성화 확인" onCancel={() => setConfirm(false)}>
           <p>현재 서비스 세대와 고정 완료 정의·요구 조건을 서버에서 다시 확인합니다.</p>
           <ScreenAction
-            unavailableReason="입력·선행 저장과 현재 처리 상태를 확인해 주세요."
+            unavailableReason={
+              command.busy
+                ? '요청을 처리하고 있습니다.'
+                : '필요한 입력과 선행 저장을 확인해 주세요.'
+            }
             onClick={() => setConfirm(false)}
           >
             활성화 취소
           </ScreenAction>
           <ScreenAction
-            unavailableReason="입력·선행 저장과 현재 처리 상태를 확인해 주세요."
+            unavailableReason={
+              command.busy
+                ? '요청을 처리하고 있습니다.'
+                : '필요한 입력과 선행 저장을 확인해 주세요.'
+            }
             unavailable={command.busy}
             onClick={() => {
               setConfirm(false)

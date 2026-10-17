@@ -1,5 +1,7 @@
 'use client'
 
+import { DecisionHeaderTools } from './decision-header-tools'
+
 import { useEffect, useEffectEvent, useMemo, useRef, useState } from 'react'
 import type { EnterpriseScopeDto } from '@/application/enterprise/dtos/context'
 import type { DecisionHomeDto } from '@/application/enterprise/dtos/decision-home'
@@ -25,6 +27,7 @@ export interface DecisionHomeClientProps {
   readonly api: PlatformApiClient
   readonly scope: EnterpriseScopeDto
   readonly identityKey: string
+  readonly organizationName?: string
   readonly canManage?: boolean
 }
 export function DecisionHomeClient(props: DecisionHomeClientProps) {
@@ -48,7 +51,13 @@ const matchesCommand = (value: DecisionHomeWorkItemDetail, input: ManageDecision
     return item.state === 'waiting' && sameTime(item.deferUntil, command.deferUntil)
   return item.state === command.state
 }
-function HomeTarget({ api, scope, canManage = false }: DecisionHomeClientProps) {
+function HomeTarget({
+  api,
+  scope,
+  identityKey,
+  organizationName,
+  canManage = false,
+}: DecisionHomeClientProps) {
   const client = useMemo(() => new DecisionHomeApiClient(api), [api]),
     analysis = useMemo(() => new DecisionAnalysisApiClient(api), [api])
   const [home, setHome] = useState<DecisionHomeDto | null>(null),
@@ -308,6 +317,10 @@ function HomeTarget({ api, scope, canManage = false }: DecisionHomeClientProps) 
   }
   return (
     <EnterpriseShell
+      organizationLabel={organizationName}
+      headerTools={
+        <DecisionHeaderTools api={api} scope={scope} identityKey={identityKey} screen="D01" />
+      }
       activeArea="home"
       dto={{
         title: '결정할 일',
@@ -317,6 +330,7 @@ function HomeTarget({ api, scope, canManage = false }: DecisionHomeClientProps) 
       }}
       statusLabel={busy ? '조회 중' : '작업 검토'}
       navHrefs={{
+        analysis: `/enterprise/${scope.organizationId}/analysis?dataMode=${scope.dataMode}`,
         home: `/enterprise/${scope.organizationId}/decision-home?dataMode=${scope.dataMode}`,
       }}
     >

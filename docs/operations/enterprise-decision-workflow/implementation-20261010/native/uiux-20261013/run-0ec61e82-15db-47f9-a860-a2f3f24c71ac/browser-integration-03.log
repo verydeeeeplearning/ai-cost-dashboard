@@ -1,0 +1,57 @@
+
+Running 6 tests using 1 worker
+
+(node:89748) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 test\e2e\uiux\integration.spec.ts:3:5 › J01 네 후보를 이름으로 선택해 저장·고정하고 원참조로 다시 읽습니다 (34.6s)
+(node:79184) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 2 test\e2e\uiux\integration.spec.ts:121:5 › J02 같은 시각 평가 25개를 실제 다음 목록으로 중복 없이 탐색합니다 (11.5s)
+  ok 3 test\e2e\uiux\integration.spec.ts:165:5 › J04 실제 Next에서 저장된 S 후보와 X01 이름·고정 참조를 복원합니다 (49.5s)
+  ok 4 test\e2e\uiux\integration.spec.ts:192:5 › J07 실제 Next D02에서 먼저 판단 조건을 읽고 같은 대안의 근거를 엽니다 (12.4s)
+  ok 5 test\e2e\uiux\integration.spec.ts:217:5 › J05 J06 모바일 메뉴와 미저장 취소가 입력·초점과 명령을 보존합니다 (17.1s)
+  ok 6 test\e2e\uiux\integration.spec.ts:250:5 › J05 세 그룹의 11개 목적지를 실제 링크와 키보드로 엽니다 (55.6s)
+
+
+  1) test\e2e\uiux\integration.spec.ts:3:5 › J01 네 후보를 이름으로 선택해 저장·고정하고 원참조로 다시 읽습니다 ───────────────
+
+    Error: expect(locator).toBeEnabled() failed
+
+    Locator:  getByLabel('안건 선택 · 후보 1', { exact: true })
+    Expected: enabled
+    Received: disabled
+    Timeout:  30000ms
+
+    Call log:
+      - Expect "toBeEnabled" getByLabel('안건 선택 · 후보 1', { exact: true }) with timeout 30000ms
+      - waiting for getByLabel('안건 선택 · 후보 1', { exact: true })
+        62 × locator resolved to <select disabled aria-label="안건 선택 · 후보 1">…</select>
+           - unexpected value "disabled"
+
+
+      46 |     await page.getByRole('button', { name: '후보 추가', exact: true }).click()
+      47 |     const caseSelect = page.getByLabel(`안건 선택 · 후보 ${index}`, { exact: true })
+    > 48 |     await expect(caseSelect).toBeEnabled()
+         |                              ^
+      49 |     const candidate = candidates[index - 1]!
+      50 |     await caseSelect.selectOption(candidate.caseId)
+      51 |     const evaluationSelect = page.getByLabel(`고정 평가 선택 · 후보 ${index}`, { exact: true })
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\uiux\integration.spec.ts:48:30
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\playwright\0ec61e82-15db-47f9-a860-a2f3f24c71ac\uiux\browser\integration-J01-네-후보를-이름으로-선택해-저장·고정하고-원참조로-다시-읽습니다\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\playwright\0ec61e82-15db-47f9-a860-a2f3f24c71ac\uiux\browser\integration-J01-네-후보를-이름으로-선택해-저장·고정하고-원참조로-다시-읽습니다\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\playwright\0ec61e82-15db-47f9-a860-a2f3f24c71ac\uiux\browser\integration-J01-네-후보를-이름으로-선택해-저장·고정하고-원참조로-다시-읽습니다\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\playwright\0ec61e82-15db-47f9-a860-a2f3f24c71ac\uiux\browser\integration-J01-네-후보를-이름으로-선택해-저장·고정하고-원참조로-다시-읽습니다\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    test\e2e\uiux\integration.spec.ts:3:5 › J01 네 후보를 이름으로 선택해 저장·고정하고 원참조로 다시 읽습니다 ────────────────
+  5 passed (3.1m)

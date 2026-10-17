@@ -4,6 +4,10 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { DecisionWorkspaceDto } from '@/application/enterprise/dtos/decision-workspace'
 import type { DecisionAnalysisStatus } from '@/application/enterprise/dtos/decision-analysis-status'
 import type { DecisionAnalysisJobView } from '@/application/enterprise/dtos/decision-analysis-jobs'
+import type { DecisionSensitivityAxesView } from '@/application/enterprise/dtos/decision-sensitivity-axes'
+import type { DecisionSensitivityAxis } from '@/domain/enterprise/decision-multi-axis-sensitivity'
+import type { DecisionAnalysisParameters } from '@/domain/enterprise/analysis-job'
+import { DecisionSensitivityAxisControls } from './decision-sensitivity-axis-controls'
 import { DecisionAnalysisApiClient } from '@/infrastructure/api-client/decision-analysis-api-client'
 import {
   PlatformApiClient,
@@ -55,7 +59,12 @@ function AnalysisTarget({ api, view, canEvaluate, onDenied }: Props) {
   const mutation = useRef<AbortController | null>(null),
     detail = useRef<AbortController | null>(null)
   const poll = useRef<AbortController | null>(null)
-  const command = useRef<{ kind: AnalysisKind; comparison: string; key: string } | null>(null)
+  const command = useRef<{
+    kind: AnalysisKind
+    comparison: string
+    axisKey: string
+    key: string
+  } | null>(null)
   const fail = useCallback(
     (error: unknown) => {
       setMessage(platformScreenError(error).message)
@@ -123,25 +132,64 @@ function AnalysisTarget({ api, view, canEvaluate, onDenied }: Props) {
       if (poll.current === controller) poll.current = null
     }
   }, [client, scope, job, pendingKind, canEvaluate, status, message, fail, setJob])
-  const start = async (kind: 'cost_graphs' | 'sensitivity') => {
+  const start = async (
+    kind: 'cost_graphs' | 'sensitivity',
+    axes?: { view: DecisionSensitivityAxesView; axis: DecisionSensitivityAxis },
+  ) => {
     if (mutation.current || pendingKind || !canEvaluate || !status?.startAvailable[kind]) return
     const controller = new AbortController()
     mutation.current = controller
     const selectedComparison = kind === 'cost_graphs' ? comparison : ''
-    const parameters =
+    let parameters: DecisionAnalysisParameters | undefined =
       kind === 'sensitivity'
         ? status.sensitivityModel?.parameters
         : { axis: 'none' as const, values: [], searchResolution: null }
+    let axisPolicyPin
+    if (axes) {
+      const chosen = axes.view.axes.find((value) => value.axis === axes.axis && value.allowed),
+        policy = axes.view.fixedPolicy
+      if (!chosen || !policy || !axes.view.actions.enqueue.allowed) {
+        mutation.current = null
+        return
+      }
+      axisPolicyPin = {
+        evidenceRevisionId: policy.evidenceRevisionId,
+        payloadHash: policy.payloadHash,
+        modelSourceManifestHash: axes.view.context.modelSourceManifestHash,
+      }
+      if (axes.axis === 'assumption_scenarios')
+        parameters = {
+          axis: axes.axis,
+          values: [],
+          searchResolution: null,
+          scenarioIds: axes.view.scenarios.map((value) => value.id),
+        }
+      else {
+        const values = [chosen.low, chosen.base, chosen.high]
+        if (values.some((value) => value === null)) {
+          mutation.current = null
+          setMessage('분석 범위의 낮음·기준·높음 근거가 모두 필요합니다.')
+          return
+        }
+        parameters = {
+          axis: axes.axis,
+          values: [...new Set(values as string[])],
+          searchResolution: axes.axis === 'fx_rate' ? '1' : '0.001',
+        }
+      }
+    }
     if (!parameters) {
       mutation.current = null
       return
     }
+    const axisKey = axes ? `${axes.axis}:${axisPolicyPin?.payloadHash}` : ''
     if (
       !command.current ||
       command.current.kind !== kind ||
-      command.current.comparison !== selectedComparison
+      command.current.comparison !== selectedComparison ||
+      command.current.axisKey !== axisKey
     )
-      command.current = { kind, comparison: selectedComparison, key: crypto.randomUUID() }
+      command.current = { kind, comparison: selectedComparison, axisKey, key: crypto.randomUUID() }
     setBusy(true)
     setMessage('')
     try {
@@ -155,6 +203,7 @@ function AnalysisTarget({ api, view, canEvaluate, onDenied }: Props) {
           commandId: command.current.key,
           analysisKind: kind,
           parameters,
+          ...(axisPolicyPin ? { axisPolicyPin } : {}),
           ...(selectedComparison ? { comparisonEvaluationRunId: selectedComparison } : {}),
         },
         controller.signal,
@@ -221,7 +270,11 @@ function AnalysisTarget({ api, view, canEvaluate, onDenied }: Props) {
       {message && (
         <div>
           <p role="alert">{message}</p>
-          <ScreenAction unavailable={busy} onClick={() => setRetry((v) => v + 1)}>
+          <ScreenAction
+            unavailable={busy}
+            unavailableReason={'요청을 처리하고 있습니다.'}
+            onClick={() => setRetry((v) => v + 1)}
+          >
             분석 다시 조회
           </ScreenAction>
         </div>
@@ -254,7 +307,11 @@ function AnalysisTarget({ api, view, canEvaluate, onDenied }: Props) {
         </label>
       )}
       {pending && canEvaluate && (
-        <ScreenAction unavailable={busy} onClick={() => void cancel()}>
+        <ScreenAction
+          unavailable={busy}
+          unavailableReason={'요청을 처리하고 있습니다.'}
+          onClick={() => void cancel()}
+        >
           분석 취소
         </ScreenAction>
       )}
@@ -293,6 +350,15 @@ function AnalysisTarget({ api, view, canEvaluate, onDenied }: Props) {
             ))}
           </ul>
         </ScreenPanel>
+      )}
+      {status?.sensitivityModel && (
+        <DecisionSensitivityAxisControls
+          api={api}
+          view={view}
+          canEvaluate={canEvaluate && !busy && !pending}
+          onDenied={onDenied}
+          onStart={(fixed, axis) => void start('sensitivity', { view: fixed, axis })}
+        />
       )}
       <DecisionAnalysisGraphs
         costGraphs={costOutput?.analysisKind === 'cost_graphs' ? costOutput.document : null}

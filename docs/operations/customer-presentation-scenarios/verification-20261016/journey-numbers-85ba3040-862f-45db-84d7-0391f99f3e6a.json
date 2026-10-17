@@ -1,0 +1,703 @@
+{
+  "format": "independent-journey-arithmetic/1",
+  "sources": [
+    {
+      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\customer-presentation-scenarios\\verification-20261016\\CJ01-A03-saved-replay.json",
+      "sha256": "7dc1a921711a227f799658cde6209cee79f9a02dfabc85fa7f33997e2a919d24"
+    },
+    {
+      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\customer-presentation-scenarios\\verification-20261016\\CJ02-operating-stage.json",
+      "sha256": "2da72448dc08fa3f77653e38bb02d7cda5a36e9d44ceefbb1fdc4294f160d559"
+    },
+    {
+      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\customer-presentation-scenarios\\verification-20261016\\CJ03-C06-completed.json",
+      "sha256": "8145515126c1b78f9f34c7a07db87b30094daeaa522fb3564e7869c32eb991da"
+    },
+    {
+      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\customer-presentation-scenarios\\verification-20261016\\CJ04-allocation-stage.json",
+      "sha256": "ed5e449b763560664e5517dfb830f21a28141ff1514a62ee74351bf97c68f815"
+    },
+    {
+      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\customer-presentation-scenarios\\verification-20261016\\CJ05-late-native-response.json",
+      "sha256": "c1eb2e7c171e571cd8ee39978973663a744c427bf7a6aad7fc3ad0fc00c2b110"
+    },
+    {
+      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\customer-presentation-scenarios\\verification-20261016\\CJ06-F04-recovered.json",
+      "sha256": "2a8ba0725826fc433f4aa7dc7dc8eaefa49fdf1bfd5945f9876b70731a378aae"
+    },
+    {
+      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\customer-presentation-scenarios\\verification-20261016\\CJ07-G03-corrected.json",
+      "sha256": "47f5a9c5882468d4abcd5678cd85b47b5aaf98a2db15295ac10b74f9a724cbc9"
+    },
+    {
+      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\customer-presentation-scenarios\\verification-20261016\\CJ08-H02-confirmed.json",
+      "sha256": "17dc5ccb0f923da07d0c758918f6743a3920ed4f131036b0874771ee30707192"
+    },
+    {
+      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\customer-presentation-scenarios\\verification-20261016\\H03-current-input-15ee7b4c-dfd1-4628-8d3b-9044b01973f6.json",
+      "sha256": "0d1458786de5f74eace70beebecec00f95819df69a9c9b97559327036652ea0a"
+    },
+    {
+      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\customer-presentation-scenarios\\verification-20261016\\CJ09-product-I01.json",
+      "sha256": "68bc7cc6249c92614e948077f530c86ac6dc02cbd3d879c4a989cf0c690ef496"
+    },
+    {
+      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\customer-presentation-scenarios\\verification-20261016\\CJ09-I02-tiers.json",
+      "sha256": "0ecc98bb3837da6149c6c32c38f55cab25125d9c7a23a7ce151b45fe1866b5dd"
+    },
+    {
+      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\customer-presentation-scenarios\\verification-20261016\\CJ09-I05-converted.json",
+      "sha256": "28d9979100b554a1de07bc2385c1f7150401f022ff0d6b9e8c9db76d9e65738a"
+    },
+    {
+      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\customer-presentation-scenarios\\verification-20261016\\CJ09-I06-confirmed.json",
+      "sha256": "ac64c873335aaf1938753ab1554e5f02d9404f2cce12e798b79752bdf2330fdb"
+    },
+    {
+      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\customer-presentation-scenarios\\verification-20261016\\CJ10-input-revision.json",
+      "sha256": "6a4ca1c1f19f01f42e4cb59a2d3499be1c7f060906357787e5997b2a9f4dee84"
+    },
+    {
+      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\customer-presentation-scenarios\\verification-20261016\\CJ10-frozen.json",
+      "sha256": "32207b251278536ce425d20d7fdeeab5c30ea61c9dd29def23bcb5d463f7f1cd"
+    },
+    {
+      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\customer-presentation-scenarios\\verification-20261016\\CJ11-J03-reserved.json",
+      "sha256": "2f840f985d82c574b1810879580711fcef3a33d057f2b9af784bf6f7b3007134"
+    },
+    {
+      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\customer-presentation-scenarios\\verification-20261016\\CJ12-J06-lawful-evaluation.json",
+      "sha256": "00e1ac9f9bc77e497d6360b6d991ceccb88326f0b00324b70e4ab125554678d4"
+    }
+  ],
+  "checks": [
+    {
+      "journey": "CJ-01",
+      "path": "baselineInputTokens",
+      "actual": "120",
+      "expected": "120",
+      "basis": "고정 Sonnet 단가 3/15 USD와 요청·입력·출력 토큰",
+      "passed": true
+    },
+    {
+      "journey": "CJ-01",
+      "path": "comparisonInputTokens",
+      "actual": "675",
+      "expected": "675",
+      "basis": "고정 Sonnet 단가 3/15 USD와 요청·입력·출력 토큰",
+      "passed": true
+    },
+    {
+      "journey": "CJ-01",
+      "path": "replay.noWrites",
+      "actual": true,
+      "expected": true,
+      "basis": "동일 키의 재전송은 중복 업무 저장이 아님",
+      "passed": true
+    },
+    {
+      "journey": "CJ-02",
+      "path": "0.6.netMinutes",
+      "actual": "-4800",
+      "expected": "-4800.0",
+      "basis": "채택·미채택의 독립 분/재시도 호출/토큰 계산",
+      "passed": true
+    },
+    {
+      "journey": "CJ-02",
+      "path": "0.6.calls",
+      "actual": "22000",
+      "expected": "22000.0",
+      "basis": "채택·미채택의 독립 분/재시도 호출/토큰 계산",
+      "passed": true
+    },
+    {
+      "journey": "CJ-02",
+      "path": "0.6.inputTokens",
+      "actual": "66000000",
+      "expected": "66000000.0",
+      "basis": "채택·미채택의 독립 분/재시도 호출/토큰 계산",
+      "passed": true
+    },
+    {
+      "journey": "CJ-02",
+      "path": "0.6.outputTokens",
+      "actual": "11000000",
+      "expected": "11000000.0",
+      "basis": "채택·미채택의 독립 분/재시도 호출/토큰 계산",
+      "passed": true
+    },
+    {
+      "journey": "CJ-02",
+      "path": "0.648.netMinutes",
+      "actual": "0",
+      "expected": "0.000",
+      "basis": "채택·미채택의 독립 분/재시도 호출/토큰 계산",
+      "passed": true
+    },
+    {
+      "journey": "CJ-02",
+      "path": "0.648.calls",
+      "actual": "22000",
+      "expected": "22000.0",
+      "basis": "채택·미채택의 독립 분/재시도 호출/토큰 계산",
+      "passed": true
+    },
+    {
+      "journey": "CJ-02",
+      "path": "0.648.inputTokens",
+      "actual": "66000000",
+      "expected": "66000000.0",
+      "basis": "채택·미채택의 독립 분/재시도 호출/토큰 계산",
+      "passed": true
+    },
+    {
+      "journey": "CJ-02",
+      "path": "0.648.outputTokens",
+      "actual": "11000000",
+      "expected": "11000000.0",
+      "basis": "채택·미채택의 독립 분/재시도 호출/토큰 계산",
+      "passed": true
+    },
+    {
+      "journey": "CJ-02",
+      "path": "0.648.netMinutes",
+      "actual": "0",
+      "expected": "0.000",
+      "basis": "채택·미채택의 독립 분/재시도 호출/토큰 계산",
+      "passed": true
+    },
+    {
+      "journey": "CJ-02",
+      "path": "0.648.calls",
+      "actual": "25000",
+      "expected": "25000.00",
+      "basis": "채택·미채택의 독립 분/재시도 호출/토큰 계산",
+      "passed": true
+    },
+    {
+      "journey": "CJ-02",
+      "path": "0.648.inputTokens",
+      "actual": "75000000",
+      "expected": "75000000.00",
+      "basis": "채택·미채택의 독립 분/재시도 호출/토큰 계산",
+      "passed": true
+    },
+    {
+      "journey": "CJ-02",
+      "path": "0.648.outputTokens",
+      "actual": "12500000",
+      "expected": "12500000.00",
+      "basis": "채택·미채택의 독립 분/재시도 호출/토큰 계산",
+      "passed": true
+    },
+    {
+      "journey": "CJ-03",
+      "path": "completedCost",
+      "actual": "800000",
+      "expected": "800000",
+      "basis": "API30만원+인력20만원+입력한 보안·교육",
+      "passed": true
+    },
+    {
+      "journey": "CJ-04",
+      "path": "CS-D01.allocation.632fad0d-1e54-4d9e-bafa-2f6f96116d1f",
+      "actual": "300000",
+      "expected": "300000",
+      "basis": "최소 단위 절사와 최대 나머지·ID 순서의 독립 반올림",
+      "passed": true
+    },
+    {
+      "journey": "CJ-04",
+      "path": "CS-D01.allocation.69273a07-2554-4faa-bc61-73efeb0e0796",
+      "actual": "500000",
+      "expected": "500000",
+      "basis": "최소 단위 절사와 최대 나머지·ID 순서의 독립 반올림",
+      "passed": true
+    },
+    {
+      "journey": "CJ-04",
+      "path": "CS-D01.unallocated",
+      "actual": "200000",
+      "expected": "200000",
+      "basis": "원천−배부 합계",
+      "passed": true
+    },
+    {
+      "journey": "CJ-04",
+      "path": "CS-D02.allocation.4bf25d89-acb3-4fe2-b70d-311a71f3e9c8",
+      "actual": "500000",
+      "expected": "500000",
+      "basis": "최소 단위 절사와 최대 나머지·ID 순서의 독립 반올림",
+      "passed": true
+    },
+    {
+      "journey": "CJ-04",
+      "path": "CS-D02.allocation.632fad0d-1e54-4d9e-bafa-2f6f96116d1f",
+      "actual": "200000",
+      "expected": "200000",
+      "basis": "최소 단위 절사와 최대 나머지·ID 순서의 독립 반올림",
+      "passed": true
+    },
+    {
+      "journey": "CJ-04",
+      "path": "CS-D02.allocation.69273a07-2554-4faa-bc61-73efeb0e0796",
+      "actual": "300000",
+      "expected": "300000",
+      "basis": "최소 단위 절사와 최대 나머지·ID 순서의 독립 반올림",
+      "passed": true
+    },
+    {
+      "journey": "CJ-04",
+      "path": "CS-D02.unallocated",
+      "actual": "0",
+      "expected": "0",
+      "basis": "원천−배부 합계",
+      "passed": true
+    },
+    {
+      "journey": "CJ-04",
+      "path": "CS-D03.allocation.4bf25d89-acb3-4fe2-b70d-311a71f3e9c8",
+      "actual": "51",
+      "expected": "51",
+      "basis": "최소 단위 절사와 최대 나머지·ID 순서의 독립 반올림",
+      "passed": true
+    },
+    {
+      "journey": "CJ-04",
+      "path": "CS-D03.allocation.632fad0d-1e54-4d9e-bafa-2f6f96116d1f",
+      "actual": "25",
+      "expected": "25",
+      "basis": "최소 단위 절사와 최대 나머지·ID 순서의 독립 반올림",
+      "passed": true
+    },
+    {
+      "journey": "CJ-04",
+      "path": "CS-D03.allocation.69273a07-2554-4faa-bc61-73efeb0e0796",
+      "actual": "25",
+      "expected": "25",
+      "basis": "최소 단위 절사와 최대 나머지·ID 순서의 독립 반올림",
+      "passed": true
+    },
+    {
+      "journey": "CJ-04",
+      "path": "CS-D03.unallocated",
+      "actual": "0",
+      "expected": "0",
+      "basis": "원천−배부 합계",
+      "passed": true
+    },
+    {
+      "journey": "CJ-04",
+      "path": "CS-D06.allocation.09cc83cc-8eeb-444d-8de6-64fa3a08fb72",
+      "actual": "400000",
+      "expected": "400000",
+      "basis": "최소 단위 절사와 최대 나머지·ID 순서의 독립 반올림",
+      "passed": true
+    },
+    {
+      "journey": "CJ-04",
+      "path": "CS-D06.allocation.af74eb0f-c142-43fe-80d7-1c690c9c0952",
+      "actual": "600000",
+      "expected": "600000",
+      "basis": "최소 단위 절사와 최대 나머지·ID 순서의 독립 반올림",
+      "passed": true
+    },
+    {
+      "journey": "CJ-04",
+      "path": "CS-D06.unallocated",
+      "actual": "0",
+      "expected": "0",
+      "basis": "원천−배부 합계",
+      "passed": true
+    },
+    {
+      "journey": "CJ-05",
+      "path": "unchangedAfterOldResponse",
+      "actual": true,
+      "expected": true,
+      "basis": "늦은 실제 응답 뒤 현재 결과·업무 행 불변",
+      "passed": true
+    },
+    {
+      "journey": "CJ-05",
+      "path": "noWrites",
+      "actual": true,
+      "expected": true,
+      "basis": "늦은 실제 응답 뒤 현재 결과·업무 행 불변",
+      "passed": true
+    },
+    {
+      "journey": "CJ-05",
+      "path": "currentAsOf",
+      "actual": "2026-11-01T00:00:00+09:00",
+      "expected": "2026-11-01T00:00:00+09:00",
+      "basis": "현재 입력은11월이며10월의 늦은 결과로 교체되지 않음",
+      "passed": true
+    },
+    {
+      "journey": "CJ-06",
+      "path": "cash",
+      "actual": "11000000",
+      "expected": "11000000",
+      "basis": "검색400만원+개발500만원+고정 공유 기반200만원을 한번만 합산",
+      "passed": true
+    },
+    {
+      "journey": "CJ-06",
+      "path": "labor",
+      "actual": "9000",
+      "expected": "9000",
+      "basis": "세 후보의 도입 공수",
+      "passed": true
+    },
+    {
+      "journey": "CJ-06",
+      "path": "dependencies",
+      "actual": [],
+      "expected": [],
+      "basis": "필수 공유 기반을 실제 포함한 새 조합",
+      "passed": true
+    },
+    {
+      "journey": "CJ-06",
+      "path": "status",
+      "actual": "unknown",
+      "expected": "unknown",
+      "basis": "품질 미확인은 비용·의존 복구만으로 해소되지 않음",
+      "passed": true
+    },
+    {
+      "journey": "CJ-07",
+      "path": "actualCost",
+      "actual": "1050000",
+      "expected": "1050000",
+      "basis": "실제 정정 입력105만원",
+      "passed": true
+    },
+    {
+      "journey": "CJ-07",
+      "path": "delta",
+      "actual": "50000",
+      "expected": "50000",
+      "basis": "동일 기간·KRW 원가105만원−계획100만원",
+      "passed": true
+    },
+    {
+      "journey": "CJ-07",
+      "path": "parent",
+      "actual": true,
+      "expected": true,
+      "basis": "새 정정 비교는 과거 비교에 연결",
+      "passed": true
+    },
+    {
+      "journey": "CJ-08",
+      "path": "jointBounds",
+      "actual": true,
+      "expected": true,
+      "basis": "직접 공동 통과960은1000모집단의 교집합 범위",
+      "passed": true
+    },
+    {
+      "journey": "CJ-08",
+      "path": "attemptRows",
+      "actual": 1250,
+      "expected": 1250,
+      "basis": "원시 시도 행은1250개를 보존",
+      "passed": true
+    },
+    {
+      "journey": "CJ-08",
+      "path": "uniqueOutcome",
+      "actual": "950",
+      "expected": "950",
+      "basis": "같은 결과의 두 accepted 시도를 고유 ID로 한번만 집계",
+      "passed": true
+    },
+    {
+      "journey": "CJ-08",
+      "path": "uniqueExpected",
+      "actual": 950,
+      "expected": 950,
+      "basis": "시도1250개와 고유 완료950개를 구분",
+      "passed": true
+    },
+    {
+      "journey": "CJ-09",
+      "path": "expectedRevenue",
+      "actual": "295000",
+      "expected": "295000",
+      "basis": "저장한 요금 구간·포함량·할인·환불·지원비·제공량의 독립 계산",
+      "passed": true
+    },
+    {
+      "journey": "CJ-09",
+      "path": "scopeMargin",
+      "actual": "95000",
+      "expected": "95000",
+      "basis": "저장한 요금 구간·포함량·할인·환불·지원비·제공량의 독립 계산",
+      "passed": true
+    },
+    {
+      "journey": "CJ-09",
+      "path": "deliveredUnits",
+      "actual": "1000",
+      "expected": "1000",
+      "basis": "저장한 요금 구간·포함량·할인·환불·지원비·제공량의 독립 계산",
+      "passed": true
+    },
+    {
+      "journey": "CJ-09",
+      "path": "effectiveCompletionUnits",
+      "actual": "1000",
+      "expected": "1000",
+      "basis": "저장한 요금 구간·포함량·할인·환불·지원비·제공량의 독립 계산",
+      "passed": true
+    },
+    {
+      "journey": "CJ-09",
+      "path": "unitCost",
+      "actual": "200",
+      "expected": "200",
+      "basis": "저장한 요금 구간·포함량·할인·환불·지원비·제공량의 독립 계산",
+      "passed": true
+    },
+    {
+      "journey": "CJ-09",
+      "path": "costPerEffectiveCompletion",
+      "actual": "200",
+      "expected": "200",
+      "basis": "저장한 요금 구간·포함량·할인·환불·지원비·제공량의 독립 계산",
+      "passed": true
+    },
+    {
+      "journey": "CJ-09",
+      "path": "observedRevenue",
+      "actual": null,
+      "expected": null,
+      "basis": "예상 수익을 관측 매출로 승격하지 않음",
+      "passed": true
+    },
+    {
+      "journey": "CJ-09",
+      "path": "expectedRevenue",
+      "actual": "160000",
+      "expected": "160000",
+      "basis": "저장한 요금 구간·포함량·할인·환불·지원비·제공량의 독립 계산",
+      "passed": true
+    },
+    {
+      "journey": "CJ-09",
+      "path": "scopeMargin",
+      "actual": "10000",
+      "expected": "10000",
+      "basis": "저장한 요금 구간·포함량·할인·환불·지원비·제공량의 독립 계산",
+      "passed": true
+    },
+    {
+      "journey": "CJ-09",
+      "path": "deliveredUnits",
+      "actual": "1200",
+      "expected": "1200",
+      "basis": "저장한 요금 구간·포함량·할인·환불·지원비·제공량의 독립 계산",
+      "passed": true
+    },
+    {
+      "journey": "CJ-09",
+      "path": "effectiveCompletionUnits",
+      "actual": "1200",
+      "expected": "1200",
+      "basis": "저장한 요금 구간·포함량·할인·환불·지원비·제공량의 독립 계산",
+      "passed": true
+    },
+    {
+      "journey": "CJ-09",
+      "path": "unitCost",
+      "actual": "125",
+      "expected": "125",
+      "basis": "저장한 요금 구간·포함량·할인·환불·지원비·제공량의 독립 계산",
+      "passed": true
+    },
+    {
+      "journey": "CJ-09",
+      "path": "costPerEffectiveCompletion",
+      "actual": "125",
+      "expected": "125",
+      "basis": "저장한 요금 구간·포함량·할인·환불·지원비·제공량의 독립 계산",
+      "passed": true
+    },
+    {
+      "journey": "CJ-09",
+      "path": "observedRevenue",
+      "actual": null,
+      "expected": null,
+      "basis": "예상 수익을 관측 매출로 승격하지 않음",
+      "passed": true
+    },
+    {
+      "journey": "CJ-09",
+      "path": "expectedRevenue",
+      "actual": "280000",
+      "expected": "280000",
+      "basis": "저장한 요금 구간·포함량·할인·환불·지원비·제공량의 독립 계산",
+      "passed": true
+    },
+    {
+      "journey": "CJ-09",
+      "path": "scopeMargin",
+      "actual": "130000",
+      "expected": "130000",
+      "basis": "저장한 요금 구간·포함량·할인·환불·지원비·제공량의 독립 계산",
+      "passed": true
+    },
+    {
+      "journey": "CJ-09",
+      "path": "deliveredUnits",
+      "actual": "100",
+      "expected": "100",
+      "basis": "저장한 요금 구간·포함량·할인·환불·지원비·제공량의 독립 계산",
+      "passed": true
+    },
+    {
+      "journey": "CJ-09",
+      "path": "effectiveCompletionUnits",
+      "actual": "100",
+      "expected": "100",
+      "basis": "저장한 요금 구간·포함량·할인·환불·지원비·제공량의 독립 계산",
+      "passed": true
+    },
+    {
+      "journey": "CJ-09",
+      "path": "unitCost",
+      "actual": "1500",
+      "expected": "1500",
+      "basis": "저장한 요금 구간·포함량·할인·환불·지원비·제공량의 독립 계산",
+      "passed": true
+    },
+    {
+      "journey": "CJ-09",
+      "path": "costPerEffectiveCompletion",
+      "actual": "1500",
+      "expected": "1500",
+      "basis": "저장한 요금 구간·포함량·할인·환불·지원비·제공량의 독립 계산",
+      "passed": true
+    },
+    {
+      "journey": "CJ-09",
+      "path": "observedRevenue",
+      "actual": null,
+      "expected": null,
+      "basis": "예상 수익을 관측 매출로 승격하지 않음",
+      "passed": true
+    },
+    {
+      "journey": "CJ-09",
+      "path": "recognizedRevenue",
+      "actual": "240000",
+      "expected": "240000",
+      "basis": "고정 거래 총액−할인−환불",
+      "passed": true
+    },
+    {
+      "journey": "CJ-10",
+      "path": "baseline.cost",
+      "actual": "1000000",
+      "expected": "1000000",
+      "basis": "저장 요청의 독립 직접비 행 합계",
+      "passed": true
+    },
+    {
+      "journey": "CJ-10",
+      "path": "baseline.minutes",
+      "actual": "8000",
+      "expected": "8000",
+      "basis": "같은 고정 후보의 공수 입력 합계",
+      "passed": true
+    },
+    {
+      "journey": "CJ-10",
+      "path": "baseline.scope",
+      "actual": "direct_only",
+      "expected": "direct_only",
+      "basis": "직접비를 전체 TCA로 승격하지 않음",
+      "passed": true
+    },
+    {
+      "journey": "CJ-10",
+      "path": "alternative.cost",
+      "actual": "700000",
+      "expected": "700000",
+      "basis": "저장 요청의 독립 직접비 행 합계",
+      "passed": true
+    },
+    {
+      "journey": "CJ-10",
+      "path": "alternative.minutes",
+      "actual": "6000",
+      "expected": "6000",
+      "basis": "같은 고정 후보의 공수 입력 합계",
+      "passed": true
+    },
+    {
+      "journey": "CJ-10",
+      "path": "alternative.scope",
+      "actual": "direct_only",
+      "expected": "direct_only",
+      "basis": "직접비를 전체 TCA로 승격하지 않음",
+      "passed": true
+    },
+    {
+      "journey": "CJ-11",
+      "path": "remaining",
+      "actual": "12163.936",
+      "expected": "12163.936000000001513399183750152587890625",
+      "basis": "승인 입력 한도85,000−요청한 예약72,836.064 USD",
+      "passed": false
+    },
+    {
+      "journey": "CJ-11",
+      "path": "paid",
+      "actual": "0",
+      "expected": "0",
+      "basis": "예약·연결은 실제 지급이 아님",
+      "passed": true
+    },
+    {
+      "journey": "CJ-11",
+      "path": "reconcile",
+      "actual": "85000.000",
+      "expected": "85000",
+      "basis": "같은 통화의 사용+잔여=한도",
+      "passed": true
+    }
+  ],
+  "errors": [
+    {
+      "journey": "CJ-11",
+      "path": "remaining",
+      "actual": "12163.936",
+      "expected": "12163.936000000001513399183750152587890625",
+      "basis": "승인 입력 한도85,000−요청한 예약72,836.064 USD",
+      "passed": false
+    },
+    {
+      "kind": "checker_error",
+      "message": "KeyError('includedInEconomicEventKey')"
+    }
+  ],
+  "journeys": [
+    "CJ-01",
+    "CJ-02",
+    "CJ-03",
+    "CJ-04",
+    "CJ-05",
+    "CJ-06",
+    "CJ-07",
+    "CJ-08",
+    "CJ-09",
+    "CJ-10",
+    "CJ-11"
+  ],
+  "note": "새 입력의 산술·상태 관계를 확인합니다. API·저장·재방문·권한·실행 환경은 각 여정의 원시 증거와 함께 판정합니다."
+}

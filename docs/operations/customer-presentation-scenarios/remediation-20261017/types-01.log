@@ -1,0 +1,13 @@
+
+> ai-cost-dashboard@0.1.0 typecheck C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> tsc --noEmit
+
+src/application/enterprise/use-cases/read-presentation-cases.ts(184,24): error TS2683: 'this' implicitly has type 'any' because it does not have a type annotation.
+src/application/enterprise/use-cases/read-presentation-cases.ts(185,27): error TS2683: 'this' implicitly has type 'any' because it does not have a type annotation.
+test/support/presentation-full-seed.ts(263,52): error TS2322: Type 'EnterpriseUnitOfWork' is not assignable to type 'EnterpriseObservationUnitOfWork'.
+  Types of property 'readSnapshot' are incompatible.
+    Type '<T>(work: (tx: EnterpriseReadPorts) => Promise<T>) => Promise<T>' is not assignable to type '<T>(work: (tx: ObservationReadPorts) => Promise<T>) => Promise<T>'.
+      Types of parameters 'work' and 'work' are incompatible.
+        Types of parameters 'tx' and 'tx' are incompatible.
+          Type 'EnterpriseReadPorts' is missing the following properties from type 'ObservationReadPorts': observations, observationRights, observationReferences
+ ELIFECYCLE  Command failed with exit code 2.

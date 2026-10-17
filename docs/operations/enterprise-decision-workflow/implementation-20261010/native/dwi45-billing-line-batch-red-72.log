@@ -1,0 +1,80 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/infrastructure/db/billing-line-batch.test.ts (6 tests | 6 failed) 13ms
+   × 같은 조직·모드의 부재 조회를 한 번에 묶고 다음 호출은 다시 조회합니다 8ms
+   × 조회된 각 고정 binding은 기존 load·checkLine과 ancestor 검증에 전달합니다 1ms
+   × 고정 binding이 없는 billing prefix 항목은 거부합니다 1ms
+   × 고정 binding이 없는 billing tag 항목은 거부합니다 1ms
+   × 다른 조직의 행은 고정 proof 로드 전에 거부합니다 1ms
+   × 서로 다른 조직은 독립된 SQL 범위로 읽습니다 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/infrastructure/db/billing-line-batch.test.ts > 같은 조직·모드의 부재 조회를 한 번에 묶고 다음 호출은 다시 조회합니다
+TypeError: f.repo.verifyLines is not a function
+ ❯ test/unit/infrastructure/db/billing-line-batch.test.ts:23:16
+     21| it('같은 조직·모드의 부재 조회를 한 번에 묶고 다음 호출은 다시 조회합니다', async () => {
+     22|   const f = setup()
+     23|   await f.repo.verifyLines(f.lines)
+       |                ^
+     24|   expect(f.execute).toHaveBeenCalledTimes(1)
+     25|   await f.repo.verifyLines(f.lines)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  |node| test/unit/infrastructure/db/billing-line-batch.test.ts > 조회된 각 고정 binding은 기존 load·checkLine과 ancestor 검증에 전달합니다
+TypeError: f.repo.verifyLines is not a function
+ ❯ test/unit/infrastructure/db/billing-line-batch.test.ts:37:16
+     35|   f.rows.push({id:id(700),organization_id:f.boundary.organizationId,da…
+     36|   const ancestors = new Set([id(699)])
+     37|   await f.repo.verifyLines(f.lines,ancestors)
+       |                ^
+     38|   expect(f.load).toHaveBeenCalledTimes(2)
+     39|   expect(f.load).toHaveBeenCalledWith(f.lines[0],id(700),ancestors)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  |node| test/unit/infrastructure/db/billing-line-batch.test.ts > 고정 binding이 없는 billing prefix 항목은 거부합니다
+ FAIL  |node| test/unit/infrastructure/db/billing-line-batch.test.ts > 고정 binding이 없는 billing tag 항목은 거부합니다
+TypeError: f.repo.verifyLines is not a function
+ ❯ test/unit/infrastructure/db/billing-line-batch.test.ts:48:23
+     46|   const f = setup()
+     47|   const line = reason==='prefix' ? {...f.lines[0]!,sourceLineKey:'bill…
+     48|   await expect(f.repo.verifyLines([line])).rejects.toMatchObject({code…
+       |                       ^
+     49| })
+     50| it('다른 조직의 행은 고정 proof 로드 전에 거부합니다', async () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  |node| test/unit/infrastructure/db/billing-line-batch.test.ts > 다른 조직의 행은 고정 proof 로드 전에 거부합니다
+TypeError: f.repo.verifyLines is not a function
+ ❯ test/unit/infrastructure/db/billing-line-batch.test.ts:53:23
+     51|   const f = setup()
+     52|   f.rows.push({id:id(700),organization_id:id(701),data_mode:f.boundary…
+     53|   await expect(f.repo.verifyLines(f.lines)).rejects.toMatchObject({cod…
+       |                       ^
+     54|   expect(f.load).not.toHaveBeenCalled()
+     55| })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  |node| test/unit/infrastructure/db/billing-line-batch.test.ts > 서로 다른 조직은 독립된 SQL 범위로 읽습니다
+TypeError: f.repo.verifyLines is not a function
+ ❯ test/unit/infrastructure/db/billing-line-batch.test.ts:58:16
+     56| it('서로 다른 조직은 독립된 SQL 범위로 읽습니다', async () => {
+     57|   const f = setup()
+     58|   await f.repo.verifyLines([f.lines[0]!,{...f.lines[1]!,organizationId…
+       |                ^
+     59|   expect(f.execute).toHaveBeenCalledTimes(2)
+     60| })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  6 failed (6)
+   Start at  09:40:19
+   Duration  6.31s (transform 77%, import 23%)
+

@@ -1,0 +1,119 @@
+{
+  "critiqueEvidenceId": "ev-0101",
+  "score": 26,
+  "maxScore": 40,
+  "p1Count": 2,
+  "records": [
+    {
+      "args": [
+        "finding",
+        "add",
+        "--scope",
+        "main",
+        "--dimension",
+        "craft",
+        "--severity",
+        "major",
+        "--screen",
+        "X01",
+        "--claim",
+        "390px 근거 drawer의 내부 폭이374px보다 큰626px이고 열림 scrollLeft252로 제목·지문 앞부분이 잘립니다.",
+        "--impact",
+        "모바일에서 고정 원천과 제약의 제목·지문을 처음부터 읽기 어렵습니다.",
+        "--fix",
+        "impeccable adapt: X01 원문 문단에 기존 줄바꿈 방식을 적용하고 내부 폭·전체 원문·초점을 확인합니다.",
+        "--evidence",
+        "ev-0101"
+      ],
+      "exitCode": 0,
+      "stdout": "{\n  \"id\": \"r-1\",\n  \"status\": \"open\",\n  \"severity\": \"MAJOR\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "finding",
+        "add",
+        "--scope",
+        "main",
+        "--dimension",
+        "craft",
+        "--severity",
+        "major",
+        "--screen",
+        "S 투자 조합",
+        "--claim",
+        "상태·비용·승인 설명의 일반 본문에 unknown·COST_SCOPE_UNCONFIRMED·feasible/full_tca/head 원문 코드가 남습니다.",
+        "--impact",
+        "미확인과 조건 충족·비용 범위·승인 참조를 업무 의미로 구분하기 어렵습니다.",
+        "--fix",
+        "impeccable clarify: 원뜻과 숫자를 유지한 한국어 설명을 표시하고 같은 원문은 기본으로 접힌 근거에 보존합니다.",
+        "--evidence",
+        "ev-0101"
+      ],
+      "exitCode": 0,
+      "stdout": "{\n  \"id\": \"r-2\",\n  \"status\": \"open\",\n  \"severity\": \"MAJOR\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "finding",
+        "add",
+        "--scope",
+        "main",
+        "--dimension",
+        "craft",
+        "--severity",
+        "minor",
+        "--screen",
+        "현대 D01",
+        "--claim",
+        "대안 구성·상세 근거의 내부 이동 링크 대상 ID가 현재 D01 본문에 없습니다.",
+        "--impact",
+        "링크를 눌러도 기대한 본문 위치로 이동하지 않습니다.",
+        "--fix",
+        "impeccable clarify: 현재 화면에서 유효한 내부 이동과 별도 업무 경로를 대사합니다.",
+        "--evidence",
+        "ev-0101"
+      ],
+      "exitCode": 0,
+      "stdout": "{\n  \"id\": \"r-3\",\n  \"status\": \"open\",\n  \"severity\": \"MINOR\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "finding",
+        "add",
+        "--scope",
+        "main",
+        "--dimension",
+        "craft",
+        "--severity",
+        "minor",
+        "--screen",
+        "S 투자 조합",
+        "--claim",
+        "390px S의 긴 편집·승인 양식 뒤에 고정 판정과 다음 행동이 배치됩니다.",
+        "--impact",
+        "현재 판단을 읽기 위해 긴 입력 구간을 지나야 합니다.",
+        "--fix",
+        "impeccable layout: 승인된 범위에서 판단과 다음 행동의 순서를 검토하고 변경 범위를 별도로 기록합니다.",
+        "--evidence",
+        "ev-0101"
+      ],
+      "exitCode": 0,
+      "stdout": "{\n  \"id\": \"r-4\",\n  \"status\": \"open\",\n  \"severity\": \"MINOR\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "repair"
+      ],
+      "exitCode": 0,
+      "stdout": "{\n  \"may_continue\": false,\n  \"code\": \"stalled\",\n  \"detail\": \"2회 연속으로 중대한 문제 수가 줄지 않았다.\"\n}\n",
+      "stderr": ""
+    }
+  ],
+  "productEdited": false,
+  "wholeQualityPassed": false,
+  "implementationAccepted": false
+}

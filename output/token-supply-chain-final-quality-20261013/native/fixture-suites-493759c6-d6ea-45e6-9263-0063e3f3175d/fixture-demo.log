@@ -1,0 +1,121 @@
+
+Running 18 tests using 1 worker
+
+(node:74592) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   1 [chromium] › test\e2e\enterprise-ui\followup.spec.ts:16:5 › EE-UX-08 모바일 전환 동시 갱신·고정·재방문·취소·반복 클릭 (1.4s)
+(node:47752) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  2 [chromium] › test\e2e\enterprise-ui\followup.spec.ts:63:5 › EE-UX-13 수요 초과 보존·정책 고정·재방문·두 탭 충돌 후 입력 유지 (2.5s)
+  ok  3 [chromium] › test\e2e\enterprise-ui\followup.spec.ts:113:5 › EE-UX-14 중복 배정·역할 불일치·별도 단계·관측 선행·재방문 (1.9s)
+  ok  4 [chromium] › test\e2e\enterprise-ui\followup.spec.ts:163:5 › TC 원장·현금·공급 검토 저장·공개 출처·0분모·키보드 상세 (2.0s)
+  x   5 [chromium] › test\e2e\enterprise-ui\followup.spec.ts:227:5 › 후속 패널의 실제 Chrome 200%·Tab/ShiftTab·모바일 폭·초점 복귀 (3.0m)
+(node:81700) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  6 [chromium] › test\e2e\enterprise-ui\screens.spec.ts:28:7 › 11화면의 1920x1080 실제 Chromium 범위·넘침 (3.4s)
+  ok  7 [chromium] › test\e2e\enterprise-ui\screens.spec.ts:28:7 › 11화면의 2560x1440 실제 Chromium 범위·넘침 (3.3s)
+  ok  8 [chromium] › test\e2e\enterprise-ui\screens.spec.ts:28:7 › 11화면의 1440x900 실제 Chromium 범위·넘침 (4.4s)
+  ok  9 [chromium] › test\e2e\enterprise-ui\screens.spec.ts:28:7 › 11화면의 1536x864 실제 Chromium 범위·넘침 (3.0s)
+  ok 10 [chromium] › test\e2e\enterprise-ui\screens.spec.ts:28:7 › 11화면의 390x844 실제 Chromium 범위·넘침 (3.9s)
+  ok 11 [chromium] › test\e2e\enterprise-ui\screens.spec.ts:28:7 › 11화면의 320x844 실제 Chromium 범위·넘침 (3.0s)
+  ok 12 [chromium] › test\e2e\enterprise-ui\screens.spec.ts:28:7 › 11화면의 768x900 실제 Chromium 범위·넘침 (3.8s)
+  ok 13 [chromium] › test\e2e\enterprise-ui\screens.spec.ts:55:5 › S10 실제 저장·재방문·정정·반복 클릭·취소·뒤로가기·ESC (1.8s)
+  ok 14 [chromium] › test\e2e\enterprise-ui\screens.spec.ts:95:5 › S11 조건 저장과 재방문·미산정 입력 (999ms)
+  ok 15 [chromium] › test\e2e\enterprise-ui\screens.spec.ts:109:5 › S08/S09 저장·고정·선택 기록과 P01 일치 (1.9s)
+  ok 16 [chromium] › test\e2e\enterprise-ui\screens.spec.ts:143:5 › S11 합성 매출 확정·정정은 청구와 다른 저장 범위 (1.4s)
+  ok 17 [chromium] › test\e2e\enterprise-ui\screens.spec.ts:166:5 › K07 다중 탭 충돌·K09 저장 실패에도 입력·미리보기를 보존 (1.8s)
+  x  18 [chromium] › test\e2e\enterprise-ui\screens.spec.ts:204:5 › 11화면의 실제 브라우저 200% 확대·키보드·reduced motion (3.0m)
+
+
+  1) [chromium] › test\e2e\enterprise-ui\followup.spec.ts:16:5 › EE-UX-08 모바일 전환 동시 갱신·고정·재방문·취소·반복 클릭 
+
+    Error: locator.selectOption: Error: strict mode violation: getByRole('region', { name: '별도 계약 전환 계획' }).getByLabel('전환 월') resolved to 2 elements:
+        1) <select>…</select> aka getByLabel('전환 월2026-102026-112026-')
+        2) <select>…</select> aka getByLabel('해지 가능 시 중복 운영중복 없음전환 월 1개월')
+
+    Call log:
+      - waiting for getByRole('region', { name: '별도 계약 전환 계획' }).getByLabel('전환 월')
+
+
+      31 |   await expect(panel).toContainText('저장된 전환 월 2026-10')
+      32 |   expect(await generation(page, 'CONTRACT-TRANSITION')).toBe(1)
+    > 33 |   await panel.getByLabel('전환 월').selectOption('2026-12')
+         |                                  ^
+      34 |   await expect(button).toBeDisabled()
+      35 |   await panel.getByRole('button', { name: '전환 미리보기' }).click()
+      36 |   await expect(panel).toContainText('4,700,000원')
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\enterprise-ui\followup.spec.ts:33:34
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-493759c6-d6ea-45e6-9263-0063e3f3175d\demo\browser\enterprise-ui-followup-EE-UX-08-모바일-전환-동시-갱신·고정·재방문·취소·반복-클릭-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\token-supply-chain-final-quality-20261013\native\fixture-suites-493759c6-d6ea-45e6-9263-0063e3f3175d\demo\browser\enterprise-ui-followup-EE-UX-08-모바일-전환-동시-갱신·고정·재방문·취소·반복-클릭-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-493759c6-d6ea-45e6-9263-0063e3f3175d\demo\browser\enterprise-ui-followup-EE-UX-08-모바일-전환-동시-갱신·고정·재방문·취소·반복-클릭-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\token-supply-chain-final-quality-20261013\native\fixture-suites-493759c6-d6ea-45e6-9263-0063e3f3175d\demo\browser\enterprise-ui-followup-EE-UX-08-모바일-전환-동시-갱신·고정·재방문·취소·반복-클릭-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [chromium] › test\e2e\enterprise-ui\followup.spec.ts:227:5 › 후속 패널의 실제 Chrome 200%·Tab/ShiftTab·모바일 폭·초점 복귀 
+
+    TimeoutError: browserType.launchPersistentContext: Timeout 180000ms exceeded.
+    Call log:
+      - <launching> C:/Users/aquap/AppData/Local/ms-playwright/chromium-1243/chrome-win64/chrome.exe --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --window-size=1440,900 --user-data-dir=C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\output\token-supply-chain-final-quality-20261013\native\fixture-suites-493759c6-d6ea-45e6-9263-0063e3f3175d\demo\browser\enterprise-ui-followup-후속--8a427-0-·Tab-ShiftTab·모바일-폭·초점-복귀-chromium\followup-zoom --remote-debugging-pipe about:blank
+      - <launched> pid=95960
+
+
+      226 | })
+      227 | test('후속 패널의 실제 Chrome 200%·Tab/ShiftTab·모바일 폭·초점 복귀', async ({}, info) => {
+    > 228 |   const ctx = await chromium.launchPersistentContext(info.outputPath('followup-zoom'), {
+          |               ^
+      229 |     headless: true,
+      230 |     viewport: null,
+      231 |     deviceScaleFactor: undefined,
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\enterprise-ui\followup.spec.ts:228:15
+
+    Error Context: output\token-supply-chain-final-quality-20261013\native\fixture-suites-493759c6-d6ea-45e6-9263-0063e3f3175d\demo\browser\enterprise-ui-followup-후속--8a427-0-·Tab-ShiftTab·모바일-폭·초점-복귀-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-493759c6-d6ea-45e6-9263-0063e3f3175d\demo\browser\enterprise-ui-followup-후속--8a427-0-·Tab-ShiftTab·모바일-폭·초점-복귀-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\token-supply-chain-final-quality-20261013\native\fixture-suites-493759c6-d6ea-45e6-9263-0063e3f3175d\demo\browser\enterprise-ui-followup-후속--8a427-0-·Tab-ShiftTab·모바일-폭·초점-복귀-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [chromium] › test\e2e\enterprise-ui\screens.spec.ts:204:5 › 11화면의 실제 브라우저 200% 확대·키보드·reduced motion 
+
+    TimeoutError: browserType.launchPersistentContext: Timeout 180000ms exceeded.
+    Call log:
+      - <launching> C:/Users/aquap/AppData/Local/ms-playwright/chromium-1243/chrome-win64/chrome.exe --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --window-size=1440,900 --user-data-dir=C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\output\token-supply-chain-final-quality-20261013\native\fixture-suites-493759c6-d6ea-45e6-9263-0063e3f3175d\demo\browser\enterprise-ui-screens-11화면-310d9-저-200-확대·키보드·reduced-motion-chromium\zoom-profile --remote-debugging-pipe about:blank
+      - <launched> pid=43616
+
+
+      203 |
+      204 | test('11화면의 실제 브라우저 200% 확대·키보드·reduced motion', async () => {
+    > 205 |   const context = await chromium.launchPersistentContext(test.info().outputPath('zoom-profile'), {
+          |                   ^
+      206 |     headless: true,
+      207 |     viewport: null,
+      208 |     deviceScaleFactor: undefined,
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\enterprise-ui\screens.spec.ts:205:19
+
+    Error Context: output\token-supply-chain-final-quality-20261013\native\fixture-suites-493759c6-d6ea-45e6-9263-0063e3f3175d\demo\browser\enterprise-ui-screens-11화면-310d9-저-200-확대·키보드·reduced-motion-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-493759c6-d6ea-45e6-9263-0063e3f3175d\demo\browser\enterprise-ui-screens-11화면-310d9-저-200-확대·키보드·reduced-motion-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\token-supply-chain-final-quality-20261013\native\fixture-suites-493759c6-d6ea-45e6-9263-0063e3f3175d\demo\browser\enterprise-ui-screens-11화면-310d9-저-200-확대·키보드·reduced-motion-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3 failed
+    [chromium] › test\e2e\enterprise-ui\followup.spec.ts:16:5 › EE-UX-08 모바일 전환 동시 갱신·고정·재방문·취소·반복 클릭 
+    [chromium] › test\e2e\enterprise-ui\followup.spec.ts:227:5 › 후속 패널의 실제 Chrome 200%·Tab/ShiftTab·모바일 폭·초점 복귀 
+    [chromium] › test\e2e\enterprise-ui\screens.spec.ts:204:5 › 11화면의 실제 브라우저 200% 확대·키보드·reduced motion 
+  15 passed (6.8m)

@@ -1,0 +1,47 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/application/enterprise/registered-supply-chain-scenarios.test.ts (13 tests | 1 failed) 22ms
+   ❯ 등록 선언안의 관측 근거와 계획 공급 구간 (13)
+     × 3시간에 공동 합격 1건을 1시간 계획으로 투영해 필요한 3 replica를 소수 반올림 때문에 4개로 올리지 않습니다 6ms
+ ❯ |node| test/unit/infrastructure/enterprise/decision-f22c-replay.test.ts (2 tests | 1 failed) 35ms
+   × f22c 고정 workflow는 live Money를 보관 엔진으로 읽고 원본 fingerprint를 재현합니다 21ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/application/enterprise/registered-supply-chain-scenarios.test.ts > 등록 선언안의 관측 근거와 계획 공급 구간 > 3시간에 공동 합격 1건을 1시간 계획으로 투영해 필요한 3 replica를 소수 반올림 때문에 4개로 올리지 않습니다
+AssertionError: expected '4' to be '3' // Object.is equality
+
+Expected: "3"
+Received: "4"
+
+ ❯ test/unit/application/enterprise/registered-supply-chain-scenarios.test.ts:113:44
+    111|     const result = row({ ...input(),packet:one,declaration:{ ...declar…
+    112|       topology:{ ...declaration.topology!,rentalChipBundle:1,allocated…
+    113|     expect(result.sizing.requiredReplicas).toBe('3')
+       |                                            ^
+    114|     expect(result.sizing.provisionedPhysicalChips).toBe('3')
+    115|     expect(result.allocation.state).toBe('pass')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |node| test/unit/infrastructure/enterprise/decision-f22c-replay.test.ts > f22c 고정 workflow는 live Money를 보관 엔진으로 읽고 원본 fingerprint를 재현합니다
+Error: 현재 workflow로 보존 문서를 실행하면 안 됩니다.
+ ❯ test/unit/infrastructure/enterprise/decision-f22c-replay.test.ts:9:54
+      7|
+      8| vi.mock('@/application/enterprise/use-cases/evaluate-decision-workflow…
+      9|   evaluateFixedDecisionWorkflow: vi.fn(() => { throw new Error('현재 wor…
+       |                                                      ^
+     10| }))
+     11| it('f22c 고정 workflow는 live Money를 보관 엔진으로 읽고 원본 fingerprint를 재현합니다', a…
+ ❯ Module.reproduceDecisionWorkflow src/infrastructure/enterprise/decision-workflow-engine-registry.ts:24:10
+ ❯ test/unit/infrastructure/enterprise/decision-f22c-replay.test.ts:16:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 1 passed (3)
+      Tests  2 failed | 15 passed (17)
+   Start at  07:21:16
+   Duration  1.86s (transform 72%, import 21%, tests 6%, worker 1%)
+

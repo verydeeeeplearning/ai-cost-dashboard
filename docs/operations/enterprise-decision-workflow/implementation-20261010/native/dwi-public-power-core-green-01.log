@@ -1,0 +1,36 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/domain/enterprise/historical-electricity-reference.test.ts (3 tests | 1 failed) 15ms
+   × 과거 공개 요금의 확인 부분만 기존 전력 산술로 계산하고 조정·세금은 미확인으로 보존합니다 13ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/domain/enterprise/historical-electricity-reference.test.ts > 과거 공개 요금의 확인 부분만 기존 전력 산술로 계산하고 조정·세금은 미확인으로 보존합니다
+AssertionError: expected Money{ …(2) } to deeply equal Money{ …(2) }
+
+- Expected
++ Received
+
+  Money {
+-   "amount": "393996",
++   "amount": "752496",
+    "currency": "KRW",
+  }
+
+ ❯ test/unit/domain/enterprise/historical-electricity-reference.test.ts:21:44
+     19|   expect(result.result.total.status).toBe('unknown')
+     20|   if (result.result.total.status !== 'unknown') throw new Error('미확인 누…
+     21|   expect(result.result.total.knownPartial).toEqual(Money.of(Decimal.pa…
+       |                                            ^
+     22|   expect(result.materializable).toBe(true)
+     23|   expect(result.reference.sourceDate).toBe('2024-07-01')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  03:24:18
+   Duration  472ms (transform 74%, import 20%, tests 5%, worker 2%)
+

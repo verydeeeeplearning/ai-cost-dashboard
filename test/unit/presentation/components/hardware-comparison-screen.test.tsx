@@ -6,6 +6,7 @@ import type {
   HardwareComparisonSettings,
 } from '@/application/dtos/hardware-comparison-view'
 import type { ScenarioInput } from '@/application/dtos/scenario-input'
+import type { SupplyChainEvidenceSelection } from '@/application/enterprise/dtos/supply-chain-evidence-selection'
 import type { Result } from '@/application/errors'
 import { ApplyHardwareOption } from '@/application/use-cases/apply-hardware-option'
 import { CompareHardware } from '@/application/use-cases/compare-hardware'
@@ -113,12 +114,130 @@ const listNames = (name: string) =>
 const rowNames = () => listNames('측정 곡선 하드웨어의 월 비용 순서')
 
 describe('HardwareComparisonScreen 조건과 그래프', () => {
+  async function fixedEvidenceView() {
+    const scenario = syntheticScenario()
+    const compare = new CompareHardware({
+      referenceData: new FakeReferenceDataRepository(syntheticRelease()),
+      hasher: new FakeHasher(),
+      benchmarks: new FakeBenchmarkRepository(comparisonSnapshot()),
+      candidates: new FakeSelfHostCandidateRepository(),
+      prices: new FakeGpuPriceCatalogRepository(),
+    })
+    const result = await compare.execute(scenario, LARGE)
+    if (!result.ok) throw new Error('합성 공개 GPU 비교 준비 실패')
+    return { scenario, value: result.value }
+  }
+  it('선택 콜백이 없는 Main에는 새 검토 근거 버튼이 없습니다', async () => {
+    setup()
+    await screen.findByRole('region', { name: /운영점 .*토큰\/초에서 읽은 값/ })
+    expect(screen.queryByRole('button', { name: /검토 근거 선택/ })).not.toBeInTheDocument()
+  })
+  it('GPU 읽기 선택은 측정 recipe와 가격 항목을 구분하며 기존 적용을 호출하지 않습니다', async () => {
+    const { scenario, value } = await fixedEvidenceView()
+    const onEvidenceSelection = vi.fn<(selection: SupplyChainEvidenceSelection | null) => void>()
+    const onScenarioChange = vi.fn()
+    const applyHardwareOption = vi.fn(async () => ({
+      ok: true as const,
+      value: {
+        scenario,
+        optionId: 'unused',
+        optionName: 'unused',
+        workloadId: value.workloadId,
+        operatingPoint: value.operatingPoint,
+        operatingPointSource: value.operatingPointSource,
+      },
+    }))
+    render(
+      <HardwareComparisonScreen
+        initialScenario={scenario}
+        services={{ compareHardware: async () => ({ ok: true, value }), applyHardwareOption }}
+        initialState={{ settings: LARGE }}
+        chartLoader={fakeChart().loader}
+        onEvidenceSelection={onEvidenceSelection}
+        onScenarioChange={onScenarioChange}
+      />,
+    )
+    await userEvent.click(await screen.findByRole('button', { name: 'B200 검토 근거 선택' }))
+    const row = value.hardware.find((row) => row.hardwareId === 'b200')!
+    expect(onEvidenceSelection).toHaveBeenCalledTimes(1)
+    expect(onEvidenceSelection).toHaveBeenCalledWith({
+      kind: 'gpu_recipe',
+      benchmark: {
+        snapshotId: value.source.snapshotId,
+        contentHash: value.source.contentHash,
+        modelKey: value.model.key,
+        scenarioId: value.scenario.id,
+        precision: value.precision,
+        hardwareId: 'b200',
+        curveId: row.curve!.id,
+      },
+      price:
+        row.price?.entry === undefined
+          ? null
+          : { catalogId: value.priceCatalog.catalogId, entryId: row.price.entry.id },
+    })
+    expect(applyHardwareOption).not.toHaveBeenCalled()
+    expect(onScenarioChange).not.toHaveBeenCalled()
+  })
+  it('측정 curve 없는 참고 추정 GPU를 등록 recipe로 만들지 않습니다', async () => {
+    const { scenario, value } = await fixedEvidenceView()
+    render(
+      <HardwareComparisonScreen
+        initialScenario={scenario}
+        services={{ compareHardware: async () => ({ ok: true, value }) }}
+        initialState={{ settings: LARGE }}
+        chartLoader={fakeChart().loader}
+        onEvidenceSelection={vi.fn()}
+      />,
+    )
+    await screen.findByRole('region', { name: /운영점 .*토큰\/초에서 읽은 값/ })
+    expect(screen.queryByRole('button', { name: 'A100 검토 근거 선택' })).not.toBeInTheDocument()
+  })
+  it('측정 출처 전환 중에는 이전 recipe 선택을 해제합니다', async () => {
+    const { scenario, value } = await fixedEvidenceView()
+    const onEvidenceSelection = vi.fn<(selection: SupplyChainEvidenceSelection | null) => void>()
+    const props = {
+      initialScenario: scenario,
+      initialState: { settings: LARGE },
+      chartLoader: fakeChart().loader,
+      onEvidenceSelection,
+    }
+    const first = { compareHardware: async () => ({ ok: true as const, value }) }
+    let complete!: (result: { ok: true; value: typeof value }) => void
+    const second = {
+      compareHardware: () =>
+        new Promise<{ ok: true; value: typeof value }>((resolve) => {
+          complete = resolve
+        }),
+    }
+    const ui = render(<HardwareComparisonScreen {...props} services={first} />)
+    const old = await screen.findByRole('button', { name: 'B200 검토 근거 선택' })
+    await userEvent.click(old)
+    ui.rerender(<HardwareComparisonScreen {...props} services={second} />)
+    await waitFor(() => expect(onEvidenceSelection).toHaveBeenLastCalledWith(null))
+    await userEvent.click(old)
+    expect(onEvidenceSelection).toHaveBeenCalledTimes(2)
+    await act(async () =>
+      complete({
+        ok: true,
+        value: {
+          ...value,
+          source: { ...value.source, snapshotId: 'inferencex-next', contentHash: 'b'.repeat(64) },
+        },
+      }),
+    )
+    await userEvent.click(await screen.findByRole('button', { name: 'B200 검토 근거 선택' }))
+    expect(onEvidenceSelection.mock.calls[2]?.[0]).toMatchObject({
+      benchmark: { snapshotId: 'inferencex-next' },
+    })
+  })
   it('조건 막대에 대상 업무, 모델, 측정 길이, 정밀도, 운영점 입력(숫자와 슬라이더)을 표시한다', async () => {
     // Arrange
     setup()
 
     // Assert
     const conditions = await screen.findByRole('region', { name: '비교 조건' })
+    expect(screen.queryByText(/‘조합에 적용’은/)).toBeNull()
     expect(within(conditions).getByLabelText('대상 업무')).toHaveValue('chat')
     expect(within(conditions).getByLabelText('모델')).toHaveValue('alpha-bench')
     expect(within(conditions).getByLabelText('측정 길이')).toHaveValue('')

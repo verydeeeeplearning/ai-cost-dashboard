@@ -1,0 +1,163 @@
+.workspace {
+  display: grid;
+  gap: var(--space-4, 16px);
+  min-width: 0;
+}
+.context {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+}
+.context strong {
+  color: var(--accent);
+}
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.heading p {
+  max-width: 70ch;
+  margin: 0;
+  line-height: 1.6;
+}
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(260px, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.bars {
+  display: grid;
+  gap: 8px;
+}
+.costRow {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  padding: 14px 10px;
+  text-align: left;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  font: inherit;
+}
+.costRow:hover {
+  background: var(--surface-2, #f3f5f8);
+}
+.costRow:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.rowTitle {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.rowTitle small {
+  color: var(--ink-2);
+  font-size: var(--text-base);
+  font-weight: 400;
+}
+.plot {
+  display: block;
+  position: relative;
+  height: 30px;
+  margin: 2px;
+}
+.zero {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--ink-2);
+}
+.bar {
+  display: block;
+  position: absolute;
+  top: 4px;
+  height: 22px;
+  background: var(--series-1, var(--accent));
+  border-radius: 0;
+}
+.bar[data-partial='true'] {
+  border: 2px dashed var(--accent);
+  background: var(--accent-weak);
+}
+.amount {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.amount small {
+  color: var(--ink-2);
+  font-size: var(--text-base);
+  font-weight: 400;
+}
+.axis {
+  font-size: var(--text-sm);
+  margin: 4px 0 !important;
+}
+.evidenceAction {
+  color: var(--accent);
+  font-size: var(--text-base);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.nextEvidence {
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+  justify-items: start;
+}
+.qualityList {
+  padding: 0 !important;
+  list-style: none;
+  display: grid;
+  gap: 18px;
+}
+.qualityList li {
+  display: grid;
+  gap: 6px;
+  justify-items: start;
+}
+.qualityList strong {
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.detail {
+  display: grid;
+  gap: 12px;
+  padding: 24px;
+  color: var(--ink);
+  line-height: 1.6;
+}
+.detail p,
+.detail h3 {
+  margin: 0;
+}
+.detail dd {
+  margin: 2px 0 10px;
+  overflow-wrap: anywhere;
+}
+.detail summary {
+  cursor: pointer;
+  padding: 8px 0;
+}
+@media (max-width: 900px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

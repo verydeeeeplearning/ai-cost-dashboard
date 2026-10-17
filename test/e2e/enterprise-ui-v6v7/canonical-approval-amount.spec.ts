@@ -1,6 +1,8 @@
+import { enterpriseUiOutputRoot } from '../../support/enterprise-ui-runtime-paths'
 import { test, expect } from '@playwright/test'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
+import type { InvestmentServerView } from '@/infrastructure/api-client/enterprise-investment-api-client'
 
 const headers = { Authorization: 'Bearer synthetic-session', 'x-ui-next-http': '1' }
 const base = '/api/organizations/00000000-0000-4000-8000-000000000201/enterprise'
@@ -30,7 +32,20 @@ test('완전 비용 합성 안건의 양의 승인 한도를 확인하고 미산
     await expect(button).toBeEnabled()
     await button.click()
   }
+  const portfolioRead = page.waitForResponse((response) => {
+    const url = new URL(response.url())
+    return (
+      response.request().method() === 'GET' &&
+      url.pathname === `${base}/portfolios/${portfolioId}` &&
+      url.searchParams.get('dataMode') === 'demo'
+    )
+  })
   await page.goto(`/enterprise/synthetic-server/screens/portfolio?portfolio=${portfolioId}`)
+  const portfolioResponse = await portfolioRead
+  expect(portfolioResponse.status(), await portfolioResponse.text()).toBe(200)
+  const stored = (await portfolioResponse.json()) as InvestmentServerView
+  expect(stored.identity.id).toBe(portfolioId)
+  expect(stored.revision.id).toBe(seed.portfolio.revision.id)
   await expect(page.getByTestId('investment-revision')).toContainText(seed.portfolio.revision.id)
   await click('서버 조합 미리보기')
   await click('서버 조합 고정 저장')
@@ -72,7 +87,7 @@ test('완전 비용 합성 안건의 양의 승인 한도를 확인하고 미산
   await page.reload()
   await expect(page.getByTestId('investment-authorization')).toContainText(approval.id)
   expect(await current()).toEqual(approval)
-  const out = resolve(process.env.ENTERPRISE_UI_REPAIR_OUTPUT!)
+  const out = resolve(enterpriseUiOutputRoot('output/enterprise-ui-v6v7/final'))
   await mkdir(out, { recursive: true })
   await writeFile(
     resolve(out, 'approval-amount-evidence.json'),

@@ -1,6 +1,8 @@
 import 'server-only'
 import { createHash } from 'node:crypto'
 import { z } from 'zod'
+import { assertWorkloadSupplyChainRequirement } from '@/domain/enterprise/workload-requirement'
+import { workloadResultMetadataSchema } from './workload-result-binding-schema'
 import { canonicalJson } from '@/application/mappers/canonical-json'
 import { ENTERPRISE_QUANTITY_UNITS, ENTERPRISE_SOURCE_KINDS } from '@/domain/enterprise/context'
 import { assertOutcomeDefinitionRevision } from '@/domain/enterprise/outcome-definition'
@@ -57,6 +59,30 @@ export const outcomeDefinitionRevisionSchema = z
     failurePolicy: z.string().min(1).max(2000).nullable(),
   })
   .superRefine(checkDomain(assertOutcomeDefinitionRevision))
+const supplyIdentifier = z
+  .string()
+  .min(1)
+  .max(80)
+  .regex(/^[A-Za-z0-9][A-Za-z0-9._:-]*$/)
+export const workloadSupplyChainRequirementSchema = z
+  .strictObject({
+    format: z.literal('workload-supply-chain-requirement'),
+    version: z.literal(1),
+    languages: z.array(supplyIdentifier.max(40)).max(16),
+    capabilities: z.array(supplyIdentifier).max(32),
+    minimumContextTokens: z.number().int().positive().max(Number.MAX_SAFE_INTEGER).nullable(),
+    minimumQualityPassRate: enterpriseDecimalSchema.optional(),
+    minimumSloPassRate: enterpriseDecimalSchema.optional(),
+    policy: z.strictObject({
+      processingRegions: z.array(supplyIdentifier).max(16),
+      storageRegions: z.array(supplyIdentifier).max(16),
+      maximumRetentionDays: z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER).nullable(),
+      allowsTraining: z.boolean().nullable(),
+      requiresTenantIsolation: z.boolean(),
+      allowedLicenses: z.array(supplyIdentifier).max(16),
+    }),
+  })
+  .superRefine(checkDomain(assertWorkloadSupplyChainRequirement))
 export const workloadRequirementRevisionSchema = z.strictObject({
   ...version,
   serviceId: enterpriseUuidSchema,
@@ -68,6 +94,7 @@ export const workloadRequirementRevisionSchema = z.strictObject({
   minimumQualityScore: enterpriseDecimalSchema.nullable(),
   maximumE2eMs: enterpriseDecimalSchema.nullable(),
   maximumAttempts: z.number().int().min(1).max(100),
+  supplyChain: workloadSupplyChainRequirementSchema.optional(),
 })
 const row = {
   sourceRecordKey: text,
@@ -162,6 +189,7 @@ const observation = {
   provenance: enterpriseProvenanceSchema,
   completeness,
   records: z.array(enterpriseMeasurementSchema).max(10000),
+  workloadResultMetadata: workloadResultMetadataSchema.optional(),
 }
 export const measurementDatasetRevisionSchema = z.strictObject({
   ...version,
@@ -254,6 +282,9 @@ export function measurementValidationHash(value: MeasurementImport): string {
         completeness: value.completeness,
         records: value.records,
         errors: value.errors,
+        ...(value.workloadResultMetadata !== undefined
+          ? { workloadResultMetadata: value.workloadResultMetadata }
+          : {}),
       }),
     )
     .digest('hex')

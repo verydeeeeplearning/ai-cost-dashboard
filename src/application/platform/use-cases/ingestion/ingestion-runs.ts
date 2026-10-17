@@ -15,6 +15,7 @@ import type { RequestContext } from '@/application/platform/request-context'
 import { authorize } from '@/domain/platform/access/authorize'
 import type { ReferenceScope } from '@/domain/platform/catalog/price-revision'
 import { ingestionRunDto, type ExecuteSourceRun } from './execute-source-run'
+import { FIXED_PUBLIC_ECB_CONNECTOR } from '../../fixed-public-fx-policy'
 
 /** 같은 실행에서 다시 시도할 수 있는 수집 오류다. 나머지 실패는 새 실행을 만든다. */
 export const RETRYABLE_INGESTION_ERRORS: readonly string[] = [
@@ -64,6 +65,7 @@ const scopeKeyOf = (scope: ReferenceScope) =>
 
 /** 공개 출처는 가격 편집, 조직 출처는 계약 관리 권한이 필요하다. 조직 구성원이 아니면 출처의 존재를 알리지 않는다. */
 export function scheduledSource(source: CatalogSourceRecord): boolean {
+  if (source.connectorType === FIXED_PUBLIC_ECB_CONNECTOR) return false
   return (
     source.scope.kind === 'public' ||
     (source.kind === 'model_performance' && source.connectorType === 'artificial-analysis-free')

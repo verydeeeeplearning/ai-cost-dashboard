@@ -1,0 +1,379 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "epoch-2026-10-15",
+  "source": {
+    "name": "Epoch AI",
+    "title": "Capabilities & benchmarking",
+    "url": "https://epoch.ai/benchmarks",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "citation": "Epoch AI, ‘Capabilities & benchmarking’. Published online at epoch.ai. Retrieved from ‘https://epoch.ai/benchmarks’ [online resource].",
+    "retrievedAt": "2026-10-15",
+    "request": {
+      "url": "https://epoch.ai/data/benchmark_data.zip",
+      "status": 200,
+      "bytes": 2408606,
+      "retrievedAt": "2026-10-15T06:21:43.694Z",
+      "sha256": "8424887f11ff5d5faec1bcec1be11d598313e506caf2453b8326ffcd19f02316",
+      "rows": { "eci": 277, "benchmarks": 2987 }
+    }
+  },
+  "metrics": [
+    { "id": "eci", "name": "ECI", "kind": "index" },
+    { "id": "gpqa_diamond", "name": "GPQA diamond", "kind": "accuracy" },
+    { "id": "swe_bench_verified", "name": "SWE-Bench verified", "kind": "accuracy" },
+    { "id": "otis_mock_aime", "name": "OTIS Mock AIME 2024-2025", "kind": "accuracy" }
+  ],
+  "models": [
+    {
+      "subject": { "kind": "catalog", "catalogModelId": "claude-haiku-4-5" },
+      "sourceModel": "Claude Haiku 4.5",
+      "organization": "Anthropic",
+      "accessibility": "Closed weights",
+      "releaseDate": "2025-10-15",
+      "scores": [
+        { "metric": "eci", "value": "142.4", "low": "139.33", "high": "144.11" },
+        { "metric": "gpqa_diamond", "value": "0.616161616162" },
+        { "metric": "otis_mock_aime", "value": "0.666332999666" }
+      ]
+    },
+    {
+      "subject": { "kind": "catalog", "catalogModelId": "claude-sonnet-4-6" },
+      "sourceModel": "Claude Sonnet 4.6",
+      "organization": "Anthropic",
+      "accessibility": "Closed weights",
+      "releaseDate": "2026-02-17",
+      "scores": [
+        { "metric": "eci", "value": "152.39", "low": "150.04", "high": "154.65" },
+        { "metric": "gpqa_diamond", "value": "0.83164983165" },
+        { "metric": "swe_bench_verified", "value": "0.752066115702" },
+        { "metric": "otis_mock_aime", "value": "0.857794302239" }
+      ]
+    },
+    {
+      "subject": { "kind": "catalog", "catalogModelId": "claude-opus-4-8" },
+      "sourceModel": "Claude Opus 4.8",
+      "organization": "Anthropic",
+      "accessibility": "Closed weights",
+      "releaseDate": "2026-05-28",
+      "scores": [
+        { "metric": "eci", "value": "158.26", "low": "156.24", "high": "160.79" },
+        { "metric": "gpqa_diamond", "value": "0.880471380471" },
+        { "metric": "otis_mock_aime", "value": "0.983316649983" }
+      ]
+    },
+    {
+      "subject": { "kind": "catalog", "catalogModelId": "claude-fable-5" },
+      "sourceModel": "Claude Fable 5",
+      "organization": "Anthropic",
+      "accessibility": "Closed weights",
+      "releaseDate": "2026-06-09",
+      "scores": [
+        { "metric": "eci", "value": "162.13", "low": "159.53", "high": "166.32" },
+        { "metric": "gpqa_diamond", "value": "0.811447811448" },
+        { "metric": "otis_mock_aime", "value": "1" }
+      ]
+    },
+    {
+      "subject": { "kind": "catalog", "catalogModelId": "gpt-5-4-mini" },
+      "sourceModel": "GPT-5.4 Mini",
+      "organization": "OpenAI",
+      "accessibility": "Closed weights",
+      "releaseDate": "2026-03-17",
+      "scores": [
+        { "metric": "eci", "value": "148.77", "low": "147.08", "high": "150.5" },
+        { "metric": "gpqa_diamond", "value": "0.824915824916" },
+        { "metric": "otis_mock_aime", "value": "0.888777666555" }
+      ]
+    },
+    {
+      "subject": { "kind": "catalog", "catalogModelId": "gpt-5-4" },
+      "sourceModel": "GPT-5.4",
+      "organization": "OpenAI",
+      "accessibility": "Closed weights",
+      "releaseDate": "2026-03-05",
+      "scores": [
+        { "metric": "eci", "value": "156.72", "low": "155.04", "high": "158.94" },
+        { "metric": "gpqa_diamond", "value": "0.910666666667" },
+        { "metric": "swe_bench_verified", "value": "0.768595041322" },
+        { "metric": "otis_mock_aime", "value": "0.977755533311" }
+      ]
+    },
+    {
+      "subject": { "kind": "catalog", "catalogModelId": "gpt-5-5" },
+      "sourceModel": "GPT-5.5",
+      "organization": "OpenAI",
+      "accessibility": "Closed weights",
+      "releaseDate": "2026-04-23",
+      "scores": [
+        { "metric": "eci", "value": "158.95", "low": "156.4", "high": "161.92" },
+        { "metric": "gpqa_diamond", "value": "0.920033670034" },
+        { "metric": "swe_bench_verified", "value": "0.805785123967" },
+        { "metric": "otis_mock_aime", "value": "1" }
+      ]
+    },
+    {
+      "subject": { "kind": "catalog", "catalogModelId": "gemini-3-1-flash-lite" },
+      "sourceModel": "Gemini 3.1 Flash-Lite",
+      "organization": "Google",
+      "accessibility": "Closed weights",
+      "releaseDate": "2026-03-03",
+      "scores": [
+        { "metric": "eci", "value": "144.47", "low": "142.28", "high": "146.04" },
+        { "metric": "gpqa_diamond", "value": "0.757575757576" },
+        { "metric": "otis_mock_aime", "value": "0.7997997998" }
+      ]
+    },
+    {
+      "subject": { "kind": "catalog", "catalogModelId": "gemini-3-5-flash" },
+      "sourceModel": "Gemini 3.5 Flash",
+      "organization": "Google DeepMind",
+      "accessibility": "Closed weights",
+      "releaseDate": "2026-05-19",
+      "scores": [
+        { "metric": "eci", "value": "154.38", "low": "152.41", "high": "156.5" },
+        { "metric": "gpqa_diamond", "value": "0.90404040404" },
+        { "metric": "swe_bench_verified", "value": "0.793388429752" },
+        { "metric": "otis_mock_aime", "value": "0.955511066622" }
+      ]
+    },
+    {
+      "subject": { "kind": "catalog", "catalogModelId": "gemini-3-1-pro" },
+      "sourceModel": "Gemini 3.1 Pro",
+      "organization": "Google DeepMind",
+      "accessibility": "Closed weights",
+      "releaseDate": "2026-02-19",
+      "scores": [
+        { "metric": "eci", "value": "154.67", "low": "152.48", "high": "157.11" },
+        { "metric": "gpqa_diamond", "value": "0.925925925926" },
+        { "metric": "swe_bench_verified", "value": "0.756198347107" },
+        { "metric": "otis_mock_aime", "value": "0.955955955956" }
+      ]
+    },
+    {
+      "subject": { "kind": "catalog", "catalogModelId": "deepseek-v4-flash" },
+      "sourceModel": "DeepSeek-V4-Flash",
+      "organization": "DeepSeek",
+      "accessibility": "Open weights",
+      "releaseDate": "2026-04-24",
+      "scores": [{ "metric": "eci", "value": "146.05", "low": "143.69", "high": "148.14" }]
+    },
+    {
+      "subject": { "kind": "catalog", "catalogModelId": "deepseek-v4-pro" },
+      "sourceModel": "DeepSeek-V4-Pro",
+      "organization": "DeepSeek",
+      "accessibility": "Open weights",
+      "releaseDate": "2026-04-24",
+      "scores": [
+        { "metric": "eci", "value": "149.19", "low": "147.41", "high": "150.72" },
+        { "metric": "gpqa_diamond", "value": "0.878787878788" },
+        { "metric": "swe_bench_verified", "value": "0.776397515528" },
+        { "metric": "otis_mock_aime", "value": "0.966633299967" }
+      ]
+    },
+    {
+      "subject": { "kind": "catalog", "catalogModelId": "nemotron-3-ultra" },
+      "sourceModel": "Nemotron 3 Ultra",
+      "organization": "Nvidia",
+      "accessibility": "Open weights",
+      "releaseDate": "2026-06-04",
+      "scores": [
+        { "metric": "eci", "value": "145.77", "low": "143.39", "high": "147.55" },
+        { "metric": "gpqa_diamond", "value": "0.804713804714" },
+        { "metric": "otis_mock_aime", "value": "0.866533199867" }
+      ]
+    },
+    {
+      "subject": { "kind": "catalog", "catalogModelId": "llama-4-scout" },
+      "sourceModel": "Llama 4 Scout",
+      "organization": "Meta AI",
+      "accessibility": "Open weights",
+      "releaseDate": "2025-04-05",
+      "scores": [
+        { "metric": "eci", "value": "129.65", "low": "124.73", "high": "131.27" },
+        { "metric": "gpqa_diamond", "value": "0.357744107744" },
+        { "metric": "otis_mock_aime", "value": "0.07685463241" }
+      ]
+    },
+    {
+      "subject": { "kind": "catalog", "catalogModelId": "llama-4-maverick" },
+      "sourceModel": "Llama 4 Maverick",
+      "organization": "Meta AI",
+      "accessibility": "Open weights",
+      "releaseDate": "2025-04-06",
+      "scores": [
+        { "metric": "eci", "value": "132.2", "low": "127.72", "high": "134.08" },
+        { "metric": "gpqa_diamond", "value": "0.559764309764" },
+        { "metric": "otis_mock_aime", "value": "0.204760315871" }
+      ]
+    },
+    {
+      "subject": { "kind": "catalog", "catalogModelId": "mistral-medium-3-5" },
+      "sourceModel": "Mistral Medium 3.5",
+      "organization": "Mistral AI",
+      "accessibility": "Open weights",
+      "releaseDate": "2026-04-28",
+      "scores": [{ "metric": "eci", "value": "141.47", "low": "138.73", "high": "144.02" }]
+    },
+    {
+      "subject": { "kind": "catalog", "catalogModelId": "qwen3-7-plus" },
+      "sourceModel": "Qwen3.7-Plus",
+      "organization": "Alibaba",
+      "accessibility": "Closed weights",
+      "releaseDate": "2026-06-02",
+      "scores": [
+        { "metric": "eci", "value": "147.3", "low": "145.59", "high": "148.83" },
+        { "metric": "gpqa_diamond", "value": "0.838383838384" },
+        { "metric": "otis_mock_aime", "value": "0.933266599933" }
+      ]
+    },
+    {
+      "subject": { "kind": "catalog", "catalogModelId": "qwen3-7-max" },
+      "sourceModel": "Qwen3.7-Max",
+      "organization": "Alibaba",
+      "accessibility": "Closed weights",
+      "releaseDate": "2026-05-19",
+      "scores": [
+        { "metric": "eci", "value": "153.83", "low": "151.98", "high": "156.24" },
+        { "metric": "gpqa_diamond", "value": "0.878787878788" },
+        { "metric": "swe_bench_verified", "value": "0.772727272727" },
+        { "metric": "otis_mock_aime", "value": "0.955511066622" }
+      ]
+    },
+    {
+      "subject": { "kind": "catalog", "catalogModelId": "glm-5" },
+      "sourceModel": "GLM-5",
+      "organization": "Z.ai (Zhipu AI)",
+      "accessibility": "Open weights",
+      "releaseDate": "2026-02-11",
+      "scores": [
+        { "metric": "eci", "value": "145.78", "low": "143.79", "high": "147.65" },
+        { "metric": "gpqa_diamond", "value": "0.837563451777" },
+        { "metric": "swe_bench_verified", "value": "0.720779220779" },
+        { "metric": "otis_mock_aime", "value": "0.7997997998" }
+      ]
+    },
+    {
+      "subject": { "kind": "catalog", "catalogModelId": "glm-5-2" },
+      "sourceModel": "GLM-5.2",
+      "organization": "Z.ai (Zhipu AI)",
+      "accessibility": "Open weights",
+      "releaseDate": "2026-06-16",
+      "scores": [
+        { "metric": "eci", "value": "151.86", "low": "150.07", "high": "154" },
+        { "metric": "gpqa_diamond", "value": "0.891414141414" },
+        { "metric": "swe_bench_verified", "value": "0.787" },
+        { "metric": "otis_mock_aime", "value": "0.86375264153" }
+      ]
+    },
+    {
+      "subject": { "kind": "catalog", "catalogModelId": "minimax-m2-7" },
+      "sourceModel": "MiniMax-M2.7",
+      "organization": "MiniMax",
+      "accessibility": "Open weights",
+      "releaseDate": "2026-03-18",
+      "scores": [{ "metric": "eci", "value": "145.88", "low": "138.51", "high": "148.03" }]
+    },
+    {
+      "subject": { "kind": "catalog", "catalogModelId": "minimax-m3" },
+      "sourceModel": "MiniMax-M3",
+      "organization": "MiniMax",
+      "accessibility": "Open weights",
+      "releaseDate": "2026-06-01",
+      "scores": [
+        { "metric": "eci", "value": "147.13", "low": "142.79", "high": "150" },
+        { "metric": "gpqa_diamond", "value": "0.878787878788" },
+        { "metric": "otis_mock_aime", "value": "0.710821933044" }
+      ]
+    },
+    {
+      "subject": { "kind": "catalog", "catalogModelId": "kimi-k2-5" },
+      "sourceModel": "Kimi K2.5",
+      "organization": "Moonshot",
+      "accessibility": "Open weights",
+      "releaseDate": "2026-01-27",
+      "scores": [
+        { "metric": "eci", "value": "147.98", "low": "146.36", "high": "149.3" },
+        { "metric": "gpqa_diamond", "value": "0.834666666667" },
+        { "metric": "swe_bench_verified", "value": "0.737603305785" },
+        { "metric": "otis_mock_aime", "value": "0.921921921922" }
+      ]
+    },
+    {
+      "subject": { "kind": "catalog", "catalogModelId": "kimi-k2-7-code" },
+      "sourceModel": "Kimi K2.7 Code",
+      "organization": "Moonshot",
+      "accessibility": "Open weights",
+      "releaseDate": "2026-06-12",
+      "scores": [
+        { "metric": "eci", "value": "149.87", "low": "147.94", "high": "151.71" },
+        { "metric": "gpqa_diamond", "value": "0.838383838384" },
+        { "metric": "otis_mock_aime", "value": "0.955511066622" }
+      ]
+    },
+    {
+      "subject": { "kind": "self_host_candidate", "benchmarkModelKey": "qwen3.5" },
+      "sourceModel": "Qwen3.5 397B-A17B",
+      "organization": "Alibaba",
+      "accessibility": "Open weights",
+      "releaseDate": "2026-02-13",
+      "scores": [
+        { "metric": "eci", "value": "146.66", "low": "144.96", "high": "148.32" },
+        { "metric": "gpqa_diamond", "value": "0.818181818182" },
+        { "metric": "otis_mock_aime", "value": "0.888777666555" }
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "subject": { "kind": "catalog", "catalogModelId": "grok-build-0-1" },
+      "reason": "not_mapped",
+      "note": "Epoch AI 자료에 같은 이름의 모델이 없다."
+    },
+    {
+      "subject": { "kind": "catalog", "catalogModelId": "grok-4-3" },
+      "reason": "not_mapped",
+      "note": "Epoch AI 자료에는 Grok 4.3 Beta만 있으므로, 이름이 다른 모델을 대응하지 않는다."
+    },
+    {
+      "subject": { "kind": "catalog", "catalogModelId": "nemotron-3-nano" },
+      "reason": "not_mapped",
+      "note": "Epoch AI 자료에 같은 이름의 모델이 없다."
+    },
+    {
+      "subject": { "kind": "catalog", "catalogModelId": "nemotron-3-super" },
+      "reason": "not_mapped",
+      "note": "Epoch AI 자료에 같은 이름의 모델이 없다."
+    },
+    {
+      "subject": { "kind": "catalog", "catalogModelId": "command-r7b" },
+      "reason": "not_mapped",
+      "note": "Epoch AI 자료에 같은 이름의 모델이 없다."
+    },
+    {
+      "subject": { "kind": "catalog", "catalogModelId": "command-a-plus" },
+      "reason": "not_mapped",
+      "note": "Epoch AI 자료에 같은 이름의 모델이 없다."
+    },
+    {
+      "subject": { "kind": "catalog", "catalogModelId": "llama-3-1-8b" },
+      "reason": "not_mapped",
+      "note": "Epoch AI 자료에 같은 이름의 모델이 없다."
+    },
+    {
+      "subject": { "kind": "catalog", "catalogModelId": "mistral-small-4" },
+      "reason": "not_mapped",
+      "note": "Epoch AI 자료에 같은 이름의 모델이 없다."
+    },
+    {
+      "subject": { "kind": "catalog", "catalogModelId": "mistral-large-3" },
+      "reason": "not_mapped",
+      "note": "Epoch AI 자료에 같은 이름의 모델이 없다."
+    },
+    {
+      "subject": { "kind": "catalog", "catalogModelId": "qwen3-6-flash" },
+      "reason": "not_mapped",
+      "note": "Epoch AI 자료에 같은 이름의 모델이 없다."
+    }
+  ]
+}

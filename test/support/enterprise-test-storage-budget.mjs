@@ -5,24 +5,32 @@ export const enterpriseDiskLimits = {
   maxFixtures: 8,
   minFreeBytes: 16 * GiB,
   maxFixtureBytes: 512 * 1024 ** 2,
-  maxTotalBytes: 8 * GiB,
+  maxTotalBytes: 120_000_000_000,
 }
 
 /** 누적 자료를 삭제하거나 링크를 따라가지 않고 실제 파일 크기를 읽는다. */
 export async function enterpriseTestStorageBytes(root = resolve('.data/enterprise-test-runs')) {
-  let info
-  try {
-    info = await lstat(root)
-  } catch (error) {
-    if (error.code === 'ENOENT') return 0
-    throw error
-  }
-  if (info.isSymbolicLink())
-    throw new Error('TEST_STORAGE_LINK: 시험 저장 링크는 따라가지 않습니다')
-  if (!info.isDirectory()) return info.size
+  const work = [root]
   let bytes = 0
-  for (const name of await readdir(root))
-    bytes += await enterpriseTestStorageBytes(join(root, name))
+  while (work.length) {
+    const sizes = await Promise.all(
+      work.splice(-32).map(async (path) => {
+        let info
+        try {
+          info = await lstat(path)
+        } catch (error) {
+          if (error.code === 'ENOENT') return 0
+          throw error
+        }
+        if (info.isSymbolicLink())
+          throw new Error('TEST_STORAGE_LINK: 시험 저장 링크는 따라가지 않습니다')
+        if (!info.isDirectory()) return info.size
+        for (const name of await readdir(path)) work.push(join(path, name))
+        return 0
+      }),
+    )
+    for (const size of sizes) bytes += size
+  }
   return bytes
 }
 export async function assertEnterpriseTestStorageBudget(

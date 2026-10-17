@@ -1,4 +1,5 @@
 'use client'
+import { ServerCommandErrorView } from '@/presentation/enterprise/server-command-error-view'
 import { useState } from 'react'
 import type { ResultDocument3, ScenarioInput7 } from '@/application/tca/documents'
 import type { TcaEvaluationView } from '@/application/tca/evaluations'
@@ -105,7 +106,7 @@ export function ServerPublicApiCandidatesPanel({
         OpenRouter 경유 원문 가격입니다. 합성 발행·권리 설정·수집 시계이며 실제 이용권과 최초 수집
         시각은 미확인입니다. 공수·재시도·지역·적용일·품질이 없으면 전체 TCA는 미확인으로 유지합니다.
       </ScreenNotice>
-      {command.error && <p role="alert">{command.error}</p>}
+      <ServerCommandErrorView error={command.error} details={command.errorDetails} />
       <fieldset className={editor.fieldset}>
         <legend>다음 저장의 공통 사용량 가정</legend>
         <label className={editor.stack}>
@@ -172,7 +173,11 @@ export function ServerPublicApiCandidatesPanel({
         조건으로 직접비 부분금액을 비교합니다. 토큰 수량이 다른 저장 개정은 같은 수량으로 정정 후
         비교합니다.
       </p>
-      <ScreenAction unavailable={command.busy} onClick={() => void command.run(load)}>
+      <ScreenAction
+        unavailable={command.busy}
+        unavailableReason={'요청을 처리하고 있습니다.'}
+        onClick={() => void command.run(load)}
+      >
         현재 권한으로 공개 후보 다시 조회
       </ScreenAction>
       {data && (
@@ -220,7 +225,11 @@ export function ServerPublicApiCandidatesPanel({
                 ))}
               </details>
             ))}
-            <ScreenAction unavailable={command.busy} onClick={() => setConfirm(c)}>
+            <ScreenAction
+              unavailable={command.busy}
+              unavailableReason={'요청을 처리하고 있습니다.'}
+              onClick={() => setConfirm(c)}
+            >
               공개 후보 수량 저장 · {c.name}
             </ScreenAction>
             {state.ledger && (
@@ -240,6 +249,7 @@ export function ServerPublicApiCandidatesPanel({
                 </p>
                 <ScreenAction
                   unavailable={command.busy}
+                  unavailableReason={'요청을 처리하고 있습니다.'}
                   onClick={() =>
                     void command.run(async (signal) => {
                       const preview = await tca.preview(scope, scenario(state.ledger!), signal)
@@ -258,6 +268,7 @@ export function ServerPublicApiCandidatesPanel({
                 <p>누락 {state.preview.result.completeness.missingFields.join(' · ')}</p>
                 <ScreenAction
                   unavailable={command.busy}
+                  unavailableReason={'요청을 처리하고 있습니다.'}
                   onClick={() =>
                     void command.run(async (signal) => {
                       const body = {
@@ -333,6 +344,7 @@ export function ServerPublicApiCandidatesPanel({
         <ScreenAction onClick={() => setConfirm(null)}>공개 후보 저장 취소</ScreenAction>
         <ScreenAction
           unavailable={command.busy}
+          unavailableReason={'요청을 처리하고 있습니다.'}
           onClick={() => {
             const c = confirm
             setConfirm(null)

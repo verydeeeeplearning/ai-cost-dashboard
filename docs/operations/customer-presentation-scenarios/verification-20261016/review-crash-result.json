@@ -1,0 +1,51 @@
+{
+  "witness": {
+    "runId": "6026e9b2-8d26-41b3-87a6-c169b9e9f0ba",
+    "pid": 14708,
+    "status": 201,
+    "sourceRevisionId": {
+      "params": {}
+    },
+    "counts": {
+      "audits": 160,
+      "records": 3,
+      "rights": 10
+    },
+    "at": "2026-10-16T00:00:00.000Z"
+  },
+  "result": {
+    "runId": "6026e9b2-8d26-41b3-87a6-c169b9e9f0ba",
+    "originalReadStatus": 403,
+    "failedWithoutRecovery": true,
+    "baselineRetryError": {
+      "code": "REVISION_CONFLICT",
+      "message": "자료 준비 명령 assumption-evidence (CS-J06:original:input)을 완료하지 못했습니다: REVISION_CONFLICT."
+    },
+    "before": {
+      "audits": 160,
+      "records": 3,
+      "rights": 10
+    },
+    "after": {
+      "audits": 160,
+      "records": 3,
+      "rights": 10
+    },
+    "restored": {
+      "catalogKey": "CS-J06",
+      "caseId": "24f71c4c-1cd7-8f5e-83e3-4a5049d60c4f",
+      "revisionId": "077461ac-6057-8207-8d6c-2e328d8b1c44",
+      "evaluationRunId": "7ecd520b-b583-88dd-81a5-41eb1b1a402d",
+      "reviews": [],
+      "selection": null,
+      "restricted": {
+        "caseId": "3bac00ca-e04a-8216-87e8-06c221bbf098",
+        "revisionId": "bfbc181c-2fd7-8dc9-81d9-9ebd0f738617",
+        "evaluationRunId": "92f1b4b3-5b65-8fe1-8833-f616ca8bd012",
+        "sourceRevisionId": "8f0e14e1-2ff7-45e7-a605-6143eb80ace2",
+        "evidenceRevisionId": "9fc2d647-6783-46d2-bcdc-b2dbc2ae646a"
+      }
+    },
+    "cases": 6
+  }
+}

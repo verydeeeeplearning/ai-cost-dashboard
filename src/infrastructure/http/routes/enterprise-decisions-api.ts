@@ -4,6 +4,7 @@ import type { Hasher } from '@/application/ports/hasher'
 import type { IdGenerator } from '@/application/ports/id-generator'
 import type { EnterpriseCapabilities } from '@/application/enterprise/capabilities'
 import type { EnterprisePublicObservationReader } from '@/application/enterprise/ports/public-evidence-observation-reader'
+import type { SupplyChainComparisonHydrator } from '@/application/enterprise/ports/supply-chain-comparison-hydrator'
 import { EnterpriseDecisions } from '@/application/enterprise/use-cases/decisions'
 import type {
   EnterpriseTransactionalPorts,
@@ -39,6 +40,7 @@ export interface EnterpriseDecisionApiDependencies extends MutationRouteDependen
   readonly ids: IdGenerator
   readonly capabilities: EnterpriseCapabilities
   readonly publicObservations?: EnterprisePublicObservationReader
+  readonly supplyChainHydrator?: SupplyChainComparisonHydrator
 }
 const target = z.discriminatedUnion('type', [
   z.strictObject({
@@ -118,6 +120,7 @@ const candidate = z.strictObject({
   costCoverage: alternativeRevisionSchema.shape.costCoverage,
   missingCostFields: z.array(z.string().min(1).max(200)).max(1000),
   qualityRatio: enterpriseDecimalSchema.nullable(),
+  responseTime: alternativeRevisionSchema.shape.responseTime,
   outcome,
   components: z
     .array(
@@ -172,6 +175,10 @@ const recordBody = previewBody.extend({
   reason: z.string().min(1).max(2000),
   conditions: z.array(z.string().min(1).max(1000)).max(1000),
 })
+export const decisionRecordBodySchema = z.union([
+  recordBody,
+  recordBody.extend({ contractVersion: z.literal('token-supply-chain/1') }),
+])
 const readQuery = z.strictObject({
   dataMode: enterpriseDataModeSchema,
   revisionId: enterpriseUuidSchema.optional(),
@@ -229,6 +236,7 @@ export function createEnterpriseDecisionRoutes(dependencies: EnterpriseDecisionA
         expectedCaseRevisionId?: string
         expectedCurrentDecisionRecordId?: string | null
         evaluationRunId?: string
+        contractVersion?: 'token-supply-chain/1'
       },
       EnterpriseTransactionalPorts
     >,
@@ -241,6 +249,9 @@ export function createEnterpriseDecisionRoutes(dependencies: EnterpriseDecisionA
       {
         scope: scope(context.params, context.body.dataMode),
         command,
+        ...(context.body.contractVersion === undefined
+          ? {}
+          : { evaluationContractVersion: context.body.contractVersion }),
         ...(context.body.evaluationRunId === undefined
           ? {}
           : { evaluationRunId: context.body.evaluationRunId }),
@@ -535,10 +546,13 @@ export function createEnterpriseDecisionRoutes(dependencies: EnterpriseDecisionA
       {
         method: 'POST',
         route: `${base}/:caseId/decisions`,
-        schema: recordBody,
+        schema: decisionRecordBodySchema,
         authorizeReplay: (context) => authorize(context, 'record'),
         handle: async (context) => {
           const { dataMode, ...fields } = context.body
+          const { contractVersion, ...recordFields } = fields as typeof fields & {
+            contractVersion?: 'token-supply-chain/1'
+          }
           return {
             status: 201,
             body: await decisions.record(
@@ -547,7 +561,10 @@ export function createEnterpriseDecisionRoutes(dependencies: EnterpriseDecisionA
                 scope: scope(context.params, dataMode),
                 caseId: id(context.params, 'caseId'),
                 logicalCommandId: context.idempotencyKey!,
-                ...fields,
+                ...recordFields,
+                ...(contractVersion === undefined
+                  ? {}
+                  : { evaluationContractVersion: contractVersion }),
               },
               context.transaction,
             ),

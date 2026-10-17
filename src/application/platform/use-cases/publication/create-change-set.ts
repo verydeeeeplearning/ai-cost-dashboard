@@ -22,6 +22,7 @@ import {
   requireCatalogEditor,
   sameScope,
   userIdOf,
+  isAutoPublishPolicy,
 } from './change-set-support'
 
 export interface ChangeSetDependencies {
@@ -59,8 +60,31 @@ export class CreateChangeSet {
     request: CreateChangeSetRequest,
     tx: CatalogTransactionalPorts,
   ): Promise<ChangeSetDto> {
-    const userId = userIdOf(context)
-    requireCatalogEditor(context, request.scope)
+    const automatic = isAutoPublishPolicy(context)
+    const userId = automatic ? null : userIdOf(context)
+    if (automatic) {
+      if (
+        request.scope.kind !== 'public' ||
+        request.changes.some(
+          (change) =>
+            change.kind !== 'candidate' ||
+            change.override !== undefined ||
+            change.reason !== undefined,
+        )
+      )
+        throw new PlatformError('FORBIDDEN')
+      const candidateIds = request.changes.flatMap((change) =>
+        change.kind === 'candidate' ? [change.candidateId] : [],
+      )
+      const sources = await tx.ingestion.findCandidateSources(candidateIds)
+      if (
+        sources.length === 0 ||
+        sources.some(
+          (source) => source.scope.kind !== 'public' || !source.enabled || !source.autoPublish,
+        )
+      )
+        throw new PlatformError('FORBIDDEN')
+    } else requireCatalogEditor(context, request.scope)
     const note = request.note?.trim() || null
     if (note !== null && note.length > MAX_NOTE_LENGTH)
       throw invalid('note', 'NOTE_TOO_LONG', `메모는 ${MAX_NOTE_LENGTH}자 이하로 입력한다.`)

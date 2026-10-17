@@ -1,0 +1,74 @@
+.section {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.section h2,
+.section p {
+  margin: 0;
+}
+.section code {
+  overflow-wrap: anywhere;
+}
+.scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+.scroll table {
+  width: 100%;
+  min-width: 960px;
+  border-collapse: collapse;
+  background: var(--surface);
+  font-size: var(--text-sm);
+  text-align: left;
+}
+.scroll caption {
+  padding: 12px;
+  text-align: left;
+  color: var(--muted);
+}
+.scroll th,
+.scroll td {
+  padding: 14px;
+  vertical-align: top;
+  border-top: 1px solid var(--line);
+  line-height: 1.7;
+}
+.scroll thead {
+  background: var(--surface-2);
+}
+.scroll th:first-child {
+  min-width: 180px;
+}
+.scroll td:last-child {
+  max-width: 320px;
+  overflow-wrap: anywhere;
+}
+.section form {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+.section label {
+  display: grid;
+  gap: 6px;
+}
+.section input {
+  min-width: 0;
+  max-width: 100%;
+  padding: 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+.section summary {
+  cursor: pointer;
+}
+.section li {
+  margin-block: 8px;
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,139 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |dom| test/unit/presentation/enterprise/decision-supply-chain-workspace.test.tsx (5 tests | 5 failed) 5113ms
+   ❯ 공급망 비교·고정의 실제 화면 흐름 (5)
+     × 현재 안건을 읽은 뒤 사용자가 분석·고정을 각각 실행합니다 1050ms
+     × 다른 조직의 완료 응답은 표·고정·선택으로 전달하지 않습니다 1011ms
+     × 같은 세션의 불확실한 재시도는 처음 요청의 키·개정·본문을 유지합니다 1017ms
+     × 고정 문서는 명시 새 버전으로 열며 현재 head 변경은 이력 자체를 덮어쓰지 않습니다 1016ms
+     × 권한·세션이 바뀌면 이전 표와 늦게 도착한 응답을 버립니다 1017ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/decision-supply-chain-workspace.test.tsx > 공급망 비교·고정의 실제 화면 흐름 > 현재 안건을 읽은 뒤 사용자가 분석·고정을 각각 실행합니다
+TestingLibraryElementError: Unable to find role="button" and name "현재 자료로 공급망 비교"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+[36m</body>[39m
+ ❯ waitForWrapper node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ test/unit/presentation/enterprise/decision-supply-chain-workspace.test.tsx:47:18
+     45|     const f = await fixture()
+     46|     render(<DecisionSupplyChainWorkspace {...f.props} />)
+     47|     await screen.findByRole('button', { name: '현재 자료로 공급망 비교' })
+       |                  ^
+     48|     expect(f.fetcher.mock.calls.every(([, init]) => init?.method === '…
+     49|     fireEvent.click(screen.getByRole('button', { name: '현재 자료로 공급망 비교'…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/decision-supply-chain-workspace.test.tsx > 공급망 비교·고정의 실제 화면 흐름 > 다른 조직의 완료 응답은 표·고정·선택으로 전달하지 않습니다
+TestingLibraryElementError: Unable to find role="button" and name "현재 자료로 공급망 비교"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+[36m</body>[39m
+ ❯ waitForWrapper node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ test/unit/presentation/enterprise/decision-supply-chain-workspace.test.tsx:64:34
+     62|     f.fetcher.mockImplementation(async (url) => json(String(url).inclu…
+     63|     render(<DecisionSupplyChainWorkspace {...f.props} />)
+     64|     fireEvent.click(await screen.findByRole('button', { name: '현재 자료로 …
+       |                                  ^
+     65|     await screen.findByRole('alert')
+     66|     expect(screen.queryByRole('table', { name: '같은 업무의 공급망 대안 비교' })).…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/decision-supply-chain-workspace.test.tsx > 공급망 비교·고정의 실제 화면 흐름 > 같은 세션의 불확실한 재시도는 처음 요청의 키·개정·본문을 유지합니다
+TestingLibraryElementError: Unable to find role="button" and name "현재 자료로 공급망 비교"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+[36m</body>[39m
+ ❯ waitForWrapper node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ test/unit/presentation/enterprise/decision-supply-chain-workspace.test.tsx:76:34
+     74|     })
+     75|     render(<DecisionSupplyChainWorkspace {...f.props} />)
+     76|     fireEvent.click(await screen.findByRole('button', { name: '현재 자료로 …
+       |                                  ^
+     77|     await screen.findByRole('alert')
+     78|     fireEvent.click(screen.getByRole('button', { name: '현재 자료로 공급망 비교'…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/decision-supply-chain-workspace.test.tsx > 공급망 비교·고정의 실제 화면 흐름 > 고정 문서는 명시 새 버전으로 열며 현재 head 변경은 이력 자체를 덮어쓰지 않습니다
+TestingLibraryElementError: Unable to find role="table" and name "같은 업무의 공급망 대안 비교"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+[36m</body>[39m
+ ❯ waitForWrapper node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ test/unit/presentation/enterprise/decision-supply-chain-workspace.test.tsx:89:18
+     87|     f.setCurrent({ ...f.caseView, revision: { ...f.caseView.revision, …
+     88|     render(<DecisionSupplyChainWorkspace {...f.props} frozenEvaluation…
+     89|     await screen.findByRole('table', { name: '같은 업무의 공급망 대안 비교' })
+       |                  ^
+     90|     expect(screen.getByText(/현재 안건 개정이 바뀌었습니다/)).toBeInTheDocument()
+     91|     expect(screen.getByRole('button', { name: '검토안 고정' })).toBeDisable…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/decision-supply-chain-workspace.test.tsx > 공급망 비교·고정의 실제 화면 흐름 > 권한·세션이 바뀌면 이전 표와 늦게 도착한 응답을 버립니다
+TestingLibraryElementError: Unable to find role="table" and name "같은 업무의 공급망 대안 비교"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+[36m</body>[39m
+ ❯ waitForWrapper node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ test/unit/presentation/enterprise/decision-supply-chain-workspace.test.tsx:98:18
+     96|     const f = await fixture()
+     97|     const rendered = render(<DecisionSupplyChainWorkspace {...f.props}…
+     98|     await screen.findByRole('table', { name: '같은 업무의 공급망 대안 비교' })
+       |                  ^
+     99|     f.fetcher.mockImplementation(async () => json({ code: 'FORBIDDEN',…
+    100|     rendered.rerender(<DecisionSupplyChainWorkspace {...f.props} ident…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed (5)
+   Start at  05:56:34
+   Duration  6.84s (tests 76%, environment 14%, transform 5%, setup 4%, import 1%)
+

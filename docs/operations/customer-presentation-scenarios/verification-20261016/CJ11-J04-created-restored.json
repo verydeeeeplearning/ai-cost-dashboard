@@ -1,0 +1,104 @@
+{
+  "case": "CS-J04",
+  "status": 200,
+  "plans": {
+    "items": [
+      {
+        "planId": "2f79f2c4-0946-41d5-b60e-131065b268c2",
+        "revisionId": "8d738203-765f-4693-8c20-dfb21160b355",
+        "generation": 1,
+        "caseId": "1de70d06-fcd2-8931-80f9-05cf67326b1b",
+        "selection": {
+          "organizationId": "00000000-0000-4000-8000-000000000201",
+          "dataMode": "demo",
+          "id": "e73687d0-65e1-8619-8029-a14fa548d213",
+          "caseRevisionId": "e549e0d9-6f0b-8ee9-8cb1-4df64a3bd79b",
+          "evaluationRunId": "dc189b84-c9c0-8994-8800-f68e942cbae1",
+          "selectionType": "select",
+          "selectedAlternativeRevisionId": "df929650-78dd-8295-8757-0065e78d1948",
+          "reason": "검토한 범위에서 대안을 선택합니다. 투자 승인과 지급은 실행하지 않았습니다.",
+          "conditions": [
+            "전체 TCA와 실제 성과는 별도 확인합니다."
+          ],
+          "recordedAt": "2026-10-16T04:53:43.441Z",
+          "recordedBy": "00000000-0000-4000-8000-000000000101",
+          "supersedesRecordId": null
+        },
+        "target": {
+          "organizationId": "00000000-0000-4000-8000-000000000201",
+          "dataMode": "demo",
+          "type": "service",
+          "serviceId": "4275fb3e-62f5-4c69-a3e8-9af2953c7bb6",
+          "serviceRevisionId": "632fad0d-1e54-4d9e-bafa-2f6f96116d1f"
+        },
+        "fields": {
+          "state": "planned",
+          "ownerRole": "admin",
+          "assigneeUserId": null,
+          "plannedStart": "2026-10-31T15:00:00.000Z",
+          "plannedEnd": "2026-12-14T15:00:00.000Z",
+          "targetDescription": "개발 코드 지원 2차 적용 범위 · 완료 자료는 적용 후 확인",
+          "successCriteria": [
+            "적용 후 완료·품질·공수 자료를 별도로 확인합니다."
+          ],
+          "rollbackCriteria": [
+            "요구 품질 또는 응답 목표를 충족하지 못하면 이전 운영으로 복귀합니다."
+          ],
+          "observationRevisionIds": []
+        },
+        "observations": [],
+        "syntheticDependency": true,
+        "completedMeans": "observation_finished_not_benefit_achieved"
+      },
+      {
+        "planId": "6c65b954-42f9-4db4-b3c3-d5f9ac693122",
+        "revisionId": "e3a21412-e9db-4128-a945-ca411cb229e6",
+        "generation": 1,
+        "caseId": "1de70d06-fcd2-8931-80f9-05cf67326b1b",
+        "selection": {
+          "organizationId": "00000000-0000-4000-8000-000000000201",
+          "dataMode": "demo",
+          "id": "e73687d0-65e1-8619-8029-a14fa548d213",
+          "caseRevisionId": "e549e0d9-6f0b-8ee9-8cb1-4df64a3bd79b",
+          "evaluationRunId": "dc189b84-c9c0-8994-8800-f68e942cbae1",
+          "selectionType": "select",
+          "selectedAlternativeRevisionId": "df929650-78dd-8295-8757-0065e78d1948",
+          "reason": "검토한 범위에서 대안을 선택합니다. 투자 승인과 지급은 실행하지 않았습니다.",
+          "conditions": [
+            "전체 TCA와 실제 성과는 별도 확인합니다."
+          ],
+          "recordedAt": "2026-10-16T04:53:43.441Z",
+          "recordedBy": "00000000-0000-4000-8000-000000000101",
+          "supersedesRecordId": null
+        },
+        "target": {
+          "organizationId": "00000000-0000-4000-8000-000000000201",
+          "dataMode": "demo",
+          "type": "service",
+          "serviceId": "4275fb3e-62f5-4c69-a3e8-9af2953c7bb6",
+          "serviceRevisionId": "632fad0d-1e54-4d9e-bafa-2f6f96116d1f"
+        },
+        "fields": {
+          "state": "planned",
+          "ownerRole": "admin",
+          "assigneeUserId": null,
+          "plannedStart": "2026-10-31T15:00:00.000Z",
+          "plannedEnd": "2026-11-30T15:00:00.000Z",
+          "targetDescription": "개발 지원 업무의 적용 범위를 확인해 실행할 계획입니다.",
+          "successCriteria": [
+            "적용 후 완료·품질·공수 자료를 별도로 확인합니다."
+          ],
+          "rollbackCriteria": [
+            "요구 품질 또는 응답 목표를 충족하지 못하면 이전 운영으로 복귀합니다."
+          ],
+          "observationRevisionIds": []
+        },
+        "observations": [],
+        "syntheticDependency": true,
+        "completedMeans": "observation_finished_not_benefit_achieved"
+      }
+    ]
+  },
+  "restored": "시작일\t종료일\t대상과 범위\t상태\t적용 기록\n2026-11-01\t2026-12-15\t개발 코드 지원 2차 적용 범위 · 완료 자료는 적용 후 확인\t계획\t0건\n2026-11-01\t2026-12-01\t개발 지원 업무의 적용 범위를 확인해 실행할 계획입니다.\t계획\t0건",
+  "url": "http://localhost:56632/enterprise/presentation?organizationId=00000000-0000-4000-8000-000000000201&dataMode=demo&presentationSession=828ed404-1d8e-46c2-ae1e-8bdd94d52d64&dataset=enterprise-presentation%2F2026-10-v1&edit=1&presentationCase=CS-J04"
+}

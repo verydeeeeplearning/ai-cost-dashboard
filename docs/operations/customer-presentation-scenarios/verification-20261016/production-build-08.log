@@ -1,0 +1,21 @@
+PRESENTATION_BUILD {"runId":"ad07950f-41b6-440c-ba5e-d8845e34335b","workspace":"C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\.data\\enterprise-test-runs\\ad07950f-41b6-440c-ba5e-d8845e34335b\\build-workspace"}
+▲ Next.js 16.3.8 (webpack)
+⚠ Warning: Next.js inferred your workspace root, but it may not be correct.
+ We detected multiple lockfiles and selected the directory of C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\pnpm-lock.yaml as the root directory.
+ To silence this warning, set `outputFileTracingRoot` in your Next.js config, or consider removing one of the lockfiles if it's not needed.
+   See https://nextjs.org/docs/app/api-reference/config/next-config-js/output#caveats for more information.
+ Detected additional lockfiles: 
+   * C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\.data\enterprise-test-runs\ad07950f-41b6-440c-ba5e-d8845e34335b\build-workspace\pnpm-lock.yaml
+
+✓ Running next.config.ts took 200ms
+- Experiments (use with caution):
+  · cpus: 2
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 116s
+  Running TypeScript ...
+test/unit/infrastructure/enterprise/presentation-capacity-read.test.ts(10,17): error TS2352: Conversion of type '{ catalogKey: string; target: { kind: "resource"; entityId: string; revisionId: string; }; reads: { key: string; path: string; method: "GET"; view: "records"; title: string; }[]; }' to type 'PresentationCaseBinding' may be a mistake because neither type sufficiently overlaps with the other. If this was intentional, convert the expression to 'unknown' first.
+  Type '{ catalogKey: string; target: { kind: "resource"; entityId: string; revisionId: string; }; reads: { key: string; path: string; method: "GET"; view: "records"; title: string; }[]; }' is missing the following properties from type 'PresentationCaseBinding': serviceId, period
+Failed to type check.
+
+PRESENTATION_BUILD_RESULT {"runId":"ad07950f-41b6-440c-ba5e-d8845e34335b","workspace":"C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\.data\\enterprise-test-runs\\ad07950f-41b6-440c-ba5e-d8845e34335b\\build-workspace","code":1,"bytes":1720943300}

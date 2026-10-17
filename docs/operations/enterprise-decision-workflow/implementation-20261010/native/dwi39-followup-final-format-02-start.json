@@ -1,0 +1,213 @@
+{
+  "name": "dwi39-followup-final-format-02",
+  "command": [
+    "node",
+    "C:\\Users\\aquap\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+    "exec",
+    "pnpm",
+    "exec",
+    "prettier",
+    "--check",
+    "src/application/enterprise/dtos/decision-followup-sample.ts",
+    "src/domain/enterprise/decision-followup-comparison.ts",
+    "src/domain/enterprise/decision-followup-redeployment.ts",
+    "src/domain/enterprise/decision-value-attribution.ts",
+    "src/domain/enterprise/decision-application-coverage.ts",
+    "src/application/enterprise/dtos/decision-followup-comparison.ts",
+    "src/application/enterprise/dtos/decision-value-attribution.ts",
+    "src/application/enterprise/dtos/decision-application-coverage.ts",
+    "src/application/enterprise/decision-value-effect-origin.ts",
+    "src/application/enterprise/ports/decision-followup-comparisons.ts",
+    "src/application/enterprise/ports/decision-value-attributions.ts",
+    "src/application/enterprise/ports/decision-application-coverages.ts",
+    "src/application/enterprise/use-cases/manage-decision-followup-comparison.ts",
+    "src/application/enterprise/use-cases/manage-decision-value-attribution.ts",
+    "src/application/enterprise/use-cases/record-decision-application-coverage.ts",
+    "src/infrastructure/db/schema/decision-followup.ts",
+    "src/infrastructure/db/decision-followup-source-reader.ts",
+    "src/infrastructure/db/decision-value-attribution-source-reader.ts",
+    "src/infrastructure/db/decision-application-coverage-source-reader.ts",
+    "src/infrastructure/db/decision-followup-ports.ts",
+    "src/infrastructure/enterprise/decision-followup-services.ts",
+    "src/infrastructure/http/routes/enterprise-decision-followup-api.ts",
+    "src/infrastructure/db/repositories/decision-followup-comparison-repository.ts",
+    "src/infrastructure/db/repositories/decision-value-attribution-repository.ts",
+    "src/infrastructure/db/repositories/decision-application-coverage-repository.ts",
+    "src/infrastructure/persistence/decision-followup-schema.ts",
+    "src/infrastructure/persistence/decision-value-attribution-schema.ts",
+    "src/infrastructure/persistence/decision-application-coverage-schema.ts",
+    "test/support/decision-followup-fixture.ts",
+    "test/support/decision-followup-cost-fixture.ts",
+    "test/support/decision-followup-measurement-fixture.ts",
+    "test/support/decision-followup-redeployment-fixture.ts",
+    "test/support/decision-followup-sql.ts",
+    "test/support/decision-followup-value-fixture.ts",
+    "test/integration/http/enterprise/decision-followup-comparison.test.ts",
+    "test/unit/application/enterprise/decision-followup-comparison.test.ts",
+    "test/unit/application/enterprise/decision-value-attribution.test.ts",
+    "test/unit/application/enterprise/decision-application-coverage.test.ts",
+    "test/unit/application/enterprise/decision-value-effect-origin.test.ts",
+    "test/unit/domain/enterprise/decision-followup-cohort.test.ts",
+    "test/unit/domain/enterprise/decision-followup-redeployment.test.ts",
+    "test/unit/domain/enterprise/decision-value-followup.test.ts",
+    "test/unit/domain/enterprise/decision-application-coverage.test.ts",
+    "src/application/enterprise/ports/observation-unit-of-work.ts",
+    "src/application/enterprise/ports/enterprise-unit-of-work.ts",
+    "src/infrastructure/db/enterprise-observation-unit-of-work.ts",
+    "src/infrastructure/db/enterprise-unit-of-work.ts",
+    "src/domain/platform/audit/audit-action.ts",
+    "src/presentation/copy.ts",
+    "test/unit/domain/platform/audit/audit-action.test.ts",
+    "src/infrastructure/db/schema/index.ts",
+    "src/application/tca/evidence-access.ts",
+    "src/application/tca/ledger-read-access.ts",
+    "src/application/tca/support-charge-access.ts",
+    "src/application/tca/shared-resource-allocation-source.ts",
+    "src/application/tca/ports/decision-model-cost-access.ts",
+    "src/application/tca/ports/legacy-plan-projection-repository.ts",
+    "src/application/enterprise/evidence-reference-access.ts",
+    "src/application/enterprise/ports/decision-analysis-public-inputs.ts",
+    "src/application/enterprise/ports/decision-analysis-labor-inputs.ts",
+    "src/application/enterprise/use-cases/hydrate-decision-sensitivity.ts",
+    "src/infrastructure/enterprise/decision-model-cost-access.ts",
+    "src/infrastructure/enterprise/published-decision-analysis-public-inputs.ts",
+    "src/infrastructure/enterprise/published-decision-analysis-labor-inputs.ts",
+    "src/infrastructure/db/repositories/legacy-plan-replay-dependencies.ts",
+    "src/infrastructure/db/repositories/legacy-plan-projection-repository.ts",
+    "test/unit/application/tca/ledger-report-access.test.ts",
+    "test/unit/application/enterprise/evidence-reference-access.test.ts",
+    "test/unit/application/shared-resource-ledgers.test.ts",
+    "test/unit/infrastructure/enterprise/decision-model-cost-access.test.ts",
+    "test/unit/infrastructure/enterprise/published-decision-analysis-labor-inputs.test.ts",
+    "test/integration/db/enterprise/decision-model-cost-access.test.ts",
+    "test/integration/http/enterprise-legacy-plan-ledgers.test.ts"
+  ],
+  "cwd": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration",
+  "utcStart": "2026-10-11T16:44:12Z",
+  "preflight": {
+    "utc": "2026-10-11T16:44:12Z",
+    "roots": [
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-shared-guard-20261010",
+        "bytes": 1164676
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/final-gates/a33848bb-50f7-4f93-b2e6-5d59c074afba",
+        "bytes": 19031653
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/enterprise-test-runs",
+        "bytes": 4796104021
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.omc/reviews",
+        "bytes": 1599
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/output/playwright",
+        "bytes": 149840
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/.data/enterprise-test-runs",
+        "bytes": 2303252486
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/tca-lineage",
+        "bytes": 742883866
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/docs/operations/enterprise-ai-economics/ui-worker-canonical-browser-96ea1c00",
+        "bytes": 27828238
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/docs/operations/enterprise-ai-economics/ui-worker-counterfactual-shared-resource-browser",
+        "bytes": 6274112
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/canonical-browser/2c39ff7d-5502-4214-9302-f523389c2a76",
+        "bytes": 20866354
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/canonical-browser/a0f0bcc6-6e03-42ea-a460-a086ba0d898e",
+        "bytes": 188331
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/canonical-browser/b24a9579-8a81-48b7-8503-399a173d0516",
+        "bytes": 3658810
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/counterfactual-shared-resource/browser-connection",
+        "bytes": 100068426
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/user-preview/a4eca74e-185e-48d0-8038-80fb07e18fac",
+        "bytes": 11928836
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/user-preview/canonical-8d43a5b8-da99-4fed-8c67-c2a4b5de3033",
+        "bytes": 748208
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/user-preview/canonical-ready-2c6a19d2-3b4a-49b3-b811-38687dfaf7d2",
+        "bytes": 22053330
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/canonical-bridge-seed/native",
+        "bytes": 41337
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/canonical-ui-assembly/native",
+        "bytes": 28136
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/legacy-service-bridge/native",
+        "bytes": 184991
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/provider-input-consumers/native",
+        "bytes": 549224
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/provider-offerings-common/native",
+        "bytes": 172745
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-ai-economics/resume-20261010/native",
+        "bytes": 86723933
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/docs/operations/enterprise-decision-workflow/implementation-20261010/native",
+        "bytes": 359165167
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/integration-engine-archive",
+        "bytes": 12802370
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/output/enterprise-decision-implementation-20261010/dwi24-schema-drift-01",
+        "bytes": 2217903
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/output/enterprise-decision-implementation-20261010/dwi24-schema-drift-02",
+        "bytes": 1132110
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/output/enterprise-decision-implementation-20261010/dwi24-schema-drift-03",
+        "bytes": 53790936
+      },
+      {
+        "root": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/output/enterprise-decision-implementation-20261010/dwi32-schema-drift-01",
+        "bytes": 2226385
+      }
+    ],
+    "totalBytes": 8575238023,
+    "reservationBytes": 369098752,
+    "maxTotalBytes": 17179869184,
+    "freeBytes": 189149519872,
+    "minFreeBytes": 17179869184,
+    "cleanup": false,
+    "formalNodeGuardMeasurement": true
+  },
+  "reservationArithmeticalOnly": true,
+  "realCustomerAuthOrDB": false
+}

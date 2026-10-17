@@ -1,0 +1,4485 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |dom| test/unit/presentation/enterprise/main-ui-reuse.test.tsx (7 tests | 7 failed) 1628ms
+   ❯ 전사 화면의 Main 공통 탭 연결 (7)
+     × 업무 상세는 선택한 탭만 Tab 순서에 두고 방향키와 Home·End로 패널을 바꿉니다 418ms
+     × 실적 자료의 모든 선택 탭은 자기 패널과 연결됩니다 245ms
+     × 계약 계획의 모든 선택 탭은 자기 패널과 연결됩니다 264ms
+     × 비용 명세의 모든 선택 탭은 자기 패널과 연결됩니다 187ms
+     × 업무 운영의 모든 선택 탭은 자기 패널과 연결됩니다 156ms
+     × 상품 조건의 모든 선택 탭은 자기 패널과 연결됩니다 171ms
+     × 투자 비교를 두 개 열어도 근거 탭의 초점과 ID가 다른 화면으로 이동하지 않습니다 184ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/main-ui-reuse.test.tsx > 전사 화면의 Main 공통 탭 연결 > 업무 상세는 선택한 탭만 Tab 순서에 두고 방향키와 Home·End로 패널을 바꿉니다
+TestingLibraryElementError: Unable to find an accessible element with the role "tab" and name "개요"
+
+Here are the accessible roles:
+
+  navigation:
+
+  Name "상세 보기":
+  [36m<nav[39m
+    [33maria-label[39m=[32m"상세 보기"[39m
+    [33mclass[39m=[32m"_localTabs_ab6d17 _topTabs_ab6d17"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  button:
+
+  Name "개요":
+  [36m<button[39m
+    [33maria-current[39m=[32m"page"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "업무 단계":
+  [36m<button[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "연결 안건":
+  [36m<button[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "자원·계약":
+  [36m<button[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "업무 매핑 확인":
+  [36m<button[39m
+    [33mclass[39m=[32m"_button_ab6d17"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "업무·결과 정의 개정":
+  [36m<button[39m
+    [33mclass[39m=[32m"_button_ab6d17"[39m
+    [33mdisabled[39m=[32m""[39m
+    [33mtitle[39m=[32m"서버 기능이 연결되지 않았습니다."[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  region:
+
+  Name "업무 개요":
+  [36m<section[39m
+    [33maria-label[39m=[32m"업무 개요"[39m
+    [33mclass[39m=[32m"_panel_ab6d17 "[39m
+  [36m/>[39m
+
+  Name "업무에 연결된 안건 가로 스크롤":
+  [36m<div[39m
+    [33maria-label[39m=[32m"업무에 연결된 안건 가로 스크롤"[39m
+    [33mclass[39m=[32m"_tableScroll_ab6d17"[39m
+    [33mrole[39m=[32m"region"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "범위 및 자원 계획":
+  [36m<section[39m
+    [33maria-label[39m=[32m"범위 및 자원 계획"[39m
+    [33mclass[39m=[32m"_panel_ab6d17 "[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  heading:
+
+  Name "업무 개요":
+  [36m<h2 />[39m
+
+  Name "사내 문서를 찾아 근거와 함께 답변합니다.":
+  [36m<h3 />[39m
+
+  Name "업무 정의":
+  [36m<h3 />[39m
+
+  Name "연결된 의사결정 안건":
+  [36m<h3 />[39m
+
+  Name "범위 및 자원 계획":
+  [36m<h2 />[39m
+
+  Name "의존 업무 · 공통 평가 기반 S 필요":
+  [36m<h3 />[39m
+
+  Name "업무 매핑 상태":
+  [36m<h3 />[39m
+
+  --------------------------------------------------
+  link:
+
+  Name "안건 열기":
+  [36m<a[39m
+    [33mclass[39m=[32m"_primary_ab6d17"[39m
+    [33mhref[39m=[32m"/enterprise/demo/decision-cases/assist"[39m
+  [36m/>[39m
+
+  Name "B 초기 실증 검토":
+  [36m<a[39m
+    [33mclass[39m=[32m"_button_ab6d17"[39m
+    [33mhref[39m=[32m"/enterprise/demo/decision-cases/assist"[39m
+  [36m/>[39m
+
+  Name "공통 기반 상세":
+  [36m<a[39m
+    [33mclass[39m=[32m"_button_ab6d17"[39m
+    [33mhref[39m=[32m"/enterprise/demo/resources/shared-eval"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  --------------------------------------------------
+  strong:
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  --------------------------------------------------
+  term:
+
+  Name "":
+  [36m<dt />[39m
+
+  Name "":
+  [36m<dt />[39m
+
+  Name "":
+  [36m<dt />[39m
+
+  Name "":
+  [36m<dt />[39m
+
+  Name "":
+  [36m<dt />[39m
+
+  Name "":
+  [36m<dt />[39m
+
+  Name "":
+  [36m<dt />[39m
+
+  Name "":
+  [36m<dt />[39m
+
+  --------------------------------------------------
+  definition:
+
+  Name "":
+  [36m<dd />[39m
+
+  Name "":
+  [36m<dd />[39m
+
+  Name "":
+  [36m<dd />[39m
+
+  Name "":
+  [36m<dd />[39m
+
+  Name "":
+  [36m<dd />[39m
+
+  Name "":
+  [36m<dd />[39m
+
+  Name "":
+  [36m<dd />[39m
+
+  Name "":
+  [36m<dd />[39m
+
+  --------------------------------------------------
+  table:
+
+  Name "업무에 연결된 안건":
+  [36m<table[39m
+    [33maria-label[39m=[32m"업무에 연결된 안건"[39m
+    [33mclass[39m=[32m"_table_ab6d17"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  rowgroup:
+
+  Name "":
+  [36m<thead />[39m
+
+  Name "":
+  [36m<tbody />[39m
+
+  --------------------------------------------------
+  row:
+
+  Name "구분 안건명 상태 주요 내용":
+  [36m<tr />[39m
+
+  Name "B B 초기 실증 검토 검토 중 사내 문서 검색 실증 실시 여부 검토":
+  [36m<tr />[39m
+
+  --------------------------------------------------
+  columnheader:
+
+  Name "구분":
+  [36m<th[39m
+    [33mscope[39m=[32m"col"[39m
+  [36m/>[39m
+
+  Name "안건명":
+  [36m<th[39m
+    [33mscope[39m=[32m"col"[39m
+  [36m/>[39m
+
+  Name "상태":
+  [36m<th[39m
+    [33mscope[39m=[32m"col"[39m
+  [36m/>[39m
+
+  Name "주요 내용":
+  [36m<th[39m
+    [33mscope[39m=[32m"col"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  cell:
+
+  Name "B":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"구분"[39m
+  [36m/>[39m
+
+  Name "검토 중":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"상태"[39m
+  [36m/>[39m
+
+  Name "사내 문서 검색 실증 실시 여부 검토":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"주요 내용"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  rowheader:
+
+  Name "B 초기 실증 검토":
+  [36m<th[39m
+    [33mdata-label[39m=[32m"안건명"[39m
+    [33mscope[39m=[32m"row"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"_stack_ab6d17"[39m
+    [36m>[39m
+      [36m<nav[39m
+        [33maria-label[39m=[32m"상세 보기"[39m
+        [33mclass[39m=[32m"_localTabs_ab6d17 _topTabs_ab6d17"[39m
+      [36m>[39m
+        [36m<button[39m
+          [33maria-current[39m=[32m"page"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m개요[0m
+        [36m</button>[39m
+        [36m<button[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m업무 단계[0m
+        [36m</button>[39m
+        [36m<button[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m연결 안건[0m
+        [36m</button>[39m
+        [36m<button[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m자원·계약[0m
+        [36m</button>[39m
+      [36m</nav>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"_twoColumns_ab6d17"[39m
+      [36m>[39m
+        [36m<section[39m
+          [33maria-label[39m=[32m"업무 개요"[39m
+          [33mclass[39m=[32m"_panel_ab6d17 "[39m
+        [36m>[39m
+          [36m<h2>[39m
+            [0m업무 개요[0m
+          [36m</h2>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"_actions_ab6d17"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"_primary_ab6d17"[39m
+              [33mhref[39m=[32m"/enterprise/demo/decision-cases/assist"[39m
+            [36m>[39m
+              [0m안건 열기[0m
+            [36m</a>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"_button_ab6d17"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0m업무 매핑 확인[0m
+            [36m</button>[39m
+          [36m</div>[39m
+          [36m<h3>[39m
+            [0m사내 문서를 찾아 근거와 함께 답변합니다.[0m
+          [36m</h3>[39m
+          [36m<p>[39m
+            [0m사내 문서 기반 질의응답 검색 기능을 실증하고, 결과와 근거를 확인합니다.[0m
+          [36m</p>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"_statRow_ab6d17"[39m
+          [36m>[39m
+            [36m<div>[39m
+              [36m<span>[39m
+                [0m업무 책임자[0m
+              [36m</span>[39m
+              [36m<strong>[39m
+                [0m업무 책임자[0m
+              [36m</strong>[39m
+            [36m</div>[39m
+            [36m<div>[39m
+              [36m<span>[39m
+                [0m정의 상태[0m
+              [36m</span>[39m
+              [36m<strong>[39m
+                [0m완료·품질 기준 정의 필요[0m
+              [36m</strong>[39m
+            [36m</div>[39m
+            [36m<div>[39m
+              [36m<span>[39m
+                [0m현재 운영 현황[0m
+              [36m</span>[39m
+              [36m<strong>[39m
+                [0m관측 자료 미입수[0m
+              [36m</strong>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<h3>[39m
+            [0m업무 정의[0m
+          [36m</h3>[39m
+          [36m<dl[39m
+            [33mclass[39m=[32m"_definition_ab6d17"[39m
+          [36m>[39m
+            [36m<div>[39m
+              [36m<dt>[39m
+                [0m업무 목표[0m
+              [36m</dt>[39m
+              [36m<dd>[39m
+                [0m사내 문서를 찾아 근거와 함께 답변합니다.[0m
+              [36m</dd>[39m
+            [36m</div>[39m
+            [36m<div>[39m
+              [36m<dt>[39m
+                [0m주요 내용[0m
+              [36m</dt>[39m
+              [36m<dd>[39m
+                [0m문서 검색과 근거 제시 · 업무 사용성 검증 및 품질 기준 수립[0m
+              [36m</dd>[39m
+            [36m</div>[39m
+            [36m<div>[39m
+              [36m<dt>[39m
+                [0m산출물[0m
+              [36m</dt>[39m
+              [36m<dd>[39m
+                [0m실증 서비스 · 검색 결과 및 근거 문서 표시 · 검토할 품질 기준[0m
+              [36m</dd>[39m
+            [36m</div>[39m
+            [36m<div>[39m
+              [36m<dt>[39m
+                [0m검증 범위[0m
+              [36m</dt>[39m
+              [36m<dd>[39m
+                [0m지정된 문서 범위 내 기능·성능·사용성 실증입니다. 전체 사내 문서의 완전한 검색을 보장하지 않습니다.[0m
+              [36m</dd>[39m
+            [36m</div>[39m
+          [36m</dl>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"_actions_ab6d17"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"_button_ab6d17"[39m
+              [33mdisabled[39m=[32m""[39m
+              [33mtitle[39m=[32m"서버 기능이 연결되지 않았습니다."[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0m업무·결과 정의 개정[0m
+            [36m</button>[39m
+          [36m</div>[39m
+          [36m<h3>[39m
+            [0m연결된 의사결정 안건[0m
+          [36m</h3>[39m
+          [36m<div[39m
+            [33maria-label[39m=[32m"업무에 연결된 안건 가로 스크롤"[39m
+            [33mclass[39m=[32m"_tableScroll_ab6d17"[39m
+            [33mrole[39m=[32m"region"[39m
+            [33mtabindex[39m=[32m"0"[39m
+          [36m>[39m
+            [36m<table[39m
+              [33maria-label[39m=[32m"업무에 연결된 안건"[39m
+              [33mclass[39m=[32m"_table_ab6d17"[39m
+            [36m>[39m
+              [36m<thead>[39m
+                [36m<tr>[39m
+                  [36m<th[39m
+                    [33mscope[39m=[32m"col"[39m
+                  [36m>[39m
+                    [0m구분[0m
+                  [36m</th>[39m
+                  [36m<th[39m
+                    [33mscope[39m=[32m"col"[39m
+                  [36m>[39m
+                    [0m안건명[0m
+                  [36m</th>[39m
+                  [36m<th[39m
+                    [33mscope[39m=[32m"col"[39m
+                  [36m>[39m
+                    [0m상태[0m
+                  [36m</th>[39m
+                  [36m<th[39m
+                    [33mscope[39m=[32m"col"[39m
+                  [36m>[39m
+                    [0m주요 내용[0m
+                  [36m</th>[39m
+                [36m</tr>[39m
+              [36m</thead>[39m
+              [36m<tbody>[39m
+                [36m<tr>[39m
+                  [36m<td[39m
+                    [33mdata-label[39m=[32m"구분"[39m
+                  [36m>[39m
+                    [0mB[0m
+                  [36m</td>[39m
+                  [36m<th[39m
+                    [33mdata-label[39m=[32m"안건명"[39m
+                    [33mscope[39m=[32m"row"[39m
+                  [36m>[39m
+                    [36m<a[39m
+                      [33mclass[39m=[32m"_button_ab6d17"[39m
+                      [33mhref[39m=[32m"/enterprise/demo/decision-cases/assist"[39m
+                    [36m>[39m
+                      [0mB 초기 실증 검토[0m
+                    [36m</a>[39m
+                  [36m</th>[39m
+                  [36m<td[39m
+                    [33mdata-label[39m=[32m"상태"[39m
+                  [36m>[39m
+                    [0m검토 중[0m
+                  [36m</td>[39m
+                  [36m<td[39m
+                    [33mdata-label[39m=[32m"주요 내용"[39m
+                  [36m>[39m
+                    [0m사내 문서 검색 실증 실시 여부 검토[0m
+                  [36m</td>[39m
+                [36m</tr>[39m
+              [36m</tbody>[39m
+            [36m</table>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+        [36m<section[39m
+          [33maria-label[39m=[32m"범위 및 자원 계획"[39m
+          [33mclass[39m=[32m"_panel_ab6d17 "[39m
+        [36m>[39m
+          [36m<h2>[39m
+            [0m범위 및 자원 계획[0m
+          [36m</h2>[39m
+          [36m<dl[39m
+            [33mclass[39m=[32m"_definition_ab6d17"[39m
+          [36m>[39m
+            [36m<div>[39m
+              [36m<dt>[39m
+                [0m예상 직접 추가 현금 비용 ([0m
+                [0mB[0m
+                [0m)[0m
+              [36m</dt>[39m
+              [36m<dd>[39m
+                [36m<strong>[39m
+                  [0m5,000,000원[0m
+                [36m</strong>[39m
+              [36m</dd>[39m
+            [36m</div>[39m
+            [36m<div>[39m
+              [36m<dt>[39m
+                [0m예상 엔지니어 투입 시간 ([0m
+                [0mB[0m
+                [0m)[0m
+              [36m</dt>[39m
+              [36m<dd>[39m
+                [36m<strong>[39m
+                  [0m80시간[0m
+                [36m</strong>[39m
+              [36m</dd>[39m
+            [36m</div>[39m
+          [36m</dl>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"_notice_ab6d17"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"24"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"1.5"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"24"[39m
+            [36m>[39m
+              [36m<circle[39m
+                [33mcx[39m=[32m"12"[39m
+                [33mcy[39m=[32m"12"[39m
+                [33mr[39m=[32m"10"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M12 11v6m0-10v1"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+            [36m<div>[39m
+              [36m<strong>[39m
+                [0mB 직접 원천의 범위[0m
+              [36m</strong>[39m
+              [36m<p>[39m
+                [0m아래 의존 업무 S는 별도 원천이며 B의 비용과 시간에 포함되지 않습니다. 실제 집행 비용이 아닌 합성 계획입니다.[0m
+              [36m</p>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+          [36m<h3>[39m
+            [0m의존 업무 · 공통 평가 기반 S 필요[0m
+          [36m</h3>[39m
+          [36m<dl[39m
+            [33mclass[39m=[32m"_definition_ab6d17"[39m
+          [36m>[39m
+            [36m<div>[39m
+              [36m<dt>[39m
+                [0m공유 원천 예상 비용[0m
+              [36m</dt>[39m
+              [36m<dd>[39m
+                [0m3,000,000원[0m
+              [36m</dd>[39m
+            [36m</div>[39m
+            [36m<div>[39m
+              [36m<dt>[39m
+                [0m공유 원천 예상 시간[0m
+              [36m</dt>[39m
+              [36m<dd>[39m
+                [0m40시간[0m
+              [36m</dd>[39m
+            [36m</div>[39m
+          [36m</dl>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"_actions_ab6d17"[39m
+          [36m>[39m
+            [36m<a[39m
+              [33mclass[39m=[32m"_button_ab6d17"[39m
+              [33mhref[39m=[32m"/enterprise/demo/resources/shared-eval"[39m
+            [36m>[39m
+              [0m공통 기반 상세[0m
+            [36m</a>[39m
+          [36m</div>[39m
+          [36m<h3>[39m
+            [0m업무 매핑 상태[0m
+          [36m</h3>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"_notice_ab6d17"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"24"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"1.5"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"24"[39m
+            [36m>[39m
+              [36m<circle[39m
+                [33mcx[39m=[32m"12"[39m
+                [33mcy[39m=[32m"12"[39m
+                [33mr[39m=[32m"10"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M12 11v6m0-10v1"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+            [36m<div>[39m
+              [36m<strong>[39m
+                [0m연결 범위 확인 필요[0m
+              [36m</strong>[39m
+              [36m<p>[39m
+                [0m활용 문서 범위·접근 권한·소유 부서와 운영 책임을 확인해 주세요.[0m
+              [36m</p>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ Object.getElementError node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ test/unit/presentation/enterprise/main-ui-reuse.test.tsx:22:26
+     20|     const user = userEvent.setup()
+     21|     render(<ServiceScreen dto={createDemoService()} />)
+     22|     const first = screen.getByRole('tab', { name: '개요' })
+       |                          ^
+     23|     const last = screen.getByRole('tab', { name: '자원·계약' })
+     24|     first.focus()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/main-ui-reuse.test.tsx > 전사 화면의 Main 공통 탭 연결 > 실적 자료의 모든 선택 탭은 자기 패널과 연결됩니다
+TestingLibraryElementError: Unable to find an accessible element with the role "tablist"
+
+Here are the accessible roles:
+
+  link:
+
+  Name "본문으로 이동":
+  [36m<a[39m
+    [33mclass[39m=[32m"_skip_29b76c"[39m
+    [33mhref[39m=[32m"#main-content"[39m
+  [36m/>[39m
+
+  Name "전사 현황":
+  [36m<a[39m
+    [33mhref[39m=[32m"/enterprise/demo"[39m
+  [36m/>[39m
+
+  Name "업무·안건":
+  [36m<a[39m
+    [33mhref[39m=[32m"/enterprise/demo/services/support"[39m
+  [36m/>[39m
+
+  Name "대안·비용":
+  [36m<a[39m
+    [33mhref[39m=[32m"/enterprise/demo/decision-cases/assist"[39m
+  [36m/>[39m
+
+  Name "자원·계약":
+  [36m<a[39m
+    [33mhref[39m=[32m"/enterprise/demo/resources/shared-eval"[39m
+  [36m/>[39m
+
+  Name "투자·승인":
+  [36m<a[39m
+    [33mhref[39m=[32m"/enterprise/demo/portfolios/q4-review"[39m
+  [36m/>[39m
+
+  Name "실적·근거":
+  [36m<a[39m
+    [33maria-current[39m=[32m"page"[39m
+    [33mclass[39m=[32m"_active_29b76c"[39m
+    [33mhref[39m=[32m"/enterprise/demo/services/support/actuals"[39m
+  [36m/>[39m
+
+  Name "관련 안건 보기":
+  [36m<a[39m
+    [33mclass[39m=[32m"_freeze_29b76c"[39m
+    [33mhref[39m=[32m"/enterprise/demo/decision-cases/assist"[39m
+  [36m/>[39m
+
+  Name "새 편집 평가 열기":
+  [36m<a[39m
+    [33mclass[39m=[32m"_button_ab6d17"[39m
+    [33mhref[39m=[32m"/enterprise/demo/portfolios/q4-review"[39m
+  [36m/>[39m
+
+  Name "이전 고정 검토 보기":
+  [36m<a[39m
+    [33mclass[39m=[32m"_button_ab6d17"[39m
+    [33mhref[39m=[32m"/enterprise/demo/portfolios/q4-review/review"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  navigation:
+
+  Name "전사 의사결정 메뉴":
+  [36m<nav[39m
+    [33maria-label[39m=[32m"전사 의사결정 메뉴"[39m
+    [33mclass[39m=[32m"_rail_29b76c"[39m
+  [36m/>[39m
+
+  Name "상세 보기":
+  [36m<nav[39m
+    [33maria-label[39m=[32m"상세 보기"[39m
+    [33mclass[39m=[32m"_localTabs_ab6d17 "[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  button:
+
+  Name "전사 메뉴":
+  [36m<button[39m
+    [33maria-controls[39m=[32m"enterprise-navigation"[39m
+    [33maria-expanded[39m=[32m"false"[39m
+    [33maria-label[39m=[32m"전사 메뉴"[39m
+    [33mclass[39m=[32m"_mobileMenu_29b76c"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "메뉴 접기":
+  [36m<button[39m
+    [33maria-expanded[39m=[32m"true"[39m
+    [33maria-label[39m=[32m"메뉴 접기"[39m
+    [33mclass[39m=[32m"_collapse_29b76c"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "청구":
+  [36m<button[39m
+    [33maria-current[39m=[32m"page"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "공수":
+  [36m<button[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "품질":
+  [36m<button[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "가치":
+  [36m<button[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "후속 확인":
+  [36m<button[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "시연 측정 계획 저장":
+  [36m<button[39m
+    [33mclass[39m=[32m"_button_ab6d17"[39m
+    [33mdisabled[39m=[32m""[39m
+    [33mtitle[39m=[32m"서버 기능이 연결되지 않았습니다."[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "합성 청구 예시 불러오기":
+  [36m<button[39m
+    [33mclass[39m=[32m"_button_ab6d17"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "자료 미리보기":
+  [36m<button[39m
+    [33mclass[39m=[32m"_button_ab6d17"[39m
+    [33mdisabled[39m=[32m""[39m
+    [33mtitle[39m=[32m"서버 기능이 연결되지 않았습니다."[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "미리보기 취소 · 입력 유지":
+  [36m<button[39m
+    [33mclass[39m=[32m"_button_ab6d17"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "시연 후속 검토 기록":
+  [36m<button[39m
+    [33mclass[39m=[32m"_button_ab6d17"[39m
+    [33mdisabled[39m=[32m""[39m
+    [33mtitle[39m=[32m"서버 기능이 연결되지 않았습니다."[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  banner:
+
+  Name "":
+  [36m<header[39m
+    [33mclass[39m=[32m"_header_29b76c"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  heading:
+
+  Name "실적 자료와 후속 검토":
+  [36m<h1 />[39m
+
+  Name "주요 실적 지표 (청구)":
+  [36m<h2 />[39m
+
+  Name "실적 측정 계획":
+  [36m<h2 />[39m
+
+  Name "합성 자료 미리보기·확정·정정":
+  [36m<h2 />[39m
+
+  Name "등록된 시연 실적 자료":
+  [36m<h2 />[39m
+
+  Name "후속 검토":
+  [36m<h2 />[39m
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  --------------------------------------------------
+  combobox:
+
+  Name "금액 기준":
+  [36m<select[39m
+    [33maria-describedby[39m=[32m"enterprise-basis-state"[39m
+    [33maria-label[39m=[32m"금액 기준"[39m
+    [33mdisabled[39m=[32m""[39m
+  [36m/>[39m
+
+  Name "표시 통화":
+  [36m<select[39m
+    [33maria-label[39m=[32m"표시 통화"[39m
+    [33mdisabled[39m=[32m""[39m
+  [36m/>[39m
+
+  Name "자료 종류":
+  [36m<select />[39m
+
+  --------------------------------------------------
+  option:
+
+  Name "기준 미확인":
+  [36m<option[39m
+    [33mvalue[39m=[32m"unknown"[39m
+  [36m/>[39m
+
+  Name "현금 기준":
+  [36m<option[39m
+    [33mvalue[39m=[32m"nominal_cash"[39m
+  [36m/>[39m
+
+  Name "기간 비용 기준":
+  [36m<option[39m
+    [33mvalue[39m=[32m"period_cost"[39m
+  [36m/>[39m
+
+  Name "통화 미확인":
+  [36m<option[39m
+    [33mvalue[39m=[32m"unknown"[39m
+  [36m/>[39m
+
+  Name "청구 · 부분 API 비용":
+  [36m<option[39m
+    [33mvalue[39m=[32m"billing"[39m
+  [36m/>[39m
+
+  Name "공수 · 시간":
+  [36m<option[39m
+    [33mvalue[39m=[32m"labor"[39m
+  [36m/>[39m
+
+  Name "품질 · 합성 비율":
+  [36m<option[39m
+    [33mvalue[39m=[32m"quality"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  main:
+
+  Name "":
+  [36m<main[39m
+    [33mclass[39m=[32m"_main_29b76c"[39m
+    [33mid[39m=[32m"main-content"[39m
+    [33mtabindex[39m=[32m"-1"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  strong:
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  --------------------------------------------------
+  region:
+
+  Name "주요 실적 지표 (청구)":
+  [36m<section[39m
+    [33maria-label[39m=[32m"주요 실적 지표 (청구)"[39m
+    [33mclass[39m=[32m"_panel_ab6d17 "[39m
+  [36m/>[39m
+
+  Name "계획과 합성 자료의 범위 가로 스크롤":
+  [36m<div[39m
+    [33maria-label[39m=[32m"계획과 합성 자료의 범위 가로 스크롤"[39m
+    [33mclass[39m=[32m"_tableScroll_ab6d17"[39m
+    [33mrole[39m=[32m"region"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "실적 측정 계획":
+  [36m<section[39m
+    [33maria-label[39m=[32m"실적 측정 계획"[39m
+    [33mclass[39m=[32m"_panel_ab6d17 "[39m
+  [36m/>[39m
+
+  Name "합성 자료 미리보기·확정·정정":
+  [36m<section[39m
+    [33maria-label[39m=[32m"합성 자료 미리보기·확정·정정"[39m
+    [33mclass[39m=[32m"_panel_ab6d17 "[39m
+  [36m/>[39m
+
+  Name "등록된 시연 실적 자료":
+  [36m<section[39m
+    [33maria-label[39m=[32m"등록된 시연 실적 자료"[39m
+    [33mclass[39m=[32m"_panel_ab6d17 "[39m
+  [36m/>[39m
+
+  Name "후속 검토":
+  [36m<section[39m
+    [33maria-label[39m=[32m"후속 검토"[39m
+    [33mclass[39m=[32m"_panel_ab6d17 "[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  table:
+
+  Name "계획과 합성 자료의 범위":
+  [36m<table[39m
+    [33maria-label[39m=[32m"계획과 합성 자료의 범위"[39m
+    [33mclass[39m=[32m"_table_ab6d17"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  rowgroup:
+
+  Name "":
+  [36m<thead />[39m
+
+  Name "":
+  [36m<tbody />[39m
+
+  --------------------------------------------------
+  row:
+
+  Name "구분 계획 범위 합성 자료 판단":
+  [36m<tr />[39m
+
+  Name "청구 5,000,000원 · Q4 직접 현금 미입수 자료 미입수 · 미산정":
+  [36m<tr />[39m
+
+  Name "공수 80시간 · Q4 계획 미입수 자료 미입수 · 미산정":
+  [36m<tr />[39m
+
+  Name "품질 품질 정의 필요 미입수 자료 미입수 · 미산정":
+  [36m<tr />[39m
+
+  --------------------------------------------------
+  columnheader:
+
+  Name "구분":
+  [36m<th[39m
+    [33mscope[39m=[32m"col"[39m
+  [36m/>[39m
+
+  Name "계획 범위":
+  [36m<th[39m
+    [33mscope[39m=[32m"col"[39m
+  [36m/>[39m
+
+  Name "합성 자료":
+  [36m<th[39m
+    [33mscope[39m=[32m"col"[39m
+  [36m/>[39m
+
+  Name "판단":
+  [36m<th[39m
+    [33mscope[39m=[32m"col"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  rowheader:
+
+  Name "청구":
+  [36m<th[39m
+    [33mdata-label[39m=[32m"구분"[39m
+    [33mscope[39m=[32m"row"[39m
+  [36m/>[39m
+
+  Name "공수":
+  [36m<th[39m
+    [33mdata-label[39m=[32m"구분"[39m
+    [33mscope[39m=[32m"row"[39m
+  [36m/>[39m
+
+  Name "품질":
+  [36m<th[39m
+    [33mdata-label[39m=[32m"구분"[39m
+    [33mscope[39m=[32m"row"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  cell:
+
+  Name "5,000,000원 · Q4 직접 현금":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"계획 범위"[39m
+  [36m/>[39m
+
+  Name "미입수":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"합성 자료"[39m
+  [36m/>[39m
+
+  Name "자료 미입수 · 미산정":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"판단"[39m
+  [36m/>[39m
+
+  Name "80시간 · Q4 계획":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"계획 범위"[39m
+  [36m/>[39m
+
+  Name "미입수":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"합성 자료"[39m
+  [36m/>[39m
+
+  Name "자료 미입수 · 미산정":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"판단"[39m
+  [36m/>[39m
+
+  Name "품질 정의 필요":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"계획 범위"[39m
+  [36m/>[39m
+
+  Name "미입수":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"합성 자료"[39m
+  [36m/>[39m
+
+  Name "자료 미입수 · 미산정":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"판단"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  textbox:
+
+  Name "자료 담당 역할":
+  [36m<input[39m
+    [33mdisabled[39m=[32m""[39m
+    [33mmaxlength[39m=[32m"200"[39m
+    [33mvalue[39m=[32m""[39m
+  [36m/>[39m
+
+  Name "합성 CSV 입력":
+  [36m<textarea[39m
+    [33mmaxlength[39m=[32m"100000"[39m
+    [33mplaceholder[39m=[32m"sourceRecordKey,value"[39m
+  [36m/>[39m
+
+  Name "확정·정정 이유":
+  [36m<textarea[39m
+    [33mmaxlength[39m=[32m"1000"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"_shell_29b76c "[39m
+    [36m>[39m
+      [36m<a[39m
+        [33mclass[39m=[32m"_skip_29b76c"[39m
+        [33mhref[39m=[32m"#main-content"[39m
+      [36m>[39m
+        [0m본문으로 이동[0m
+      [36m</a>[39m
+      [36m<nav[39m
+        [33maria-label[39m=[32m"전사 의사결정 메뉴"[39m
+        [33mclass[39m=[32m"_rail_29b76c"[39m
+      [36m>[39m
+        [36m<button[39m
+          [33maria-controls[39m=[32m"enterprise-navigation"[39m
+          [33maria-expanded[39m=[32m"false"[39m
+          [33maria-label[39m=[32m"전사 메뉴"[39m
+          [33mclass[39m=[32m"_mobileMenu_29b76c"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"24"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-width[39m=[32m"2"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"24"[39m
+          [36m>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M3 5h18M3 12h18M3 19h18"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+        [36m</button>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"_mobileTitle_29b76c"[39m
+        [36m>[39m
+          [0m실적 자료와 후속 검토[0m
+        [36m</span>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"_brand_29b76c"[39m
+        [36m>[39m
+          [0mAI 비용 의사결정 대시보드[0m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"_navigation_29b76c "[39m
+          [33mid[39m=[32m"enterprise-navigation"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mhref[39m=[32m"/enterprise/demo"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"24"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"1.5"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"24"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"m3 10 9-8 9 8"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M5 9v12h5v-7h4v7h5V9"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+            [36m<span>[39m
+              [0m전사 현황[0m
+            [36m</span>[39m
+          [36m</a>[39m
+          [36m<a[39m
+            [33mhref[39m=[32m"/enterprise/demo/services/support"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"24"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"1.5"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"24"[39m
+            [36m>[39m
+              [36m<rect[39m
+                [33mheight[39m=[32m"17"[39m
+                [33mrx[39m=[32m"2"[39m
+                [33mwidth[39m=[32m"15"[39m
+                [33mx[39m=[32m"5"[39m
+                [33my[39m=[32m"5"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M9 5V2m7 3V2M8 12l2 2 4-5m-3 8h5"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+            [36m<span>[39m
+              [0m업무·안건[0m
+            [36m</span>[39m
+          [36m</a>[39m
+          [36m<a[39m
+            [33mhref[39m=[32m"/enterprise/demo/decision-cases/assist"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"24"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"1.5"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"24"[39m
+            [36m>[39m
+              [36m<ellipse[39m
+                [33mcx[39m=[32m"10"[39m
+                [33mcy[39m=[32m"5"[39m
+                [33mrx[39m=[32m"7"[39m
+                [33mry[39m=[32m"3"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M3 5v13c0 4 14 4 14 0V5m-14 6c3 3 10 3 14 0"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M19 12h3v9h-5v-6"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+            [36m<span>[39m
+              [0m대안·비용[0m
+            [36m</span>[39m
+          [36m</a>[39m
+          [36m<a[39m
+            [33mhref[39m=[32m"/enterprise/demo/resources/shared-eval"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"24"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"1.5"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"24"[39m
+            [36m>[39m
+              [36m<ellipse[39m
+                [33mcx[39m=[32m"10"[39m
+                [33mcy[39m=[32m"5"[39m
+                [33mrx[39m=[32m"7"[39m
+                [33mry[39m=[32m"3"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M3 5v13c0 3 8 4 11 2M17 5v6"[39m
+              [36m/>[39m
+              [36m<circle[39m
+                [33mcx[39m=[32m"18"[39m
+                [33mcy[39m=[32m"17"[39m
+                [33mr[39m=[32m"4"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+            [36m<span>[39m
+              [0m자원·계약[0m
+            [36m</span>[39m
+          [36m</a>[39m
+          [36m<a[39m
+            [33mhref[39m=[32m"/enterprise/demo/portfolios/q4-review"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"24"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin...
+ ❯ Object.getElementError node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:109:15
+ ❯ test/unit/presentation/enterprise/main-ui-reuse.test.tsx:48:26
+     46|   ])('%s의 모든 선택 탭은 자기 패널과 연결됩니다', (_, Client) => {
+     47|     render(<Client />)
+     48|     const lists = screen.getAllByRole('tablist')
+       |                          ^
+     49|     expect(lists.length).toBeGreaterThan(0)
+     50|     for (const list of lists) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/main-ui-reuse.test.tsx > 전사 화면의 Main 공통 탭 연결 > 계약 계획의 모든 선택 탭은 자기 패널과 연결됩니다
+TestingLibraryElementError: Unable to find an accessible element with the role "tablist"
+
+Here are the accessible roles:
+
+  link:
+
+  Name "본문으로 이동":
+  [36m<a[39m
+    [33mclass[39m=[32m"_skip_29b76c"[39m
+    [33mhref[39m=[32m"#main-content"[39m
+  [36m/>[39m
+
+  Name "전사 현황":
+  [36m<a[39m
+    [33mhref[39m=[32m"/enterprise/demo"[39m
+  [36m/>[39m
+
+  Name "업무·안건":
+  [36m<a[39m
+    [33mhref[39m=[32m"/enterprise/demo/services/support"[39m
+  [36m/>[39m
+
+  Name "대안·비용":
+  [36m<a[39m
+    [33mhref[39m=[32m"/enterprise/demo/decision-cases/assist"[39m
+  [36m/>[39m
+
+  Name "자원·계약":
+  [36m<a[39m
+    [33maria-current[39m=[32m"page"[39m
+    [33mclass[39m=[32m"_active_29b76c"[39m
+    [33mhref[39m=[32m"/enterprise/demo/resources/shared-eval"[39m
+  [36m/>[39m
+
+  Name "투자·승인":
+  [36m<a[39m
+    [33mhref[39m=[32m"/enterprise/demo/portfolios/q4-review"[39m
+  [36m/>[39m
+
+  Name "실적·근거":
+  [36m<a[39m
+    [33mhref[39m=[32m"/enterprise/demo/services/support/actuals"[39m
+  [36m/>[39m
+
+  Name "비용 명세":
+  [36m<a[39m
+    [33mclass[39m=[32m"_freeze_29b76c"[39m
+    [33mhref[39m=[32m"/enterprise/demo/decision-cases/assist/economics"[39m
+  [36m/>[39m
+
+  Name "비용 명세":
+  [36m<a[39m
+    [33mclass[39m=[32m"_button_ab6d17"[39m
+    [33mhref[39m=[32m"/enterprise/demo/decision-cases/assist/economics"[39m
+  [36m/>[39m
+
+  Name "투자 조합으로 돌아가기":
+  [36m<a[39m
+    [33mclass[39m=[32m"_button_ab6d17"[39m
+    [33mhref[39m=[32m"/enterprise/demo/portfolios/q4-review"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  navigation:
+
+  Name "전사 의사결정 메뉴":
+  [36m<nav[39m
+    [33maria-label[39m=[32m"전사 의사결정 메뉴"[39m
+    [33mclass[39m=[32m"_rail_29b76c"[39m
+  [36m/>[39m
+
+  Name "상세 보기":
+  [36m<nav[39m
+    [33maria-label[39m=[32m"상세 보기"[39m
+    [33mclass[39m=[32m"_localTabs_ab6d17 "[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  button:
+
+  Name "전사 메뉴":
+  [36m<button[39m
+    [33maria-controls[39m=[32m"enterprise-navigation"[39m
+    [33maria-expanded[39m=[32m"false"[39m
+    [33maria-label[39m=[32m"전사 메뉴"[39m
+    [33mclass[39m=[32m"_mobileMenu_29b76c"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "메뉴 접기":
+  [36m<button[39m
+    [33maria-expanded[39m=[32m"true"[39m
+    [33maria-label[39m=[32m"메뉴 접기"[39m
+    [33mclass[39m=[32m"_collapse_29b76c"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "현금 계획":
+  [36m<button[39m
+    [33maria-current[39m=[32m"page"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "계약 조건":
+  [36m<button[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "전환 시점 분석":
+  [36m<button[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "전환 시점 비교":
+  [36m<button[39m
+    [33mclass[39m=[32m"_button_ab6d17"[39m
+    [33mdisabled[39m=[32m""[39m
+    [33mtitle[39m=[32m"서버 기능이 연결되지 않았습니다."[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  banner:
+
+  Name "":
+  [36m<header[39m
+    [33mclass[39m=[32m"_header_29b76c"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  heading:
+
+  Name "B 실증 계약·현금 계획":
+  [36m<h1 />[39m
+
+  Name "Q4 현금 지급 타임라인 (B)":
+  [36m<h2 />[39m
+
+  Name "기간 원가":
+  [36m<h3 />[39m
+
+  Name "계약 조건 (B)":
+  [36m<h2 />[39m
+
+  Name "전환 시점":
+  [36m<h2 />[39m
+
+  Name "후속 확인 과제":
+  [36m<h2 />[39m
+
+  Name "별도 선납·자본·할인 계산 예시":
+  [36m<h2 />[39m
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  --------------------------------------------------
+  combobox:
+
+  Name "금액 기준":
+  [36m<select[39m
+    [33maria-describedby[39m=[32m"enterprise-basis-state"[39m
+    [33maria-label[39m=[32m"금액 기준"[39m
+    [33mdisabled[39m=[32m""[39m
+  [36m/>[39m
+
+  Name "표시 통화":
+  [36m<select[39m
+    [33maria-label[39m=[32m"표시 통화"[39m
+    [33mdisabled[39m=[32m""[39m
+  [36m/>[39m
+
+  Name "전환 시점":
+  [36m<select />[39m
+
+  --------------------------------------------------
+  option:
+
+  Name "기준 미확인":
+  [36m<option[39m
+    [33mvalue[39m=[32m"unknown"[39m
+  [36m/>[39m
+
+  Name "현금 기준":
+  [36m<option[39m
+    [33mvalue[39m=[32m"nominal_cash"[39m
+  [36m/>[39m
+
+  Name "기간 비용 기준":
+  [36m<option[39m
+    [33mvalue[39m=[32m"period_cost"[39m
+  [36m/>[39m
+
+  Name "통화 미확인":
+  [36m<option[39m
+    [33mvalue[39m=[32m"unknown"[39m
+  [36m/>[39m
+
+  Name "선택하세요":
+  [36m<option[39m
+    [33mvalue[39m=[32m""[39m
+  [36m/>[39m
+
+  Name "2026년 10월":
+  [36m<option />[39m
+
+  Name "2026년 11월":
+  [36m<option />[39m
+
+  Name "2026년 12월":
+  [36m<option />[39m
+
+  --------------------------------------------------
+  main:
+
+  Name "":
+  [36m<main[39m
+    [33mclass[39m=[32m"_main_29b76c"[39m
+    [33mid[39m=[32m"main-content"[39m
+    [33mtabindex[39m=[32m"-1"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  strong:
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  --------------------------------------------------
+  region:
+
+  Name "Q4 현금 지급 타임라인 (B)":
+  [36m<section[39m
+    [33maria-label[39m=[32m"Q4 현금 지급 타임라인 (B)"[39m
+    [33mclass[39m=[32m"_panel_ab6d17 "[39m
+  [36m/>[39m
+
+  Name "B 월별 지급 계획 상세 가로 스크롤":
+  [36m<div[39m
+    [33maria-label[39m=[32m"B 월별 지급 계획 상세 가로 스크롤"[39m
+    [33mclass[39m=[32m"_tableScroll_ab6d17"[39m
+    [33mrole[39m=[32m"region"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "계약 조건 (B)":
+  [36m<section[39m
+    [33maria-label[39m=[32m"계약 조건 (B)"[39m
+    [33mclass[39m=[32m"_panel_ab6d17 "[39m
+  [36m/>[39m
+
+  Name "전환 시점":
+  [36m<section[39m
+    [33maria-label[39m=[32m"전환 시점"[39m
+    [33mclass[39m=[32m"_panel_ab6d17 "[39m
+  [36m/>[39m
+
+  Name "후속 확인 과제":
+  [36m<section[39m
+    [33maria-label[39m=[32m"후속 확인 과제"[39m
+    [33mclass[39m=[32m"_panel_ab6d17 "[39m
+  [36m/>[39m
+
+  Name "계약 확인 과제 가로 스크롤":
+  [36m<div[39m
+    [33maria-label[39m=[32m"계약 확인 과제 가로 스크롤"[39m
+    [33mclass[39m=[32m"_tableScroll_ab6d17"[39m
+    [33mrole[39m=[32m"region"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "별도 선납·자본·할인 계산 예시":
+  [36m<section[39m
+    [33maria-label[39m=[32m"별도 선납·자본·할인 계산 예시"[39m
+    [33mclass[39m=[32m"_panel_ab6d17 "[39m
+  [36m/>[39m
+
+  Name "별도 합성 경제성 결과 가로 스크롤":
+  [36m<div[39m
+    [33maria-label[39m=[32m"별도 합성 경제성 결과 가로 스크롤"[39m
+    [33mclass[39m=[32m"_tableScroll_ab6d17"[39m
+    [33mrole[39m=[32m"region"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  table:
+
+  Name "B 월별 지급 계획 상세":
+  [36m<table[39m
+    [33maria-label[39m=[32m"B 월별 지급 계획 상세"[39m
+    [33mclass[39m=[32m"_table_ab6d17"[39m
+  [36m/>[39m
+
+  Name "계약 확인 과제":
+  [36m<table[39m
+    [33maria-label[39m=[32m"계약 확인 과제"[39m
+    [33mclass[39m=[32m"_table_ab6d17"[39m
+  [36m/>[39m
+
+  Name "별도 합성 경제성 결과":
+  [36m<table[39m
+    [33maria-label[39m=[32m"별도 합성 경제성 결과"[39m
+    [33mclass[39m=[32m"_table_ab6d17"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  rowgroup:
+
+  Name "":
+  [36m<thead />[39m
+
+  Name "":
+  [36m<tbody />[39m
+
+  Name "":
+  [36m<thead />[39m
+
+  Name "":
+  [36m<tbody />[39m
+
+  Name "":
+  [36m<thead />[39m
+
+  Name "":
+  [36m<tbody />[39m
+
+  --------------------------------------------------
+  row:
+
+  Name "월 비용 항목 계획 지급액 비고":
+  [36m<tr />[39m
+
+  Name "2026년 10월 초기 설정 2,000,000원 + 서비스 1,000,000원 3,000,000원 가정 · 미지급":
+  [36m<tr />[39m
+
+  Name "2026년 11월 서비스 이용료 1,000,000원 가정 · 미지급":
+  [36m<tr />[39m
+
+  Name "2026년 12월 서비스 이용료 1,000,000원 가정 · 미지급":
+  [36m<tr />[39m
+
+  Name "Q4 계획 지급 합계 S 제외 5,000,000원 실제 지급 아님":
+  [36m<tr[39m
+    [33mclass[39m=[32m"_total_ab6d17"[39m
+  [36m/>[39m
+
+  Name "과제명 설명 담당 목표일 상태":
+  [36m<tr />[39m
+
+  Name "해지 조건 확인 중도 해지 위약금·정산 기준 확인 미정 미정 미시작":
+  [36m<tr />[39m
+
+  Name "중복 운영 기간 확인 서비스 전환 기간과 비용 영향 검토 미정 미정 미시작":
+  [36m<tr />[39m
+
+  Name "항목 값 해석":
+  [36m<tr />[39m
+
+  Name "선납 월 원가 2,000,000원 2,400만 원 선납 · 12개월 균등 인식":
+  [36m<tr />[39m
+
+  Name "3개월 후 미사용 18,000,000원 환급 불가 · 향후 지급 0원 · 환급 0원":
+  [36m<tr />[39m
+
+  Name "구매 12개월 원가 / 현금 8,000,000원 / 16,800,000원 구매 1,200만 · 36개월 · 잔존 240만 · 월운영 40만":
+  [36m<tr />[39m
+
+  Name "임대 12개월 원가 9,600,000원 월 임대 40만 + 운영 40만":
+  [36m<tr />[39m
+
+  Name "합성 할인율 10% NPV 413,223.140495867769원 -1,000만, 연말 +600만씩 · 명목 순현금 2,000,000원":
+  [36m<tr />[39m
+
+  Name "명목 회수 시점 2028-01-01 2년 말 사건 · 월별 보간 없음":
+  [36m<tr />[39m
+
+  --------------------------------------------------
+  columnheader:
+
+  Name "월":
+  [36m<th[39m
+    [33mscope[39m=[32m"col"[39m
+  [36m/>[39m
+
+  Name "비용 항목":
+  [36m<th[39m
+    [33mscope[39m=[32m"col"[39m
+  [36m/>[39m
+
+  Name "계획 지급액":
+  [36m<th[39m
+    [33mscope[39m=[32m"col"[39m
+  [36m/>[39m
+
+  Name "비고":
+  [36m<th[39m
+    [33mscope[39m=[32m"col"[39m
+  [36m/>[39m
+
+  Name "과제명":
+  [36m<th[39m
+    [33mscope[39m=[32m"col"[39m
+  [36m/>[39m
+
+  Name "설명":
+  [36m<th[39m
+    [33mscope[39m=[32m"col"[39m
+  [36m/>[39m
+
+  Name "담당":
+  [36m<th[39m
+    [33mscope[39m=[32m"col"[39m
+  [36m/>[39m
+
+  Name "목표일":
+  [36m<th[39m
+    [33mscope[39m=[32m"col"[39m
+  [36m/>[39m
+
+  Name "상태":
+  [36m<th[39m
+    [33mscope[39m=[32m"col"[39m
+  [36m/>[39m
+
+  Name "항목":
+  [36m<th[39m
+    [33mscope[39m=[32m"col"[39m
+  [36m/>[39m
+
+  Name "값":
+  [36m<th[39m
+    [33mscope[39m=[32m"col"[39m
+  [36m/>[39m
+
+  Name "해석":
+  [36m<th[39m
+    [33mscope[39m=[32m"col"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  rowheader:
+
+  Name "2026년 10월":
+  [36m<th[39m
+    [33mdata-label[39m=[32m"월"[39m
+    [33mscope[39m=[32m"row"[39m
+  [36m/>[39m
+
+  Name "2026년 11월":
+  [36m<th[39m
+    [33mdata-label[39m=[32m"월"[39m
+    [33mscope[39m=[32m"row"[39m
+  [36m/>[39m
+
+  Name "2026년 12월":
+  [36m<th[39m
+    [33mdata-label[39m=[32m"월"[39m
+    [33mscope[39m=[32m"row"[39m
+  [36m/>[39m
+
+  Name "Q4 계획 지급 합계":
+  [36m<th[39m
+    [33mdata-label[39m=[32m"월"[39m
+    [33mscope[39m=[32m"row"[39m
+  [36m/>[39m
+
+  Name "해지 조건 확인":
+  [36m<th[39m
+    [33mdata-label[39m=[32m"과제명"[39m
+    [33mscope[39m=[32m"row"[39m
+  [36m/>[39m
+
+  Name "중복 운영 기간 확인":
+  [36m<th[39m
+    [33mdata-label[39m=[32m"과제명"[39m
+    [33mscope[39m=[32m"row"[39m
+  [36m/>[39m
+
+  Name "선납 월 원가":
+  [36m<th[39m
+    [33mscope[39m=[32m"row"[39m
+  [36m/>[39m
+
+  Name "3개월 후 미사용":
+  [36m<th[39m
+    [33mscope[39m=[32m"row"[39m
+  [36m/>[39m
+
+  Name "구매 12개월 원가 / 현금":
+  [36m<th[39m
+    [33mscope[39m=[32m"row"[39m
+  [36m/>[39m
+
+  Name "임대 12개월 원가":
+  [36m<th[39m
+    [33mscope[39m=[32m"row"[39m
+  [36m/>[39m
+
+  Name "합성 할인율 10% NPV":
+  [36m<th[39m
+    [33mscope[39m=[32m"row"[39m
+  [36m/>[39m
+
+  Name "명목 회수 시점":
+  [36m<th[39m
+    [33mscope[39m=[32m"row"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  cell:
+
+  Name "초기 설정 2,000,000원 + 서비스 1,000,000원":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"비용 항목"[39m
+  [36m/>[39m
+
+  Name "3,000,000원":
+  [36m<td[39m
+    [33mclass[39m=[32m"_number_ab6d17"[39m
+    [33mdata-label[39m=[32m"계획 지급액"[39m
+  [36m/>[39m
+
+  Name "가정 · 미지급":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"비고"[39m
+  [36m/>[39m
+
+  Name "서비스 이용료":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"비용 항목"[39m
+  [36m/>[39m
+
+  Name "1,000,000원":
+  [36m<td[39m
+    [33mclass[39m=[32m"_number_ab6d17"[39m
+    [33mdata-label[39m=[32m"계획 지급액"[39m
+  [36m/>[39m
+
+  Name "가정 · 미지급":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"비고"[39m
+  [36m/>[39m
+
+  Name "서비스 이용료":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"비용 항목"[39m
+  [36m/>[39m
+
+  Name "1,000,000원":
+  [36m<td[39m
+    [33mclass[39m=[32m"_number_ab6d17"[39m
+    [33mdata-label[39m=[32m"계획 지급액"[39m
+  [36m/>[39m
+
+  Name "가정 · 미지급":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"비고"[39m
+  [36m/>[39m
+
+  Name "S 제외":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"비용 항목"[39m
+  [36m/>[39m
+
+  Name "5,000,000원":
+  [36m<td[39m
+    [33mclass[39m=[32m"_number_ab6d17"[39m
+    [33mdata-label[39m=[32m"계획 지급액"[39m
+  [36m/>[39m
+
+  Name "실제 지급 아님":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"비고"[39m
+  [36m/>[39m
+
+  Name "중도 해지 위약금·정산 기준 확인":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"설명"[39m
+  [36m/>[39m
+
+  Name "미정":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"담당"[39m
+  [36m/>[39m
+
+  Name "미정":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"목표일"[39m
+  [36m/>[39m
+
+  Name "미시작":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"상태"[39m
+  [36m/>[39m
+
+  Name "서비스 전환 기간과 비용 영향 검토":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"설명"[39m
+  [36m/>[39m
+
+  Name "미정":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"담당"[39m
+  [36m/>[39m
+
+  Name "미정":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"목표일"[39m
+  [36m/>[39m
+
+  Name "미시작":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"상태"[39m
+  [36m/>[39m
+
+  Name "2,000,000원":
+  [36m<td />[39m
+
+  Name "2,400만 원 선납 · 12개월 균등 인식":
+  [36m<td />[39m
+
+  Name "18,000,000원":
+  [36m<td />[39m
+
+  Name "환급 불가 · 향후 지급 0원 · 환급 0원":
+  [36m<td />[39m
+
+  Name "8,000,000원 / 16,800,000원":
+  [36m<td />[39m
+
+  Name "구매 1,200만 · 36개월 · 잔존 240만 · 월운영 40만":
+  [36m<td />[39m
+
+  Name "9,600,000원":
+  [36m<td />[39m
+
+  Name "월 임대 40만 + 운영 40만":
+  [36m<td />[39m
+
+  Name "413,223.140495867769원":
+  [36m<td />[39m
+
+  Name "-1,000만, 연말 +600만씩 · 명목 순현금 2,000,000원":
+  [36m<td />[39m
+
+  Name "2028-01-01":
+  [36m<td />[39m
+
+  Name "2년 말 사건 · 월별 보간 없음":
+  [36m<td />[39m
+
+  --------------------------------------------------
+  term:
+
+  Name "":
+  [36m<dt />[39m
+
+  Name "":
+  [36m<dt />[39m
+
+  Name "":
+  [36m<dt />[39m
+
+  Name "":
+  [36m<dt />[39m
+
+  --------------------------------------------------
+  definition:
+
+  Name "":
+  [36m<dd />[39m
+
+  Name "":
+  [36m<dd />[39m
+
+  Name "":
+  [36m<dd />[39m
+
+  Name "":
+  [36m<dd />[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"_shell_29b76c "[39m
+    [36m>[39m
+      [36m<a[39m
+        [33mclass[39m=[32m"_skip_29b76c"[39m
+        [33mhref[39m=[32m"#main-content"[39m
+      [36m>[39m
+        [0m본문으로 이동[0m
+      [36m</a>[39m
+      [36m<nav[39m
+        [33maria-label[39m=[32m"전사 의사결정 메뉴"[39m
+        [33mclass[39m=[32m"_rail_29b76c"[39m
+      [36m>[39m
+        [36m<button[39m
+          [33maria-controls[39m=[32m"enterprise-navigation"[39m
+          [33maria-expanded[39m=[32m"false"[39m
+          [33maria-label[39m=[32m"전사 메뉴"[39m
+          [33mclass[39m=[32m"_mobileMenu_29b76c"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"24"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-width[39m=[32m"2"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"24"[39m
+          [36m>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M3 5h18M3 12h18M3 19h18"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+        [36m</button>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"_mobileTitle_29b76c"[39m
+        [36m>[39m
+          [0mB 실증 계약·현금 계획[0m
+        [36m</span>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"_brand_29b76c"[39m
+        [36m>[39m
+          [0mAI 비용 의사결정 대시보드[0m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"_navigation_29b76c "[39m
+          [33mid[39m=[32m"enterprise-navigation"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mhref[39m=[32m"/enterprise/demo"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"24"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"1.5"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"24"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"m3 10 9-8 9 8"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M5 9v12h5v-7h4v7h5V9"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+            [36m<span>[39m
+              [0m전사 현황[0m
+            [36m</span>[39m
+          [36m</a>[39m
+          [36m<a[39m
+            [33mhref[39m=[32m"/enterprise/demo/services/support"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"24"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"1.5"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"24"[39m
+            [36m>[39m
+              [36m<rect[39m
+                [33mheight[39m=[32m"17"[39m
+                [33mrx[39m=[32m"2"[39m
+                [33mwidth[39m=[32m"15"[39m
+                [33mx[39m=[32m"5"[39m
+                [33my[39m=[32m"5"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M9 5V2m7 3V2M8 12l2 2 4-5m-3 8h5"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+            [36m<span>[39m
+              [0m업무·안건[0m
+            [36m</span>[39m
+          [36m</a>[39m
+          [36m<a[39m
+            [33mhref[39m=[32m"/enterprise/demo/decision-cases/assist"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"24"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"1.5"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"24"[39m
+            [36m>[39m
+              [36m<ellipse[39m
+                [33mcx[39m=[32m"10"[39m
+                [33mcy[39m=[32m"5"[39m
+                [33mrx[39m=[32m"7"[39m
+                [33mry[39m=[32m"3"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M3 5v13c0 4 14 4 14 0V5m-14 6c3 3 10 3 14 0"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M19 12h3v9h-5v-6"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+            [36m<span>[39m
+              [0m대안·비용[0m
+            [36m</span>[39m
+          [36m</a>[39m
+          [36m<a[39m
+            [33maria-current[39m=[32m"page"[39m
+            [33mclass[39m=[32m"_active_29b76c"[39m
+            [33mhref[39m=[32m"/enterprise/demo/resources/shared-eval"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"24"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"1.5"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"24"[39m
+            [36m>[39m
+              [36m<ellipse[39m
+                [33mcx[39m=[32m"10"[39m
+                [33mcy[39m=[32m"5"[39m
+                [33mrx[39m=[32m"7"[39m
+                [33mry[39m=[32m"3"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M3 5v13c0 3 8 4 11 2M17 5v6"[39m
+              [36m/>[39m
+              [36m<circle[39m
+                [33mcx[39m=[32m"18"[39m
+                [33mcy[39m=[32m"17"[39m
+                [33mr[39m=[32m"4"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+            [36m<span>[39m
+              [0m자원·계약[0m
+            [36m</span>[39m
+          [36m</a>[39m
+          [36m<a[39m
+            [33mhref[39m=[32m"/enterprise/demo/portfolios/q4-review"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"24"[39m
+              [33mstroke[39m=[32m"cur...
+ ❯ Object.getElementError node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:109:15
+ ❯ test/unit/presentation/enterprise/main-ui-reuse.test.tsx:48:26
+     46|   ])('%s의 모든 선택 탭은 자기 패널과 연결됩니다', (_, Client) => {
+     47|     render(<Client />)
+     48|     const lists = screen.getAllByRole('tablist')
+       |                          ^
+     49|     expect(lists.length).toBeGreaterThan(0)
+     50|     for (const list of lists) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/main-ui-reuse.test.tsx > 전사 화면의 Main 공통 탭 연결 > 비용 명세의 모든 선택 탭은 자기 패널과 연결됩니다
+TestingLibraryElementError: Unable to find an accessible element with the role "tablist"
+
+Here are the accessible roles:
+
+  link:
+
+  Name "본문으로 이동":
+  [36m<a[39m
+    [33mclass[39m=[32m"_skip_29b76c"[39m
+    [33mhref[39m=[32m"#main-content"[39m
+  [36m/>[39m
+
+  Name "전사 현황":
+  [36m<a[39m
+    [33mhref[39m=[32m"/enterprise/demo"[39m
+  [36m/>[39m
+
+  Name "업무·안건":
+  [36m<a[39m
+    [33mhref[39m=[32m"/enterprise/demo/services/support"[39m
+  [36m/>[39m
+
+  Name "대안·비용":
+  [36m<a[39m
+    [33maria-current[39m=[32m"page"[39m
+    [33mclass[39m=[32m"_active_29b76c"[39m
+    [33mhref[39m=[32m"/enterprise/demo/decision-cases/assist"[39m
+  [36m/>[39m
+
+  Name "자원·계약":
+  [36m<a[39m
+    [33mhref[39m=[32m"/enterprise/demo/resources/shared-eval"[39m
+  [36m/>[39m
+
+  Name "투자·승인":
+  [36m<a[39m
+    [33mhref[39m=[32m"/enterprise/demo/portfolios/q4-review"[39m
+  [36m/>[39m
+
+  Name "실적·근거":
+  [36m<a[39m
+    [33mhref[39m=[32m"/enterprise/demo/services/support/actuals"[39m
+  [36m/>[39m
+
+  Name "계약 근거 열기":
+  [36m<a[39m
+    [33mclass[39m=[32m"_freeze_29b76c"[39m
+    [33mhref[39m=[32m"/enterprise/demo/commercial-contracts/contract-b"[39m
+  [36m/>[39m
+
+  Name "계약·현금 상세":
+  [36m<a[39m
+    [33mclass[39m=[32m"_button_ab6d17"[39m
+    [33mhref[39m=[32m"/enterprise/demo/commercial-contracts/contract-b"[39m
+  [36m/>[39m
+
+  Name "안건 비교로 돌아가기":
+  [36m<a[39m
+    [33mclass[39m=[32m"_button_ab6d17"[39m
+    [33mhref[39m=[32m"/enterprise/demo/decision-cases/assist"[39m
+  [36m/>[39m
+
+  Name "투자 조합으로 돌아가기":
+  [36m<a[39m
+    [33mclass[39m=[32m"_button_ab6d17"[39m
+    [33mhref[39m=[32m"/enterprise/demo/portfolios/q4-review"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  navigation:
+
+  Name "전사 의사결정 메뉴":
+  [36m<nav[39m
+    [33maria-label[39m=[32m"전사 의사결정 메뉴"[39m
+    [33mclass[39m=[32m"_rail_29b76c"[39m
+  [36m/>[39m
+
+  Name "상세 보기":
+  [36m<nav[39m
+    [33maria-label[39m=[32m"상세 보기"[39m
+    [33mclass[39m=[32m"_localTabs_ab6d17 "[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  button:
+
+  Name "전사 메뉴":
+  [36m<button[39m
+    [33maria-controls[39m=[32m"enterprise-navigation"[39m
+    [33maria-expanded[39m=[32m"false"[39m
+    [33maria-label[39m=[32m"전사 메뉴"[39m
+    [33mclass[39m=[32m"_mobileMenu_29b76c"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "메뉴 접기":
+  [36m<button[39m
+    [33maria-expanded[39m=[32m"true"[39m
+    [33maria-label[39m=[32m"메뉴 접기"[39m
+    [33mclass[39m=[32m"_collapse_29b76c"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "현금":
+  [36m<button[39m
+    [33maria-current[39m=[32m"page"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "기간 원가":
+  [36m<button[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "원가·계약 근거 (합성)":
+  [36m<button[39m
+    [33mclass[39m=[32m"_link_ab6d17"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "원가·계약 근거 (합성)":
+  [36m<button[39m
+    [33mclass[39m=[32m"_link_ab6d17"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  banner:
+
+  Name "":
+  [36m<header[39m
+    [33mclass[39m=[32m"_header_29b76c"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  heading:
+
+  Name "B 실증 비용 명세":
+  [36m<h1 />[39m
+
+  Name "직접 현금 비용 내역":
+  [36m<h2 />[39m
+
+  Name "가상 지급 일정":
+  [36m<h2 />[39m
+
+  Name "아직 계산할 수 없는 항목":
+  [36m<h2 />[39m
+
+  Name "인력 원가 · 미확인":
+  [36m<h3 />[39m
+
+  Name "전체 TCA · 미확인":
+  [36m<h3 />[39m
+
+  Name "결과당 비용 · 미산정":
+  [36m<h3 />[39m
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  --------------------------------------------------
+  combobox:
+
+  Name "금액 기준":
+  [36m<select[39m
+    [33maria-describedby[39m=[32m"enterprise-basis-state"[39m
+    [33maria-label[39m=[32m"금액 기준"[39m
+    [33mdisabled[39m=[32m""[39m
+  [36m/>[39m
+
+  Name "표시 통화":
+  [36m<select[39m
+    [33maria-label[39m=[32m"표시 통화"[39m
+    [33mdisabled[39m=[32m""[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  option:
+
+  Name "기준 미확인":
+  [36m<option[39m
+    [33mvalue[39m=[32m"unknown"[39m
+  [36m/>[39m
+
+  Name "현금 기준":
+  [36m<option[39m
+    [33mvalue[39m=[32m"nominal_cash"[39m
+  [36m/>[39m
+
+  Name "기간 비용 기준":
+  [36m<option[39m
+    [33mvalue[39m=[32m"period_cost"[39m
+  [36m/>[39m
+
+  Name "통화 미확인":
+  [36m<option[39m
+    [33mvalue[39m=[32m"unknown"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  main:
+
+  Name "":
+  [36m<main[39m
+    [33mclass[39m=[32m"_main_29b76c"[39m
+    [33mid[39m=[32m"main-content"[39m
+    [33mtabindex[39m=[32m"-1"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  strong:
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  --------------------------------------------------
+  region:
+
+  Name "직접 현금 비용 내역":
+  [36m<section[39m
+    [33maria-label[39m=[32m"직접 현금 비용 내역"[39m
+    [33mclass[39m=[32m"_panel_ab6d17 "[39m
+  [36m/>[39m
+
+  Name "B 직접 현금 비용 내역 가로 스크롤":
+  [36m<div[39m
+    [33maria-label[39m=[32m"B 직접 현금 비용 내역 가로 스크롤"[39m
+    [33mclass[39m=[32m"_tableScroll_ab6d17"[39m
+    [33mrole[39m=[32m"region"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "가상 지급 일정":
+  [36m<section[39m
+    [33maria-label[39m=[32m"가상 지급 일정"[39m
+    [33mclass[39m=[32m"_panel_ab6d17 "[39m
+  [36m/>[39m
+
+  Name "B 월별 가상 지급 가로 스크롤":
+  [36m<div[39m
+    [33maria-label[39m=[32m"B 월별 가상 지급 가로 스크롤"[39m
+    [33mclass[39m=[32m"_tableScroll_ab6d17"[39m
+    [33mrole[39m=[32m"region"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "아직 계산할 수 없는 항목":
+  [36m<section[39m
+    [33maria-label[39m=[32m"아직 계산할 수 없는 항목"[39m
+    [33mclass[39m=[32m"_panel_ab6d17 "[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  table:
+
+  Name "B 직접 현금 비용 내역":
+  [36m<table[39m
+    [33maria-label[39m=[32m"B 직접 현금 비용 내역"[39m
+    [33mclass[39m=[32m"_table_ab6d17"[39m
+  [36m/>[39m
+
+  Name "B 월별 가상 지급":
+  [36m<table[39m
+    [33maria-label[39m=[32m"B 월별 가상 지급"[39m
+    [33mclass[39m=[32m"_table_ab6d17"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  rowgroup:
+
+  Name "":
+  [36m<thead />[39m
+
+  Name "":
+  [36m<tbody />[39m
+
+  Name "":
+  [36m<thead />[39m
+
+  Name "":
+  [36m<tbody />[39m
+
+  --------------------------------------------------
+  row:
+
+  Name "구분 세부 항목 금액 (KRW) 근거 / 출처":
+  [36m<tr />[39m
+
+  Name "초기 설정 환경 구축 및 설정 2,000,000원 원가·계약 근거 (합성)":
+  [36m<tr />[39m
+
+  Name "Q4 서비스 2026년 10~12월 서비스 이용료 3,000,000원 원가·계약 근거 (합성)":
+  [36m<tr />[39m
+
+  Name "직접 현금 합계 알려진 부분합 5,000,000원 합성 계획":
+  [36m<tr[39m
+    [33mclass[39m=[32m"_total_ab6d17"[39m
+  [36m/>[39m
+
+  Name "공유 기반 S 별도 원천 · 배부 미정 3,000,000원 직접 현금 합계 제외":
+  [36m<tr />[39m
+
+  Name "지급 예정월 항목 금액 (KRW) 비고":
+  [36m<tr />[39m
+
+  Name "2026년 10월 초기 설정 2,000,000원 + 서비스 1,000,000원 3,000,000원 합성 가정":
+  [36m<tr />[39m
+
+  Name "2026년 11월 서비스 이용료 1,000,000원 합성 가정":
+  [36m<tr />[39m
+
+  Name "2026년 12월 서비스 이용료 1,000,000원 합성 가정":
+  [36m<tr />[39m
+
+  --------------------------------------------------
+  columnheader:
+
+  Name "구분":
+  [36m<th[39m
+    [33mscope[39m=[32m"col"[39m
+  [36m/>[39m
+
+  Name "세부 항목":
+  [36m<th[39m
+    [33mscope[39m=[32m"col"[39m
+  [36m/>[39m
+
+  Name "금액 (KRW)":
+  [36m<th[39m
+    [33mscope[39m=[32m"col"[39m
+  [36m/>[39m
+
+  Name "근거 / 출처":
+  [36m<th[39m
+    [33mscope[39m=[32m"col"[39m
+  [36m/>[39m
+
+  Name "지급 예정월":
+  [36m<th[39m
+    [33mscope[39m=[32m"col"[39m
+  [36m/>[39m
+
+  Name "항목":
+  [36m<th[39m
+    [33mscope[39m=[32m"col"[39m
+  [36m/>[39m
+
+  Name "금액 (KRW)":
+  [36m<th[39m
+    [33mscope[39m=[32m"col"[39m
+  [36m/>[39m
+
+  Name "비고":
+  [36m<th[39m
+    [33mscope[39m=[32m"col"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  rowheader:
+
+  Name "초기 설정":
+  [36m<th[39m
+    [33mdata-label[39m=[32m"구분"[39m
+    [33mscope[39m=[32m"row"[39m
+  [36m/>[39m
+
+  Name "Q4 서비스":
+  [36m<th[39m
+    [33mdata-label[39m=[32m"구분"[39m
+    [33mscope[39m=[32m"row"[39m
+  [36m/>[39m
+
+  Name "직접 현금 합계":
+  [36m<th[39m
+    [33mdata-label[39m=[32m"구분"[39m
+    [33mscope[39m=[32m"row"[39m
+  [36m/>[39m
+
+  Name "공유 기반 S":
+  [36m<th[39m
+    [33mdata-label[39m=[32m"구분"[39m
+    [33mscope[39m=[32m"row"[39m
+  [36m/>[39m
+
+  Name "2026년 10월":
+  [36m<th[39m
+    [33mdata-label[39m=[32m"지급 예정월"[39m
+    [33mscope[39m=[32m"row"[39m
+  [36m/>[39m
+
+  Name "2026년 11월":
+  [36m<th[39m
+    [33mdata-label[39m=[32m"지급 예정월"[39m
+    [33mscope[39m=[32m"row"[39m
+  [36m/>[39m
+
+  Name "2026년 12월":
+  [36m<th[39m
+    [33mdata-label[39m=[32m"지급 예정월"[39m
+    [33mscope[39m=[32m"row"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  cell:
+
+  Name "환경 구축 및 설정":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"세부 항목"[39m
+  [36m/>[39m
+
+  Name "2,000,000원":
+  [36m<td[39m
+    [33mclass[39m=[32m"_number_ab6d17"[39m
+    [33mdata-label[39m=[32m"금액 (KRW)"[39m
+  [36m/>[39m
+
+  Name "원가·계약 근거 (합성)":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"근거 / 출처"[39m
+  [36m/>[39m
+
+  Name "2026년 10~12월 서비스 이용료":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"세부 항목"[39m
+  [36m/>[39m
+
+  Name "3,000,000원":
+  [36m<td[39m
+    [33mclass[39m=[32m"_number_ab6d17"[39m
+    [33mdata-label[39m=[32m"금액 (KRW)"[39m
+  [36m/>[39m
+
+  Name "원가·계약 근거 (합성)":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"근거 / 출처"[39m
+  [36m/>[39m
+
+  Name "알려진 부분합":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"세부 항목"[39m
+  [36m/>[39m
+
+  Name "5,000,000원":
+  [36m<td[39m
+    [33mclass[39m=[32m"_number_ab6d17"[39m
+    [33mdata-label[39m=[32m"금액 (KRW)"[39m
+  [36m/>[39m
+
+  Name "합성 계획":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"근거 / 출처"[39m
+  [36m/>[39m
+
+  Name "별도 원천 · 배부 미정":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"세부 항목"[39m
+  [36m/>[39m
+
+  Name "3,000,000원":
+  [36m<td[39m
+    [33mclass[39m=[32m"_number_ab6d17"[39m
+    [33mdata-label[39m=[32m"금액 (KRW)"[39m
+  [36m/>[39m
+
+  Name "직접 현금 합계 제외":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"근거 / 출처"[39m
+  [36m/>[39m
+
+  Name "초기 설정 2,000,000원 + 서비스 1,000,000원":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"항목"[39m
+  [36m/>[39m
+
+  Name "3,000,000원":
+  [36m<td[39m
+    [33mclass[39m=[32m"_number_ab6d17"[39m
+    [33mdata-label[39m=[32m"금액 (KRW)"[39m
+  [36m/>[39m
+
+  Name "합성 가정":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"비고"[39m
+  [36m/>[39m
+
+  Name "서비스 이용료":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"항목"[39m
+  [36m/>[39m
+
+  Name "1,000,000원":
+  [36m<td[39m
+    [33mclass[39m=[32m"_number_ab6d17"[39m
+    [33mdata-label[39m=[32m"금액 (KRW)"[39m
+  [36m/>[39m
+
+  Name "합성 가정":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"비고"[39m
+  [36m/>[39m
+
+  Name "서비스 이용료":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"항목"[39m
+  [36m/>[39m
+
+  Name "1,000,000원":
+  [36m<td[39m
+    [33mclass[39m=[32m"_number_ab6d17"[39m
+    [33mdata-label[39m=[32m"금액 (KRW)"[39m
+  [36m/>[39m
+
+  Name "합성 가정":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"비고"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"_shell_29b76c "[39m
+    [36m>[39m
+      [36m<a[39m
+        [33mclass[39m=[32m"_skip_29b76c"[39m
+        [33mhref[39m=[32m"#main-content"[39m
+      [36m>[39m
+        [0m본문으로 이동[0m
+      [36m</a>[39m
+      [36m<nav[39m
+        [33maria-label[39m=[32m"전사 의사결정 메뉴"[39m
+        [33mclass[39m=[32m"_rail_29b76c"[39m
+      [36m>[39m
+        [36m<button[39m
+          [33maria-controls[39m=[32m"enterprise-navigation"[39m
+          [33maria-expanded[39m=[32m"false"[39m
+          [33maria-label[39m=[32m"전사 메뉴"[39m
+          [33mclass[39m=[32m"_mobileMenu_29b76c"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"24"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-width[39m=[32m"2"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"24"[39m
+          [36m>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M3 5h18M3 12h18M3 19h18"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+        [36m</button>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"_mobileTitle_29b76c"[39m
+        [36m>[39m
+          [0mB 실증 비용 명세[0m
+        [36m</span>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"_brand_29b76c"[39m
+        [36m>[39m
+          [0mAI 비용 의사결정 대시보드[0m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"_navigation_29b76c "[39m
+          [33mid[39m=[32m"enterprise-navigation"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mhref[39m=[32m"/enterprise/demo"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"24"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"1.5"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"24"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"m3 10 9-8 9 8"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M5 9v12h5v-7h4v7h5V9"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+            [36m<span>[39m
+              [0m전사 현황[0m
+            [36m</span>[39m
+          [36m</a>[39m
+          [36m<a[39m
+            [33mhref[39m=[32m"/enterprise/demo/services/support"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"24"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"1.5"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"24"[39m
+            [36m>[39m
+              [36m<rect[39m
+                [33mheight[39m=[32m"17"[39m
+                [33mrx[39m=[32m"2"[39m
+                [33mwidth[39m=[32m"15"[39m
+                [33mx[39m=[32m"5"[39m
+                [33my[39m=[32m"5"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M9 5V2m7 3V2M8 12l2 2 4-5m-3 8h5"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+            [36m<span>[39m
+              [0m업무·안건[0m
+            [36m</span>[39m
+          [36m</a>[39m
+          [36m<a[39m
+            [33maria-current[39m=[32m"page"[39m
+            [33mclass[39m=[32m"_active_29b76c"[39m
+            [33mhref[39m=[32m"/enterprise/demo/decision-cases/assist"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"24"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"1.5"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"24"[39m
+            [36m>[39m
+              [36m<ellipse[39m
+                [33mcx[39m=[32m"10"[39m
+                [33mcy[39m=[32m"5"[39m
+                [33mrx[39m=[32m"7"[39m
+                [33mry[39m=[32m"3"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M3 5v13c0 4 14 4 14 0V5m-14 6c3 3 10 3 14 0"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M19 12h3v9h-5v-6"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+            [36m<span>[39m
+              [0m대안·비용[0m
+            [36m</span>[39m
+          [36m</a>[39m
+          [36m<a[39m
+            [33mhref[39m=[32m"/enterprise/demo/resources/shared-eval"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"24"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"1.5"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"24"[39m
+            [36m>[39m
+              [36m<ellipse[39m
+                [33mcx[39m=[32m"10"[39m
+                [33mcy[39m=[32m"5"[39m
+                [33mrx[39m=[32m"7"[39m
+                [33mry[39m=[32m"3"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M3 5v13c0 3 8 4 11 2M17 5v6"[39m
+              [36m/>[39m
+              [36m<circle[39m
+                [33mcx[39m=[32m"18"[39m
+                [33mcy[39m=[32m"17"[39m
+                [33mr[39m=[32m"4"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+            [36m<span>[39m
+              [0m자원·계약[0m
+            [36m</span>[39m
+          [36m</a>[39m
+          [36m<a[39m
+            [33mhref[39m=[32m"/enterprise/demo/portfolios/q4-review"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"24"[39m
+              [33mstroke[39m=[32m"curren...
+ ❯ Object.getElementError node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:109:15
+ ❯ test/unit/presentation/enterprise/main-ui-reuse.test.tsx:48:26
+     46|   ])('%s의 모든 선택 탭은 자기 패널과 연결됩니다', (_, Client) => {
+     47|     render(<Client />)
+     48|     const lists = screen.getAllByRole('tablist')
+       |                          ^
+     49|     expect(lists.length).toBeGreaterThan(0)
+     50|     for (const list of lists) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/main-ui-reuse.test.tsx > 전사 화면의 Main 공통 탭 연결 > 업무 운영의 모든 선택 탭은 자기 패널과 연결됩니다
+TestingLibraryElementError: Unable to find an accessible element with the role "tablist"
+
+Here are the accessible roles:
+
+  link:
+
+  Name "본문으로 이동":
+  [36m<a[39m
+    [33mclass[39m=[32m"_skip_29b76c"[39m
+    [33mhref[39m=[32m"#main-content"[39m
+  [36m/>[39m
+
+  Name "전사 현황":
+  [36m<a[39m
+    [33mhref[39m=[32m"/enterprise/demo"[39m
+  [36m/>[39m
+
+  Name "업무·안건":
+  [36m<a[39m
+    [33maria-current[39m=[32m"page"[39m
+    [33mclass[39m=[32m"_active_29b76c"[39m
+    [33mhref[39m=[32m"/enterprise/demo/services/support"[39m
+  [36m/>[39m
+
+  Name "대안·비용":
+  [36m<a[39m
+    [33mhref[39m=[32m"/enterprise/demo/decision-cases/assist"[39m
+  [36m/>[39m
+
+  Name "자원·계약":
+  [36m<a[39m
+    [33mhref[39m=[32m"/enterprise/demo/resources/shared-eval"[39m
+  [36m/>[39m
+
+  Name "투자·승인":
+  [36m<a[39m
+    [33mhref[39m=[32m"/enterprise/demo/portfolios/q4-review"[39m
+  [36m/>[39m
+
+  Name "실적·근거":
+  [36m<a[39m
+    [33mhref[39m=[32m"/enterprise/demo/services/support/actuals"[39m
+  [36m/>[39m
+
+  Name "업무 상세":
+  [36m<a[39m
+    [33mclass[39m=[32m"_freeze_29b76c"[39m
+    [33mhref[39m=[32m"/enterprise/demo/services/support"[39m
+  [36m/>[39m
+
+  Name "업무 상세로 돌아가기":
+  [36m<a[39m
+    [33mclass[39m=[32m"_button_ab6d17"[39m
+    [33mhref[39m=[32m"/enterprise/demo/services/support"[39m
+  [36m/>[39m
+
+  Name "B 분기 자료 · 다른 범위 확인":
+  [36m<a[39m
+    [33mclass[39m=[32m"_button_ab6d17"[39m
+    [33mhref[39m=[32m"/enterprise/demo/services/support/actuals"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  navigation:
+
+  Name "전사 의사결정 메뉴":
+  [36m<nav[39m
+    [33maria-label[39m=[32m"전사 의사결정 메뉴"[39m
+    [33mclass[39m=[32m"_rail_29b76c"[39m
+  [36m/>[39m
+
+  Name "상세 보기":
+  [36m<nav[39m
+    [33maria-label[39m=[32m"상세 보기"[39m
+    [33mclass[39m=[32m"_localTabs_ab6d17 "[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  button:
+
+  Name "전사 메뉴":
+  [36m<button[39m
+    [33maria-controls[39m=[32m"enterprise-navigation"[39m
+    [33maria-expanded[39m=[32m"false"[39m
+    [33maria-label[39m=[32m"전사 메뉴"[39m
+    [33mclass[39m=[32m"_mobileMenu_29b76c"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "메뉴 접기":
+  [36m<button[39m
+    [33maria-expanded[39m=[32m"true"[39m
+    [33maria-label[39m=[32m"메뉴 접기"[39m
+    [33mclass[39m=[32m"_collapse_29b76c"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "변경안 미리보기":
+  [36m<button[39m
+    [33mclass[39m=[32m"_button_ab6d17"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "업무 단계":
+  [36m<button[39m
+    [33maria-current[39m=[32m"page"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "수요 정책":
+  [36m<button[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "재투입 계획":
+  [36m<button[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  banner:
+
+  Name "":
+  [36m<header[39m
+    [33mclass[39m=[32m"_header_29b76c"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  heading:
+
+  Name "문의 초안 업무 운영":
+  [36m<h1 />[39m
+
+  Name "입력 조건":
+  [36m<h2 />[39m
+
+  Name "업무 단계별 소요 시간":
+  [36m<h2 />[39m
+
+  Name "예상 결과 (월간)":
+  [36m<h2 />[39m
+
+  Name "월간 운영 흐름":
+  [36m<h2 />[39m
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  --------------------------------------------------
+  combobox:
+
+  Name "금액 기준":
+  [36m<select[39m
+    [33maria-describedby[39m=[32m"enterprise-basis-state"[39m
+    [33maria-label[39m=[32m"금액 기준"[39m
+    [33mdisabled[39m=[32m""[39m
+  [36m/>[39m
+
+  Name "표시 통화":
+  [36m<select[39m
+    [33maria-label[39m=[32m"표시 통화"[39m
+    [33mdisabled[39m=[32m""[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  option:
+
+  Name "기준 미확인":
+  [36m<option[39m
+    [33mvalue[39m=[32m"unknown"[39m
+  [36m/>[39m
+
+  Name "현금 기준":
+  [36m<option[39m
+    [33mvalue[39m=[32m"nominal_cash"[39m
+  [36m/>[39m
+
+  Name "기간 비용 기준":
+  [36m<option[39m
+    [33mvalue[39m=[32m"period_cost"[39m
+  [36m/>[39m
+
+  Name "통화 미확인":
+  [36m<option[39m
+    [33mvalue[39m=[32m"unknown"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  main:
+
+  Name "":
+  [36m<main[39m
+    [33mclass[39m=[32m"_main_29b76c"[39m
+    [33mid[39m=[32m"main-content"[39m
+    [33mtabindex[39m=[32m"-1"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  strong:
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  --------------------------------------------------
+  region:
+
+  Name "입력 조건":
+  [36m<section[39m
+    [33maria-label[39m=[32m"입력 조건"[39m
+    [33mclass[39m=[32m"_panel_ab6d17 "[39m
+  [36m/>[39m
+
+  Name "업무 단계별 소요 시간":
+  [36m<section[39m
+    [33maria-label[39m=[32m"업무 단계별 소요 시간"[39m
+    [33mclass[39m=[32m"_panel_ab6d17 "[39m
+  [36m/>[39m
+
+  Name "문의 초안 단계별 사람 시간 가로 스크롤":
+  [36m<div[39m
+    [33maria-label[39m=[32m"문의 초안 단계별 사람 시간 가로 스크롤"[39m
+    [33mclass[39m=[32m"_tableScroll_ab6d17"[39m
+    [33mrole[39m=[32m"region"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "예상 결과 (월간)":
+  [36m<section[39m
+    [33maria-label[39m=[32m"예상 결과 (월간)"[39m
+    [33mclass[39m=[32m"_panel_ab6d17 "[39m
+  [36m/>[39m
+
+  Name "월간 운영 흐름":
+  [36m<section[39m
+    [33maria-label[39m=[32m"월간 운영 흐름"[39m
+    [33mclass[39m=[32m"_panel_ab6d17 "[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  textbox:
+
+  Name "고유 문의 건수":
+  [36m<input[39m
+    [33minputmode[39m=[32m"decimal"[39m
+    [33mvalue[39m=[32m"20000"[39m
+  [36m/>[39m
+
+  Name "재시도 비율 (%)":
+  [36m<input[39m
+    [33minputmode[39m=[32m"decimal"[39m
+    [33mvalue[39m=[32m"10"[39m
+  [36m/>[39m
+
+  Name "초안 채택률 (%)":
+  [36m<input[39m
+    [33minputmode[39m=[32m"decimal"[39m
+    [33mvalue[39m=[32m"70"[39m
+  [36m/>[39m
+
+  Name "추가 운영 시간 (시간)":
+  [36m<input[39m
+    [33minputmode[39m=[32m"decimal"[39m
+    [33mvalue[39m=[32m"80"[39m
+  [36m/>[39m
+
+  Name "예상 API 호출 수":
+  [36m<input[39m
+    [33mreadonly[39m=[32m""[39m
+    [33mvalue[39m=[32m"22,000회"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  table:
+
+  Name "문의 초안 단계별 사람 시간":
+  [36m<table[39m
+    [33maria-label[39m=[32m"문의 초안 단계별 사람 시간"[39m
+    [33mclass[39m=[32m"_table_ab6d17"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  rowgroup:
+
+  Name "":
+  [36m<thead />[39m
+
+  Name "":
+  [36m<tbody />[39m
+
+  --------------------------------------------------
+  row:
+
+  Name "단계 설명 소요 시간 (분/건)":
+  [36m<tr />[39m
+
+  Name "기존 직접 처리 현재 방식으로 직접 처리 8":
+  [36m<tr />[39m
+
+  Name "AI 초안 검토 생성된 초안을 검토 3":
+  [36m<tr />[39m
+
+  Name "채택 후 수정 채택한 초안을 수정해 완료 3":
+  [36m<tr />[39m
+
+  Name "미채택 직접 처리 미채택 건을 직접 처리 8":
+  [36m<tr />[39m
+
+  --------------------------------------------------
+  columnheader:
+
+  Name "단계":
+  [36m<th[39m
+    [33mscope[39m=[32m"col"[39m
+  [36m/>[39m
+
+  Name "설명":
+  [36m<th[39m
+    [33mscope[39m=[32m"col"[39m
+  [36m/>[39m
+
+  Name "소요 시간 (분/건)":
+  [36m<th[39m
+    [33mscope[39m=[32m"col"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  rowheader:
+
+  Name "기존 직접 처리":
+  [36m<th[39m
+    [33mdata-label[39m=[32m"단계"[39m
+    [33mscope[39m=[32m"row"[39m
+  [36m/>[39m
+
+  Name "AI 초안 검토":
+  [36m<th[39m
+    [33mdata-label[39m=[32m"단계"[39m
+    [33mscope[39m=[32m"row"[39m
+  [36m/>[39m
+
+  Name "채택 후 수정":
+  [36m<th[39m
+    [33mdata-label[39m=[32m"단계"[39m
+    [33mscope[39m=[32m"row"[39m
+  [36m/>[39m
+
+  Name "미채택 직접 처리":
+  [36m<th[39m
+    [33mdata-label[39m=[32m"단계"[39m
+    [33mscope[39m=[32m"row"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  cell:
+
+  Name "현재 방식으로 직접 처리":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"설명"[39m
+  [36m/>[39m
+
+  Name "8":
+  [36m<td[39m
+    [33mclass[39m=[32m"_number_ab6d17"[39m
+    [33mdata-label[39m=[32m"소요 시간 (분/건)"[39m
+  [36m/>[39m
+
+  Name "생성된 초안을 검토":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"설명"[39m
+  [36m/>[39m
+
+  Name "3":
+  [36m<td[39m
+    [33mclass[39m=[32m"_number_ab6d17"[39m
+    [33mdata-label[39m=[32m"소요 시간 (분/건)"[39m
+  [36m/>[39m
+
+  Name "채택한 초안을 수정해 완료":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"설명"[39m
+  [36m/>[39m
+
+  Name "3":
+  [36m<td[39m
+    [33mclass[39m=[32m"_number_ab6d17"[39m
+    [33mdata-label[39m=[32m"소요 시간 (분/건)"[39m
+  [36m/>[39m
+
+  Name "미채택 건을 직접 처리":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"설명"[39m
+  [36m/>[39m
+
+  Name "8":
+  [36m<td[39m
+    [33mclass[39m=[32m"_number_ab6d17"[39m
+    [33mdata-label[39m=[32m"소요 시간 (분/건)"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"_shell_29b76c "[39m
+    [36m>[39m
+      [36m<a[39m
+        [33mclass[39m=[32m"_skip_29b76c"[39m
+        [33mhref[39m=[32m"#main-content"[39m
+      [36m>[39m
+        [0m본문으로 이동[0m
+      [36m</a>[39m
+      [36m<nav[39m
+        [33maria-label[39m=[32m"전사 의사결정 메뉴"[39m
+        [33mclass[39m=[32m"_rail_29b76c"[39m
+      [36m>[39m
+        [36m<button[39m
+          [33maria-controls[39m=[32m"enterprise-navigation"[39m
+          [33maria-expanded[39m=[32m"false"[39m
+          [33maria-label[39m=[32m"전사 메뉴"[39m
+          [33mclass[39m=[32m"_mobileMenu_29b76c"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"24"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-width[39m=[32m"2"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"24"[39m
+          [36m>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M3 5h18M3 12h18M3 19h18"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+        [36m</button>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"_mobileTitle_29b76c"[39m
+        [36m>[39m
+          [0m문의 초안 업무 운영[0m
+        [36m</span>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"_brand_29b76c"[39m
+        [36m>[39m
+          [0mAI 비용 의사결정 대시보드[0m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"_navigation_29b76c "[39m
+          [33mid[39m=[32m"enterprise-navigation"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mhref[39m=[32m"/enterprise/demo"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"24"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"1.5"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"24"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"m3 10 9-8 9 8"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M5 9v12h5v-7h4v7h5V9"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+            [36m<span>[39m
+              [0m전사 현황[0m
+            [36m</span>[39m
+          [36m</a>[39m
+          [36m<a[39m
+            [33maria-current[39m=[32m"page"[39m
+            [33mclass[39m=[32m"_active_29b76c"[39m
+            [33mhref[39m=[32m"/enterprise/demo/services/support"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"24"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"1.5"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"24"[39m
+            [36m>[39m
+              [36m<rect[39m
+                [33mheight[39m=[32m"17"[39m
+                [33mrx[39m=[32m"2"[39m
+                [33mwidth[39m=[32m"15"[39m
+                [33mx[39m=[32m"5"[39m
+                [33my[39m=[32m"5"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M9 5V2m7 3V2M8 12l2 2 4-5m-3 8h5"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+            [36m<span>[39m
+              [0m업무·안건[0m
+            [36m</span>[39m
+          [36m</a>[39m
+          [36m<a[39m
+            [33mhref[39m=[32m"/enterprise/demo/decision-cases/assist"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"24"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"1.5"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"24"[39m
+            [36m>[39m
+              [36m<ellipse[39m
+                [33mcx[39m=[32m"10"[39m
+                [33mcy[39m=[32m"5"[39m
+                [33mrx[39m=[32m"7"[39m
+                [33mry[39m=[32m"3"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M3 5v13c0 4 14 4 14 0V5m-14 6c3 3 10 3 14 0"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M19 12h3v9h-5v-6"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+            [36m<span>[39m
+              [0m대안·비용[0m
+            [36m</span>[39m
+          [36m</a>[39m
+          [36m<a[39m
+            [33mhref[39m=[32m"/enterprise/demo/resources/shared-eval"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"24"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"1.5"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"24"[39m
+            [36m>[39m
+              [36m<ellipse[39m
+                [33mcx[39m=[32m"10"[39m
+                [33mcy[39m=[32m"5"[39m
+                [33mrx[39m=[32m"7"[39m
+                [33mry[39m=[32m"3"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M3 5v13c0 3 8 4 11 2M17 5v6"[39m
+              [36m/>[39m
+              [36m<circle[39m
+                [33mcx[39m=[32m"18"[39m
+                [33mcy[39m=[32m"17"[39m
+                [33mr[39m=[32m"4"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+            [36m<span>[39m
+              [0m자원·계약[0m
+            [36m</span>[39m
+          [36m</a>[39m
+          [36m<a[39m
+            [33mhref[39m=[32m"/enterprise/demo/portfolios/q4-review"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"24"[39m
+              [33mstroke[39m=[32m"curre...
+ ❯ Object.getElementError node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:109:15
+ ❯ test/unit/presentation/enterprise/main-ui-reuse.test.tsx:48:26
+     46|   ])('%s의 모든 선택 탭은 자기 패널과 연결됩니다', (_, Client) => {
+     47|     render(<Client />)
+     48|     const lists = screen.getAllByRole('tablist')
+       |                          ^
+     49|     expect(lists.length).toBeGreaterThan(0)
+     50|     for (const list of lists) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/main-ui-reuse.test.tsx > 전사 화면의 Main 공통 탭 연결 > 상품 조건의 모든 선택 탭은 자기 패널과 연결됩니다
+TestingLibraryElementError: Unable to find an accessible element with the role "tablist"
+
+Here are the accessible roles:
+
+  link:
+
+  Name "본문으로 이동":
+  [36m<a[39m
+    [33mclass[39m=[32m"_skip_29b76c"[39m
+    [33mhref[39m=[32m"#main-content"[39m
+  [36m/>[39m
+
+  Name "전사 현황":
+  [36m<a[39m
+    [33mhref[39m=[32m"/enterprise/demo"[39m
+  [36m/>[39m
+
+  Name "업무·안건":
+  [36m<a[39m
+    [33maria-current[39m=[32m"page"[39m
+    [33mclass[39m=[32m"_active_29b76c"[39m
+    [33mhref[39m=[32m"/enterprise/demo/services/support"[39m
+  [36m/>[39m
+
+  Name "대안·비용":
+  [36m<a[39m
+    [33mhref[39m=[32m"/enterprise/demo/decision-cases/assist"[39m
+  [36m/>[39m
+
+  Name "자원·계약":
+  [36m<a[39m
+    [33mhref[39m=[32m"/enterprise/demo/resources/shared-eval"[39m
+  [36m/>[39m
+
+  Name "투자·승인":
+  [36m<a[39m
+    [33mhref[39m=[32m"/enterprise/demo/portfolios/q4-review"[39m
+  [36m/>[39m
+
+  Name "실적·근거":
+  [36m<a[39m
+    [33mhref[39m=[32m"/enterprise/demo/services/support/actuals"[39m
+  [36m/>[39m
+
+  Name "전사 현황 · 다른 범위":
+  [36m<a[39m
+    [33mclass[39m=[32m"_freeze_29b76c"[39m
+    [33mhref[39m=[32m"/enterprise/demo"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  navigation:
+
+  Name "전사 의사결정 메뉴":
+  [36m<nav[39m
+    [33maria-label[39m=[32m"전사 의사결정 메뉴"[39m
+    [33mclass[39m=[32m"_rail_29b76c"[39m
+  [36m/>[39m
+
+  Name "상세 보기":
+  [36m<nav[39m
+    [33maria-label[39m=[32m"상세 보기"[39m
+    [33mclass[39m=[32m"_localTabs_ab6d17 "[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  button:
+
+  Name "전사 메뉴":
+  [36m<button[39m
+    [33maria-controls[39m=[32m"enterprise-navigation"[39m
+    [33maria-expanded[39m=[32m"false"[39m
+    [33maria-label[39m=[32m"전사 메뉴"[39m
+    [33mclass[39m=[32m"_mobileMenu_29b76c"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "메뉴 접기":
+  [36m<button[39m
+    [33maria-expanded[39m=[32m"true"[39m
+    [33maria-label[39m=[32m"메뉴 접기"[39m
+    [33mclass[39m=[32m"_collapse_29b76c"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "시연 상품 조건 저장":
+  [36m<button[39m
+    [33mclass[39m=[32m"_button_ab6d17"[39m
+    [33mdisabled[39m=[32m""[39m
+    [33mtitle[39m=[32m"서버 기능이 연결되지 않았습니다."[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "제공 조건 비교":
+  [36m<button[39m
+    [33mclass[39m=[32m"_button_ab6d17"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "요금·한도":
+  [36m<button[39m
+    [33maria-current[39m=[32m"page"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "원가·지원":
+  [36m<button[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "품질 조건":
+  [36m<button[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "합성 매출 예시 불러오기":
+  [36m<button[39m
+    [33mclass[39m=[32m"_button_ab6d17"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "매출 자료 미리보기":
+  [36m<button[39m
+    [33mclass[39m=[32m"_button_ab6d17"[39m
+    [33mdisabled[39m=[32m""[39m
+    [33mtitle[39m=[32m"서버 기능이 연결되지 않았습니다."[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "매출 미리보기 취소 · 입력 유지":
+  [36m<button[39m
+    [33mclass[39m=[32m"_button_ab6d17"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  banner:
+
+  Name "":
+  [36m<header[39m
+    [33mclass[39m=[32m"_header_29b76c"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  heading:
+
+  Name "AI 상품 제공 조건":
+  [36m<h1 />[39m
+
+  Name "상품 제공 조건 (예시 입력)":
+  [36m<h2 />[39m
+
+  Name "예상 비용 및 수익 (합성 예시)":
+  [36m<h3 />[39m
+
+  Name "요금 및 사용 한도 예시":
+  [36m<h2 />[39m
+
+  Name "별도 합성 매출 자료":
+  [36m<h2 />[39m
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  --------------------------------------------------
+  combobox:
+
+  Name "금액 기준":
+  [36m<select[39m
+    [33maria-describedby[39m=[32m"enterprise-basis-state"[39m
+    [33maria-label[39m=[32m"금액 기준"[39m
+    [33mdisabled[39m=[32m""[39m
+  [36m/>[39m
+
+  Name "표시 통화":
+  [36m<select[39m
+    [33maria-label[39m=[32m"표시 통화"[39m
+    [33mdisabled[39m=[32m""[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  option:
+
+  Name "기준 미확인":
+  [36m<option[39m
+    [33mvalue[39m=[32m"unknown"[39m
+  [36m/>[39m
+
+  Name "현금 기준":
+  [36m<option[39m
+    [33mvalue[39m=[32m"nominal_cash"[39m
+  [36m/>[39m
+
+  Name "기간 비용 기준":
+  [36m<option[39m
+    [33mvalue[39m=[32m"period_cost"[39m
+  [36m/>[39m
+
+  Name "통화 미확인":
+  [36m<option[39m
+    [33mvalue[39m=[32m"unknown"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  main:
+
+  Name "":
+  [36m<main[39m
+    [33mclass[39m=[32m"_main_29b76c"[39m
+    [33mid[39m=[32m"main-content"[39m
+    [33mtabindex[39m=[32m"-1"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  strong:
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  --------------------------------------------------
+  region:
+
+  Name "상품 제공 조건 (예시 입력)":
+  [36m<section[39m
+    [33maria-label[39m=[32m"상품 제공 조건 (예시 입력)"[39m
+    [33mclass[39m=[32m"_panel_ab6d17 "[39m
+  [36m/>[39m
+
+  Name "예상 비용 및 수익 (합성 예시)":
+  [36m<section[39m
+    [33maria-label[39m=[32m"예상 비용 및 수익 (합성 예시)"[39m
+  [36m/>[39m
+
+  Name "요금 및 사용 한도 예시":
+  [36m<section[39m
+    [33maria-label[39m=[32m"요금 및 사용 한도 예시"[39m
+    [33mclass[39m=[32m"_panel_ab6d17 "[39m
+  [36m/>[39m
+
+  Name "고객 AI 상품의 합성 산술 가로 스크롤":
+  [36m<div[39m
+    [33maria-label[39m=[32m"고객 AI 상품의 합성 산술 가로 스크롤"[39m
+    [33mclass[39m=[32m"_tableScroll_ab6d17"[39m
+    [33mrole[39m=[32m"region"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "별도 합성 매출 자료":
+  [36m<section[39m
+    [33maria-label[39m=[32m"별도 합성 매출 자료"[39m
+    [33mclass[39m=[32m"_panel_ab6d17 "[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  textbox:
+
+  Name "고객군":
+  [36m<input[39m
+    [33mreadonly[39m=[32m""[39m
+    [33mvalue[39m=[32m"예시 고객군"[39m
+  [36m/>[39m
+
+  Name "제공 단위":
+  [36m<input[39m
+    [33mreadonly[39m=[32m""[39m
+    [33mvalue[39m=[32m"유효 완료 1건"[39m
+  [36m/>[39m
+
+  Name "가상 가격 (원/건)":
+  [36m<input[39m
+    [33minputmode[39m=[32m"decimal"[39m
+    [33mvalue[39m=[32m"600"[39m
+  [36m/>[39m
+
+  Name "예상 유효 완료 (건)":
+  [36m<input[39m
+    [33minputmode[39m=[32m"decimal"[39m
+    [33mvalue[39m=[32m"30000"[39m
+  [36m/>[39m
+
+  Name "전체 서비스 비용 (원)":
+  [36m<input[39m
+    [33minputmode[39m=[32m"decimal"[39m
+    [33mvalue[39m=[32m"9000000"[39m
+  [36m/>[39m
+
+  Name "포함량 (건)":
+  [36m<input[39m
+    [33mmaxlength[39m=[32m"1000"[39m
+    [33mvalue[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "사용 한도 (건)":
+  [36m<input[39m
+    [33mmaxlength[39m=[32m"1000"[39m
+    [33mvalue[39m=[32m"30000"[39m
+  [36m/>[39m
+
+  Name "지원 조건":
+  [36m<input[39m
+    [33mmaxlength[39m=[32m"1000"[39m
+    [33mvalue[39m=[32m"미확인"[39m
+  [36m/>[39m
+
+  Name "환불 조건":
+  [36m<input[39m
+    [33mmaxlength[39m=[32m"1000"[39m
+    [33mvalue[39m=[32m"미확인"[39m
+  [36m/>[39m
+
+  Name "품질 조건":
+  [36m<input[39m
+    [33mmaxlength[39m=[32m"1000"[39m
+    [33mvalue[39m=[32m"미확인"[39m
+  [36m/>[39m
+
+  Name "합성 매출 CSV":
+  [36m<textarea[39m
+    [33mmaxlength[39m=[32m"100000"[39m
+  [36m/>[39m
+
+  Name "매출 확정·정정 이유":
+  [36m<input[39m
+    [33mmaxlength[39m=[32m"1000"[39m
+    [33mvalue[39m=[32m""[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  term:
+
+  Name "":
+  [36m<dt />[39m
+
+  Name "":
+  [36m<dt />[39m
+
+  Name "":
+  [36m<dt />[39m
+
+  Name "":
+  [36m<dt />[39m
+
+  --------------------------------------------------
+  definition:
+
+  Name "":
+  [36m<dd />[39m
+
+  Name "":
+  [36m<dd />[39m
+
+  Name "":
+  [36m<dd />[39m
+
+  Name "":
+  [36m<dd />[39m
+
+  --------------------------------------------------
+  table:
+
+  Name "고객 AI 상품의 합성 산술":
+  [36m<table[39m
+    [33maria-label[39m=[32m"고객 AI 상품의 합성 산술"[39m
+    [33mclass[39m=[32m"_table_ab6d17"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  rowgroup:
+
+  Name "":
+  [36m<thead />[39m
+
+  Name "":
+  [36m<tbody />[39m
+
+  --------------------------------------------------
+  row:
+
+  Name "항목 기준 값 단위 설명":
+  [36m<tr />[39m
+
+  Name "가상 가격 600 원/건 시연에 입력한 가격 · 공식 가격 아님":
+  [36m<tr />[39m
+
+  Name "예상 유효 완료 30,000 건 같은 서비스 기간의 합성 분모":
+  [36m<tr />[39m
+
+  Name "전체 서비스 비용 9,000,000 원 합성 범위의 비용 원천":
+  [36m<tr />[39m
+
+  Name "결과당 비용 300원 원/건 분모 0이면 미산정":
+  [36m<tr />[39m
+
+  Name "예상 수익 18,000,000 원 가상 가격 × 예상 유효 완료":
+  [36m<tr />[39m
+
+  Name "범위 내 차액 9,000,000 원 예상 수익 − 전체 서비스 비용":
+  [36m<tr[39m
+    [33mclass[39m=[32m"_total_ab6d17"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  columnheader:
+
+  Name "항목":
+  [36m<th[39m
+    [33mscope[39m=[32m"col"[39m
+  [36m/>[39m
+
+  Name "기준 값":
+  [36m<th[39m
+    [33mscope[39m=[32m"col"[39m
+  [36m/>[39m
+
+  Name "단위":
+  [36m<th[39m
+    [33mscope[39m=[32m"col"[39m
+  [36m/>[39m
+
+  Name "설명":
+  [36m<th[39m
+    [33mscope[39m=[32m"col"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  rowheader:
+
+  Name "가상 가격":
+  [36m<th[39m
+    [33mdata-label[39m=[32m"항목"[39m
+    [33mscope[39m=[32m"row"[39m
+  [36m/>[39m
+
+  Name "예상 유효 완료":
+  [36m<th[39m
+    [33mdata-label[39m=[32m"항목"[39m
+    [33mscope[39m=[32m"row"[39m
+  [36m/>[39m
+
+  Name "전체 서비스 비용":
+  [36m<th[39m
+    [33mdata-label[39m=[32m"항목"[39m
+    [33mscope[39m=[32m"row"[39m
+  [36m/>[39m
+
+  Name "결과당 비용":
+  [36m<th[39m
+    [33mdata-label[39m=[32m"항목"[39m
+    [33mscope[39m=[32m"row"[39m
+  [36m/>[39m
+
+  Name "예상 수익":
+  [36m<th[39m
+    [33mdata-label[39m=[32m"항목"[39m
+    [33mscope[39m=[32m"row"[39m
+  [36m/>[39m
+
+  Name "범위 내 차액":
+  [36m<th[39m
+    [33mdata-label[39m=[32m"항목"[39m
+    [33mscope[39m=[32m"row"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  cell:
+
+  Name "600":
+  [36m<td[39m
+    [33mclass[39m=[32m"_number_ab6d17"[39m
+    [33mdata-label[39m=[32m"기준 값"[39m
+  [36m/>[39m
+
+  Name "원/건":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"단위"[39m
+  [36m/>[39m
+
+  Name "시연에 입력한 가격 · 공식 가격 아님":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"설명"[39m
+  [36m/>[39m
+
+  Name "30,000":
+  [36m<td[39m
+    [33mclass[39m=[32m"_number_ab6d17"[39m
+    [33mdata-label[39m=[32m"기준 값"[39m
+  [36m/>[39m
+
+  Name "건":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"단위"[39m
+  [36m/>[39m
+
+  Name "같은 서비스 기간의 합성 분모":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"설명"[39m
+  [36m/>[39m
+
+  Name "9,000,000":
+  [36m<td[39m
+    [33mclass[39m=[32m"_number_ab6d17"[39m
+    [33mdata-label[39m=[32m"기준 값"[39m
+  [36m/>[39m
+
+  Name "원":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"단위"[39m
+  [36m/>[39m
+
+  Name "합성 범위의 비용 원천":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"설명"[39m
+  [36m/>[39m
+
+  Name "300원":
+  [36m<td[39m
+    [33mclass[39m=[32m"_number_ab6d17"[39m
+    [33mdata-label[39m=[32m"기준 값"[39m
+  [36m/>[39m
+
+  Name "원/건":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"단위"[39m
+  [36m/>[39m
+
+  Name "분모 0이면 미산정":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"설명"[39m
+  [36m/>[39m
+
+  Name "18,000,000":
+  [36m<td[39m
+    [33mclass[39m=[32m"_number_ab6d17"[39m
+    [33mdata-label[39m=[32m"기준 값"[39m
+  [36m/>[39m
+
+  Name "원":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"단위"[39m
+  [36m/>[39m
+
+  Name "가상 가격 × 예상 유효 완료":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"설명"[39m
+  [36m/>[39m
+
+  Name "9,000,000":
+  [36m<td[39m
+    [33mclass[39m=[32m"_number_ab6d17"[39m
+    [33mdata-label[39m=[32m"기준 값"[39m
+  [36m/>[39m
+
+  Name "원":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"단위"[39m
+  [36m/>[39m
+
+  Name "예상 수익 − 전체 서비스 비용":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"설명"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"_shell_29b76c "[39m
+    [36m>[39m
+      [36m<a[39m
+        [33mclass[39m=[32m"_skip_29b76c"[39m
+        [33mhref[39m=[32m"#main-content"[39m
+      [36m>[39m
+        [0m본문으로 이동[0m
+      [36m</a>[39m
+      [36m<nav[39m
+        [33maria-label[39m=[32m"전사 의사결정 메뉴"[39m
+        [33mclass[39m=[32m"_rail_29b76c"[39m
+      [36m>[39m
+        [36m<button[39m
+          [33maria-controls[39m=[32m"enterprise-navigation"[39m
+          [33maria-expanded[39m=[32m"false"[39m
+          [33maria-label[39m=[32m"전사 메뉴"[39m
+          [33mclass[39m=[32m"_mobileMenu_29b76c"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"24"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-width[39m=[32m"2"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"24"[39m
+          [36m>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M3 5h18M3 12h18M3 19h18"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+        [36m</button>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"_mobileTitle_29b76c"[39m
+        [36m>[39m
+          [0mAI 상품 제공 조건[0m
+        [36m</span>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"_brand_29b76c"[39m
+        [36m>[39m
+          [0mAI 비용 의사결정 대시보드[0m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"_navigation_29b76c "[39m
+          [33mid[39m=[32m"enterprise-navigation"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mhref[39m=[32m"/enterprise/demo"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"24"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"1.5"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"24"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"m3 10 9-8 9 8"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M5 9v12h5v-7h4v7h5V9"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+            [36m<span>[39m
+              [0m전사 현황[0m
+            [36m</span>[39m
+          [36m</a>[39m
+          [36m<a[39m
+            [33maria-current[39m=[32m"page"[39m
+            [33mclass[39m=[32m"_active_29b76c"[39m
+            [33mhref[39m=[32m"/enterprise/demo/services/support"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"24"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"1.5"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"24"[39m
+            [36m>[39m
+              [36m<rect[39m
+                [33mheight[39m=[32m"17"[39m
+                [33mrx[39m=[32m"2"[39m
+                [33mwidth[39m=[32m"15"[39m
+                [33mx[39m=[32m"5"[39m
+                [33my[39m=[32m"5"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M9 5V2m7 3V2M8 12l2 2 4-5m-3 8h5"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+            [36m<span>[39m
+              [0m업무·안건[0m
+            [36m</span>[39m
+          [36m</a>[39m
+          [36m<a[39m
+            [33mhref[39m=[32m"/enterprise/demo/decision-cases/assist"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"24"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"1.5"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"24"[39m
+            [36m>[39m
+              [36m<ellipse[39m
+                [33mcx[39m=[32m"10"[39m
+                [33mcy[39m=[32m"5"[39m
+                [33mrx[39m=[32m"7"[39m
+                [33mry[39m=[32m"3"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M3 5v13c0 4 14 4 14 0V5m-14 6c3 3 10 3 14 0"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M19 12h3v9h-5v-6"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+            [36m<span>[39m
+              [0m대안·비용[0m
+            [36m</span>[39m
+          [36m</a>[39m
+          [36m<a[39m
+            [33mhref[39m=[32m"/enterprise/demo/resources/shared-eval"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"24"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"1.5"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"24"[39m
+            [36m>[39m
+              [36m<ellipse[39m
+                [33mcx[39m=[32m"10"[39m
+                [33mcy[39m=[32m"5"[39m
+                [33mrx[39m=[32m"7"[39m
+                [33mry[39m=[32m"3"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M3 5v13c0 3 8 4 11 2M17 5v6"[39m
+              [36m/>[39m
+              [36m<circle[39m
+                [33mcx[39m=[32m"18"[39m
+                [33mcy[39m=[32m"17"[39m
+                [33mr[39m=[32m"4"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+            [36m<span>[39m
+              [0m자원·계약[0m
+            [36m</span>[39m
+          [36m</a>[39m
+          [36m<a[39m
+            [33mhref[39m=[32m"/enterprise/demo/portfolios/q4-review"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"24"[39m
+              [33mstroke[39m=[32m"curre...
+ ❯ Object.getElementError node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:109:15
+ ❯ test/unit/presentation/enterprise/main-ui-reuse.test.tsx:48:26
+     46|   ])('%s의 모든 선택 탭은 자기 패널과 연결됩니다', (_, Client) => {
+     47|     render(<Client />)
+     48|     const lists = screen.getAllByRole('tablist')
+       |                          ^
+     49|     expect(lists.length).toBeGreaterThan(0)
+     50|     for (const list of lists) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/main-ui-reuse.test.tsx > 전사 화면의 Main 공통 탭 연결 > 투자 비교를 두 개 열어도 근거 탭의 초점과 ID가 다른 화면으로 이동하지 않습니다
+Error: expect(element).toHaveFocus()
+
+Expected element with focus:
+  <button
+  aria-controls="enterprise-evidence-content"
+  aria-selected="true"
+  id="enterprise-evidence-quality"
+  role="tab"
+  tabindex="0"
+  type="button"
+>
+  품질 자료 (
+  1
+  )
+</button>
+Received element with focus:
+  <button
+  aria-controls="enterprise-evidence-content"
+  aria-selected="false"
+  id="enterprise-evidence-quality"
+  role="tab"
+  tabindex="-1"
+  type="button"
+>
+  품질 자료 (
+  1
+  )
+</button>
+ ❯ test/unit/presentation/enterprise/main-ui-reuse.test.tsx:76:21
+     74|     await user.keyboard('{End}')
+     75|     const quality = second.getByRole('tab', { name: /품질 자료/ })
+     76|     expect(quality).toHaveFocus()
+       |                     ^
+     77|     expect(quality).toHaveAttribute('aria-selected', 'true')
+     78|     expect(within(lists[0]!).getByRole('tab', { name: /원가·계약/ })).toHa…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  7 failed (7)
+   Start at  12:05:49
+   Duration  5.01s (tests 34%, transform 30%, environment 21%, import 9%, setup 6%)
+

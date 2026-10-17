@@ -363,9 +363,14 @@
   font-size: var(--text-sm);
 }
 
+/* 원화·예산 8열은 시스템 숫자 서체로 같은 14px 값을 표시한다. 금액과 부호를 줄이거나 나누지 않는다. */
+.table[data-dense='true'] tbody .number {
+  font-family: Arial, sans-serif;
+}
+
 .table[data-dense='true'] th,
 .table[data-dense='true'] td {
-  padding: 5px 2px;
+  padding: 5px 1px;
 }
 
 .cellNote {

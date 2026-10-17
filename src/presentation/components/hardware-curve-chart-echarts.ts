@@ -53,8 +53,10 @@ export const echartsRuntime: ChartRuntime = {
       }
     })
     return {
-      render(spec) {
-        chart.setOption(echartsOptionOf(spec, themeColors(element)), {
+      render(spec, preserveView = false) {
+        const option = echartsOptionOf(spec, themeColors(element))
+        if (preserveView) delete option.dataZoom
+        chart.setOption(option, {
           notMerge: false,
           replaceMerge: ['series'],
         })

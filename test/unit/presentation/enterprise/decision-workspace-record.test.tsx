@@ -3,6 +3,7 @@ import { fireEvent, render, screen, waitFor, within } from '@testing-library/rea
 import { DecisionWorkspaceRecord } from '@/app/enterprise/decision-workspace-record'
 import { PlatformApiClient } from '@/infrastructure/api-client/platform-api-client'
 import { decisionWorkspaceScreenFixture } from '../../../support/decision-workspace-screen'
+import { supplyChainFollowupFixture } from '../../../support/supply-chain-followup-fixture'
 vi.mock('next/link', () => ({
   default: ({ children, ...props }: React.AnchorHTMLAttributes<HTMLAnchorElement>) => (
     <a {...props}>{children}</a>
@@ -13,6 +14,60 @@ const json = (body: unknown, status = 200) =>
 const recordId = '00000000-0000-4000-8000-000000099001'
 
 describe('고정 평가의 검토 기록 화면', () => {
+  it('새 고정 문서의 조건 미확인은 선택할 수 없고 명시 버전으로 보류를 저장합니다', async () => {
+    const { stored } = await supplyChainFollowupFixture(),
+      legacy = await decisionWorkspaceScreenFixture()
+    let current: string | null = null,
+      saved: unknown = null
+    const writes: Record<string, unknown>[] = []
+    const api = new PlatformApiClient({
+      getToken: async () => 'fixture',
+      fetcher: vi.fn(async (url, init) => {
+        if (init?.method === 'POST') {
+          const input = JSON.parse(String(init.body)) as Record<string, unknown>
+          writes.push(input)
+          saved = {
+            ...input,
+            organizationId: stored.organizationId,
+            dataMode: stored.dataMode,
+            id: recordId,
+            caseRevisionId: stored.caseRevisionId,
+            evaluationContractVersion: input.contractVersion,
+            supersedesRecordId: current,
+            recordedAt: stored.createdAt,
+            recordedBy: stored.createdBy,
+          }
+          current = recordId
+          return json(saved, 201)
+        }
+        return String(url).includes('/decisions/')
+          ? json(saved)
+          : json({ ...legacy.decisionCase, currentDecisionRecordId: current })
+      }),
+    })
+    render(<DecisionWorkspaceRecord api={api} view={stored} canRecord onDenied={vi.fn()} />)
+    await screen.findByText('아직 저장한 검토 기록이 없습니다.')
+    fireEvent.change(screen.getByLabelText('검토 결과'), { target: { value: 'select' } })
+    expect(screen.getByRole('option', { name: '대안 6 · 조건 확인 필요' })).toBeDisabled()
+    fireEvent.change(screen.getByLabelText('선택 대안'), {
+      target: { value: stored.document.result.rows[0]!.alternativeRevisionId },
+    })
+    fireEvent.change(screen.getByLabelText('검토 이유'), {
+      target: { value: '업무 QA 등록 후 다시 결정합니다.' },
+    })
+    expect(screen.getByRole('button', { name: '검토 기록 저장' })).toBeDisabled()
+    fireEvent.change(screen.getByLabelText('검토 결과'), { target: { value: 'defer' } })
+    fireEvent.click(screen.getByRole('button', { name: '검토 기록 저장' }))
+    await screen.findByText('검토 기록을 저장하고 서버에서 다시 확인했습니다.')
+    expect(writes).toHaveLength(1)
+    expect(writes[0]).toMatchObject({
+      contractVersion: 'token-supply-chain/1',
+      evaluationRunId: stored.id,
+      expectedCaseRevisionId: stored.caseRevisionId,
+      selectionType: 'defer',
+      selectedAlternativeRevisionId: null,
+    })
+  })
   it('선택을 고정 평가와 현재 기록에 저장하고 서버 기록을 다시 엽니다', async () => {
     const view = await decisionWorkspaceScreenFixture()
     let current: string | null = null
@@ -72,6 +127,10 @@ describe('고정 평가의 검토 기록 화면', () => {
     )
     expect(writes).toHaveLength(1)
     expect(screen.getByText(/승인·예산·계약·지급/)).toBeTruthy()
+    expect(screen.getByRole('link', { name: '이 선택의 실행·성과 확인' })).toHaveAttribute(
+      'href',
+      `/enterprise/${view.context.organizationId}/decision-cases/${view.context.caseId}/follow-up?dataMode=${view.context.dataMode}&decisionRecordId=${recordId}`,
+    )
   })
   it('충돌한 초안을 보존하고 현재 기록을 다시 확인한 뒤에만 새 CAS로 저장합니다', async () => {
     const view = await decisionWorkspaceScreenFixture()

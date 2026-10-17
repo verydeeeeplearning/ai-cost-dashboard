@@ -1,3 +1,4 @@
+import { enterpriseUiOutputRoot } from '../../support/enterprise-ui-runtime-paths'
 import { test, expect } from '@playwright/test'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { CUSTOMER_PREPARATION_STORAGE_KEY } from '@/infrastructure/persistence/browser-customer-review-preparation-repository'
@@ -98,7 +99,7 @@ test('J08 준비 계약만 실행: 빈 식별자·미입수·부분 mock 브라�
   expect(await stored()).toEqual(saved)
   expect(await stats()).toEqual(before)
   expect(apiWrites).toEqual([])
-  const output = `${process.env.ENTERPRISE_UI_REPAIR_OUTPUT}/customer-preparation`
+  const output = `${enterpriseUiOutputRoot('output/enterprise-ui-v6v7/final')}/customer-preparation`
   await mkdir(output, { recursive: true })
   await page.screenshot({ path: `${output}/prepared-mobile.png`, fullPage: true })
   await writeFile(

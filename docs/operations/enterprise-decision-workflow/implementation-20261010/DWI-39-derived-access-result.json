@@ -1,0 +1,33 @@
+{
+  "task": "DWI-39",
+  "sourceFrozen": true,
+  "sourceHashes": {
+    "src/application/enterprise/enterprise-derived-csv.ts": "98b61d1ff4a9dc840d1ebd89ab4c5d4a9aa9dffe003d433e1c273faec4df290a",
+    "src/application/enterprise/use-cases/read-commercial-csv.ts": "d117155224dd5fa9fad76a7a286e01f859c38d8e805564020ece66b721d39699",
+    "src/application/enterprise/use-cases/read-followup-csv.ts": "382eb1c06691181d805cfb05783c1b8d8197190afd0e2ad93714320557f1d350",
+    "src/application/enterprise/use-cases/read-decision-commercial-plan.ts": "bea5782aa7e2a9dc3826eb3103e72d3dbb329270ab0fe0f1c1b586b1d21dcb1f",
+    "src/application/enterprise/use-cases/read-decision-portfolio.ts": "84041aa039e74e3d7c61fcaf2efeb48ad92e8ac2f64127b73be50a811a55a8c4",
+    "src/application/enterprise/use-cases/read-decision-review.ts": "d76658499d1eb0f0518fae9f993f4a0ae69d174fd1b213be544bf08538c1f0a7",
+    "src/infrastructure/http/routes/enterprise-derived-csv-api.ts": "19d33e058e4bab2d0c1a907e6ff685709d95287146d8d5394311d907904f82cc",
+    "src/infrastructure/api-client/enterprise-derived-csv-api-client.ts": "5726db5809dc34b011b291509f0093ec7cbbe8ad157bac252200080224cb8337",
+    "test/unit/application/enterprise/decision-commercial-view.test.ts": "577fc7485fceec8aa1ff14d3acddb8c40fe5a7eb2a50b056b56eb896a40f68a7",
+    "test/unit/application/enterprise/read-followup-csv.test.ts": "d70bc3e1cbd3ff3844cf4426b1e5fbb7b77b3d3514d59bdcbdd35396f0b08380",
+    "test/unit/application/enterprise/decision-derived-clock.test.ts": "1f70ae3b91a2a27ba1c1677de03ba812f032b89f35464a152ef65b296bfa8f59",
+    "test/unit/application/enterprise/decision-review-view.test.ts": "702583d847383bbefd61ddff9b23f46edf3779220cf18cb82b2be88830d28f78",
+    "test/unit/infrastructure/api-client/enterprise-derived-csv-api-client.test.ts": "51dfc68fda9c2efc12e955e53c78e88c65683aba5cc14c1dad040a5e3f041c63",
+    "test/integration/http/enterprise/decision-derived-csv.test.ts": "5fdd6e0f3a7184434693346f8857abcdff93a624f73a1dd234eb2f936709f51b"
+  },
+  "verified": [
+    "dwi39-access-clock-green-02",
+    "dwi39-commercial-purpose-green-04",
+    "dwi39-derived-unit-09",
+    "dwi39-derived-http-green-12",
+    "dwi39-derived-lint-13",
+    "dwi39-derived-final-unit-17"
+  ],
+  "pending": [
+    "root Next/browser integration",
+    "B comparison/model/shared-allocation report SQL",
+    "final shared typecheck"
+  ]
+}

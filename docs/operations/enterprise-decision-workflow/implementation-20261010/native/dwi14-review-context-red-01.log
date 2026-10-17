@@ -1,0 +1,544 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |dom| test/unit/presentation/enterprise/decision-macro-investment.test.tsx (6 tests | 1 failed) 408ms
+   × 공개 근거 미준비는 투자 패널에서 안내하고 다른 고정 검토 자료를 지우지 않습니다 12ms
+ ❯ |dom| test/unit/presentation/enterprise/decision-review-client.test.tsx (5 tests | 1 failed) 550ms
+   × 투자 정책 URL만 바뀌면 같은 평가의 검토 내용과 조회를 유지합니다 270ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/decision-macro-investment.test.tsx > 공개 근거 미준비는 투자 패널에서 안내하고 다른 고정 검토 자료를 지우지 않습니다
+AssertionError: expected "vi.fn()" to not be called at all, but actually been called 1 times
+
+Received:
+
+  1st vi.fn() call:
+
+    Array [
+      [PlatformApiError: 공개 근거 준비가 필요합니다.],
+    ]
+
+
+Number of calls: 1
+
+ ❯ test/unit/presentation/enterprise/decision-macro-investment.test.tsx:177:24
+    175|   render(<DecisionMacroInvestment api={api} view={f.view} onDenied={on…
+    176|   expect(await screen.findByRole('alert')).toHaveTextContent('공개 근거 준비…
+    177|   expect(onDenied).not.toHaveBeenCalled()
+       |                        ^
+    178| })
+    179|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/decision-review-client.test.tsx > 투자 정책 URL만 바뀌면 같은 평가의 검토 내용과 조회를 유지합니다
+TestingLibraryElementError: Unable to find an accessible element with the role "table" and name "현행 상담 지원 지급 분류"
+
+Here are the accessible roles:
+
+  link:
+
+  Name "본문으로 이동":
+  [36m<a[39m
+    [33mclass[39m=[32m"_skipLink_baad0f"[39m
+    [33mhref[39m=[32m"#main-content"[39m
+  [36m/>[39m
+
+  Name "전사 현황":
+  [36m<a[39m
+    [33mhref[39m=[32m"/enterprise/11111111-1111-4111-8111-000000000100/decision-home?dataMode=demo"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  navigation:
+
+  Name "전사 의사결정 메뉴":
+  [36m<nav[39m
+    [33maria-label[39m=[32m"전사 의사결정 메뉴"[39m
+    [33mclass[39m=[32m"_rail_29b76c"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  button:
+
+  Name "전사 메뉴":
+  [36m<button[39m
+    [33maria-controls[39m=[32m"enterprise-navigation"[39m
+    [33maria-expanded[39m=[32m"false"[39m
+    [33maria-label[39m=[32m"전사 메뉴"[39m
+    [33mclass[39m=[32m"_mobileMenu_29b76c"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "업무·안건":
+  [36m<button[39m
+    [33mdisabled[39m=[32m""[39m
+    [33mtitle[39m=[32m"이 고객 공간에 연결된 화면이 없습니다."[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "대안·비용":
+  [36m<button[39m
+    [33mdisabled[39m=[32m""[39m
+    [33mtitle[39m=[32m"이 고객 공간에 연결된 화면이 없습니다."[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "자원·계약":
+  [36m<button[39m
+    [33mdisabled[39m=[32m""[39m
+    [33mtitle[39m=[32m"이 고객 공간에 연결된 화면이 없습니다."[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "투자·승인":
+  [36m<button[39m
+    [33mdisabled[39m=[32m""[39m
+    [33mtitle[39m=[32m"이 고객 공간에 연결된 화면이 없습니다."[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "실적·근거":
+  [36m<button[39m
+    [33mdisabled[39m=[32m""[39m
+    [33mtitle[39m=[32m"이 고객 공간에 연결된 화면이 없습니다."[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "메뉴 접기":
+  [36m<button[39m
+    [33maria-expanded[39m=[32m"true"[39m
+    [33maria-label[39m=[32m"메뉴 접기"[39m
+    [33mclass[39m=[32m"_collapse_29b76c"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "현재 권한으로 다시 조회":
+  [36m<button[39m
+    [33mclass[39m=[32m"_button_ab6d17"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  banner:
+
+  Name "":
+  [36m<header[39m
+    [33mclass[39m=[32m"_header_29b76c"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  heading:
+
+  Name "결정 검토":
+  [36m<h1 />[39m
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  [36m<p />[39m
+
+  --------------------------------------------------
+  main:
+
+  Name "":
+  [36m<main[39m
+    [33mclass[39m=[32m"_main_baad0f"[39m
+    [33mid[39m=[32m"main-content"[39m
+    [33mtabindex[39m=[32m"-1"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  status:
+
+  Name "":
+  [36m<p[39m
+    [33mrole[39m=[32m"status"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"_shell_29b76c "[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"_shell_baad0f"[39m
+      [36m>[39m
+        [36m<a[39m
+          [33mclass[39m=[32m"_skipLink_baad0f"[39m
+          [33mhref[39m=[32m"#main-content"[39m
+        [36m>[39m
+          [0m본문으로 이동[0m
+        [36m</a>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"_navColumn_baad0f"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"_nav_baad0f"[39m
+          [36m>[39m
+            [36m<nav[39m
+              [33maria-label[39m=[32m"전사 의사결정 메뉴"[39m
+              [33mclass[39m=[32m"_rail_29b76c"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33maria-controls[39m=[32m"enterprise-navigation"[39m
+                [33maria-expanded[39m=[32m"false"[39m
+                [33maria-label[39m=[32m"전사 메뉴"[39m
+                [33mclass[39m=[32m"_mobileMenu_29b76c"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"24"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-width[39m=[32m"2"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"24"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"M3 5h18M3 12h18M3 19h18"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+              [36m</button>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"_mobileTitle_29b76c"[39m
+              [36m>[39m
+                [0m결정 검토[0m
+              [36m</span>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"_brand_29b76c"[39m
+              [36m>[39m
+                [0mAI 비용 의사결정 대시보드[0m
+              [36m</div>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"_navigation_29b76c "[39m
+                [33mid[39m=[32m"enterprise-navigation"[39m
+              [36m>[39m
+                [36m<a[39m
+                  [33mhref[39m=[32m"/enterprise/11111111-1111-4111-8111-000000000100/decision-home?dataMode=demo"[39m
+                [36m>[39m
+                  [36m<svg[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mfill[39m=[32m"none"[39m
+                    [33mheight[39m=[32m"24"[39m
+                    [33mstroke[39m=[32m"currentColor"[39m
+                    [33mstroke-linecap[39m=[32m"round"[39m
+                    [33mstroke-linejoin[39m=[32m"round"[39m
+                    [33mstroke-width[39m=[32m"1.5"[39m
+                    [33mviewBox[39m=[32m"0 0 24 24"[39m
+                    [33mwidth[39m=[32m"24"[39m
+                  [36m>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"m3 10 9-8 9 8"[39m
+                    [36m/>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"M5 9v12h5v-7h4v7h5V9"[39m
+                    [36m/>[39m
+                  [36m</svg>[39m
+                  [36m<span>[39m
+                    [0m전사 현황[0m
+                  [36m</span>[39m
+                [36m</a>[39m
+                [36m<button[39m
+                  [33mdisabled[39m=[32m""[39m
+                  [33mtitle[39m=[32m"이 고객 공간에 연결된 화면이 없습니다."[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [36m<svg[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mfill[39m=[32m"none"[39m
+                    [33mheight[39m=[32m"24"[39m
+                    [33mstroke[39m=[32m"currentColor"[39m
+                    [33mstroke-linecap[39m=[32m"round"[39m
+                    [33mstroke-linejoin[39m=[32m"round"[39m
+                    [33mstroke-width[39m=[32m"1.5"[39m
+                    [33mviewBox[39m=[32m"0 0 24 24"[39m
+                    [33mwidth[39m=[32m"24"[39m
+                  [36m>[39m
+                    [36m<rect[39m
+                      [33mheight[39m=[32m"17"[39m
+                      [33mrx[39m=[32m"2"[39m
+                      [33mwidth[39m=[32m"15"[39m
+                      [33mx[39m=[32m"5"[39m
+                      [33my[39m=[32m"5"[39m
+                    [36m/>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"M9 5V2m7 3V2M8 12l2 2 4-5m-3 8h5"[39m
+                    [36m/>[39m
+                  [36m</svg>[39m
+                  [36m<span>[39m
+                    [0m업무·안건[0m
+                  [36m</span>[39m
+                [36m</button>[39m
+                [36m<button[39m
+                  [33mdisabled[39m=[32m""[39m
+                  [33mtitle[39m=[32m"이 고객 공간에 연결된 화면이 없습니다."[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [36m<svg[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mfill[39m=[32m"none"[39m
+                    [33mheight[39m=[32m"24"[39m
+                    [33mstroke[39m=[32m"currentColor"[39m
+                    [33mstroke-linecap[39m=[32m"round"[39m
+                    [33mstroke-linejoin[39m=[32m"round"[39m
+                    [33mstroke-width[39m=[32m"1.5"[39m
+                    [33mviewBox[39m=[32m"0 0 24 24"[39m
+                    [33mwidth[39m=[32m"24"[39m
+                  [36m>[39m
+                    [36m<ellipse[39m
+                      [33mcx[39m=[32m"10"[39m
+                      [33mcy[39m=[32m"5"[39m
+                      [33mrx[39m=[32m"7"[39m
+                      [33mry[39m=[32m"3"[39m
+                    [36m/>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"M3 5v13c0 4 14 4 14 0V5m-14 6c3 3 10 3 14 0"[39m
+                    [36m/>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"M19 12h3v9h-5v-6"[39m
+                    [36m/>[39m
+                  [36m</svg>[39m
+                  [36m<span>[39m
+                    [0m대안·비용[0m
+                  [36m</span>[39m
+                [36m</button>[39m
+                [36m<button[39m
+                  [33mdisabled[39m=[32m""[39m
+                  [33mtitle[39m=[32m"이 고객 공간에 연결된 화면이 없습니다."[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [36m<svg[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mfill[39m=[32m"none"[39m
+                    [33mheight[39m=[32m"24"[39m
+                    [33mstroke[39m=[32m"currentColor"[39m
+                    [33mstroke-linecap[39m=[32m"round"[39m
+                    [33mstroke-linejoin[39m=[32m"round"[39m
+                    [33mstroke-width[39m=[32m"1.5"[39m
+                    [33mviewBox[39m=[32m"0 0 24 24"[39m
+                    [33mwidth[39m=[32m"24"[39m
+                  [36m>[39m
+                    [36m<ellipse[39m
+                      [33mcx[39m=[32m"10"[39m
+                      [33mcy[39m=[32m"5"[39m
+                      [33mrx[39m=[32m"7"[39m
+                      [33mry[39m=[32m"3"[39m
+                    [36m/>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"M3 5v13c0 3 8 4 11 2M17 5v6"[39m
+                    [36m/>[39m
+                    [36m<circle[39m
+                      [33mcx[39m=[32m"18"[39m
+                      [33mcy[39m=[32m"17"[39m
+                      [33mr[39m=[32m"4"[39m
+                    [36m/>[39m
+                  [36m</svg>[39m
+                  [36m<span>[39m
+                    [0m자원·계약[0m
+                  [36m</span>[39m
+                [36m</button>[39m
+                [36m<button[39m
+                  [33mdisabled[39m=[32m""[39m
+                  [33mtitle[39m=[32m"이 고객 공간에 연결된 화면이 없습니다."[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [36m<svg[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mfill[39m=[32m"none"[39m
+                    [33mheight[39m=[32m"24"[39m
+                    [33mstroke[39m=[32m"currentColor"[39m
+                    [33mstroke-linecap[39m=[32m"round"[39m
+                    [33mstroke-linejoin[39m=[32m"round"[39m
+                    [33mstroke-width[39m=[32m"1.5"[39m
+                    [33mviewBox[39m=[32m"0 0 24 24"[39m
+                    [33mwidth[39m=[32m"24"[39m
+                  [36m>[39m
+                    [36m<ellipse[39m
+                      [33mcx[39m=[32m"12"[39m
+                      [33mcy[39m=[32m"5"[39m
+                      [33mrx[39m=[32m"8"[39m
+                      [33mry[39m=[32m"3"[39m
+                    [36m/>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"M4 5v13c0 4 16 4 16 0V5M4 10c4 4 12 4 16 0M4 15c4 4 12 4 16 0"[39m
+                    [36m/>[39m
+                  [36m</svg>[39m
+                  [36m<span>[39m
+                    [0m투자·승인[0m
+                  [36m</span>[39m
+                [36m</button>[39m
+                [36m<button[39m
+                  [33mdisabled[39m=[32m""[39m
+                  [33mtitle[39m=[32m"이 고객 공간에 연결된 화면이 없습니다."[39m
+                  [33mtype[39m=[32m"button"[39m
+                [36m>[39m
+                  [36m<svg[39m
+                    [33maria-hidden[39m=[32m"true"[39m
+                    [33mfill[39m=[32m"none"[39m
+                    [33mheight[39m=[32m"24"[39m
+                    [33mstroke[39m=[32m"currentColor"[39m
+                    [33mstroke-linecap[39m=[32m"round"[39m
+                    [33mstroke-linejoin[39m=[32m"round"[39m
+                    [33mstroke-width[39m=[32m"1.5"[39m
+                    [33mviewBox[39m=[32m"0 0 24 24"[39m
+                    [33mwidth[39m=[32m"24"[39m
+                  [36m>[39m
+                    [36m<rect[39m
+                      [33mheight[39m=[32m"17"[39m
+                      [33mrx[39m=[32m"2"[39m
+                      [33mwidth[39m=[32m"18"[39m
+                      [33mx[39m=[32m"3"[39m
+                      [33my[39m=[32m"4"[39m
+                    [36m/>[39m
+                    [36m<path[39m
+                      [33md[39m=[32m"m6 16 4-5 4 3 4-6m-3 0h3v3"[39m
+                    [36m/>[39m
+                  [36m</svg>[39m
+                  [36m<span>[39m
+                    [0m실적·근거[0m
+                  [36m</span>[39m
+                [36m</button>[39m
+              [36m</div>[39m
+              [36m<button[39m
+                [33maria-expanded[39m=[32m"true"[39m
+                [33maria-label[39m=[32m"메뉴 접기"[39m
+                [33mclass[39m=[32m"_collapse_29b76c"[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [36m<svg[39m
+                  [33maria-hidden[39m=[32m"true"[39m
+                  [33mfill[39m=[32m"none"[39m
+                  [33mheight[39m=[32m"24"[39m
+                  [33mstroke[39m=[32m"currentColor"[39m
+                  [33mstroke-linecap[39m=[32m"round"[39m
+                  [33mstroke-linejoin[39m=[32m"round"[39m
+                  [33mstroke-width[39m=[32m"1.5"[39m
+                  [33mviewBox[39m=[32m"0 0 24 24"[39m
+                  [33mwidth[39m=[32m"24"[39m
+                [36m>[39m
+                  [36m<path[39m
+                    [33md[39m=[32m"m8 4 8 8-8 8"[39m
+                  [36m/>[39m
+                [36m</svg>[39m
+                [36m<span>[39m
+                  [0m메뉴 접기[0m
+                [36m</span>[39m
+              [36m</button>[39m
+            [36m</nav>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"_column_baad0f"[39m
+        [36m>[39m
+          [36m<header[39m
+            [33mclass[39m=[32m"_header_29b76c"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"_titleBlock_29b76c"[39m
+            [36m>[39m
+              [36m<div[39m
+                [33mclass[39m=[32m"_titleLine_29b76c"[39m
+              [36m>[39m
+                [36m<h1>[39m
+                  [0m결정 검토[0m
+                [36m</h1>[39m
+                [36m<span[39m
+                  [33mclass[39m=[32m"_demo_29b76c"[39m
+                  [33mdata-confirm[39m=[32m"synthetic"[39m
+                [36m>[39m
+                  [0m합성 시연 데이터[0m
+                [36m</span>[39m
+              [36m</div>[39m
+              [36m<p>[39m
+                [0m고정 평가 확인[0m
+              [36m</p>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33maria-label[39m=[32m"고정 비교 기준"[39m
+              [33mclass[39m=[32m"_context_29b76c"[39m
+            [36m>[39m
+              [36m<span>[39m
+                [0m비교 기준 확인 중[0m
+              [36m</span>[39m
+            [36m</div>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"_editing_29b76c"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"24"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"1.5"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"24"[39m
+              [36m>[39m
+                [36m<circle[39m
+                  [33mcx[39m=[32m"12"[39m
+                  [33mcy[39m=[32m"12"[39m
+                  [33mr[39m=[32m"10"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M12 11v6m0-10v1"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+              [0m결정 검토[0m
+            [36m</span>[39m
+            [36m<small[39m
+              [33mclass[39m=[32m"_connection_29b76c"[39m
+              [33mid[39m=[32m"enterprise-connection-state"[39m
+            [36m>[39m
+              [0m저장된 고정 평가를 검토합니다.[0m
+            [36m</small>[39m
+          [36m</header>[39m
+          [36m<main[39m
+            [33mclass[39m=[32m"_main_baad0f"[39m
+            [33mid[39m=[32m"main-content"[39m
+            [33mtabindex[39m=[32m"-1"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"_button_ab6d17"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0m현재 권한으로 다시 조회[0m
+            [36m</button>[39m
+            [36m<p[39m
+              [33mrole[39m=[32m"status"[39m
+            [36m>[39m
+              [0m고정 평가와 현재 권한을 확인하고 있습니다.[0m
+            [36m</p>[39m
+          [36m</main>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ Object.getElementError node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ test/unit/presentation/enterprise/decision-review-client.test.tsx:33:17
+     31|   const table = await screen.findByRole('table', { name: '현행 상담 지원 지급 …
+     32|   ui.rerender(<DecisionReviewClient {...props} initialMacroSelection={…
+     33|   expect(screen.getByRole('table', { name: '현행 상담 지원 지급 분류' })).toBe(t…
+       |                 ^
+     34|   expect(api.request).toHaveBeenCalledOnce()
+     35| })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  2 failed | 9 passed (11)
+   Start at  06:43:58
+   Duration  2.50s (environment 40%, tests 21%, transform 18%, setup 12%, import 8%)
+

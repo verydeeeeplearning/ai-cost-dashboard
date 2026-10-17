@@ -1,0 +1,38 @@
+--- before/src/app/enterprise/server/server-ledger-tca-panel.tsx
++++ current/src/app/enterprise/server/server-ledger-tca-panel.tsx
+@@ -18,7 +18,10 @@
+ } from '@/infrastructure/api-client/enterprise-tca-ledger-api-client'
+ import { EnterpriseTcaApiClient } from '@/infrastructure/api-client/enterprise-tca-api-client'
+ import { EnterprisePostFileClient } from '@/infrastructure/api-client/enterprise-post-file-client'
+-import { ServerTcaPanel } from '@/presentation/enterprise/server-tca-panel'
++import {
++  ServerTcaPanel,
++  type ServerTcaFileReference,
++} from '@/presentation/enterprise/server-tca-panel'
+ import {
+   ScreenAction,
+   ScreenNotice,
+@@ -50,6 +53,7 @@
+     [detailReadFailed, setDetailReadFailed] = useState(false),
+     [preview, setPreview] = useState<ResultDocument3 | null>(null),
+     [file, setFile] = useState<ExportedFile | null>(null),
++    [fileReference, setFileReference] = useState<ServerTcaFileReference | null>(null),
+     [requestedBasis, setRequestedBasis] = useState<
+       TcaServerLedgerDraft['boundary']['recognitionBasis'] | null
+     >(null)
+@@ -286,6 +290,7 @@
+         view={view}
+         preview={preview}
+         file={file}
++        fileReference={fileReference}
+         busy={command.busy}
+         fixedResult={
+           <ServerTcaLineageMount
+@@ -357,6 +362,7 @@
+               setFile(null)
+               const f = await tca.exportCsv(scope, view.runId, view.fingerprint, projection, signal)
+               signal.throwIfAborted()
++              setFileReference({ runId: view.runId, fingerprint: view.fingerprint, projection })
+               setFile(f)
+             }),
+         }}

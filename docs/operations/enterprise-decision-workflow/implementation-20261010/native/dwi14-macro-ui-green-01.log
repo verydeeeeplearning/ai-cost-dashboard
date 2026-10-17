@@ -1,0 +1,198 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |dom| test/unit/presentation/enterprise/decision-macro-investment.test.tsx (3 tests | 1 failed) 1306ms
+   × 명시 URL 선택을 복원하고 과거 공개 금리와 회사 채택을 구분하며 권한 오류 때 지웁니다 1022ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/decision-macro-investment.test.tsx > 명시 URL 선택을 복원하고 과거 공개 금리와 회사 채택을 구분하며 권한 오류 때 지웁니다
+TestingLibraryElementError: Unable to find an element with the text: /750,000 KRW/. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<section[39m
+      [33maria-label[39m=[32m"투자 가정 검토"[39m
+      [33mclass[39m=[32m"_panel_ab6d17 "[39m
+    [36m>[39m
+      [36m<h2>[39m
+        [0m투자 가정 검토[0m
+      [36m</h2>[39m
+      [36m<p>[39m
+        [0m회사가 고정한 현금흐름과 할인율 정책을 확인합니다. 공개 기준금리를 현재 금리나 회사의 자본비용으로 확정하지 않습니다.[0m
+      [36m</p>[39m
+      [36m<label[39m
+        [33mclass[39m=[32m"_stack_8e1a84"[39m
+      [36m>[39m
+        [0m투자 가정을 볼 대안[0m
+        [36m<select>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"11111111-1111-4111-8111-000000000006"[39m
+          [36m>[39m
+            [0m현행 상담 지원[0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"11111111-1111-4111-8111-000000000008"[39m
+          [36m>[39m
+            [0mAPI 구성 개선[0m
+          [36m</option>[39m
+        [36m</select>[39m
+      [36m</label>[39m
+      [36m<button[39m
+        [33mclass[39m=[32m"_button_ab6d17"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [0m투자 가정 확인[0m
+      [36m</button>[39m
+      [36m<label[39m
+        [33mclass[39m=[32m"_stack_8e1a84"[39m
+      [36m>[39m
+        [0m회사의 고정 할인율 정책[0m
+        [36m<select>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m""[39m
+          [36m>[39m
+            [0m고정 정책을 선택하세요[0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"11111111-1111-4111-8111-000000000810"[39m
+          [36m>[39m
+            [0m회사가 채택한 과거 금리 시나리오[0m
+          [36m</option>[39m
+        [36m</select>[39m
+      [36m</label>[39m
+      [36m<p>[39m
+        [0m비용 현재가치: [0m
+        [36m<span[39m
+          [33mclass[39m=[32m"_value_331e76"[39m
+          [33mdata-status[39m=[32m"calculated"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"_amount_331e76"[39m
+            [33mtitle[39m=[32m"₩750,000"[39m
+          [36m>[39m
+            [0m₩75만[0m
+          [36m</span>[39m
+        [36m</span>[39m
+      [36m</p>[39m
+      [36m<p>[39m
+        [0m한국은행 기준금리 · 관측일 [0m
+        [0m2024-11-28[0m
+        [0m · 공표값 연 [0m
+        [0m3[0m
+        [0m%[0m
+      [36m</p>[39m
+      [36m<p>[39m
+        [0m회사 정책에서 채택한 시나리오 연율 [0m
+        [0m3%[0m
+      [36m</p>[39m
+      [36m<p>[39m
+        [0m합성 시나리오의 검토값이며 재무 부서가 확정한 성과가 아닙니다.[0m
+      [36m</p>[39m
+    [36m</section>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<section[39m
+      [33maria-label[39m=[32m"투자 가정 검토"[39m
+      [33mclass[39m=[32m"_panel_ab6d17 "[39m
+    [36m>[39m
+      [36m<h2>[39m
+        [0m투자 가정 검토[0m
+      [36m</h2>[39m
+      [36m<p>[39m
+        [0m회사가 고정한 현금흐름과 할인율 정책을 확인합니다. 공개 기준금리를 현재 금리나 회사의 자본비용으로 확정하지 않습니다.[0m
+      [36m</p>[39m
+      [36m<label[39m
+        [33mclass[39m=[32m"_stack_8e1a84"[39m
+      [36m>[39m
+        [0m투자 가정을 볼 대안[0m
+        [36m<select>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"11111111-1111-4111-8111-000000000006"[39m
+          [36m>[39m
+            [0m현행 상담 지원[0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"11111111-1111-4111-8111-000000000008"[39m
+          [36m>[39m
+            [0mAPI 구성 개선[0m
+          [36m</option>[39m
+        [36m</select>[39m
+      [36m</label>[39m
+      [36m<button[39m
+        [33mclass[39m=[32m"_button_ab6d17"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [0m투자 가정 확인[0m
+      [36m</button>[39m
+      [36m<label[39m
+        [33mclass[39m=[32m"_stack_8e1a84"[39m
+      [36m>[39m
+        [0m회사의 고정 할인율 정책[0m
+        [36m<select>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m""[39m
+          [36m>[39m
+            [0m고정 정책을 선택하세요[0m
+          [36m</option>[39m
+          [36m<option[39m
+            [33mvalue[39m=[32m"11111111-1111-4111-8111-000000000810"[39m
+          [36m>[39m
+            [0m회사가 채택한 과거 금리 시나리오[0m
+          [36m</option>[39m
+        [36m</select>[39m
+      [36m</label>[39m
+      [36m<p>[39m
+        [0m비용 현재가치: [0m
+        [36m<span[39m
+          [33mclass[39m=[32m"_value_331e76"[39m
+          [33mdata-status[39m=[32m"calculated"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"_amount_331e76"[39m
+            [33mtitle[39m=[32m"₩750,000"[39m
+          [36m>[39m
+            [0m₩75만[0m
+          [36m</span>[39m
+        [36m</span>[39m
+      [36m</p>[39m
+      [36m<p>[39m
+        [0m한국은행 기준금리 · 관측일 [0m
+        [0m2024-11-28[0m
+        [0m · 공표값 연 [0m
+        [0m3[0m
+        [0m%[0m
+      [36m</p>[39m
+      [36m<p>[39m
+        [0m회사 정책에서 채택한 시나리오 연율 [0m
+        [0m3%[0m
+      [36m</p>[39m
+      [36m<p>[39m
+        [0m합성 시나리오의 검토값이며 재무 부서가 확정한 성과가 아닙니다.[0m
+      [36m</p>[39m
+    [36m</section>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ test/unit/presentation/enterprise/decision-macro-investment.test.tsx:36:23
+     34|   api.request = vi.fn().mockResolvedValueOnce(source).mockRejectedValu…
+     35|   render(<DecisionMacroInvestment api={api} view={f.view} onDenied={on…
+     36|   expect(await screen.findByText(/750,000 KRW/)).toBeInTheDocument()
+       |                       ^
+     37|   expect(screen.getByText(/2024-11-28/)).toHaveTextContent('3%')
+     38|   expect(screen.getByText(/현재 금리나 회사의 자본비용으로 확정하지 않습니다/)).toBeInTheDoc…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 3 passed (4)
+   Start at  05:39:11
+   Duration  3.37s (tests 39%, environment 31%, transform 14%, setup 9%, import 6%)
+

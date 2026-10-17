@@ -72,6 +72,21 @@ export class DrizzleDecisionServiceInputSnapshotRepository implements DecisionSe
       fixedMappings = new Map<string, Awaited<ReturnType<typeof mappings.getRevision>>>()
     const key = (ref: { sourceId: string; sourceRecordKey: string; sourceRevision: string }) =>
       canonicalJson([ref.sourceId, ref.sourceRecordKey, ref.sourceRevision])
+    // 하나의 검증 안에서만 고정 fact를 source별로 묶습니다. 각 pin의 hash/id/시각 검사는 아래에서 유지합니다.
+    const groups = new Map<string, DecisionFactCostPin[]>()
+    for (const ref of [
+      ...manifest.dependencies,
+      ...manifest.lineages.flatMap((lineage) => lineage.revisions),
+    ]) {
+      const group = groups.get(ref.sourceId) ?? []
+      group.push(ref)
+      groups.set(ref.sourceId, group)
+    }
+    const prefetched = new Map<string, Awaited<ReturnType<typeof facts.getFact>>>()
+    for (const [sourceId, refs] of groups) {
+      const values = await facts.getFacts(value, sourceId, refs)
+      refs.forEach((ref, index) => prefetched.set(key(ref), values[index] ?? null))
+    }
     const pin = async (ref: DecisionFactCostPin & { id?: string }) => {
       const existing = captured.get(key(ref))
       if (existing) {
@@ -82,7 +97,7 @@ export class DrizzleDecisionServiceInputSnapshotRepository implements DecisionSe
           fail()
         return existing
       }
-      const row = await facts.getFact(value, ref.sourceId, ref)
+      const row = prefetched.get(key(ref)) ?? null
       if (
         !row ||
         row.fact.payloadHash !== ref.payloadHash ||
@@ -186,7 +201,7 @@ export class DrizzleDecisionServiceInputSnapshotRepository implements DecisionSe
       .map(([, ref]) => ref)
     if (canonicalJson(expectedMissing) !== canonicalJson(value.missingDependencies)) fail()
     for (const ref of value.missingDependencies) {
-      const row = await facts.getFact(value, ref.sourceId, ref)
+      const row = prefetched.get(key(ref)) ?? null
       if (inserting && row) fail()
       // 미도착 근거가 나중에 도착해도 고정된 부재를 바꾸지 않으며 현재 종류 권한은 검사합니다.
       if (row) kinds.add(row.fact.kind)
@@ -271,6 +286,9 @@ export class DrizzleDecisionServiceInputSnapshotRepository implements DecisionSe
     return { value, references: decisionFactDataReferences(value, [...kinds]) }
   }
   async getByBoundary(scope: EnterpriseScope, boundaryRevisionId: string) {
+    return (await this.getByBoundaryWithReferences(scope, boundaryRevisionId))?.snapshot ?? null
+  }
+  async getByBoundaryWithReferences(scope: EnterpriseScope, boundaryRevisionId: string) {
     assertEnterpriseScope(scope)
     assertEnterpriseUuid(boundaryRevisionId)
     const result = await this.database.execute(
@@ -279,12 +297,15 @@ export class DrizzleDecisionServiceInputSnapshotRepository implements DecisionSe
     if (result.rows.length > 1) throw new PlatformError('INTEGRITY_VIOLATION')
     const row = result.rows[0]
     if (!row) return null
-    const value = await this.getByLedger(scope, String(row.ledger_revision_id))
-    if (!value || value.boundaryRevisionId !== boundaryRevisionId)
+    const value = await this.getByLedgerWithReferences(scope, String(row.ledger_revision_id))
+    if (!value || value.snapshot.boundaryRevisionId !== boundaryRevisionId)
       throw new PlatformError('INTEGRITY_VIOLATION')
     return value
   }
   async getByLedger(scope: EnterpriseScope, ledgerRevisionId: string) {
+    return (await this.getByLedgerWithReferences(scope, ledgerRevisionId))?.snapshot ?? null
+  }
+  async getByLedgerWithReferences(scope: EnterpriseScope, ledgerRevisionId: string) {
     assertEnterpriseScope(scope)
     assertEnterpriseUuid(ledgerRevisionId)
     const result = await this.database.execute(
@@ -306,7 +327,8 @@ export class DrizzleDecisionServiceInputSnapshotRepository implements DecisionSe
       new Date(row.captured_at as string | Date).toISOString() !== value.capturedAt
     )
       throw new PlatformError('INTEGRITY_VIOLATION')
-    return (await this.validate(value)).value
+    const validated = await this.validate(value)
+    return { snapshot: validated.value, references: validated.references }
   }
   async requiredReferences(snapshot: DecisionServiceInputSnapshot) {
     return (await this.validate(snapshot)).references

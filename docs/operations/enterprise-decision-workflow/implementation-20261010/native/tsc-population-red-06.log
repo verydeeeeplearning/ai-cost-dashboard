@@ -1,0 +1,27 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/application/enterprise/registered-workload-result.test.ts (9 tests | 1 failed) 43ms
+   ❯ 등록 업무 결과의 동등성 (9)
+     × 전체 모집단 이름만으로 부족한 root와 eligible 범위를 전체 관측으로 승격하지 않습니다 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/application/enterprise/registered-workload-result.test.ts > 등록 업무 결과의 동등성 > 전체 모집단 이름만으로 부족한 root와 eligible 범위를 전체 관측으로 승격하지 않습니다
+AssertionError: expected [ 'ENDPOINT_POLICY_NOT_CHECKED', …(2) ] to include 'MEASURED_SUBSET_ONLY'
+ ❯ test/unit/application/enterprise/registered-workload-result.test.ts:179:40
+    177|           sourceImport: { ...value.resolved.sourceImport, workloadResu…
+    178|       expect(result.quality).toMatchObject({ status: 'calculated', val…
+    179|       expect(result.missingConditions).toContain('MEASURED_SUBSET_ONLY…
+       |                                        ^
+    180|     }
+    181|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 23 passed (24)
+   Start at  04:45:45
+   Duration  1.29s (transform 60%, tests 19%, import 19%, worker 2%)
+

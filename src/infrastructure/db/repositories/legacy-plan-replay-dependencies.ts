@@ -29,7 +29,7 @@ export function legacyPlanReplayDependencies(
   database: PlatformDatabase,
   scope: EnterpriseScope,
   actorUserId: string,
-  purpose: 'integrity' | 'process',
+  purpose: 'integrity' | 'process' | 'internal_report',
 ): LegacyReplayDependencies {
   const readRelease = async (releaseId: string) => {
     const result =
@@ -44,7 +44,7 @@ export function legacyPlanReplayDependencies(
       (await hasher.sha256Hex(canonicalJson(row.content))) !== row.content_hash
     )
       throw new PlatformError('INTEGRITY_VIOLATION')
-    if (purpose === 'process' && row.withdrawn === true)
+    if (purpose !== 'integrity' && row.withdrawn === true)
       throw new PlatformError(
         'VALIDATION_FAILED',
         '철회된 기준정보로 새 원장 행을 만들 수 없습니다.',
@@ -108,12 +108,17 @@ export function legacyPlanReplayDependencies(
           throw new PlatformError('NOT_FOUND')
         const publication = await performance.find(located.scope, located.publicationId)
         if (!publication) throw new PlatformError('INTEGRITY_VIOLATION')
-        if (purpose === 'process' && publication.withdrawal !== null)
+        if (purpose !== 'integrity' && publication.withdrawal !== null)
           throw new PlatformError(
             'VALIDATION_FAILED',
             '철회 성능으로 새 원장 행을 만들 수 없습니다.',
           )
-        return parseModelPerformanceSnapshot(id, modelPerformanceDocumentOf(publication))
+        const snapshot = await parseModelPerformanceSnapshot(
+          id,
+          modelPerformanceDocumentOf(publication),
+        )
+        if (snapshot.schemaVersion === 3) throw new PlatformError('ENGINE_VERSION_UNAVAILABLE')
+        return snapshot
       },
     },
     parseScenario: (raw) => scenarioInputSchema.parse(raw),

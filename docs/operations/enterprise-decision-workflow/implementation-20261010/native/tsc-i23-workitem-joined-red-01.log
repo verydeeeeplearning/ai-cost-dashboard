@@ -1,0 +1,221 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/infrastructure/db/work-item-joined-scan.test.ts (4 tests | 2 failed) 59ms
+   × 최대500 작업의 실제 identity·current revision을 한 join으로 읽고 같은 순서·고정 원문을 반환합니다 41ms
+   × current identity의 generation과 고정 revision 번호가 다르면 혼합 결과를 반환하지 않습니다 10ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/infrastructure/db/work-item-joined-scan.test.ts > 최대500 작업의 실제 identity·current revision을 한 join으로 읽고 같은 순서·고정 원문을 반환합니다
+AssertionError: expected "vi.fn()" to be called 1 times, but got 9 times
+ ❯ test/unit/infrastructure/db/work-item-joined-scan.test.ts:43:21
+     41|   const before = JSON.stringify(f.values)
+     42|   expect(await f.reader.scan(f.scope)).toEqual(f.values)
+     43|   expect(f.execute).toHaveBeenCalledTimes(1)
+       |                     ^
+     44|   const query = dialect.sqlToQuery(f.execute.mock.calls[0]![0])
+     45|   expect(query.sql).toMatch(/join\s+enterprise_workflow_revisions/)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |node| test/unit/infrastructure/db/work-item-joined-scan.test.ts > current identity의 generation과 고정 revision 번호가 다르면 혼합 결과를 반환하지 않습니다
+AssertionError: promise resolved "[ { identity: { …(10) }, …(1) }, …(3) ]" instead of rejecting
+
+- Expected:
+Error {
+  "message": "rejected promise",
+}
+
++ Received:
+[
+  {
+    "identity": {
+      "createdAt": "2026-10-10T00:00:00.000Z",
+      "createdBy": "00000000-0000-4000-8000-000000000101",
+      "currentRevisionId": "27f9b035-e0da-47d2-a6ba-0431e4903f46",
+      "dataMode": "demo",
+      "generation": 2,
+      "id": "05e7f799-aa1a-486b-96b2-05841d3ed5ae",
+      "kind": "work_item",
+      "naturalKey": "signal:131bd1c8-82f5-4afd-a945-6e7faf74a0f5",
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "updatedAt": "2026-10-10T00:00:00.000Z",
+    },
+    "revision": {
+      "caseRevisionId": null,
+      "createdAt": "2026-10-10T00:00:00.000Z",
+      "createdBy": "00000000-0000-4000-8000-000000000101",
+      "dataMode": "demo",
+      "decisionRecordId": null,
+      "entityId": "05e7f799-aa1a-486b-96b2-05841d3ed5ae",
+      "evaluationRunId": null,
+      "fields": {
+        "assigneeUserId": null,
+        "deferUntil": null,
+        "dueAt": null,
+        "ownerRole": "FinOps",
+        "reason": "합성 비용 변화",
+        "signalKeys": [
+          "synthetic-cost-change",
+        ],
+        "state": "open",
+        "title": "합성 상담 운영비 검토",
+      },
+      "id": "27f9b035-e0da-47d2-a6ba-0431e4903f46",
+      "kind": "work_item",
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "parentRevisionId": null,
+      "payloadHash": "83fd3f3456a78f521a0143dac144b876219e51396756a7e346a137486d45dc88",
+      "revisionNo": 1,
+      "schemaVersion": 1,
+      "syntheticDependency": true,
+    },
+  },
+  {
+    "identity": {
+      "createdAt": "2026-10-10T00:00:00.000Z",
+      "createdBy": "00000000-0000-4000-8000-000000000101",
+      "currentRevisionId": "1d5620a2-b3bd-41f7-afe4-2075e1ef4ec6",
+      "dataMode": "demo",
+      "generation": 1,
+      "id": "75ea0bb6-550e-4f6b-af4f-2c232df4cdc5",
+      "kind": "work_item",
+      "naturalKey": "signal:7c4c13df-fa85-4670-b8ef-40b55a88c173",
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "updatedAt": "2026-10-10T00:00:00.000Z",
+    },
+    "revision": {
+      "caseRevisionId": null,
+      "createdAt": "2026-10-10T00:00:00.000Z",
+      "createdBy": "00000000-0000-4000-8000-000000000101",
+      "dataMode": "demo",
+      "decisionRecordId": null,
+      "entityId": "75ea0bb6-550e-4f6b-af4f-2c232df4cdc5",
+      "evaluationRunId": null,
+      "fields": {
+        "assigneeUserId": null,
+        "deferUntil": null,
+        "dueAt": null,
+        "ownerRole": "FinOps",
+        "reason": "합성 비용 변화",
+        "signalKeys": [
+          "synthetic-cost-change",
+        ],
+        "state": "open",
+        "title": "합성 상담 운영비 검토",
+      },
+      "id": "1d5620a2-b3bd-41f7-afe4-2075e1ef4ec6",
+      "kind": "work_item",
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "parentRevisionId": null,
+      "payloadHash": "703bfc77c7f078efdf83c4c362b0df358b0194d0d848369a8c3e7070cc2ce31c",
+      "revisionNo": 1,
+      "schemaVersion": 1,
+      "syntheticDependency": true,
+    },
+  },
+  {
+    "identity": {
+      "createdAt": "2026-10-10T00:00:00.000Z",
+      "createdBy": "00000000-0000-4000-8000-000000000101",
+      "currentRevisionId": "4c1b8de2-5b3a-42aa-8c65-526d1fb4134c",
+      "dataMode": "demo",
+      "generation": 1,
+      "id": "9182d1a8-8ac0-4f43-89b1-5410dfb16603",
+      "kind": "work_item",
+      "naturalKey": "signal:1b7af167-e151-451f-b1da-96beaed682ec",
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "updatedAt": "2026-10-10T00:00:00.000Z",
+    },
+    "revision": {
+      "caseRevisionId": null,
+      "createdAt": "2026-10-10T00:00:00.000Z",
+      "createdBy": "00000000-0000-4000-8000-000000000101",
+      "dataMode": "demo",
+      "decisionRecordId": null,
+      "entityId": "9182d1a8-8ac0-4f43-89b1-5410dfb16603",
+      "evaluationRunId": null,
+      "fields": {
+        "assigneeUserId": null,
+        "deferUntil": null,
+        "dueAt": null,
+        "ownerRole": "FinOps",
+        "reason": "합성 비용 변화",
+        "signalKeys": [
+          "synthetic-cost-change",
+        ],
+        "state": "open",
+        "title": "합성 상담 운영비 검토",
+      },
+      "id": "4c1b8de2-5b3a-42aa-8c65-526d1fb4134c",
+      "kind": "work_item",
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "parentRevisionId": null,
+      "payloadHash": "ccf117036e7552af1dfcb196caf0052db088a5a270f58f1a67ddbc629931deff",
+      "revisionNo": 1,
+      "schemaVersion": 1,
+      "syntheticDependency": true,
+    },
+  },
+  {
+    "identity": {
+      "createdAt": "2026-10-10T00:00:00.000Z",
+      "createdBy": "00000000-0000-4000-8000-000000000101",
+      "currentRevisionId": "47b2b24e-7d2b-4c4a-ac99-c0836d667187",
+      "dataMode": "demo",
+      "generation": 1,
+      "id": "fd977e29-a7dd-4b7f-8e84-17fd076b510e",
+      "kind": "work_item",
+      "naturalKey": "signal:3a7f0c49-bc46-455e-a48d-befc1f6981c0",
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "updatedAt": "2026-10-10T00:00:00.000Z",
+    },
+    "revision": {
+      "caseRevisionId": null,
+      "createdAt": "2026-10-10T00:00:00.000Z",
+      "createdBy": "00000000-0000-4000-8000-000000000101",
+      "dataMode": "demo",
+      "decisionRecordId": null,
+      "entityId": "fd977e29-a7dd-4b7f-8e84-17fd076b510e",
+      "evaluationRunId": null,
+      "fields": {
+        "assigneeUserId": null,
+        "deferUntil": null,
+        "dueAt": null,
+        "ownerRole": "FinOps",
+        "reason": "합성 비용 변화",
+        "signalKeys": [
+          "synthetic-cost-change",
+        ],
+        "state": "open",
+        "title": "합성 상담 운영비 검토",
+      },
+      "id": "47b2b24e-7d2b-4c4a-ac99-c0836d667187",
+      "kind": "work_item",
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "parentRevisionId": null,
+      "payloadHash": "3fa512a40f00c792f01523c493e657c4f615080d10e4871be236ba976cc33dfb",
+      "revisionNo": 1,
+      "schemaVersion": 1,
+      "syntheticDependency": true,
+    },
+  },
+]
+
+ ❯ test/unit/infrastructure/db/work-item-joined-scan.test.ts:55:39
+     53|   const f = fixture()
+     54|   f.rows[0]!.identity.generation = 2
+     55|   await expect(f.reader.scan(f.scope)).rejects.toMatchObject({ code: '…
+       |                                       ^
+     56| })
+     57|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 2 passed (4)
+   Start at  09:38:18
+   Duration  5.69s (import 75%, transform 23%, tests 1%, worker 1%)
+

@@ -1,0 +1,24 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/application/enterprise/decision-model-api-drivers.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/application/enterprise/decision-model-api-drivers.test.ts [ test/unit/application/enterprise/decision-model-api-drivers.test.ts ]
+Error: Cannot find package '@/application/enterprise/decision-model-api-drivers' imported from C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/unit/application/enterprise/decision-model-api-drivers.test.ts
+ ❯ test/unit/application/enterprise/decision-model-api-drivers.test.ts:2:1
+      1| import { expect, it } from 'vitest'
+      2| import { pairDecisionModelApiDrivers, type DecisionModelApiDriverBasis…
+       | ^
+      3| import { decomposeDecisionCostDrivers } from '@/domain/enterprise/deci…
+      4| const pin = { kind: 'input_snapshot' as const, id: 'fixed-model', payl…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  02:14:53
+   Duration  186ms (worker 96%, environment 4%)
+

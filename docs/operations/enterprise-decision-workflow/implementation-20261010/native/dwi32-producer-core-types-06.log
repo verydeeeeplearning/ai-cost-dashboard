@@ -1,0 +1,8 @@
+
+> ai-cost-dashboard@0.1.0 typecheck C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> tsc --noEmit
+
+test/unit/application/enterprise/read-decision-model-api-drivers.test.ts(274,15): error TS2322: Type '{ type: "service"; serviceId: string; serviceRevisionId: string; }' is not assignable to type 'DecisionTarget'.
+  Type '{ type: "service"; serviceId: string; serviceRevisionId: string; }' is not assignable to type 'EnterpriseScope & { readonly type: "service"; readonly serviceId: string; readonly serviceRevisionId: string; }'.
+    Type '{ type: "service"; serviceId: string; serviceRevisionId: string; }' is missing the following properties from type 'EnterpriseScope': organizationId, dataMode
+ ELIFECYCLE  Command failed with exit code 2.

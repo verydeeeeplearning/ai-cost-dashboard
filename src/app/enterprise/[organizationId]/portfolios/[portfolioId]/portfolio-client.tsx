@@ -31,7 +31,7 @@ export function PortfolioClient() {
           ...dto.actions,
           freeze: {
             available: false as const,
-            reason: '이 브라우저의 시연 검토안입니다. 서버 영속화·투자 승인이 아닙니다.',
+            reason: '이 브라우저의 검토안입니다. 서버 영속화·투자 승인이 아닙니다.',
           },
         },
       }
@@ -43,7 +43,7 @@ export function PortfolioClient() {
       action={
         store.storageConnected
           ? {
-              label: '시연 검토안 저장',
+              label: '검토안 저장',
               disabled: store.loading || store.saving || store.error?.code === 'CORRUPT_FORMAT',
               onClick: () => void store.saveReview(),
             }
@@ -54,10 +54,10 @@ export function PortfolioClient() {
       {saved && (
         <p>
           {dirty
-            ? '현재 입력은 저장된 시연 검토안과 다릅니다. 옛 고정본은 바뀌지 않았습니다.'
-            : '저장된 시연 검토안과 같은 선택입니다.'}{' '}
+            ? '현재 입력은 저장된 검토안과 다릅니다. 옛 고정본은 바뀌지 않았습니다.'
+            : '저장된 검토안과 같은 선택입니다.'}{' '}
           <ScreenLink href={`/enterprise/demo/portfolios/q4-review/review?review=${saved.id}`}>
-            저장된 시연 검토안 열기
+            저장된 검토안 열기
           </ScreenLink>
         </p>
       )}

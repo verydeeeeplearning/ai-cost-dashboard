@@ -1,0 +1,166 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/domain/enterprise/supply-chain-contract-cash.test.ts (8 tests | 7 failed) 15ms
+   ❯ 공급 약정·잔여 의무·추가 현금 투영 (8)
+     × E07의 유지300·전환450·증분150·절감-150과 과거500을 구분합니다 6ms
+     × E06 배부30→0이 고정 공유 지급100의 현금 절감30을 만들지 않습니다 1ms
+     × 선납 미사용300과 환급불가0은 잔여 의무나 자동 지급 절감이 아닙니다 1ms
+     × 해지 unknown과 잔여 의무 누락은 알려진 지급을 보존하고 확정 절감을 막습니다 1ms
+     × 이중 운영 지급은 총현금의 부분집합이며 다시 더하지 않습니다 1ms
+     × 장비 초기1200은 미래 현금에 한 번 포함하고 3개월 원가300과 구분합니다 1ms
+     × 미확인 배부·만료한 비교 구간은 현금0과 배부unknown을 구분합니다 1ms
+ ❯ |node| test/unit/application/enterprise/supply-chain-comparison.test.ts (5 tests | 4 failed) 9ms
+   ❯ 공통 공급망 비교 fragment (5)
+     × 새 명시 버전의 표와 근거는 같은 고정 manifest·projection을 사용합니다 4ms
+     × 알려진 0원과 품질·결과의 미확인을 분리하며 구형 품질 가정으로 순위를 만들지 않습니다 1ms
+     × 저가 후보의 명시 품질 실패는 비용과 별도로 제외하며 원값은 남습니다 0ms
+     × source hash가 바뀌면 공통 원값은 새 manifest로 구분됩니다 1ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 11 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/application/enterprise/supply-chain-comparison.test.ts > 공통 공급망 비교 fragment > 새 명시 버전의 표와 근거는 같은 고정 manifest·projection을 사용합니다
+Error: 공통 공급망 비교 fragment 구현 전입니다.
+ ❯ createSupplyChainComparison src/application/enterprise/supply-chain-comparison.ts:2:9
+      1| export async function createSupplyChainComparison(..._args: readonly u…
+      2|   throw new Error('공통 공급망 비교 fragment 구현 전입니다.')
+       |         ^
+      3| }
+      4|
+ ❯ test/unit/application/enterprise/supply-chain-comparison.test.ts:21:28
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/11]⎯
+
+ FAIL  |node| test/unit/application/enterprise/supply-chain-comparison.test.ts > 공통 공급망 비교 fragment > 알려진 0원과 품질·결과의 미확인을 분리하며 구형 품질 가정으로 순위를 만들지 않습니다
+Error: 공통 공급망 비교 fragment 구현 전입니다.
+ ❯ createSupplyChainComparison src/application/enterprise/supply-chain-comparison.ts:2:9
+      1| export async function createSupplyChainComparison(..._args: readonly u…
+      2|   throw new Error('공통 공급망 비교 fragment 구현 전입니다.')
+       |         ^
+      3| }
+      4|
+ ❯ test/unit/application/enterprise/supply-chain-comparison.test.ts:32:28
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/11]⎯
+
+ FAIL  |node| test/unit/application/enterprise/supply-chain-comparison.test.ts > 공통 공급망 비교 fragment > 저가 후보의 명시 품질 실패는 비용과 별도로 제외하며 원값은 남습니다
+Error: 공통 공급망 비교 fragment 구현 전입니다.
+ ❯ createSupplyChainComparison src/application/enterprise/supply-chain-comparison.ts:2:9
+      1| export async function createSupplyChainComparison(..._args: readonly u…
+      2|   throw new Error('공통 공급망 비교 fragment 구현 전입니다.')
+       |         ^
+      3| }
+      4|
+ ❯ test/unit/application/enterprise/supply-chain-comparison.test.ts:39:28
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/11]⎯
+
+ FAIL  |node| test/unit/application/enterprise/supply-chain-comparison.test.ts > 공통 공급망 비교 fragment > source hash가 바뀌면 공통 원값은 새 manifest로 구분됩니다
+Error: 공통 공급망 비교 fragment 구현 전입니다.
+ ❯ createSupplyChainComparison src/application/enterprise/supply-chain-comparison.ts:2:9
+      1| export async function createSupplyChainComparison(..._args: readonly u…
+      2|   throw new Error('공통 공급망 비교 fragment 구현 전입니다.')
+       |         ^
+      3| }
+      4|
+ ❯ test/unit/application/enterprise/supply-chain-comparison.test.ts:55:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/11]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/supply-chain-contract-cash.test.ts > 공급 약정·잔여 의무·추가 현금 투영 > E07의 유지300·전환450·증분150·절감-150과 과거500을 구분합니다
+Error: I17 RED: 공급 계약 현금 투영을 아직 구현하지 않았습니다.
+ ❯ evaluateSupplyChainContractCash src/domain/enterprise/supply-chain-contract-cash.ts:55:9
+     53|   _input: SupplyChainContractCashInput,
+     54| ): SupplyChainContractCashResult {
+     55|   throw new Error('I17 RED: 공급 계약 현금 투영을 아직 구현하지 않았습니다.')
+       |         ^
+     56| }
+     57|
+ ❯ test/unit/domain/enterprise/supply-chain-contract-cash.test.ts:73:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/11]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/supply-chain-contract-cash.test.ts > 공급 약정·잔여 의무·추가 현금 투영 > E06 배부30→0이 고정 공유 지급100의 현금 절감30을 만들지 않습니다
+Error: I17 RED: 공급 계약 현금 투영을 아직 구현하지 않았습니다.
+ ❯ evaluateSupplyChainContractCash src/domain/enterprise/supply-chain-contract-cash.ts:55:9
+     53|   _input: SupplyChainContractCashInput,
+     54| ): SupplyChainContractCashResult {
+     55|   throw new Error('I17 RED: 공급 계약 현금 투영을 아직 구현하지 않았습니다.')
+       |         ^
+     56| }
+     57|
+ ❯ test/unit/domain/enterprise/supply-chain-contract-cash.test.ts:90:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/11]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/supply-chain-contract-cash.test.ts > 공급 약정·잔여 의무·추가 현금 투영 > 선납 미사용300과 환급불가0은 잔여 의무나 자동 지급 절감이 아닙니다
+Error: I17 RED: 공급 계약 현금 투영을 아직 구현하지 않았습니다.
+ ❯ evaluateSupplyChainContractCash src/domain/enterprise/supply-chain-contract-cash.ts:55:9
+     53|   _input: SupplyChainContractCashInput,
+     54| ): SupplyChainContractCashResult {
+     55|   throw new Error('I17 RED: 공급 계약 현금 투영을 아직 구현하지 않았습니다.')
+       |         ^
+     56| }
+     57|
+ ❯ test/unit/domain/enterprise/supply-chain-contract-cash.test.ts:120:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/11]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/supply-chain-contract-cash.test.ts > 공급 약정·잔여 의무·추가 현금 투영 > 해지 unknown과 잔여 의무 누락은 알려진 지급을 보존하고 확정 절감을 막습니다
+Error: I17 RED: 공급 계약 현금 투영을 아직 구현하지 않았습니다.
+ ❯ evaluateSupplyChainContractCash src/domain/enterprise/supply-chain-contract-cash.ts:55:9
+     53|   _input: SupplyChainContractCashInput,
+     54| ): SupplyChainContractCashResult {
+     55|   throw new Error('I17 RED: 공급 계약 현금 투영을 아직 구현하지 않았습니다.')
+       |         ^
+     56| }
+     57|
+ ❯ test/unit/domain/enterprise/supply-chain-contract-cash.test.ts:131:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/11]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/supply-chain-contract-cash.test.ts > 공급 약정·잔여 의무·추가 현금 투영 > 이중 운영 지급은 총현금의 부분집합이며 다시 더하지 않습니다
+Error: I17 RED: 공급 계약 현금 투영을 아직 구현하지 않았습니다.
+ ❯ evaluateSupplyChainContractCash src/domain/enterprise/supply-chain-contract-cash.ts:55:9
+     53|   _input: SupplyChainContractCashInput,
+     54| ): SupplyChainContractCashResult {
+     55|   throw new Error('I17 RED: 공급 계약 현금 투영을 아직 구현하지 않았습니다.')
+       |         ^
+     56| }
+     57|
+ ❯ test/unit/domain/enterprise/supply-chain-contract-cash.test.ts:145:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/11]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/supply-chain-contract-cash.test.ts > 공급 약정·잔여 의무·추가 현금 투영 > 장비 초기1200은 미래 현금에 한 번 포함하고 3개월 원가300과 구분합니다
+Error: I17 RED: 공급 계약 현금 투영을 아직 구현하지 않았습니다.
+ ❯ evaluateSupplyChainContractCash src/domain/enterprise/supply-chain-contract-cash.ts:55:9
+     53|   _input: SupplyChainContractCashInput,
+     54| ): SupplyChainContractCashResult {
+     55|   throw new Error('I17 RED: 공급 계약 현금 투영을 아직 구현하지 않았습니다.')
+       |         ^
+     56| }
+     57|
+ ❯ test/unit/domain/enterprise/supply-chain-contract-cash.test.ts:155:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/11]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/supply-chain-contract-cash.test.ts > 공급 약정·잔여 의무·추가 현금 투영 > 미확인 배부·만료한 비교 구간은 현금0과 배부unknown을 구분합니다
+Error: I17 RED: 공급 계약 현금 투영을 아직 구현하지 않았습니다.
+ ❯ evaluateSupplyChainContractCash src/domain/enterprise/supply-chain-contract-cash.ts:55:9
+     53|   _input: SupplyChainContractCashInput,
+     54| ): SupplyChainContractCashResult {
+     55|   throw new Error('I17 RED: 공급 계약 현금 투영을 아직 구현하지 않았습니다.')
+       |         ^
+     56| }
+     57|
+ ❯ test/unit/domain/enterprise/supply-chain-contract-cash.test.ts:184:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/11]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  11 failed | 2 passed (13)
+   Start at  04:32:10
+   Duration  696ms (transform 62%, import 25%, tests 9%, worker 4%)
+

@@ -52,6 +52,8 @@ describe('실제 planning 모델의 같은 SQL snapshot 권리 체인', () => {
       expect(latest).not.toHaveBeenCalled()
       await adapter.requireAccess(f.context, boundary, [line], 'process')
       expect(check).toHaveBeenCalledTimes(2)
+      await adapter.requireAccess(f.context, boundary, [line], 'internal_report')
+      expect(check).toHaveBeenLastCalledWith(f.context, fixed, tx, 'internal_report')
       expect(tx.decisionModelCostAccess).toBeDefined()
       await tx.decisionModelCostAccess!.requireAccess(f.context, boundary, [line], 'read')
       await tx.decisionModelCostAccess!.requireAccess(f.context, boundary, [line], 'process')
@@ -94,6 +96,9 @@ describe('실제 planning 모델의 같은 SQL snapshot 권리 체인', () => {
     )
     await f.deps.unitOfWork.readSnapshot((tx) =>
       tx.decisionModelCostAccess!.requireAccess(f.context, boundary, [line], 'read'),
+    )
+    await f.deps.unitOfWork.readSnapshot((tx) =>
+      tx.decisionModelCostAccess!.requireAccess(f.context, boundary, [line], 'internal_report'),
     )
     await expect(
       f.deps.unitOfWork.readSnapshot((tx) =>

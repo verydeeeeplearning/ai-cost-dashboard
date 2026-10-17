@@ -5,6 +5,7 @@ import type {
   DecisionWorkspaceGraphDetailDto,
 } from '@/application/enterprise/dtos/decision-workspace'
 import type { StoredDecisionWorkflowEvaluation } from '@/application/enterprise/ports/enterprise-evaluation-repository'
+import type { StoredSupplyChainEvaluation } from '@/application/enterprise/dtos/supply-chain-evaluation'
 import { PlatformApiClient } from './platform-api-client'
 import {
   enterpriseId as id,
@@ -14,6 +15,22 @@ import {
 
 export class DecisionWorkspaceApiClient {
   constructor(private readonly api: PlatformApiClient) {}
+  readSupplyChain(
+    scope: EnterpriseScope,
+    caseId: string,
+    evaluationRunId: string,
+    signal?: AbortSignal,
+  ): Promise<StoredSupplyChainEvaluation> {
+    const query = new URLSearchParams({
+      dataMode: scope.dataMode,
+      evaluationRunId: id(evaluationRunId),
+      contractVersion: 'token-supply-chain/1',
+    })
+    return this.api.request(
+      `${enterprisePath(scope, 'views/decision-cases')}/${id(caseId)}?${query}`,
+      cancellation(signal),
+    )
+  }
   modelCosts(
     scope: EnterpriseScope,
     caseId: string,

@@ -1,0 +1,88 @@
+{
+  "case": "CS-I02",
+  "saveStatus": 201,
+  "saved": {
+    "recordKind": "commercial_plan",
+    "revision": {
+      "recordKind": "commercial_plan",
+      "serviceId": "7b7c3f84-e8d7-4214-931a-87e158c0e2dd",
+      "segmentRevisionId": "5edf57fd-d6d4-4b5a-b4f9-db2e52da84ea",
+      "definitionRevisionId": "acfcba52-4a72-4e80-9895-9f36acf51e7c",
+      "fields": {
+        "priceTiers": [
+          {
+            "upTo": "500",
+            "price": "200"
+          },
+          {
+            "upTo": null,
+            "price": "120"
+          }
+        ],
+        "outcomeUnitsPerBillingUnit": null,
+        "period": {
+          "start": "2026-10-01T00:00:00+09:00",
+          "end": "2026-11-01T00:00:00+09:00",
+          "timeZone": "Asia/Seoul"
+        },
+        "unit": "effective_completion",
+        "currency": "KRW",
+        "demand": "1200",
+        "price": null,
+        "priceBasis": "user_assumption",
+        "qualityRate": "1",
+        "includedUnits": "200",
+        "overagePolicy": "charge",
+        "unitLimit": null,
+        "baseFee": "0",
+        "discount": "0",
+        "refund": "0",
+        "supportCost": "0",
+        "cost": {
+          "amount": "150000",
+          "complete": true,
+          "supportIncluded": true
+        },
+        "incrementalCost": "150000"
+      },
+      "syntheticDependency": true,
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "dataMode": "demo",
+      "id": "c43175e8-d70f-46a8-8aae-9b12021c0764",
+      "entityId": "d7ecbdd2-5079-45e9-ac11-0c4dd1c46e03",
+      "revisionNo": 2,
+      "parentRevisionId": "2fc5705c-324e-41e9-a391-21ffb6be650e",
+      "schemaVersion": 1,
+      "payloadHash": "c1884abb847d6820ae36a8e0e20a4a5076f203eaf1d385e463db22b9ab7f104c",
+      "createdBy": "00000000-0000-4000-8000-000000000101",
+      "createdAt": "2026-10-16T17:23:18.754Z"
+    },
+    "generation": 2,
+    "sourceMode": "synthetic"
+  },
+  "previewStatus": 200,
+  "preview": {
+    "planRevisionId": "c43175e8-d70f-46a8-8aae-9b12021c0764",
+    "result": {
+      "status": "calculated",
+      "unit": "effective_completion",
+      "deliveredUnits": "1200",
+      "effectiveCompletionUnits": "1200",
+      "costPerEffectiveCompletion": "125",
+      "unitCost": "125",
+      "expectedRevenue": "160000",
+      "scopeMargin": "10000",
+      "incrementalCost": "150000",
+      "observedRevenue": null,
+      "supportStatus": "specified",
+      "currency": "KRW",
+      "conclusion": "assumed_scope_margin"
+    },
+    "syntheticDependency": true,
+    "revenue": {
+      "status": "unknown",
+      "reasonCode": "REVENUE_MISSING"
+    }
+  },
+  "url": "http://localhost:56632/enterprise/presentation?organizationId=00000000-0000-4000-8000-000000000201&dataMode=demo&presentationSession=828ed404-1d8e-46c2-ae1e-8bdd94d52d64&dataset=enterprise-presentation%2F2026-10-v1&presentationCase=CS-I02&edit=1&commercialPlan=d7ecbdd2-5079-45e9-ac11-0c4dd1c46e03&commercialPlanRevision=c43175e8-d70f-46a8-8aae-9b12021c0764"
+}

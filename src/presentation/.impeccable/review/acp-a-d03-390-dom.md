@@ -1,0 +1,214 @@
+- button "Open Next.js Dev Tools":
+- alert: 결정 검토
+- link "본문으로 이동":
+  - /url: "#main-content"
+- navigation "전사 의사결정 메뉴":
+  - button "전사 메뉴":
+  - generic "ACP Token Supply Chain Optimizer":
+    - strong: ACP
+    - generic: Token Supply Chain Optimizer
+- banner:
+  - heading "상담 지원 방식 검토" [level=1]
+  - generic: 합성 시연 데이터
+  - paragraph: 첫 조직 · 2026-09-01 09:00 ~ 2026-10-01 09:00 · Asia/Seoul · 종료 제외
+  - button "알림":
+    - text: 알림
+  - button "도움말"
+  - button "다크 모드":
+    - text: 다크 모드
+  - generic: 현재 라이트 모드
+  - generic "고정 비교 기준":
+    - generic: 비용 기준별 비교 · 합산하지 않음
+    - strong: KRW
+  - text: 결정 검토
+  - generic: 저장된 고정 평가를 검토합니다.
+- main:
+  - button "현재 권한으로 다시 조회"
+  - region "이번 결정의 대상과 조건":
+    - heading "상담 지원의 비용과 품질을 비교해 API 구성을 바꿀지 검토합니다." [level=2]
+    - paragraph: 2026. 09. 01. ~ 2026. 10. 01. · KRW
+    - term: 현재 선택
+    - definition: 선택 기록 없음
+    - term: 선택 대안
+    - definition: 선택 대안 없음
+    - term: 선택 이유
+    - definition: 아직 기록되지 않았습니다.
+    - term: 자료 범위
+    - definition: 합성 자료 포함
+    - paragraph: 선택 기록과 투자 한도 승인, 예산 배정 예약·연결·해제, 실제 적용은 별개입니다.
+    - link "같은 평가의 비용·품질 근거":
+      - /url: /enterprise/00000000-0000-4000-8000-000000000201/decision-cases/5729fec4-507f-8402-83ff-3d59b9ca7ec2/workspace?dataMode=demo&evaluationRunId=82a6ce61-029a-81ba-816d-f4dbb531f6e4&fingerprint=aee937e6bff17ee4d4c0126cae891e6a0c863448436b53b1d54cbb27be9bfe77
+  - region "결정 전에 확인할 정보":
+    - heading "결정 전에 확인할 정보" [level=2]
+    - paragraph: 2026. 09. 01. ~ 2026. 10. 01. · KRW · Asia/Seoul
+    - strong: 합성 자료를 포함한 고정 평가
+    - generic: 검토·선택, 투자 승인, 예산 배정, 실제 적용은 각각 별도 기록입니다. 지급 가정과 추정 비용은 실현 성과가 아닙니다.
+    - region "고정 대안과 비용 범위 가로 스크롤":
+      - table "고정 대안과 비용 범위":
+        - rowgroup:
+          - row "대안 검토 비용 전체 비용 범위 미확인 항목":
+            - columnheader "대안"
+            - columnheader "검토 비용"
+            - columnheader "전체 비용 범위"
+            - columnheader "미확인 항목"
+        - rowgroup:
+          - 'row "대안 현행 상담 지원 검토 비용 미산정 비용 자료가 아직 부족합니다: AI 좌석, 컴퓨팅, 시설·전력, 데이터·검색, 플랫폼, 인력, 보안·통제, 모델 개발, 교육·변화 관리, 유지·지원 확인된 부분 ₩1230만 전체 비용 범위 부분 비용 · 전체 미확인 미확인 항목 추가 비용 근거 10항목"':
+            - rowheader "대안 현행 상담 지원"
+            - 'cell "검토 비용 미산정 비용 자료가 아직 부족합니다: AI 좌석, 컴퓨팅, 시설·전력, 데이터·검색, 플랫폼, 인력, 보안·통제, 모델 개발, 교육·변화 관리, 유지·지원 확인된 부분 ₩1230만"':
+              - text: 검토 비용
+              - generic: 미산정
+              - generic: "비용 자료가 아직 부족합니다: AI 좌석, 컴퓨팅, 시설·전력, 데이터·검색, 플랫폼, 인력, 보안·통제, 모델 개발, 교육·변화 관리, 유지·지원"
+              - generic: 확인된 부분 ₩1230만
+            - cell "전체 비용 범위 부분 비용 · 전체 미확인"
+            - cell "미확인 항목 추가 비용 근거 10항목"
+          - 'row "대안 API 구성 개선 검토 비용 미산정 비용의 포함 범위가 아직 확인되지 않았습니다: 기간 원가 전체 비용 범위 부분 비용 · 전체 미확인 미확인 항목 추가 비용 근거 1항목"':
+            - rowheader "대안 API 구성 개선"
+            - 'cell "검토 비용 미산정 비용의 포함 범위가 아직 확인되지 않았습니다: 기간 원가"':
+              - text: 검토 비용
+              - generic: 미산정
+              - generic: "비용의 포함 범위가 아직 확인되지 않았습니다: 기간 원가"
+            - cell "전체 비용 범위 부분 비용 · 전체 미확인"
+            - cell "미확인 항목 추가 비용 근거 1항목"
+          - 'row "대안 GPU 운영 검토 검토 비용 미산정 비용의 포함 범위가 아직 확인되지 않았습니다: 기간 원가 전체 비용 범위 부분 비용 · 전체 미확인 미확인 항목 추가 비용 근거 1항목"':
+            - rowheader "대안 GPU 운영 검토"
+            - 'cell "검토 비용 미산정 비용의 포함 범위가 아직 확인되지 않았습니다: 기간 원가"':
+              - text: 검토 비용
+              - generic: 미산정
+              - generic: "비용의 포함 범위가 아직 확인되지 않았습니다: 기간 원가"
+            - cell "전체 비용 범위 부분 비용 · 전체 미확인"
+            - cell "미확인 항목 추가 비용 근거 1항목"
+    - paragraph: 아직 선택·보류·기각 기록이 없습니다.
+  - region "현금 지출과 기간 원가":
+    - heading "현금 지출과 기간 원가" [level=2]
+    - text: 고정 지급 분류
+    - combobox "고정 지급 분류":
+      - option "분류 선택 전 · 미확인" [selected]
+    - paragraph: 이 평가에 고정된 지급 분류가 아직 없습니다.
+    - paragraph: 시스템에서 받은 분류를 명시적으로 선택합니다. 초기 단계와 자본 성격은 겹칠 수 있으며 두 금액을 더하지 않습니다.
+    - region "현행 상담 지원 현금 근거":
+      - region "현행 상담 지원 지급 분류 가로 스크롤":
+        - table "현행 상담 지원 지급 분류":
+          - rowgroup:
+            - row "평가기간 내 분류 고정 지급액 미분류 지급 사건":
+              - columnheader "평가기간 내 분류"
+              - columnheader "고정 지급액"
+              - columnheader "미분류 지급 사건"
+          - rowgroup:
+            - row "평가기간 내 분류 초기 지급 고정 지급액 미산정 초기 지급 분류에 필요한 자료가 부족합니다. 미분류 지급 사건 지급 자료 미확인":
+              - rowheader "평가기간 내 분류 초기 지급"
+              - cell "고정 지급액 미산정 초기 지급 분류에 필요한 자료가 부족합니다.":
+                - text: 고정 지급액
+                - generic: 미산정
+                - generic: 초기 지급 분류에 필요한 자료가 부족합니다.
+              - cell "미분류 지급 사건 지급 자료 미확인"
+            - row "평가기간 내 분류 자본 지급 고정 지급액 미산정 자본 지급 분류에 필요한 자료가 부족합니다. 미분류 지급 사건 지급 자료 미확인":
+              - rowheader "평가기간 내 분류 자본 지급"
+              - cell "고정 지급액 미산정 자본 지급 분류에 필요한 자료가 부족합니다.":
+                - text: 고정 지급액
+                - generic: 미산정
+                - generic: 자본 지급 분류에 필요한 자료가 부족합니다.
+              - cell "미분류 지급 사건 지급 자료 미확인"
+      - paragraph: 유지·전환을 비교할 고정 계약 일정이 부족합니다. 전체 현금 지출은 미확인입니다.
+    - region "API 구성 개선 현금 근거":
+      - region "API 구성 개선 지급 분류 가로 스크롤":
+        - table "API 구성 개선 지급 분류":
+          - rowgroup:
+            - row "평가기간 내 분류 고정 지급액 미분류 지급 사건":
+              - columnheader "평가기간 내 분류"
+              - columnheader "고정 지급액"
+              - columnheader "미분류 지급 사건"
+          - rowgroup:
+            - row "평가기간 내 분류 초기 지급 고정 지급액 미산정 초기 지급 분류에 필요한 자료가 부족합니다. 미분류 지급 사건 지급 자료 미확인":
+              - rowheader "평가기간 내 분류 초기 지급"
+              - cell "고정 지급액 미산정 초기 지급 분류에 필요한 자료가 부족합니다.":
+                - text: 고정 지급액
+                - generic: 미산정
+                - generic: 초기 지급 분류에 필요한 자료가 부족합니다.
+              - cell "미분류 지급 사건 지급 자료 미확인"
+            - row "평가기간 내 분류 자본 지급 고정 지급액 미산정 자본 지급 분류에 필요한 자료가 부족합니다. 미분류 지급 사건 지급 자료 미확인":
+              - rowheader "평가기간 내 분류 자본 지급"
+              - cell "고정 지급액 미산정 자본 지급 분류에 필요한 자료가 부족합니다.":
+                - text: 고정 지급액
+                - generic: 미산정
+                - generic: 자본 지급 분류에 필요한 자료가 부족합니다.
+              - cell "미분류 지급 사건 지급 자료 미확인"
+      - paragraph: 유지·전환을 비교할 고정 계약 일정이 부족합니다. 전체 현금 지출은 미확인입니다.
+    - region "GPU 운영 검토 현금 근거":
+      - region "GPU 운영 검토 지급 분류 가로 스크롤":
+        - table "GPU 운영 검토 지급 분류":
+          - rowgroup:
+            - row "평가기간 내 분류 고정 지급액 미분류 지급 사건":
+              - columnheader "평가기간 내 분류"
+              - columnheader "고정 지급액"
+              - columnheader "미분류 지급 사건"
+          - rowgroup:
+            - row "평가기간 내 분류 초기 지급 고정 지급액 미산정 초기 지급 분류에 필요한 자료가 부족합니다. 미분류 지급 사건 지급 자료 미확인":
+              - rowheader "평가기간 내 분류 초기 지급"
+              - cell "고정 지급액 미산정 초기 지급 분류에 필요한 자료가 부족합니다.":
+                - text: 고정 지급액
+                - generic: 미산정
+                - generic: 초기 지급 분류에 필요한 자료가 부족합니다.
+              - cell "미분류 지급 사건 지급 자료 미확인"
+            - row "평가기간 내 분류 자본 지급 고정 지급액 미산정 자본 지급 분류에 필요한 자료가 부족합니다. 미분류 지급 사건 지급 자료 미확인":
+              - rowheader "평가기간 내 분류 자본 지급"
+              - cell "고정 지급액 미산정 자본 지급 분류에 필요한 자료가 부족합니다.":
+                - text: 고정 지급액
+                - generic: 미산정
+                - generic: 자본 지급 분류에 필요한 자료가 부족합니다.
+              - cell "미분류 지급 사건 지급 자료 미확인"
+      - paragraph: 유지·전환을 비교할 고정 계약 일정이 부족합니다. 전체 현금 지출은 미확인입니다.
+    - paragraph: 선납 지급과 기간 원가를 더하지 않습니다. 계약 일정은 해당 계약의 범위이며 전체 TCA나 승인 한도를 뜻하지 않습니다.
+  - region "연결된 투자 선택·승인·예산":
+    - heading "연결된 투자 선택·승인·예산" [level=2]
+    - paragraph: 이 고정 평가를 포함하는 저장된 투자 조합이 없습니다.
+    - paragraph: 투자 조합을 선택하면 현재 권한에 맞는 선택·한도 승인·예산 배정 명령을 확인할 수 있습니다.
+  - region "투자 가정 검토":
+    - heading "투자 가정 검토" [level=2]
+    - paragraph: 회사가 고정한 현금흐름과 할인율 정책을 확인합니다. 공개 기준금리를 현재 금리나 회사의 자본비용으로 확정하지 않습니다.
+    - text: 투자 가정을 볼 대안
+    - combobox "투자 가정을 볼 대안":
+      - option "현행 상담 지원" [selected]
+      - option "API 구성 개선"
+      - option "GPU 운영 검토"
+    - button "투자 가정 확인"
+    - button "회사 합성 투자 가정 준비"
+  - region "고정 평가 검토·선택":
+    - heading "고정 평가 검토·선택" [level=2]
+    - strong: 검토 기록의 범위
+    - generic: 선택·보류·기각은 검토 기록입니다. 승인·예산·계약·지급을 뜻하지 않습니다. 화면의 고정 평가를 기준으로 저장하며 미확인 비용·품질은 그대로 남습니다.
+    - button "저장 기록 다시 열기"
+    - paragraph: 아직 저장한 검토 기록이 없습니다.
+    - text: 검토 결과
+    - combobox "검토 결과":
+      - option "보류" [selected]
+      - option "선택"
+      - option "기각"
+    - text: 검토 이유
+    - textbox "검토 이유"
+    - text: 검토 조건 (한 줄에 하나)
+    - textbox "검토 조건 (한 줄에 하나)"
+    - button "검토 기록 저장" [disabled]
+  - region "고정 평가 검토 요청":
+    - heading "고정 평가 검토 요청" [level=2]
+    - strong: 검토 완료의 범위
+    - generic: 검토 완료는 투자 승인·예산 연결·계약·지급을 뜻하지 않습니다. 수정은 새 고정 평가에서 대체 요청으로 제출합니다. 대체 초안을 저장해도 이전 요청은 유지됩니다.
+    - button "검토 요청 다시 조회"
+    - paragraph: 아직 검토 요청이 없습니다.
+    - list
+    - group "검토 사유와 담당":
+      - generic: 검토 사유와 담당
+      - text: 처리 사유
+      - textbox "처리 사유"
+      - text: 담당 역할
+      - combobox "담당 역할":
+        - option "편집자" [selected]
+        - option "관리자"
+      - text: 검토 담당자
+      - combobox "검토 담당자":
+        - option "역할 담당 · 구성원 미배정" [selected]
+        - option "구성원"
+      - text: 대체할 이전 검토 요청
+      - combobox "대체할 이전 검토 요청":
+        - option "새 검토 요청" [selected]
+    - button "검토 초안 저장" [disabled]
+    - button "검토 요청 제출" [disabled]

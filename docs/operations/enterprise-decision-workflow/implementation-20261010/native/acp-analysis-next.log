@@ -1,0 +1,118 @@
+▲ Next.js 16.3.8 (webpack)
+- Local:         http://127.0.0.1:3204
+- Network:       http://127.0.0.1:3204
+✓ Ready in 4.7s
+✓ Running next.config.ts took 389ms
+
+  We detected TypeScript in your project and reconfigured your tsconfig.json file for you.
+  The following suggested values were added to your tsconfig.json. These values can be changed to fit your project's needs:
+
+  	- include was updated to add '.data/enterprise-test-runs/3987aebe-035a-4dab-be8d-25ffcc88233c/analysis-next/types/**/*.ts'
+  	- include was updated to add '.data/enterprise-test-runs/3987aebe-035a-4dab-be8d-25ffcc88233c/analysis-next/dev/types/**/*.ts'
+
+
+○ Compiling /enterprise/[organizationId]/analysis ...
+ GET /enterprise/demo/analysis?tab=models 200 in 21.4s (next.js: 20.8s, application-code: 563ms)
+ GET /enterprise/demo/analysis?tab=models 200 in 331ms (next.js: 187ms, application-code: 144ms)
+⚠ Fast Refresh had to perform a full reload. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+ GET /enterprise/demo/analysis?tab=models&mp=%7B%22settings%22%3A%7B%22snapshotId%22%3A%22epoch-2026-09-30%22%7D%7D&dataMode=demo 200 in 661ms (next.js: 8ms, application-code: 653ms)
+⚠ Fast Refresh had to perform a full reload. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+ GET /enterprise/demo/analysis?tab=models&mp=%7B%22settings%22%3A%7B%22snapshotId%22%3A%22epoch-2026-09-30%22%7D%7D&dataMode=demo 200 in 1122ms (next.js: 257ms, application-code: 865ms)
+⚠ Fast Refresh had to perform a full reload. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+ GET /enterprise/demo/analysis?tab=models&mp=%7B%22settings%22%3A%7B%22snapshotId%22%3A%22epoch-2026-09-30%22%7D%7D&dataMode=demo 200 in 1890ms (next.js: 1296ms, application-code: 595ms)
+ GET /enterprise/demo/analysis?tab=models 200 in 596ms (next.js: 136ms, application-code: 460ms)
+ GET /enterprise/demo/analysis?tab=models&source=artificial-analysis 200 in 176ms (next.js: 26ms, application-code: 150ms)
+ GET /enterprise/demo/analysis?tab=hardware&source=artificial-analysis&dataMode=demo 200 in 66ms (next.js: 19ms, application-code: 47ms)
+ GET /enterprise/demo/analysis?tab=models 200 in 157ms (next.js: 20ms, application-code: 137ms)
+ GET /enterprise/demo/analysis?tab=models 200 in 132ms (next.js: 19ms, application-code: 113ms)
+ GET /enterprise/demo/analysis?tab=hardware 200 in 132ms (next.js: 19ms, application-code: 113ms)
+ GET /enterprise/demo/analysis?tab=hardware 200 in 112ms (next.js: 16ms, application-code: 96ms)
+ GET /enterprise/demo/analysis?tab=catalog&source=artificial-analysis&dataMode=demo 200 in 64ms (next.js: 19ms, application-code: 44ms)
+ GET /enterprise/demo/analysis?tab=catalog 200 in 136ms (next.js: 18ms, application-code: 117ms)
+ GET /enterprise/demo/analysis?tab=catalog 200 in 118ms (next.js: 16ms, application-code: 102ms)
+ GET /enterprise/demo/analysis?tab=models 200 in 85ms (next.js: 14ms, application-code: 71ms)
+ GET /enterprise/demo/analysis?tab=models 200 in 77ms (next.js: 10ms, application-code: 67ms)
+ GET /enterprise/demo/analysis?tab=hardware&dataMode=demo 200 in 36ms (next.js: 14ms, application-code: 22ms)
+ GET /enterprise/demo/analysis?tab=hardware&mp=%7B%22settings%22%3A%7B%22snapshotId%22%3A%22epoch-2026-09-30%22%7D%7D&dataMode=demo 200 in 35ms (next.js: 7ms, application-code: 28ms)
+ GET /enterprise/demo/analysis?tab=models 200 in 109ms (next.js: 6ms, application-code: 103ms)
+ GET /enterprise/demo/analysis?tab=catalog&dataMode=demo 200 in 48ms (next.js: 13ms, application-code: 35ms)
+ GET /enterprise/demo/analysis?tab=models 200 in 88ms (next.js: 14ms, application-code: 74ms)
+ GET /enterprise/demo/analysis?tab=models 200 in 80ms (next.js: 11ms, application-code: 69ms)
+⚠ Fast Refresh had to perform a full reload. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+ GET /enterprise/demo/analysis?tab=hardware&mp=%7B%22settings%22%3A%7B%22snapshotId%22%3A%22epoch-2026-09-30%22%7D%7D&dataMode=demo 200 in 1533ms (next.js: 1101ms, application-code: 432ms)
+⚠ Fast Refresh had to perform a full reload. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+ GET /enterprise/demo/analysis?tab=hardware&mp=%7B%22settings%22%3A%7B%22snapshotId%22%3A%22epoch-2026-09-30%22%7D%7D&dataMode=demo 200 in 799ms (next.js: 175ms, application-code: 624ms)
+[browser] Uncaught SyntaxError: Invalid or unexpected token
+SyntaxError: Invalid or unexpected token
+[browser] Uncaught ChunkLoadError: Loading chunk app/enterprise/[organizationId]/analysis/page failed.
+(missing: http://localhost:3204/_next/static/chunks/app/enterprise/%5BorganizationId%5D/analysis/page.js)
+    at Page (src\app\enterprise\[organizationId]\analysis\page.tsx:22:7)
+  20 |   return (
+  21 |     <Suspense fallback={<p role="status">공개 분석 자료를 불러오는 중입니다.</p>}>
+> 22 |       <PublicAnalysisClient
+     |       ^
+  23 |         organizationId={organizationId.toLowerCase()}
+  24 |         dataMode={query.dataMode === 'customer' ? 'customer' : 'demo'}
+  25 |       />
+⚠ Fast Refresh had to perform a full reload due to a runtime error.
+ GET /enterprise/demo/analysis?tab=hardware&mp=%7B%22settings%22%3A%7B%22snapshotId%22%3A%22epoch-2026-09-30%22%7D%7D&dataMode=demo 200 in 510ms (next.js: 126ms, application-code: 384ms)
+ GET /enterprise/demo/analysis?tab=models 200 in 140ms (next.js: 19ms, application-code: 121ms)
+ GET /enterprise/demo/analysis?tab=hardware&mp=%7B%22settings%22%3A%7B%22snapshotId%22%3A%22epoch-2026-09-30%22%7D%7D&dataMode=demo 200 in 30ms (next.js: 10ms, application-code: 20ms)
+ GET /enterprise/demo/analysis?tab=catalog&mp=%7B%22settings%22%3A%7B%22snapshotId%22%3A%22epoch-2026-09-30%22%7D%7D&dataMode=demo 200 in 44ms (next.js: 14ms, application-code: 30ms)
+ GET /enterprise/demo/analysis?tab=models&mp=%7B%22settings%22%3A%7B%22snapshotId%22%3A%22epoch-2026-09-30%22%7D%7D&dataMode=demo 200 in 41ms (next.js: 11ms, application-code: 30ms)
+ GET /enterprise/demo/analysis?tab=hardware&mp=%7B%22settings%22%3A%7B%22snapshotId%22%3A%22epoch-2026-09-30%22%7D%7D&dataMode=demo 200 in 35ms (next.js: 9ms, application-code: 26ms)
+⚠ Fast Refresh had to perform a full reload. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+⚠ Fast Refresh had to perform a full reload. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+ GET /enterprise/demo/analysis?tab=hardware&mp=%7B%22settings%22%3A%7B%22snapshotId%22%3A%22epoch-2026-09-30%22%7D%7D&dataMode=demo 200 in 53ms (next.js: 6ms, application-code: 47ms)
+ GET /enterprise/demo/analysis?tab=hardware&mp=%7B%22settings%22%3A%7B%22snapshotId%22%3A%22epoch-2026-09-30%22%7D%7D&dataMode=demo 200 in 1605ms (next.js: 1032ms, application-code: 574ms)
+ GET /enterprise/demo/analysis?tab=hardware&mp=%7B%22settings%22%3A%7B%22snapshotId%22%3A%22epoch-2026-09-30%22%7D%7D&dataMode=demo 200 in 135ms (next.js: 6ms, application-code: 129ms)
+ GET /enterprise/demo/analysis?tab=hardware&mp=%7B%22settings%22%3A%7B%22snapshotId%22%3A%22epoch-2026-09-30%22%7D%7D&dataMode=demo 200 in 90ms (next.js: 15ms, application-code: 74ms)
+⚠ Fast Refresh had to perform a full reload. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+ GET /enterprise/demo/analysis?tab=hardware&mp=%7B%22settings%22%3A%7B%22snapshotId%22%3A%22epoch-2026-09-30%22%7D%7D&dataMode=demo 200 in 40ms (next.js: 9ms, application-code: 30ms)
+⨯ Error: The destination stream closed early.
+    at ignore-listed frames {
+  digest: '1504395127'
+}
+ GET /enterprise/demo/analysis?tab=hardware&mp=%7B%22settings%22%3A%7B%22snapshotId%22%3A%22epoch-2026-09-30%22%7D%7D&dataMode=demo 200 in 2.4s (next.js: 1453ms, application-code: 924ms)
+ GET /enterprise/demo/analysis?tab=models&mp=%7B%22settings%22%3A%7B%22snapshotId%22%3A%22epoch-2026-09-30%22%7D%7D&dataMode=demo 200 in 337ms (next.js: 178ms, application-code: 158ms)
+⚠ Fast Refresh had to perform a full reload. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+ GET /enterprise/demo/analysis?tab=models&dataMode=demo&source=epoch&mp=%7B%22settings%22%3A%7B%22snapshotId%22%3A%22epoch-2026-09-30%22%7D%7D 200 in 1514ms (next.js: 986ms, application-code: 528ms)
+ GET /enterprise/demo/analysis?tab=hardware&dataMode=demo&source=epoch&mp=%7B%22settings%22%3A%7B%22snapshotId%22%3A%22epoch-2026-09-30%22%7D%7D 200 in 35ms (next.js: 14ms, application-code: 20ms)
+ GET /enterprise/demo/analysis?tab=catalog&dataMode=demo&source=epoch&mp=%7B%22settings%22%3A%7B%22snapshotId%22%3A%22epoch-2026-09-30%22%7D%7D 200 in 43ms (next.js: 12ms, application-code: 31ms)
+ GET /enterprise/demo/analysis?tab=hardware&dataMode=demo&source=epoch&mp=%7B%22settings%22%3A%7B%22snapshotId%22%3A%22epoch-2026-09-30%22%7D%7D 200 in 28ms (next.js: 3ms, application-code: 24ms)
+ GET /enterprise/demo/analysis?tab=models 200 in 79ms (next.js: 9ms, application-code: 71ms)
+ GET /enterprise/demo/analysis?tab=models 200 in 84ms (next.js: 11ms, application-code: 72ms)
+ GET /enterprise/demo/analysis?tab=hardware 200 in 72ms (next.js: 9ms, application-code: 62ms)
+ GET /enterprise/demo/analysis?tab=hardware 200 in 75ms (next.js: 9ms, application-code: 66ms)
+ GET /enterprise/demo/analysis?tab=catalog 200 in 67ms (next.js: 10ms, application-code: 58ms)
+ GET /enterprise/demo/analysis?tab=catalog 200 in 66ms (next.js: 9ms, application-code: 57ms)
+ GET /enterprise/demo/analysis?tab=models 200 in 76ms (next.js: 9ms, application-code: 67ms)
+ GET /enterprise/demo/analysis?tab=catalog&dataMode=demo&source=epoch&mp=%7B%22settings%22%3A%7B%22snapshotId%22%3A%22epoch-2026-09-30%22%7D%7D 200 in 48ms (next.js: 16ms, application-code: 31ms)
+ GET /enterprise/demo/analysis?tab=models&dataMode=demo&source=epoch&mp=%7B%22settings%22%3A%7B%22snapshotId%22%3A%22epoch-2026-09-30%22%7D%7D 200 in 43ms (next.js: 5ms, application-code: 38ms)
+ GET /enterprise/demo/analysis?tab=models 200 in 98ms (next.js: 5ms, application-code: 93ms)
+ GET /enterprise/demo/analysis?tab=hardware&mp=%7B%22settings%22%3A%7B%22snapshotId%22%3A%22epoch-2026-09-30%22%7D%7D&dataMode=demo 200 in 47ms (next.js: 15ms, application-code: 32ms)
+ GET /enterprise/demo/analysis?tab=models 200 in 62ms (next.js: 9ms, application-code: 53ms)
+ GET /enterprise/demo/analysis?tab=catalog&mp=%7B%22settings%22%3A%7B%22snapshotId%22%3A%22epoch-2026-09-30%22%7D%7D&dataMode=demo 200 in 31ms (next.js: 12ms, application-code: 19ms)
+ GET /enterprise/demo/analysis?tab=models 200 in 56ms (next.js: 4ms, application-code: 52ms)
+ GET /enterprise/demo/analysis?tab=models 200 in 101ms (next.js: 14ms, application-code: 87ms)
+ GET /enterprise/demo/analysis?tab=models 200 in 105ms (next.js: 12ms, application-code: 93ms)
+ GET /enterprise/demo/analysis?tab=hardware&dataMode=demo&source=epoch&mp=%7B%22settings%22%3A%7B%22snapshotId%22%3A%22epoch-2026-09-30%22%7D%7D 200 in 48ms (next.js: 14ms, application-code: 34ms)
+ GET /enterprise/demo/analysis?tab=catalog&dataMode=demo&source=epoch&mp=%7B%22settings%22%3A%7B%22snapshotId%22%3A%22epoch-2026-09-30%22%7D%7D 200 in 46ms (next.js: 12ms, application-code: 34ms)
+ GET /enterprise/demo/analysis?tab=hardware&dataMode=demo&source=epoch&mp=%7B%22settings%22%3A%7B%22snapshotId%22%3A%22epoch-2026-09-30%22%7D%7D 200 in 44ms (next.js: 11ms, application-code: 33ms)
+ GET /enterprise/demo/analysis?tab=catalog&dataMode=demo&source=epoch&mp=%7B%22settings%22%3A%7B%22snapshotId%22%3A%22epoch-2026-09-30%22%7D%7D 200 in 40ms (next.js: 14ms, application-code: 27ms)
+ GET /enterprise/demo/analysis?tab=models&dataMode=demo&source=epoch&mp=%7B%22settings%22%3A%7B%22snapshotId%22%3A%22epoch-2026-09-30%22%7D%7D 200 in 365ms (next.js: 219ms, application-code: 146ms)
+ GET /enterprise/demo/analysis?tab=models&dataMode=demo&source=epoch&mp=%7B%22settings%22%3A%7B%22snapshotId%22%3A%22epoch-2026-09-30%22%7D%7D 200 in 557ms (next.js: 128ms, application-code: 429ms)
+ GET /enterprise/demo/analysis?tab=models 200 in 65ms (next.js: 10ms, application-code: 56ms)
+ GET /enterprise/demo/analysis?tab=models 200 in 118ms (next.js: 10ms, application-code: 108ms)
+ GET /enterprise/demo/analysis?tab=hardware 200 in 82ms (next.js: 14ms, application-code: 68ms)
+ GET /enterprise/demo/analysis?tab=hardware 200 in 68ms (next.js: 9ms, application-code: 59ms)
+ GET /enterprise/demo/analysis?tab=catalog 200 in 66ms (next.js: 10ms, application-code: 56ms)
+ GET /enterprise/demo/analysis?tab=catalog 200 in 79ms (next.js: 10ms, application-code: 69ms)
+ GET /enterprise/demo/analysis?tab=models 200 in 80ms (next.js: 14ms, application-code: 66ms)
+ GET /enterprise/demo/analysis?tab=models 200 in 63ms (next.js: 10ms, application-code: 53ms)
+ GET /enterprise/demo/analysis?tab=hardware&mp=%7B%22settings%22%3A%7B%22snapshotId%22%3A%22epoch-2026-09-30%22%7D%7D&dataMode=demo 200 in 31ms (next.js: 10ms, application-code: 21ms)
+ GET /enterprise/demo/analysis?tab=models 200 in 55ms (next.js: 4ms, application-code: 51ms)
+ GET /enterprise/demo/analysis?tab=catalog&mp=%7B%22settings%22%3A%7B%22snapshotId%22%3A%22epoch-2026-09-30%22%7D%7D&dataMode=demo 200 in 36ms (next.js: 14ms, application-code: 22ms)
+ GET /enterprise/demo/analysis?tab=models 200 in 104ms (next.js: 5ms, application-code: 99ms)
+ GET /enterprise/demo/analysis?tab=models 200 in 86ms (next.js: 12ms, application-code: 74ms)
+[?25h

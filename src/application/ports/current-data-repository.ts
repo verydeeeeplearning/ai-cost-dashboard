@@ -7,6 +7,11 @@ export interface CompanionDataIds {
 
 /** 새 견적이 사용하는 현재 자료 묶음의 ID다. */
 export interface CurrentDataIds extends CompanionDataIds {
+  readonly referenceDataSnapshotId?: string
+  readonly exchangeRateRevisionId?: string
+  readonly offline?: boolean
+  readonly syncedAt?: string | null
+  readonly lastCheckedAt?: string | null
   readonly priceReleaseId: string
 }
 

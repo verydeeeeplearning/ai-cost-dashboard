@@ -1,0 +1,124 @@
+{
+  "journey": "CJ09",
+  "case": "CS-I01",
+  "original": {
+    "support": "0",
+    "discount": "0",
+    "refund": "0"
+  },
+  "saved": {
+    "status": 201,
+    "request": {
+      "fields": {
+        "recordKind": "commercial_plan",
+        "serviceId": "7b7c3f84-e8d7-4214-931a-87e158c0e2dd",
+        "segmentRevisionId": "5edf57fd-d6d4-4b5a-b4f9-db2e52da84ea",
+        "definitionRevisionId": "acfcba52-4a72-4e80-9895-9f36acf51e7c",
+        "syntheticDependency": true,
+        "fields": {
+          "period": {
+            "start": "2026-10-01T00:00:00+09:00",
+            "end": "2026-11-01T00:00:00+09:00",
+            "timeZone": "Asia/Seoul"
+          },
+          "unit": "effective_completion",
+          "currency": "KRW",
+          "demand": "1000",
+          "price": "250",
+          "priceBasis": "user_assumption",
+          "qualityRate": "1",
+          "includedUnits": "100",
+          "overagePolicy": "charge",
+          "unitLimit": null,
+          "baseFee": "100000",
+          "discount": "10000",
+          "refund": "20000",
+          "supportCost": "50000",
+          "cost": {
+            "amount": "150000",
+            "complete": true,
+            "supportIncluded": false
+          },
+          "incrementalCost": "150000",
+          "outcomeUnitsPerBillingUnit": null
+        }
+      },
+      "entityId": "0b727ae4-8e79-4b7a-9395-22ae651f6e70",
+      "expectedRevisionId": "3d11f528-6f7b-4dd3-9c52-444f60ca1412",
+      "expectedGeneration": 3,
+      "dataMode": "demo"
+    },
+    "value": {
+      "recordKind": "commercial_plan",
+      "revision": {
+        "recordKind": "commercial_plan",
+        "serviceId": "7b7c3f84-e8d7-4214-931a-87e158c0e2dd",
+        "segmentRevisionId": "5edf57fd-d6d4-4b5a-b4f9-db2e52da84ea",
+        "definitionRevisionId": "acfcba52-4a72-4e80-9895-9f36acf51e7c",
+        "fields": {
+          "outcomeUnitsPerBillingUnit": null,
+          "period": {
+            "start": "2026-10-01T00:00:00+09:00",
+            "end": "2026-11-01T00:00:00+09:00",
+            "timeZone": "Asia/Seoul"
+          },
+          "unit": "effective_completion",
+          "currency": "KRW",
+          "demand": "1000",
+          "price": "250",
+          "priceBasis": "user_assumption",
+          "qualityRate": "1",
+          "includedUnits": "100",
+          "overagePolicy": "charge",
+          "unitLimit": null,
+          "baseFee": "100000",
+          "discount": "10000",
+          "refund": "20000",
+          "supportCost": "50000",
+          "cost": {
+            "amount": "150000",
+            "complete": true,
+            "supportIncluded": false
+          },
+          "incrementalCost": "150000"
+        },
+        "syntheticDependency": true,
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "dataMode": "demo",
+        "id": "8e50e7d6-22ae-4675-a11b-271ce9f447ee",
+        "entityId": "0b727ae4-8e79-4b7a-9395-22ae651f6e70",
+        "revisionNo": 4,
+        "parentRevisionId": "3d11f528-6f7b-4dd3-9c52-444f60ca1412",
+        "schemaVersion": 1,
+        "payloadHash": "c81de6e91aea92e1f870e6dc33e923a572c5eddb3f59607fafe0d1c469a26eb9",
+        "createdBy": "00000000-0000-4000-8000-000000000101",
+        "createdAt": "2026-10-16T08:36:04.237Z"
+      },
+      "generation": 4,
+      "sourceMode": "synthetic"
+    }
+  },
+  "preview": {
+    "planRevisionId": "8e50e7d6-22ae-4675-a11b-271ce9f447ee",
+    "result": {
+      "status": "calculated",
+      "unit": "effective_completion",
+      "deliveredUnits": "1000",
+      "effectiveCompletionUnits": "1000",
+      "costPerEffectiveCompletion": "200",
+      "unitCost": "200",
+      "expectedRevenue": "295000",
+      "scopeMargin": "95000",
+      "incrementalCost": "150000",
+      "observedRevenue": null,
+      "supportStatus": "specified",
+      "currency": "KRW",
+      "conclusion": "assumed_scope_margin"
+    },
+    "syntheticDependency": true,
+    "revenue": {
+      "status": "unknown",
+      "reasonCode": "REVENUE_MISSING"
+    }
+  }
+}

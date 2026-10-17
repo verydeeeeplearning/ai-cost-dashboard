@@ -1,0 +1,158 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |dom| test/unit/presentation/enterprise/supply-chain-decision-review-consumer.test.tsx (4 tests | 1 failed) 1519ms
+   × 새 검토 command의 namespace 거부는 브라우저 상세·초안·쓰기 버튼을 비우고 서버 고정을 유지한다 1050ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/supply-chain-decision-review-consumer.test.tsx > 새 검토 command의 namespace 거부는 브라우저 상세·초안·쓰기 버튼을 비우고 서버 고정을 유지한다
+AssertionError: expected "vi.fn()" to be called once, but got 0 times
+
+Ignored nodes: comments, script, style
+[36m<html>[39m
+  [36m<head />[39m
+  [36m<body>[39m
+    [36m<div>[39m
+      [36m<section[39m
+        [33maria-label[39m=[32m"고정 평가 검토 요청"[39m
+        [33mclass[39m=[32m"_panel_ab6d17 _stack_8e1a84"[39m
+        [33mid[39m=[32m"review-requests"[39m
+      [36m>[39m
+        [36m<h2>[39m
+          [0m고정 평가 검토 요청[0m
+        [36m</h2>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"_notice_ab6d17"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"24"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-linecap[39m=[32m"round"[39m
+            [33mstroke-linejoin[39m=[32m"round"[39m
+            [33mstroke-width[39m=[32m"1.5"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"24"[39m
+          [36m>[39m
+            [36m<circle[39m
+              [33mcx[39m=[32m"12"[39m
+              [33mcy[39m=[32m"12"[39m
+              [33mr[39m=[32m"10"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M12 11v6m0-10v1"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+          [36m<div>[39m
+            [36m<strong>[39m
+              [0m검토 완료의 범위[0m
+            [36m</strong>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"_noticeBody_ab6d17"[39m
+            [36m>[39m
+              [0m검토 완료는 투자 승인·예산 연결·계약·지급을 뜻하지 않습니다. 수정은 새 고정 평가에서 대체 요청으로 제출합니다. 대체 초안을 저장해도 이전 요청은 유지됩니다.[0m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<p[39m
+          [33mrole[39m=[32m"status"[39m
+        [36m>[39m
+          [0m요청을 처리하지 못했다. 페이지를 새로 고친 뒤 다시 시도한다.[0m
+        [36m</p>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"_button_ab6d17"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m검토 요청 다시 조회[0m
+        [36m</button>[39m
+        [36m<p>[39m
+          [0m아직 검토 요청이 없습니다.[0m
+        [36m</p>[39m
+        [36m<ul />[39m
+        [36m<fieldset[39m
+          [33mclass[39m=[32m"_fieldset_8e1a84 _form_ab6d17"[39m
+          [33mdisabled[39m=[32m""[39m
+        [36m>[39m
+          [36m<legend>[39m
+            [0m검토 사유와 담당[0m
+          [36m</legend>[39m
+          [36m<label>[39m
+            [0m처리 사유[0m
+            [36m<textarea[39m
+              [33mmaxlength[39m=[32m"2000"[39m
+            [36m>[39m
+              [0m조건 보완 검토 요청[0m
+            [36m</textarea>[39m
+          [36m</label>[39m
+          [36m<label>[39m
+            [0m담당 역할[0m
+            [36m<select>[39m
+              [36m<option[39m
+                [33mvalue[39m=[32m"editor"[39m
+              [36m>[39m
+                [0m편집자[0m
+              [36m</option>[39m
+            [36m</select>[39m
+          [36m</label>[39m
+          [36m<label>[39m
+            [0m검토 담당자[0m
+            [36m<select>[39m
+              [36m<option[39m
+                [33mvalue[39m=[32m""[39m
+              [36m>[39m
+                [0m역할 담당 · 구성원 미배정[0m
+              [36m</option>[39m
+            [36m</select>[39m
+          [36m</label>[39m
+          [36m<label>[39m
+            [0m대체할 이전 검토 요청[0m
+            [36m<select>[39m
+              [36m<option[39m
+                [33mvalue[39m=[32m""[39m
+              [36m>[39m
+                [0m새 검토 요청[0m
+              [36m</option>[39m
+            [36m</select>[39m
+          [36m</label>[39m
+        [36m</fieldset>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"_button_ab6d17"[39m
+          [33mdisabled[39m=[32m""[39m
+          [33mtitle[39m=[32m"서버 기능이 연결되지 않았습니다."[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m검토 초안 저장[0m
+        [36m</button>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"_button_ab6d17"[39m
+          [33mdisabled[39m=[32m""[39m
+          [33mtitle[39m=[32m"서버 기능이 연결되지 않았습니다."[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m검토 요청 제출[0m
+        [36m</button>[39m
+      [36m</section>[39m
+    [36m</div>[39m
+  [36m</body>[39m
+[36m</html>[39m
+ ❯ test/unit/presentation/enterprise/supply-chain-decision-review-consumer.test.tsx:78:38
+     76|   fireEvent.change(screen.getByLabelText('처리 사유'), { target: { value: …
+     77|   fireEvent.click(screen.getByRole('button', { name: '검토 요청 제출' }))
+     78|   await waitFor(() => expect(denied).toHaveBeenCalledOnce())
+       |                                      ^
+     79|   expect(screen.queryByRole('button', { name: '검토 요청 제출' })).not.toBeI…
+     80|   expect(screen.queryByLabelText('처리 사유')).not.toBeInTheDocument()
+ ❯ runWithExpensiveErrorDiagnosticsDisabled node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 11 passed (12)
+   Start at  08:44:23
+   Duration  10.12s (transform 37%, environment 25%, tests 17%, import 13%, setup 8%)
+

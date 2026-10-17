@@ -1,0 +1,81 @@
+{
+  "status": "partial_local_browser_pass",
+  "scope": "actual Next webpack pages and route.ts, production composition and PGlite; synthetic Clerk hook and server actor only",
+  "checks": {
+    "desktop": {
+      "documentWidth": 1266,
+      "h1": 1,
+      "main": 1,
+      "viewport": 1280
+    },
+    "mobile": {
+      "documentWidth": 375,
+      "h1": 1,
+      "main": 1,
+      "viewport": 390
+    },
+    "fixedNavigation": true,
+    "drawerEscapeFocusRestored": true,
+    "rawReasonVisible": false,
+    "console": [],
+    "auth": "synthetic Clerk hook and server actor; external auth not tested",
+    "zoom200": "not_run",
+    "scope": "D02 and D03 only; no command or all-graph completion claim"
+  },
+  "before": {
+    "audits": 13,
+    "evaluations": 1,
+    "decisions": 0
+  },
+  "after": {
+    "audits": 13,
+    "evaluations": 1,
+    "decisions": 0
+  },
+  "containerReads": 29,
+  "databaseReads": 19,
+  "limitations": [
+    "D02 and D03 only",
+    "No browser command persistence in this run",
+    "200% zoom not run",
+    "Clerk authentication not tested",
+    "Other screens and all graph groups not completed"
+  ],
+  "files": [
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/decision-next-20261012/browser-checks.json",
+      "bytes": 475,
+      "sha256": "fe979eff177c0f8405b9638b05596664ee9b05bdaf92a3bf5614fa93cd122c21"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/decision-next-20261012/review-desktop.png",
+      "bytes": 90848,
+      "sha256": "4de4c89c3c2b5b7dfce60f2505c6cfcb14d40ae7e8773ad2c996b29e045928cc"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/decision-next-20261012/review-mobile-after-label.png",
+      "bytes": 7136,
+      "sha256": "cecb5c3dda585653d945c7cc3d8757adbfe9de3165f942a1d9cf5d728eb7709e"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/decision-next-20261012/review-mobile.png",
+      "bytes": 37547,
+      "sha256": "0fc0cbb17c75c31a9f15cd5b42a774d0aedd296a5fc1a946ee1710645f8ee696"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/decision-next-20261012/server-final.json",
+      "bytes": 7864,
+      "sha256": "2fd740e8a70b1f914fe20e5d38e064d366e09389809d5035fd1a52a57d6919b6"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/decision-next-20261012/server-proof.json",
+      "bytes": 435,
+      "sha256": "e04ac8a2e563f26cea4c8d5b881c5d48ff9820ff6f47afa7841c4b7626129312"
+    },
+    {
+      "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/decision-next-20261012/workspace-mobile.png",
+      "bytes": 32980,
+      "sha256": "d552000fe715c73124d2128cf6a6279c0bad9a99c8fa1fc70298c3cb878f8422"
+    }
+  ]
+}

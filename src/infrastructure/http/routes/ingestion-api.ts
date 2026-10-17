@@ -21,6 +21,8 @@ import {
   ResumeSourceRun,
 } from '@/application/platform/use-cases/ingestion/ingestion-runs'
 import { RunDailyCollection } from '@/application/platform/use-cases/ingestion/run-daily-collection'
+import type { RunReferenceDataPipeline } from '@/application/reference-data/run-reference-data-pipeline'
+import { retryDisposition } from '@/domain/reference-data/pipeline-policy'
 import {
   defineMutationRoute,
   defineRoute,
@@ -52,6 +54,7 @@ export interface IngestionGroupSettings {
 }
 
 export interface IngestionRouteDependencies extends MutationRouteDependencies<CatalogTransactionalPorts> {
+  readonly pipeline?: RunReferenceDataPipeline
   readonly unitOfWork: UnitOfWork<CatalogTransactionalPorts>
   readonly ids: IdGenerator
   readonly hasher: Hasher & ByteHasher
@@ -86,7 +89,24 @@ function sameSecret(actual: string, expected: string): boolean {
 export function createIngestionRoutes(
   dependencies: IngestionRouteDependencies,
 ): Readonly<Record<IngestionRouteId, RouteHandler>> {
-  const executor = new ExecuteSourceRun(dependencies)
+  const collector = new ExecuteSourceRun(dependencies)
+  const pipelineStatus = async (runId: string) => {
+    if (!dependencies.pipeline) return {}
+    const execution = await dependencies.unitOfWork.run(
+      (tx) => tx.pipeline?.find(runId) ?? Promise.resolve(null),
+    )
+    return execution ? { pipelineExecution: execution } : {}
+  }
+  const executor: Pick<ExecuteSourceRun, 'execute'> = {
+    execute: async (context, runId, options = {}) => {
+      const deadline =
+        options.deadline ??
+        new Date(Date.parse(dependencies.clock.now()) + INGESTION_TIME_BUDGET_MS)
+      const result = await collector.execute(context, runId, { deadline })
+      await dependencies.pipeline?.advance(context, runId, deadline)
+      return { ...result, ...(await pipelineStatus(runId)) }
+    },
+  }
   const create = new CreateIngestionRun({ ...dependencies, executor })
   const resume = new ResumeSourceRun({ ...dependencies, executor })
   const daily = new RunDailyCollection({ ...dependencies, create, executor })
@@ -104,12 +124,25 @@ export function createIngestionRoutes(
           if (ctx.idempotencyKey === null || !IDEMPOTENCY_KEY.test(ctx.idempotencyKey))
             throw new PlatformError('IDEMPOTENCY_KEY_REQUIRED')
           const context = contextOf(ctx)
+          if (dependencies.pipeline) {
+            const source = await dependencies.unitOfWork.run((tx) =>
+              tx.ingestion.findSource(ctx.body.sourceId),
+            )
+            if (source && !(await dependencies.pipeline.allowManualCollection(source)))
+              throw new PlatformError(
+                'VALIDATION_FAILED',
+                '출처의 저장·공개 이용 조건을 먼저 확인해야 합니다.',
+              )
+          }
           const run = await create.execute(context, {
             sourceId: ctx.body.sourceId,
             slot: ctx.idempotencyKey,
             trigger: 'manual',
           })
-          if (run.duplicate) return { status: 200, body: run }
+          if (run.duplicate) {
+            if (run.status === 'completed') await dependencies.pipeline?.advance(context, run.runId)
+            return { status: 200, body: { ...run, ...(await pipelineStatus(run.runId)) } }
+          }
           const result = await executor.execute(context, run.runId)
           return { status: 201, body: { ...result, duplicate: false } }
         },
@@ -126,7 +159,25 @@ export function createIngestionRoutes(
         handle: async (ctx) => {
           const runId = ctx.params.runId
           if (typeof runId !== 'string' || !UUID.test(runId)) throw new PlatformError('NOT_FOUND')
-          return { status: 200, body: await resume.execute(contextOf(ctx), runId) }
+          const context = contextOf(ctx)
+          if (dependencies.pipeline) {
+            const run = await dependencies.unitOfWork.run((tx) => tx.ingestion.findRun(runId))
+            if (run) {
+              const source = await dependencies.unitOfWork.run((tx) =>
+                tx.ingestion.findSource(run.sourceId),
+              )
+              if (source && !(await dependencies.pipeline.allowManualCollection(source)))
+                throw new PlatformError('FORBIDDEN', '현재 출처 이용 조건을 먼저 확인해야 합니다.')
+              if (run.status !== 'completed' && retryDisposition(run.lastErrorCode, 0) === 'held')
+                throw new PlatformError(
+                  'INGESTION_NOT_RESUMABLE',
+                  '구조·권리 문제를 해결한 뒤 새 수집을 실행해야 합니다.',
+                )
+            }
+          }
+          const result = await resume.execute(context, runId)
+          if (result.status === 'completed') await dependencies.pipeline?.advance(context, runId)
+          return { status: 200, body: { ...result, ...(await pipelineStatus(runId)) } }
         },
       },
       dependencies,
@@ -160,7 +211,17 @@ export function createIngestionRoutes(
           })
           const checks = []
           // 확인 작업은 수집 뒤에 순서대로 실행하고, 각 작업이 남은 시간을 확인한다.
-          for (const check of groups.checks(group)) checks.push(await check.execute(now, deadline))
+          for (const check of groups.checks(group)) {
+            if (
+              dependencies.pipeline &&
+              (!collected.runs.some(
+                (run) => run.outcome === 'executed' && run.status === 'completed',
+              ) ||
+                !(await dependencies.pipeline.allowScheduledCheck(check.checkType)))
+            )
+              continue
+            checks.push(await check.execute(now, deadline))
+          }
           return { status: 200, body: { ...collected, group, checks } }
         },
       },

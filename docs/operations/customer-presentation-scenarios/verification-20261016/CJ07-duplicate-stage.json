@@ -1,0 +1,55 @@
+{
+  "journey": "CJ07",
+  "case": "CS-G01",
+  "stage": "duplicate-input",
+  "status": 422,
+  "request": {
+    "fields": {
+      "serviceId": "f59f2042-946e-42fb-b5b1-2c96aa2d4d46",
+      "definitionRevisionId": "8b768176-e372-4738-9ddd-a2b7e3758bda",
+      "measurementKind": "quality",
+      "sourceRevisionId": "5a831222-bd39-4eb4-b9d6-65236ab3376b",
+      "mappingRevisionId": "010e2747-1858-8a9d-ad2d-f71ee228798f",
+      "parserVersion": "enterprise-measurement-json/1",
+      "period": {
+        "start": "2026-09-01T00:00:00+09:00",
+        "end": "2026-10-01T00:00:00+09:00",
+        "timeZone": "Asia/Seoul"
+      },
+      "populationId": "828ed404-1d8e-46c2-ae1e-8bdd94d52d64:U01:2026-09",
+      "unit": "request",
+      "cohort": {
+        "cohortId": "828ed404-1d8e-46c2-ae1e-8bdd94d52d64:U01:2026-09",
+        "basis": "cohort_complete",
+        "closed": true,
+        "observedUntil": "2026-10-01T00:00:00+09:00",
+        "expectedPopulationCount": "20000"
+      },
+      "datumBasis": "assumed",
+      "provenance": {
+        "sourceKind": "user_assumption",
+        "syntheticDependency": true
+      },
+      "completeness": {
+        "kind": "complete"
+      }
+    },
+    "sourceText": "[{\"sourceRecordKey\":\"U01:2026-09:quality\",\"serviceId\":\"f59f2042-946e-42fb-b5b1-2c96aa2d4d46\",\"definitionRevisionId\":\"8b768176-e372-4738-9ddd-a2b7e3758bda\",\"populationId\":\"828ed404-1d8e-46c2-ae1e-8bdd94d52d64:U01:2026-09\",\"period\":{\"start\":\"2026-09-01T00:00:00+09:00\",\"end\":\"2026-10-01T00:00:00+09:00\",\"timeZone\":\"Asia/Seoul\"},\"occurredAt\":\"2026-09-30T14:59:59.999Z\",\"kind\":\"quality\",\"evaluationStage\":\"joint_quality_slo\",\"populationCount\":\"20000\",\"eligibleCount\":\"20000\",\"missingCount\":\"0\",\"qualityPassedCount\":\"19200\",\"sloPassedCount\":\"20000\",\"jointPassedCount\":\"19200\",\"jointBasis\":\"direct_joint\",\"sampleMethod\":\"full_population\"},{\"sourceRecordKey\":\"U01:2026-09:quality\",\"serviceId\":\"f59f2042-946e-42fb-b5b1-2c96aa2d4d46\",\"definitionRevisionId\":\"8b768176-e372-4738-9ddd-a2b7e3758bda\",\"populationId\":\"828ed404-1d8e-46c2-ae1e-8bdd94d52d64:U01:2026-09\",\"period\":{\"start\":\"2026-09-01T00:00:00+09:00\",\"end\":\"2026-10-01T00:00:00+09:00\",\"timeZone\":\"Asia/Seoul\"},\"occurredAt\":\"2026-09-30T14:59:59.999Z\",\"kind\":\"quality\",\"evaluationStage\":\"joint_quality_slo\",\"populationCount\":\"20000\",\"eligibleCount\":\"20000\",\"missingCount\":\"0\",\"qualityPassedCount\":\"19200\",\"sloPassedCount\":\"20000\",\"jointPassedCount\":\"19200\",\"jointBasis\":\"direct_joint\",\"sampleMethod\":\"full_population\"}]",
+    "sourceLocation": "업무 실적 입력",
+    "dataMode": "demo"
+  },
+  "value": {
+    "code": "VALIDATION_FAILED",
+    "message": "입력 항목을 확인한다.",
+    "retryable": false,
+    "requestId": "4d693432-02be-45ac-a41c-6bf08e96cf7d",
+    "fieldErrors": [
+      {
+        "path": "sourceRecordKey",
+        "code": "INVALID_INPUT",
+        "message": "입력 값의 범위·단위·참조 관계를 확인합니다."
+      }
+    ]
+  },
+  "compareDisabled": true
+}

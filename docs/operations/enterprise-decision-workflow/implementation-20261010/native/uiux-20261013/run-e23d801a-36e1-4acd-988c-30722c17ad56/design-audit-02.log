@@ -1,0 +1,57 @@
+검사 완료 (main, 리비전 fs-c2f034517239b4b9): FAIL 3, PASS 16
+  FAIL console: 문제 1건
+  FAIL axe: 문제 1건
+  FAIL core-task:modern-case-judgment: 1단계 실패: Locator.click: Timeout 5000ms exceeded.
+  [blocker] m-task-e9745a8241: 핵심 과업 'modern-case-judgment'이 1단계에서 멈춘다: Locator.click: Timeout 5000ms exceeded.
+      수정 방향: 실패한 단계의 요소와 동작을 수정한다.
+  [major] m-console-40502512de: 브라우저 오류가 발생했다: Failed to load resource: the server responded with a status of 404 (Not Found)
+      수정 방향: 오류 원인을 수정한다.
+  [major] m-a11y-05b62759c0: 접근성 규칙 'target-size' 위반: All touch targets must be 24px large, or leave sufficient space (대상 1개)
+      수정 방향: axe 결과의 대상 요소를 수정한다.
+  [minor] r-1: S와 X01의 긴 평가 날짜 라벨이 반복 비교를 늦춥니다.
+      수정 방향: impeccable clarify: 읽기 쉬운 날짜 요약과 정확한 원문 상세를 함께 제공합니다.
+  [minor] r-2: 모바일 상단의 문맥과 안내가 주요 판단까지 긴 공간을 차지합니다.
+      수정 방향: impeccable layout: 합성·고정·승인 구분을 보존하며 상단 설명의 중복을 줄입니다.
+  [minor] r-3: D02 데스크톱 소개 영역의 정보 밀도가 낮습니다.
+      수정 방향: impeccable layout: 현재 안건 행동과 판단 요약의 중복 여백을 줄입니다.
+  [minor] m-touch-71fca1e173: 휴대폰 화면에서 'div.enterprise-editor_stack__Om_VE > fieldset.enterprise-editor_fieldset__cA4D0:nth-of-type(1) > label:nth-of-type(1) > input' 누르는 영역이 201x35px로 권장 44px보다 작다.
+      수정 방향: 휴대폰 너비에서 버튼 높이를 44px 이상으로 한다.
+  [minor] m-touch-72cd1b21d1: 휴대폰 화면에서 'div.enterprise-editor_stack__Om_VE > fieldset.enterprise-editor_fieldset__cA4D0:nth-of-type(1) > label:nth-of-type(7) > input' 누르는 영역이 201x35px로 권장 44px보다 작다.
+      수정 방향: 휴대폰 너비에서 버튼 높이를 44px 이상으로 한다.
+  [minor] m-touch-73ae7fd66a: 휴대폰 화면에서 'div.enterprise-editor_stack__Om_VE > fieldset.enterprise-editor_fieldset__cA4D0:nth-of-type(2) > label:nth-of-type(1) > input' 누르는 영역이 201x35px로 권장 44px보다 작다.
+      수정 방향: 휴대폰 너비에서 버튼 높이를 44px 이상으로 한다.
+  [minor] m-touch-089f8a2277: 휴대폰 화면에서 'div.enterprise-editor_stack__Om_VE > fieldset.enterprise-editor_fieldset__cA4D0:nth-of-type(2) > label:nth-of-type(7) > input' 누르는 영역이 201x35px로 권장 44px보다 작다.
+      수정 방향: 휴대폰 너비에서 버튼 높이를 44px 이상으로 한다.
+  캡처 entry@320: C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\src\presentation\.design-autopilot\runs\20261013-140423-e6be\evidence\ev-0002.png
+  캡처 entry@390: C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\src\presentation\.design-autopilot\runs\20261013-140423-e6be\evidence\ev-0004.png
+  캡처 entry@768: C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\src\presentation\.design-autopilot\runs\20261013-140423-e6be\evidence\ev-0006.png
+  캡처 entry@1440: C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\src\presentation\.design-autopilot\runs\20261013-140423-e6be\evidence\ev-0008.png
+  캡처 entry@1920: C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\src\presentation\.design-autopilot\runs\20261013-140423-e6be\evidence\ev-0010.png
+  캡처 http://localhost:3201/enterprise/synthetic-server/screens/overview@320: C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\src\presentation\.design-autopilot\runs\20261013-140423-e6be\evidence\ev-0012.png
+  캡처 http://localhost:3201/enterprise/synthetic-server/screens/overview@390: C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\src\presentation\.design-autopilot\runs\20261013-140423-e6be\evidence\ev-0014.png
+  캡처 http://localhost:3201/enterprise/synthetic-server/screens/overview@768: C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\src\presentation\.design-autopilot\runs\20261013-140423-e6be\evidence\ev-0016.png
+  캡처 http://localhost:3201/enterprise/synthetic-server/screens/overview@1440: C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\src\presentation\.design-autopilot\runs\20261013-140423-e6be\evidence\ev-0018.png
+  캡처 http://localhost:3201/enterprise/synthetic-server/screens/overview@1920: C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\src\presentation\.design-autopilot\runs\20261013-140423-e6be\evidence\ev-0020.png
+  캡처 http://localhost:3201/enterprise/synthetic-server/screens/contracts@320: C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\src\presentation\.design-autopilot\runs\20261013-140423-e6be\evidence\ev-0022.png
+  캡처 http://localhost:3201/enterprise/synthetic-server/screens/contracts@390: C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\src\presentation\.design-autopilot\runs\20261013-140423-e6be\evidence\ev-0024.png
+  캡처 http://localhost:3201/enterprise/synthetic-server/screens/contracts@768: C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\src\presentation\.design-autopilot\runs\20261013-140423-e6be\evidence\ev-0026.png
+  캡처 http://localhost:3201/enterprise/synthetic-server/screens/contracts@1440: C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\src\presentation\.design-autopilot\runs\20261013-140423-e6be\evidence\ev-0028.png
+  캡처 http://localhost:3201/enterprise/synthetic-server/screens/contracts@1920: C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\src\presentation\.design-autopilot\runs\20261013-140423-e6be\evidence\ev-0030.png
+  캡처 http://localhost:3201/enterprise/synthetic-server/screens/reviews@320: C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\src\presentation\.design-autopilot\runs\20261013-140423-e6be\evidence\ev-0032.png
+  캡처 http://localhost:3201/enterprise/synthetic-server/screens/reviews@390: C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\src\presentation\.design-autopilot\runs\20261013-140423-e6be\evidence\ev-0034.png
+  캡처 http://localhost:3201/enterprise/synthetic-server/screens/reviews@768: C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\src\presentation\.design-autopilot\runs\20261013-140423-e6be\evidence\ev-0036.png
+  캡처 http://localhost:3201/enterprise/synthetic-server/screens/reviews@1440: C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\src\presentation\.design-autopilot\runs\20261013-140423-e6be\evidence\ev-0038.png
+  캡처 http://localhost:3201/enterprise/synthetic-server/screens/reviews@1920: C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\src\presentation\.design-autopilot\runs\20261013-140423-e6be\evidence\ev-0040.png
+  캡처 http://localhost:3201/enterprise/00000000-0000-4000-8000-000000000201/decision-home?dataMode=demo@320: C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\src\presentation\.design-autopilot\runs\20261013-140423-e6be\evidence\ev-0042.png
+  캡처 http://localhost:3201/enterprise/00000000-0000-4000-8000-000000000201/decision-home?dataMode=demo@390: C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\src\presentation\.design-autopilot\runs\20261013-140423-e6be\evidence\ev-0044.png
+  캡처 http://localhost:3201/enterprise/00000000-0000-4000-8000-000000000201/decision-home?dataMode=demo@768: C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\src\presentation\.design-autopilot\runs\20261013-140423-e6be\evidence\ev-0046.png
+  캡처 http://localhost:3201/enterprise/00000000-0000-4000-8000-000000000201/decision-home?dataMode=demo@1440: C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\src\presentation\.design-autopilot\runs\20261013-140423-e6be\evidence\ev-0048.png
+  캡처 http://localhost:3201/enterprise/00000000-0000-4000-8000-000000000201/decision-home?dataMode=demo@1920: C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\src\presentation\.design-autopilot\runs\20261013-140423-e6be\evidence\ev-0050.png
+  캡처 http://localhost:3201/enterprise/demo/analysis?tab=models@320: C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\src\presentation\.design-autopilot\runs\20261013-140423-e6be\evidence\ev-0052.png
+  캡처 http://localhost:3201/enterprise/demo/analysis?tab=models@390: C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\src\presentation\.design-autopilot\runs\20261013-140423-e6be\evidence\ev-0054.png
+  캡처 http://localhost:3201/enterprise/demo/analysis?tab=models@768: C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\src\presentation\.design-autopilot\runs\20261013-140423-e6be\evidence\ev-0056.png
+  캡처 http://localhost:3201/enterprise/demo/analysis?tab=models@1440: C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\src\presentation\.design-autopilot\runs\20261013-140423-e6be\evidence\ev-0058.png
+  캡처 http://localhost:3201/enterprise/demo/analysis?tab=models@1920: C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\src\presentation\.design-autopilot\runs\20261013-140423-e6be\evidence\ev-0060.png
+  확인 필요 표시: reference-input = 자료 근거
+  확인 필요 표시: public-reference = 자료 근거
+중대한 열린 문제: 3건

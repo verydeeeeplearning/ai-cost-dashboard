@@ -38,15 +38,15 @@ export function ContractTransitionPanel({
     setError('')
   }
   return (
-    <ScreenPanel title="별도 합성 계약 전환">
-      <ScreenNotice title="CONTRACT-TRANSITION · 합성 가정 · B 계획과 별도">
+    <ScreenPanel title="별도 계약 전환 계획">
+      <ScreenNotice title="계약 전환 가정 · B 계획과 별도">
         2026년 10~12월 · 기존 월 1,000,000원, 신규 월 700,000원, 전환 일회성 1,000,000원. 분기 전액
         인식 정책의 예시입니다. 계약 집행·해지·구매를 수행하지 않습니다.
       </ScreenNotice>
       <WorkspaceFeedback store={store} />
       <div className={`${styles.form} ${styles.threeColumns}`}>
         <label>
-          합성 전환 월
+          전환 월
           <select
             value={fields.transitionMonth}
             onChange={(e) => edit({ transitionMonth: e.target.value })}
@@ -57,7 +57,7 @@ export function ContractTransitionPanel({
           </select>
         </label>
         <label>
-          합성 해지 조건
+          해지 조건
           <select
             value={fields.termination}
             onChange={(e) =>
@@ -70,7 +70,7 @@ export function ContractTransitionPanel({
           </select>
         </label>
         <label>
-          합성 갱신 조건
+          갱신 조건
           <select
             value={fields.renewal}
             onChange={(e) => edit({ renewal: e.target.value as DemoTransitionFields['renewal'] })}
@@ -109,13 +109,21 @@ export function ContractTransitionPanel({
             }
           }}
         >
-          합성 전환 미리보기
+          전환 미리보기
         </ScreenAction>
         <ScreenAction
           unavailable={
             !preview || preview.status !== 'ready' || store.loading || store.saving || !store.state
           }
-          unavailableReason="조건을 확인한 현재 미리보기가 필요합니다."
+          unavailableReason={
+            store.saving
+              ? '전환 조건을 저장하고 있습니다.'
+              : store.loading
+                ? '저장 자료를 조회하고 있습니다.'
+                : !store.state
+                  ? '브라우저 저장 자료를 먼저 조회하세요.'
+                  : '조건을 확인한 현재 미리보기가 필요합니다.'
+          }
           onClick={() => setConfirm(true)}
         >
           전환 조건 고정 · 브라우저
@@ -129,15 +137,11 @@ export function ContractTransitionPanel({
       {preview && <TransitionResult preview={preview} />}
       {fixed && (
         <p>
-          저장된 시연 전환 월 {fixed.fields.transitionMonth} · 기록 {saved?.id} · 고정 결과{' '}
+          저장된 전환 월 {fixed.fields.transitionMonth} · 기록 {saved?.id} · 고정 결과{' '}
           {saved?.fingerprint}
         </p>
       )}
-      <ScreenDialog
-        open={confirm}
-        title="합성 전환 조건 고정 확인"
-        onCancel={() => setConfirm(false)}
-      >
+      <ScreenDialog open={confirm} title="전환 조건 고정 확인" onCancel={() => setConfirm(false)}>
         <p>
           현재 전환 미리보기를 이 브라우저에 불변 기록으로 저장합니다. 실제 계약 확정이 아닙니다.
         </p>
@@ -149,10 +153,15 @@ export function ContractTransitionPanel({
               })
           }}
           unavailable={store.saving}
+          unavailableReason="전환 조건을 저장하고 있습니다."
         >
-          합성 전환 조건 저장
+          전환 조건 저장
         </ScreenAction>
-        <ScreenAction onClick={() => setConfirm(false)} unavailable={store.saving}>
+        <ScreenAction
+          onClick={() => setConfirm(false)}
+          unavailable={store.saving}
+          unavailableReason="전환 조건을 저장하고 있습니다."
+        >
           취소
         </ScreenAction>
       </ScreenDialog>
@@ -200,7 +209,7 @@ function TransitionResult({ preview: p }: { readonly preview: DemoTransitionPrev
       </ScreenTable>
       <p>
         기존 잔여 지급을 전환 현금에 한 번 포함했습니다. 미사용 권리를 환급·회피액으로 승격하지
-        않습니다. 원가와 현금은 이 합성 인식 정책에서만 같은 값입니다.
+        않습니다. 원가와 현금은 이 인식 정책 가정에서만 같은 값입니다.
       </p>
     </div>
   )

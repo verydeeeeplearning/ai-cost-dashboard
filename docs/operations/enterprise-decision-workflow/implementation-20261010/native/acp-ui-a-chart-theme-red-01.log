@@ -1,0 +1,179 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |dom| test/unit/presentation/components/chart-theme.test.tsx (2 tests | 2 failed) 2246ms
+   ❯ 기존 차트 인스턴스의 명시 테마 전환 (2)
+     × hardware 차트는 같은 선택·수치로 다시 그리고 unmount 뒤에는 반응하지 않습니다 1151ms
+     × model 차트는 같은 선택·수치로 다시 그리고 unmount 뒤에는 반응하지 않습니다 1093ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/components/chart-theme.test.tsx > 기존 차트 인스턴스의 명시 테마 전환 > hardware 차트는 같은 선택·수치로 다시 그리고 unmount 뒤에는 반응하지 않습니다
+AssertionError: expected "vi.fn()" to be called 2 times, but got 1 times
+
+Ignored nodes: comments, script, style
+[36m<html[39m
+  [33mdata-theme[39m=[32m"dark"[39m
+  [33mdata-unrelated[39m=[32m"changed"[39m
+[36m>[39m
+  [36m<head />[39m
+  [36m<body>[39m
+    [36m<div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"_frame_1273a5"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"_toolbar_1273a5"[39m
+        [36m>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"_hint_1273a5"[39m
+          [36m>[39m
+            [0m그래프를 누르면, 운영점을 누른 위치의 응답 속도로 이동한다. 하드웨어 이름 버튼을 누르면, 곡선을 숨기거나 다시 표시한다.[0m
+          [36m</p>[39m
+          [36m<button[39m
+            [33mclass[39m=[32m"_reset_1273a5"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [0m원래 크기로 보기[0m
+          [36m</button>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33maria-label[39m=[32m"그래프에 표시할 하드웨어"[39m
+          [33mclass[39m=[32m"_legend_1273a5"[39m
+          [33mrole[39m=[32m"group"[39m
+        [36m>[39m
+          [36m<button[39m
+            [33maria-pressed[39m=[32m"true"[39m
+            [33mclass[39m=[32m"_legendItem_1273a5"[39m
+            [33mstyle[39m=[32m"--swatch: var(--series-3);"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"_legendSwatch_1273a5"[39m
+              [33mdata-line[39m=[32m"solid"[39m
+            [36m/>[39m
+            [0mB200[0m
+          [36m</button>[39m
+          [36m<button[39m
+            [33maria-pressed[39m=[32m"false"[39m
+            [33mclass[39m=[32m"_legendItem_1273a5"[39m
+            [33mstyle[39m=[32m"--swatch: var(--series-9);"[39m
+            [33mtype[39m=[32m"button"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"_legendSwatch_1273a5"[39m
+              [33mdata-line[39m=[32m"dashed"[39m
+            [36m/>[39m
+            [0mMI355X[0m
+          [36m</button>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33maria-describedby[39m=[32m"_r_0_"[39m
+          [33maria-label[39m=[32m"하드웨어별 곡선 그래프"[39m
+          [33mclass[39m=[32m"_canvas_1273a5"[39m
+          [33mdata-status[39m=[32m"ready"[39m
+          [33mrole[39m=[32m"img"[39m
+        [36m/>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"_srOnly_1273a5"[39m
+          [33mid[39m=[32m"_r_0_"[39m
+        [36m>[39m
+          [0mGPU당 처리량 곡선 2개다. 측정 범위는 B200 25~90, MI355X 20~40토큰/초다. 구간별 최저 비용은 20~25 측정 없음, 25~90 B200이다. 운영점은 30토큰/초다.[0m
+        [36m</p>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</body>[39m
+[36m</html>[39m
+ ❯ test/unit/presentation/components/chart-theme.test.tsx:26:45
+     24|     expect(renderChart).toHaveBeenCalledTimes(1)
+     25|     await act(async () => document.documentElement.setAttribute('data-…
+     26|     await waitFor(() => expect(renderChart).toHaveBeenCalledTimes(2))
+       |                                             ^
+     27|     expect(renderChart.mock.calls[1]![0]).toBe(kind === 'hardware' ? h…
+     28|     if (kind === 'hardware') expect(renderChart.mock.calls[1]![1]).toB…
+ ❯ runWithExpensiveErrorDiagnosticsDisabled node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |dom| test/unit/presentation/components/chart-theme.test.tsx > 기존 차트 인스턴스의 명시 테마 전환 > model 차트는 같은 선택·수치로 다시 그리고 unmount 뒤에는 반응하지 않습니다
+AssertionError: expected "vi.fn()" to be called 2 times, but got 1 times
+
+Ignored nodes: comments, script, style
+[36m<html[39m
+  [33mdata-theme[39m=[32m"dark"[39m
+  [33mdata-unrelated[39m=[32m"changed"[39m
+[36m>[39m
+  [36m<head />[39m
+  [36m<body>[39m
+    [36m<div>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"_frame_cdc922"[39m
+      [36m>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"_hint_cdc922"[39m
+        [36m>[39m
+          [0m점 위에 마우스를 올리면 지표, 가격, 출처를 표시한다. 선은 파레토 선이다.[0m
+        [36m</p>[39m
+        [36m<ul[39m
+          [33maria-label[39m=[32m"품질 등급 색"[39m
+          [33mclass[39m=[32m"_legend_cdc922"[39m
+        [36m>[39m
+          [36m<li[39m
+            [33mclass[39m=[32m"_legendItem_cdc922"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"_frontierSwatch_cdc922"[39m
+            [36m/>[39m
+            [0m파레토 선: 더 싸면서 지수가 같거나 높은 다른 모델이 없는 모델을 연결한 선[0m
+          [36m</li>[39m
+          [36m<li[39m
+            [33mclass[39m=[32m"_legendItem_cdc922"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"_selectedSwatch_cdc922"[39m
+            [36m/>[39m
+            [0m큰 점: 기준 업무에 선택한 대안의 모델[0m
+          [36m</li>[39m
+        [36m</ul>[39m
+        [36m<div[39m
+          [33maria-describedby[39m=[32m"_r_1_"[39m
+          [33maria-label[39m=[32m"모델별 혼합 단가와 성능 지표 산점도"[39m
+          [33mclass[39m=[32m"_canvas_cdc922"[39m
+          [33mdata-status[39m=[32m"ready"[39m
+          [33mrole[39m=[32m"img"[39m
+        [36m/>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"_srOnly_cdc922"[39m
+          [33mid[39m=[32m"_r_1_"[39m
+        [36m>[39m
+          [0m미확인 표본[0m
+        [36m</p>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</body>[39m
+[36m</html>[39m
+ ❯ test/unit/presentation/components/chart-theme.test.tsx:26:45
+     24|     expect(renderChart).toHaveBeenCalledTimes(1)
+     25|     await act(async () => document.documentElement.setAttribute('data-…
+     26|     await waitFor(() => expect(renderChart).toHaveBeenCalledTimes(2))
+       |                                             ^
+     27|     expect(renderChart.mock.calls[1]![0]).toBe(kind === 'hardware' ? h…
+     28|     if (kind === 'hardware') expect(renderChart.mock.calls[1]![1]).toB…
+ ❯ runWithExpensiveErrorDiagnosticsDisabled node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  15:06:53
+   Duration  4.44s (tests 53%, environment 30%, setup 9%, transform 7%, import 1%)
+

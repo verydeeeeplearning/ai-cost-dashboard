@@ -26,7 +26,7 @@ const labels = {
   planned: '예정',
   assignment_confirmed: '배정 확인',
   executed: '실행',
-  observed: '합성 관측',
+  observed: '관측 가정',
 }
 export function RedeploymentPlanEditor({
   store,
@@ -64,7 +64,7 @@ export function RedeploymentPlanEditor({
   }
   return (
     <ScreenPanel title="재투입 계획과 별도 단계 기록">
-      <ScreenNotice title="DEMO-OPS-CAPACITY-100H-r1 · 합성 원천 100시간">
+      <ScreenNotice title="재투입 계획 · 원천 100시간">
         2026년 10월 · 문의 처리 · 운영 역할 · 6,000분 원천의 독립 사례입니다. 위 월간 계산의
         86.7시간과 합산하지 않습니다. 예정·배정·실행·관측은 같은 시간의 다른 상태입니다.
       </ScreenNotice>
@@ -169,7 +169,7 @@ export function RedeploymentPlanEditor({
       )}
       <ScreenTable
         label="재투입 단계별 합계"
-        headings={['예정 (분)', '배정 확인 (분)', '실행 (분)', '합성 관측 (분)']}
+        headings={['예정 (분)', '배정 확인 (분)', '실행 (분)', '관측 가정 (분)']}
       >
         <tr>
           {stages.map((s) => (
@@ -216,20 +216,20 @@ export function RedeploymentPlanEditor({
         ))}
       </ScreenTable>
       <ScreenNotice title="계획 저장은 실제 배정·성과가 아닙니다">
-        관측은 실행 사건 이후 별도 합성 근거로 기록합니다. 실제 관측 권한·고객 증빙은 서버 연결 후
-        확인해야 합니다. 현금·실현 가치 합계는 만들지 않습니다.
+        관측 가정은 실행 사건 이후 별도 근거로 기록합니다. 실제 관측 권한·고객 증빙은 확인되지
+        않았습니다. 현금·실현 가치 합계는 만들지 않습니다.
       </ScreenNotice>
       <ScreenDialog open={!!next} title="재투입 다음 단계 기록" onCancel={() => setNext(null)}>
         {next && (
           <>
             <p>
               {next.targetService} · {amount(next.minutes)}분 ·{' '}
-              {labels[stages[stages.indexOf(next.stage) + 1]!]}의 합성 근거를 확인합니다.
+              {labels[stages[stages.indexOf(next.stage) + 1]!]}의 근거를 확인합니다.
             </p>
             <ScreenAction onClick={() => setProof(crypto.randomUUID())}>
-              합성 단계 근거 불러오기
+              단계 근거 예시 불러오기
             </ScreenAction>
-            <p>합성 근거 개정 {proof || '미입수'}</p>
+            <p>근거 개정 {proof || '미입수'}</p>
             {next.stage === 'executed' && (
               <label className={styles.check}>
                 <input
@@ -237,7 +237,7 @@ export function RedeploymentPlanEditor({
                   checked={observation}
                   onChange={(e) => setObservation(e.target.checked)}
                 />
-                실제 고객 실측이 아닌 합성 관측임을 확인했습니다.
+                실제 고객 실측이 아닌 관측 가정임을 확인했습니다.
               </label>
             )}
             {error && (
@@ -247,7 +247,7 @@ export function RedeploymentPlanEditor({
             )}
             <ScreenAction
               unavailable={!proof || store.saving || (next.stage === 'executed' && !observation)}
-              unavailableReason="해당 단계의 합성 근거와 관측 확인이 필요합니다."
+              unavailableReason="해당 단계의 근거와 관측 확인이 필요합니다."
               onClick={() => {
                 const event = {
                   ...next,
@@ -267,9 +267,13 @@ export function RedeploymentPlanEditor({
                 }
               }}
             >
-              합성 단계 저장
+              단계 기록 저장
             </ScreenAction>
-            <ScreenAction onClick={() => setNext(null)} unavailable={store.saving}>
+            <ScreenAction
+              onClick={() => setNext(null)}
+              unavailable={store.saving}
+              unavailableReason={'브라우저 자료를 저장하고 있습니다.'}
+            >
               취소
             </ScreenAction>
           </>

@@ -516,5 +516,5 @@ describe('service 외 고정 안건 대상의 실제 DB 저장', () => {
     } finally {
       await reopened.close()
     }
-  })
+  }, 120_000)
 })

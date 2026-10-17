@@ -1,0 +1,182 @@
+
+Running 11 tests using 1 worker
+
+(node:100616) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 test\e2e\uiux\integration.spec.ts:3:5 › J01 네 후보를 이름으로 선택해 저장·고정하고 원참조로 다시 읽습니다 (1.2m)
+  ok  2 test\e2e\uiux\integration.spec.ts:105:5 › J02 같은 시각 평가 25개를 실제 다음 목록으로 중복 없이 탐색합니다 (11.3s)
+  ok  3 test\e2e\uiux\integration.spec.ts:159:5 › J04 실제 Next에서 저장된 S 후보와 X01 이름·고정 참조를 복원합니다 (27.9s)
+  ok  4 test\e2e\uiux\integration.spec.ts:186:5 › J07 실제 Next D02에서 먼저 판단 조건을 읽고 같은 대안의 근거를 엽니다 (11.9s)
+  ok  5 test\e2e\uiux\integration.spec.ts:211:5 › J05 J06 모바일 메뉴와 미저장 취소가 입력·초점과 명령을 보존합니다 (14.5s)
+  ok  6 test\e2e\uiux\integration.spec.ts:244:5 › J05 세 그룹의 11개 목적지를 실제 링크와 키보드로 엽니다 (41.6s)
+  ok  7 test\e2e\uiux\mixed-format.spec.ts:4:5 › 실제 Next 조립은 legacy·공급망 고정 후보의 저장과 재조회를 연결합니다 (3.2s)
+  x   8 test\e2e\uiux\recovery.spec.ts:28:5 › J08 실제 저장 후 응답만 유실되어도 같은 키·본문으로 한 개정을 다시 확인합니다 (16.1s)
+(node:50116) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  9 test\e2e\uiux\recovery.spec.ts:90:5 › J03 두 후보에서 평가 GET의 합성 403을 받으면 모든 이름·cursor·참조를 가립니다 (8.7s)
+  x  10 test\e2e\uiux\recovery.spec.ts:166:5 › J08 422 뒤 이름을 수정하면 허용된 초안으로 실제 서버에 저장합니다 (9.9s)
+(node:69128) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  11 test\e2e\uiux\recovery.spec.ts:216:5 › J08 실제 경쟁 개정 409 뒤 최신 기준을 명시 선택하고 같은 초안을 저장합니다 (7.0s)
+
+
+  1) test\e2e\uiux\recovery.spec.ts:28:5 › J08 실제 저장 후 응답만 유실되어도 같은 키·본문으로 한 개정을 다시 확인합니다 ──────────
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 201
+    Received: 422
+
+      48 |       attempts.push({ key: key!, body: body! })
+      49 |       const response = await route.fetch()
+    > 50 |       expect(response.status()).toBe(201)
+         |                                 ^
+      51 |       replies.push(await response.json())
+      52 |       if (attempts.length === 1) {
+      53 |         committed = await witness(request)
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\uiux\recovery.spec.ts:50:33
+
+    Error: expect(locator).toBeEnabled() failed
+
+    Locator: getByRole('button', { name: '같은 요청으로 결과 다시 확인', exact: true })
+    Expected: enabled
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeEnabled" getByRole('button', { name: '같은 요청으로 결과 다시 확인', exact: true }) with timeout 30000ms
+      - waiting for getByRole('button', { name: '같은 요청으로 결과 다시 확인', exact: true })
+      - Test ended.
+
+
+      64 |   await page.getByRole('button', { name: '서버 조합 개정 저장', exact: true }).click()
+      65 |   const retry = page.getByRole('button', { name: '같은 요청으로 결과 다시 확인', exact: true })
+    > 66 |   await expect(retry).toBeEnabled()
+         |                       ^
+      67 |   await expect(page.getByLabel('조합 이름', { exact: true })).toBeDisabled()
+      68 |   await expect(
+      69 |     page.getByRole('button', { name: '서버 조합 개정 저장', exact: true }),
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\uiux\recovery.spec.ts:66:23
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\playwright\a195862a-7b08-4e16-9a76-98c6a3e0d27c\uiux\browser\recovery-J08-실제-저장-후-응답만-유실되어도-같은-키·본문으로-한-개정을-다시-확인합니다\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\playwright\a195862a-7b08-4e16-9a76-98c6a3e0d27c\uiux\browser\recovery-J08-실제-저장-후-응답만-유실되어도-같은-키·본문으로-한-개정을-다시-확인합니다\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\playwright\a195862a-7b08-4e16-9a76-98c6a3e0d27c\uiux\browser\recovery-J08-실제-저장-후-응답만-유실되어도-같은-키·본문으로-한-개정을-다시-확인합니다\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\playwright\a195862a-7b08-4e16-9a76-98c6a3e0d27c\uiux\browser\recovery-J08-실제-저장-후-응답만-유실되어도-같은-키·본문으로-한-개정을-다시-확인합니다\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) test\e2e\uiux\recovery.spec.ts:166:5 › J08 422 뒤 이름을 수정하면 허용된 초안으로 실제 서버에 저장합니다 ───────────────
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 201
+    Received: 422
+
+      190 |         })
+      191 |       const response = await route.fetch()
+    > 192 |       expect(response.status()).toBe(201)
+          |                                 ^
+      193 |       await route.fulfill({ response })
+      194 |     },
+      195 |   )
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\uiux\recovery.spec.ts:192:33
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('investment-revision')
+    Expected substring: "합성 422 수정 조합"
+    Received string:    "고정 개정 476c1b20-1b6d-49e7-acce-243bda8a1411 · 세대 1 · 합성 투자 조합"
+
+    Call log:
+      - Expect "toContainText" getByTestId('investment-revision') with timeout 30000ms
+      - waiting for getByTestId('investment-revision')
+        6 × locator resolved to <p data-testid="investment-revision">…</p>
+          - unexpected value "고정 개정 476c1b20-1b6d-49e7-acce-243bda8a1411 · 세대 1 · 합성 투자 조합"
+      - Test ended.
+
+
+      203 |   await expect(page.getByRole('button', { name: '서버 조합 개정 저장', exact: true })).toBeEnabled()
+      204 |   await page.getByRole('button', { name: '서버 조합 개정 저장', exact: true }).click()
+    > 205 |   await expect(page.getByTestId('investment-revision')).toContainText('합성 422 수정 조합')
+          |                                                         ^
+      206 |   expect(attempts).toHaveLength(2)
+      207 |   expect(attempts[1]!.key).not.toBe(attempts[0]!.key)
+      208 |   const original = JSON.parse(attempts[0]!.body),
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\uiux\recovery.spec.ts:205:57
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\playwright\a195862a-7b08-4e16-9a76-98c6a3e0d27c\uiux\browser\recovery-J08-422-뒤-이름을-수정하면-허용된-초안으로-실제-서버에-저장합니다\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\playwright\a195862a-7b08-4e16-9a76-98c6a3e0d27c\uiux\browser\recovery-J08-422-뒤-이름을-수정하면-허용된-초안으로-실제-서버에-저장합니다\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\playwright\a195862a-7b08-4e16-9a76-98c6a3e0d27c\uiux\browser\recovery-J08-422-뒤-이름을-수정하면-허용된-초안으로-실제-서버에-저장합니다\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\playwright\a195862a-7b08-4e16-9a76-98c6a3e0d27c\uiux\browser\recovery-J08-422-뒤-이름을-수정하면-허용된-초안으로-실제-서버에-저장합니다\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) test\e2e\uiux\recovery.spec.ts:216:5 › J08 실제 경쟁 개정 409 뒤 최신 기준을 명시 선택하고 같은 초안을 저장합니다 ─────────
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 201
+    Received: 422
+
+      242 |           }),
+      243 |         })
+    > 244 |         expect(competitor.status()).toBe(201)
+          |                                     ^
+      245 |         competing = await competitor.json()
+      246 |         const stale = await route.fetch()
+      247 |         expect(stale.status()).toBe(409)
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\uiux\recovery.spec.ts:244:37
+
+    Error: expect(locator).toBeEnabled() failed
+
+    Locator: getByRole('button', { name: '최신 개정과 비교', exact: true })
+    Expected: enabled
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeEnabled" getByRole('button', { name: '최신 개정과 비교', exact: true }) with timeout 30000ms
+      - waiting for getByRole('button', { name: '최신 개정과 비교', exact: true })
+      - Test ended.
+
+
+      255 |   await page.getByLabel('조합 이름', { exact: true }).fill('합성 충돌 뒤 보존할 내 조합')
+      256 |   await page.getByRole('button', { name: '서버 조합 개정 저장', exact: true }).click()
+    > 257 |   await expect(page.getByRole('button', { name: '최신 개정과 비교', exact: true })).toBeEnabled()
+          |                                                                              ^
+      258 |   await expect(page.getByLabel('조합 이름', { exact: true })).toHaveValue(
+      259 |     '합성 충돌 뒤 보존할 내 조합',
+      260 |   )
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\uiux\recovery.spec.ts:257:78
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\playwright\a195862a-7b08-4e16-9a76-98c6a3e0d27c\uiux\browser\recovery-J08-실제-경쟁-개정-409-뒤-최신-기준을-명시-선택하고-같은-초안을-저장합니다\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\playwright\a195862a-7b08-4e16-9a76-98c6a3e0d27c\uiux\browser\recovery-J08-실제-경쟁-개정-409-뒤-최신-기준을-명시-선택하고-같은-초안을-저장합니다\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\playwright\a195862a-7b08-4e16-9a76-98c6a3e0d27c\uiux\browser\recovery-J08-실제-경쟁-개정-409-뒤-최신-기준을-명시-선택하고-같은-초안을-저장합니다\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\playwright\a195862a-7b08-4e16-9a76-98c6a3e0d27c\uiux\browser\recovery-J08-실제-경쟁-개정-409-뒤-최신-기준을-명시-선택하고-같은-초안을-저장합니다\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3 failed
+    test\e2e\uiux\recovery.spec.ts:28:5 › J08 실제 저장 후 응답만 유실되어도 같은 키·본문으로 한 개정을 다시 확인합니다 ───────────
+    test\e2e\uiux\recovery.spec.ts:166:5 › J08 422 뒤 이름을 수정하면 허용된 초안으로 실제 서버에 저장합니다 ────────────────
+    test\e2e\uiux\recovery.spec.ts:216:5 › J08 실제 경쟁 개정 409 뒤 최신 기준을 명시 선택하고 같은 초안을 저장합니다 ──────────
+  8 passed (3.8m)

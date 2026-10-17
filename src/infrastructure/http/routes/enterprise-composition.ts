@@ -1,4 +1,37 @@
 import { createProviderInputConsumerRoutes } from './provider-input-consumers-api'
+import { EnterpriseDecisions } from '@/application/enterprise/use-cases/decisions'
+import { EnterpriseEvidenceTransfers } from '@/application/enterprise/use-cases/evidence-transfers'
+import { RegisteredSupplyChainComparisonHydrator } from '@/application/enterprise/registered-supply-chain-hydrator'
+import { createEvidenceTransferRoutes } from './enterprise-evidence-transfers-api'
+import { createDecisionFollowupServices } from '@/infrastructure/enterprise/decision-followup-services'
+import { createDecisionFollowupViewRoute } from './enterprise-decision-followup-view-api'
+import { createDecisionFollowupRoutes } from './enterprise-decision-followup-api'
+import { createEnterpriseDerivedCsvRoutes } from './enterprise-derived-csv-api'
+import { createSyntheticCompanySettingsRoutes } from './enterprise-synthetic-company-settings-api'
+import { PrepareSyntheticCompanySettings } from '@/application/enterprise/use-cases/prepare-synthetic-company-settings'
+import { createSyntheticCompanyTemplateProfile } from '@/infrastructure/enterprise/synthetic-company-template-profile'
+import { createSyntheticCompanyExecutionProducer } from '@/infrastructure/enterprise/synthetic-company-execution-producer'
+import { createPublicElectricityServices } from '@/infrastructure/enterprise/public-electricity-services'
+import { createPublicElectricityRoutes } from './enterprise-public-electricity-api'
+import { createPublicMacroServices } from '@/infrastructure/enterprise/public-macro-services'
+import { createPublicMacroRoutes } from './enterprise-public-macro-api'
+import { createPublicGpuCloudPrepareRoutes } from './enterprise-public-gpu-cloud-prepare-api'
+import { createPublicGpuRoutes } from './enterprise-public-gpu-api'
+import { createPublicGpuServices } from '@/infrastructure/enterprise/public-gpu-services'
+import { createPublicFixedFxServices } from '@/infrastructure/db/public-fixed-fx-services'
+import { createPublicFixedFxRoutes } from './enterprise-public-fixed-fx-api'
+import { PrepareSyntheticCloudGpuAlternative } from '@/application/enterprise/use-cases/prepare-synthetic-cloud-gpu-alternative'
+import {
+  createDecisionSensitivityAxesRoutes,
+  createDecisionSensitivityAxesService,
+} from './enterprise-decision-sensitivity-axes-api'
+import { HydrateDecisionMultiAxisSensitivity } from '@/application/enterprise/use-cases/hydrate-decision-multi-axis-sensitivity'
+import { evaluateDecisionMultiAxisAtArtifact } from '@/infrastructure/enterprise/decision-multi-axis-engine-registry'
+import { createPublicEconomicBootstrapRoutes } from './enterprise-public-economic-bootstrap-api'
+import { syntheticCompanySettingsCodec } from '@/infrastructure/persistence/synthetic-company-settings-schema'
+import { createSyntheticCompanyCommercialResolver } from '@/infrastructure/enterprise/synthetic-company-commercial-resolver'
+import { ManageSyntheticCommercialBinding } from '@/application/enterprise/use-cases/manage-synthetic-commercial-binding'
+import { createDecisionCommercialRoutes } from './enterprise-decision-commercial-api'
 import { createCustomerReviewMaterialRoutes } from './enterprise-customer-review-materials-api'
 import { DrizzleCustomerReviewMaterialUnitOfWork } from '@/infrastructure/db/customer-review-material-unit-of-work'
 import type { CustomerReviewMaterialUnitOfWork } from '@/application/enterprise/ports/customer-review-material-unit-of-work'
@@ -59,6 +92,7 @@ import { CryptoIdGenerator, SystemClock } from '@/infrastructure/system/system-s
 import type { NextRouteHandler } from '../route'
 import { createEnterpriseServiceRoutes } from './enterprise-services-api'
 import { createEnterpriseDecisionRoutes } from './enterprise-decisions-api'
+import { createDecisionEvaluationOptionsRoute } from './enterprise-decision-evaluation-options-api'
 import { createDecisionFeedSyncRoutes } from './enterprise-decision-feed-sync-api'
 import { SyntheticDecisionFeedSyncRunner } from '@/infrastructure/enterprise/synthetic-decision-feed-sync-runner'
 import { createPublicEconomicReferenceRoutes } from './enterprise-public-economic-references-api'
@@ -74,6 +108,8 @@ import { createDecisionHomeRoute } from './enterprise-decision-home-api'
 import { createDecisionReviewRoutes } from './enterprise-decision-review-api'
 import { createDecisionPortfolioRoute } from './enterprise-decision-portfolio-api'
 import { createDecisionReviewViewRoute } from './enterprise-decision-review-view-api'
+import { createInvestmentCommandOptionsRoute } from './enterprise-investment-command-options-api'
+import { createPaymentClassificationRoutes } from './enterprise-payment-classification-api'
 import { createDecisionExecutionRoutes } from './enterprise-decision-execution-api'
 import { createEnterpriseInvestmentRoutes } from './enterprise-investments-api'
 import { createEnterpriseInvestmentStateRoutes } from './enterprise-investment-state-api'
@@ -93,7 +129,14 @@ import { createDecisionCostReconciliationRoutes } from './enterprise-decision-co
 import { createDecisionComparisonGraphRoutes } from './enterprise-decision-comparison-graphs-api'
 import { createAutomaticDecisionWorkflowRoutes } from './enterprise-automatic-decision-workflow-api'
 import { createEnterpriseDecisionViewRoutes } from './enterprise-decision-views-api'
-import { createDecisionAnalysisJobRoutes } from './enterprise-decision-analysis-jobs-api'
+import {
+  createDecisionAnalysisJobRoutes,
+  createDecisionAnalysisServices,
+} from './enterprise-decision-analysis-jobs-api'
+import { createSupplyChainAnalysisRoutes } from './enterprise-supply-chain-analysis-api'
+import { createDecisionRolePhaseRoutes } from './enterprise-decision-role-phases-api'
+import { ReadDecisionLaborOptions } from '@/application/enterprise/use-cases/read-decision-labor-options'
+import { createSyntheticCompanyRolePhaseSource } from '@/infrastructure/enterprise/synthetic-company-role-phase-source'
 import { createDecisionServiceInputSnapshotRoutes } from './enterprise-decision-input-snapshots-api'
 import { createEnterpriseTcaLedgerRoutes } from './enterprise-tca-ledgers-api'
 import { createEnterpriseSupportChargeRoutes } from './enterprise-support-charges-api'
@@ -153,6 +196,7 @@ export function enterpriseDependencies() {
     requestNow: () => new Date(),
     unitOfWork,
     hasher,
+    supplyChainHydrator: new RegisteredSupplyChainComparisonHydrator({ hasher }),
     ids: new CryptoIdGenerator(),
     clock: new SystemClock(),
     currentAccess: database.ok
@@ -198,9 +242,17 @@ export function enterpriseDecisionFeedSyncRoute(
   return (request, context) => {
     if (!decisionFeedSyncRoutes) {
       const common = enterpriseDependencies()
+      const company = syntheticCompanyDependencies()
+      const producer = createSyntheticCompanyExecutionProducer(company)
       decisionFeedSyncRoutes = createDecisionFeedSyncRoutes({
         ...common,
-        runner: new SyntheticDecisionFeedSyncRunner(common),
+        runner: new SyntheticDecisionFeedSyncRunner({
+          ...common,
+          sourceArrival: {
+            unitOfWork: company.unitOfWork,
+            consume: (c, scope, tx) => producer.sourceArrivals(c, scope, tx),
+          },
+        }),
         writerEnabled: process.env.ENTERPRISE_SYNTHETIC_FEED_WRITES_ENABLED === 'true',
       })
     }
@@ -253,7 +305,13 @@ export function enterpriseObservationDependencies() {
     throw new PlatformError('PLATFORM_NOT_CONFIGURED')
   }
   const unitOfWork: EnterpriseObservationUnitOfWork = database.ok
-    ? new DrizzleEnterpriseObservationUnitOfWork(database.db)
+    ? new DrizzleEnterpriseObservationUnitOfWork(database.db, {
+        hasher: common.hasher,
+        ids: common.ids,
+        capabilities: common.capabilities,
+        decisions: new EnterpriseDecisions(common),
+        monitorSamplesEnabled: true,
+      })
     : { run: unavailable, readSnapshot: unavailable, writeSnapshot: unavailable }
   return {
     ...common,
@@ -261,13 +319,157 @@ export function enterpriseObservationDependencies() {
     measurementParser: new EnterpriseMeasurementParser(),
     revenueParser: new EnterpriseRevenueParser(),
     recordObservationAudit: recordEnterpriseObservationAudit,
+    resolveSyntheticRevenueBinding: createSyntheticCompanyCommercialResolver({
+      bindings: new ManageSyntheticCommercialBinding({
+        uow: common.unitOfWork,
+        clock: common.clock,
+        ids: common.ids,
+        hasher: common.hasher,
+      }),
+    }),
     idempotency: database.ok
       ? { store: new DrizzleIdempotencyStore(database.db), unitOfWork, hasher: common.hasher }
       : undefined,
   }
 }
 let observationRoutes: ReturnType<typeof createEnterpriseObservationRoutes> | null = null
+let syntheticCompanySettingsRoutes: ReturnType<typeof createSyntheticCompanySettingsRoutes> | null =
+  null
+function syntheticCompanyDependencies() {
+  const common = enterpriseDependencies(),
+    deps = enterpriseObservationDependencies()
+  return {
+    ...deps,
+    evidence: {
+      uow: common.unitOfWork,
+      clock: common.clock,
+      ids: common.ids,
+      hasher: common.hasher,
+    },
+    decisions: new EnterpriseDecisions(common),
+    profiles: createSyntheticCompanyTemplateProfile(deps),
+    codec: syntheticCompanySettingsCodec,
+  }
+}
+export function enterpriseSyntheticCompanySettingsRoute(
+  id: keyof ReturnType<typeof createSyntheticCompanySettingsRoutes>,
+): NextRouteHandler {
+  return (request, context) => {
+    if (!syntheticCompanySettingsRoutes) {
+      syntheticCompanySettingsRoutes = createSyntheticCompanySettingsRoutes(
+        syntheticCompanyDependencies(),
+      )
+    }
+    return syntheticCompanySettingsRoutes[id](request, context)
+  }
+}
+let publicElectricityRoutes: ReturnType<typeof createPublicElectricityRoutes> | null = null
+let publicEconomicBootstrapRoutes: ReturnType<typeof createPublicEconomicBootstrapRoutes> | null =
+  null
+export function enterprisePublicEconomicBootstrapRoute(
+  id: keyof ReturnType<typeof createPublicEconomicBootstrapRoutes>,
+): NextRouteHandler {
+  return (request, context) => {
+    publicEconomicBootstrapRoutes ??= createPublicEconomicBootstrapRoutes(
+      syntheticCompanyDependencies(),
+    )
+    return publicEconomicBootstrapRoutes[id](request, context)
+  }
+}
+export function enterprisePublicElectricityRoute(
+  id: keyof ReturnType<typeof createPublicElectricityRoutes>,
+): NextRouteHandler {
+  return (request, context) => {
+    if (!publicElectricityRoutes) {
+      const deps = syntheticCompanyDependencies()
+      publicElectricityRoutes = createPublicElectricityRoutes({
+        ...deps,
+        services: createPublicElectricityServices(deps),
+      })
+    }
+    return publicElectricityRoutes[id](request, context)
+  }
+}
 let tcaRoutes: ReturnType<typeof createEnterpriseTcaRoutes> | null = null
+let publicMacroRoutes: ReturnType<typeof createPublicMacroRoutes> | null = null
+let publicGpuCloudRoutes: ReturnType<typeof createPublicGpuCloudPrepareRoutes> | null = null
+let publicGpuRoutes: ReturnType<typeof createPublicGpuRoutes> | null = null
+let publicFixedFxRoutes: ReturnType<typeof createPublicFixedFxRoutes> | null = null
+export function enterprisePublicFixedFxRoute(
+  id: keyof ReturnType<typeof createPublicFixedFxRoutes>,
+): NextRouteHandler {
+  return async (request, context) => {
+    if (!publicFixedFxRoutes) {
+      const deps = syntheticCompanyDependencies(),
+        database = getDatabase(getServerContainer().config)
+      if (!database.ok) throw new PlatformError('PLATFORM_NOT_CONFIGURED')
+      const services = await createPublicFixedFxServices({
+        ...deps,
+        database: database.db,
+        observationUnitOfWork: deps.unitOfWork,
+      })
+      publicFixedFxRoutes = createPublicFixedFxRoutes({ ...deps, services })
+    }
+    return publicFixedFxRoutes[id](request, context)
+  }
+}
+export function enterprisePublicGpuRoute(
+  id: keyof ReturnType<typeof createPublicGpuRoutes>,
+): NextRouteHandler {
+  return (request, context) => {
+    if (!publicGpuRoutes) {
+      const deps = syntheticCompanyDependencies()
+      publicGpuRoutes = createPublicGpuRoutes({ ...deps, services: createPublicGpuServices(deps) })
+    }
+    return publicGpuRoutes[id](request, context)
+  }
+}
+export function enterprisePublicGpuCloudPrepareRoute(
+  id: keyof ReturnType<typeof createPublicGpuCloudPrepareRoutes>,
+): NextRouteHandler {
+  return (request, context) => {
+    if (!publicGpuCloudRoutes) {
+      const deps = syntheticCompanyDependencies()
+      publicGpuCloudRoutes = createPublicGpuCloudPrepareRoutes({
+        ...deps,
+        company: new PrepareSyntheticCloudGpuAlternative(deps),
+      })
+    }
+    return publicGpuCloudRoutes[id](request, context)
+  }
+}
+let sensitivityAxesRoutes: ReturnType<typeof createDecisionSensitivityAxesRoutes> | null = null
+function sensitivityAxesDependencies() {
+  const deps = syntheticCompanyDependencies(),
+    catalog = getServerContainer().catalog
+  if (!catalog) throw new PlatformError('PLATFORM_NOT_CONFIGURED')
+  const { sensitivity } = createDecisionAnalysisServices(enterpriseDependencies())
+  return { ...deps, sensitivity, referenceData: catalog.referenceData }
+}
+export function enterpriseDecisionSensitivityAxesRoute(
+  id: keyof ReturnType<typeof createDecisionSensitivityAxesRoutes>,
+): NextRouteHandler {
+  return (request, context) => {
+    if (!sensitivityAxesRoutes) {
+      sensitivityAxesRoutes = createDecisionSensitivityAxesRoutes(sensitivityAxesDependencies())
+    }
+    return sensitivityAxesRoutes[id](request, context)
+  }
+}
+export function enterprisePublicMacroRoute(
+  id: keyof ReturnType<typeof createPublicMacroRoutes>,
+): NextRouteHandler {
+  return (request, context) => {
+    if (!publicMacroRoutes) {
+      const deps = syntheticCompanyDependencies()
+      publicMacroRoutes = createPublicMacroRoutes({
+        ...deps,
+        services: createPublicMacroServices(deps),
+      })
+    }
+    return publicMacroRoutes[id](request, context)
+  }
+}
 let tcaLedgerRoutes: ReturnType<typeof createEnterpriseTcaLedgerRoutes> | null = null
 let sharedResourceRoutes: ReturnType<typeof createSharedResourceLedgerRoutes> | null = null
 export function enterpriseSharedResourceLedgerRoute(
@@ -322,13 +524,98 @@ export function enterpriseDecisionWorkItemRoute(
   }
 }
 let decisionHomeRoute: ReturnType<typeof createDecisionHomeRoute> | null = null
+let decisionEvaluationOptionsRoute: ReturnType<typeof createDecisionEvaluationOptionsRoute> | null =
+  null
+export const enterpriseDecisionEvaluationOptionsRoute: NextRouteHandler = (request, context) => {
+  decisionEvaluationOptionsRoute ??= createDecisionEvaluationOptionsRoute(enterpriseDependencies())
+  return decisionEvaluationOptionsRoute(request, context)
+}
 let decisionReviewRoutes: ReturnType<typeof createDecisionReviewRoutes> | null = null
 let decisionReviewViewRoute: ReturnType<typeof createDecisionReviewViewRoute> | null = null
+let investmentCommandOptionsRoute: ReturnType<typeof createInvestmentCommandOptionsRoute> | null =
+  null
+export const enterpriseInvestmentCommandOptionsRoute: NextRouteHandler = (request, context) => {
+  investmentCommandOptionsRoute ??= createInvestmentCommandOptionsRoute(enterpriseDependencies())
+  return investmentCommandOptionsRoute(request, context)
+}
+let paymentClassificationRoutes: ReturnType<typeof createPaymentClassificationRoutes> | null = null
+export function enterprisePaymentClassificationRoute(
+  id: keyof ReturnType<typeof createPaymentClassificationRoutes>,
+): NextRouteHandler {
+  return (request, context) => {
+    paymentClassificationRoutes ??= createPaymentClassificationRoutes(enterpriseDependencies())
+    return paymentClassificationRoutes[id](request, context)
+  }
+}
 export const enterpriseDecisionReviewViewRoute: NextRouteHandler = (request, context) => {
   decisionReviewViewRoute ??= createDecisionReviewViewRoute(enterpriseObservationDependencies())
   return decisionReviewViewRoute(request, context)
 }
+let decisionFollowupViewRoute: ReturnType<typeof createDecisionFollowupViewRoute> | null = null
+let decisionFollowupRoutes: ReturnType<typeof createDecisionFollowupRoutes> | null = null
+let derivedCsvRoutes: ReturnType<typeof createEnterpriseDerivedCsvRoutes> | null = null
+export function enterpriseDerivedCsvRoute(
+  id: keyof ReturnType<typeof createEnterpriseDerivedCsvRoutes>,
+): NextRouteHandler {
+  return (request, context) => {
+    if (!derivedCsvRoutes) {
+      const deps = enterpriseObservationDependencies(),
+        services = createDecisionFollowupServices(deps.unitOfWork, {
+          ...deps,
+          decisions: new EnterpriseDecisions(deps),
+        })
+      derivedCsvRoutes = createEnterpriseDerivedCsvRoutes({
+        ...deps,
+        comparisons: services.comparisons,
+        attributions: services.attributions,
+      })
+    }
+    return derivedCsvRoutes[id](request, context)
+  }
+}
+export function enterpriseDecisionFollowupRoute(
+  id: keyof ReturnType<typeof createDecisionFollowupRoutes>,
+): NextRouteHandler {
+  return (request, context) => {
+    if (!decisionFollowupRoutes) {
+      const deps = enterpriseObservationDependencies()
+      decisionFollowupRoutes = createDecisionFollowupRoutes({
+        ...deps,
+        services: createDecisionFollowupServices(deps.unitOfWork, {
+          ...deps,
+          decisions: new EnterpriseDecisions(deps),
+        }),
+      })
+    }
+    return decisionFollowupRoutes[id](request, context)
+  }
+}
+export const enterpriseDecisionFollowupViewRoute: NextRouteHandler = (request, context) => {
+  if (!decisionFollowupViewRoute) {
+    const deps = enterpriseObservationDependencies()
+    const services = createDecisionFollowupServices(deps.unitOfWork, {
+      ...deps,
+      decisions: new EnterpriseDecisions(deps),
+    })
+    decisionFollowupViewRoute = createDecisionFollowupViewRoute({
+      ...deps,
+      comparisons: services.comparisons,
+      attributions: services.attributions,
+      settings: new PrepareSyntheticCompanySettings(syntheticCompanyDependencies()),
+    })
+  }
+  return decisionFollowupViewRoute(request, context)
+}
 let decisionExecutionRoutes: ReturnType<typeof createDecisionExecutionRoutes> | null = null
+let decisionCommercialRoutes: ReturnType<typeof createDecisionCommercialRoutes> | null = null
+export function enterpriseDecisionCommercialRoute(
+  id: keyof ReturnType<typeof createDecisionCommercialRoutes>,
+): NextRouteHandler {
+  return (request, context) => {
+    decisionCommercialRoutes ??= createDecisionCommercialRoutes(enterpriseObservationDependencies())
+    return decisionCommercialRoutes[id](request, context)
+  }
+}
 export function enterpriseDecisionExecutionRoute(
   id: keyof ReturnType<typeof createDecisionExecutionRoutes>,
 ): NextRouteHandler {
@@ -441,11 +728,54 @@ export function enterpriseServiceRoute(
 let decisionRoutes: ReturnType<typeof createEnterpriseDecisionRoutes> | null = null
 let decisionViewRoutes: ReturnType<typeof createEnterpriseDecisionViewRoutes> | null = null
 let analysisJobRoutes: ReturnType<typeof createDecisionAnalysisJobRoutes> | null = null
+let supplyChainAnalysisRoutes: ReturnType<typeof createSupplyChainAnalysisRoutes> | null = null
+export function enterpriseSupplyChainAnalysisRoute(
+  id: keyof ReturnType<typeof createSupplyChainAnalysisRoutes>,
+): NextRouteHandler {
+  return (request, context) => {
+    supplyChainAnalysisRoutes ??= createSupplyChainAnalysisRoutes(enterpriseDependencies())
+    return supplyChainAnalysisRoutes[id](request, context)
+  }
+}
+let rolePhaseRoutes: ReturnType<typeof createDecisionRolePhaseRoutes> | null = null
+export function enterpriseDecisionRolePhaseRoute(
+  id: keyof ReturnType<typeof createDecisionRolePhaseRoutes>,
+): NextRouteHandler {
+  return (request, context) => {
+    if (!rolePhaseRoutes) {
+      const common = enterpriseDependencies(),
+        observation = enterpriseObservationDependencies()
+      const { decisions, sensitivity } = createDecisionAnalysisServices(common)
+      rolePhaseRoutes = createDecisionRolePhaseRoutes({
+        ...observation,
+        options: new ReadDecisionLaborOptions({ ...common, decisions, hydrator: sensitivity }),
+        roleSource: createSyntheticCompanyRolePhaseSource({
+          ...observation,
+          evidence: {
+            uow: common.unitOfWork,
+            clock: common.clock,
+            ids: common.ids,
+            hasher: common.hasher,
+          },
+        }),
+      })
+    }
+    return rolePhaseRoutes[id](request, context)
+  }
+}
 export function enterpriseDecisionAnalysisJobRoute(
   id: keyof ReturnType<typeof createDecisionAnalysisJobRoutes>,
 ): NextRouteHandler {
   return (request, context) => {
-    analysisJobRoutes ??= createDecisionAnalysisJobRoutes(enterpriseDependencies())
+    if (!analysisJobRoutes) {
+      const common = enterpriseDependencies()
+      const multiAxis = new HydrateDecisionMultiAxisSensitivity({
+        ...common,
+        evaluateAtArtifact: evaluateDecisionMultiAxisAtArtifact,
+        axes: createDecisionSensitivityAxesService(sensitivityAxesDependencies()),
+      })
+      analysisJobRoutes = createDecisionAnalysisJobRoutes(common, { multiAxis })
+    }
     return analysisJobRoutes[id](request, context)
   }
 }
@@ -509,6 +839,22 @@ export function enterpriseDecisionComparisonGraphRoute(
   }
 }
 
+let evidenceTransferRoutes: ReturnType<typeof createEvidenceTransferRoutes> | null = null
+export function enterpriseEvidenceTransferRoute(
+  id: keyof ReturnType<typeof createEvidenceTransferRoutes>,
+): NextRouteHandler {
+  return (request, context) => {
+    if (!evidenceTransferRoutes) {
+      const deps = enterpriseDependencies()
+      const transfers = new EnterpriseEvidenceTransfers({
+        ...deps,
+        decisions: new EnterpriseDecisions(deps),
+      })
+      evidenceTransferRoutes = createEvidenceTransferRoutes({ ...deps, transfers })
+    }
+    return evidenceTransferRoutes[id](request, context)
+  }
+}
 export function enterpriseDecisionRoute(
   id: keyof ReturnType<typeof createEnterpriseDecisionRoutes>,
 ): NextRouteHandler {

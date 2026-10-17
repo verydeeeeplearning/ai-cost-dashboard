@@ -1,9 +1,10 @@
 'use client'
 
 import Link from 'next/link'
-import { Children, cloneElement, isValidElement, type ReactNode } from 'react'
+import { Children, cloneElement, isValidElement, useId, type ReactNode } from 'react'
 import { EnterpriseIcon } from './enterprise-shell'
 import styles from './screens.module.css'
+import { usePresentationNavigation } from './presentation-navigation-context'
 
 export function formatScreenAmount(value: string) {
   const [integer, fraction] = value.split('.')
@@ -41,7 +42,7 @@ export function ScreenNotice({
       <EnterpriseIcon name={warning ? 'warning' : 'info'} />
       <div>
         <strong>{title}</strong>
-        {children && <p>{children}</p>}
+        {children && <div className={styles.noticeBody}>{children}</div>}
       </div>
     </div>
   )
@@ -55,10 +56,11 @@ export function ScreenLink({
   readonly children: ReactNode
   readonly primary?: boolean
 }) {
+  const NavigationLink = usePresentationNavigation() ? 'a' : Link
   return (
-    <Link className={primary ? styles.primary : styles.button} href={href}>
+    <NavigationLink className={primary ? styles.primary : styles.button} href={href}>
       {children}
-    </Link>
+    </NavigationLink>
   )
 }
 export function ScreenAction({
@@ -72,16 +74,20 @@ export function ScreenAction({
   readonly unavailable?: boolean
   readonly unavailableReason?: string
 }) {
+  const reasonId = useId()
   return (
-    <button
-      className={styles.button}
-      type="button"
-      onClick={onClick}
-      disabled={unavailable}
-      title={unavailable ? unavailableReason : undefined}
-    >
-      {children}
-    </button>
+    <>
+      <button
+        className={styles.button}
+        type="button"
+        onClick={onClick}
+        disabled={unavailable}
+        aria-describedby={unavailable ? reasonId : undefined}
+      >
+        {children}
+      </button>
+      {unavailable && <span id={reasonId}>{unavailableReason}</span>}
+    </>
   )
 }
 export function ScreenTable({

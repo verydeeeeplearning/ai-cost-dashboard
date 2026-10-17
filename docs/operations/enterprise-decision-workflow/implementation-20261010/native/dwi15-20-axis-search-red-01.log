@@ -1,0 +1,25 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/domain/enterprise/decision-multi-axis-sensitivity.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/domain/enterprise/decision-multi-axis-sensitivity.test.ts [ test/unit/domain/enterprise/decision-multi-axis-sensitivity.test.ts ]
+Error: Cannot find package '@/domain/enterprise/decision-axis-sensitivity-search' imported from C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/unit/domain/enterprise/decision-multi-axis-sensitivity.test.ts
+ ❯ test/unit/domain/enterprise/decision-multi-axis-sensitivity.test.ts:10:1
+      8| } from '@/domain/enterprise/decision-multi-axis-sensitivity'
+      9| import { sensitivityModel, sensitivityAlternative } from '../../../sup…
+     10| import { calculateDecisionAxisSensitivity } from '@/domain/enterprise/…
+       | ^
+     11|
+     12| const won = (v: string) => Money.of(Decimal.parse(v), 'KRW')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  07:07:44
+   Duration  454ms (worker 96%, environment 4%)
+

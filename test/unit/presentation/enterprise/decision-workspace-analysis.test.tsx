@@ -8,6 +8,103 @@ import { decisionWorkspaceScreenFixture } from '../../../support/decision-worksp
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } })
 describe('저장된 분석의 화면 복원·권한 회수', () => {
+  it.each(['fx_rate', 'assumption_scenarios'] as const)(
+    '새 %s 분석에는 서버 범위와 별도 정책 pin을 전달합니다',
+    async (axis) => {
+      const view = await decisionWorkspaceScreenFixture(),
+        bodies: Record<string, unknown>[] = []
+      const pin = {
+        evidenceRevisionId: '00000000-0000-4000-8000-000000000880',
+        payloadHash: 'b'.repeat(64),
+        modelSourceManifestHash: 'a'.repeat(64),
+      }
+      const parameters = {
+        axis: 'monthly_demand',
+        values: ['50000', '100000', '200000'],
+        searchResolution: '1',
+      }
+      const status = {
+        format: 'ai-cost-dashboard/decision-analysis-status',
+        context: view.context,
+        startAvailable: { cost_graphs: true, sensitivity: true },
+        comparisonEvaluations: [],
+        jobs: { cost_graphs: null, sensitivity: null },
+        sensitivityModel: { parameters, publicSources: [] },
+      }
+      const fixed = {
+        format: 'ai-cost-dashboard/decision-sensitivity-axes',
+        context: {
+          ...view.context,
+          evaluationFingerprint: view.basis.fingerprint,
+          modelSourceManifestHash: pin.modelSourceManifestHash,
+        },
+        syntheticDependency: true,
+        fixedPolicy: { ...pin },
+        axes: [
+          {
+            axis,
+            label: '비교 가정',
+            unit: '단위',
+            reason: '회사가 명시한 범위입니다.',
+            low: '1200',
+            base: '1300',
+            high: '1400',
+            validDomain: { min: '1000', max: '1600' },
+            allowed: true,
+            reasonCode: null,
+          },
+        ],
+        scenarios: [
+          {
+            id: 'allowed-low',
+            label: '낮음',
+            demand: '100000',
+            wageMultiplier: '0.8',
+            usdFxRate: '1200',
+            gpuUtilization: null,
+          },
+          {
+            id: 'allowed-high',
+            label: '높음',
+            demand: '120000',
+            wageMultiplier: '1.2',
+            usdFxRate: '1400',
+            gpuUtilization: null,
+          },
+        ],
+        actions: { prepare: { allowed: false }, enqueue: { allowed: true } },
+      }
+      const api = new PlatformApiClient({
+        getToken: async () => 'synthetic-test-token',
+        fetcher: vi.fn(async (url, init) => {
+          if (init?.method === 'POST') {
+            bodies.push(JSON.parse(String(init.body)))
+            return json({ code: 'INTERNAL_ERROR' }, 500)
+          }
+          return json(String(url).includes('/sensitivity-axes?') ? fixed : status)
+        }),
+      })
+      render(<DecisionWorkspaceAnalysis api={api} view={view} canEvaluate onDenied={vi.fn()} />)
+      fireEvent.click(await screen.findByRole('button', { name: '변화 가정 확인' }))
+      const run = await screen.findByRole('button', { name: '선택한 변화 영향 분석' })
+      fireEvent.click(run)
+      await screen.findByRole('alert')
+      expect(bodies[0]).toMatchObject({
+        analysisKind: 'sensitivity',
+        axisPolicyPin: pin,
+        parameters:
+          axis === 'fx_rate'
+            ? { axis, values: ['1200', '1300', '1400'], searchResolution: '1' }
+            : {
+                axis,
+                values: [],
+                searchResolution: null,
+                scenarioIds: ['allowed-low', 'allowed-high'],
+              },
+      })
+      expect(bodies[0]).not.toHaveProperty('amount')
+    },
+  )
   it('고정 모델의 수요 범위로 분석을 접수하고 공개 출처를 표시합니다', async () => {
     const view = await decisionWorkspaceScreenFixture()
     const parameters = {

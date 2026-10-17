@@ -1,0 +1,67 @@
+--- before/test/unit/presentation/enterprise/server-tca-panel.test.tsx
++++ current/test/unit/presentation/enterprise/server-tca-panel.test.tsx
+@@ -98,9 +98,64 @@
+       <ServerTcaPanel
+         {...props}
+         file={{ fileName: 'fixed.csv', mimeType: 'text/csv', content: view.fingerprint }}
++        fileReference={{ runId: view.runId, fingerprint: view.fingerprint, projection: 'full' }}
+       />,
+     )
+     expect(screen.getByLabelText('서버 CSV 본문')).toHaveValue(view.fingerprint)
++  })
++  it('다른 실행·지문·권한·처리 상태의 이전 CSV는 고정 근거 표시에서 숨긴다', () => {
++    const reference = {
++      runId: view.runId,
++      fingerprint: view.fingerprint,
++      projection: 'full' as const,
++    }
++    const props = {
++      initial: scenario,
++      view,
++      preview: null,
++      file: { fileName: 'fixed.csv', mimeType: 'text/csv', content: view.fingerprint },
++      fileReference: reference,
++      busy: false,
++      actions,
++      fixedResult: <p>현재 권한 근거</p>,
++    }
++    const { rerender } = render(<ServerTcaPanel {...props} />)
++    expect(screen.getByLabelText('서버 CSV 본문')).toHaveValue(view.fingerprint)
++    for (const changed of [
++      { fileReference: undefined },
++      { fileReference: { ...reference, runId: 'another-run' } },
++      { fileReference: { ...reference, fingerprint: 'f'.repeat(64) } },
++      { view: null },
++      { view: { ...view, access: 'restricted' as const, document: null } },
++      { busy: true },
++      { exportBlockedReason: '새 경계를 고정해야 합니다.' },
++    ]) {
++      rerender(<ServerTcaPanel {...props} {...changed} />)
++      expect(screen.queryByLabelText('서버 CSV 본문')).not.toBeInTheDocument()
++      expect(screen.queryByText(/fixed.csv/)).not.toBeInTheDocument()
++    }
++    rerender(<ServerTcaPanel {...props} />)
++    expect(screen.getByLabelText('서버 CSV 본문')).toHaveValue(view.fingerprint)
++  })
++  it('현재 제한 projection에 맞춰 서버가 내보낸 메타 CSV는 표시한다', () => {
++    render(
++      <ServerTcaPanel
++        initial={scenario}
++        view={{ ...view, access: 'restricted', document: null }}
++        preview={null}
++        file={{ fileName: 'restricted.csv', mimeType: 'text/csv', content: 'RESTRICTED_METADATA' }}
++        fileReference={{
++          runId: view.runId,
++          fingerprint: view.fingerprint,
++          projection: 'restricted',
++        }}
++        busy={false}
++        actions={actions}
++        fixedResult={<p>현재 제한 근거</p>}
++      />,
++    )
++    expect(screen.getByLabelText('서버 CSV 본문')).toHaveValue('RESTRICTED_METADATA')
++    expect(screen.getByRole('button', { name: '서버 전체 CSV 받기' })).toBeDisabled()
+   })
+   it('새 경계의 고정 결과를 기다리는 동안 전체 CSV 동작과 차단 이유를 표시한다', () => {
+     render(

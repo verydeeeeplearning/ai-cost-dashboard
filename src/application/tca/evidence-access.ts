@@ -8,6 +8,7 @@ import type { EnterpriseSourceKind } from '@/domain/enterprise/context'
 import { decideEnterpriseSourceUse } from '@/domain/enterprise/source-rights'
 import { tcaDecisionInputReferences } from './decision-input-access'
 import { readTcaEvidenceBindings, type TcaFixedEvidence } from './fixed-evidence'
+import { PUBLIC_GPU_PROFILE_LINE_PREFIX } from '@/application/enterprise/public-gpu-proof'
 
 export const enterpriseDataKindForSource = (source: EnterpriseSourceKind): EnterpriseDataKind =>
   source === 'organization_invoice'
@@ -23,8 +24,25 @@ export async function requireTcaEvidenceAccess(
   context: RequestContext,
   boundary: CostBoundaryRevision,
   lines: readonly CostLineRevision[],
-  purpose: 'read' | 'process',
+  purpose: 'read' | 'process' | 'internal_report',
 ): Promise<readonly TcaFixedEvidence[]> {
+  if (lines.some((line) => line.sourceLineKey.startsWith(PUBLIC_GPU_PROFILE_LINE_PREFIX))) {
+    if (!tx.publicGpuCostAccess) throw new PlatformError('ENGINE_VERSION_UNAVAILABLE')
+    await tx.publicGpuCostAccess.requireAccess(context, boundary, lines, purpose)
+  }
+  if (
+    lines.some((line) =>
+      line.tags.some(
+        (tag) =>
+          tag.startsWith('historical-public-electricity') ||
+          tag.startsWith('electricity-profile/') ||
+          tag.startsWith('electricity-tariff/'),
+      ),
+    )
+  ) {
+    if (!tx.publicElectricityCostAccess) throw new PlatformError('ENGINE_VERSION_UNAVAILABLE')
+    await tx.publicElectricityCostAccess.requireAccess(context, boundary, lines, purpose)
+  }
   if (lines.some((line) => line.sourceDecisionModel !== undefined)) {
     if (!tx.decisionModelCostAccess) throw new PlatformError('ENGINE_VERSION_UNAVAILABLE')
     await tx.decisionModelCostAccess.requireAccess(context, boundary, lines, purpose)
@@ -34,7 +52,7 @@ export async function requireTcaEvidenceAccess(
       actor: context.actor,
       organizationId: boundary.organizationId,
       action: 'enterprise.read',
-      references: await tcaDecisionInputReferences(tx, boundary, lines),
+      references: await tcaDecisionInputReferences(tx, boundary, lines, context, purpose),
     })
   }
   if (boundary.fxPolicyRevisionId !== null) {
@@ -115,6 +133,13 @@ export async function requireTcaEvidenceAccess(
         !decideEnterpriseSourceUse(rights, 'read', context.now.toISOString()).allowed
       )
         throw new PlatformError('EVIDENCE_ACCESS_REVOKED')
+      if (purpose === 'internal_report')
+        await tx.evidence.requireCurrentRights(
+          source.context,
+          source.id,
+          ['read', 'internal_report'],
+          context.now.toISOString(),
+        )
       result.push(fixed)
     }
   }

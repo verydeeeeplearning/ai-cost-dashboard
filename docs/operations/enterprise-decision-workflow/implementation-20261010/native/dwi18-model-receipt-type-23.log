@@ -1,0 +1,10 @@
+
+> ai-cost-dashboard@0.1.0 typecheck C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> tsc --noEmit
+
+test/unit/presentation/enterprise/decision-workflow-routing.test.tsx(27,76): error TS2353: Object literal may only specify known properties, and 'searchParams' does not exist in type '{ readonly params: Promise<{ organizationId: string; caseId: string; }>; }'.
+test/unit/presentation/enterprise/decision-workflow-routing.test.tsx(32,72): error TS2353: Object literal may only specify known properties, and 'searchParams' does not exist in type '{ readonly params: Promise<{ organizationId: string; }>; }'.
+test/unit/presentation/enterprise/decision-workflow-routing.test.tsx(37,76): error TS2353: Object literal may only specify known properties, and 'searchParams' does not exist in type '{ readonly params: Promise<{ organizationId: string; caseId: string; }>; }'.
+test/unit/presentation/enterprise/decision-workflow-routing.test.tsx(38,94): error TS2353: Object literal may only specify known properties, and 'searchParams' does not exist in type '{ readonly params: Promise<{ organizationId: string; caseId: string; }>; }'.
+test/unit/presentation/enterprise/decision-workflow-routing.test.tsx(43,88): error TS2353: Object literal may only specify known properties, and 'searchParams' does not exist in type '{ readonly params: Promise<{ organizationId: string; caseId: string; }>; }'.
+ ELIFECYCLE  Command failed with exit code 2.

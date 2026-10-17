@@ -1,0 +1,350 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/application/enterprise/supply-chain-domestic-costs.test.ts (9 tests | 8 failed) 12ms
+   ❯ 등록 공급 구성의 국내 원가와 별도 현금 (9)
+     × V04의 2개 인스턴스·16물리칩 임대는 40USD이며 GPU 수를 다시 곱하지 않습니다 5ms
+     × 임대 포함 전력은 별도 원가에 포함하지 않고 원 입력을 보존합니다 1ms
+     × 요금 일부가 없으면 알려진 에너지 부분합과 전체 요금 미확인을 유지합니다 0ms
+     × V04의 2개 replica IT14kW·PUE1.2는 16.8kWh의 1680원 부분합입니다 1ms
+     × E09의 IT2kW에 PUE1.5를 한 번 적용하고 요금과 시설 경계를 구분합니다 1ms
+     × 같은 날짜·방향 FX만 적용하고 부재 시 원통화와 국내 임금 비용을 보존합니다 0ms
+     × 공개 임금에 이미 포함된 부담을 다시 가산하지 않고 미확인 부담을 0으로 채우지 않습니다 0ms
+     × 장비 1개월 관리 원가와 초기 지급은 별도 값이며 합산하지 않습니다 1ms
+ ❯ |node| test/unit/domain/enterprise/token-supply-chain-cost.test.ts (15 tests | 13 failed) 28ms
+   ❯ 전체 청구와 같은 집단의 직접 공동 결과 원가 (9)
+     × trace 없는 확인 청구와 credit은 5USD이며 직접 joint 2건당 2.5USD입니다 18ms
+     × joint 0을 요청 수로 대체하지 않습니다 1ms
+     × 주변 합격률이나 합성 가정 joint를 직접 관측으로 만들지 않습니다 1ms
+     × 같은 fact 재전송은 비용을 늘리지 않습니다 1ms
+     × 서로 다른 원천의 같은 사건 키는 명시 대사 전 합산하지 않습니다 1ms
+     × 같은 키라도 별도 실제 청구 사건으로 확인되면 모두 셉니다 1ms
+     × 미확인 검수비는 부분합과 완전 총액을 구분합니다 1ms
+     × 이미 net 청구에 포함된 credit을 다시 빼지 않습니다 0ms
+     × basis와 통화를 다른 합계에 섞지 않습니다 1ms
+   ❯ cache와 reasoning의 포함 관계 과금 (6)
+     × 포함된 cache와 reasoning을 중복 청구하지 않습니다 0ms
+     × 포함 관계가 없으면 세부 과금 총액은 미확인입니다 0ms
+     × cache write의 포함과 추가 부과를 read와 별도로 계산합니다 0ms
+     × 100k input/80k cache·20k output/reasoning10k는 0.216USD입니다 1ms
+ ❯ |node| test/unit/application/enterprise/registered-workload-result.test.ts (0 test)
+ ❯ |node| test/unit/infrastructure/enterprise/workload-result-binding-schema.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/application/enterprise/registered-workload-result.test.ts [ test/unit/application/enterprise/registered-workload-result.test.ts ]
+Error: Cannot find package '@/application/enterprise/registered-workload-result' imported from C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/unit/application/enterprise/registered-workload-result.test.ts
+ ❯ test/unit/application/enterprise/registered-workload-result.test.ts:3:1
+      1| import { createHash } from 'node:crypto'
+      2| import { describe, expect, it } from 'vitest'
+      3| import { resolveRegisteredWorkloadResult } from '@/application/enterpr…
+       | ^
+      4| import { enterpriseRevisionHash } from '@/application/enterprise/revis…
+      5| import type { WorkloadResultMetadata } from '@/domain/enterprise/workl…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/23]⎯
+
+ FAIL  |node| test/unit/infrastructure/enterprise/workload-result-binding-schema.test.ts [ test/unit/infrastructure/enterprise/workload-result-binding-schema.test.ts ]
+Error: Cannot find package '@/infrastructure/persistence/workload-result-binding-schema' imported from C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/unit/infrastructure/enterprise/workload-result-binding-schema.test.ts
+ ❯ test/unit/infrastructure/enterprise/workload-result-binding-schema.test.ts:6:1
+      4| import { alternativeRevisionSchema, serializeAlternativeRevision, comp…
+      5| import { measurementDatasetRevisionSchema } from '@/infrastructure/per…
+      6| import { workloadResultMetadataSchema } from '@/infrastructure/persist…
+       | ^
+      7| import { measurementDataset, outcomeRow } from '../../../support/enter…
+      8| import { makeAlternative } from '../../domain/enterprise/decision-fixt…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/23]⎯
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 21 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/application/enterprise/supply-chain-domestic-costs.test.ts > 등록 공급 구성의 국내 원가와 별도 현금 > V04의 2개 인스턴스·16물리칩 임대는 40USD이며 GPU 수를 다시 곱하지 않습니다
+InvalidInputError: 고정 공급 원가와 현금의 별도 계산이 필요합니다.
+ ❯ projectSupplyChainDomesticCosts src/application/enterprise/supply-chain-domestic-costs.ts:67:9
+     65| ): SupplyChainDomesticCostResult {
+     66|   void input
+     67|   throw new InvalidInputError('costs', '고정 공급 원가와 현금의 별도 계산이 필요합니다.')
+       |         ^
+     68| }
+     69|
+ ❯ test/unit/application/enterprise/supply-chain-domestic-costs.test.ts:42:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/23]⎯
+
+ FAIL  |node| test/unit/application/enterprise/supply-chain-domestic-costs.test.ts > 등록 공급 구성의 국내 원가와 별도 현금 > 임대 포함 전력은 별도 원가에 포함하지 않고 원 입력을 보존합니다
+InvalidInputError: 고정 공급 원가와 현금의 별도 계산이 필요합니다.
+ ❯ projectSupplyChainDomesticCosts src/application/enterprise/supply-chain-domestic-costs.ts:67:9
+     65| ): SupplyChainDomesticCostResult {
+     66|   void input
+     67|   throw new InvalidInputError('costs', '고정 공급 원가와 현금의 별도 계산이 필요합니다.')
+       |         ^
+     68| }
+     69|
+ ❯ test/unit/application/enterprise/supply-chain-domestic-costs.test.ts:54:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/23]⎯
+
+ FAIL  |node| test/unit/application/enterprise/supply-chain-domestic-costs.test.ts > 등록 공급 구성의 국내 원가와 별도 현금 > 요금 일부가 없으면 알려진 에너지 부분합과 전체 요금 미확인을 유지합니다
+InvalidInputError: 고정 공급 원가와 현금의 별도 계산이 필요합니다.
+ ❯ projectSupplyChainDomesticCosts src/application/enterprise/supply-chain-domestic-costs.ts:67:9
+     65| ): SupplyChainDomesticCostResult {
+     66|   void input
+     67|   throw new InvalidInputError('costs', '고정 공급 원가와 현금의 별도 계산이 필요합니다.')
+       |         ^
+     68| }
+     69|
+ ❯ test/unit/application/enterprise/supply-chain-domestic-costs.test.ts:64:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/23]⎯
+
+ FAIL  |node| test/unit/application/enterprise/supply-chain-domestic-costs.test.ts > 등록 공급 구성의 국내 원가와 별도 현금 > V04의 2개 replica IT14kW·PUE1.2는 16.8kWh의 1680원 부분합입니다
+InvalidInputError: 고정 공급 원가와 현금의 별도 계산이 필요합니다.
+ ❯ projectSupplyChainDomesticCosts src/application/enterprise/supply-chain-domestic-costs.ts:67:9
+     65| ): SupplyChainDomesticCostResult {
+     66|   void input
+     67|   throw new InvalidInputError('costs', '고정 공급 원가와 현금의 별도 계산이 필요합니다.')
+       |         ^
+     68| }
+     69|
+ ❯ test/unit/application/enterprise/supply-chain-domestic-costs.test.ts:80:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/23]⎯
+
+ FAIL  |node| test/unit/application/enterprise/supply-chain-domestic-costs.test.ts > 등록 공급 구성의 국내 원가와 별도 현금 > E09의 IT2kW에 PUE1.5를 한 번 적용하고 요금과 시설 경계를 구분합니다
+InvalidInputError: 고정 공급 원가와 현금의 별도 계산이 필요합니다.
+ ❯ projectSupplyChainDomesticCosts src/application/enterprise/supply-chain-domestic-costs.ts:67:9
+     65| ): SupplyChainDomesticCostResult {
+     66|   void input
+     67|   throw new InvalidInputError('costs', '고정 공급 원가와 현금의 별도 계산이 필요합니다.')
+       |         ^
+     68| }
+     69|
+ ❯ test/unit/application/enterprise/supply-chain-domestic-costs.test.ts:104:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/23]⎯
+
+ FAIL  |node| test/unit/application/enterprise/supply-chain-domestic-costs.test.ts > 등록 공급 구성의 국내 원가와 별도 현금 > 같은 날짜·방향 FX만 적용하고 부재 시 원통화와 국내 임금 비용을 보존합니다
+InvalidInputError: 고정 공급 원가와 현금의 별도 계산이 필요합니다.
+ ❯ projectSupplyChainDomesticCosts src/application/enterprise/supply-chain-domestic-costs.ts:67:9
+     65| ): SupplyChainDomesticCostResult {
+     66|   void input
+     67|   throw new InvalidInputError('costs', '고정 공급 원가와 현금의 별도 계산이 필요합니다.')
+       |         ^
+     68| }
+     69|
+ ❯ test/unit/application/enterprise/supply-chain-domestic-costs.test.ts:128:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/23]⎯
+
+ FAIL  |node| test/unit/application/enterprise/supply-chain-domestic-costs.test.ts > 등록 공급 구성의 국내 원가와 별도 현금 > 공개 임금에 이미 포함된 부담을 다시 가산하지 않고 미확인 부담을 0으로 채우지 않습니다
+InvalidInputError: 고정 공급 원가와 현금의 별도 계산이 필요합니다.
+ ❯ projectSupplyChainDomesticCosts src/application/enterprise/supply-chain-domestic-costs.ts:67:9
+     65| ): SupplyChainDomesticCostResult {
+     66|   void input
+     67|   throw new InvalidInputError('costs', '고정 공급 원가와 현금의 별도 계산이 필요합니다.')
+       |         ^
+     68| }
+     69|
+ ❯ estimate test/unit/application/enterprise/supply-chain-domestic-costs.test.ts:142:66
+ ❯ test/unit/application/enterprise/supply-chain-domestic-costs.test.ts:147:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/23]⎯
+
+ FAIL  |node| test/unit/application/enterprise/supply-chain-domestic-costs.test.ts > 등록 공급 구성의 국내 원가와 별도 현금 > 장비 1개월 관리 원가와 초기 지급은 별도 값이며 합산하지 않습니다
+InvalidInputError: 고정 공급 원가와 현금의 별도 계산이 필요합니다.
+ ❯ projectSupplyChainDomesticCosts src/application/enterprise/supply-chain-domestic-costs.ts:67:9
+     65| ): SupplyChainDomesticCostResult {
+     66|   void input
+     67|   throw new InvalidInputError('costs', '고정 공급 원가와 현금의 별도 계산이 필요합니다.')
+       |         ^
+     68| }
+     69|
+ ❯ test/unit/application/enterprise/supply-chain-domestic-costs.test.ts:178:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/23]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/token-supply-chain-cost.test.ts > 전체 청구와 같은 집단의 직접 공동 결과 원가 > trace 없는 확인 청구와 credit은 5USD이며 직접 joint 2건당 2.5USD입니다
+InvalidInputError: 공급망 비용의 대사 계산이 필요합니다.
+ ❯ evaluateSupplyChainObservationCosts src/domain/enterprise/token-supply-chain-cost.ts:29:9
+     27| }): { readonly totalCost: string | null; readonly amount?: string | nu…
+     28|   void input
+     29|   throw new InvalidInputError('observation', '공급망 비용의 대사 계산이 필요합니다.')
+       |         ^
+     30| }
+     31|
+ ❯ calculate test/unit/domain/enterprise/token-supply-chain-cost.test.ts:46:71
+ ❯ test/unit/domain/enterprise/token-supply-chain-cost.test.ts:54:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/23]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/token-supply-chain-cost.test.ts > 전체 청구와 같은 집단의 직접 공동 결과 원가 > joint 0을 요청 수로 대체하지 않습니다
+InvalidInputError: 공급망 비용의 대사 계산이 필요합니다.
+ ❯ evaluateSupplyChainObservationCosts src/domain/enterprise/token-supply-chain-cost.ts:29:9
+     27| }): { readonly totalCost: string | null; readonly amount?: string | nu…
+     28|   void input
+     29|   throw new InvalidInputError('observation', '공급망 비용의 대사 계산이 필요합니다.')
+       |         ^
+     30| }
+     31|
+ ❯ calculate test/unit/domain/enterprise/token-supply-chain-cost.test.ts:46:71
+ ❯ test/unit/domain/enterprise/token-supply-chain-cost.test.ts:59:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/23]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/token-supply-chain-cost.test.ts > 전체 청구와 같은 집단의 직접 공동 결과 원가 > 주변 합격률이나 합성 가정 joint를 직접 관측으로 만들지 않습니다
+InvalidInputError: 공급망 비용의 대사 계산이 필요합니다.
+ ❯ evaluateSupplyChainObservationCosts src/domain/enterprise/token-supply-chain-cost.ts:29:9
+     27| }): { readonly totalCost: string | null; readonly amount?: string | nu…
+     28|   void input
+     29|   throw new InvalidInputError('observation', '공급망 비용의 대사 계산이 필요합니다.')
+       |         ^
+     30| }
+     31|
+ ❯ calculate test/unit/domain/enterprise/token-supply-chain-cost.test.ts:46:71
+ ❯ test/unit/domain/enterprise/token-supply-chain-cost.test.ts:65:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/23]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/token-supply-chain-cost.test.ts > 전체 청구와 같은 집단의 직접 공동 결과 원가 > 같은 fact 재전송은 비용을 늘리지 않습니다
+InvalidInputError: 공급망 비용의 대사 계산이 필요합니다.
+ ❯ evaluateSupplyChainObservationCosts src/domain/enterprise/token-supply-chain-cost.ts:29:9
+     27| }): { readonly totalCost: string | null; readonly amount?: string | nu…
+     28|   void input
+     29|   throw new InvalidInputError('observation', '공급망 비용의 대사 계산이 필요합니다.')
+       |         ^
+     30| }
+     31|
+ ❯ calculate test/unit/domain/enterprise/token-supply-chain-cost.test.ts:46:71
+ ❯ test/unit/domain/enterprise/token-supply-chain-cost.test.ts:73:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/23]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/token-supply-chain-cost.test.ts > 전체 청구와 같은 집단의 직접 공동 결과 원가 > 서로 다른 원천의 같은 사건 키는 명시 대사 전 합산하지 않습니다
+InvalidInputError: 공급망 비용의 대사 계산이 필요합니다.
+ ❯ evaluateSupplyChainObservationCosts src/domain/enterprise/token-supply-chain-cost.ts:29:9
+     27| }): { readonly totalCost: string | null; readonly amount?: string | nu…
+     28|   void input
+     29|   throw new InvalidInputError('observation', '공급망 비용의 대사 계산이 필요합니다.')
+       |         ^
+     30| }
+     31|
+ ❯ calculate test/unit/domain/enterprise/token-supply-chain-cost.test.ts:46:71
+ ❯ test/unit/domain/enterprise/token-supply-chain-cost.test.ts:79:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/23]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/token-supply-chain-cost.test.ts > 전체 청구와 같은 집단의 직접 공동 결과 원가 > 같은 키라도 별도 실제 청구 사건으로 확인되면 모두 셉니다
+InvalidInputError: 공급망 비용의 대사 계산이 필요합니다.
+ ❯ evaluateSupplyChainObservationCosts src/domain/enterprise/token-supply-chain-cost.ts:29:9
+     27| }): { readonly totalCost: string | null; readonly amount?: string | nu…
+     28|   void input
+     29|   throw new InvalidInputError('observation', '공급망 비용의 대사 계산이 필요합니다.')
+       |         ^
+     30| }
+     31|
+ ❯ calculate test/unit/domain/enterprise/token-supply-chain-cost.test.ts:46:71
+ ❯ test/unit/domain/enterprise/token-supply-chain-cost.test.ts:89:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/23]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/token-supply-chain-cost.test.ts > 전체 청구와 같은 집단의 직접 공동 결과 원가 > 미확인 검수비는 부분합과 완전 총액을 구분합니다
+InvalidInputError: 공급망 비용의 대사 계산이 필요합니다.
+ ❯ evaluateSupplyChainObservationCosts src/domain/enterprise/token-supply-chain-cost.ts:29:9
+     27| }): { readonly totalCost: string | null; readonly amount?: string | nu…
+     28|   void input
+     29|   throw new InvalidInputError('observation', '공급망 비용의 대사 계산이 필요합니다.')
+       |         ^
+     30| }
+     31|
+ ❯ calculate test/unit/domain/enterprise/token-supply-chain-cost.test.ts:46:71
+ ❯ test/unit/domain/enterprise/token-supply-chain-cost.test.ts:94:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/23]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/token-supply-chain-cost.test.ts > 전체 청구와 같은 집단의 직접 공동 결과 원가 > 이미 net 청구에 포함된 credit을 다시 빼지 않습니다
+InvalidInputError: 공급망 비용의 대사 계산이 필요합니다.
+ ❯ evaluateSupplyChainObservationCosts src/domain/enterprise/token-supply-chain-cost.ts:29:9
+     27| }): { readonly totalCost: string | null; readonly amount?: string | nu…
+     28|   void input
+     29|   throw new InvalidInputError('observation', '공급망 비용의 대사 계산이 필요합니다.')
+       |         ^
+     30| }
+     31|
+ ❯ calculate test/unit/domain/enterprise/token-supply-chain-cost.test.ts:46:71
+ ❯ test/unit/domain/enterprise/token-supply-chain-cost.test.ts:100:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/23]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/token-supply-chain-cost.test.ts > 전체 청구와 같은 집단의 직접 공동 결과 원가 > basis와 통화를 다른 합계에 섞지 않습니다
+InvalidInputError: 공급망 비용의 대사 계산이 필요합니다.
+ ❯ evaluateSupplyChainObservationCosts src/domain/enterprise/token-supply-chain-cost.ts:29:9
+     27| }): { readonly totalCost: string | null; readonly amount?: string | nu…
+     28|   void input
+     29|   throw new InvalidInputError('observation', '공급망 비용의 대사 계산이 필요합니다.')
+       |         ^
+     30| }
+     31|
+ ❯ calculate test/unit/domain/enterprise/token-supply-chain-cost.test.ts:46:71
+ ❯ test/unit/domain/enterprise/token-supply-chain-cost.test.ts:108:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/23]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/token-supply-chain-cost.test.ts > cache와 reasoning의 포함 관계 과금 > 포함된 cache와 reasoning을 중복 청구하지 않습니다
+InvalidInputError: 토큰 포함 관계의 과금 계산이 필요합니다.
+ ❯ priceSupplyChainTokens src/domain/enterprise/token-supply-chain-cost.ts:37:9
+     35|   void tokens
+     36|   void price
+     37|   throw new InvalidInputError('tokens', '토큰 포함 관계의 과금 계산이 필요합니다.')
+       |         ^
+     38| }
+     39|
+ ❯ test/unit/domain/enterprise/token-supply-chain-cost.test.ts:122:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/23]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/token-supply-chain-cost.test.ts > cache와 reasoning의 포함 관계 과금 > 포함 관계가 없으면 세부 과금 총액은 미확인입니다
+InvalidInputError: 토큰 포함 관계의 과금 계산이 필요합니다.
+ ❯ priceSupplyChainTokens src/domain/enterprise/token-supply-chain-cost.ts:37:9
+     35|   void tokens
+     36|   void price
+     37|   throw new InvalidInputError('tokens', '토큰 포함 관계의 과금 계산이 필요합니다.')
+       |         ^
+     38| }
+     39|
+ ❯ test/unit/domain/enterprise/token-supply-chain-cost.test.ts:133:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/23]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/token-supply-chain-cost.test.ts > cache와 reasoning의 포함 관계 과금 > cache write의 포함과 추가 부과를 read와 별도로 계산합니다
+InvalidInputError: 토큰 포함 관계의 과금 계산이 필요합니다.
+ ❯ priceSupplyChainTokens src/domain/enterprise/token-supply-chain-cost.ts:37:9
+     35|   void tokens
+     36|   void price
+     37|   throw new InvalidInputError('tokens', '토큰 포함 관계의 과금 계산이 필요합니다.')
+       |         ^
+     38| }
+     39|
+ ❯ test/unit/domain/enterprise/token-supply-chain-cost.test.ts:138:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/23]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/token-supply-chain-cost.test.ts > cache와 reasoning의 포함 관계 과금 > 100k input/80k cache·20k output/reasoning10k는 0.216USD입니다
+InvalidInputError: 토큰 포함 관계의 과금 계산이 필요합니다.
+ ❯ priceSupplyChainTokens src/domain/enterprise/token-supply-chain-cost.ts:37:9
+     35|   void tokens
+     36|   void price
+     37|   throw new InvalidInputError('tokens', '토큰 포함 관계의 과금 계산이 필요합니다.')
+       |         ^
+     38| }
+     39|
+ ❯ test/unit/domain/enterprise/token-supply-chain-cost.test.ts:146:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/23]⎯
+
+
+ Test Files  4 failed | 1 passed (5)
+      Tests  21 failed | 18 passed (39)
+   Start at  03:26:51
+   Duration  2.10s (transform 58%, import 29%, tests 11%, worker 2%)
+

@@ -1,0 +1,55 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/application/enterprise/require-fixed-alternative-lineage.test.ts (3 tests | 3 failed) 7ms
+   × 정상 개정에서 사건 UUID가 다시 고정되어도 같은 비용과 원천 관계를 보존합니다 4ms
+   × 같은 대안의 금액이 바뀌면 원래 전력 설정을 재사용하지 않습니다 1ms
+   × 사건 포함 관계가 바뀌면 원래 전력 설정을 재사용하지 않습니다 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/application/enterprise/require-fixed-alternative-lineage.test.ts > 정상 개정에서 사건 UUID가 다시 고정되어도 같은 비용과 원천 관계를 보존합니다
+TypeError: Decimal.from is not a function
+ ❯ fixture test/unit/application/enterprise/require-fixed-alternative-lineage.test.ts:52:51
+     50|             exclusionReason: null,
+     51|             includedInEconomicEventId: null,
+     52|             cost: calculatedCost(Money.of(Decimal.from('100'), 'KRW')),
+       |                                                   ^
+     53|             provenance: { sourceKind: 'synthetic_fixture', syntheticDe…
+     54|           },
+ ❯ test/unit/application/enterprise/require-fixed-alternative-lineage.test.ts:84:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |node| test/unit/application/enterprise/require-fixed-alternative-lineage.test.ts > 같은 대안의 금액이 바뀌면 원래 전력 설정을 재사용하지 않습니다
+TypeError: Decimal.from is not a function
+ ❯ fixture test/unit/application/enterprise/require-fixed-alternative-lineage.test.ts:52:51
+     50|             exclusionReason: null,
+     51|             includedInEconomicEventId: null,
+     52|             cost: calculatedCost(Money.of(Decimal.from('100'), 'KRW')),
+       |                                                   ^
+     53|             provenance: { sourceKind: 'synthetic_fixture', syntheticDe…
+     54|           },
+ ❯ test/unit/application/enterprise/require-fixed-alternative-lineage.test.ts:87:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |node| test/unit/application/enterprise/require-fixed-alternative-lineage.test.ts > 사건 포함 관계가 바뀌면 원래 전력 설정을 재사용하지 않습니다
+TypeError: Decimal.from is not a function
+ ❯ fixture test/unit/application/enterprise/require-fixed-alternative-lineage.test.ts:52:51
+     50|             exclusionReason: null,
+     51|             includedInEconomicEventId: null,
+     52|             cost: calculatedCost(Money.of(Decimal.from('100'), 'KRW')),
+       |                                                   ^
+     53|             provenance: { sourceKind: 'synthetic_fixture', syntheticDe…
+     54|           },
+ ❯ test/unit/application/enterprise/require-fixed-alternative-lineage.test.ts:90:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed (3)
+   Start at  10:25:59
+   Duration  347ms (transform 73%, import 20%, tests 4%, worker 3%)
+

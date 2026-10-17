@@ -1,3 +1,4 @@
+import { enterpriseUiOutputRoot } from '../../support/enterprise-ui-runtime-paths'
 import { test, expect, type Page, type APIRequestContext } from '@playwright/test'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
@@ -7,7 +8,7 @@ import type { TcaEvaluationView } from '@/application/tca/evaluations'
 const names = ['perceptron/perceptron-mk1.5', 'fireworks/ember-1'] as const
 const headers = { Authorization: 'Bearer synthetic-session', 'x-ui-next-http': '1' }
 const output = resolve(
-  process.env.ENTERPRISE_UI_REPAIR_OUTPUT ?? 'output/enterprise-ui-v6v7/j01-followup/browser-r1',
+  enterpriseUiOutputRoot('output/enterprise-ui-v6v7/j01-followup/browser-r1'),
   'public-api-candidates',
 )
 const panel = (page: Page, name: string) => page.getByRole('region', { name, exact: true })
@@ -18,6 +19,16 @@ async function stats(request: APIRequestContext) {
 async function control(request: APIRequestContext, permissions: object) {
   const r = await request.post('/__ui-fixture/j01-control', { headers, data: { permissions } })
   expect(r.status()).toBe(200)
+}
+async function expectDenied(page: Page) {
+  const alert = page.getByRole('alert').filter({
+    hasText: '현재 권한으로 이 자료를 확인할 수 없습니다.',
+  })
+  await expect(alert).toBeVisible()
+  const details = alert.locator('..').locator('details')
+  if ((await details.getAttribute('open')) === null) await details.locator('summary').click()
+  await expect(details).toContainText(/\bHTTP 403\b/)
+  await details.locator('summary').click()
 }
 test('J01 문의2만·두 공개 가격 후보의 부분비용/공수 누락·서버 고정·정정·현재권리와 모바일', async ({
   page,
@@ -112,9 +123,12 @@ test('J01 문의2만·두 공개 가격 후보의 부분비용/공수 누락·�
   await page.screenshot({ path: resolve(output, 'same-20000-desktop.png'), fullPage: true })
   const countBeforeVisit = (await stats(request)).counts
   await page
-    .getByRole('navigation', { name: '서버 11개 화면' })
-    .getByRole('link', { name: '비용·경제성', exact: true })
+    .locator('summary')
+    .filter({ hasText: /^업무 정의·요구 조건 · 화면 이동$/ })
     .click()
+  const navigation = page.getByRole('navigation', { name: '서버 11개 화면', exact: true })
+  await expect(navigation).toBeVisible()
+  await navigation.getByRole('link', { name: '비용·경제성', exact: true }).click()
   await page.waitForURL('**/screens/economics**')
   await expect(panel(page, names[1]).getByTestId(`public-fixed-${names[1]}`)).toContainText(
     '직접비 부분금액 270 USD',
@@ -146,7 +160,7 @@ test('J01 문의2만·두 공개 가격 후보의 부분비용/공수 누락·�
   await control(request, { process: 'denied' })
   const deniedBefore = (await stats(request)).counts
   await button(page, `공개 후보 TC 미리보기 · ${names[0]}`).click()
-  await expect(page.getByRole('alert').filter({ hasText: 'HTTP 403' })).toBeVisible()
+  await expectDenied(page)
   expect((await stats(request)).counts).toEqual(deniedBefore)
   await button(page, '현재 권한으로 공개 후보 다시 조회').click()
   await expect(panel(page, names[0]).getByTestId(`public-fixed-${names[0]}`)).toContainText(
@@ -155,7 +169,7 @@ test('J01 문의2만·두 공개 가격 후보의 부분비용/공수 누락·�
   expect(await (await request.get(publicPath, { headers })).json()).toEqual(fixed)
   await control(request, { read: 'denied' })
   await button(page, '현재 권한으로 공개 후보 다시 조회').click()
-  await expect(page.getByRole('alert').filter({ hasText: 'HTTP 403' })).toBeVisible()
+  await expectDenied(page)
   await expect(page.getByTestId(`public-fixed-${names[0]}`)).toHaveCount(0)
   const masked = await request.get(`${root}/tca-evaluations/${original[0]!.runId}?dataMode=demo`, {
     headers,
@@ -175,6 +189,10 @@ test('J01 문의2만·두 공개 가격 후보의 부분비용/공수 누락·�
   await expect(panel(page, names[1]).getByTestId(`public-fixed-${names[1]}`)).toContainText(
     '직접비 부분금액 270 USD',
   )
+  const mobileNavigation = page.getByRole('navigation', { name: '서버 11개 화면' })
+  await expect(mobileNavigation).toBeHidden()
+  await page.locator('summary').filter({ hasText: '비용·경제성 · 화면 이동' }).click()
+  await expect(mobileNavigation).toBeVisible()
   await page
     .getByRole('navigation', { name: '서버 11개 화면' })
     .getByRole('link', { name: '업무 정의·요구 조건', exact: true })

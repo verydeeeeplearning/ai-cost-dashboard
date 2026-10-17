@@ -1,4 +1,4 @@
-import { render, screen, waitFor, within } from '@testing-library/react'
+import { act, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { ServerTcaLineagePanel } from '@/app/enterprise/server/server-tca-lineage-panel'
@@ -35,6 +35,41 @@ function mocks() {
 }
 beforeEach(() => sessionStorage.clear())
 describe('금액→고정 비용 근거 drawer', () => {
+  it.each(['available', 'restricted'] as const)(
+    '권한 조회 중 창을 닫아도 현재 %s 응답을 확인한 뒤 표시와 초점을 복구한다',
+    async (access) => {
+      const api = mocks(),
+        onProjection = vi.fn()
+      render(<ServerTcaLineagePanel {...props} onProjection={onProjection} />)
+      const user = await start()
+      let finish!: (value: TcaLineageSnapshot) => void
+      api.read.mockImplementationOnce(
+        () =>
+          new Promise((resolve) => {
+            finish = resolve
+          }),
+      )
+      onProjection.mockClear()
+      await user.click(screen.getByRole('button', { name: /^총비용 근거 ·/ }))
+      await user.click(screen.getByRole('button', { name: '고정 근거 닫기' }))
+      expect(screen.queryByRole('table')).not.toBeInTheDocument()
+      expect(onProjection).toHaveBeenLastCalledWith(null)
+      const response =
+        access === 'available'
+          ? snapshot
+          : { view: lineageRestricted, ledger: null, allocation: null }
+      await act(async () => finish(response))
+      await waitFor(() => expect(onProjection).toHaveBeenLastCalledWith(response.view))
+      if (access === 'available') {
+        await waitFor(() =>
+          expect(screen.getByRole('button', { name: /^총비용 근거 ·/ })).toHaveFocus(),
+        )
+      } else {
+        expect(screen.queryByRole('table')).not.toBeInTheDocument()
+        await waitFor(() => expect(screen.getByRole('textbox')).toHaveFocus())
+      }
+    },
+  )
   it('선택 행의 금액·담당·포함·정책을 보여주고 닫기 action은 같은 금액 버튼으로 복귀한다', async () => {
     mocks()
     render(<ServerTcaLineagePanel {...props} />)

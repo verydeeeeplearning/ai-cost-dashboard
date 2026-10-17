@@ -1,0 +1,37 @@
+--- before/server.spec.ts
++++ after/server.spec.ts
+@@ -33,6 +33,17 @@
+ async function ready(page: Page, url = root) {
+   await page.goto(url)
+   await expect(page.getByRole('button', { name: '서버 TC 미리보기', exact: true })).toBeEnabled()
++}
++async function selectReviewTab(page: Page, name: 'TC 고정' | '실적·경제성') {
++  const tab = page
++    .getByRole('tablist', { name: '서버 검토', exact: true })
++    .getByRole('tab', { name, exact: true })
++  await expect(tab).toBeVisible()
++  await expect(
++    page.getByRole('status').filter({ hasText: '서버에서 현재 권한·고정 입력을 확인 중입니다.' }),
++  ).toHaveCount(0)
++  await tab.click()
++  await expect(tab).toHaveAttribute('aria-selected', 'true')
+ }
+ async function upload(page: Page, request: APIRequestContext, name: string, status = 'accepted') {
+   const s = await stats(request),
+@@ -254,6 +265,7 @@
+     ).revision,
+   ).toEqual(first.revision)
+   await page.reload()
++  await selectReviewTab(page, 'TC 고정')
+   await expect(page.getByRole('button', { name: '서버 TC 미리보기', exact: true })).toBeEnabled()
+   await page
+     .getByRole('tablist', { name: '서버 검토', exact: true })
+@@ -434,7 +446,7 @@
+     economicId,
+   )
+   await evidence(page, request, 'observation-withdraw-past-read')
+-  await page.getByRole('button', { name: 'TC 고정', exact: true }).click()
++  await selectReviewTab(page, 'TC 고정')
+   await control(request, { memberStatus: 'removed' })
+   await page.getByRole('button', { name: '현재 권한으로 TC 다시 조회', exact: true }).click()
+   await expect(

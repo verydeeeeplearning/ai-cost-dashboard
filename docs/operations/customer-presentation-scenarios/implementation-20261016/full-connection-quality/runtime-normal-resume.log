@@ -1,0 +1,46 @@
+
+> ai-cost-dashboard@0.1.0 presentation:serve C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> node scripts/presentation.mjs "--resume" "2a37989d-1d87-47c4-bfc6-e010a7e48832"
+
+PRESENTATION_START {"runId":"2a37989d-1d87-47c4-bfc6-e010a7e48832","action":"--resume"}
+PRESENTATION_HEAP {"pid":29964,"limit":8640266240}
+PRESENTATION_PROGRESS {"runId":"2a37989d-1d87-47c4-bfc6-e010a7e48832","phase":"storage-preflight"}
+PRESENTATION_PROGRESS {"runId":"2a37989d-1d87-47c4-bfc6-e010a7e48832","phase":"database-reopen"}
+PRESENTATION_PROGRESS {"runId":"2a37989d-1d87-47c4-bfc6-e010a7e48832","phase":"case-restore-or-prepare"}
+PRESENTATION_PROGRESS {"runId":"2a37989d-1d87-47c4-bfc6-e010a7e48832","phase":"next-prepare"}
+UI_NEXT_CONFIG_INJECTED
+✓ Running next.config took 17ms
+  Using tsconfig file: .data\enterprise-test-runs\2a37989d-1d87-47c4-bfc6-e010a7e48832\presentation-tsconfig.json
+UI_NEXT_CONFIG_INJECTED
+PRESENTATION_READY {"runId":"2a37989d-1d87-47c4-bfc6-e010a7e48832","url":"http://localhost:56632/enterprise/presentation?organizationId=00000000-0000-4000-8000-000000000201&dataMode=demo&presentationSession=828ed404-1d8e-46c2-ae1e-8bdd94d52d64&dataset=enterprise-presentation%2F2026-10-v1","descriptorFile":"C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\.data\\enterprise-test-runs\\2a37989d-1d87-47c4-bfc6-e010a7e48832\\presentation-runtime.json","phase":"all-60-cases"}
+○ Compiling /enterprise/presentation ...
+ GET /enterprise/presentation?organizationId=00000000-0000-4000-8000-000000000201&dataMode=demo&presentationSession=828ed404-1d8e-46c2-ae1e-8bdd94d52d64&dataset=enterprise-presentation%2F2026-10-v1&presentationCase=CS-A02&workspace=1 200 in 17.3s (next.js: 15.6s, application-code: 1681ms)
+○ Compiling proxy ...
+○ Compiling /api/organizations/[organizationId]/enterprise/views/decision-cases/[caseId] ...
+ GET /api/reference-data/current 200 in 20.2s (next.js: 17.8s, proxy.ts: 408ms, application-code: 2.0s)
+ GET /api/reference-data/current 200 in 4.3s (next.js: 401ms, proxy.ts: 3.9s, application-code: 34ms)
+ GET /enterprise/presentation?organizationId=00000000-0000-4000-8000-000000000201&dataMode=demo&presentationSession=828ed404-1d8e-46c2-ae1e-8bdd94d52d64&dataset=enterprise-presentation%2F2026-10-v1&presentationCase=CS-A02&workspace=1 200 in 453ms (next.js: 226ms, application-code: 227ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/decision-cases/f272bf35-7829-8876-8f1b-89bc1967ef13?dataMode=demo&evaluationRunId=c359631b-013f-8c4a-8ad9-1378a4374243 200 in 27.7s (next.js: 22.6s, proxy.ts: 408ms, application-code: 4.7s)
+○ Compiling /api/organizations/[organizationId]/enterprise/decision-cases/[caseId]/review-requests ...
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/f272bf35-7829-8876-8f1b-89bc1967ef13?dataMode=demo 200 in 20.6s (next.js: 13.6s, proxy.ts: 16ms, application-code: 7.0s)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/f272bf35-7829-8876-8f1b-89bc1967ef13/review-requests?dataMode=demo&evaluationRunId=c359631b-013f-8c4a-8ad9-1378a4374243 200 in 20.6s (next.js: 15.5s, proxy.ts: 16ms, application-code: 5.1s)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/f272bf35-7829-8876-8f1b-89bc1967ef13/analysis-jobs?dataMode=demo&evaluationRunId=c359631b-013f-8c4a-8ad9-1378a4374243 200 in 20.6s (next.js: 15.5s, proxy.ts: 17ms, application-code: 5.1s)
+○ Compiling /api/organizations/[organizationId]/enterprise/decision-cases/[caseId]/decisions/[recordId] ...
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/f272bf35-7829-8876-8f1b-89bc1967ef13/decisions/e9102adb-90d1-8035-8e89-d7e83b834362?dataMode=demo 200 in 9.9s (next.js: 7.4s, proxy.ts: 15ms, application-code: 2.5s)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/f272bf35-7829-8876-8f1b-89bc1967ef13/decisions/e9102adb-90d1-8035-8e89-d7e83b834362?dataMode=demo 200 in 1206ms (next.js: 23ms, proxy.ts: 13ms, application-code: 1171ms)
+ GET /enterprise/presentation?organizationId=00000000-0000-4000-8000-000000000201&dataMode=demo&presentationSession=828ed404-1d8e-46c2-ae1e-8bdd94d52d64&dataset=enterprise-presentation%2F2026-10-v1&presentationCase=CS-A02 200 in 1157ms (next.js: 331ms, application-code: 826ms)
+ GET /api/reference-data/current 200 in 1729ms (next.js: 1267ms, proxy.ts: 19ms, application-code: 443ms)
+ GET /api/reference-data/current 200 in 6.0s (next.js: 729ms, proxy.ts: 3.6s, application-code: 1766ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/decision-cases/f272bf35-7829-8876-8f1b-89bc1967ef13?evaluationRunId=c359631b-013f-8c4a-8ad9-1378a4374243&dataMode=demo 200 in 8.3s (next.js: 1854ms, proxy.ts: 15ms, application-code: 6.4s)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/a715fd16-86de-4a4f-a056-db2808e300bb?dataMode=demo 200 in 8.9s (next.js: 6.9s, proxy.ts: 12ms, application-code: 2.0s)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-ledger-revisions/fceae04f-c27f-4838-84d2-2f6c28f75921?dataMode=demo&expectedLedgerHash=18c5a747d3701337c9319370b07d36f975fe7e7352c0b155db4702e2b4eeb3e0 200 in 8.3s (next.js: 6.0s, proxy.ts: 20ms, application-code: 2.3s)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/7ff97ab5-42a3-45e1-83e5-2fc83dc29dcf?dataMode=demo 200 in 826ms (next.js: 494ms, proxy.ts: 9ms, application-code: 323ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-ledger-revisions/2e53cc52-fe6b-437e-898c-01b91a50ea80?dataMode=demo&expectedLedgerHash=d67f5316a3e3e619c4b54ed85a4b39569a6f61ddd3b808a1fad227b4a0029b48 200 in 276ms (next.js: 20ms, proxy.ts: 10ms, application-code: 246ms)
+ GET /api/enterprise/presentation?organizationId=00000000-0000-4000-8000-000000000201&dataMode=demo&presentationSession=828ed404-1d8e-46c2-ae1e-8bdd94d52d64&dataset=enterprise-presentation%2F2026-10-v1&case=CS-A02 200 in 34.5s (next.js: 4.7s, proxy.ts: 23ms, application-code: 29.8s)
+ GET /enterprise/presentation?organizationId=00000000-0000-4000-8000-000000000201&dataMode=demo&presentationSession=828ed404-1d8e-46c2-ae1e-8bdd94d52d64&dataset=enterprise-presentation%2F2026-10-v1 200 in 990ms (next.js: 284ms, application-code: 706ms)
+ GET /api/reference-data/current 200 in 1167ms (next.js: 805ms, proxy.ts: 19ms, application-code: 343ms)
+ GET /api/reference-data/current 200 in 39ms (next.js: 5ms, proxy.ts: 11ms, application-code: 23ms)
+ GET /api/enterprise/presentation?organizationId=00000000-0000-4000-8000-000000000201&dataMode=demo&presentationSession=828ed404-1d8e-46c2-ae1e-8bdd94d52d64&dataset=enterprise-presentation%2F2026-10-v1 200 in 38.3s (next.js: 1154ms, proxy.ts: 16ms, application-code: 37.1s)
+PRESENTATION_PROGRESS {"runId":"2a37989d-1d87-47c4-bfc6-e010a7e48832","phase":"http-and-next-close"}
+PRESENTATION_PROGRESS {"runId":"2a37989d-1d87-47c4-bfc6-e010a7e48832","phase":"database-close-and-storage-postflight"}
+PRESENTATION_CLOSED 2a37989d-1d87-47c4-bfc6-e010a7e48832

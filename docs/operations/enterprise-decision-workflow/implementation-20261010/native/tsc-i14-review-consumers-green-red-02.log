@@ -1,0 +1,178 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |dom| test/unit/presentation/enterprise/supply-chain-decision-review-consumer.test.tsx (3 tests | 2 failed) 1293ms
+   × 새 고정 원값과 전체 TCA·현금 미확인 사유를 기존 검토·예산 화면에 함께 표시한다 55ms
+   × 같은 새 평가 ID에 구형 namespace 요청이 섞인 응답을 숨기고 현재 권리 재조회를 요구한다 1030ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/supply-chain-decision-review-consumer.test.tsx > 새 고정 원값과 전체 TCA·현금 미확인 사유를 기존 검토·예산 화면에 함께 표시한다
+TypeError: Cannot read properties of null (reading 'evaluated')
+ ❯ src/presentation/enterprise/decision-review-screen.tsx:264:124
+
+ ❯ DecisionReviewScreen src/presentation/enterprise/decision-review-screen.tsx:256:38
+ ❯ Object.react_stack_bottom_frame node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:28571:20
+ ❯ renderWithHooks node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:8030:22
+ ❯ updateFunctionComponent node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:10569:19
+ ❯ beginWork node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:12205:18
+ ❯ runWithFiberInDEV node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:1048:13
+ ❯ performUnitOfWork node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:19176:22
+ ❯ workLoopSync node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:19004:41
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/supply-chain-decision-review-consumer.test.tsx > 같은 새 평가 ID에 구형 namespace 요청이 섞인 응답을 숨기고 현재 권리 재조회를 요구한다
+AssertionError: expected "vi.fn()" to be called once, but got 0 times
+
+Ignored nodes: comments, script, style
+[36m<html>[39m
+  [36m<head />[39m
+  [36m<body>[39m
+    [36m<div>[39m
+      [36m<section[39m
+        [33maria-label[39m=[32m"고정 평가 검토 요청"[39m
+        [33mclass[39m=[32m"_panel_ab6d17 _stack_8e1a84"[39m
+        [33mid[39m=[32m"review-requests"[39m
+      [36m>[39m
+        [36m<h2>[39m
+          [0m고정 평가 검토 요청[0m
+        [36m</h2>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"_notice_ab6d17"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"24"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-linecap[39m=[32m"round"[39m
+            [33mstroke-linejoin[39m=[32m"round"[39m
+            [33mstroke-width[39m=[32m"1.5"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"24"[39m
+          [36m>[39m
+            [36m<circle[39m
+              [33mcx[39m=[32m"12"[39m
+              [33mcy[39m=[32m"12"[39m
+              [33mr[39m=[32m"10"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M12 11v6m0-10v1"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+          [36m<div>[39m
+            [36m<strong>[39m
+              [0m검토 완료의 범위[0m
+            [36m</strong>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"_noticeBody_ab6d17"[39m
+            [36m>[39m
+              [0m검토 완료는 투자 승인·예산 연결·계약·지급을 뜻하지 않습니다. 수정은 새 고정 평가에서 대체 요청으로 제출합니다. 대체 초안을 저장해도 이전 요청은 유지됩니다.[0m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"_button_ab6d17"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m검토 요청 다시 조회[0m
+        [36m</button>[39m
+        [36m<p>[39m
+          [0m저장된 검토 요청[0m
+        [36m</p>[39m
+        [36m<ul>[39m
+          [36m<li>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"_button_ab6d17"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0m초안[0m
+              [0m ·[0m
+              [0m [0m
+              [0m현재 고정 평가[0m
+            [36m</button>[39m
+          [36m</li>[39m
+        [36m</ul>[39m
+        [36m<fieldset[39m
+          [33mclass[39m=[32m"_fieldset_8e1a84 _form_ab6d17"[39m
+        [36m>[39m
+          [36m<legend>[39m
+            [0m검토 사유와 담당[0m
+          [36m</legend>[39m
+          [36m<label>[39m
+            [0m처리 사유[0m
+            [36m<textarea[39m
+              [33mmaxlength[39m=[32m"2000"[39m
+            [36m/>[39m
+          [36m</label>[39m
+          [36m<label>[39m
+            [0m담당 역할[0m
+            [36m<select>[39m
+              [36m<option[39m
+                [33mvalue[39m=[32m"editor"[39m
+              [36m>[39m
+                [0m편집자[0m
+              [36m</option>[39m
+            [36m</select>[39m
+          [36m</label>[39m
+          [36m<label>[39m
+            [0m검토 담당자[0m
+            [36m<select>[39m
+              [36m<option[39m
+                [33mvalue[39m=[32m""[39m
+              [36m>[39m
+                [0m역할 담당 · 구성원 미배정[0m
+              [36m</option>[39m
+            [36m</select>[39m
+          [36m</label>[39m
+          [36m<label>[39m
+            [0m대체할 이전 검토 요청[0m
+            [36m<select>[39m
+              [36m<option[39m
+                [33mvalue[39m=[32m""[39m
+              [36m>[39m
+                [0m새 검토 요청[0m
+              [36m</option>[39m
+            [36m</select>[39m
+          [36m</label>[39m
+        [36m</fieldset>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"_button_ab6d17"[39m
+          [33mdisabled[39m=[32m""[39m
+          [33mtitle[39m=[32m"서버 기능이 연결되지 않았습니다."[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m검토 초안 저장[0m
+        [36m</button>[39m
+        [36m<button[39m
+          [33mclass[39m=[32m"_button_ab6d17"[39m
+          [33mdisabled[39m=[32m""[39m
+          [33mtitle[39m=[32m"서버 기능이 연결되지 않았습니다."[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m검토 요청 제출[0m
+        [36m</button>[39m
+      [36m</section>[39m
+    [36m</div>[39m
+  [36m</body>[39m
+[36m</html>[39m
+ ❯ test/unit/presentation/enterprise/supply-chain-decision-review-consumer.test.tsx:61:38
+     59|   const api = new PlatformApiClient({ getToken: async () => 'synthetic…
+     60|   render(<DecisionWorkspaceReviewRequests api={api} view={f.stored} id…
+     61|   await waitFor(() => expect(denied).toHaveBeenCalledOnce())
+       |                                      ^
+     62|   expect(screen.queryByRole('button', { name: '검토 요청 제출' })).not.toBeI…
+     63| })
+ ❯ runWithExpensiveErrorDiagnosticsDisabled node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  2 failed | 9 passed (11)
+   Start at  08:23:58
+   Duration  8.97s (transform 37%, environment 25%, tests 16%, import 14%, setup 8%)
+

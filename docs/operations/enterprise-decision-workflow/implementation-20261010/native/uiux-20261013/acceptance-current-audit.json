@@ -1,0 +1,1258 @@
+{
+  "generatedAt": "2026-10-14T00:45:08.480617+00:00",
+  "scope": "current evidence references and status traceability; no semantic or runtime revalidation",
+  "acceptanceStatusPromoted": false,
+  "acceptanceSourceUnchanged": true,
+  "taskSourceUnchanged": true,
+  "allReferencedEvidenceFilesExist": true,
+  "criteriaCounts": {
+    "verified_local": 70,
+    "in_progress": 1,
+    "planned": 7
+  },
+  "taskCounts": {
+    "verified_local": 21,
+    "in_progress": 1,
+    "planned": 4
+  },
+  "traceabilityStatusCounts": {
+    "verified_local": 70,
+    "in_progress": 1,
+    "planned": 7
+  },
+  "traceabilityChanged": true,
+  "traceabilityBeforeSha256": "7e538e788827695be8a853910e0def7c96e6a5498523ac9113335fdaf8578723",
+  "traceabilityAfterSha256": "baf6247f24a3e2e1f9e18398d5c22c45ed924702bb3034b0c9b4704453f97b09",
+  "wholeQualityPassed": false,
+  "finalImplementationAccepted": false,
+  "criteria": [
+    {
+      "id": "UXA-001",
+      "taskId": "UXP-01",
+      "status": "verified_local",
+      "title": "기준선 보존",
+      "evidence": [
+        {
+          "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/baseline.json",
+          "exists": true,
+          "sha256": "9ca8cb58e9810f703bbd1f71c7eebb55adc7f24102e98e2855125cc5b47506ef"
+        },
+        {
+          "path": "docs/plans/uiux-diagnostic-improvements/02-screen-and-interaction-spec.md",
+          "exists": true,
+          "sha256": "9f3694f584bc39624bea03f6608c9ebd00191e68d9e66d04622e79c619ed15a6"
+        },
+        {
+          "path": "docs/plans/token-supply-chain-optimization/09-live-verification-ledger.md",
+          "exists": true,
+          "sha256": "acbb41f6ceceb361eaf302941ce200983462c1448a2d37d50e2ace66b2a0cd87"
+        },
+        {
+          "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/acceptance-evidence-final-draft.json",
+          "exists": true,
+          "sha256": "3358b45b47598a3da99aae7e31868623336aa105fa8e6907968f1d83cb679ae6"
+        }
+      ],
+      "verificationNotes": "미커밋 포함 기준선 기록·보호 대상 확인입니다.",
+      "remainingReason": null
+    },
+    {
+      "id": "UXA-002",
+      "taskId": "UXP-01",
+      "status": "verified_local",
+      "title": "화면 구분",
+      "evidence": [
+        {
+          "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/baseline.json",
+          "exists": true,
+          "sha256": "9ca8cb58e9810f703bbd1f71c7eebb55adc7f24102e98e2855125cc5b47506ef"
+        },
+        {
+          "path": "docs/plans/uiux-diagnostic-improvements/02-screen-and-interaction-spec.md",
+          "exists": true,
+          "sha256": "9f3694f584bc39624bea03f6608c9ebd00191e68d9e66d04622e79c619ed15a6"
+        },
+        {
+          "path": "docs/plans/token-supply-chain-optimization/09-live-verification-ledger.md",
+          "exists": true,
+          "sha256": "acbb41f6ceceb361eaf302941ce200983462c1448a2d37d50e2ace66b2a0cd87"
+        },
+        {
+          "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/acceptance-evidence-final-draft.json",
+          "exists": true,
+          "sha256": "3358b45b47598a3da99aae7e31868623336aa105fa8e6907968f1d83cb679ae6"
+        }
+      ],
+      "verificationNotes": "S 11개 경로와 현대 D02/X01 경계를 확인했습니다.",
+      "remainingReason": null
+    },
+    {
+      "id": "UXA-003",
+      "taskId": "UXP-01",
+      "status": "verified_local",
+      "title": "기존 실패 보존",
+      "evidence": [
+        {
+          "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/baseline.json",
+          "exists": true,
+          "sha256": "9ca8cb58e9810f703bbd1f71c7eebb55adc7f24102e98e2855125cc5b47506ef"
+        },
+        {
+          "path": "docs/plans/uiux-diagnostic-improvements/02-screen-and-interaction-spec.md",
+          "exists": true,
+          "sha256": "9f3694f584bc39624bea03f6608c9ebd00191e68d9e66d04622e79c619ed15a6"
+        },
+        {
+          "path": "docs/plans/token-supply-chain-optimization/09-live-verification-ledger.md",
+          "exists": true,
+          "sha256": "acbb41f6ceceb361eaf302941ce200983462c1448a2d37d50e2ace66b2a0cd87"
+        },
+        {
+          "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/acceptance-evidence-final-draft.json",
+          "exists": true,
+          "sha256": "3358b45b47598a3da99aae7e31868623336aa105fa8e6907968f1d83cb679ae6"
+        }
+      ],
+      "verificationNotes": "기존336/41/3을 UI 완료율로 바꾸지 않는 문서 경계입니다.",
+      "remainingReason": null
+    },
+    {
+      "id": "UXA-004",
+      "taskId": "UXP-02",
+      "status": "in_progress",
+      "title": "상한 준수",
+      "evidence": [
+        {
+          "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/storage-cap-48gib-approval.json",
+          "exists": true,
+          "sha256": "5a862b3ae81bd587fbe78d78ffde8598e90a8d99c9271312d0a471c350339c61"
+        }
+      ],
+      "verificationNotes": null,
+      "remainingReason": "보강한 전체 root의 guard 기록은 있으나, 과거 출력 root 누락과 중단 기록을 최종 대사해야 합니다. 64GiB 확대 답변 전 48GiB를 유지합니다."
+    },
+    {
+      "id": "UXA-005",
+      "taskId": "UXP-02",
+      "status": "planned",
+      "title": "소유 실행",
+      "evidence": [],
+      "verificationNotes": null,
+      "remainingReason": "잘못된 일반 E2E의 3192 연결 시도와 출력 격리 누락을 보존합니다. 수정한 전용 실행의 최종 소유 범위 대사는 남았습니다."
+    },
+    {
+      "id": "UXA-006",
+      "taskId": "UXP-02",
+      "status": "verified_local",
+      "title": "고정 검사 범위",
+      "evidence": [
+        {
+          "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/design-plan-prepared.json",
+          "exists": true,
+          "sha256": "17f84cc9d8233ff359720ba63dc538a3c9ae4f255c8bf8d46a536ee90521b02d"
+        },
+        {
+          "path": "docs/plans/uiux-diagnostic-improvements/05-verification-and-acceptance.md",
+          "exists": true,
+          "sha256": "b2b6008138cf42a99894c986568256a2756aa84431a9b6f75ae4b8bc9c266729"
+        }
+      ],
+      "verificationNotes": "이전 진단 실행과 고정한 acceptance는 보존하며 별도의 구현 run으로 검사합니다.",
+      "remainingReason": null
+    },
+    {
+      "id": "UXA-007",
+      "taskId": "UXP-03",
+      "status": "verified_local",
+      "title": "세 형식 계약",
+      "evidence": [
+        {
+          "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/acceptance-evidence-final-draft.json",
+          "exists": true,
+          "sha256": "3358b45b47598a3da99aae7e31868623336aa105fa8e6907968f1d83cb679ae6"
+        }
+      ],
+      "verificationNotes": "전용 reader 세 형식·원래 지문/개정을 SQL HTTP에서 확인했습니다. 고객 연결 증거는 아닙니다.",
+      "remainingReason": null
+    },
+    {
+      "id": "UXA-008",
+      "taskId": "UXP-03",
+      "status": "verified_local",
+      "title": "scope cursor",
+      "evidence": [
+        {
+          "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/acceptance-evidence-final-draft.json",
+          "exists": true,
+          "sha256": "3358b45b47598a3da99aae7e31868623336aa105fa8e6907968f1d83cb679ae6"
+        }
+      ],
+      "verificationNotes": "cursor 조직/mode/안건/개정/정렬/버전과 중복 query 거절을 확인했습니다.",
+      "remainingReason": null
+    },
+    {
+      "id": "UXA-009",
+      "taskId": "UXP-03",
+      "status": "verified_local",
+      "title": "읽기만 확장",
+      "evidence": [
+        {
+          "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/acceptance-evidence-final-draft.json",
+          "exists": true,
+          "sha256": "3358b45b47598a3da99aae7e31868623336aa105fa8e6907968f1d83cb679ae6"
+        }
+      ],
+      "verificationNotes": "document/엔진/migration 변경이 없는 소스 검토입니다.",
+      "remainingReason": null
+    },
+    {
+      "id": "UXA-010",
+      "taskId": "UXP-04",
+      "status": "verified_local",
+      "title": "페이지 완전성",
+      "evidence": [
+        {
+          "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/acceptance-evidence-final-draft.json",
+          "exists": true,
+          "sha256": "3358b45b47598a3da99aae7e31868623336aa105fa8e6907968f1d83cb679ae6"
+        }
+      ],
+      "verificationNotes": "SQL20/5와 실제J02의 정확순서/25개 누락중복 검사를 합칩니다.",
+      "remainingReason": null
+    },
+    {
+      "id": "UXA-011",
+      "taskId": "UXP-04",
+      "status": "verified_local",
+      "title": "과거 이름",
+      "evidence": [
+        {
+          "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/acceptance-evidence-final-draft.json",
+          "exists": true,
+          "sha256": "3358b45b47598a3da99aae7e31868623336aa105fa8e6907968f1d83cb679ae6"
+        }
+      ],
+      "verificationNotes": "현재 head 변경과 과거 고정 이름/지문 보존을 확인했습니다.",
+      "remainingReason": null
+    },
+    {
+      "id": "UXA-012",
+      "taskId": "UXP-04",
+      "status": "verified_local",
+      "title": "파생 권리",
+      "evidence": [
+        {
+          "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/acceptance-evidence-final-draft.json",
+          "exists": true,
+          "sha256": "3358b45b47598a3da99aae7e31868623336aa105fa8e6907968f1d83cb679ae6"
+        }
+      ],
+      "verificationNotes": "비선택 대안의 두번째snapshot 회수·전체 요청 거절이며 부분 필터가 아닙니다.",
+      "remainingReason": null
+    },
+    {
+      "id": "UXA-013",
+      "taskId": "UXP-05",
+      "status": "verified_local",
+      "title": "HTTP 입력과 자료 모드",
+      "evidence": [
+        {
+          "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/acceptance-evidence-final-draft.json",
+          "exists": true,
+          "sha256": "3358b45b47598a3da99aae7e31868623336aa105fa8e6907968f1d83cb679ae6"
+        }
+      ],
+      "verificationNotes": "demo와 합성customer 정상·mode불일치·query거절입니다. 실제 고객검증은 아닙니다.",
+      "remainingReason": null
+    },
+    {
+      "id": "UXA-014",
+      "taskId": "UXP-05",
+      "status": "verified_local",
+      "title": "GET 무쓰기",
+      "evidence": [
+        {
+          "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/acceptance-evidence-final-draft.json",
+          "exists": true,
+          "sha256": "3358b45b47598a3da99aae7e31868623336aa105fa8e6907968f1d83cb679ae6"
+        }
+      ],
+      "verificationNotes": "GET 전후 테이블·J02 witness와 원 지문 보존입니다.",
+      "remainingReason": null
+    },
+    {
+      "id": "UXA-015",
+      "taskId": "UXP-05",
+      "status": "verified_local",
+      "title": "client 취소와 Next 연결",
+      "evidence": [
+        {
+          "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/acceptance-evidence-final-draft.json",
+          "exists": true,
+          "sha256": "3358b45b47598a3da99aae7e31868623336aa105fa8e6907968f1d83cb679ae6"
+        }
+      ],
+      "verificationNotes": "client 취소 신호 전달과J02 실제Next no-store header를 연결합니다. abort를 빈목록으로 바꾸지 않는 hook 소스도 대사했습니다.",
+      "remainingReason": null
+    },
+    {
+      "id": "UXA-016",
+      "taskId": "UXP-06",
+      "status": "verified_local",
+      "title": "종속 선택",
+      "evidence": [
+        {
+          "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/acceptance-evidence-final-draft.json",
+          "exists": true,
+          "sha256": "3358b45b47598a3da99aae7e31868623336aa105fa8e6907968f1d83cb679ae6"
+        }
+      ],
+      "verificationNotes": "draft 평가 변경의 대안/자원 확인 초기화·selector 종속 선택입니다.",
+      "remainingReason": null
+    },
+    {
+      "id": "UXA-017",
+      "taskId": "UXP-06",
+      "status": "verified_local",
+      "title": "늦은 응답",
+      "evidence": [
+        {
+          "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/acceptance-evidence-final-draft.json",
+          "exists": true,
+          "sha256": "3358b45b47598a3da99aae7e31868623336aa105fa8e6907968f1d83cb679ae6"
+        }
+      ],
+      "verificationNotes": "조직/session 늦은 목록과 안건 변경 직전 실패를 버립니다.",
+      "remainingReason": null
+    },
+    {
+      "id": "UXA-018",
+      "taskId": "UXP-06",
+      "status": "verified_local",
+      "title": "목록 상태",
+      "evidence": [
+        {
+          "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/acceptance-evidence-final-draft.json",
+          "exists": true,
+          "sha256": "3358b45b47598a3da99aae7e31868623336aa105fa8e6907968f1d83cb679ae6"
+        }
+      ],
+      "verificationNotes": "빈후보·자동선택금지·목록밖 참조 및J02 일부20/5 구분입니다.",
+      "remainingReason": null
+    },
+    {
+      "id": "UXA-019",
+      "taskId": "UXP-07",
+      "status": "verified_local",
+      "title": "복사 없는 구성",
+      "evidence": [
+        {
+          "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/acceptance-evidence-final-draft.json",
+          "exists": true,
+          "sha256": "3358b45b47598a3da99aae7e31868623336aa105fa8e6907968f1d83cb679ae6"
+        }
+      ],
+      "verificationNotes": "selector의 네 참조 변환과J01 실제POST3참조검사/저장복원을 조합합니다. J01은서로다른legacy네안건입니다.",
+      "remainingReason": null
+    },
+    {
+      "id": "UXA-020",
+      "taskId": "UXP-07",
+      "status": "verified_local",
+      "title": "불완전 후보",
+      "evidence": [
+        {
+          "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/acceptance-evidence-final-draft.json",
+          "exists": true,
+          "sha256": "3358b45b47598a3da99aae7e31868623336aa105fa8e6907968f1d83cb679ae6"
+        }
+      ],
+      "verificationNotes": "가짜UUID/hash 거절·품질/선행참조 제거차단·자원 확인 조건을 확인했습니다.",
+      "remainingReason": null
+    },
+    {
+      "id": "UXA-021",
+      "taskId": "UXP-07",
+      "status": "verified_local",
+      "title": "현재와 과거 분리",
+      "evidence": [
+        {
+          "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/uxp021-evidence-followup.md",
+          "exists": true,
+          "sha256": "1b2e32b5024729228c4c15933d97ab0c44d4fbed4f01db4a067e65ceca6a7e54"
+        },
+        {
+          "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/run-5ddd3f19-e75a-4a17-9af2-9cf392a46d25/green-preview-invalidation-01.log",
+          "exists": true,
+          "sha256": "05b4547600c718e1c49cf2a4f77c20b89034d8dd96a6dd2cdb288e383b51c7c3"
+        }
+      ],
+      "verificationNotes": "8개 UI 회귀로 이름·후보·시각 변경의 미리보기/열린 확인 무효화, 늦은 응답과 자원 불일치를 검증했습니다. native modal 뒤 마우스 조작을 주장하지 않습니다.",
+      "remainingReason": null
+    },
+    {
+      "id": "UXA-022",
+      "taskId": "UXP-08",
+      "status": "verified_local",
+      "title": "고정 이름 표시",
+      "evidence": [
+        {
+          "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/acceptance-evidence-final-draft.json",
+          "exists": true,
+          "sha256": "3358b45b47598a3da99aae7e31868623336aa105fa8e6907968f1d83cb679ae6"
+        }
+      ],
+      "verificationNotes": "고정이름/기간/개정/시각/충돌구분과J04복원을확인했습니다.",
+      "remainingReason": null
+    },
+    {
+      "id": "UXA-023",
+      "taskId": "UXP-08",
+      "status": "verified_local",
+      "title": "선택 보존",
+      "evidence": [
+        {
+          "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/acceptance-evidence-final-draft.json",
+          "exists": true,
+          "sha256": "3358b45b47598a3da99aae7e31868623336aa105fa8e6907968f1d83cb679ae6"
+        }
+      ],
+      "verificationNotes": "ID+fingerprint쌍·자동최신선택금지·목록밖선택보존입니다.",
+      "remainingReason": null
+    },
+    {
+      "id": "UXA-024",
+      "taskId": "UXP-08",
+      "status": "verified_local",
+      "title": "문서 불변",
+      "evidence": [
+        {
+          "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/acceptance-evidence-final-draft.json",
+          "exists": true,
+          "sha256": "3358b45b47598a3da99aae7e31868623336aa105fa8e6907968f1d83cb679ae6"
+        }
+      ],
+      "verificationNotes": "세형식조회·X01원문/지문보존·현재권리검사입니다.",
+      "remainingReason": null
+    },
+    {
+      "id": "UXA-025",
+      "taskId": "UXP-09",
+      "status": "verified_local",
+      "title": "두 번 이동",
+      "evidence": [
+        {
+          "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/acceptance-evidence-final-draft.json",
+          "exists": true,
+          "sha256": "3358b45b47598a3da99aae7e31868623336aa105fa8e6907968f1d83cb679ae6"
+        }
+      ],
+      "verificationNotes": "접힌summary+목적지의두번선택과11링크실제이동입니다.",
+      "remainingReason": null
+    },
+    {
+      "id": "UXA-026",
+      "taskId": "UXP-09",
+      "status": "verified_local",
+      "title": "키보드 확정",
+      "evidence": [
+        {
+          "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/acceptance-evidence-final-draft.json",
+          "exists": true,
+          "sha256": "3358b45b47598a3da99aae7e31868623336aa105fa8e6907968f1d83cb679ae6"
+        }
+      ],
+      "verificationNotes": "방향키무이동·Enter확정·Escape닫기/summary초점복귀입니다.",
+      "remainingReason": null
+    },
+    {
+      "id": "UXA-027",
+      "taskId": "UXP-09",
+      "status": "verified_local",
+      "title": "문맥 유지",
+      "evidence": [
+        {
+          "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/acceptance-evidence-final-draft.json",
+          "exists": true,
+          "sha256": "3358b45b47598a3da99aae7e31868623336aa105fa8e6907968f1d83cb679ae6"
+        }
+      ],
+      "verificationNotes": "J05조직/mode보존+enterpriseContextHref허용query의소스경계입니다.",
+      "remainingReason": null
+    },
+    {
+      "id": "UXA-028",
+      "taskId": "UXP-10",
+      "status": "verified_local",
+      "title": "이동 취소",
+      "evidence": [
+        {
+          "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/run-51252fad-4f73-4875-9cd4-fde802001aa4/browser-hostile-05.log",
+          "exists": true,
+          "sha256": "37433a02655b6d14cc677a0ea27cc4eb396f08d6ab1e3be66db10b7c1eeca950"
+        }
+      ],
+      "verificationNotes": "실제 Next에서 메뉴 이동 취소 뒤 URL·이름·후보 포함 상태·평가/대안 참조·적용 규모와 조작점 초점을 보존했습니다.",
+      "remainingReason": null
+    },
+    {
+      "id": "UXA-029",
+      "taskId": "UXP-10",
+      "status": "verified_local",
+      "title": "명시적 폐기",
+      "evidence": [
+        {
+          "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/acceptance-evidence-final-draft.json",
+          "exists": true,
+          "sha256": "3358b45b47598a3da99aae7e31868623336aa105fa8e6907968f1d83cb679ae6"
+        }
+      ],
+      "verificationNotes": "명시폐기→목적지이동·무POST이므로고정사건을추가하지않습니다.",
+      "remainingReason": null
+    },
+    {
+      "id": "UXA-030",
+      "taskId": "UXP-10",
+      "status": "verified_local",
+      "title": "보존 범위 명시",
+      "evidence": [
+        {
+          "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/acceptance-evidence-final-draft.json",
+          "exists": true,
+          "sha256": "3358b45b47598a3da99aae7e31868623336aa105fa8e6907968f1d83cb679ae6"
+        }
+      ],
+      "verificationNotes": "저장참조복원과메뉴가드범위만명시합니다. 전체이동초안복원완료를주장하지않습니다.",
+      "remainingReason": null
+    },
+    {
+      "id": "UXA-031",
+      "taskId": "UXP-11",
+      "status": "verified_local",
+      "title": "분모 설명",
+      "evidence": [
+        {
+          "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/acceptance-semantic-final-review.json",
+          "exists": true,
+          "sha256": "3c469f1e4a40ee6aabb59479a21a08c5a1276ad103772977eeccd03691488c18"
+        }
+      ],
+      "verificationNotes": "D03/D04는 같은 관측 모집단·품질와 서비스 기준·직접 센 업무·누락·분모0/미확인의 공유 설명을 표시합니다. 단위와 건수는 원값입니다. 실제 D04 캡처에서도 해당 문장과 평가100/직접95/누락0이 보입니다.",
+      "remainingReason": null
+    },
+    {
+      "id": "UXA-032",
+      "taskId": "UXP-11",
+      "status": "verified_local",
+      "title": "원값 보존",
+      "evidence": [
+        {
+          "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/acceptance-evidence-final-draft.json",
+          "exists": true,
+          "sha256": "3358b45b47598a3da99aae7e31868623336aa105fa8e6907968f1d83cb679ae6"
+        }
+      ],
+      "verificationNotes": "부분합/null/0/원통화/단위·현금과기간원가의원값회귀입니다. DOM은그시점기록입니다.",
+      "remainingReason": null
+    },
+    {
+      "id": "UXA-033",
+      "taskId": "UXP-11",
+      "status": "verified_local",
+      "title": "내부 용어 위치",
+      "evidence": [
+        {
+          "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/acceptance-semantic-final-review.json",
+          "exists": true,
+          "sha256": "3c469f1e4a40ee6aabb59479a21a08c5a1276ad103772977eeccd03691488c18"
+        }
+      ],
+      "verificationNotes": "X01 일반 제목은 비용 기준별 계획 총액/공유 자원과 역할 시간이며 G08/G09는 drawer 추적 화면ID에만 있습니다. 일반 표의 원문 사유 코드는 한국어 설명으로 바꾸고 고정 제약 원문 표에 보존합니다. X01 실제 캡처와 일치합니다.",
+      "remainingReason": null
+    },
+    {
+      "id": "UXA-034",
+      "taskId": "UXP-12",
+      "status": "verified_local",
+      "title": "기술 원문 보존",
+      "evidence": [
+        {
+          "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/acceptance-evidence-final-draft.json",
+          "exists": true,
+          "sha256": "3358b45b47598a3da99aae7e31868623336aa105fa8e6907968f1d83cb679ae6"
+        }
+      ],
+      "verificationNotes": "selector연결근거와오류원문상세·J04고정지문읽기입니다. 수정필드와구분된details소스입니다.",
+      "remainingReason": null
+    },
+    {
+      "id": "UXA-035",
+      "taskId": "UXP-12",
+      "status": "verified_local",
+      "title": "정확한 대상",
+      "evidence": [
+        {
+          "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/acceptance-semantic-final-review.json",
+          "exists": true,
+          "sha256": "3c469f1e4a40ee6aabb59479a21a08c5a1276ad103772977eeccd03691488c18"
+        }
+      ],
+      "verificationNotes": "detail=selected/comparison이 해당 고정evaluation을 별도로 고르고 drawer의 기간·통화·후보 고정 이름·참조·지문을 모두 같은 evidence에서 읽습니다. 실제 비교가 있는 이름 시험에서 각각 drawer를 열어 올바른 지문과 비교URL 참조를 검사했습니다.",
+      "remainingReason": null
+    },
+    {
+      "id": "UXA-036",
+      "taskId": "UXP-12",
+      "status": "verified_local",
+      "title": "권리 변경",
+      "evidence": [
+        {
+          "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/acceptance-evidence-final-draft.json",
+          "exists": true,
+          "sha256": "3358b45b47598a3da99aae7e31868623336aa105fa8e6907968f1d83cb679ae6"
+        }
+      ],
+      "verificationNotes": "X01drawer접근재조회실패가림과S두후보403가림입니다. 합성403이며실고객권리검증이아닙니다.",
+      "remainingReason": null
+    },
+    {
+      "id": "UXA-037",
+      "taskId": "UXP-13",
+      "status": "verified_local",
+      "title": "판정 무변경",
+      "evidence": [
+        {
+          "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/acceptance-evidence-final-draft.json",
+          "exists": true,
+          "sha256": "3358b45b47598a3da99aae7e31868623336aa105fa8e6907968f1d83cb679ae6"
+        }
+      ],
+      "verificationNotes": "rank/null·selectionRecommendedfalse·금액분류를변경하지않는표시요약시험입니다.",
+      "remainingReason": null
+    },
+    {
+      "id": "UXA-038",
+      "taskId": "UXP-13",
+      "status": "verified_local",
+      "title": "필수 차이",
+      "evidence": [
+        {
+          "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/acceptance-evidence-final-draft.json",
+          "exists": true,
+          "sha256": "3358b45b47598a3da99aae7e31868623336aa105fa8e6907968f1d83cb679ae6"
+        }
+      ],
+      "verificationNotes": "fail/unknown·필수미충족/미확인·missingEvidence-only를보존합니다.",
+      "remainingReason": null
+    },
+    {
+      "id": "UXA-039",
+      "taskId": "UXP-13",
+      "status": "verified_local",
+      "title": "빈 상태와 0 구분",
+      "evidence": [
+        {
+          "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/acceptance-evidence-final-draft.json",
+          "exists": true,
+          "sha256": "3358b45b47598a3da99aae7e31868623336aa105fa8e6907968f1d83cb679ae6"
+        }
+      ],
+      "verificationNotes": "빈목록/0/미확인과직접분모0을가짜후보/금액으로바꾸지않습니다.",
+      "remainingReason": null
+    },
+    {
+      "id": "UXA-040",
+      "taskId": "UXP-14",
+      "status": "verified_local",
+      "title": "요약 우선",
+      "evidence": [
+        {
+          "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/acceptance-evidence-final-draft.json",
+          "exists": true,
+          "sha256": "3358b45b47598a3da99aae7e31868623336aa105fa8e6907968f1d83cb679ae6"
+        }
+      ],
+      "verificationNotes": "D02상단범위/조건/다음확인영역이실Next에서보이며근거dialog가열립니다.",
+      "remainingReason": null
+    },
+    {
+      "id": "UXA-041",
+      "taskId": "UXP-14",
+      "status": "verified_local",
+      "title": "근거 연결",
+      "evidence": [
+        {
+          "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/acceptance-evidence-final-draft.json",
+          "exists": true,
+          "sha256": "3358b45b47598a3da99aae7e31868623336aa105fa8e6907968f1d83cb679ae6"
+        }
+      ],
+      "verificationNotes": "projection변경상세닫기와선택대안근거/원값연결입니다.",
+      "remainingReason": null
+    },
+    {
+      "id": "UXA-042",
+      "taskId": "UXP-14",
+      "status": "verified_local",
+      "title": "이전 결과",
+      "evidence": [
+        {
+          "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/acceptance-semantic-final-review.json",
+          "exists": true,
+          "sha256": "3c469f1e4a40ee6aabb59479a21a08c5a1276ad103772977eeccd03691488c18"
+        }
+      ],
+      "verificationNotes": "기존 회귀는 이전 table 원값 유지, 이전 완료 결과 표지, 검토안 고정 disabled, onFrozen 미호출을 직접 assert합니다. 원천 권리 실패에서 이전 표/표지를 제거하는 assertion도 있습니다.",
+      "remainingReason": null
+    },
+    {
+      "id": "UXA-043",
+      "taskId": "UXP-15",
+      "status": "verified_local",
+      "title": "사실 보존",
+      "evidence": [
+        {
+          "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/acceptance-evidence-final-draft.json",
+          "exists": true,
+          "sha256": "3358b45b47598a3da99aae7e31868623336aa105fa8e6907968f1d83cb679ae6"
+        }
+      ],
+      "verificationNotes": "D03합성/선택/승인/지급별도·D04실고객실측아님경계입니다.",
+      "remainingReason": null
+    },
+    {
+      "id": "UXA-044",
+      "taskId": "UXP-15",
+      "status": "verified_local",
+      "title": "경고 발견",
+      "evidence": [
+        {
+          "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/acceptance-semantic-final-review.json",
+          "exists": true,
+          "sha256": "3c469f1e4a40ee6aabb59479a21a08c5a1276ad103772977eeccd03691488c18"
+        }
+      ],
+      "verificationNotes": "상시 합성 안내와 구분해 새 오류를 role=alert의 현재 권한/입력/충돌/서버 원인과 복구 행동으로 표시합니다. 원문code는 접힌 상세이며 업무 오류가 첫 설명입니다. 실제 recovery05가 입력 오류 alert와 수정 복구를 확인했습니다.",
+      "remainingReason": null
+    },
+    {
+      "id": "UXA-045",
+      "taskId": "UXP-15",
+      "status": "verified_local",
+      "title": "정보 대안",
+      "evidence": [
+        {
+          "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/acceptance-semantic-final-review.json",
+          "exists": true,
+          "sha256": "3c469f1e4a40ee6aabb59479a21a08c5a1276ad103772977eeccd03691488c18"
+        }
+      ],
+      "verificationNotes": "판단을 막는 조건과 다음 확인은 details 밖에 있고 조건별 fail/unknown/missingEvidence를 보여줍니다. 기술ID와 원문은 drawer/details로 이어집니다. 실제 D02 캡처에서 조건 목록이 접히지 않은 상태이며 원문 drawer로 이어집니다. X01의 제약판정도 기본 상태에 있습니다.",
+      "remainingReason": null
+    },
+    {
+      "id": "UXA-046",
+      "taskId": "UXP-16",
+      "status": "verified_local",
+      "title": "날짜 사유",
+      "evidence": [
+        {
+          "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/acceptance-evidence-final-draft.json",
+          "exists": true,
+          "sha256": "3358b45b47598a3da99aae7e31868623336aa105fa8e6907968f1d83cb679ae6"
+        }
+      ],
+      "verificationNotes": "실제계약화면의날짜선택사유DOM시험입니다.",
+      "remainingReason": null
+    },
+    {
+      "id": "UXA-047",
+      "taskId": "UXP-16",
+      "status": "verified_local",
+      "title": "사유 분류",
+      "evidence": [
+        {
+          "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/acceptance-semantic-final-review.json",
+          "exists": true,
+          "sha256": "3c469f1e4a40ee6aabb59479a21a08c5a1276ad103772977eeccd03691488c18"
+        }
+      ],
+      "verificationNotes": "원장160행/40파일의 unavailable조건이 현재와 일치하고 이유 누락0·TSX parse 오류0입니다. formatter 괄호/따옴표/줄바꿈을 정규화한 이유식도160행 모두 일치합니다. 별도 investment3곳은 busy에 자원/계약 실제 처리 사유입니다. blocked/locked/unavailable의 정의를 풀어 처리중·권리/변경·미확정·목록/담당/이유·연결을 구분했습니다. disabled 클릭 미호출·hook running 중복차단과 실제 유실/403/422/409 복구가 있습니다.",
+      "remainingReason": null
+    },
+    {
+      "id": "UXA-048",
+      "taskId": "UXP-16",
+      "status": "verified_local",
+      "title": "접근 가능한 이유",
+      "evidence": [
+        {
+          "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/acceptance-evidence-final-draft.json",
+          "exists": true,
+          "sha256": "3358b45b47598a3da99aae7e31868623336aa105fa8e6907968f1d83cb679ae6"
+        }
+      ],
+      "verificationNotes": "aria연결된설명은hover없이DOM에서읽힙니다. 전체대비/a11y인증은아닙니다.",
+      "remainingReason": null
+    },
+    {
+      "id": "UXA-049",
+      "taskId": "UXP-17",
+      "status": "verified_local",
+      "title": "원인과 복구",
+      "evidence": [
+        {
+          "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/acceptance-evidence-final-draft.json",
+          "exists": true,
+          "sha256": "3358b45b47598a3da99aae7e31868623336aa105fa8e6907968f1d83cb679ae6"
+        }
+      ],
+      "verificationNotes": "원인별메시지·기술상세·실제422/409/유실복구를연결합니다.",
+      "remainingReason": null
+    },
+    {
+      "id": "UXA-050",
+      "taskId": "UXP-17",
+      "status": "verified_local",
+      "title": "충돌",
+      "evidence": [
+        {
+          "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/acceptance-evidence-final-draft.json",
+          "exists": true,
+          "sha256": "3358b45b47598a3da99aae7e31868623336aa105fa8e6907968f1d83cb679ae6"
+        }
+      ],
+      "verificationNotes": "최신내용조회뒤명시기준적용·초안유지·원래대상/CAS입니다. 비교GET실패도unit10회귀로보완됐습니다.",
+      "remainingReason": null
+    },
+    {
+      "id": "UXA-051",
+      "taskId": "UXP-17",
+      "status": "verified_local",
+      "title": "권리 회수",
+      "evidence": [
+        {
+          "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/acceptance-evidence-final-draft.json",
+          "exists": true,
+          "sha256": "3358b45b47598a3da99aae7e31868623336aa105fa8e6907968f1d83cb679ae6"
+        }
+      ],
+      "verificationNotes": "S모든후보이름/cursor/참조제거와현재권리재확인전가림입니다.",
+      "remainingReason": null
+    },
+    {
+      "id": "UXA-052",
+      "taskId": "UXP-18",
+      "status": "verified_local",
+      "title": "사건 분리",
+      "evidence": [
+        {
+          "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/acceptance-evidence-final-draft.json",
+          "exists": true,
+          "sha256": "3358b45b47598a3da99aae7e31868623336aa105fa8e6907968f1d83cb679ae6"
+        }
+      ],
+      "verificationNotes": "J01고정후decisionswitness불변·선택/승인별도표시·기존전이소스경계입니다.",
+      "remainingReason": null
+    },
+    {
+      "id": "UXA-053",
+      "taskId": "UXP-18",
+      "status": "verified_local",
+      "title": "미확정 재전송",
+      "evidence": [
+        {
+          "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/acceptance-evidence-final-draft.json",
+          "exists": true,
+          "sha256": "3358b45b47598a3da99aae7e31868623336aa105fa8e6907968f1d83cb679ae6"
+        }
+      ],
+      "verificationNotes": "실제저장후응답유실의동일키/본문과한개정·unit동일freeze검증입니다.",
+      "remainingReason": null
+    },
+    {
+      "id": "UXA-054",
+      "taskId": "UXP-18",
+      "status": "verified_local",
+      "title": "오래된 표시 차단",
+      "evidence": [
+        {
+          "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/acceptance-evidence-final-draft.json",
+          "exists": true,
+          "sha256": "3358b45b47598a3da99aae7e31868623336aa105fa8e6907968f1d83cb679ae6"
+        }
+      ],
+      "verificationNotes": "session늦은응답/동일ID다른지문가림·dirty현재명령차단입니다.",
+      "remainingReason": null
+    },
+    {
+      "id": "UXA-055",
+      "taskId": "UXP-19",
+      "status": "verified_local",
+      "title": "누름 영역",
+      "evidence": [
+        {
+          "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/run-51252fad-4f73-4875-9cd4-fde802001aa4/browser-hostile-05.log",
+          "exists": true,
+          "sha256": "37433a02655b6d14cc677a0ea27cc4eb396f08d6ab1e3be66db10b7c1eeca950"
+        }
+      ],
+      "verificationNotes": "320/390px의 정확한 표 대안으로 44px 이상 터치 대체 경로를 확인했습니다. 표시 fixture이며 DB 저장·권리 시험은 아닙니다.",
+      "remainingReason": null
+    },
+    {
+      "id": "UXA-056",
+      "taskId": "UXP-19",
+      "status": "verified_local",
+      "title": "겹침 정확성",
+      "evidence": [
+        {
+          "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/run-51252fad-4f73-4875-9cd4-fde802001aa4/browser-hostile-05.log",
+          "exists": true,
+          "sha256": "37433a02655b6d14cc677a0ea27cc4eb396f08d6ab1e3be66db10b7c1eeca950"
+        }
+      ],
+      "verificationNotes": "동일·근접 좌표에서 이름별 표 선택과 같은 입력 manifest/hash 원값을 확인했습니다.",
+      "remainingReason": null
+    },
+    {
+      "id": "UXA-057",
+      "taskId": "UXP-19",
+      "status": "verified_local",
+      "title": "키보드·표 유지",
+      "evidence": [
+        {
+          "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/run-51252fad-4f73-4875-9cd4-fde802001aa4/browser-hostile-05.log",
+          "exists": true,
+          "sha256": "37433a02655b6d14cc677a0ea27cc4eb396f08d6ab1e3be66db10b7c1eeca950"
+        }
+      ],
+      "verificationNotes": "그래프 Enter/Space·표 터치, 동일 고정 근거·대화상자 Escape와 조작점 초점 복귀를 확인했습니다.",
+      "remainingReason": null
+    },
+    {
+      "id": "UXA-058",
+      "taskId": "UXP-20",
+      "status": "verified_local",
+      "title": "이름 구분",
+      "evidence": [
+        {
+          "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/acceptance-evidence-final-draft.json",
+          "exists": true,
+          "sha256": "3358b45b47598a3da99aae7e31868623336aa105fa8e6907968f1d83cb679ae6"
+        }
+      ],
+      "verificationNotes": "S와X01선택/비교100자이름320/390의4PASS입니다. 표시이름stub이며실제고정DB이름수입/저장증거가아닙니다.",
+      "remainingReason": null
+    },
+    {
+      "id": "UXA-059",
+      "taskId": "UXP-20",
+      "status": "verified_local",
+      "title": "수치 보존",
+      "evidence": [
+        {
+          "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/run-51252fad-4f73-4875-9cd4-fde802001aa4/browser-hostile-05.log",
+          "exists": true,
+          "sha256": "37433a02655b6d14cc677a0ea27cc4eb396f08d6ab1e3be66db10b7c1eeca950"
+        }
+      ],
+      "verificationNotes": "큰 소수 원값, 음수 부호, KRW, 0과 미확인을 320/390px에서 보존했습니다. 반응형 행 카드가 폭에 맞으면 불필요한 가로 스크롤을 강제하지 않습니다.",
+      "remainingReason": null
+    },
+    {
+      "id": "UXA-060",
+      "taskId": "UXP-20",
+      "status": "verified_local",
+      "title": "확대 읽기",
+      "evidence": [
+        {
+          "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/run-39782129-2dfa-4f57-a766-5a11965d6645/browser-native-focus-final.log",
+          "exists": true,
+          "sha256": "067e64b05c61850932b797e645e834be5348ac2bbce9ef5de20b6eae7cb872d8"
+        }
+      ],
+      "verificationNotes": "chrome.tabs.setZoom/getZoom 200%·DPR 두 배·viewport 반 폭·CSS zoom 불변을 확인했습니다. S/D02/X01의 Light/Dark와 실제 확대 상태에서 표·전체 폭·초점 표시를 확인했습니다.",
+      "remainingReason": null
+    },
+    {
+      "id": "UXA-061",
+      "taskId": "UXP-21",
+      "status": "verified_local",
+      "title": "움직임 감소",
+      "evidence": [
+        {
+          "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/acceptance-evidence-final-draft.json",
+          "exists": true,
+          "sha256": "3358b45b47598a3da99aae7e31868623336aa105fa8e6907968f1d83cb679ae6"
+        }
+      ],
+      "verificationNotes": "reduce환경의버튼pressedtransformnone·기존활성/표시동작입니다. 대표버튼을검증했습니다.",
+      "remainingReason": null
+    },
+    {
+      "id": "UXA-062",
+      "taskId": "UXP-21",
+      "status": "verified_local",
+      "title": "키보드 초점",
+      "evidence": [
+        {
+          "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/run-39782129-2dfa-4f57-a766-5a11965d6645/browser-native-focus-final.log",
+          "exists": true,
+          "sha256": "067e64b05c61850932b797e645e834be5348ac2bbce9ef5de20b6eae7cb872d8"
+        },
+        {
+          "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/run-3009b768-76c4-41ed-bba0-61daaa47a3e4/browser-visual-04.log",
+          "exists": true,
+          "sha256": "75c7e4a26cda3a312702966f12d77a733731742d73d92e9bcb05688c5ac9dc44"
+        }
+      ],
+      "verificationNotes": "키보드 입력 뒤 대표 행동의 초점·0보다 큰 outline과 두 테마의 200% 상태, D02 근거 Enter/Escape 복귀를 확인했습니다. 모든 보조기기 동작의 인증은 아닙니다.",
+      "remainingReason": null
+    },
+    {
+      "id": "UXA-063",
+      "taskId": "UXP-21",
+      "status": "verified_local",
+      "title": "공통 회귀",
+      "evidence": [
+        {
+          "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/run-3009b768-76c4-41ed-bba0-61daaa47a3e4/browser-visual-04.log",
+          "exists": true,
+          "sha256": "75c7e4a26cda3a312702966f12d77a733731742d73d92e9bcb05688c5ac9dc44"
+        },
+        {
+          "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/motion-and-css-final-review.md",
+          "exists": true,
+          "sha256": "6df45259bb3ab5390fe8e68529227d898ed373f7beac11863c15d15ca401eff1"
+        }
+      ],
+      "verificationNotes": "D03/D04/공개 분석/Main의 390/1536/2560px 공통 셸과 기존 반응을 확인했습니다. 새로운 모션 패키지는 추가하지 않았습니다.",
+      "remainingReason": null
+    },
+    {
+      "id": "UXA-064",
+      "taskId": "UXP-22",
+      "status": "verified_local",
+      "title": "세 형식 회귀",
+      "evidence": [
+        {
+          "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/acceptance-evidence-final-draft.json",
+          "exists": true,
+          "sha256": "3358b45b47598a3da99aae7e31868623336aa105fa8e6907968f1d83cb679ae6"
+        }
+      ],
+      "verificationNotes": "세형식원문/지문/reader회귀입니다. mixed실Nextlegacy+supply저장도별도PASS이나workflow혼합저장으로확대하지않습니다.",
+      "remainingReason": null
+    },
+    {
+      "id": "UXA-065",
+      "taskId": "UXP-22",
+      "status": "verified_local",
+      "title": "조직 격리",
+      "evidence": [
+        {
+          "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/acceptance-evidence-final-draft.json",
+          "exists": true,
+          "sha256": "3358b45b47598a3da99aae7e31868623336aa105fa8e6907968f1d83cb679ae6"
+        }
+      ],
+      "verificationNotes": "SQLscopecursor와hook다른조직응답거절·session가림입니다. 실제고객격리인증은아닙니다.",
+      "remainingReason": null
+    },
+    {
+      "id": "UXA-066",
+      "taskId": "UXP-22",
+      "status": "verified_local",
+      "title": "시험 증거",
+      "evidence": [
+        {
+          "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/acceptance-evidence-final-draft.json",
+          "exists": true,
+          "sha256": "3358b45b47598a3da99aae7e31868623336aa105fa8e6907968f1d83cb679ae6"
+        }
+      ],
+      "verificationNotes": "원실행명령/결과/소스manifest를대사했고FAIL을숨기지않습니다.",
+      "remainingReason": null
+    },
+    {
+      "id": "UXA-067",
+      "taskId": "UXP-23",
+      "status": "verified_local",
+      "title": "핵심 여정",
+      "evidence": [
+        {
+          "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/run-a195862a-7b08-4e16-9a76-98c6a3e0d27c/browser-functional-04.log",
+          "exists": true,
+          "sha256": "d375142daf74197c9e508cc13ec1b44f97714b51da1ecf2df042e00e95fd41a9"
+        },
+        {
+          "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/run-7d3136d5-adbe-4fb4-a332-a9046b900a43/browser-recovery-05.log",
+          "exists": true,
+          "sha256": "0ac0e37b7eae45ab565729bf68e545c38c628e29ba38427c01df09d105957dc5"
+        },
+        {
+          "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/run-51252fad-4f73-4875-9cd4-fde802001aa4/browser-hostile-05.log",
+          "exists": true,
+          "sha256": "37433a02655b6d14cc677a0ea27cc4eb396f08d6ab1e3be66db10b7c1eeca950"
+        }
+      ],
+      "verificationNotes": "실제 Next 선택·저장·고정·이동·근거·복구와 SQL 무중복 증거를 연결했습니다. functional04의 미래 seed 3실패는 기록을 보존하고 현재 시각 조합의 recovery05 4PASS로 해당 경로를 재검증했습니다.",
+      "remainingReason": null
+    },
+    {
+      "id": "UXA-068",
+      "taskId": "UXP-23",
+      "status": "verified_local",
+      "title": "화면 행렬",
+      "evidence": [
+        {
+          "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/final-a11y-matrix.json",
+          "exists": true,
+          "sha256": "a2b675c030e13dbe909b66544658793624b69e43cca043b7886e16efaa0010d2"
+        },
+        {
+          "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/run-3009b768-76c4-41ed-bba0-61daaa47a3e4/browser-visual-04.log",
+          "exists": true,
+          "sha256": "75c7e4a26cda3a312702966f12d77a733731742d73d92e9bcb05688c5ac9dc44"
+        },
+        {
+          "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/run-39782129-2dfa-4f57-a766-5a11965d6645/browser-native-focus-final.log",
+          "exists": true,
+          "sha256": "067e64b05c61850932b797e645e834be5348ac2bbce9ef5de20b6eae7cb872d8"
+        }
+      ],
+      "verificationNotes": "S/D02/X01의 5개 폭×2테마 30행과 요청·실측 폭을 보존했습니다. axe 위반 0건이며 자동 판정 불가 3개 규칙은 원자료에 남겼습니다. 실제 확대·키보드 근거와 결합하되 접근성 인증은 주장하지 않습니다.",
+      "remainingReason": null
+    },
+    {
+      "id": "UXA-069",
+      "taskId": "UXP-23",
+      "status": "planned",
+      "title": "안전 종료",
+      "evidence": [],
+      "verificationNotes": null,
+      "remainingReason": "마지막 UI 서버의 정상 종료와 설정 복원은 확인했습니다. 후속 전체 검증의 실행·종료 대사는 미완료입니다."
+    },
+    {
+      "id": "UXA-070",
+      "taskId": "UXP-24",
+      "status": "planned",
+      "title": "디자인 기준",
+      "evidence": [],
+      "verificationNotes": null,
+      "remainingReason": "독립 A/B 28/40·P0/P1 미해결 0건의 자료가 있습니다. 최종 원장의 명시 범위·최신 소스 연결을 확정해야 합니다."
+    },
+    {
+      "id": "UXA-071",
+      "taskId": "UXP-24",
+      "status": "verified_local",
+      "title": "과업 관찰",
+      "evidence": [
+        {
+          "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/task-observation-final.md",
+          "exists": true,
+          "sha256": "a7eda4af7fd434008772115d20ffb79c3c6c34605e8d2a90268bf428f2bc6470"
+        }
+      ],
+      "verificationNotes": "AI 평가 담당자가 세 질문을 설명했습니다. 실제 사용자 0명·라이브 정성 관찰 0건이며 자동 여정과 구분합니다.",
+      "remainingReason": null
+    },
+    {
+      "id": "UXA-072",
+      "taskId": "UXP-24",
+      "status": "planned",
+      "title": "기계와 판단 분리",
+      "evidence": [],
+      "verificationNotes": null,
+      "remainingReason": "DA의 실제 최종 판정은 DELIVERED_WITH_LIMITATIONS입니다. 마지막 craft 기록 누락과 순서 오류는 보존하며 최신 모든 게이트의 성공은 미확인입니다."
+    },
+    {
+      "id": "UXA-073",
+      "taskId": "UXP-25",
+      "status": "planned",
+      "title": "품질 명령",
+      "evidence": [],
+      "verificationNotes": null,
+      "remainingReason": "공통 11개 명령은 8PASS·2FAIL·플랫폼1PENDING입니다. 대용량 검증의 상한 확대 답변과 후속 실행을 기다립니다."
+    },
+    {
+      "id": "UXA-074",
+      "taskId": "UXP-25",
+      "status": "verified_local",
+      "title": "기존 실패",
+      "evidence": [
+        {
+          "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/acceptance-evidence-final-draft.json",
+          "exists": true,
+          "sha256": "3358b45b47598a3da99aae7e31868623336aa105fa8e6907968f1d83cb679ae6"
+        }
+      ],
+      "verificationNotes": "기존41실패보존·새fixture문제별수리와성능/RAG중단을분리합니다.",
+      "remainingReason": null
+    },
+    {
+      "id": "UXA-075",
+      "taskId": "UXP-25",
+      "status": "verified_local",
+      "title": "보류 준수",
+      "evidence": [
+        {
+          "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/acceptance-semantic-final-review.json",
+          "exists": true,
+          "sha256": "3c469f1e4a40ee6aabb59479a21a08c5a1276ad103772977eeccd03691488c18"
+        }
+      ],
+      "verificationNotes": "guard는 누적+예약/최소여유 실패에 raise하고 execute는 guard 다음에만 subprocess를 만듭니다. UI runner도 execute 전에 guard하며 승인48GiB·16GiB여유를 assert합니다. 실패 시 예약축소/삭제/상한자동확대 경로가 없고 계획완료는보류됩니다.",
+      "remainingReason": null
+    },
+    {
+      "id": "UXA-076",
+      "taskId": "UXP-26",
+      "status": "planned",
+      "title": "추적 완결",
+      "evidence": [],
+      "verificationNotes": null,
+      "remainingReason": "이 대사는 현재 상태·증거 경로·추적표를 연결합니다. 최종 실행 결과와 문서의 수용 상태 확정은 남았습니다."
+    },
+    {
+      "id": "UXA-077",
+      "taskId": "UXP-26",
+      "status": "verified_local",
+      "title": "보존과 복원",
+      "evidence": [
+        {
+          "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/acceptance-evidence-final-draft.json",
+          "exists": true,
+          "sha256": "3358b45b47598a3da99aae7e31868623336aa105fa8e6907968f1d83cb679ae6"
+        },
+        {
+          "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/INCIDENT-20261014.md",
+          "exists": true,
+          "sha256": "431db5beb303b4801dae9ca4611f9b6049488e30b7cf43c232bfeaff3c275249"
+        },
+        {
+          "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/canonical-recovery-user-approval.json",
+          "exists": true,
+          "sha256": "f0868555a0432d1812bfd79c924f3b4fc26150f9308b25a36af45cacddeb446f"
+        },
+        {
+          "path": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/main-e2e-preservation-resolution.json",
+          "exists": true,
+          "sha256": "043a98c879e12d931962e6150486b5654e2825540f69a78c8ba4c8b6561afaac"
+        }
+      ],
+      "verificationNotes": "기존 출력 51개 경로의 쓰기를 기록했습니다. 사용자 승인으로 hash가 확인된 보관 시점으로 복구하고 사고 뒤 bytes도 보존했습니다. 사고 직전 원문과의 완전 동일성은 미확정입니다. 정확한 승인 대상만 복구했으며 reset/clean/일괄 restore는 없습니다.",
+      "remainingReason": null
+    },
+    {
+      "id": "UXA-078",
+      "taskId": "UXP-26",
+      "status": "planned",
+      "title": "반영 경계",
+      "evidence": [],
+      "verificationNotes": null,
+      "remainingReason": "실제 고객·push·운영 DB·환경·배포는 실행하지 않았습니다. 최종 전달 보고의 경계를 확정해야 합니다."
+    }
+  ]
+}

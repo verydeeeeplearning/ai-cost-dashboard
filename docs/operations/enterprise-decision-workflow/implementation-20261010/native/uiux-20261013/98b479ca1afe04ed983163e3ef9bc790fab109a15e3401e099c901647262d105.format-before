@@ -1,0 +1,107 @@
+.shell {
+  display: grid;
+  grid-template-columns: var(--nav-width) minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+/* 이동 막대 열은 문서 끝까지 같은 남색으로 이어지고, 막대 자체는 화면 위쪽에 고정한다. */
+.navColumn {
+  min-width: 0;
+  background: var(--rail);
+}
+
+.nav {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  min-width: 0;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.utilityHeader {
+  display: flex;
+  justify-content: flex-end;
+  min-width: 0;
+  padding: 2px 24px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+@media (max-width: 720px) {
+  .utilityHeader {
+    padding: 2px 12px;
+  }
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+  padding: 20px var(--page-gutter) 72px;
+}
+
+/* 좁은 화면에서는 이동 막대를 본문 위에 둔다. */
+@media (max-width: 1023px) {
+  .shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .nav {
+    position: static;
+    height: auto;
+  }
+}
+
+/* 인쇄할 때는 이동 막대를 표시하지 않고, 본문은 용지 여백(@page) 안의 전체 폭을 사용한다. */
+@media print {
+  .shell {
+    display: block;
+    min-height: 0;
+  }
+
+  .navColumn {
+    display: none;
+  }
+
+  .utilityHeader {
+    display: none;
+  }
+
+  .main {
+    padding: 0;
+  }
+}
+
+/* 본문 바로가기는 초점을 받을 때만 화면 상단에 표시한다(WCAG 2.4.1). */
+.skipLink {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  z-index: 100;
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 700;
+  border: 2px solid var(--accent);
+  transform: translateY(-200%);
+}
+
+.skipLink:focus {
+  transform: none;
+}
+
+@media (max-width: 700px) {
+  .skipLink {
+    left: auto;
+    right: 12px;
+  }
+}
+
+.main:focus {
+  outline: none;
+}

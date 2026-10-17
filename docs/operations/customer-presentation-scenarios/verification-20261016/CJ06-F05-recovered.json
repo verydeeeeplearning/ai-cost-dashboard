@@ -1,0 +1,429 @@
+{
+  "case": "CS-F05",
+  "calls": [
+    {
+      "name": "조건 변경 저장",
+      "status": 201,
+      "value": {
+        "identity": {
+          "organizationId": "00000000-0000-4000-8000-000000000201",
+          "dataMode": "demo",
+          "id": "dfbf1f7e-cca0-401a-84ae-bd1bfd8cebc0",
+          "currentRevisionId": "6c5b10df-b223-4fbb-bbc0-caa16c77b3fe",
+          "generation": 2,
+          "createdAt": "2026-10-16T04:52:17.179Z",
+          "updatedAt": "2026-10-16T16:58:56.296Z",
+          "createdBy": "00000000-0000-4000-8000-000000000101",
+          "archivedAt": null
+        },
+        "revision": {
+          "name": "상호 배제 투자안",
+          "purpose": "같은 업무의 외부 구매안·자체 구축안 동시 선택",
+          "period": {
+            "start": "2026-10-01T00:00:00+09:00",
+            "end": "2027-01-01T00:00:00+09:00",
+            "timeZone": "Asia/Seoul"
+          },
+          "currency": "KRW",
+          "baselineRevisionId": null,
+          "choices": [
+            {
+              "id": "dd5d788b-55db-4ec7-8a07-3705aa6d71e2",
+              "caseRevisionId": "06089189-7269-8f2d-8260-2513240ae98f",
+              "alternativeRevisionId": "086d71b7-b285-8faa-8c3c-f883ca1a6f7a",
+              "evaluationRunId": "894209cd-7072-8fbe-8534-2a0c42a8bb60",
+              "evaluationFingerprint": "fd1a0a53992585de65d962131c9a92953216cbae5f7915bfa10d697b44ecdf9b",
+              "startsAt": "2026-10-01T00:00:00+09:00",
+              "readyAt": "2026-10-01T00:00:00+09:00",
+              "scale": "1",
+              "laborRoleId": "operator",
+              "required": false,
+              "dependsOnChoiceIds": [],
+              "exclusiveGroupId": "people-service-adoption",
+              "resourceUsageRevisionIds": []
+            },
+            {
+              "id": "d5b600ec-273c-89b9-86fe-ed49b850b4de",
+              "caseRevisionId": "06089189-7269-8f2d-8260-2513240ae98f",
+              "alternativeRevisionId": "d5b600ec-273c-89b9-86fe-ed49b850b4de",
+              "evaluationRunId": "894209cd-7072-8fbe-8534-2a0c42a8bb60",
+              "evaluationFingerprint": "fd1a0a53992585de65d962131c9a92953216cbae5f7915bfa10d697b44ecdf9b",
+              "startsAt": "2026-10-01T00:00:00+09:00",
+              "readyAt": "2026-10-01T00:00:00+09:00",
+              "scale": "1",
+              "laborRoleId": "operator",
+              "required": false,
+              "dependsOnChoiceIds": [],
+              "exclusiveGroupId": "people-service-adoption",
+              "resourceUsageRevisionIds": []
+            }
+          ],
+          "selectedChoiceIds": [
+            "dd5d788b-55db-4ec7-8a07-3705aa6d71e2"
+          ],
+          "resourcePoolRevisionIds": [],
+          "constraints": [
+            {
+              "id": "b50e4fc5-f3e3-4bbf-8773-31bf8f43b11f",
+              "kind": "cash",
+              "period": {
+                "start": "2026-10-01T00:00:00+09:00",
+                "end": "2027-01-01T00:00:00+09:00",
+                "timeZone": "Asia/Seoul"
+              },
+              "limit": {
+                "amount": "12000000",
+                "currency": "KRW"
+              },
+              "costScope": "direct_only"
+            },
+            {
+              "id": "f04a0a8e-4cfd-48a8-8691-bfccf2b659b2",
+              "kind": "human_minutes",
+              "period": {
+                "start": "2026-10-01T00:00:00+09:00",
+                "end": "2027-01-01T00:00:00+09:00",
+                "timeZone": "Asia/Seoul"
+              },
+              "roleId": "operator",
+              "limit": "9600"
+            }
+          ],
+          "organizationId": "00000000-0000-4000-8000-000000000201",
+          "dataMode": "demo",
+          "id": "6c5b10df-b223-4fbb-bbc0-caa16c77b3fe",
+          "entityId": "dfbf1f7e-cca0-401a-84ae-bd1bfd8cebc0",
+          "revisionNo": 2,
+          "parentRevisionId": "e3659693-4a42-462f-8d58-37367d589156",
+          "schemaVersion": 1,
+          "payloadHash": "e28754c9bcbc2eda5b7175d57aa4c0c7c3d12356af8a42eb125f0656f7372511",
+          "createdAt": "2026-10-16T16:58:56.296Z",
+          "createdBy": "00000000-0000-4000-8000-000000000101"
+        }
+      }
+    },
+    {
+      "name": "조합 비교 계산",
+      "status": 200,
+      "value": {
+        "format": "ai-cost-dashboard/portfolio-evaluation",
+        "version": 2,
+        "engineArtifactHash": "3873c9644c69a9fe6555d5975bac046c4018536803637135aea1b3173671eace",
+        "engineVersion": "enterprise-portfolio-2.0.0",
+        "inputManifestHash": "e20a90918a9b94f73c565fa60543a358ded6b71ea0cc5e46579be368dd55eca6",
+        "resultHash": "041afd1314c0a05fa5258aae1c5566213e11af8f2648dbfc13544dcf84002c47",
+        "fingerprint": "8318ed39eca9abbffb40af4695f7ca69659d51febf0e89611c75759f791611ae",
+        "result": {
+          "organizationId": "00000000-0000-4000-8000-000000000201",
+          "dataMode": "demo",
+          "inputManifest": {
+            "engineVersion": "enterprise-portfolio-2.0.0",
+            "portfolioRevisionId": "6c5b10df-b223-4fbb-bbc0-caa16c77b3fe",
+            "portfolioPayloadHash": "e28754c9bcbc2eda5b7175d57aa4c0c7c3d12356af8a42eb125f0656f7372511",
+            "baselineRevisionId": null,
+            "period": {
+              "start": "2026-10-01T00:00:00+09:00",
+              "end": "2027-01-01T00:00:00+09:00",
+              "timeZone": "Asia/Seoul"
+            },
+            "currency": "KRW",
+            "constraints": [
+              {
+                "id": "b50e4fc5-f3e3-4bbf-8773-31bf8f43b11f",
+                "kind": "cash",
+                "period": {
+                  "start": "2026-10-01T00:00:00+09:00",
+                  "end": "2027-01-01T00:00:00+09:00",
+                  "timeZone": "Asia/Seoul"
+                },
+                "limit": {
+                  "amount": "12000000",
+                  "currency": "KRW"
+                },
+                "costScope": "direct_only"
+              },
+              {
+                "id": "f04a0a8e-4cfd-48a8-8691-bfccf2b659b2",
+                "kind": "human_minutes",
+                "period": {
+                  "start": "2026-10-01T00:00:00+09:00",
+                  "end": "2027-01-01T00:00:00+09:00",
+                  "timeZone": "Asia/Seoul"
+                },
+                "roleId": "operator",
+                "limit": "9600"
+              }
+            ],
+            "choices": [
+              {
+                "id": "dd5d788b-55db-4ec7-8a07-3705aa6d71e2",
+                "caseRevisionId": "06089189-7269-8f2d-8260-2513240ae98f",
+                "alternativeRevisionId": "086d71b7-b285-8faa-8c3c-f883ca1a6f7a",
+                "evaluationRunId": "894209cd-7072-8fbe-8534-2a0c42a8bb60",
+                "evaluationFingerprint": "fd1a0a53992585de65d962131c9a92953216cbae5f7915bfa10d697b44ecdf9b",
+                "startsAt": "2026-10-01T00:00:00+09:00",
+                "readyAt": "2026-10-01T00:00:00+09:00",
+                "scale": "1",
+                "laborRoleId": "operator",
+                "required": false,
+                "dependsOnChoiceIds": [],
+                "exclusiveGroupId": "people-service-adoption",
+                "resourceUsageRevisionIds": [],
+                "alternativePayloadHash": "b3600830df74d9c54cd06fe7d554577eb0ef76d6dced6c98aeeeb72ae788c9ba"
+              }
+            ],
+            "resourceRevisions": [],
+            "usageRevisions": [],
+            "workflowCostOverlays": [],
+            "engineArtifactHash": "3873c9644c69a9fe6555d5975bac046c4018536803637135aea1b3173671eace"
+          },
+          "syntheticDependency": true,
+          "costs": {
+            "cash": {
+              "status": "calculated",
+              "value": {
+                "amount": "8000000",
+                "currency": "KRW"
+              }
+            },
+            "period_cost": {
+              "status": "unknown",
+              "reasonCode": "COST_SCOPE_UNCONFIRMED",
+              "missingFields": [
+                "period_cost"
+              ]
+            },
+            "commitment": {
+              "status": "unknown",
+              "reasonCode": "COST_SCOPE_UNCONFIRMED",
+              "missingFields": [
+                "commitment"
+              ]
+            },
+            "incremental": {
+              "status": "unknown",
+              "reasonCode": "COST_SCOPE_UNCONFIRMED",
+              "missingFields": [
+                "incremental"
+              ]
+            },
+            "avoidable": {
+              "status": "unknown",
+              "reasonCode": "COST_SCOPE_UNCONFIRMED",
+              "missingFields": [
+                "avoidable"
+              ]
+            }
+          },
+          "costScope": "direct_only",
+          "humanMinutesByRole": {
+            "operator": "4800"
+          },
+          "outcomes": [
+            {
+              "choiceId": "dd5d788b-55db-4ec7-8a07-3705aa6d71e2",
+              "outcome": {
+                "status": "unknown",
+                "reasonCode": "INVESTMENT_OUTCOME_UNCONFIRMED"
+              }
+            }
+          ],
+          "sourceEconomicEventIds": [
+            "a2de5223-c3e8-8e3a-8769-d53d077c9cb3"
+          ],
+          "constraints": [
+            {
+              "id": "b50e4fc5-f3e3-4bbf-8773-31bf8f43b11f",
+              "status": "feasible",
+              "reasonCode": null
+            },
+            {
+              "id": "dd5d788b-55db-4ec7-8a07-3705aa6d71e2",
+              "status": "unknown",
+              "reasonCode": "QUALITY_REQUIREMENT_UNCONFIRMED"
+            },
+            {
+              "id": "f04a0a8e-4cfd-48a8-8691-bfccf2b659b2",
+              "status": "feasible",
+              "reasonCode": null
+            }
+          ],
+          "status": "unknown",
+          "missingDependencyChoiceIds": [],
+          "claimEligibility": {
+            "optimal": false,
+            "organizationUnitCost": false,
+            "technicalSloValidated": false,
+            "realizedRoi": false
+          }
+        }
+      }
+    },
+    {
+      "name": "조합 평가 고정",
+      "status": 201,
+      "value": {
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "dataMode": "demo",
+        "id": "26287726-1756-42b4-9f02-75082297dc0f",
+        "portfolioRevisionId": "6c5b10df-b223-4fbb-bbc0-caa16c77b3fe",
+        "createdAt": "2026-10-16T16:58:57.431Z",
+        "createdBy": "00000000-0000-4000-8000-000000000101",
+        "document": {
+          "format": "ai-cost-dashboard/portfolio-evaluation",
+          "version": 2,
+          "engineArtifactHash": "3873c9644c69a9fe6555d5975bac046c4018536803637135aea1b3173671eace",
+          "engineVersion": "enterprise-portfolio-2.0.0",
+          "inputManifestHash": "e20a90918a9b94f73c565fa60543a358ded6b71ea0cc5e46579be368dd55eca6",
+          "resultHash": "041afd1314c0a05fa5258aae1c5566213e11af8f2648dbfc13544dcf84002c47",
+          "fingerprint": "8318ed39eca9abbffb40af4695f7ca69659d51febf0e89611c75759f791611ae",
+          "result": {
+            "organizationId": "00000000-0000-4000-8000-000000000201",
+            "dataMode": "demo",
+            "inputManifest": {
+              "engineVersion": "enterprise-portfolio-2.0.0",
+              "portfolioRevisionId": "6c5b10df-b223-4fbb-bbc0-caa16c77b3fe",
+              "portfolioPayloadHash": "e28754c9bcbc2eda5b7175d57aa4c0c7c3d12356af8a42eb125f0656f7372511",
+              "baselineRevisionId": null,
+              "period": {
+                "start": "2026-10-01T00:00:00+09:00",
+                "end": "2027-01-01T00:00:00+09:00",
+                "timeZone": "Asia/Seoul"
+              },
+              "currency": "KRW",
+              "constraints": [
+                {
+                  "id": "b50e4fc5-f3e3-4bbf-8773-31bf8f43b11f",
+                  "kind": "cash",
+                  "period": {
+                    "start": "2026-10-01T00:00:00+09:00",
+                    "end": "2027-01-01T00:00:00+09:00",
+                    "timeZone": "Asia/Seoul"
+                  },
+                  "limit": {
+                    "amount": "12000000",
+                    "currency": "KRW"
+                  },
+                  "costScope": "direct_only"
+                },
+                {
+                  "id": "f04a0a8e-4cfd-48a8-8691-bfccf2b659b2",
+                  "kind": "human_minutes",
+                  "period": {
+                    "start": "2026-10-01T00:00:00+09:00",
+                    "end": "2027-01-01T00:00:00+09:00",
+                    "timeZone": "Asia/Seoul"
+                  },
+                  "roleId": "operator",
+                  "limit": "9600"
+                }
+              ],
+              "choices": [
+                {
+                  "id": "dd5d788b-55db-4ec7-8a07-3705aa6d71e2",
+                  "caseRevisionId": "06089189-7269-8f2d-8260-2513240ae98f",
+                  "alternativeRevisionId": "086d71b7-b285-8faa-8c3c-f883ca1a6f7a",
+                  "evaluationRunId": "894209cd-7072-8fbe-8534-2a0c42a8bb60",
+                  "evaluationFingerprint": "fd1a0a53992585de65d962131c9a92953216cbae5f7915bfa10d697b44ecdf9b",
+                  "startsAt": "2026-10-01T00:00:00+09:00",
+                  "readyAt": "2026-10-01T00:00:00+09:00",
+                  "scale": "1",
+                  "laborRoleId": "operator",
+                  "required": false,
+                  "dependsOnChoiceIds": [],
+                  "exclusiveGroupId": "people-service-adoption",
+                  "resourceUsageRevisionIds": [],
+                  "alternativePayloadHash": "b3600830df74d9c54cd06fe7d554577eb0ef76d6dced6c98aeeeb72ae788c9ba"
+                }
+              ],
+              "resourceRevisions": [],
+              "usageRevisions": [],
+              "workflowCostOverlays": [],
+              "engineArtifactHash": "3873c9644c69a9fe6555d5975bac046c4018536803637135aea1b3173671eace"
+            },
+            "syntheticDependency": true,
+            "costs": {
+              "cash": {
+                "status": "calculated",
+                "value": {
+                  "amount": "8000000",
+                  "currency": "KRW"
+                }
+              },
+              "period_cost": {
+                "status": "unknown",
+                "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                "missingFields": [
+                  "period_cost"
+                ]
+              },
+              "commitment": {
+                "status": "unknown",
+                "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                "missingFields": [
+                  "commitment"
+                ]
+              },
+              "incremental": {
+                "status": "unknown",
+                "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                "missingFields": [
+                  "incremental"
+                ]
+              },
+              "avoidable": {
+                "status": "unknown",
+                "reasonCode": "COST_SCOPE_UNCONFIRMED",
+                "missingFields": [
+                  "avoidable"
+                ]
+              }
+            },
+            "costScope": "direct_only",
+            "humanMinutesByRole": {
+              "operator": "4800"
+            },
+            "outcomes": [
+              {
+                "choiceId": "dd5d788b-55db-4ec7-8a07-3705aa6d71e2",
+                "outcome": {
+                  "status": "unknown",
+                  "reasonCode": "INVESTMENT_OUTCOME_UNCONFIRMED"
+                }
+              }
+            ],
+            "sourceEconomicEventIds": [
+              "a2de5223-c3e8-8e3a-8769-d53d077c9cb3"
+            ],
+            "constraints": [
+              {
+                "id": "b50e4fc5-f3e3-4bbf-8773-31bf8f43b11f",
+                "status": "feasible",
+                "reasonCode": null
+              },
+              {
+                "id": "dd5d788b-55db-4ec7-8a07-3705aa6d71e2",
+                "status": "unknown",
+                "reasonCode": "QUALITY_REQUIREMENT_UNCONFIRMED"
+              },
+              {
+                "id": "f04a0a8e-4cfd-48a8-8691-bfccf2b659b2",
+                "status": "feasible",
+                "reasonCode": null
+              }
+            ],
+            "status": "unknown",
+            "missingDependencyChoiceIds": [],
+            "claimEligibility": {
+              "optimal": false,
+              "organizationUnitCost": false,
+              "technicalSloValidated": false,
+              "realizedRoi": false
+            }
+          }
+        }
+      }
+    }
+  ],
+  "url": "http://localhost:56632/enterprise/presentation?organizationId=00000000-0000-4000-8000-000000000201&dataMode=demo&presentationSession=828ed404-1d8e-46c2-ae1e-8bdd94d52d64&dataset=enterprise-presentation%2F2026-10-v1&presentationCase=CS-F05&edit=1&portfolio=dfbf1f7e-cca0-401a-84ae-bd1bfd8cebc0&portfolioRevision=6c5b10df-b223-4fbb-bbc0-caa16c77b3fe&portfolioEvaluation=26287726-1756-42b4-9f02-75082297dc0f&portfolioEvaluationFingerprint=8318ed39eca9abbffb40af4695f7ca69659d51febf0e89611c75759f791611ae"
+}

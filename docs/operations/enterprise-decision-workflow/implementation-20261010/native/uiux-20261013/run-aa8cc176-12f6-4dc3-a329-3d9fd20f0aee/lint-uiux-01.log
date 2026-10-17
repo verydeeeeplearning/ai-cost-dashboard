@@ -1,0 +1,172 @@
+
+> ai-cost-dashboard@0.1.0 lint C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> eslint .
+
+
+C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\docs\operations\acp-analysis-20261012\before-copy\test\unit\presentation\enterprise\decision-header-tools.test.tsx
+  13:34  warning  '_url' is defined but never used   @typescript-eslint/no-unused-vars
+  13:64  warning  '_init' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\docs\operations\enterprise-ai-economics\evidence-contract-correction\evidence\native-next\compile-proof\next.config.mjs
+  1:1  warning  Assign object to a variable before exporting as module default  import/no-anonymous-default-export
+
+C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\docs\operations\enterprise-ai-economics\evidence-d4-reverify\evidence\next\proof\next.config.mjs
+  1:1  warning  Assign object to a variable before exporting as module default  import/no-anonymous-default-export
+
+C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\docs\operations\enterprise-ai-economics\resume-20261010\native\quality-cabb473e-eadb-4f68-a1ea-ed3f1753e7b5\coverage\block-navigation.js
+  1:1  warning  Unused eslint-disable directive (no problems were reported)
+
+C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\src\app\enterprise\server\portfolio-choice-editor.tsx
+  38:3  error  Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).
+
+C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\src\app\enterprise\server\portfolio-choice-editor.tsx:38:3
+  36 |   const options = usePortfolioChoiceOptions(scope, sessionKey, decisions)
+  37 |   const onChangeRef = useRef(onChange)
+> 38 |   onChangeRef.current = onChange
+     |   ^^^^^^^^^^^^^^^^^^^ Cannot update ref during render
+  39 |   useEffect(() => {
+  40 |     if (options.cases.error || options.evaluations.error)
+  41 |       onChangeRef.current({  react-hooks/refs
+
+C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\src\app\enterprise\server\server-investment-panel.tsx
+  111:3  error  Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).
+
+C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\src\app\enterprise\server\server-investment-panel.tsx:111:3
+  109 |   const epoch = useRef(0)
+  110 |   const dirtyCallback = useRef(onDirtyChange)
+> 111 |   dirtyCallback.current = onDirtyChange
+      |   ^^^^^^^^^^^^^^^^^^^^^ Cannot update ref during render
+  112 |   useEffect(() => {
+  113 |     dirtyCallback.current?.(dirty)
+  114 |   }, [dirty])  react-hooks/refs
+
+C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\src\app\enterprise\server\use-portfolio-choice-options.ts
+   43:3   error    Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).
+
+C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\src\app\enterprise\server\use-portfolio-choice-options.ts:43:3
+  41 |   })
+  42 |   const live = useRef(context)
+> 43 |   live.current = context
+     |   ^^^^^^^^^^^^ Cannot update ref during render
+  44 |   const caseRequest = useRef(0),
+  45 |     evaluationRequest = useRef(0)
+  46 |   const caseAbort = useRef<AbortController | null>(null),                                                                                                                                                                                                                                                                                                                                                                                                react-hooks/refs
+  191:5   error    Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\src\app\enterprise\server\use-portfolio-choice-options.ts:191:5
+  189 |   }
+  190 |   useEffect(() => {
+> 191 |     setState({ context, caseId: null, cases: empty<Case>(), evaluations: empty<Evaluation>() })
+      |     ^^^^^^^^ Avoid calling setState() directly within an effect
+  192 |     void readCases()
+  193 |     return () => {
+  194 |       caseAbort.current?.abort()  react-hooks/set-state-in-effect
+  196:21  warning  The ref value 'caseRequest.current' will likely have changed by the time this effect cleanup function runs. If this ref points to a node rendered by React, copy 'caseRequest.current' to a variable inside the effect, and use that variable in the cleanup function                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              react-hooks/exhaustive-deps
+  197:27  warning  The ref value 'evaluationRequest.current' will likely have changed by the time this effect cleanup function runs. If this ref points to a node rendered by React, copy 'evaluationRequest.current' to a variable inside the effect, and use that variable in the cleanup function                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  react-hooks/exhaustive-deps
+
+C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\src\application\enterprise\use-cases\record-decision-application-coverage.ts
+  60:15  warning  '_id' is assigned a value but never used         @typescript-eslint/no-unused-vars
+  61:26  warning  '_version' is assigned a value but never used    @typescript-eslint/no-unused-vars
+  62:26  warning  '_policy' is assigned a value but never used     @typescript-eslint/no-unused-vars
+  63:24  warning  '_hash' is assigned a value but never used       @typescript-eslint/no-unused-vars
+  64:22  warning  '_createdAt' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  65:22  warning  '_createdBy' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\src\application\enterprise\use-cases\run-decision-analysis-job.ts
+   35:3   warning  'DecisionAnalysisJobResult' is defined but never used       @typescript-eslint/no-unused-vars
+  176:28  warning  '_requestedScenarioIds' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\src\infrastructure\enterprise\ecos-base-rate-reference.ts
+  159:5  warning  '_request' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\src\infrastructure\enterprise\registered-public-selection-reader.ts
+  39:5  warning  '_purpose' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\src\presentation\components\catalog-screen.tsx
+  22:3  warning  'formatUnitPrice' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\api-candidate.spec.ts
+  62:17  warning  '_id' is assigned a value but never used    @typescript-eslint/no-unused-vars
+  62:35  warning  '_hash' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\integration\http\enterprise\decision-native-gpu-axis-jobs.test.ts
+  270:22  warning  '_hash' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\integration\http\enterprise\decision-selection-acceptance-boundaries.test.ts
+  152:54  warning  '_org' is defined but never used   @typescript-eslint/no-unused-vars
+  152:70  warning  '_mode' is defined but never used  @typescript-eslint/no-unused-vars
+  184:33  warning  '_org' is defined but never used   @typescript-eslint/no-unused-vars
+  184:49  warning  '_mode' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\integration\http\enterprise\supply-chain-persistence.test.ts
+  240:30  warning  '_contractVersion' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\integration\infrastructure\http-reference-data-repository.test.ts
+  99:17  warning  '_id' is assigned a value but never used    @typescript-eslint/no-unused-vars
+  99:35  warning  '_hash' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\support\decision-followup-cost-fixture.ts
+  73:33  warning  '_fact' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\support\decision-followup-measurement-fixture.ts
+  23:9   warning  '_id' is assigned a value but never used        @typescript-eslint/no-unused-vars
+  24:15  warning  '_entity' is assigned a value but never used    @typescript-eslint/no-unused-vars
+  25:16  warning  '_service' is assigned a value but never used   @typescript-eslint/no-unused-vars
+  26:21  warning  '_org' is assigned a value but never used       @typescript-eslint/no-unused-vars
+  27:15  warning  '_mode' is assigned a value but never used      @typescript-eslint/no-unused-vars
+  28:17  warning  '_revision' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  29:23  warning  '_parent' is assigned a value but never used    @typescript-eslint/no-unused-vars
+  30:20  warning  '_version' is assigned a value but never used   @typescript-eslint/no-unused-vars
+  31:18  warning  '_hash' is assigned a value but never used      @typescript-eslint/no-unused-vars
+  32:16  warning  '_time' is assigned a value but never used      @typescript-eslint/no-unused-vars
+  33:16  warning  '_actor' is assigned a value but never used     @typescript-eslint/no-unused-vars
+
+C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\support\performance-query-counter.ts
+  51:17  warning  '_parameters' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\unit\application\enterprise\decision-followup-comparison.test.ts
+  210:20  warning  '_denominator' is assigned a value but never used   @typescript-eslint/no-unused-vars
+  211:25  warning  '_basis' is assigned a value but never used         @typescript-eslint/no-unused-vars
+  214:26  warning  '_hash' is assigned a value but never used          @typescript-eslint/no-unused-vars
+  215:27  warning  '_redeployment' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\unit\application\enterprise\evidence-transfers.test.ts
+  118:16  warning  '_context' is defined but never used  @typescript-eslint/no-unused-vars
+  118:35  warning  '_tx' is defined but never used       @typescript-eslint/no-unused-vars
+
+C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\unit\application\enterprise\supply-chain-followup.test.ts
+  9:10  warning  'canonicalJson' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\unit\infrastructure\api-client\enterprise-tca-lineage-api-client.test.ts
+  19:5  warning  Expected an assignment or function call and instead saw an expression  @typescript-eslint/no-unused-expressions
+
+C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\unit\infrastructure\db\billing-line-batch.test.ts
+  13:32  warning  '_query' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\unit\infrastructure\db\decision-fact-batch.test.ts
+  48:32  warning  '_statement' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\unit\presentation\enterprise\decision-header-tools.test.tsx
+  13:34  warning  '_url' is defined but never used   @typescript-eslint/no-unused-vars
+  13:64  warning  '_init' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\unit\presentation\view-models\catalog-view.test.ts
+  33:24  warning  '_price' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  57:24  warning  '_price' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+✖ 59 problems (4 errors, 55 warnings)
+  0 errors and 1 warning potentially fixable with the `--fix` option.
+
+ ELIFECYCLE  Command failed with exit code 1.

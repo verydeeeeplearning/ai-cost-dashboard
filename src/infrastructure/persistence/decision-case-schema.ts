@@ -34,6 +34,8 @@ import {
   enterpriseUuidSchema,
 } from './enterprise-context-schema'
 import { businessServiceSchema } from './business-service-schema'
+import { workloadResultBindingSchema } from './workload-result-binding-schema'
+import { publicEvidenceTransferSchema } from './public-evidence-selection-schema'
 
 function domainCheck<T>(assert: (value: T) => void) {
   return (value: T, ctx: z.RefinementCtx): void => {
@@ -111,6 +113,30 @@ export const decisionTargetSchema = z.discriminatedUnion('type', [
     portfolioRevisionId: enterpriseUuidSchema,
   }),
 ])
+export const decisionConstraintSchema = z.discriminatedUnion('kind', [
+  z.strictObject({
+    id: enterpriseUuidSchema,
+    kind: z.enum(['budget', 'human_minutes', 'quality']),
+    threshold: enterpriseDecimalSchema,
+    operator: z.enum(['lte', 'gte']),
+    required: z.boolean(),
+    costScope: z.enum(['full_tca', 'direct_only']).optional(),
+  }),
+  z.strictObject({
+    id: enterpriseUuidSchema,
+    kind: z.literal('response_time_ms'),
+    statistic: z.enum(['p95', 'p99', 'maximum']),
+    threshold: enterpriseDecimalSchema,
+    operator: z.literal('lte'),
+    required: z.boolean(),
+  }),
+])
+export const alternativeResponseTimeSchema = z.strictObject({
+  valueMs: enterpriseDecimalSchema,
+  statistic: z.enum(['p95', 'p99', 'maximum', 'mean', 'median']),
+  coverage: z.enum(['complete_lifecycle', 'next_attempt_only', 'unknown']),
+})
+
 export const fixedEvaluationRunRefSchema = z.discriminatedUnion('kind', [
   z.strictObject({
     kind: z.literal('calculation_run'),
@@ -132,6 +158,7 @@ export const decisionRecordSchema = z
     id: enterpriseUuidSchema,
     caseRevisionId: enterpriseUuidSchema,
     evaluationRunId: enterpriseUuidSchema,
+    evaluationContractVersion: z.literal('token-supply-chain/1').optional(),
     selectionType: z.enum(['select', 'defer', 'reject']),
     selectedAlternativeRevisionId: enterpriseUuidSchema.nullable(),
     reason: z.string().min(1).max(2000),
@@ -146,6 +173,15 @@ export const decisionRecordSchema = z
         ...value,
         alternativeRevisionIds:
           value.selectedAlternativeRevisionId === null ? [] : [value.selectedAlternativeRevisionId],
+        // 이 codec은 사건 구조만 검사합니다. 실제 적격 행은 저장 repository에서 대사합니다.
+        ...(value.evaluationContractVersion === undefined
+          ? {}
+          : {
+              executionEligibleAlternativeRevisionIds:
+                value.selectedAlternativeRevisionId === null
+                  ? []
+                  : [value.selectedAlternativeRevisionId],
+            }),
       }),
     ),
   )
@@ -179,18 +215,7 @@ export const decisionCaseRevisionSchema = z
     costBoundaryRevisionId: enterpriseUuidSchema.nullable(),
     deadline: z.string().nullable(),
     reviewPolicyRevisionId: enterpriseUuidSchema.nullable(),
-    constraints: z
-      .array(
-        z.strictObject({
-          id: enterpriseUuidSchema,
-          kind: z.enum(['budget', 'human_minutes', 'quality']),
-          threshold: enterpriseDecimalSchema,
-          operator: z.enum(['lte', 'gte']),
-          required: z.boolean(),
-          costScope: z.enum(['full_tca', 'direct_only']).optional(),
-        }),
-      )
-      .max(1000),
+    constraints: z.array(decisionConstraintSchema).max(1000),
   })
   .superRefine(domainCheck(assertDecisionCaseRevision))
 
@@ -262,6 +287,7 @@ export const alternativeRevisionSchema = z
     costCoverage: z.enum(['direct_only', 'full_tca', 'unknown']),
     missingCostFields: z.array(z.string().min(1).max(200)).max(1000),
     qualityRatio: enterpriseDecimalSchema.nullable(),
+    responseTime: alternativeResponseTimeSchema.optional(),
     outcome: outcomeSchema,
     components: z.array(componentSchema).max(1000),
     assumptions: z
@@ -274,6 +300,8 @@ export const alternativeRevisionSchema = z
       .max(1000),
     evidence: z.array(enterpriseEvidenceRefSchema).max(1000),
     syntheticDependency: z.boolean(),
+    workloadResultBindings: z.array(workloadResultBindingSchema).max(100).optional(),
+    publicEvidenceTransfer: publicEvidenceTransferSchema.optional(),
   })
   .superRefine(domainCheck(assertAlternativeRevision))
 

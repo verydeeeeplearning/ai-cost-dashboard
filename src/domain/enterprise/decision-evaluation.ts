@@ -198,6 +198,7 @@ function constraintsOf(
   totalCost: CostValue,
   humanMinutes: Decimal | null,
   qualityRatio: string | null,
+  responseTime: AlternativeRevision['responseTime'],
   costCoverage: AlternativeRevision['costCoverage'],
   hasCostBoundary: boolean,
   periodComparable: boolean,
@@ -213,9 +214,15 @@ function constraintsOf(
           : null
         : constraint.kind === 'human_minutes'
           ? humanMinutes
-          : qualityRatio === null
-            ? null
-            : parseEnterpriseDecimal(qualityRatio)
+          : constraint.kind === 'response_time_ms'
+            ? periodComparable &&
+              responseTime?.statistic === constraint.statistic &&
+              responseTime.coverage === 'complete_lifecycle'
+              ? parseEnterpriseDecimal(responseTime.valueMs)
+              : null
+            : qualityRatio === null
+              ? null
+              : parseEnterpriseDecimal(qualityRatio)
     if (value === null)
       return { constraintId: constraint.id, status: 'undetermined', required: constraint.required }
     const compare = value.compare(parseEnterpriseDecimal(constraint.threshold))
@@ -339,6 +346,7 @@ export function evaluateDecisionCase(
       totalCost,
       humanMinutes,
       alternative.qualityRatio,
+      alternative.responseTime,
       alternative.costCoverage,
       caseRevision.costBoundaryRevisionId !== null,
       sameEnterprisePeriod(caseRevision.period, alternative.period),

@@ -1,0 +1,210 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |dom| test/unit/presentation/enterprise/presentation-reentry.test.tsx (3 tests | 2 failed) 2060ms
+   × 정정으로 교체된 원장의 과거 비교를 보존하면서 현재 원장 편집을 복원합니다 1034ms
+   × 평가 ID 없는 기본 주소도 실제 현재 선택의 고정 평가와 검토 기록을 복원합니다 1018ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/presentation-reentry.test.tsx > 정정으로 교체된 원장의 과거 비교를 보존하면서 현재 원장 편집을 복원합니다
+TestingLibraryElementError: Unable to find an element with the text: 관측 비용 편집 준비. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div>
+      <p
+        role="alert"
+      >
+        현재 근거 권한으로 비교 입력을 읽을 수 없습니다.
+      </p>
+    </div>
+    <p
+      role="status"
+    >
+      관측 원가·실적의 현재 근거를 확인하고 있습니다…
+    </p>
+    <button
+      class="_button_ab6d17"
+      type="button"
+    >
+      현재 비교 다시 조회
+    </button>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div>
+      <p
+        role="alert"
+      >
+        현재 근거 권한으로 비교 입력을 읽을 수 없습니다.
+      </p>
+    </div>
+    <p
+      role="status"
+    >
+      관측 원가·실적의 현재 근거를 확인하고 있습니다…
+    </p>
+    <button
+      class="_button_ab6d17"
+      type="button"
+    >
+      현재 비교 다시 조회
+    </button>
+  </div>
+</body>
+ ❯ waitForWrapper node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ test/unit/presentation/enterprise/presentation-reentry.test.tsx:24:15
+     22|  const head=vi.spyOn(EnterpriseTcaLedgerApiClient.prototype,'read').mo…
+     23|  render(<PresentationFollowupEditor scope={scope} initial={original}/>)
+     24|  await screen.findByText('관측 비용 편집 준비')
+       |               ^
+     25|  expect(head).toHaveBeenCalledWith(scope,id(4),undefined,expect.any(Ab…
+     26|  expect(screen.getByText('과거 고정 비교')).toBeVisible()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/presentation-reentry.test.tsx > 평가 ID 없는 기본 주소도 실제 현재 선택의 고정 평가와 검토 기록을 복원합니다
+TestingLibraryElementError: Unable to find an element with the text: 현재 선택의 고정 평가. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-label="저장한 안건"
+      class="_panel_ab6d17 "
+    >
+      <h2>
+        저장한 안건
+      </h2>
+      <p>
+        입력 보완 후 선택
+      </p>
+      <p>
+        2026-10-01
+         ~ 
+        2027-01-01
+      </p>
+      <div
+        class="_notice_ab6d17"
+      >
+        <svg
+          aria-hidden="true"
+          fill="none"
+          height="24"
+          stroke="currentColor"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="1.5"
+          viewBox="0 0 24 24"
+          width="24"
+        >
+          <circle
+            cx="12"
+            cy="12"
+            r="10"
+          />
+          <path
+            d="M12 11v6m0-10v1"
+          />
+        </svg>
+        <div>
+          <strong>
+            초안 입력
+          </strong>
+          <div
+            class="_noticeBody_ab6d17"
+          >
+            두 후보의 직접비·공수 조건을 저장한 뒤 비교 평가를 고정합니다. 검토와 선택은 별도 기록입니다.
+          </div>
+        </div>
+      </div>
+      <a
+        class="_button_ab6d17"
+        href="/enterprise/presentation?workspace=1&edit=1"
+      >
+        초안의 업무 조건 입력
+      </a>
+    </section>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-label="저장한 안건"
+      class="_panel_ab6d17 "
+    >
+      <h2>
+        저장한 안건
+      </h2>
+      <p>
+        입력 보완 후 선택
+      </p>
+      <p>
+        2026-10-01
+         ~ 
+        2027-01-01
+      </p>
+      <div
+        class="_notice_ab6d17"
+      >
+        <svg
+          aria-hidden="true"
+          fill="none"
+          height="24"
+          stroke="currentColor"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="1.5"
+          viewBox="0 0 24 24"
+          width="24"
+        >
+          <circle
+            cx="12"
+            cy="12"
+            r="10"
+          />
+          <path
+            d="M12 11v6m0-10v1"
+          />
+        </svg>
+        <div>
+          <strong>
+            초안 입력
+          </strong>
+          <div
+            class="_noticeBody_ab6d17"
+          >
+            두 후보의 직접비·공수 조건을 저장한 뒤 비교 평가를 고정합니다. 검토와 선택은 별도 기록입니다.
+          </div>
+        </div>
+      </div>
+      <a
+        class="_button_ab6d17"
+        href="/enterprise/presentation?workspace=1&edit=1"
+      >
+        초안의 업무 조건 입력
+      </a>
+    </section>
+  </div>
+</body>
+ ❯ waitForWrapper node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ test/unit/presentation/enterprise/presentation-reentry.test.tsx:43:15
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed (3)
+   Start at  04:10:00
+   Duration  23.52s (environment 67%, setup 20%, tests 9%, transform 2%, import 1%)
+

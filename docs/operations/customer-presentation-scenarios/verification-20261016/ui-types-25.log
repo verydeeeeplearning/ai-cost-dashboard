@@ -1,0 +1,19 @@
+
+> ai-cost-dashboard@0.1.0 typecheck C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> tsc --noEmit
+
+src/infrastructure/enterprise/presentation-api-seed.ts(303,23): error TS2339: Property 'responseTime' does not exist on type 'Variant | { batch?: true | undefined; cache?: true | undefined; key: string; name: string; model: "claude-haiku-4-5" | "claude-sonnet-4-6"; input: string; output: string; }'.
+  Property 'responseTime' does not exist on type '{ batch?: true | undefined; cache?: true | undefined; key: string; name: string; model: "claude-haiku-4-5" | "claude-sonnet-4-6"; input: string; output: string; }'.
+src/infrastructure/enterprise/presentation-api-seed.ts(307,41): error TS2339: Property 'qualityRatio' does not exist on type 'Variant | { batch?: true | undefined; cache?: true | undefined; key: string; name: string; model: "claude-haiku-4-5" | "claude-sonnet-4-6"; input: string; output: string; }'.
+  Property 'qualityRatio' does not exist on type '{ batch?: true | undefined; cache?: true | undefined; key: string; name: string; model: "claude-haiku-4-5" | "claude-sonnet-4-6"; input: string; output: string; }'.
+src/infrastructure/enterprise/presentation-api-seed.ts(308,41): error TS2339: Property 'responseTime' does not exist on type 'Variant | { batch?: true | undefined; cache?: true | undefined; key: string; name: string; model: "claude-haiku-4-5" | "claude-sonnet-4-6"; input: string; output: string; }'.
+  Property 'responseTime' does not exist on type '{ batch?: true | undefined; cache?: true | undefined; key: string; name: string; model: "claude-haiku-4-5" | "claude-sonnet-4-6"; input: string; output: string; }'.
+src/infrastructure/enterprise/presentation-api-seed.ts(391,21): error TS2339: Property 'responseTime' does not exist on type 'Variant | { batch?: true | undefined; cache?: true | undefined; key: string; name: string; model: "claude-haiku-4-5" | "claude-sonnet-4-6"; input: string; output: string; }'.
+  Property 'responseTime' does not exist on type '{ batch?: true | undefined; cache?: true | undefined; key: string; name: string; model: "claude-haiku-4-5" | "claude-sonnet-4-6"; input: string; output: string; }'.
+src/infrastructure/enterprise/presentation-api-seed.ts(479,31): error TS2339: Property 'qualityRatio' does not exist on type 'Variant | { batch?: true | undefined; cache?: true | undefined; key: string; name: string; model: "claude-haiku-4-5" | "claude-sonnet-4-6"; input: string; output: string; }'.
+  Property 'qualityRatio' does not exist on type '{ batch?: true | undefined; cache?: true | undefined; key: string; name: string; model: "claude-haiku-4-5" | "claude-sonnet-4-6"; input: string; output: string; }'.
+src/infrastructure/enterprise/presentation-api-seed.ts(480,21): error TS2339: Property 'responseTime' does not exist on type 'Variant | { batch?: true | undefined; cache?: true | undefined; key: string; name: string; model: "claude-haiku-4-5" | "claude-sonnet-4-6"; input: string; output: string; }'.
+  Property 'responseTime' does not exist on type '{ batch?: true | undefined; cache?: true | undefined; key: string; name: string; model: "claude-haiku-4-5" | "claude-sonnet-4-6"; input: string; output: string; }'.
+src/infrastructure/enterprise/presentation-api-seed.ts(480,79): error TS2339: Property 'responseTime' does not exist on type 'Variant | { batch?: true | undefined; cache?: true | undefined; key: string; name: string; model: "claude-haiku-4-5" | "claude-sonnet-4-6"; input: string; output: string; }'.
+  Property 'responseTime' does not exist on type '{ batch?: true | undefined; cache?: true | undefined; key: string; name: string; model: "claude-haiku-4-5" | "claude-sonnet-4-6"; input: string; output: string; }'.
+ ELIFECYCLE  Command failed with exit code 2.

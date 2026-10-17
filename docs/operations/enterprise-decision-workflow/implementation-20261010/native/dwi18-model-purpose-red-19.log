@@ -1,0 +1,59 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/application/enterprise/resolve-decision-cost-model-access.test.ts (3 tests | 2 failed) 15ms
+   × G02 read는 모델 보고 권리를 요구하지 않으며 process가 거부된 원천은 실행에 사용할 수 없습니다 10ms
+   × 주 평가 process가 허용돼도 비교 평가 모델 process 회수는 실행을 막습니다 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/application/enterprise/resolve-decision-cost-model-access.test.ts > G02 read는 모델 보고 권리를 요구하지 않으며 process가 거부된 원천은 실행에 사용할 수 없습니다
+AssertionError: expected [] to deeply equal [ [ …(2) ], [ …(2) ] ]
+
+- Expected
++ Received
+
+- [
+-   [
+-     "00000000-0000-4000-8000-000000000004",
+-     "read",
+-   ],
+-   [
+-     "00000000-0000-4000-8000-000000000005",
+-     "read",
+-   ],
+- ]
++ []
+
+ ❯ test/unit/application/enterprise/resolve-decision-cost-model-access.test.ts:23:78
+     21|   const f = fixture()
+     22|   await f.resolver.requireAccess(f.context, f.input, f.tx, 'read')
+     23|   expect(f.requireFixedAccess.mock.calls.map(call => [call[1].id, call…
+       |                                                                              ^
+     24|   await expect(f.resolver.requireAccess(f.context, f.input, f.tx, 'pro…
+     25| })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |node| test/unit/application/enterprise/resolve-decision-cost-model-access.test.ts > 주 평가 process가 허용돼도 비교 평가 모델 process 회수는 실행을 막습니다
+AssertionError: promise resolved "undefined" instead of rejecting
+
+- Expected:
+Error {
+  "message": "rejected promise",
+}
+
++ Received:
+undefined
+
+ ❯ test/unit/application/enterprise/resolve-decision-cost-model-access.test.ts:29:78
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed (3)
+   Start at  03:29:32
+   Duration  786ms (transform 78%, import 18%, tests 3%, worker 2%)
+

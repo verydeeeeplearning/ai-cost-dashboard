@@ -1,0 +1,29 @@
+UI_NEXT_CONFIG_INJECTED
+✓ Running next.config took 17ms
+
+  We detected TypeScript in your project and reconfigured your tsconfig.json file for you.
+  The following suggested values were added to your tsconfig.json. These values can be changed to fit your project's needs:
+
+  	- include was updated to add '.data/enterprise-test-runs/b74bd35f-bfba-4261-9e24-e668189fbfca/decision-next/types/**/*.ts'
+  	- include was updated to add '.data/enterprise-test-runs/b74bd35f-bfba-4261-9e24-e668189fbfca/decision-next/dev/types/**/*.ts'
+
+UI_NEXT_CONFIG_INJECTED
+READY http://localhost:3198 PID 65752
+○ Compiling /models ...
+ GET /models 200 in 15.3s (next.js: 14.9s, application-code: 437ms)
+ GET /workloads 200 in 1739ms (next.js: 1660ms, application-code: 78ms)
+ GET /models 200 in 92ms (next.js: 69ms, application-code: 23ms)
+○ Compiling /enterprise/[organizationId] ...
+ GET /enterprise/demo 200 in 4.5s (next.js: 4.4s, application-code: 89ms)
+ GET /enterprise/00000000-0000-4000-8000-000000000201/decision-cases/94a12bc4-efae-8866-837c-074798d32671/workspace?dataMode=demo&evaluationRunId=2dc3ffea-7721-8b44-8081-f087141f6b0e 200 in 4.3s (next.js: 3.7s, application-code: 597ms)
+○ Compiling /api/me ...
+ GET /api/me 200 in 18.2s (next.js: 16.5s, proxy.ts: 352ms, application-code: 1312ms)
+ GET /api/me 200 in 32ms (next.js: 5ms, proxy.ts: 12ms, application-code: 15ms)
+○ Compiling /api/organizations/[organizationId]/enterprise/views/decision-cases/[caseId] ...
+ GET /enterprise/00000000-0000-4000-8000-000000000201/decision-cases/94a12bc4-efae-8866-837c-074798d32671/workspace?dataMode=demo&evaluationRunId=2dc3ffea-7721-8b44-8081-f087141f6b0e 200 in 342ms (next.js: 224ms, application-code: 118ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/decision-cases/94a12bc4-efae-8866-837c-074798d32671?dataMode=demo&evaluationRunId=2dc3ffea-7721-8b44-8081-f087141f6b0e 200 in 11.1s (next.js: 7.7s, proxy.ts: 9ms, application-code: 3.4s)
+○ Compiling /api/organizations/[organizationId]/enterprise/decision-cases/[caseId]/review-requests ...
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/94a12bc4-efae-8866-837c-074798d32671/review-requests?dataMode=demo&evaluationRunId=2dc3ffea-7721-8b44-8081-f087141f6b0e 200 in 12.5s (next.js: 8.3s, proxy.ts: 19ms, application-code: 4.1s)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/94a12bc4-efae-8866-837c-074798d32671?dataMode=demo 200 in 12.5s (next.js: 9.5s, proxy.ts: 19ms, application-code: 2.9s)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/94a12bc4-efae-8866-837c-074798d32671/analysis-jobs?dataMode=demo&evaluationRunId=2dc3ffea-7721-8b44-8081-f087141f6b0e 200 in 12.5s (next.js: 9.5s, proxy.ts: 18ms, application-code: 2.9s)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/decision-home?dataMode=demo&filter=all&limit=25 200 in 5.7s (next.js: 4.5s, proxy.ts: 15ms, application-code: 1253ms)

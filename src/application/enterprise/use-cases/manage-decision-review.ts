@@ -21,6 +21,8 @@ import type {
   ObservationTransactionalPorts,
 } from '../ports/observation-unit-of-work'
 import type { EnterpriseDecisions } from './decisions'
+import type { EnterpriseReadPorts } from '../ports/enterprise-unit-of-work'
+import type { SupplyChainComparisonHydrator } from '../ports/supply-chain-comparison-hydrator'
 import type {
   AssignDecisionReviewInput,
   CreateDecisionReviewInput,
@@ -29,6 +31,50 @@ import type {
   DecisionReviewRequestList,
 } from '../dtos/decision-review-request'
 type WorkRevision = Extract<LegacyDecisionWorkflowRevision, { kind: 'work_item' }>
+type ReviewEvaluationReader = Pick<EnterpriseDecisions, 'readDecisionEvaluationInSnapshot'> &
+  Partial<Pick<EnterpriseDecisions, 'readSupplyChainEvaluationInSnapshot'>>
+interface ReviewEvaluationPin {
+  readonly scope: EnterpriseScope
+  readonly caseId: string
+  readonly evaluationRunId: string
+  readonly contractVersion?: 'token-supply-chain/1'
+}
+/** 새 요청은 명시 namespace를, 저장 요청의 읽기는 실제 불변 target 형식을 사용합니다. */
+export async function readDecisionReviewEvaluation(
+  decisions: ReviewEvaluationReader,
+  c: RequestContext,
+  input: ReviewEvaluationPin,
+  tx: EnterpriseReadPorts,
+  purpose: 'read' | 'process',
+  storedTarget = false,
+) {
+  const stored = storedTarget
+    ? await tx.evaluations.getSupplyChainById?.(input.scope, input.evaluationRunId)
+    : null
+  if (input.contractVersion !== undefined && input.contractVersion !== 'token-supply-chain/1')
+    throw new PlatformError('UNSUPPORTED_SCHEMA_VERSION')
+  if (input.contractVersion === 'token-supply-chain/1' || stored) {
+    if (!decisions.readSupplyChainEvaluationInSnapshot)
+      throw new PlatformError('UNSUPPORTED_SCHEMA_VERSION')
+    const fixed = await decisions.readSupplyChainEvaluationInSnapshot(
+      c,
+      { scope: input.scope, caseId: input.caseId, evaluationRunId: input.evaluationRunId },
+      tx,
+      purpose,
+    )
+    if (purpose === 'process' && !storedTarget) {
+      const identity = await tx.cases.getById(input.scope, input.caseId)
+      if (
+        !identity ||
+        identity.archivedAt !== null ||
+        identity.currentRevisionId !== fixed.caseRevisionId
+      )
+        throw new PlatformError('STALE_REVISION')
+    }
+    return fixed
+  }
+  return decisions.readDecisionEvaluationInSnapshot(c, input, tx, purpose)
+}
 export class ManageDecisionReview {
   constructor(
     private readonly deps: {
@@ -37,7 +83,8 @@ export class ManageDecisionReview {
       ids: IdGenerator
       capabilities: EnterpriseCapabilities
       requestNow?: () => Date
-      decisions: Pick<EnterpriseDecisions, 'readDecisionEvaluationInSnapshot'>
+      decisions: ReviewEvaluationReader
+      supplyChainHydrator?: SupplyChainComparisonHydrator
     },
   ) {}
   private async loaded(tx: ObservationReadPorts, scope: EnterpriseScope, id: string) {
@@ -64,14 +111,30 @@ export class ManageDecisionReview {
   ) {
     if (!revision.caseRevisionId || !revision.evaluationRunId)
       throw new PlatformError('INTEGRITY_VIOLATION')
-    const fixed = await this.deps.decisions.readDecisionEvaluationInSnapshot(
+    const fixed = await readDecisionReviewEvaluation(
+      this.deps.decisions,
       c,
       { scope, caseId, evaluationRunId: revision.evaluationRunId },
       tx,
       purpose,
+      true,
     )
     if (fixed.caseRevisionId !== revision.caseRevisionId)
       throw new PlatformError('INTEGRITY_VIOLATION')
+    return fixed
+  }
+  private async commandFixed(
+    c: RequestContext,
+    input: { scope: EnterpriseScope; caseId: string; contractVersion?: 'token-supply-chain/1' },
+    revision: DecisionReviewRequestRevision,
+    tx: ObservationReadPorts,
+  ) {
+    const fixed = await this.fixed(c, input.scope, input.caseId, revision, tx, 'process')
+    if (
+      (fixed.document.format === 'ai-cost-dashboard/token-supply-chain-evaluation') !==
+      (input.contractVersion === 'token-supply-chain/1')
+    )
+      throw new PlatformError('UNSUPPORTED_SCHEMA_VERSION')
     return fixed
   }
   private async qualified(
@@ -221,6 +284,9 @@ export class ManageDecisionReview {
         caseRevisionId: revision.caseRevisionId!,
         evaluationRunId: revision.evaluationRunId!,
         evaluationFingerprint: fixed.document.fingerprint,
+        ...(fixed.document.format === 'ai-cost-dashboard/token-supply-chain-evaluation'
+          ? { evaluationContractVersion: 'token-supply-chain/1' as const }
+          : {}),
         state: revision.fields.state,
         ownerRole: revision.fields.ownerRole,
         assigneeUserId: revision.fields.assigneeUserId,
@@ -402,10 +468,19 @@ export class ManageDecisionReview {
   }
   async read(
     c: RequestContext,
-    input: { scope: EnterpriseScope; caseId: string; requestId: string },
+    input: {
+      scope: EnterpriseScope
+      caseId: string
+      requestId: string
+      contractVersion?: 'token-supply-chain/1'
+    },
   ) {
-    const work = (tx: ObservationReadPorts, context: RequestContext) =>
-      this.view(context, input.scope, input.caseId, input.requestId, tx)
+    const work = async (tx: ObservationReadPorts, context: RequestContext) => {
+      const view = await this.view(context, input.scope, input.caseId, input.requestId, tx)
+      if (view.item.evaluationContractVersion !== input.contractVersion)
+        throw new PlatformError('UNSUPPORTED_SCHEMA_VERSION')
+      return view
+    }
     const first = await this.deps.unitOfWork.readSnapshot((tx) => work(tx, c)),
       second = await this.deps.unitOfWork.readSnapshot((tx) =>
         work(tx, { ...c, now: this.deps.requestNow?.() ?? c.now }),
@@ -420,12 +495,7 @@ export class ManageDecisionReview {
     tx: ObservationTransactionalPorts,
   ) {
     await this.access(c, input.scope, tx, true)
-    const fixed = await this.deps.decisions.readDecisionEvaluationInSnapshot(
-      c,
-      input,
-      tx,
-      'process',
-    )
+    const fixed = await readDecisionReviewEvaluation(this.deps.decisions, c, input, tx, 'process')
     if (fixed.document.fingerprint !== input.evaluationFingerprint)
       throw new PlatformError('FINGERPRINT_CHANGED')
     if (input.assigneeUserId)
@@ -438,7 +508,12 @@ export class ManageDecisionReview {
   }
   async list(
     c: RequestContext,
-    input: { scope: EnterpriseScope; caseId: string; evaluationRunId?: string },
+    input: {
+      scope: EnterpriseScope
+      caseId: string
+      evaluationRunId?: string
+      contractVersion?: 'token-supply-chain/1'
+    },
   ): Promise<DecisionReviewRequestList> {
     const work = async (
       tx: ObservationReadPorts,
@@ -467,10 +542,12 @@ export class ManageDecisionReview {
       }
       const options = await tx.workItems!.assignees(input.scope)
       let canCreate = false,
+        canCreateReasonCode: string | null = null,
         evaluationFingerprint: string | null = null,
         caseRevisionId: string | null = null
       if (input.evaluationRunId) {
-        const fixed = await this.deps.decisions.readDecisionEvaluationInSnapshot(
+        const fixed = await readDecisionReviewEvaluation(
+          this.deps.decisions,
           c,
           { ...input, evaluationRunId: input.evaluationRunId },
           tx,
@@ -480,7 +557,8 @@ export class ManageDecisionReview {
         caseRevisionId = fixed.caseRevisionId
         try {
           await this.access(c, input.scope, tx, true)
-          await this.deps.decisions.readDecisionEvaluationInSnapshot(
+          await readDecisionReviewEvaluation(
+            this.deps.decisions,
             c,
             { ...input, evaluationRunId: input.evaluationRunId },
             tx,
@@ -495,9 +573,11 @@ export class ManageDecisionReview {
               'VALIDATION_BLOCKED',
               'EVIDENCE_ACCESS_REVOKED',
               'ENGINE_VERSION_UNAVAILABLE',
+              'STALE_REVISION',
             ].includes(error.code)
           )
             throw error
+          canCreateReasonCode = error.code
         }
       }
       return {
@@ -507,6 +587,9 @@ export class ManageDecisionReview {
         evaluationFingerprint,
         caseRevisionId,
         canCreate,
+        ...(input.contractVersion === 'token-supply-chain/1'
+          ? { evaluationContractVersion: input.contractVersion, canCreateReasonCode }
+          : {}),
         items,
         reviewerOptions: {
           roles: [...DECISION_REVIEW_OWNER_ROLES],
@@ -534,12 +617,13 @@ export class ManageDecisionReview {
       caseId: string
       requestId: string
       state?: DecisionReviewState
+      contractVersion?: 'token-supply-chain/1'
     },
     tx: ObservationTransactionalPorts,
   ) {
     await this.access(c, input.scope, tx, true)
     const { identity, revision } = await this.loaded(tx, input.scope, input.requestId)
-    await this.fixed(c, input.scope, input.caseId, revision, tx, 'process')
+    await this.commandFixed(c, input, revision, tx)
     if (input.state && ['reviewed', 'changes_requested', 'rejected'].includes(input.state))
       await this.qualified(c, revision, tx)
     else await this.author(c, revision, identity.createdBy, tx)
@@ -585,12 +669,7 @@ export class ManageDecisionReview {
           input.assigneeUserId,
           input.ownerRole,
         )
-      const fixed = await this.deps.decisions.readDecisionEvaluationInSnapshot(
-        c,
-        input,
-        tx,
-        'process',
-      )
+      const fixed = await readDecisionReviewEvaluation(this.deps.decisions, c, input, tx, 'process')
       if (fixed.document.fingerprint !== input.evaluationFingerprint)
         throw new PlatformError('FINGERPRINT_CHANGED')
       if (input.supersedes) {
@@ -688,7 +767,7 @@ export class ManageDecisionReview {
         organizationId: input.scope.organizationId,
         action: 'enterprise.write',
       })
-      await this.fixed(c, input.scope, input.caseId, revision, tx, 'process')
+      await this.commandFixed(c, input, revision, tx)
       if (
         identity.currentRevisionId !== input.expectedRevisionId ||
         identity.generation !== input.expectedGeneration
@@ -752,7 +831,7 @@ export class ManageDecisionReview {
         action: 'enterprise.write',
       })
       const { identity, revision } = await this.loaded(tx, input.scope, input.requestId)
-      await this.fixed(c, input.scope, input.caseId, revision, tx, 'process')
+      await this.commandFixed(c, input, revision, tx)
       await this.author(c, revision, identity.createdBy, tx)
       if (
         identity.currentRevisionId !== input.expectedRevisionId ||

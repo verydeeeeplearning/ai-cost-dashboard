@@ -1,0 +1,17 @@
+LAYOUT failed 0 1
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.goto: net::ERR_INVALID_URL at chrome://settings/appearance
+Call log:
+  - navigating to "chrome://settings/appearance", waiting until "load"
+
+    at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\support\presentation-layout.mjs:109:11 {
+  log: [
+    '  - navigating to "chrome://settings/appearance", waiting until "load"'
+  ],
+  name: 'Error'
+}
+
+Node.js v22.20.0

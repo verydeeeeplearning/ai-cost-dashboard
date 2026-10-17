@@ -225,6 +225,60 @@ describe('서비스 결과 정의·요구 조건 실제 HTTP 고정 연결', () 
       (await f.database.client.query('select id from outcome_definition_revisions')).rows,
     ).toHaveLength(1)
   })
+  it('명시 공급 요구는 기존 개정을 보존하고 저장·재조회·멱등·부모 충돌·현재 권한을 대사합니다', async () => {
+    const def = (await definition()).body as OutcomeDefinitionRevision
+    const original = (await requirement(def)).body as WorkloadRequirementRevision
+    const supplyChain = {
+      format: 'workload-supply-chain-requirement',
+      version: 1,
+      languages: ['ko'],
+      capabilities: ['tool_calling'],
+      minimumContextTokens: 16000,
+      policy: {
+        processingRegions: ['KR'],
+        storageRegions: ['KR'],
+        maximumRetentionDays: 30,
+        allowsTraining: false,
+        requiresTenantIsolation: true,
+        allowedLicenses: ['commercial'],
+      },
+    }
+    const fields = {
+      definitionRevisionId: def.id,
+      status: 'complete',
+      period,
+      populationId: def.populationId,
+      unit: def.unit,
+      minimumQualityScore: null,
+      maximumE2eMs: null,
+      maximumAttempts: 2,
+      supplyChain,
+    }
+    const legacy = { dataMode: 'demo', kind: 'requirement', parentRevisionId: original.id, fields }
+    expect(await send(outcomes.serviceOutcomeSave, legacy)).toMatchObject({ status: 400 })
+    const body = { ...legacy, contractVersion: 'token-supply-chain/1' },
+      key = randomUUID()
+    const saved = await send(outcomes.serviceOutcomeSave, body, key)
+    expect(saved.status).toBe(201)
+    const updated = saved.body as WorkloadRequirementRevision
+    expect(updated).toMatchObject({
+      schemaVersion: 1,
+      parentRevisionId: original.id,
+      revisionNo: 2,
+      supplyChain,
+    })
+    expect((await read('requirement', updated.id)).body).toEqual(updated)
+    expect((await read('requirement', original.id)).body).toEqual(original)
+    expect(original).not.toHaveProperty('supplyChain')
+    expect((await send(outcomes.serviceOutcomeSave, body, key)).body).toEqual(updated)
+    expect(await send(outcomes.serviceOutcomeSave, body)).toMatchObject({
+      status: 409,
+      body: { code: 'STALE_REVISION' },
+    })
+    await f.role('viewer')
+    expect(await send(outcomes.serviceOutcomeSave, body, key)).toMatchObject({ status: 403 })
+    expect(await read('requirement', updated.id, SECOND_ORG_ID)).toMatchObject({ status: 404 })
+  })
   it('등록 감사 SQL 실패는 정의 개정·감사·멱등 완료를 같은 transaction에서 rollback한다', async () => {
     await f.database.client.exec(
       "create function reject_service_outcome_audit() returns trigger language plpgsql as $$ begin raise exception 'local audit failure'; end $$; create trigger reject_service_outcome_audit before insert on audit_events for each row execute function reject_service_outcome_audit()",

@@ -1,0 +1,63 @@
+'use client'
+import { useEffect, useRef, useState } from 'react'
+import type { EnterpriseScope } from '@/domain/enterprise/context'
+import type { DecisionCaseListDto } from '@/application/enterprise/dtos/decision-commands'
+import type { DecisionEvaluationOptionsDto, DecisionEvaluationOptionsQuery } from '@/application/enterprise/dtos/decision-evaluation-options'
+
+interface ChoiceOptionsClient {
+  list(scope: EnterpriseScope, options?: { limit?: number; cursor?: string; signal?: AbortSignal }): Promise<DecisionCaseListDto>
+  listEvaluationOptions(scope: EnterpriseScope, caseId: string, options?: DecisionEvaluationOptionsQuery & { signal?: AbortSignal }): Promise<DecisionEvaluationOptionsDto>
+}
+type Page<T> = { items: readonly T[]; nextCursor: string | null; loading: boolean; error: string | null }
+const empty = <T,>(): Page<T> => ({ items: [], nextCursor: null, loading: false, error: null })
+type Case = DecisionCaseListDto['items'][number]
+type Evaluation = DecisionEvaluationOptionsDto['items'][number]
+export function usePortfolioChoiceOptions(scope: EnterpriseScope, sessionKey: string, client: ChoiceOptionsClient) {
+  const context = `${scope.organizationId}:${scope.dataMode}:${sessionKey}`
+  const [state, setState] = useState({ context, caseId: null as string | null, cases: empty<Case>(), evaluations: empty<Evaluation>() })
+  const live = useRef(context)
+  live.current = context
+  const caseRequest = useRef(0), evaluationRequest = useRef(0)
+  const caseAbort = useRef<AbortController | null>(null), evaluationAbort = useRef<AbortController | null>(null)
+  const readCases = async (cursor?: string) => {
+    const request = ++caseRequest.current, requestContext = context
+    caseAbort.current?.abort()
+    const abort = new AbortController(); caseAbort.current = abort
+    setState((old) => ({ ...old, cases: { ...old.cases, loading: true, error: null } }))
+    try {
+      const result = await client.list(scope, { limit: 20, ...(cursor ? { cursor } : {}), signal: abort.signal })
+      if (abort.signal.aborted || request !== caseRequest.current || live.current !== requestContext) return
+      if (!Array.isArray(result.items) || result.items.some((item) => item.decisionCase?.organizationId !== scope.organizationId || item.decisionCase?.dataMode !== scope.dataMode || item.revision?.organizationId !== scope.organizationId || item.revision?.dataMode !== scope.dataMode || typeof item.revision.name !== 'string')) throw new Error('안건 조회 문맥 불일치')
+      setState((old) => ({ ...old, cases: { ...result, loading: false, error: null } }))
+    } catch {
+      if (abort.signal.aborted || request !== caseRequest.current || live.current !== requestContext) return
+      evaluationAbort.current?.abort(); ++evaluationRequest.current
+      setState((old) => ({ ...old, caseId: null, cases: { ...empty<Case>(), error: '안건을 조회하지 못했습니다. 현재 권한으로 다시 조회하세요.' }, evaluations: empty<Evaluation>() }))
+    }
+  }
+  const readEvaluations = async (caseId: string, cursor?: string, caseRevisionId?: string) => {
+    const request = ++evaluationRequest.current, requestContext = context
+    evaluationAbort.current?.abort()
+    const abort = new AbortController(); evaluationAbort.current = abort
+    setState((old) => ({ ...old, caseId, evaluations: { ...(cursor ? old.evaluations : empty<Evaluation>()), loading: true, error: null } }))
+    try {
+      const result = await client.listEvaluationOptions(scope, caseId, { limit: 20, ...(cursor ? { cursor } : {}), ...(caseRevisionId ? { caseRevisionId } : {}), signal: abort.signal })
+      if (abort.signal.aborted || request !== evaluationRequest.current || live.current !== requestContext) return
+      if (result.organizationId !== scope.organizationId || result.dataMode !== scope.dataMode || result.caseId !== caseId) throw new Error('조회 문맥 불일치')
+      if (!Array.isArray(result.items) || result.items.some((item) => !item || typeof item.caseName !== 'string' || typeof item.engineVersion !== 'string' || typeof item.evaluationRunId !== 'string' || typeof item.caseRevisionId !== 'string' || !/^[a-f0-9]{64}$/.test(item.evaluationFingerprint) || item.version !== 1 || item.sourceState !== 'readable' || !['ai-cost-dashboard/decision-evaluation', 'ai-cost-dashboard/decision-workflow-evaluation', 'ai-cost-dashboard/token-supply-chain-evaluation'].includes(item.format) || !item.period || typeof item.period.start !== 'string' || typeof item.period.end !== 'string' || typeof item.period.timeZone !== 'string' || !Array.isArray(item.alternatives) || item.alternatives.some((alternative) => !alternative || typeof alternative.alternativeRevisionId !== 'string' || typeof alternative.alternativeName !== 'string'))) throw new Error('고정 평가 표시 계약 불일치')
+      setState((old) => ({ ...old, evaluations: { items: result.items, nextCursor: result.nextCursor, loading: false, error: null } }))
+    } catch {
+      if (abort.signal.aborted || request !== evaluationRequest.current || live.current !== requestContext) return
+      setState((old) => ({ ...old, evaluations: { ...empty<Evaluation>(), error: '고정 평가를 조회하지 못했습니다. 현재 권한으로 다시 조회하세요.' } }))
+    }
+  }
+  useEffect(() => {
+    setState({ context, caseId: null, cases: empty<Case>(), evaluations: empty<Evaluation>() })
+    void readCases()
+    return () => { caseAbort.current?.abort(); evaluationAbort.current?.abort(); ++caseRequest.current; ++evaluationRequest.current }
+    // 조회 세대마다 새 목록을 읽으며 callback 재생성으로 재조회하지 않습니다.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [context, client])
+  const visible = state.context === context ? state : { context, caseId: null, cases: empty<Case>(), evaluations: empty<Evaluation>() }
+  return { ...visible, selectCase: (caseId: string | null) => { evaluationAbort.current?.abort(); ++evaluationRequest.current; setState((old) => ({ ...old, caseId, evaluations: empty<Evaluation>() })); if (caseId) void readEvaluations(caseId) }, reloadCases: () => readCases(), nextCases: () => visible.cases.nextCursor ? readCases(visible.cases.nextCursor) : Promise.resolve(), reloadEvaluations: () => visible.caseId ? readEvaluations(visible.caseId) : Promise.resolve(), nextEvaluations: () => visible.caseId && visible.evaluations.nextCursor ? readEvaluations(visible.caseId, visible.evaluations.nextCursor) : Promise.resolve(), readEvaluations }
+}

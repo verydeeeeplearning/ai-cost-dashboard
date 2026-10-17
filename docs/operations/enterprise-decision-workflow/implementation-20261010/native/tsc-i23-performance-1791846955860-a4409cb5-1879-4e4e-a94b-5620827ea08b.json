@@ -1,0 +1,102 @@
+{
+  "format": "ai-cost-dashboard/token-supply-chain-performance-evidence",
+  "version": 1,
+  "capturedAt": "2026-10-12T23:15:55.860Z",
+  "status": "failed",
+  "failure": "COMPARISON_SCOPE_MISMATCH",
+  "seedMs": 6414.114400000001,
+  "seedQueries": null,
+  "batchMs": null,
+  "warmQueries": null,
+  "results": [
+    {
+      "operation": "summary",
+      "samples": 0,
+      "expectedSamples": 7,
+      "correctSamples": 0,
+      "p95Ms": null,
+      "targetMs": 2000,
+      "status": "unexecuted",
+      "targetPassed": null,
+      "errors": []
+    },
+    {
+      "operation": "preview",
+      "samples": 0,
+      "expectedSamples": 7,
+      "correctSamples": 0,
+      "p95Ms": null,
+      "targetMs": 3000,
+      "status": "unexecuted",
+      "targetPassed": null,
+      "errors": []
+    },
+    {
+      "operation": "enqueue",
+      "samples": 0,
+      "expectedSamples": 6,
+      "correctSamples": 0,
+      "p95Ms": null,
+      "targetMs": 2000,
+      "status": "unexecuted",
+      "targetPassed": null,
+      "errors": []
+    }
+  ],
+  "samples": [],
+  "measurement": {
+    "method": "node-performance-now-handler-response-text-and-json",
+    "transport": "in-process-real-request-response-route-handler",
+    "server": false,
+    "browser": false,
+    "tlsOrNetworkMeasured": false,
+    "standaloneProcessColdStartMeasured": false,
+    "coldSamples": 3,
+    "coldMeaning": "seed 뒤 handler별 첫 계측입니다. N06은 seed에서 이미 사용했고 process/module cold start는 측정하지 않습니다.",
+    "warmConcurrentRequests": 20,
+    "allocation": {
+      "summary": 7,
+      "preview": 7,
+      "enqueue": 6
+    },
+    "percentile": "nearest_rank_ceil_0.95_n",
+    "smallSampleLimit": "summary/preview n=7, enqueue n=6이므로 p95는 각 표본 최댓값입니다. 안정적인 운영 SLO 보장은 아닙니다.",
+    "enqueueScope": "N06 현재 권리·등록 자료 resolve·접수 저장·202 응답; job 완료 시간은 제외합니다.",
+    "queryCounterScope": "Drizzle logger callback입니다. PostgreSQL wire 전체 SQL·외부 DB 성능을 뜻하지 않습니다."
+  },
+  "fixture": {
+    "businessDatabases": 1,
+    "databaseEngine": "PGlite-memory",
+    "migrationTemplateSeparateFromWorkloadDatabase": true,
+    "workloads": 50,
+    "persistedCounts": null,
+    "authorizationTime": null,
+    "registeredQualityDatasets": 0,
+    "quality": "unknown",
+    "actualCustomerData": false,
+    "dataMode": "demo",
+    "syntheticDependency": true,
+    "suppliedCosts": "unknown",
+    "allocatedCapacity": "unknown",
+    "externalApiCalls": 0,
+    "customerOrOperatingWrites": false,
+    "sqlWrites": "isolated-memory-fixture-only"
+  },
+  "environment": {
+    "node": "v22.20.0",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "cpu": "Intel(R) Core(TM) Ultra 9 185H",
+    "logicalCpus": 22,
+    "totalMemory": 33827123200,
+    "finalMemory": {
+      "rss": 896831488,
+      "heapTotal": 179953664,
+      "heapUsed": 157891792,
+      "external": 607239576,
+      "arrayBuffers": 237181760
+    },
+    "concurrentExternalWork": "unknown-not-measured",
+    "storageGuardEvidence": "별도 root runner start/result 기록입니다. 이 스크립트가 예약 잠금이나 저장 상한을 보증하지 않습니다."
+  }
+}

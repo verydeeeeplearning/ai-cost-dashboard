@@ -37,8 +37,8 @@ export function DemandPolicyEditor({
   }
   return (
     <ScreenPanel title="월간 수요 정책">
-      <ScreenNotice title="OPS-MONTH · 2026년 10월 · 합성 수요">
-        동일 문의 모집단·요청 단위입니다. 정책 고정은 시연 저장이며 실제 서비스 한도를 변경하지
+      <ScreenNotice title="수요 정책 · 2026년 10월">
+        동일 문의 모집단·요청 단위입니다. 정책 고정은 브라우저 저장이며 실제 서비스 한도를 변경하지
         않습니다.
       </ScreenNotice>
       <WorkspaceFeedback store={store} />
@@ -155,11 +155,7 @@ export function DemandPolicyEditor({
           {doc?.id}
         </p>
       )}
-      <ScreenDialog
-        open={confirm}
-        title="합성 수요 정책 고정 확인"
-        onCancel={() => setConfirm(false)}
-      >
+      <ScreenDialog open={confirm} title="수요 정책 고정 확인" onCancel={() => setConfirm(false)}>
         <p>처리·거부·대기·대체량을 함께 저장합니다. 실제 운영 정책은 적용하지 않습니다.</p>
         <ScreenAction
           onClick={() => {
@@ -169,10 +165,15 @@ export function DemandPolicyEditor({
               })
           }}
           unavailable={store.saving}
+          unavailableReason={'브라우저 자료를 저장하고 있습니다.'}
         >
-          합성 수요 정책 저장
+          수요 정책 저장
         </ScreenAction>
-        <ScreenAction onClick={() => setConfirm(false)} unavailable={store.saving}>
+        <ScreenAction
+          onClick={() => setConfirm(false)}
+          unavailable={store.saving}
+          unavailableReason={'브라우저 자료를 저장하고 있습니다.'}
+        >
           취소
         </ScreenAction>
       </ScreenDialog>

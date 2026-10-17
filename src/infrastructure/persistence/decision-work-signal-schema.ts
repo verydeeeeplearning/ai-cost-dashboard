@@ -75,6 +75,32 @@ export const decisionWorkSignalSchema: z.ZodType<StoredDecisionWorkSignal> = z
   .union([
     base,
     base.extend({
+      version: z.literal(3),
+      monitorId: uuid,
+      sampleBindings: z
+        .array(
+          z.strictObject({
+            comparisonId: uuid,
+            comparisonHash: hash,
+            metric: z.string().min(1).max(128),
+            economicSampleKey: hash,
+            observedAt: at,
+          }),
+        )
+        .min(1)
+        .max(128),
+      management: z
+        .strictObject({
+          stateOverride: z
+            .enum(['open', 'in_progress', 'waiting', 'resolved', 'dismissed'])
+            .nullable(),
+          occurrence: z.number().int().positive(),
+          commandId: uuid,
+          commandHash: hash,
+        })
+        .optional(),
+    }),
+    base.extend({
       version: z.literal(2),
       management: z.strictObject({
         stateOverride: z
@@ -87,6 +113,28 @@ export const decisionWorkSignalSchema: z.ZodType<StoredDecisionWorkSignal> = z
     }),
   ])
   .superRefine((v, c) => {
+    if (
+      v.version === 3 &&
+      (v.sampleBindings?.length !== v.sources.length ||
+        v.sources.some(
+          (s) =>
+            !v.sampleBindings?.some(
+              (b) =>
+                b.comparisonId === s.revisionId &&
+                b.comparisonHash === s.payloadHash &&
+                s.entityId === s.revisionId,
+            ),
+        ) ||
+        !v.sampleBindings?.some(
+          (b) =>
+            b.comparisonId === v.occurrence.lastSample.source.revisionId &&
+            b.observedAt === v.occurrence.lastSample.observedAt,
+        ))
+    )
+      c.addIssue({
+        code: 'custom',
+        message: '비교 sample의 실제 관측시각과 원천을 고정해야 합니다.',
+      })
     if (v.version === 1 && v.transition === 'manage')
       c.addIssue({ code: 'custom', message: '관리 상태는 version 2로 저장합니다.' })
     try {

@@ -1,0 +1,73 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/application/enterprise/decision-commercial-view.test.ts (13 tests | 1 failed) 43ms
+   ❯ 고정 상품과 현재 권리의 이중 snapshot (5)
+     × read 허용이어도 합성 매출의 internal_report가 거절되면 CSV를 반환하지 않는다 10ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/application/enterprise/decision-commercial-view.test.ts > 고정 상품과 현재 권리의 이중 snapshot > read 허용이어도 합성 매출의 internal_report가 거절되면 CSV를 반환하지 않는다
+AssertionError: promise resolved "{ scope: { …(2) }, …(6) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "content": "\"field\",\"value\"
++ \"format\",\"ai-cost-dashboard/enterprise-derived-csv\"
++ \"version\",\"1\"
++ \"view\",\"commercial\"
++ \"organizationId\",\"00000000-0000-4000-8000-000000000001\"
++ \"dataMode\",\"demo\"
++ \"syntheticDependency\",\"true\"
++ \"outputPolicy\",\"enterprise-review-output/1-full\"
++ \"sourcePin\",\"{\"\"kind\"\":\"\"commercial_plan\"\",\"\"id\"\":\"\"00000000-0000-4000-8000-000000000003\"\",\"\"payloadHash\"\":\"\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"\"}\"
++ \"sourcePin\",\"{\"\"kind\"\":\"\"revenue_dataset\"\",\"\"id\"\":\"\"00000000-0000-4000-8000-000000000030\"\",\"\"payloadHash\"\":\"\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"\"}\"
++ \"recognitionPolicy\",\"service_period\"
++ \"period\",\"{\"\"start\"\":\"\"2026-10-01T00:00:00Z\"\",\"\"end\"\":\"\"2026-11-01T00:00:00Z\"\",\"\"timeZone\"\":\"\"UTC\"\"}\"
++ \"currency\",\"USD\"
++ \"billingUnit\",\"effective_completion\"
++ \"plan\",\"{\"\"organizationId\"\":\"\"00000000-0000-4000-8000-000000000001\"\",\"\"dataMode\"\":\"\"demo\"\",\"\"id\"\":\"\"00000000-0000-4000-8000-000000000003\"\",\"\"entityId\"\":\"\"00000000-0000-4000-8000-000000000004\"\",\"\"serviceId\"\":\"\"00000000-0000-4000-8000-000000000005\"\",\"\"definitionRevisionId\"\":\"\"00000000-0000-4000-8000-000000000006\"\",\"\"segmentRevisionId\"\":\"\"00000000-0000-4000-8000-000000000007\"\",\"\"revisionNo\"\":1,\"\"parentRevisionId\"\":null,\"\"schemaVersion\"\":1,\"\"payloadHash\"\":\"\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"\",\"\"createdAt\"\":\"\"2026-10-01T00:00:00Z\"\",\"\"createdBy\"\":\"\"00000000-0000-4000-8000-000000000002\"\",\"\"recordKind\"\":\"\"commercial_plan\"\",\"\"fields\"\":{\"\"period\"\":{\"\"start\"\":\"\"2026-10-01T00:00:00Z\"\",\"\"end\"\":\"\"2026-11-01T00:00:00Z\"\",\"\"timeZone\"\":\"\"UTC\"\"},\"\"unit\"\":\"\"effective_completion\"\",\"\"currency\"\":\"\"USD\"\",\"\"demand\"\":\"\"100\"\",\"\"price\"\":\"\"5\"\",\"\"priceBasis\"\":\"\"user_assumption\"\",\"\"qualityRate\"\":\"\"1\"\",\"\"includedUnits\"\":\"\"0\"\",\"\"overagePolicy\"\":\"\"charge\"\",\"\"unitLimit\"\":null,\"\"baseFee\"\":\"\"0\"\",\"\"discount\"\":\"\"0\"\",\"\"refund\"\":\"\"0\"\",\"\"supportCost\"\":\"\"10\"\",\"\"cost\"\":{\"\"amount\"\":\"\"200\"\",\"\"complete\"\":true,\"\"supportIncluded\"\":false},\"\"incrementalCost\"\":\"\"100\"\"},\"\"syntheticDependency\"\":true}\"
++ \"assumedEconomics\",\"{\"\"status\"\":\"\"calculated\"\",\"\"unit\"\":\"\"effective_completion\"\",\"\"deliveredUnits\"\":\"\"100\"\",\"\"effectiveCompletionUnits\"\":\"\"100\"\",\"\"costPerEffectiveCompletion\"\":\"\"2.1\"\",\"\"unitCost\"\":\"\"2.1\"\",\"\"expectedRevenue\"\":\"\"500\"\",\"\"scopeMargin\"\":\"\"290\"\",\"\"incrementalCost\"\":\"\"100\"\",\"\"observedRevenue\"\":null,\"\"supportStatus\"\":\"\"specified\"\",\"\"currency\"\":\"\"USD\"\",\"\"conclusion\"\":\"\"assumed_scope_margin\"\"}\"
++ \"assumedContribution\",\"{\"\"amount\"\":\"\"290\"\",\"\"currency\"\":\"\"USD\"\"}\"
++ \"syntheticRevenueContribution\",\"{\"\"status\"\":\"\"unknown\"\",\"\"reasonCode\"\":\"\"REVENUE_MISSING\"\"}\"
++ \"sensitivity\",\"[{\"\"factor\"\":\"\"0\"\",\"\"demand\"\":\"\"0\"\",\"\"result\"\":{\"\"status\"\":\"\"calculated\"\",\"\"unit\"\":\"\"effective_completion\"\",\"\"deliveredUnits\"\":\"\"0\"\",\"\"effectiveCompletionUnits\"\":\"\"0\"\",\"\"costPerEffectiveCompletion\"\":null,\"\"unitCost\"\":null,\"\"expectedRevenue\"\":\"\"0\"\",\"\"scopeMargin\"\":\"\"-210\"\",\"\"incrementalCost\"\":\"\"100\"\",\"\"observedRevenue\"\":null,\"\"supportStatus\"\":\"\"specified\"\",\"\"currency\"\":\"\"USD\"\",\"\"conclusion\"\":\"\"assumed_scope_margin\"\"},\"\"contribution\"\":{\"\"amount\"\":\"\"-210\"\",\"\"currency\"\":\"\"USD\"\"}},{\"\"factor\"\":\"\"0.5\"\",\"\"demand\"\":\"\"50\"\",\"\"result\"\":{\"\"status\"\":\"\"calculated\"\",\"\"unit\"\":\"\"effective_completion\"\",\"\"deliveredUnits\"\":\"\"50\"\",\"\"effectiveCompletionUnits\"\":\"\"50\"\",\"\"costPerEffectiveCompletion\"\":\"\"4.2\"\",\"\"unitCost\"\":\"\"4.2\"\",\"\"expectedRevenue\"\":\"\"250\"\",\"\"scopeMargin\"\":\"\"40\"\",\"\"incrementalCost\"\":\"\"100\"\",\"\"observedRevenue\"\":null,\"\"supportStatus\"\":\"\"specified\"\",\"\"currency\"\":\"\"USD\"\",\"\"conclusion\"\":\"\"assumed_scope_margin\"\"},\"\"contribution\"\":{\"\"amount\"\":\"\"40\"\",\"\"currency\"\":\"\"USD\"\"}},{\"\"factor\"\":\"\"1\"\",\"\"demand\"\":\"\"100\"\",\"\"result\"\":{\"\"status\"\":\"\"calculated\"\",\"\"unit\"\":\"\"effective_completion\"\",\"\"deliveredUnits\"\":\"\"100\"\",\"\"effectiveCompletionUnits\"\":\"\"100\"\",\"\"costPerEffectiveCompletion\"\":\"\"2.1\"\",\"\"unitCost\"\":\"\"2.1\"\",\"\"expectedRevenue\"\":\"\"500\"\",\"\"scopeMargin\"\":\"\"290\"\",\"\"incrementalCost\"\":\"\"100\"\",\"\"observedRevenue\"\":null,\"\"supportStatus\"\":\"\"specified\"\",\"\"currency\"\":\"\"USD\"\",\"\"conclusion\"\":\"\"assumed_scope_margin\"\"},\"\"contribution\"\":{\"\"amount\"\":\"\"290\"\",\"\"currency\"\":\"\"USD\"\"}},{\"\"factor\"\":\"\"1.5\"\",\"\"demand\"\":\"\"150\"\",\"\"result\"\":{\"\"status\"\":\"\"calculated\"\",\"\"unit\"\":\"\"effective_completion\"\",\"\"deliveredUnits\"\":\"\"150\"\",\"\"effectiveCompletionUnits\"\":\"\"150\"\",\"\"costPerEffectiveCompletion\"\":\"\"1.4\"\",\"\"unitCost\"\":\"\"1.4\"\",\"\"expectedRevenue\"\":\"\"750\"\",\"\"scopeMargin\"\":\"\"540\"\",\"\"incrementalCost\"\":\"\"100\"\",\"\"observedRevenue\"\":null,\"\"supportStatus\"\":\"\"specified\"\",\"\"currency\"\":\"\"USD\"\",\"\"conclusion\"\":\"\"assumed_scope_margin\"\"},\"\"contribution\"\":{\"\"amount\"\":\"\"540\"\",\"\"currency\"\":\"\"USD\"\"}},{\"\"factor\"\":\"\"2\"\",\"\"demand\"\":\"\"200\"\",\"\"result\"\":{\"\"status\"\":\"\"calculated\"\",\"\"unit\"\":\"\"effective_completion\"\",\"\"deliveredUnits\"\":\"\"200\"\",\"\"effectiveCompletionUnits\"\":\"\"200\"\",\"\"costPerEffectiveCompletion\"\":\"\"1.05\"\",\"\"unitCost\"\":\"\"1.05\"\",\"\"expectedRevenue\"\":\"\"1000\"\",\"\"scopeMargin\"\":\"\"790\"\",\"\"incrementalCost\"\":\"\"100\"\",\"\"observedRevenue\"\":null,\"\"supportStatus\"\":\"\"specified\"\",\"\"currency\"\":\"\"USD\"\",\"\"conclusion\"\":\"\"assumed_scope_margin\"\"},\"\"contribution\"\":{\"\"amount\"\":\"\"790\"\",\"\"currency\"\":\"\"USD\"\"}}]\"
++ \"revenue\",\"{\"\"organizationId\"\":\"\"00000000-0000-4000-8000-000000000001\"\",\"\"dataMode\"\":\"\"demo\"\",\"\"id\"\":\"\"00000000-0000-4000-8000-000000000030\"\",\"\"entityId\"\":\"\"00000000-0000-4000-8000-000000000031\"\",\"\"serviceId\"\":\"\"00000000-0000-4000-8000-000000000005\"\",\"\"definitionRevisionId\"\":\"\"00000000-0000-4000-8000-000000000006\"\",\"\"segmentRevisionId\"\":\"\"00000000-0000-4000-8000-000000000007\"\",\"\"revisionNo\"\":1,\"\"parentRevisionId\"\":null,\"\"schemaVersion\"\":1,\"\"payloadHash\"\":\"\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"\",\"\"createdAt\"\":\"\"2026-10-01T00:00:00Z\"\",\"\"createdBy\"\":\"\"00000000-0000-4000-8000-000000000002\"\",\"\"recordKind\"\":\"\"revenue_dataset\"\",\"\"fields\"\":{\"\"period\"\":{\"\"start\"\":\"\"2026-10-01T00:00:00Z\"\",\"\"end\"\":\"\"2026-11-01T00:00:00Z\"\",\"\"timeZone\"\":\"\"UTC\"\"},\"\"unit\"\":\"\"effective_completion\"\",\"\"currency\"\":\"\"USD\"\",\"\"demand\"\":\"\"100\"\",\"\"price\"\":\"\"5\"\",\"\"priceBasis\"\":\"\"user_assumption\"\",\"\"qualityRate\"\":\"\"1\"\",\"\"includedUnits\"\":\"\"0\"\",\"\"overagePolicy\"\":\"\"charge\"\",\"\"unitLimit\"\":null,\"\"baseFee\"\":\"\"0\"\",\"\"discount\"\":\"\"0\"\",\"\"refund\"\":\"\"0\"\",\"\"supportCost\"\":\"\"10\"\",\"\"cost\"\":{\"\"amount\"\":\"\"200\"\",\"\"complete\"\":true,\"\"supportIncluded\"\":false},\"\"incrementalCost\"\":\"\"100\"\"},\"\"syntheticDependency\"\":true,\"\"sourceImportId\"\":\"\"00000000-0000-4000-8000-000000000032\"\",\"\"sourceHash\"\":\"\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"\",\"\"mappingRevisionId\"\":\"\"00000000-0000-4000-8000-000000000033\"\",\"\"period\"\":{\"\"start\"\":\"\"2026-10-01T00:00:00Z\"\",\"\"end\"\":\"\"2026-11-01T00:00:00Z\"\",\"\"timeZone\"\":\"\"UTC\"\"},\"\"records\"\":[{\"\"transactionKey\"\":\"\"synthetic-commercial-sale-1\"\",\"\"transactionAt\"\":\"\"2026-10-01T00:00:00Z\"\",\"\"servicePeriod\"\":{\"\"start\"\":\"\"2026-10-01T00:00:00Z\"\",\"\"end\"\":\"\"2026-11-01T00:00:00Z\"\",\"\"timeZone\"\":\"\"UTC\"\"},\"\"currency\"\":\"\"USD\"\",\"\"unit\"\":\"\"effective_completion\"\",\"\"quantity\"\":\"\"80\"\",\"\"gross\"\":\"\"4000\"\",\"\"discount\"\":\"\"0\"\",\"\"refund\"\":\"\"0\"\",\"\"recognized\"\":\"\"4000\"\",\"\"recognitionPolicy\"\":\"\"service_period\"\"},{\"\"transactionKey\"\":\"\"synthetic-commercial-sale-2\"\",\"\"transactionAt\"\":\"\"2026-10-01T00:00:00Z\"\",\"\"servicePeriod\"\":{\"\"start\"\":\"\"2026-10-01T00:00:00Z\"\",\"\"end\"\":\"\"2026-11-01T00:00:00Z\"\",\"\"timeZone\"\":\"\"UTC\"\"},\"\"currency\"\":\"\"USD\"\",\"\"unit\"\":\"\"effective_completion\"\",\"\"quantity\"\":\"\"20\"\",\"\"gross\"\":\"\"1000\"\",\"\"discount\"\":\"\"0\"\",\"\"refund\"\":\"\"0\"\",\"\"recognized\"\":\"\"1000\"\",\"\"recognitionPolicy\"\":\"\"service_period\"\"}],\"\"completeness\"\":\"\"complete\"\",\"\"missingScope\"\":null,\"\"datumBasis\"\":\"\"assumed\"\"}\"
++ \"revenueSummary\",\"{\"\"status\"\":\"\"unknown\"\",\"\"reasonCode\"\":\"\"REVENUE_MISSING\"\"}\"
++ ",
++   "contentHash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
++   "fileName": "commercial-00000000-0000-4000-8000-000000000003.csv",
++   "fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
++   "pins": [
++     {
++       "id": "00000000-0000-4000-8000-000000000003",
++       "kind": "commercial_plan",
++       "payloadHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
++     },
++     {
++       "id": "00000000-0000-4000-8000-000000000030",
++       "kind": "revenue_dataset",
++       "payloadHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
++     },
++   ],
++   "scope": {
++     "dataMode": "demo",
++     "organizationId": "00000000-0000-4000-8000-000000000001",
++   },
++   "syntheticDependency": true,
+  }
+
+ ❯ test/unit/application/enterprise/decision-commercial-view.test.ts:225:162
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 12 passed (13)
+   Start at  01:17:22
+   Duration  739ms (transform 75%, import 17%, tests 7%, worker 1%)
+

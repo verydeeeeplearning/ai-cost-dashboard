@@ -1,0 +1,25 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/application/enterprise/decision-followup-comparison.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/application/enterprise/decision-followup-comparison.test.ts [ test/unit/application/enterprise/decision-followup-comparison.test.ts ]
+Error: Cannot find package '@/application/enterprise/use-cases/manage-decision-followup-comparison' imported from C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/unit/application/enterprise/decision-followup-comparison.test.ts
+ ❯ test/unit/application/enterprise/decision-followup-comparison.test.ts:3:1
+      1| import { createHash } from 'node:crypto'
+      2| import { describe, expect, it, vi } from 'vitest'
+      3| import { ManageDecisionFollowupComparison } from '@/application/enterp…
+       | ^
+      4| import { PlatformError } from '@/application/platform/platform-errors'
+      5| import type { CreateDecisionFollowupComparison, DecisionFollowupCompar…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  23:15:57
+   Duration  268ms (worker 97%, environment 3%)
+

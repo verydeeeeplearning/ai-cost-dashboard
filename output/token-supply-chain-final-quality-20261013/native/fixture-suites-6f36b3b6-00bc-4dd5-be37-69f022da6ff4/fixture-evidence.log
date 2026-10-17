@@ -1,0 +1,57 @@
+
+Running 6 tests using 1 worker
+
+(node:318764) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 [chromium] › test\e2e\enterprise-evidence-acceptance\v1.spec.ts:140:5 › V1: 민감 금액 양성 대조와 제한 CSV·PDF·화면 및 비인증 공유의 비노출 (39.4s)
+  x  2 [chromium] › test\e2e\enterprise-evidence-acceptance\v1.spec.ts:219:5 › V1: 성공 뒤 권리 회수는 저장 파일·고정 hash를 보존하고 GET·download·replay·화면 캐시를 차단한다 (35.8s)
+(node:316404) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 3 [chromium] › test\e2e\enterprise-evidence-acceptance\v1.spec.ts:255:5 › V1: 역할 네 종류와 원천 이용권의 교집합을 실제 HTTP에서 확인한다 (27.1s)
+  ok 4 [chromium] › test\e2e\enterprise-evidence-acceptance\v1.spec.ts:283:5 › V1: 동일 명령 replay·본문 충돌·fingerprint와 조직/mode 은폐는 저장 수를 보존한다 (14.6s)
+  ok 5 [chromium] › test\e2e\enterprise-evidence-acceptance\v1.spec.ts:336:5 › V1: 시연 측정 계획을 저장하고 보호 서버 결과 정의의 역할을 별도 검사한다 (17.4s)
+  ok 6 [chromium] › test\e2e\enterprise-evidence-acceptance\v1.spec.ts:448:5 › V1: 과대 수입 요청은 확정 전에 거부하고 화면의 이전 요청은 이동 뒤 적용하지 않는다 (8.3s)
+
+
+  1) [chromium] › test\e2e\enterprise-evidence-acceptance\v1.spec.ts:219:5 › V1: 성공 뒤 권리 회수는 저장 파일·고정 hash를 보존하고 GET·download·replay·화면 캐시를 차단한다 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('p[role=alert]')
+    Expected substring: "403"
+    Received string:    "현재 권한으로 이 자료를 확인할 수 없습니다. 제한된 표시를 초기화했습니다. 현재 조회 권한을 다시 확인하세요."
+    Timeout: 20000ms
+
+    Call log:
+      - Expect "toContainText" locator('p[role=alert]') with timeout 20000ms
+      - waiting for locator('p[role=alert]')
+        36 × locator resolved to <p role="alert">현재 권한으로 이 자료를 확인할 수 없습니다. 제한된 표시를 초기화했습니다. 현재 조회 …</p>
+           - unexpected value "현재 권한으로 이 자료를 확인할 수 없습니다. 제한된 표시를 초기화했습니다. 현재 조회 권한을 다시 확인하세요."
+
+
+      237 |   )
+      238 |   await page.getByRole('button', { name: '현재 권한으로 출력 다시 조회', exact: true }).click()
+    > 239 |   await expect(page.locator('p[role=alert]')).toContainText('403')
+          |                                               ^
+      240 |   noCanary(await page.locator('main').innerText())
+      241 |   await expect(page.getByTestId('export-receipt')).toHaveCount(0)
+      242 |   const after = await stats(request)
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\enterprise-evidence-acceptance\v1.spec.ts:239:47
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-6f36b3b6-00bc-4dd5-be37-69f022da6ff4\evidence\browser\enterprise-evidence-accept-9529e-download·replay·화면-캐시를-차단한다-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\token-supply-chain-final-quality-20261013\native\fixture-suites-6f36b3b6-00bc-4dd5-be37-69f022da6ff4\evidence\browser\enterprise-evidence-accept-9529e-download·replay·화면-캐시를-차단한다-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-6f36b3b6-00bc-4dd5-be37-69f022da6ff4\evidence\browser\enterprise-evidence-accept-9529e-download·replay·화면-캐시를-차단한다-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\token-supply-chain-final-quality-20261013\native\fixture-suites-6f36b3b6-00bc-4dd5-be37-69f022da6ff4\evidence\browser\enterprise-evidence-accept-9529e-download·replay·화면-캐시를-차단한다-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [chromium] › test\e2e\enterprise-evidence-acceptance\v1.spec.ts:219:5 › V1: 성공 뒤 권리 회수는 저장 파일·고정 hash를 보존하고 GET·download·replay·화면 캐시를 차단한다 
+  5 passed (2.4m)

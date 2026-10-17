@@ -14,8 +14,13 @@ import {
   type PublicEconomicReferenceMetadata,
 } from '@/domain/enterprise/public-economic-reference'
 import { priceRevisionOf } from '@/domain/platform/catalog/price-revision'
+import { EcosBaseRateReference, prepareEcosBaseRateSource } from './ecos-base-rate-reference'
 import { PlatformError } from '@/application/platform/platform-errors'
 import { BundledPublicEconomicRegistry } from './bundled-public-economic-registry'
+import {
+  PinnedBenchmarkEconomicRegistry,
+  preparePinnedCapacityBenchmarkSource,
+} from './pinned-benchmark-economic-registry'
 import { KepcoPublicElectricityLeaf } from './kepco-public-electricity-leaf'
 import {
   AwsPublicGpuEconomicRegistry,
@@ -26,13 +31,29 @@ import {
   prepareMoelPublishedLaborSource,
 } from './moel-published-labor-reference'
 import { publishedPublicEconomicSourceMarker } from './published-public-economic-source-marker'
+import {
+  AwsPriceListGpuRegistry,
+  prepareAwsPriceListGpuSource,
+} from './aws-price-list-gpu-registry'
 export { publishedPublicEconomicSourceMarker } from './published-public-economic-source-marker'
 import api from '../reference-data/public-economic/gemini-api-2026-10-11.json'
+import {
+  ClaudeApiPublicReference,
+  prepareClaudeApiPublicSource,
+  CLAUDE_API_REVISION_ID,
+  claudeApiPublicAttribution,
+} from './claude-api-public-reference'
 import fx from '../reference-data/public-economic/ecb-fx-2026-10-09.json'
+import fxOctober15 from '../reference-data/public-economic/ecb-fx-2026-10-15.json'
+import {
+  HistoricalKepcoPublicReference,
+  prepareHistoricalKepcoPublicSource,
+} from './historical-kepco-public-reference'
 
 const hash = (value: unknown) => createHash('sha256').update(canonicalJson(value)).digest('hex')
-const documents = [api, fx] as const
+const documents = [api, fx, fxOctober15] as const
 export function publishedPublicEconomicAttribution(metadata: PublicEconomicReferenceMetadata) {
+  if (metadata.revisionId === CLAUDE_API_REVISION_ID) return claudeApiPublicAttribution(metadata)
   const doc = documents.find(
     (value) => value.revisionId === metadata.revisionId && value.kind === metadata.kind,
   )
@@ -97,7 +118,16 @@ export function preparePublishedPublicEconomicSources(): readonly {
       },
     }),
   )
-  return [...plans, prepareMoelPublishedLaborSource(), ...prepareAwsPublicGpuSources()]
+  return [
+    ...plans,
+    prepareMoelPublishedLaborSource(),
+    ...prepareAwsPublicGpuSources(),
+    prepareAwsPriceListGpuSource(),
+    prepareHistoricalKepcoPublicSource(),
+    prepareEcosBaseRateSource(),
+    prepareClaudeApiPublicSource(),
+    preparePinnedCapacityBenchmarkSource(),
+  ]
 }
 
 /** 기존 배포 파일을 보존하고 새 자료를 합성합니다. DB 등록이 없으면 sourceRevisionId는 null입니다. */
@@ -108,32 +138,33 @@ export class PublishedPublicEconomicRegistry implements PublicEconomicInputReade
     private readonly legacy: PublicEconomicInputReader = new BundledPublicEconomicRegistry(),
   ) {
     this.additions = [
+      new PinnedBenchmarkEconomicRegistry(bindings),
+      new ClaudeApiPublicReference(bindings),
       new MoelPublishedLaborReference({ bindings }),
       new KepcoPublicElectricityLeaf(bindings),
       new AwsPublicGpuEconomicRegistry(bindings),
+      new AwsPriceListGpuRegistry(bindings),
+      new HistoricalKepcoPublicReference(bindings),
+      new EcosBaseRateReference(bindings),
     ]
   }
   async list() {
     const inventory = await this.legacy.list()
     const additions = (await Promise.all(this.additions.map((reader) => reader.list()))).flat()
     return inventory.map((row) => {
-      const doc = documents.find((value) => value.kind === row.kind)
+      const docs = documents.filter((value) => value.kind === row.kind)
       const added = additions.filter((value) => value.kind === row.kind)
-      if (!doc && !added.length) return row
+      if (!docs.length && !added.length) return row
       return {
         ...row,
         availability: 'fixed_reference' as const,
         revisions: [
           ...row.revisions,
-          ...(doc
-            ? [
-                {
-                  revisionId: doc.revisionId,
-                  itemCount: doc.kind === 'api_price' ? api.models.length * 2 : 1,
-                  normalizedHash: hash(doc),
-                },
-              ]
-            : []),
+          ...docs.map((doc) => ({
+            revisionId: doc.revisionId,
+            itemCount: doc.kind === 'api_price' ? api.models.length * 2 : 1,
+            normalizedHash: hash(doc),
+          })),
           ...added.flatMap((value) => value.revisions),
         ],
         limitations: [
@@ -162,7 +193,7 @@ export class PublishedPublicEconomicRegistry implements PublicEconomicInputReade
         ? api.models.flatMap((model) =>
             ['input_token', 'output_token'].map((dimension) => `${model.model}:${dimension}`),
           )
-        : [fx.crossReference.itemId]
+        : [(doc as typeof fx).crossReference.itemId]
     const result: PublicEconomicReferenceRequest[] = []
     for (const itemId of ids.toSorted()) {
       const metadata = await this.readFixed({
@@ -205,7 +236,12 @@ export class PublishedPublicEconomicRegistry implements PublicEconomicInputReade
         request.itemId === `${value.model}:input_token` ||
         request.itemId === `${value.model}:output_token`,
     )
-    if (doc.kind === 'api_price' ? !model : request.itemId !== fx.crossReference.itemId) return null
+    if (
+      doc.kind === 'api_price'
+        ? !model
+        : request.itemId !== (doc as typeof fx).crossReference.itemId
+    )
+      return null
     const normalizedHash = hash(doc)
     if (
       request.expectedNormalizedHash !== undefined &&
@@ -278,7 +314,8 @@ export class PublishedPublicEconomicRegistry implements PublicEconomicInputReade
       normalizedHash: metadata.normalizedHash,
     }
     const id = `${metadata.revisionId}:${metadata.itemId}`
-    if (doc.kind === 'exchange_rate')
+    if (doc.kind === 'exchange_rate') {
+      const reference = doc as typeof fx
       return {
         kind: 'exchange_rate',
         fixed,
@@ -286,18 +323,19 @@ export class PublishedPublicEconomicRegistry implements PublicEconomicInputReade
           id,
           contentHash: hash({
             fixed,
-            quotes: fx.quotesAgainstEUR,
-            crossReference: fx.crossReference,
+            quotes: reference.quotesAgainstEUR,
+            crossReference: reference.crossReference,
           }),
-          sourceRef: fx.sourceLocation,
-          asOf: fx.observedAt,
+          sourceRef: reference.sourceLocation,
+          asOf: reference.observedAt,
           from: 'USD',
           to: 'KRW',
-          baseUnits: fx.crossReference.baseUnits,
-          quoteAmount: fx.crossReference.quoteAmount,
+          baseUnits: reference.crossReference.baseUnits,
+          quoteAmount: reference.crossReference.quoteAmount,
           syntheticDependency: false,
         },
       }
+    }
     const model = api.models.find((value) => value.model === metadata.conditions.model)!
     const dimension =
       metadata.conditions.dimension === 'input_token'

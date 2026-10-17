@@ -1,0 +1,70 @@
+TAP version 13
+# Subtest: 검증한 SDK constants 모듈의 두 process 출력형만 허용합니다
+ok 1 - 검증한 SDK constants 모듈의 두 process 출력형만 허용합니다
+  ---
+  duration_ms: 11.0193
+  type: 'test'
+  ...
+# Subtest: 앱·서버 import의 동일 이름과 별칭은 SDK 예외로 숨기지 않습니다
+ok 2 - 앱·서버 import의 동일 이름과 별칭은 SDK 예외로 숨기지 않습니다
+  ---
+  duration_ms: 1.2919
+  type: 'test'
+  ...
+# Subtest: 앱 Client Component의 SDK 모양·별칭·문자열도 금지합니다
+ok 3 - 앱 Client Component의 SDK 모양·별칭·문자열도 금지합니다
+  ---
+  duration_ms: 0.4547
+  type: 'test'
+  ...
+# Subtest: 무관한 문자열과 SDK metadata만 흉내 낸 모듈은 거부합니다
+ok 4 - 무관한 문자열과 SDK metadata만 흉내 낸 모듈은 거부합니다
+  ---
+  duration_ms: 2.4126
+  type: 'test'
+  ...
+# Subtest: SDK 안팎의 두 번째 같은 이름은 단일 참조 예외를 받지 않습니다
+ok 5 - SDK 안팎의 두 번째 같은 이름은 단일 참조 예외를 받지 않습니다
+  ---
+  duration_ms: 0.1837
+  type: 'test'
+  ...
+# Subtest: SDK 참조와 함께 있어도 다른 금지 이름과 실제 합성 비밀 값은 거부합니다
+ok 6 - SDK 참조와 함께 있어도 다른 금지 이름과 실제 합성 비밀 값은 거부합니다
+  ---
+  duration_ms: 1.1493
+  type: 'test'
+  ...
+# Subtest: 환경과 무관한 로컬 const의 브라우저 저장 키 namespace는 허용합니다
+ok 7 - 환경과 무관한 로컬 const의 브라우저 저장 키 namespace는 허용합니다
+  ---
+  duration_ms: 1.0165
+  type: 'test'
+  ...
+# Subtest: 로컬 키와 이름이 같아도 env·private import·문자열·shadow 입력은 거부합니다
+ok 8 - 로컬 키와 이름이 같아도 env·private import·문자열·shadow 입력은 거부합니다
+  ---
+  duration_ms: 1.0992
+  type: 'test'
+  ...
+# Subtest: 로컬 namespace와 동명인 private import의 별칭 propertyName을 숨기지 않습니다
+ok 9 - 로컬 namespace와 동명인 private import의 별칭 propertyName을 숨기지 않습니다
+  ---
+  duration_ms: 0.5122
+  type: 'test'
+  ...
+# Subtest: 로컬 namespace와 동명인 process.env 구조분해의 별칭 propertyName을 숨기지 않습니다
+ok 10 - 로컬 namespace와 동명인 process.env 구조분해의 별칭 propertyName을 숨기지 않습니다
+  ---
+  duration_ms: 0.6636
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 676.8994

@@ -1,0 +1,33 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/synthetic-company-execution-producer.test.ts (1 test | 1 failed) 75106ms
+   × 합성 실행 fact를 정상 plan·관측·coverage·비교로 소비하고 반복 자료는 재사용합니다 75105ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/synthetic-company-execution-producer.test.ts > 합성 실행 fact를 정상 plan·관측·coverage·비교로 소비하고 반복 자료는 재사용합니다
+AssertionError: {"code":"INTERNAL_ERROR","message":"작업을 완료하지 못했다. 문제가 계속되면, 관리자에게 요청 ID를 전달한다.","retryable":false,"requestId":"project-http-13"}: expected 500 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 500
+
+ ❯ test/integration/http/enterprise/synthetic-company-execution-producer.test.ts:440:52
+    438|       params,
+    439|     )
+    440|     expect(full.status, JSON.stringify(full.body)).toBe(200)
+       |                                                    ^
+    441|     expect(full.body).toMatchObject({
+    442|       sourceRefresh: 'source_refreshed',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  05:32:56
+   Duration  83.76s (tests 90%, transform 8%, import 2%)
+

@@ -1,4 +1,5 @@
 'use client'
+import { ServerCommandErrorView } from '@/presentation/enterprise/server-command-error-view'
 import { useRef, useState } from 'react'
 import type { EnterpriseScopeDto } from '@/application/enterprise/dtos/context'
 import type { ObservationViewDto } from '@/application/enterprise/dtos/observations'
@@ -299,7 +300,7 @@ function ProviderInputEditor({
         표시하며, 미평가 점수·순위는 생성하지 않습니다. 빠진 지원·운영·기타 비용은 미산정으로
         남습니다.
       </ScreenNotice>
-      {command.error && <p role="alert">{command.error}</p>}
+      <ServerCommandErrorView error={command.error} details={command.errorDetails} />
       <label className={styles.form}>
         공급 상품 선택
         <select
@@ -323,11 +324,16 @@ function ProviderInputEditor({
           ))}
         </select>
       </label>
-      <ScreenAction unavailable={busy} onClick={() => void command.run(restore)}>
+      <ScreenAction
+        unavailable={busy}
+        unavailableReason={'요청을 처리하고 있습니다.'}
+        onClick={() => void command.run(restore)}
+      >
         현재 권한으로 공급 입력 다시 조회
       </ScreenAction>
       <ScreenAction
         unavailable={busy}
+        unavailableReason={'요청을 처리하고 있습니다.'}
         onClick={() => {
           for (const key of [prefix + '-offering', prefix + '-input']) {
             sessionStorage.removeItem(`enterprise-server-ref:${key}`)
@@ -505,6 +511,15 @@ function ProviderInputEditor({
               !sourceLineKey.trim() ||
               frozen?.input.purpose !== 'calculation_input'
             }
+            unavailableReason={
+              busy
+                ? '요청을 처리하고 있습니다.'
+                : !selection
+                  ? '계산에 사용할 공급 자료를 먼저 확인하세요.'
+                  : !sourceLineKey.trim()
+                    ? '원천 행 참조를 먼저 확인하세요.'
+                    : '계산 입력으로 고정한 공급 자료를 선택하세요.'
+            }
             onClick={onPreview}
           >
             공급 가격 원장 미리보기
@@ -544,7 +559,11 @@ function ProviderInputEditor({
                   {shownPreview.total.total.knownPartial.currency}
                 </p>
               ) : null}
-              <ScreenAction unavailable={busy} onClick={() => setConfirm('ledger')}>
+              <ScreenAction
+                unavailable={busy}
+                unavailableReason={'요청을 처리하고 있습니다.'}
+                onClick={() => setConfirm('ledger')}
+              >
                 공급 가격 부분합 새 원장 저장 확인
               </ScreenAction>
             </div>
@@ -564,6 +583,15 @@ function ProviderInputEditor({
               !selectedRef ||
               frozen?.input.purpose !== 'calculation_input' ||
               commercial?.revision.recordKind !== 'commercial_plan'
+            }
+            unavailableReason={
+              busy
+                ? '요청을 처리하고 있습니다.'
+                : !selectedRef
+                  ? '선택한 공급 참조를 먼저 확인하세요.'
+                  : frozen?.input.purpose !== 'calculation_input'
+                    ? '계산 입력으로 고정한 공급 자료를 선택하세요.'
+                    : '상업 계획으로 고정한 계약 자료를 선택하세요.'
             }
             onClick={() => setConfirm('commercial')}
           >
@@ -593,7 +621,11 @@ function ProviderInputEditor({
           </p>
         )}
         <ScreenAction onClick={() => setConfirm(null)}>공급 저장 취소</ScreenAction>
-        <ScreenAction unavailable={busy} onClick={mutate}>
+        <ScreenAction
+          unavailable={busy}
+          unavailableReason={'요청을 처리하고 있습니다.'}
+          onClick={mutate}
+        >
           공급 저장 확정
         </ScreenAction>
       </ScreenDialog>
@@ -651,6 +683,9 @@ function ProviderInputEditor({
               (k) => !offeringDraft[k as keyof ProviderOfferingFields],
             )
           }
+          unavailableReason={
+            busy ? '요청을 처리하고 있습니다.' : '공급업체·지역·SKU·GPU의 필수 정보를 입력하세요.'
+          }
           onClick={() =>
             void command.run(async (signal) => {
               const v = await api.create(
@@ -675,6 +710,7 @@ function ProviderInputEditor({
         </ScreenAction>
         <ScreenAction
           unavailable={busy || !view}
+          unavailableReason={busy ? '요청을 처리하고 있습니다.' : '현재 자료를 먼저 확인하세요.'}
           onClick={() =>
             void command.run(async (signal) => {
               if (!view) return
@@ -784,6 +820,19 @@ function ProviderInputEditor({
             !/^[A-Z]{3}$/.test(priceCurrency) ||
             !unit.trim() ||
             !evidenceValid
+          }
+          unavailableReason={
+            busy
+              ? '요청을 처리하고 있습니다.'
+              : !view
+                ? '현재 자료를 먼저 확인하세요.'
+                : !editorNonNegative(amount)
+                  ? '금액은 0 이상의 올바른 수로 입력하세요.'
+                  : !/^[A-Z]{3}$/.test(priceCurrency)
+                    ? '통화는 세 자리 영문 대문자 코드로 입력하세요.'
+                    : !unit.trim()
+                      ? '단위를 먼저 확인하세요.'
+                      : '근거 참조를 먼저 확인하세요.'
           }
           onClick={() =>
             void command.run(async (signal) => {
@@ -903,6 +952,15 @@ function ProviderInputEditor({
           unavailable={
             busy || !view || !reason.trim() || (applicationStatus !== 'unknown' && !evidenceValid)
           }
+          unavailableReason={
+            busy
+              ? '요청을 처리하고 있습니다.'
+              : !view
+                ? '현재 자료를 먼저 확인하세요.'
+                : !reason.trim()
+                  ? '변경 이유를 먼저 확인하세요.'
+                  : '적용 상태를 확인할 고정 근거를 입력하세요.'
+          }
           onClick={() =>
             void command.run(async (signal) => {
               if (!view) return
@@ -945,6 +1003,7 @@ function ProviderInputEditor({
       </details>
       <ServerCommandRecovery
         error={command.error}
+        errorDetails={command.errorDetails}
         busy={busy}
         onRead={() => void command.run(restore)}
         onRetry={command.retry}

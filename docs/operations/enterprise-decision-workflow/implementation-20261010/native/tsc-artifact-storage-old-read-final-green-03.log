@@ -1,0 +1,50 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/provider-to-authorization.test.ts (1 test | 1 failed) 146640ms
+   ❯ 고정 공급단가·합성 사용량의 TCA에서 양수 승인과 프로젝트 예산을 연결합니다 (1)
+     × 양수 한도·배정·현재 권한·해제 후 재배정과 rollback을 SQL/HTTP로 확인합니다 132018ms
+ ❯ |db| test/integration/http/enterprise/supply-chain-stored-artifact-read.test.ts (4 tests | 1 failed) 8227ms
+   ❯ 실제 보관 공급망 고정 문서의 현재 권리 읽기 (4)
+     × 현재 read 권리 회수는 403으로 거부하고 과거 원문을 덮어쓰지 않습니다 61ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/provider-to-authorization.test.ts > 고정 공급단가·합성 사용량의 TCA에서 양수 승인과 프로젝트 예산을 연결합니다 > 양수 한도·배정·현재 권한·해제 후 재배정과 rollback을 SQL/HTTP로 확인합니다
+Error: Test timed out in 120000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ test/integration/http/enterprise/provider-to-authorization.test.ts:20:3
+     18|     await fixture?.f.database.close()
+     19|   })
+     20|   it('양수 한도·배정·현재 권한·해제 후 재배정과 rollback을 SQL/HTTP로 확인합니다', async () =>…
+       |   ^
+     21|     const { f, routes, post, fixed } = fixture
+     22|     const selected = await post(routes.portfolioDecide, 'decisions', {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |db| test/integration/http/enterprise/supply-chain-stored-artifact-read.test.ts > 실제 보관 공급망 고정 문서의 현재 권리 읽기 > 현재 read 권리 회수는 403으로 거부하고 과거 원문을 덮어쓰지 않습니다
+AssertionError: expected 422 to be 403 // Object.is equality
+
+- Expected
++ Received
+
+- 403
++ 422
+
+ ❯ test/integration/http/enterprise/supply-chain-stored-artifact-read.test.ts:109:29
+    107|       { revisionId: rights.id, generation: 1 })
+    108|     const response = await read()
+    109|     expect(response.status).toBe(403)
+       |                             ^
+    110|     expect(response.body).not.toHaveProperty('document')
+    111|     expect(JSON.stringify(await f.deps.unitOfWork.readSnapshot(tx => t…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 5 passed (7)
+      Tests  2 failed | 12 passed (14)
+   Start at  14:49:05
+   Duration  237.32s (tests 90%, import 6%, transform 4%)
+

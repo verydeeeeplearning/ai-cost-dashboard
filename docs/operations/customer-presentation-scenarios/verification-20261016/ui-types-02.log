@@ -1,0 +1,11 @@
+
+> ai-cost-dashboard@0.1.0 typecheck C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> tsc --noEmit
+
+src/app/enterprise/presentation/investment-editor.tsx(42,33): error TS2339: Property 'kind' does not exist on type '{ readonly id: string; readonly currentRevisionId: string | null; readonly generation: number; readonly createdAt: string; readonly updatedAt: string; readonly createdBy: string; readonly archivedAt: string | null; readonly organizationId: string; readonly dataMode: EnterpriseDataMode; }'.
+src/app/enterprise/presentation/investment-editor.tsx(188,19): error TS2345: Argument of type '{ revisionId: string; previewFingerprint: string; }' is not assignable to parameter of type 'Omit<PortfolioTarget & { expectedGeneration: number; previewFingerprint: string; }, "scope" | "portfolioId">'.
+  Property 'expectedGeneration' is missing in type '{ revisionId: string; previewFingerprint: string; }' but required in type 'Omit<PortfolioTarget & { expectedGeneration: number; previewFingerprint: string; }, "scope" | "portfolioId">'.
+src/app/enterprise/server/server-investment-workflows-panel.tsx(354,19): error TS2322: Type '{ readonly scenario: { readonly tca: EnterpriseScope; }; readonly operatingService: { readonly revision: { readonly id: string; }; }; readonly projectId?: string | undefined; }' is not assignable to type 'Pick<ServerWorkspaceBootstrap, "scenario">'.
+  Types of property 'scenario' are incompatible.
+    Type '{ readonly tca: EnterpriseScope; }' is missing the following properties from type 'ScenarioInput7': schemaVersion, selection, releaseId, workloadSetId, and 4 more.
+ ELIFECYCLE  Command failed with exit code 2.

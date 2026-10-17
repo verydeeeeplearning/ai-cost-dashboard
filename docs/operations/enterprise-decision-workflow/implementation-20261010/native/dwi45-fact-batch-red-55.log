@@ -1,0 +1,43 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/infrastructure/db/decision-fact-batch.test.ts (4 tests | 4 failed) 9ms
+   × 다른 반환 순서와 중복 요청 identity도 요청 순서대로 고정 자료와 parent 상태를 반환합니다 5ms
+   × batch 반환의 duplicate 위반을 거부합니다 1ms
+   × batch 반환의 scope 위반을 거부합니다 1ms
+   × batch 반환의 payload 위반을 거부합니다 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/infrastructure/db/decision-fact-batch.test.ts > 다른 반환 순서와 중복 요청 identity도 요청 순서대로 고정 자료와 parent 상태를 반환합니다
+TypeError: f.repository.getFacts is not a function
+ ❯ test/unit/infrastructure/db/decision-fact-batch.test.ts:28:37
+     26| it('다른 반환 순서와 중복 요청 identity도 요청 순서대로 고정 자료와 parent 상태를 반환합니다', async …
+     27|   const f = setup()
+     28|   const values = await f.repository.getFacts(factScope, f.a.sourceId, …
+       |                                     ^
+     29|   expect(values.map(v => v?.id ?? null)).toEqual(['a-id','b-id','a-id'…
+     30|   expect(values[1]?.parentPresent).toBe(true)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |node| test/unit/infrastructure/db/decision-fact-batch.test.ts > batch 반환의 duplicate 위반을 거부합니다
+ FAIL  |node| test/unit/infrastructure/db/decision-fact-batch.test.ts > batch 반환의 scope 위반을 거부합니다
+ FAIL  |node| test/unit/infrastructure/db/decision-fact-batch.test.ts > batch 반환의 payload 위반을 거부합니다
+TypeError: f.repository.getFacts is not a function
+ ❯ test/unit/infrastructure/db/decision-fact-batch.test.ts:44:29
+     42|   if (reason === 'scope') f.rows[0]!.data_mode = 'customer'
+     43|   if (reason === 'payload') f.rows[0]!.payload = { ...f.b, payloadHash…
+     44|   await expect(f.repository.getFacts(factScope, f.a.sourceId, [f.a,f.b…
+       |                             ^
+     45| })
+     46|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed (4)
+   Start at  07:15:41
+   Duration  721ms (import 72%, transform 25%, tests 2%, worker 1%)
+

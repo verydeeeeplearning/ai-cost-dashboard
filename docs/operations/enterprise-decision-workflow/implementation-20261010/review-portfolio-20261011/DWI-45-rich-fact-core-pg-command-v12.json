@@ -1,0 +1,28 @@
+{
+  "run": "dwi45-rich-fact-core-pg-102",
+  "status": "prepared_not_run_waiting_root_slot_after_gates",
+  "environment": {
+    "ENTERPRISE_DECISION_RICH_PROFILE": "1",
+    "ENTERPRISE_TEST_POSTGRES_PORT": "55445"
+  },
+  "argv": [
+    "python",
+    "-X",
+    "utf8",
+    "output/enterprise-decision-implementation-20261010/run.py",
+    "dwi45-rich-fact-core-pg-102",
+    "exec",
+    "vitest",
+    "run",
+    "test/integration/performance/enterprise-rich-decision-views.test.ts"
+  ],
+  "sourceCheckpoint": "DWI-45-performance-checkpoint-v12-result.json",
+  "fixtures": 3,
+  "maxActiveFixture": 1,
+  "warmSamplesPerEndpoint": 3,
+  "concurrency": 1,
+  "fixedCoreCheck": "explicit requested fixed pin plus initial/warm immutable body equality; current access role/time/state excluded",
+  "currentAccessCheck": "separate no writes and current membership revoke404/no sensitive body",
+  "full50OrTargetSatisfied": false,
+  "priorMeasuredRun": "dwi45-rich-current-pg-95"
+}

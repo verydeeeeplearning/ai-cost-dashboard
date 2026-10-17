@@ -1,0 +1,28 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/db/enterprise/supply-chain-backup-restore.test.ts (2 tests | 1 failed | 1 skipped) 24393ms
+   ❯ 실제 격리 PostgreSQL의 새 명령 저장 경쟁 (1)
+     × 서로 다른 연결의 동일 N06·N07 key와 case CAS가 중복·부분 쓰기를 남기지 않습니다 24391ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/db/enterprise/supply-chain-backup-restore.test.ts > 실제 격리 PostgreSQL의 새 명령 저장 경쟁 > 서로 다른 연결의 동일 N06·N07 key와 case CAS가 중복·부분 쓰기를 남기지 않습니다
+Error: 다른 PostgreSQL 연결의 실제 잠금 대기를 확인하지 못했습니다.
+ ❯ Module.waitForPostgresLock test/support/decision-workflow-postgres.ts:78:9
+     76|     await new Promise((done) => setTimeout(done, 20))
+     77|   }
+     78|   throw new Error('다른 PostgreSQL 연결의 실제 잠금 대기를 확인하지 못했습니다.')
+       |         ^
+     79| }
+     80|
+ ❯ test/integration/db/enterprise/supply-chain-backup-restore.test.ts:391:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 skipped (2)
+   Start at  08:26:34
+   Duration  33.40s (tests 73%, transform 20%, import 6%)
+

@@ -1,4 +1,5 @@
 'use client'
+import { ServerCommandErrorView } from '@/presentation/enterprise/server-command-error-view'
 import { useState } from 'react'
 import {
   EnterpriseSharedResourceApiClient,
@@ -180,7 +181,7 @@ export function ServerSharedResourceLedgerPanel({
         기존 고정 배부와 비용 경계를 선택합니다. 저장은 새 고정 원장을 만들며 원천과 과거 TC를
         변경하지 않습니다. 처리·읽기 권한은 서버가 다시 확인합니다.
       </ScreenNotice>
-      {command.error && <p role="alert">{command.error}</p>}
+      <ServerCommandErrorView error={command.error} details={command.errorDetails} />
       <p>선택 배부 고정 개정 {allocationRevisionId}</p>
       <p>
         비용 원장 화면에서 배부 정책에 위 고정 개정 ID를 입력하고 저장한 뒤 경계를 가져옵니다. 같은
@@ -188,6 +189,7 @@ export function ServerSharedResourceLedgerPanel({
       </p>
       <ScreenAction
         unavailable={blocked}
+        unavailableReason={'요청을 처리하고 있습니다.'}
         onClick={() =>
           void command.run(async (signal) => {
             const id = serverRef('editableLedger')
@@ -234,6 +236,9 @@ export function ServerSharedResourceLedgerPanel({
       </label>
       <ScreenAction
         unavailable={blocked || !boundaryId.trim()}
+        unavailableReason={
+          blocked ? '요청을 처리하고 있습니다.' : '고정 비용 경계 참조를 먼저 확인하세요.'
+        }
         onClick={() =>
           void command.run(async (signal) => {
             const value = await api.preview(scope, selected, signal)
@@ -253,10 +258,20 @@ export function ServerSharedResourceLedgerPanel({
       >
         공유 배부 native 원장 미리보기
       </ScreenAction>
-      <ScreenAction unavailable={blocked || !previewCurrent} onClick={() => setDialog('ledger')}>
+      <ScreenAction
+        unavailable={blocked || !previewCurrent}
+        unavailableReason={
+          blocked ? '요청을 처리하고 있습니다.' : '현재 입력과 일치하는 미리보기를 먼저 확인하세요.'
+        }
+        onClick={() => setDialog('ledger')}
+      >
         공유 배부 원장 고정 확인
       </ScreenAction>
-      <ScreenAction unavailable={blocked || !native} onClick={() => void command.run(read)}>
+      <ScreenAction
+        unavailable={blocked || !native}
+        unavailableReason={blocked ? '요청을 처리하고 있습니다.' : 'native 원장를 먼저 확인하세요.'}
+        onClick={() => void command.run(read)}
+      >
         공유 고정 원장 현재 읽기 조회
       </ScreenAction>
       {displayed && (
@@ -283,6 +298,9 @@ export function ServerSharedResourceLedgerPanel({
       )}
       <ScreenAction
         unavailable={blocked || !current}
+        unavailableReason={
+          blocked ? '요청을 처리하고 있습니다.' : '현재 고정 기록를 먼저 확인하세요.'
+        }
         onClick={() =>
           void command.run(async (signal) => {
             if (!native || !current) throw new Error('현재 선택의 고정 원장이 필요합니다.')
@@ -296,7 +314,17 @@ export function ServerSharedResourceLedgerPanel({
       >
         공유 원장 새 TC 미리보기
       </ScreenAction>
-      <ScreenAction unavailable={blocked || !current || !tcPreview} onClick={() => setDialog('tc')}>
+      <ScreenAction
+        unavailable={blocked || !current || !tcPreview}
+        unavailableReason={
+          blocked
+            ? '요청을 처리하고 있습니다.'
+            : !current
+              ? '현재 고정 기록를 먼저 확인하세요.'
+              : '제공 원가 미리보기를 먼저 확인하세요.'
+        }
+        onClick={() => setDialog('tc')}
+      >
         공유 원장 새 TC 고정 확인
       </ScreenAction>
       {tcPreview && <TcaResultDetail document={tcPreview} preview />}
@@ -316,6 +344,9 @@ export function ServerSharedResourceLedgerPanel({
       )}
       <ScreenAction
         unavailable={blocked || !tcView}
+        unavailableReason={
+          blocked ? '요청을 처리하고 있습니다.' : '제공 원가 결과를 먼저 확인하세요.'
+        }
         onClick={() =>
           void command.run(async (signal) => {
             if (!tcView) return
@@ -329,6 +360,13 @@ export function ServerSharedResourceLedgerPanel({
       </ScreenAction>
       <ScreenAction
         unavailable={blocked || !tcView?.document || tcView.access !== 'available'}
+        unavailableReason={
+          blocked
+            ? '요청을 처리하고 있습니다.'
+            : !tcView?.document
+              ? '읽을 수 있는 고정 문서를 먼저 조회하세요.'
+              : '현재 권한으로 고정 자료를 확인할 수 없습니다.'
+        }
         onClick={() =>
           void command.run(async (signal) => {
             if (!tcView?.document || tcView.access !== 'available')
@@ -363,11 +401,24 @@ export function ServerSharedResourceLedgerPanel({
           현재 선택의 고정 개정·미리보기 지문을 서버가 재확인합니다. 원천 비용과 이전 고정 결과를
           덮어쓰지 않습니다.
         </p>
-        <ScreenAction unavailable={command.busy} onClick={() => setDialog(null)}>
+        <ScreenAction
+          unavailable={command.busy}
+          unavailableReason={'요청을 처리하고 있습니다.'}
+          onClick={() => setDialog(null)}
+        >
           공유 배부 저장 취소
         </ScreenAction>
         <ScreenAction
           unavailable={blocked || (dialog === 'ledger' ? !previewCurrent : !current || !tcPreview)}
+          unavailableReason={
+            blocked
+              ? '요청을 처리하고 있습니다.'
+              : dialog === 'ledger' && !previewCurrent
+                ? '현재 입력과 일치하는 원장 미리보기가 필요합니다.'
+                : dialog !== 'ledger' && !current
+                  ? '현재 고정 원장을 먼저 조회하세요.'
+                  : '제공 원가 미리보기를 먼저 확인하세요.'
+          }
           onClick={() => void save()}
         >
           공유 배부 서버 저장

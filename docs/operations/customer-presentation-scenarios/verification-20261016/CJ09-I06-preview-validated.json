@@ -1,0 +1,106 @@
+{
+  "case": "CS-I06",
+  "calls": [
+    {
+      "name": "매출 수집 미리보기 · 서버 초안 저장",
+      "status": 201,
+      "value": {
+        "serviceId": "7b7c3f84-e8d7-4214-931a-87e158c0e2dd",
+        "definitionRevisionId": "f2d49088-5cc2-4585-b295-7d853241c428",
+        "segmentRevisionId": "5edf57fd-d6d4-4b5a-b4f9-db2e52da84ea",
+        "sourceHash": "944c4cf82ca0c64ac7dc3824a5c9782ea203c5ff733924c9f72cd495bf74eeb2",
+        "mappingRevisionId": "eb776190-89f1-83a3-a633-b12f2fb71d88",
+        "period": {
+          "start": "2026-09-01T00:00:00+09:00",
+          "end": "2026-10-01T00:00:00+09:00",
+          "timeZone": "Asia/Seoul"
+        },
+        "records": [
+          {
+            "transactionKey": "문서분석-202609-001",
+            "transactionAt": "2026-09-30T17:00:00+09:00",
+            "servicePeriod": {
+              "start": "2026-09-01T00:00:00+09:00",
+              "end": "2026-10-01T00:00:00+09:00",
+              "timeZone": "Asia/Seoul"
+            },
+            "currency": "KRW",
+            "gross": "280000",
+            "discount": "20000",
+            "refund": "20000",
+            "recognized": "240000",
+            "recognitionPolicy": "service_period",
+            "unit": "effective_completion",
+            "quantity": "1000"
+          }
+        ],
+        "completeness": "complete",
+        "missingScope": null,
+        "datumBasis": "assumed",
+        "syntheticDependency": true,
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "dataMode": "demo",
+        "id": "7a890dc2-8ad9-4409-b8e7-8832fbde2c61",
+        "sourceRevisionId": "3a737f6b-b034-426f-a494-9656f12022f0",
+        "parserVersion": "enterprise-revenue-json/1",
+        "createdBy": "00000000-0000-4000-8000-000000000101",
+        "createdAt": "2026-10-16T17:16:50.311Z",
+        "state": "preview",
+        "generation": 0,
+        "validationHash": null,
+        "errors": []
+      }
+    },
+    {
+      "name": "매출 초안 검증",
+      "status": 200,
+      "value": {
+        "serviceId": "7b7c3f84-e8d7-4214-931a-87e158c0e2dd",
+        "definitionRevisionId": "f2d49088-5cc2-4585-b295-7d853241c428",
+        "segmentRevisionId": "5edf57fd-d6d4-4b5a-b4f9-db2e52da84ea",
+        "sourceHash": "944c4cf82ca0c64ac7dc3824a5c9782ea203c5ff733924c9f72cd495bf74eeb2",
+        "mappingRevisionId": "eb776190-89f1-83a3-a633-b12f2fb71d88",
+        "period": {
+          "start": "2026-09-01T00:00:00+09:00",
+          "end": "2026-10-01T00:00:00+09:00",
+          "timeZone": "Asia/Seoul"
+        },
+        "records": [
+          {
+            "transactionKey": "문서분석-202609-001",
+            "transactionAt": "2026-09-30T17:00:00+09:00",
+            "servicePeriod": {
+              "start": "2026-09-01T00:00:00+09:00",
+              "end": "2026-10-01T00:00:00+09:00",
+              "timeZone": "Asia/Seoul"
+            },
+            "currency": "KRW",
+            "gross": "280000",
+            "discount": "20000",
+            "refund": "20000",
+            "recognized": "240000",
+            "recognitionPolicy": "service_period",
+            "unit": "effective_completion",
+            "quantity": "1000"
+          }
+        ],
+        "completeness": "complete",
+        "missingScope": null,
+        "datumBasis": "assumed",
+        "syntheticDependency": true,
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "dataMode": "demo",
+        "id": "7a890dc2-8ad9-4409-b8e7-8832fbde2c61",
+        "sourceRevisionId": "3a737f6b-b034-426f-a494-9656f12022f0",
+        "parserVersion": "enterprise-revenue-json/1",
+        "createdBy": "00000000-0000-4000-8000-000000000101",
+        "createdAt": "2026-10-16T17:16:50.311Z",
+        "state": "validated",
+        "generation": 1,
+        "validationHash": "ba97971f936646b1fbc9bf51dd05e08b4c9d951ec13a4107e28fcbc01a3be149",
+        "errors": []
+      }
+    }
+  ],
+  "dialog": "매출 자료 확정 확인\n\n새 import의 검증 hash와 현재 자료 세대로 확정합니다. 정정은 같은 자료의 새 개정이며 과거 고정값을 보존합니다.\n\n매출 확정 취소 · 초안 보존매출 확정 실행"
+}

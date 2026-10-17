@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import localFont from 'next/font/local'
+import Script from 'next/script'
 import type { ReactNode } from 'react'
 import { ClerkProvider } from '@clerk/nextjs'
 import { koKR } from '@clerk/localizations'
@@ -8,6 +9,7 @@ import '@/presentation/styles/tokens.css'
 import { ScenarioStoreClient } from './scenario-store-client'
 import { ContextBarClient, NavRailClient, NextStepClient } from './shell-client'
 import { RouteShellClient } from './route-shell-client'
+import { THEME_BOOTSTRAP_SCRIPT } from '@/presentation/components/acp-theme'
 
 /** 화면 글꼴이다. 공식 배포본(orioncactus/pretendard v1.3.9)을 저장소에 포함해 같은 출처에서 제공한다. */
 const pretendard = localFont({
@@ -38,7 +40,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     </ScenarioStoreClient>
   )
   return (
-    <html lang="ko" className={pretendard.variable}>
+    <html lang="ko" className={pretendard.variable} suppressHydrationWarning>
+      <head>
+        <Script id="acp-theme-bootstrap" strategy="beforeInteractive">
+          {THEME_BOOTSTRAP_SCRIPT}
+        </Script>
+      </head>
       <body>
         {authEnabled ? <ClerkProvider localization={koKR}>{shell}</ClerkProvider> : shell}
       </body>

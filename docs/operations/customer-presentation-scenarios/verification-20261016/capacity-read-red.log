@@ -1,0 +1,21 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/infrastructure/enterprise/presentation-capacity-read.test.ts (2 tests | 1 failed) 6ms
+   × 동일 조직의 고정 사용 개정 네 개를 기존 순수 자원 합산 API에 전달합니다 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/infrastructure/enterprise/presentation-capacity-read.test.ts > 동일 조직의 고정 사용 개정 네 개를 기존 순수 자원 합산 API에 전달합니다
+TypeError: presentationCapacityReadPlan is not a function
+ ❯ test/unit/infrastructure/enterprise/presentation-capacity-read.test.ts:8:13
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  04:00:55
+   Duration  522ms (transform 38%, worker 31%, import 25%, tests 5%)
+

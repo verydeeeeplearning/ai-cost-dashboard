@@ -1,4 +1,5 @@
 'use client'
+import { ServerCommandErrorView } from '@/presentation/enterprise/server-command-error-view'
 import { useState } from 'react'
 import type { EnterpriseScopeDto } from '@/application/enterprise/dtos/context'
 import type { BaselineDto, BaselineListDto } from '@/application/platform/dtos/budgets'
@@ -103,8 +104,12 @@ export function ServerBaselineMappingEditor({
         source·권리·적용 범위는 서버가 확인합니다. 이 저장으로 과거 기준선이나 투자 승인·지급을
         변경하지 않습니다.
       </ScreenNotice>
-      {command.error && <p role="alert">{command.error}</p>}
-      <ScreenAction unavailable={blocked} onClick={() => void command.run(load)}>
+      <ServerCommandErrorView error={command.error} details={command.errorDetails} />
+      <ScreenAction
+        unavailable={blocked}
+        unavailableReason={'요청을 처리하고 있습니다.'}
+        onClick={() => void command.run(load)}
+      >
         현재 독립 예산 원본 다시 조회
       </ScreenAction>
       {list?.current ? (
@@ -115,6 +120,7 @@ export function ServerBaselineMappingEditor({
           </p>
           <ScreenAction
             unavailable={blocked}
+            unavailableReason={'요청을 처리하고 있습니다.'}
             onClick={() =>
               void command.run(async (signal) => {
                 const current = list.current!
@@ -207,7 +213,17 @@ export function ServerBaselineMappingEditor({
               }}
             />
           </label>
-          <ScreenAction unavailable={blocked || !valid || !!saved} onClick={() => setConfirm(true)}>
+          <ScreenAction
+            unavailable={blocked || !valid || !!saved}
+            unavailableReason={
+              blocked
+                ? '요청을 처리하고 있습니다.'
+                : !valid
+                  ? '입력과 고정 참조를 먼저 확인하세요.'
+                  : '이미 고정한 기록입니다. 현재 기록을 다시 확인하세요.'
+            }
+            onClick={() => setConfirm(true)}
+          >
             새 기간 매핑 저장 확인
           </ScreenAction>
         </div>
@@ -228,11 +244,18 @@ export function ServerBaselineMappingEditor({
           원래 기준선 {baseline?.id}의 선택 기간 {periodIds.join(', ')}을 해석합니다. 투자 승인·예산
           연결은 별도 행동입니다.
         </p>
-        <ScreenAction unavailable={blocked} onClick={() => setConfirm(false)}>
+        <ScreenAction
+          unavailable={blocked}
+          unavailableReason={'요청을 처리하고 있습니다.'}
+          onClick={() => setConfirm(false)}
+        >
           기간 매핑 저장 취소
         </ScreenAction>
         <ScreenAction
           unavailable={blocked || !valid}
+          unavailableReason={
+            blocked ? '요청을 처리하고 있습니다.' : '입력과 고정 참조를 먼저 확인하세요.'
+          }
           onClick={() =>
             void command.run(async (signal) => {
               const input = fields(),

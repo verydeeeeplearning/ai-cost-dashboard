@@ -5,7 +5,20 @@ import {
 } from './json-benchmark-repository'
 import { JsonCandidateModelRepository } from './json-candidate-model-repository'
 import { JsonGpuPriceCatalogRepository } from './json-gpu-price-catalog-repository'
-import { JsonModelPerformanceRepository } from './json-model-performance-repository'
+import {
+  JsonModelPerformanceRepository,
+  parseModelPerformanceSnapshot,
+} from './json-model-performance-repository'
+import type { ModelPerformanceRepository } from '@/application/ports/model-performance-repository'
+import {
+  LATEST_MODEL_PERFORMANCE_SNAPSHOT_ID,
+  MODEL_PERFORMANCE_LOADERS,
+  loadBundledModelPerformanceDocument,
+} from './bundled-model-performance-documents'
+export {
+  LATEST_MODEL_PERFORMANCE_SNAPSHOT_ID,
+  loadBundledModelPerformanceDocument,
+} from './bundled-model-performance-documents'
 
 /**
  * 번들에 포함한 최신 벤치마크 스냅숏 ID다. 새 스냅숏을 커밋하면, 불러오기 목록 2개에 새 스냅숏 ID의 항목을 추가한 뒤
@@ -69,37 +82,35 @@ export function createBundledGpuPriceRepository(): JsonGpuPriceCatalogRepository
   )
 }
 
-/** 번들에 포함한 최신 모델 성능 스냅숏 ID다. 새 스냅숏을 커밋하면, 불러오기 목록에 항목을 추가한 뒤 바꾼다. */
-export const LATEST_MODEL_PERFORMANCE_SNAPSHOT_ID = 'epoch-2026-09-30'
-
-/**
- * 모델 성능 스냅숏 ID별 JSON의 불러오기 목록이다. 공유 링크가 스냅숏 ID를 기록할 수 있으므로, 배포한 항목은 삭제하지
- * 않고, 키는 스냅숏 ID 문자열로 기록한다.
- */
-const MODEL_PERFORMANCE_LOADERS: SnapshotLoaders = {
-  'epoch-2026-09-30': () =>
-    import('./model-benchmarks/2026-09-30-epoch.json').then((module) => module.default),
-}
-
 /** 번들 최신 모델 성능 스냅숏의 JSON 원문을 불러온다. 성능 자료 변경 확인(2D 7-4)이 원문 해시를 비교한다. */
 export function loadLatestModelPerformanceDocument(): Promise<unknown> {
   return MODEL_PERFORMANCE_LOADERS[LATEST_MODEL_PERFORMANCE_SNAPSHOT_ID]!()
 }
 
-/** 지정한 번들만 조회한다. 없는 ID는 최신 파일로 대체하지 않는다. */
-export async function loadBundledModelPerformanceDocument(
-  snapshotId: string,
-): Promise<unknown | null> {
-  const loader = Object.hasOwn(MODEL_PERFORMANCE_LOADERS, snapshotId)
-    ? MODEL_PERFORMANCE_LOADERS[snapshotId]
-    : undefined
-  return loader === undefined ? null : loader()
-}
-
 /** 번들 모델 성능 저장소를 만든다. 스냅숏(약 15KB)은 모델 성능 화면에서 처음 조회할 때 불러온다. */
-export function createBundledModelPerformanceRepository(): JsonModelPerformanceRepository {
-  return new JsonModelPerformanceRepository(
+export function createBundledModelPerformanceRepository(): ModelPerformanceRepository {
+  const original = new JsonModelPerformanceRepository(
     MODEL_PERFORMANCE_LOADERS,
     LATEST_MODEL_PERFORMANCE_SNAPSHOT_ID,
   )
+  return {
+    getVersionedSnapshot: async (snapshotId = LATEST_MODEL_PERFORMANCE_SNAPSHOT_ID) => {
+      const { readBundledModelPerformanceProjection } =
+        await import('./bundled-model-performance-projection')
+      const projection = await readBundledModelPerformanceProjection(snapshotId)
+      if (projection) return projection.snapshot
+      const document = await loadBundledModelPerformanceDocument(snapshotId)
+      return document === null
+        ? original.getVersionedSnapshot(snapshotId)
+        : parseModelPerformanceSnapshot(snapshotId, document)
+    },
+    getSnapshot: async (snapshotId = LATEST_MODEL_PERFORMANCE_SNAPSHOT_ID) => {
+      const { readBundledModelPerformanceProjection } =
+        await import('./bundled-model-performance-projection')
+      return (
+        (await readBundledModelPerformanceProjection(snapshotId))?.snapshot ??
+        original.getSnapshot(snapshotId)
+      )
+    },
+  }
 }

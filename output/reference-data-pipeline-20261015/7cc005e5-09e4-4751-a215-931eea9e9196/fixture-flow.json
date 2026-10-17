@@ -1,0 +1,3985 @@
+{
+  "boundary": "synthetic-file-real-pglite-real-publication-real-api-real-calculator",
+  "runId": "7cc005e5-09e4-4751-a215-931eea9e9196",
+  "execution": {
+    "runId": "7cc005e5-09e4-4751-a215-931eea9e9196",
+    "stage": "complete",
+    "reason": null,
+    "status": "completed",
+    "sourceId": "1f514024-8398-4dc0-810b-f558dc68b20f",
+    "releaseId": "pub-20260930-028ac2d57c99",
+    "updatedAt": "2026-09-30T03:00:00.000Z",
+    "snapshotId": "8e998ee4-6377-4db8-8fed-4c2c8124ccd4",
+    "verifiedAt": "2026-09-30T03:00:00.000Z",
+    "changeSetId": "826d2766-f79f-4c79-b267-4a707fdecde4",
+    "publishedAt": "2026-09-30T03:00:00.000Z",
+    "changeSetRevisionId": "028ac2d5-7c99-4d55-829b-bb525ea54db4",
+    "consecutiveFailures": 0
+  },
+  "manifest": {
+    "schemaVersion": 1,
+    "snapshotId": "8e998ee4-6377-4db8-8fed-4c2c8124ccd4",
+    "generation": 1,
+    "previousSnapshotId": null,
+    "createdAt": "2026-09-30T03:00:00.000Z",
+    "policyVersion": "reference-pipeline/1",
+    "assets": [
+      {
+        "key": "catalog",
+        "kind": "catalog",
+        "revisionId": "pub-20260930-028ac2d57c99",
+        "contentHash": "afae07ef7b9e470c5a20282130e727c71e6c67107361042bcd13b7414def10ea",
+        "sourceKey": "catalog",
+        "runId": "7cc005e5-09e4-4751-a215-931eea9e9196",
+        "validationPolicy": "reference-pipeline/1",
+        "evidenceHashes": [
+          "22dea81d107d72f2a68d15dfbec70864459c9b2cce5b5b1217f924b3a27aac59",
+          "f49c078d81d0306796dc57c6ef4328c8486ee44ef78e28febfb70c781cdc4d9c"
+        ],
+        "times": {
+          "announcedAt": null,
+          "observationStart": null,
+          "observationEnd": null,
+          "effectiveFrom": null,
+          "effectiveUntil": null,
+          "collectedAt": "2026-09-30T03:00:00.000Z",
+          "verifiedAt": "2026-09-30T03:00:00.000Z",
+          "publishedAt": "2026-09-30T03:00:00.000Z"
+        },
+        "rights": {
+          "store": true,
+          "publish": true,
+          "redistribute": true,
+          "offline": true,
+          "requiresCurrentCheck": false,
+          "evidence": "fixture:license\nfixture:license",
+          "checkedAt": "2026-01-01T00:00:00.000Z",
+          "validUntil": null
+        },
+        "content": {
+          "manifest": {
+            "source": "publication",
+            "catalogHash": "e74c4041090f985c73e8c8543bbe390c10067a40649bfe2c7225d9a9c684f7d6",
+            "releaseHash": "32e064f47b97280e21f8a71cadf5f3c88f581aec7fe46e6d32f2575dd3e3b177",
+            "schemaVersion": 1,
+            "contractPolicy": null,
+            "basePublicReleaseId": null,
+            "referenceRevisionIds": [
+              "00b3675f-a42d-4fa8-8b52-6d9657d94ff3",
+              "17d0d104-f40b-44f1-9b31-3779d4bb09cd",
+              "6c4a9715-e667-46f2-9707-9dc0990a25a4",
+              "9dd0052c-394a-4e5b-84ef-efd43db6e67a",
+              "aa7164c0-fa51-4aa1-80b0-393d4b0a0e86",
+              "bc737e43-d6ef-4736-817c-514fc4c82ed4",
+              "c0581af9-7a7d-40fa-8c27-d72b0c6cf493",
+              "cdac9a4d-b2a4-479b-afb0-8c7a2701c4f0",
+              "d6c1796b-f2f5-4a7b-a541-1412441a1995",
+              "e1cee168-b0af-43c0-9dba-3f2a2ff0fc75",
+              "e490bb72-737f-41b1-966e-a125c65ef787"
+            ]
+          },
+          "releaseId": "pub-20260930-028ac2d57c99",
+          "gpuDocument": null,
+          "contentHashes": {
+            "catalog": "e74c4041090f985c73e8c8543bbe390c10067a40649bfe2c7225d9a9c684f7d6",
+            "release": "32e064f47b97280e21f8a71cadf5f3c88f581aec7fe46e6d32f2575dd3e3b177",
+            "manifest": "b8a546ce41457836e4ffff93e4db6145125953d4ddcd065cf3bbf92d2890ccd6",
+            "modelAliases": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "modelRevisions": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          },
+          "currentDataIds": {
+            "priceReleaseId": "pub-20260930-028ac2d57c99",
+            "gpuPriceCatalogId": "gpu-prices-2026-10",
+            "benchmarkSnapshotId": "inferencex-2026-09-29",
+            "modelPerformanceSnapshotId": null
+          },
+          "releaseDocument": {
+            "title": "가격 발행 2026-09-30",
+            "currency": "USD",
+            "defaults": {
+              "crossover": {
+                "chartPoints": 41,
+                "maxThroughput": "100000000000",
+                "thresholdStep": "100000000",
+                "operatingCosts": [
+                  {
+                    "note": "On-premise 1년차 ML 인프라·DevOps 인력비",
+                    "basis": "per_year",
+                    "amount": "240000",
+                    "component": "personnel",
+                    "sourceRef": "Infra TCO!V72"
+                  },
+                  {
+                    "note": "On-premise 1년차 오케스트레이션·모니터링 소프트웨어비",
+                    "basis": "per_year",
+                    "amount": "30000",
+                    "component": "software",
+                    "sourceRef": "Infra TCO!V71"
+                  }
+                ],
+                "maxMonthlyTokens": "300000000000",
+                "minMonthlyTokens": "1000000000",
+                "selfHostOptionId": "neocloud-a100"
+              },
+              "pricingCondition": "reserved_1_year"
+            },
+            "gpuSizing": {
+              "throughput": {
+                "note": "A100 1개, 가동률 75% 가정. 측정 근거가 없다",
+                "value": "2000000000",
+                "source": "estimated",
+                "sourceRef": "Infra TCO!AD49"
+              },
+              "utilization": {
+                "note": "처리량 가정의 메모에 적힌 가동률이다. 측정한 초당 처리량을 월 처리량으로 바꿀 때 쓴다",
+                "value": "0.75",
+                "sourceRef": "Infra TCO!AD49"
+              },
+              "headroomFactor": {
+                "note": "워크북 표기 'With 20% Buffer'",
+                "value": "1.2",
+                "sourceRef": "Infra TCO!AE36"
+              }
+            },
+            "priceAsOf": "2026-09-30",
+            "releaseId": "pub-20260930-028ac2d57c99",
+            "sourceNote": "원본 워크북 'AI Tokenomics and AI Source Model Cost Analysis Research.xlsx'의 추출본(source-cells.json)에서 값을 옮겼다. 다만 워크북에 없는 환율과 Closed API 대안의 캐시 단가, 배치 할인율은 외부 공식 자료에서 옮겼으며, 항목마다 원본 위치와 확인일을 기록했다. 가격의 최신성과 워크북 계산식은 검증하지 않았으므로 모든 값은 '검증 전' 상태다.",
+            "knownIssues": [
+              {
+                "id": "open-api-price-conflict",
+                "refs": [
+                  "Infra TCO!H37:I39",
+                  "Calculation - AI Tokenomics Sum!L34:M36"
+                ],
+                "title": "Open API 단가가 시트마다 다르다",
+                "detail": "Infra TCO 시트는 백만 토큰당 입력·출력 단가를 0.1/0.2, 0.3/0.75, 2.5/5로 기록하고 Calculation - AI Tokenomics Sum 시트는 0.07/0.2, 0.25/0.75, 2.25/4로 기록한다. 이 릴리스는 Infra TCO 시트의 값을 사용한다."
+              },
+              {
+                "id": "agentic-tokens-conflict",
+                "refs": [
+                  "Calculation - AI Tokenomics Sum!F9",
+                  "Calculation - AI Source Model!F13"
+                ],
+                "title": "에이전트 업무의 요청당 토큰이 시트마다 다르다",
+                "detail": "Calculation - AI Tokenomics Sum 시트는 100,000 토큰, Calculation - AI Source Model 시트는 1,000,000 토큰을 사용한다. 전사 도입 계획은 100,000을, 업무 단위 견적은 워크북 Cost Analysis 시트와 같은 1,000,000을 기본값으로 사용하고, 각각 민감도 분석에서 다른 값을 확인한다."
+              },
+              {
+                "id": "hyperscaler-reserved-price-missing",
+                "refs": [
+                  "Infra TCO!Y36"
+                ],
+                "title": "하이퍼스케일러의 예약 단가가 없다",
+                "detail": "워크북에는 AWS p4de.24xlarge의 온디맨드 단가만 있다. 예약 단가 조건을 선택하면 하이퍼스케일러 GPU 비용은 미산정이다."
+              },
+              {
+                "id": "rental-other-costs-excluded",
+                "refs": [
+                  "Infra TCO!Z36",
+                  "Infra TCO!AB51",
+                  "Infra TCO!R54"
+                ],
+                "title": "GPU 임대의 기타 비용을 제외했다",
+                "detail": "Infra TCO 시트의 'Other Cost Per Month'(AWS 인스턴스당 $80, CoreWeave $1)는 항목 구성이 없고, NeoCloud 계산식이 월 단가에 연간 시간 수를 곱한다. 이 릴리스는 기타 비용을 포함하지 않는다."
+              },
+              {
+                "id": "on-premise-yearly-costs-simplified",
+                "refs": [
+                  "Infra TCO!V70:X73"
+                ],
+                "title": "On-premise 반복 비용을 연간 고정값으로 단순화했다",
+                "detail": "워크북의 인력비는 연 240,000·250,000·260,000, 공간·전력비는 79,000·64,000·64,000, 유지보수비는 1년차 없음·15,000·20,000이다. 계산 엔진은 기간마다 같은 금액을 적용하므로 이 릴리스는 인력비·소프트웨어비·공간·전력비에 1년차 값을, 유지보수비에 2년차 값을 사용한다."
+              },
+              {
+                "id": "workload-tier-mapping",
+                "refs": [
+                  "Calculation - AI Tokenomics Sum!C6:C9",
+                  "Calculation - AI Source Model!B6:B13"
+                ],
+                "title": "업무별 필요 등급 표기를 품질 등급으로 옮겼다",
+                "detail": "워크북 표기 'All'은 Basic, 'Balance and Agentic'은 Balanced, 'Agentic'은 Flagship으로 옮겼다."
+              },
+              {
+                "id": "task-multiplier-excluded",
+                "refs": [
+                  "Cost Analysis!B18"
+                ],
+                "title": "업무 단위 견적은 배수를 반영하지 않는다",
+                "detail": "워크북 Cost Analysis 시트의 연간 비용은 사용량 변동과 증가 여유 배수를 반영하지 않는다. 업무 단위 견적의 배수는 1이며, 조합 화면의 계산 조건에서 바꿀 수 있다."
+              },
+              {
+                "id": "seat-subscription-scope",
+                "refs": [
+                  "AI Models Competitive Research!N7",
+                  "AI Models Competitive Research!N9",
+                  "AI Models Competitive Research!N12"
+                ],
+                "title": "좌석형 구독 단가는 서술형 요금제 설명에서 옮겼다",
+                "detail": "AI Models Competitive Research 시트 N열의 요금제 설명에서 좌석당 월 단가와 최소 좌석 수를 옮겼다. ChatGPT Business의 월 결제 단가는 '$20–$25 per seat' 범위의 상한이고, Grok Business는 연 결제 단가와 최소 좌석 수가 없다. 좌석형 요금은 요금제의 사용량 한도 안에서만 사용할 수 있으므로, 한도를 넘는 사용량의 추가 비용은 산정하지 않는다. 또한 워크북에는 업무의 사용 방식 구분이 없으므로 업무 설명으로 사람 사용과 자동 실행을 분류했고, 좌석형 대안은 사람 사용 업무에만 적용한다."
+              },
+              {
+                "id": "open-api-cache-batch-missing",
+                "refs": [
+                  "Infra TCO!H37:I39"
+                ],
+                "title": "Open API 대안의 캐시 단가와 배치 할인율 없음",
+                "detail": "Open API 대안 3개는 공개 모델 여러 개의 평균 단가이고, 공급업체마다 캐시와 배치 처리 조건이 다르다. 따라서 캐시 단가와 배치 할인율을 기록하지 않았으며, 비용 절감 실험의 캐시 사용과 배치 처리는 이 대안을 선택한 업무에 적용하지 않는다."
+              }
+            ],
+            "publication": {
+              "scope": {
+                "kind": "public"
+              },
+              "contractPolicy": null,
+              "basePublicReleaseId": null,
+              "referenceRevisionIds": [
+                "6c4a9715-e667-46f2-9707-9dc0990a25a4",
+                "17d0d104-f40b-44f1-9b31-3779d4bb09cd",
+                "aa7164c0-fa51-4aa1-80b0-393d4b0a0e86",
+                "c0581af9-7a7d-40fa-8c27-d72b0c6cf493",
+                "e1cee168-b0af-43c0-9dba-3f2a2ff0fc75",
+                "e490bb72-737f-41b1-966e-a125c65ef787",
+                "00b3675f-a42d-4fa8-8b52-6d9657d94ff3",
+                "bc737e43-d6ef-4736-817c-514fc4c82ed4",
+                "9dd0052c-394a-4e5b-84ef-efd43db6e67a",
+                "d6c1796b-f2f5-4a7b-a541-1412441a1995",
+                "cdac9a4d-b2a4-479b-afb0-8c7a2701c4f0"
+              ]
+            },
+            "verification": "unverified",
+            "workloadSets": [
+              {
+                "id": "enterprise",
+                "name": "전사 도입 계획",
+                "periods": [
+                  {
+                    "label": "1년차",
+                    "months": {
+                      "value": "12",
+                      "sourceRef": "Calculation - AI Tokenomics Sum!C31"
+                    },
+                    "periodId": "Y1",
+                    "employees": {
+                      "value": "6000",
+                      "sourceRef": "Tokenomics Summary!C6"
+                    }
+                  },
+                  {
+                    "label": "2년차",
+                    "months": {
+                      "value": "12",
+                      "sourceRef": "Calculation - AI Tokenomics Sum!C31"
+                    },
+                    "periodId": "Y2",
+                    "employees": {
+                      "value": "30000",
+                      "sourceRef": "Tokenomics Summary!C7"
+                    }
+                  },
+                  {
+                    "label": "3년차",
+                    "months": {
+                      "value": "12",
+                      "sourceRef": "Calculation - AI Tokenomics Sum!C31"
+                    },
+                    "periodId": "Y3",
+                    "employees": {
+                      "value": "90000",
+                      "sourceRef": "Tokenomics Summary!C8"
+                    }
+                  }
+                ],
+                "selection": {
+                  "agentic": "open-api-flagship",
+                  "research": "neocloud-a100",
+                  "productivity": "open-api-basic",
+                  "data-analysis": "open-api-balanced"
+                },
+                "workloads": [
+                  {
+                    "id": "productivity",
+                    "name": "생산성·운영",
+                    "usageMode": {
+                      "note": "이메일, 문서, 뉴스레터 작성은 사람이 채팅 화면에서 직접 요청한다. 사내 헬프데스크 지원이 포함되지만 업무 대부분이 사람의 직접 사용이므로 사람 사용으로 분류했다.",
+                      "value": "interactive"
+                    },
+                    "description": "이메일, 문서, 뉴스레터, 소셜 미디어 글 요약과 사내 헬프데스크 지원",
+                    "requiredTier": {
+                      "note": "워크북 표기 'All'",
+                      "value": "basic",
+                      "sourceRef": "Calculation - AI Tokenomics Sum!C6"
+                    },
+                    "demandProfile": {
+                      "multiplier": {
+                        "value": "1.1",
+                        "sourceRef": "Calculation - AI Tokenomics Sum!C18"
+                      },
+                      "workingDaysPerMonth": {
+                        "value": "22",
+                        "sourceRef": "Calculation - AI Tokenomics Sum!C25"
+                      },
+                      "inputTokensPerRequest": {
+                        "value": "800",
+                        "sourceRef": "Calculation - AI Tokenomics Sum!D6"
+                      },
+                      "requestsPerUserPerDay": {
+                        "value": "10",
+                        "sourceRef": "Calculation - AI Tokenomics Sum!C12"
+                      },
+                      "outputTokensPerRequest": {
+                        "value": "1200",
+                        "sourceRef": "Calculation - AI Tokenomics Sum!E6"
+                      }
+                    },
+                    "dataRequirement": {
+                      "note": "워크북에 데이터 처리 조건이 없다",
+                      "value": "any"
+                    },
+                    "participationRates": {
+                      "Y1": {
+                        "value": "0.8",
+                        "sourceRef": "Calculation - AI Tokenomics Sum!H47"
+                      },
+                      "Y2": {
+                        "value": "0.8",
+                        "sourceRef": "Calculation - AI Tokenomics Sum!H55"
+                      },
+                      "Y3": {
+                        "value": "0.8",
+                        "sourceRef": "Calculation - AI Tokenomics Sum!H63"
+                      }
+                    }
+                  },
+                  {
+                    "id": "data-analysis",
+                    "name": "데이터 분석",
+                    "usageMode": {
+                      "note": "데이터 요약과 표 분석은 사람이 직접 요청한다. 문서 추출·스캔을 일괄 처리하는 경우는 자동 실행에 가깝지만 업무 대부분이 사람의 직접 사용이므로 사람 사용으로 분류했다.",
+                      "value": "interactive"
+                    },
+                    "description": "데이터 요약, 표 분석, 문서 추출·스캔, 이미지 분석",
+                    "requiredTier": {
+                      "note": "워크북 표기 'Balance and Agentic'",
+                      "value": "balanced",
+                      "sourceRef": "Calculation - AI Tokenomics Sum!C7"
+                    },
+                    "demandProfile": {
+                      "multiplier": {
+                        "value": "1.1",
+                        "sourceRef": "Calculation - AI Tokenomics Sum!C19"
+                      },
+                      "workingDaysPerMonth": {
+                        "value": "22",
+                        "sourceRef": "Calculation - AI Tokenomics Sum!C26"
+                      },
+                      "inputTokensPerRequest": {
+                        "value": "4000",
+                        "sourceRef": "Calculation - AI Tokenomics Sum!D7"
+                      },
+                      "requestsPerUserPerDay": {
+                        "value": "7",
+                        "sourceRef": "Calculation - AI Tokenomics Sum!C13"
+                      },
+                      "outputTokensPerRequest": {
+                        "value": "800",
+                        "sourceRef": "Calculation - AI Tokenomics Sum!E7"
+                      }
+                    },
+                    "dataRequirement": {
+                      "note": "워크북에 데이터 처리 조건이 없다",
+                      "value": "any"
+                    },
+                    "participationRates": {
+                      "Y1": {
+                        "value": "0.5",
+                        "sourceRef": "Calculation - AI Tokenomics Sum!H48"
+                      },
+                      "Y2": {
+                        "value": "0.5",
+                        "sourceRef": "Calculation - AI Tokenomics Sum!H56"
+                      },
+                      "Y3": {
+                        "value": "0.5",
+                        "sourceRef": "Calculation - AI Tokenomics Sum!H64"
+                      }
+                    }
+                  },
+                  {
+                    "id": "research",
+                    "name": "리서치·의사결정",
+                    "usageMode": {
+                      "note": "보고서 작성, 시장 조사, 브레인스토밍은 사람이 채팅 화면에서 직접 수행한다.",
+                      "value": "interactive"
+                    },
+                    "description": "보고서 작성, 시장 조사, 브레인스토밍, 긴 추론, 여러 출처 종합",
+                    "requiredTier": {
+                      "note": "워크북 표기 'Balance and Agentic'",
+                      "value": "balanced",
+                      "sourceRef": "Calculation - AI Tokenomics Sum!C8"
+                    },
+                    "demandProfile": {
+                      "multiplier": {
+                        "value": "1.2",
+                        "sourceRef": "Calculation - AI Tokenomics Sum!C20"
+                      },
+                      "workingDaysPerMonth": {
+                        "value": "22",
+                        "sourceRef": "Calculation - AI Tokenomics Sum!C27"
+                      },
+                      "inputTokensPerRequest": {
+                        "value": "20000",
+                        "sourceRef": "Calculation - AI Tokenomics Sum!D8"
+                      },
+                      "requestsPerUserPerDay": {
+                        "value": "4",
+                        "sourceRef": "Calculation - AI Tokenomics Sum!C14"
+                      },
+                      "outputTokensPerRequest": {
+                        "value": "5000",
+                        "sourceRef": "Calculation - AI Tokenomics Sum!E8"
+                      }
+                    },
+                    "dataRequirement": {
+                      "note": "워크북에 데이터 처리 조건이 없다",
+                      "value": "any"
+                    },
+                    "participationRates": {
+                      "Y1": {
+                        "value": "0.3",
+                        "sourceRef": "Calculation - AI Tokenomics Sum!H49"
+                      },
+                      "Y2": {
+                        "value": "0.3",
+                        "sourceRef": "Calculation - AI Tokenomics Sum!H57"
+                      },
+                      "Y3": {
+                        "value": "0.3",
+                        "sourceRef": "Calculation - AI Tokenomics Sum!H65"
+                      }
+                    }
+                  },
+                  {
+                    "id": "agentic",
+                    "name": "에이전트 자동화",
+                    "usageMode": {
+                      "note": "자율 워크플로와 다단계 에이전트 실행은 시스템이 API로 반복 실행하므로 자동 실행으로 분류했다.",
+                      "value": "automated"
+                    },
+                    "description": "코드 생성·리뷰, 디버깅, 테스트 작성, 자율 워크플로, 다단계 에이전트 실행",
+                    "requiredTier": {
+                      "note": "워크북 표기 'Agentic'",
+                      "value": "flagship",
+                      "sourceRef": "Calculation - AI Tokenomics Sum!C9"
+                    },
+                    "demandProfile": {
+                      "multiplier": {
+                        "value": "1.2",
+                        "sourceRef": "Calculation - AI Tokenomics Sum!C21"
+                      },
+                      "workingDaysPerMonth": {
+                        "value": "22",
+                        "sourceRef": "Calculation - AI Tokenomics Sum!C28"
+                      },
+                      "inputTokensPerRequest": {
+                        "note": "요청당 전체 토큰 100,000의 75%",
+                        "value": "75000",
+                        "sourceRef": "Calculation - AI Tokenomics Sum!D9"
+                      },
+                      "requestsPerUserPerDay": {
+                        "value": "2",
+                        "sourceRef": "Calculation - AI Tokenomics Sum!C15"
+                      },
+                      "outputTokensPerRequest": {
+                        "note": "요청당 전체 토큰 100,000의 25%",
+                        "value": "25000",
+                        "sourceRef": "Calculation - AI Tokenomics Sum!E9"
+                      }
+                    },
+                    "dataRequirement": {
+                      "note": "워크북에 데이터 처리 조건이 없다",
+                      "value": "any"
+                    },
+                    "participationRates": {
+                      "Y1": {
+                        "value": "0.02",
+                        "sourceRef": "Calculation - AI Tokenomics Sum!H50"
+                      },
+                      "Y2": {
+                        "value": "0.03",
+                        "sourceRef": "Calculation - AI Tokenomics Sum!H58"
+                      },
+                      "Y3": {
+                        "value": "0.03",
+                        "sourceRef": "Calculation - AI Tokenomics Sum!H66"
+                      }
+                    }
+                  }
+                ],
+                "description": "직원 수와 업무별 참여율로 3년 동안의 도입 비용을 산정한다. 워크북 Tokenomics Summary 시트의 조건이다.",
+                "baselineSelection": {
+                  "agentic": "closed-api-flagship",
+                  "research": "closed-api-balanced",
+                  "productivity": "closed-api-basic",
+                  "data-analysis": "closed-api-balanced"
+                }
+              },
+              {
+                "id": "tasks",
+                "name": "업무 단위 견적",
+                "periods": [
+                  {
+                    "label": "연간",
+                    "months": {
+                      "value": "12",
+                      "sourceRef": "Calculation - AI Source Model!C46:C53"
+                    },
+                    "periodId": "annual",
+                    "employees": {
+                      "note": "워크북 표기 'Employee/User Strength: 20,000'",
+                      "value": "20000",
+                      "sourceRef": "Cost Analysis!F2"
+                    }
+                  }
+                ],
+                "selection": {
+                  "codebase-qa": "open-api-flagship",
+                  "email-draft": "open-api-basic",
+                  "social-post": "open-api-basic",
+                  "data-summary": "open-api-balanced",
+                  "agentic-coding": "open-api-flagship",
+                  "newsletter-draft": "open-api-basic",
+                  "internal-helpdesk": "open-api-basic",
+                  "screenshot-analysis": "open-api-balanced"
+                },
+                "workloads": [
+                  {
+                    "id": "newsletter-draft",
+                    "name": "뉴스레터 초안",
+                    "users": {
+                      "annual": {
+                        "value": "20000",
+                        "sourceRef": "Cost Analysis!H5"
+                      }
+                    },
+                    "usageMode": {
+                      "note": "뉴스레터 초안은 사람이 채팅 화면에서 직접 요청한다.",
+                      "value": "interactive"
+                    },
+                    "description": "사내외 뉴스레터 초안 작성",
+                    "requiredTier": {
+                      "note": "워크북 표기 'All'",
+                      "value": "basic",
+                      "sourceRef": "Calculation - AI Source Model!B6"
+                    },
+                    "demandProfile": {
+                      "multiplier": {
+                        "note": "워크북 연간 비용은 사용량 변동과 증가 여유 배수를 반영하지 않는다",
+                        "value": "1",
+                        "sourceRef": "Cost Analysis!B18"
+                      },
+                      "workingDaysPerMonth": {
+                        "value": "22",
+                        "sourceRef": "Calculation - AI Source Model!C26"
+                      },
+                      "inputTokensPerRequest": {
+                        "value": "500",
+                        "sourceRef": "Calculation - AI Source Model!D6"
+                      },
+                      "requestsPerUserPerDay": {
+                        "value": "5",
+                        "sourceRef": "Cost Analysis!G5"
+                      },
+                      "outputTokensPerRequest": {
+                        "value": "1000",
+                        "sourceRef": "Calculation - AI Source Model!E6"
+                      }
+                    },
+                    "dataRequirement": {
+                      "note": "워크북에 데이터 처리 조건이 없다",
+                      "value": "any"
+                    }
+                  },
+                  {
+                    "id": "internal-helpdesk",
+                    "name": "사내 헬프데스크",
+                    "users": {
+                      "annual": {
+                        "value": "20000",
+                        "sourceRef": "Cost Analysis!H6"
+                      }
+                    },
+                    "usageMode": {
+                      "note": "사내 문의 응답은 헬프데스크 서비스가 직원의 문의를 받아 API로 응답하므로 자동 실행으로 분류했다.",
+                      "value": "automated"
+                    },
+                    "description": "사내 문의 응답",
+                    "requiredTier": {
+                      "note": "워크북 표기 'All'",
+                      "value": "basic",
+                      "sourceRef": "Calculation - AI Source Model!B7"
+                    },
+                    "demandProfile": {
+                      "multiplier": {
+                        "note": "워크북 연간 비용은 사용량 변동과 증가 여유 배수를 반영하지 않는다",
+                        "value": "1",
+                        "sourceRef": "Cost Analysis!B18"
+                      },
+                      "workingDaysPerMonth": {
+                        "value": "22",
+                        "sourceRef": "Calculation - AI Source Model!C27"
+                      },
+                      "inputTokensPerRequest": {
+                        "value": "1400",
+                        "sourceRef": "Calculation - AI Source Model!D7"
+                      },
+                      "requestsPerUserPerDay": {
+                        "value": "5",
+                        "sourceRef": "Cost Analysis!G6"
+                      },
+                      "outputTokensPerRequest": {
+                        "value": "500",
+                        "sourceRef": "Calculation - AI Source Model!E7"
+                      }
+                    },
+                    "dataRequirement": {
+                      "note": "워크북에 데이터 처리 조건이 없다",
+                      "value": "any"
+                    }
+                  },
+                  {
+                    "id": "email-draft",
+                    "name": "이메일 초안(외부 발송)",
+                    "users": {
+                      "annual": {
+                        "value": "20000",
+                        "sourceRef": "Cost Analysis!H7"
+                      }
+                    },
+                    "usageMode": {
+                      "note": "이메일 초안은 사람이 채팅 화면에서 직접 요청한다.",
+                      "value": "interactive"
+                    },
+                    "description": "외부 발송 이메일 초안 작성",
+                    "requiredTier": {
+                      "note": "워크북 표기 'All'",
+                      "value": "basic",
+                      "sourceRef": "Calculation - AI Source Model!B8"
+                    },
+                    "demandProfile": {
+                      "multiplier": {
+                        "note": "워크북 연간 비용은 사용량 변동과 증가 여유 배수를 반영하지 않는다",
+                        "value": "1",
+                        "sourceRef": "Cost Analysis!B18"
+                      },
+                      "workingDaysPerMonth": {
+                        "value": "22",
+                        "sourceRef": "Calculation - AI Source Model!C28"
+                      },
+                      "inputTokensPerRequest": {
+                        "value": "500",
+                        "sourceRef": "Calculation - AI Source Model!D8"
+                      },
+                      "requestsPerUserPerDay": {
+                        "value": "10",
+                        "sourceRef": "Cost Analysis!G7"
+                      },
+                      "outputTokensPerRequest": {
+                        "value": "800",
+                        "sourceRef": "Calculation - AI Source Model!E8"
+                      }
+                    },
+                    "dataRequirement": {
+                      "note": "워크북에 데이터 처리 조건이 없다",
+                      "value": "any"
+                    }
+                  },
+                  {
+                    "id": "social-post",
+                    "name": "소셜 미디어 게시물(LinkedIn)",
+                    "users": {
+                      "annual": {
+                        "value": "20000",
+                        "sourceRef": "Cost Analysis!H8"
+                      }
+                    },
+                    "usageMode": {
+                      "note": "소셜 미디어 게시물은 사람이 채팅 화면에서 직접 요청한다.",
+                      "value": "interactive"
+                    },
+                    "description": "LinkedIn 게시물 작성",
+                    "requiredTier": {
+                      "note": "워크북 표기 'All'",
+                      "value": "basic",
+                      "sourceRef": "Calculation - AI Source Model!B9"
+                    },
+                    "demandProfile": {
+                      "multiplier": {
+                        "note": "워크북 연간 비용은 사용량 변동과 증가 여유 배수를 반영하지 않는다",
+                        "value": "1",
+                        "sourceRef": "Cost Analysis!B18"
+                      },
+                      "workingDaysPerMonth": {
+                        "value": "22",
+                        "sourceRef": "Calculation - AI Source Model!C29"
+                      },
+                      "inputTokensPerRequest": {
+                        "value": "300",
+                        "sourceRef": "Calculation - AI Source Model!D9"
+                      },
+                      "requestsPerUserPerDay": {
+                        "value": "10",
+                        "sourceRef": "Cost Analysis!G8"
+                      },
+                      "outputTokensPerRequest": {
+                        "value": "500",
+                        "sourceRef": "Calculation - AI Source Model!E9"
+                      }
+                    },
+                    "dataRequirement": {
+                      "note": "워크북에 데이터 처리 조건이 없다",
+                      "value": "any"
+                    }
+                  },
+                  {
+                    "id": "data-summary",
+                    "name": "데이터 요약(표)",
+                    "users": {
+                      "annual": {
+                        "value": "20000",
+                        "sourceRef": "Cost Analysis!H9"
+                      }
+                    },
+                    "usageMode": {
+                      "note": "표 데이터 요약은 사람이 채팅 화면에서 직접 요청한다.",
+                      "value": "interactive"
+                    },
+                    "description": "표 데이터 요약",
+                    "requiredTier": {
+                      "note": "워크북 표기 'Balance and Agentic'",
+                      "value": "balanced",
+                      "sourceRef": "Calculation - AI Source Model!B10"
+                    },
+                    "demandProfile": {
+                      "multiplier": {
+                        "note": "워크북 연간 비용은 사용량 변동과 증가 여유 배수를 반영하지 않는다",
+                        "value": "1",
+                        "sourceRef": "Cost Analysis!B18"
+                      },
+                      "workingDaysPerMonth": {
+                        "value": "22",
+                        "sourceRef": "Calculation - AI Source Model!C30"
+                      },
+                      "inputTokensPerRequest": {
+                        "value": "5000",
+                        "sourceRef": "Calculation - AI Source Model!D10"
+                      },
+                      "requestsPerUserPerDay": {
+                        "value": "5",
+                        "sourceRef": "Cost Analysis!G9"
+                      },
+                      "outputTokensPerRequest": {
+                        "value": "800",
+                        "sourceRef": "Calculation - AI Source Model!E10"
+                      }
+                    },
+                    "dataRequirement": {
+                      "note": "워크북에 데이터 처리 조건이 없다",
+                      "value": "any"
+                    }
+                  },
+                  {
+                    "id": "screenshot-analysis",
+                    "name": "화면 캡처 분석(비전)",
+                    "users": {
+                      "annual": {
+                        "value": "20000",
+                        "sourceRef": "Cost Analysis!H10"
+                      }
+                    },
+                    "usageMode": {
+                      "note": "화면 캡처 분석은 사람이 이미지를 올려 직접 요청한다.",
+                      "value": "interactive"
+                    },
+                    "description": "화면 캡처 이미지 분석",
+                    "requiredTier": {
+                      "note": "워크북 표기 'Balance and Agentic'",
+                      "value": "balanced",
+                      "sourceRef": "Calculation - AI Source Model!B11"
+                    },
+                    "demandProfile": {
+                      "multiplier": {
+                        "note": "워크북 연간 비용은 사용량 변동과 증가 여유 배수를 반영하지 않는다",
+                        "value": "1",
+                        "sourceRef": "Cost Analysis!B18"
+                      },
+                      "workingDaysPerMonth": {
+                        "value": "22",
+                        "sourceRef": "Calculation - AI Source Model!C31"
+                      },
+                      "inputTokensPerRequest": {
+                        "value": "1200",
+                        "sourceRef": "Calculation - AI Source Model!D11"
+                      },
+                      "requestsPerUserPerDay": {
+                        "value": "4",
+                        "sourceRef": "Cost Analysis!G10"
+                      },
+                      "outputTokensPerRequest": {
+                        "value": "400",
+                        "sourceRef": "Calculation - AI Source Model!E11"
+                      }
+                    },
+                    "dataRequirement": {
+                      "note": "워크북에 데이터 처리 조건이 없다",
+                      "value": "any"
+                    }
+                  },
+                  {
+                    "id": "codebase-qa",
+                    "name": "코드베이스 질의응답(긴 문맥)",
+                    "users": {
+                      "annual": {
+                        "value": "20000",
+                        "sourceRef": "Cost Analysis!H11"
+                      }
+                    },
+                    "usageMode": {
+                      "note": "코드베이스 질의응답은 개발자가 직접 질의한다.",
+                      "value": "interactive"
+                    },
+                    "description": "긴 문맥의 코드베이스 질의응답",
+                    "requiredTier": {
+                      "note": "워크북 표기 'Agentic'",
+                      "value": "flagship",
+                      "sourceRef": "Calculation - AI Source Model!B12"
+                    },
+                    "demandProfile": {
+                      "multiplier": {
+                        "note": "워크북 연간 비용은 사용량 변동과 증가 여유 배수를 반영하지 않는다",
+                        "value": "1",
+                        "sourceRef": "Cost Analysis!B18"
+                      },
+                      "workingDaysPerMonth": {
+                        "value": "22",
+                        "sourceRef": "Calculation - AI Source Model!C32"
+                      },
+                      "inputTokensPerRequest": {
+                        "value": "20000",
+                        "sourceRef": "Calculation - AI Source Model!D12"
+                      },
+                      "requestsPerUserPerDay": {
+                        "value": "7",
+                        "sourceRef": "Cost Analysis!G11"
+                      },
+                      "outputTokensPerRequest": {
+                        "value": "1200",
+                        "sourceRef": "Calculation - AI Source Model!E12"
+                      }
+                    },
+                    "dataRequirement": {
+                      "note": "워크북에 데이터 처리 조건이 없다",
+                      "value": "any"
+                    }
+                  },
+                  {
+                    "id": "agentic-coding",
+                    "name": "에이전트 코딩(SWE-bench 수준)",
+                    "users": {
+                      "annual": {
+                        "value": "5000",
+                        "sourceRef": "Cost Analysis!H12"
+                      }
+                    },
+                    "usageMode": {
+                      "note": "에이전트가 코드 작성, 수정, 테스트를 반복 실행하므로 자동 실행으로 분류했다.",
+                      "value": "automated"
+                    },
+                    "description": "SWE-bench 수준의 코드 작성·수정 에이전트 실행",
+                    "requiredTier": {
+                      "note": "워크북 표기 'Agentic'",
+                      "value": "flagship",
+                      "sourceRef": "Calculation - AI Source Model!B13"
+                    },
+                    "demandProfile": {
+                      "multiplier": {
+                        "note": "워크북 연간 비용은 사용량 변동과 증가 여유 배수를 반영하지 않는다",
+                        "value": "1",
+                        "sourceRef": "Cost Analysis!B18"
+                      },
+                      "workingDaysPerMonth": {
+                        "value": "22",
+                        "sourceRef": "Calculation - AI Source Model!C33"
+                      },
+                      "inputTokensPerRequest": {
+                        "note": "요청당 전체 토큰 1,000,000(F13)의 75%",
+                        "value": "750000",
+                        "sourceRef": "Calculation - AI Source Model!D13"
+                      },
+                      "requestsPerUserPerDay": {
+                        "value": "3",
+                        "sourceRef": "Cost Analysis!G12"
+                      },
+                      "outputTokensPerRequest": {
+                        "note": "요청당 전체 토큰 1,000,000(F13)의 25%",
+                        "value": "250000",
+                        "sourceRef": "Calculation - AI Source Model!E13"
+                      }
+                    },
+                    "dataRequirement": {
+                      "note": "워크북에 데이터 처리 조건이 없다",
+                      "value": "any"
+                    }
+                  }
+                ],
+                "description": "세부 업무 8개의 연간 비용을 업무별 사용자 수로 산정한다. 워크북 Cost Analysis 시트의 조건이다.",
+                "baselineSelection": {
+                  "codebase-qa": "closed-api-flagship",
+                  "email-draft": "closed-api-basic",
+                  "social-post": "closed-api-basic",
+                  "data-summary": "closed-api-balanced",
+                  "agentic-coding": "closed-api-flagship",
+                  "newsletter-draft": "closed-api-basic",
+                  "internal-helpdesk": "closed-api-basic",
+                  "screenshot-analysis": "closed-api-balanced"
+                }
+              }
+            ],
+            "exchangeRates": [
+              {
+                "asOf": "2026-09-25",
+                "note": "Frankfurter API가 유럽중앙은행(ECB)의 2026-09-25 유로 기준 환율(1유로당 원화, 1유로당 달러)로 계산한 교차 환율이다. 워크북에는 환율이 없으므로 외부 기준 환율을 기록했다. 2C 단계에서 환율 자동 수집으로 바꾼다.",
+                "rate": "1355.05",
+                "currency": "KRW",
+                "sourceRef": "https://api.frankfurter.dev/v1/2026-09-25?base=USD&symbols=KRW"
+              }
+            ],
+            "schemaVersion": 3,
+            "assumptionRanges": [
+              {
+                "low": {
+                  "kind": "throughput_multiplier",
+                  "factor": "0.5"
+                },
+                "high": {
+                  "kind": "throughput_multiplier",
+                  "factor": "2"
+                },
+                "note": "워크북 가정 2.0B(A100, 가동률 75%)는 측정 근거가 없다. 절반과 두 배를 확인한다.",
+                "label": "GPU당 월 처리량",
+                "sourceRef": "Infra TCO!AD49",
+                "assumptionId": "gpu-throughput",
+                "workloadSetIds": [
+                  "enterprise",
+                  "tasks"
+                ]
+              },
+              {
+                "low": {
+                  "kind": "workload_tokens",
+                  "workloadId": "agentic",
+                  "inputTokensPerRequest": "75000",
+                  "outputTokensPerRequest": "25000"
+                },
+                "high": {
+                  "kind": "workload_tokens",
+                  "workloadId": "agentic",
+                  "inputTokensPerRequest": "750000",
+                  "outputTokensPerRequest": "250000"
+                },
+                "note": "요청당 토큰이 Calculation - AI Tokenomics Sum 시트(F9)는 100,000이고 Calculation - AI Source Model 시트(F13)는 1,000,000으로 10배 다르다.",
+                "label": "에이전트 업무의 요청당 토큰",
+                "sourceRef": "Calculation - AI Source Model!D13:E13",
+                "assumptionId": "agentic-tokens",
+                "workloadSetIds": [
+                  "enterprise"
+                ]
+              },
+              {
+                "low": {
+                  "kind": "employees_multiplier",
+                  "factor": "0.5"
+                },
+                "high": {
+                  "kind": "employees_multiplier",
+                  "factor": "1.5"
+                },
+                "note": "직원 수는 3년 동안 6,000명에서 90,000명으로 15배 증가하는 가정이다. 절반과 1.5배를 확인한다.",
+                "label": "직원 수",
+                "sourceRef": "Tokenomics Summary!C6:C8",
+                "assumptionId": "employee-growth",
+                "workloadSetIds": [
+                  "enterprise"
+                ]
+              },
+              {
+                "low": {
+                  "kind": "participation_multiplier",
+                  "factor": "0.8"
+                },
+                "high": {
+                  "kind": "participation_multiplier",
+                  "factor": "1.2"
+                },
+                "note": "참여율은 근거가 없는 워크북 가정이다. 20% 낮거나 높은 경우를 확인하며, 참여율은 100%를 넘지 않는다.",
+                "label": "업무별 참여율",
+                "sourceRef": "Calculation - AI Tokenomics Sum!H47:H66",
+                "assumptionId": "participation",
+                "workloadSetIds": [
+                  "enterprise"
+                ]
+              },
+              {
+                "low": {
+                  "kind": "users_multiplier",
+                  "factor": "0.5"
+                },
+                "high": {
+                  "kind": "users_multiplier",
+                  "factor": "1.5"
+                },
+                "note": "업무별 사용자 수는 근거가 없는 워크북 가정이다. 절반과 1.5배를 확인하며, 사용자 수는 직원 수를 넘지 않는다. 따라서 직원 전원(20,000명)이 사용하는 업무 7개는 1.5배를 적용해도 사용자 수가 늘지 않고, 높음 값은 에이전트 코딩(5,000명)의 증가만 반영한다.",
+                "label": "업무별 사용자 수",
+                "sourceRef": "Cost Analysis!H5:H12",
+                "assumptionId": "task-users",
+                "workloadSetIds": [
+                  "tasks"
+                ]
+              },
+              {
+                "low": {
+                  "kind": "workload_tokens",
+                  "workloadId": "agentic-coding",
+                  "inputTokensPerRequest": "75000",
+                  "outputTokensPerRequest": "25000"
+                },
+                "high": {
+                  "kind": "workload_tokens",
+                  "workloadId": "agentic-coding",
+                  "inputTokensPerRequest": "750000",
+                  "outputTokensPerRequest": "250000"
+                },
+                "note": "요청당 토큰이 Calculation - AI Source Model 시트(F13)는 1,000,000이고 Calculation - AI Tokenomics Sum 시트(F9)는 100,000으로 10배 다르다.",
+                "label": "에이전트 코딩의 요청당 토큰",
+                "sourceRef": "Calculation - AI Tokenomics Sum!D9:E9",
+                "assumptionId": "agentic-coding-tokens",
+                "workloadSetIds": [
+                  "tasks"
+                ]
+              }
+            ],
+            "deploymentOptions": [
+              {
+                "id": "closed-api-basic",
+                "kind": "api",
+                "name": "Closed API · Basic",
+                "model": "Claude Haiku 4.5",
+                "channel": "closed",
+                "pricing": {
+                  "note": "워크북 표기는 'OpenAI, Anthropic'이지만 비용은 Claude 단가로만 계산했다",
+                  "batch": {
+                    "note": "워크북의 배치 API 단가($0.50/$2.50)는 입력·출력 단가의 50% 할인이다. 공식 가격 문서(2026-09-26 확인)도 같다.",
+                    "sourceRef": "AI Source Model Cost Data Colle!L10",
+                    "discountRate": "0.5"
+                  },
+                  "cache": {
+                    "note": "캐시 읽기 단가($0.10)는 워크북(AI Source Model Cost Data Colle!L10)의 값과 같다. 워크북에 캐시 쓰기 단가가 없으므로 공식 가격 문서(2026-09-26 확인)의 5분 캐시 쓰기 단가(입력 단가의 1.25배)를 기록했다. 1시간 캐시의 쓰기 단가는 입력 단가의 2배다.",
+                    "sourceRef": "https://platform.claude.com/docs/en/about-claude/pricing",
+                    "readPerMillion": "0.1",
+                    "writePerMillion": "1.25"
+                  },
+                  "sourceRef": "Infra TCO!D37:E37",
+                  "inputPerMillion": "1",
+                  "outputPerMillion": "5"
+                },
+                "readiness": {
+                  "staffFte": {
+                    "note": "워크북에 운영 인력 자료가 없다. API 대안은 공급업체가 모델을 운영한다"
+                  },
+                  "leadTimeWeeks": {
+                    "note": "워크북에 도입 기간 자료가 없다"
+                  },
+                  "commitmentMonths": {
+                    "note": "토큰 사용량 기준 단가이므로 약정이 없다",
+                    "value": "0",
+                    "sourceRef": "Infra TCO!D37:E37"
+                  }
+                },
+                "qualityTier": "basic",
+                "responseSpeed": {
+                  "note": "워크북에 API 응답 속도 자료가 없다"
+                },
+                "recurringCosts": [],
+                "dataEnvironment": "provider_managed",
+                "bundledComponents": [
+                  "facility",
+                  "maintenance"
+                ]
+              },
+              {
+                "id": "closed-api-balanced",
+                "kind": "api",
+                "name": "Closed API · Balanced",
+                "model": "Claude Sonnet 4.6",
+                "channel": "closed",
+                "pricing": {
+                  "note": "워크북 표기는 'OpenAI, Anthropic'이지만 비용은 Claude 단가로만 계산했다",
+                  "batch": {
+                    "note": "워크북에 배치 할인이 없으므로 공식 가격 문서(2026-09-26 확인)의 입력·출력 단가 50% 할인을 기록했다.",
+                    "sourceRef": "https://platform.claude.com/docs/en/about-claude/pricing",
+                    "discountRate": "0.5"
+                  },
+                  "cache": {
+                    "note": "워크북에 캐시 단가가 없으므로 공식 가격 문서(2026-09-26 확인)의 캐시 읽기 단가(입력 단가의 0.1배)와 5분 캐시 쓰기 단가(입력 단가의 1.25배)를 기록했다. 1시간 캐시의 쓰기 단가는 입력 단가의 2배다.",
+                    "sourceRef": "https://platform.claude.com/docs/en/about-claude/pricing",
+                    "readPerMillion": "0.3",
+                    "writePerMillion": "3.75"
+                  },
+                  "sourceRef": "Infra TCO!D38:E38",
+                  "inputPerMillion": "3",
+                  "outputPerMillion": "15"
+                },
+                "readiness": {
+                  "staffFte": {
+                    "note": "워크북에 운영 인력 자료가 없다. API 대안은 공급업체가 모델을 운영한다"
+                  },
+                  "leadTimeWeeks": {
+                    "note": "워크북에 도입 기간 자료가 없다"
+                  },
+                  "commitmentMonths": {
+                    "note": "토큰 사용량 기준 단가이므로 약정이 없다",
+                    "value": "0",
+                    "sourceRef": "Infra TCO!D38:E38"
+                  }
+                },
+                "qualityTier": "balanced",
+                "responseSpeed": {
+                  "note": "워크북에 API 응답 속도 자료가 없다"
+                },
+                "recurringCosts": [],
+                "dataEnvironment": "provider_managed",
+                "bundledComponents": [
+                  "facility",
+                  "maintenance"
+                ]
+              },
+              {
+                "id": "closed-api-flagship",
+                "kind": "api",
+                "name": "Closed API · Flagship",
+                "model": "Claude Opus 4.8",
+                "channel": "closed",
+                "pricing": {
+                  "note": "워크북 표기는 'OpenAI, Anthropic'이지만 비용은 Claude 단가로만 계산했다",
+                  "batch": {
+                    "note": "워크북에 배치 할인이 없으므로 공식 가격 문서(2026-09-26 확인)의 입력·출력 단가 50% 할인을 기록했다.",
+                    "sourceRef": "https://platform.claude.com/docs/en/about-claude/pricing",
+                    "discountRate": "0.5"
+                  },
+                  "cache": {
+                    "note": "워크북에 캐시 단가가 없으므로 공식 가격 문서(2026-09-26 확인)의 캐시 읽기 단가(입력 단가의 0.1배)와 5분 캐시 쓰기 단가(입력 단가의 1.25배)를 기록했다. 1시간 캐시의 쓰기 단가는 입력 단가의 2배다.",
+                    "sourceRef": "https://platform.claude.com/docs/en/about-claude/pricing",
+                    "readPerMillion": "0.5",
+                    "writePerMillion": "6.25"
+                  },
+                  "sourceRef": "Infra TCO!D39:E39",
+                  "inputPerMillion": "5",
+                  "outputPerMillion": "25"
+                },
+                "readiness": {
+                  "staffFte": {
+                    "note": "워크북에 운영 인력 자료가 없다. API 대안은 공급업체가 모델을 운영한다"
+                  },
+                  "leadTimeWeeks": {
+                    "note": "워크북에 도입 기간 자료가 없다"
+                  },
+                  "commitmentMonths": {
+                    "note": "토큰 사용량 기준 단가이므로 약정이 없다",
+                    "value": "0",
+                    "sourceRef": "Infra TCO!D39:E39"
+                  }
+                },
+                "qualityTier": "flagship",
+                "responseSpeed": {
+                  "note": "워크북에 API 응답 속도 자료가 없다"
+                },
+                "recurringCosts": [],
+                "dataEnvironment": "provider_managed",
+                "bundledComponents": [
+                  "facility",
+                  "maintenance"
+                ]
+              },
+              {
+                "id": "open-api-basic",
+                "kind": "api",
+                "name": "Open API · Basic",
+                "model": "Llama 3.1 8B, Nemotron 3 Nano, Mistral Small 4",
+                "channel": "open",
+                "pricing": {
+                  "note": "Calculation - AI Tokenomics Sum 시트(L34:M34)는 0.07/0.2다",
+                  "sourceRef": "Infra TCO!H37:I37",
+                  "inputPerMillion": "0.1",
+                  "outputPerMillion": "0.2"
+                },
+                "readiness": {
+                  "staffFte": {
+                    "note": "워크북에 운영 인력 자료가 없다. API 대안은 공급업체가 모델을 운영한다"
+                  },
+                  "leadTimeWeeks": {
+                    "note": "워크북에 도입 기간 자료가 없다"
+                  },
+                  "commitmentMonths": {
+                    "note": "토큰 사용량 기준 단가이므로 약정이 없다",
+                    "value": "0",
+                    "sourceRef": "Infra TCO!H37:I37"
+                  }
+                },
+                "qualityTier": "basic",
+                "responseSpeed": {
+                  "note": "워크북에 API 응답 속도 자료가 없다"
+                },
+                "recurringCosts": [],
+                "dataEnvironment": "provider_managed",
+                "bundledComponents": [
+                  "facility",
+                  "maintenance"
+                ]
+              },
+              {
+                "id": "open-api-balanced",
+                "kind": "api",
+                "name": "Open API · Balanced",
+                "model": "Llama 4 Scout, Nemotron 3 Super, Mistral Large 3",
+                "channel": "open",
+                "pricing": {
+                  "note": "Calculation - AI Tokenomics Sum 시트(L35:M35)는 0.25/0.75다",
+                  "sourceRef": "Infra TCO!H38:I38",
+                  "inputPerMillion": "0.3",
+                  "outputPerMillion": "0.75"
+                },
+                "readiness": {
+                  "staffFte": {
+                    "note": "워크북에 운영 인력 자료가 없다. API 대안은 공급업체가 모델을 운영한다"
+                  },
+                  "leadTimeWeeks": {
+                    "note": "워크북에 도입 기간 자료가 없다"
+                  },
+                  "commitmentMonths": {
+                    "note": "토큰 사용량 기준 단가이므로 약정이 없다",
+                    "value": "0",
+                    "sourceRef": "Infra TCO!H38:I38"
+                  }
+                },
+                "qualityTier": "balanced",
+                "responseSpeed": {
+                  "note": "워크북에 API 응답 속도 자료가 없다"
+                },
+                "recurringCosts": [],
+                "dataEnvironment": "provider_managed",
+                "bundledComponents": [
+                  "facility",
+                  "maintenance"
+                ]
+              },
+              {
+                "id": "open-api-flagship",
+                "kind": "api",
+                "name": "Open API · Flagship",
+                "model": "Llama 4 Maverick, Nemotron 3 Ultra, Mistral Medium 3.5",
+                "channel": "open",
+                "pricing": {
+                  "note": "Calculation - AI Tokenomics Sum 시트(L36:M36)는 2.25/4다",
+                  "sourceRef": "Infra TCO!H39:I39",
+                  "inputPerMillion": "2.5",
+                  "outputPerMillion": "5"
+                },
+                "readiness": {
+                  "staffFte": {
+                    "note": "워크북에 운영 인력 자료가 없다. API 대안은 공급업체가 모델을 운영한다"
+                  },
+                  "leadTimeWeeks": {
+                    "note": "워크북에 도입 기간 자료가 없다"
+                  },
+                  "commitmentMonths": {
+                    "note": "토큰 사용량 기준 단가이므로 약정이 없다",
+                    "value": "0",
+                    "sourceRef": "Infra TCO!H39:I39"
+                  }
+                },
+                "qualityTier": "flagship",
+                "responseSpeed": {
+                  "note": "워크북에 API 응답 속도 자료가 없다"
+                },
+                "recurringCosts": [],
+                "dataEnvironment": "provider_managed",
+                "bundledComponents": [
+                  "facility",
+                  "maintenance"
+                ]
+              },
+              {
+                "id": "hyperscaler-a100",
+                "kind": "gpu",
+                "name": "Hyperscaler GPU · A100",
+                "model": "Nemotron 3 Super, Llama 4 Scout, Qwen3.6",
+                "hosting": "hyperscaler",
+                "hardware": "AWS p4de.24xlarge(A100 80GB 8개)",
+                "readiness": {
+                  "staffFte": {
+                    "note": "워크북에 인원 수 자료가 없다. 관련 자료는 자체 구축 대안의 인력비다",
+                    "sourceRef": "Infra TCO!U72:X72"
+                  },
+                  "leadTimeWeeks": {
+                    "note": "워크북에 도입 기간 자료가 없다"
+                  }
+                },
+                "acquisition": {
+                  "kind": "rental",
+                  "prices": [
+                    {
+                      "note": "인스턴스(GPU 8개) 시간당 단가",
+                      "sourceRef": "Infra TCO!Y36",
+                      "pricePerUnit": "40.97",
+                      "pricingCondition": "on_demand"
+                    }
+                  ],
+                  "billingUnit": "gpu_hour"
+                },
+                "gpusPerUnit": {
+                  "value": "8",
+                  "sourceRef": "Infra TCO!X36"
+                },
+                "qualityTier": "balanced",
+                "recurringCosts": [],
+                "dataEnvironment": "self_managed",
+                "bundledComponents": [
+                  "facility",
+                  "maintenance"
+                ]
+              },
+              {
+                "id": "neocloud-a100",
+                "kind": "gpu",
+                "name": "NeoCloud GPU · A100",
+                "model": "Nemotron 3 Super, Llama 4 Scout, Qwen3.6",
+                "hosting": "neocloud",
+                "hardware": "CoreWeave A100 80GB SXM4",
+                "readiness": {
+                  "staffFte": {
+                    "note": "워크북에 인원 수 자료가 없다. 관련 자료는 자체 구축 대안의 인력비다",
+                    "sourceRef": "Infra TCO!U72:X72"
+                  },
+                  "leadTimeWeeks": {
+                    "note": "워크북에 도입 기간 자료가 없다"
+                  }
+                },
+                "acquisition": {
+                  "kind": "rental",
+                  "prices": [
+                    {
+                      "sourceRef": "Infra TCO!Y51",
+                      "pricePerGpu": "2.21",
+                      "pricingCondition": "on_demand"
+                    },
+                    {
+                      "sourceRef": "Infra TCO!Z51",
+                      "pricePerGpu": "1.66",
+                      "pricingCondition": "reserved_1_month"
+                    },
+                    {
+                      "sourceRef": "Infra TCO!AA51",
+                      "pricePerGpu": "1.28",
+                      "pricingCondition": "reserved_1_year"
+                    }
+                  ],
+                  "billingUnit": "gpu_hour"
+                },
+                "gpusPerUnit": {
+                  "value": "1",
+                  "sourceRef": "Infra TCO!X51"
+                },
+                "qualityTier": "balanced",
+                "recurringCosts": [],
+                "dataEnvironment": "self_managed",
+                "bundledComponents": [
+                  "facility",
+                  "maintenance"
+                ]
+              },
+              {
+                "id": "on-premise-a100",
+                "kind": "gpu",
+                "name": "On-premise GPU · A100",
+                "model": "Nemotron 3 Super, Llama 4 Scout, Qwen3.6",
+                "hosting": "on_premise",
+                "hardware": "NVIDIA A100 서버 4대(GPU 16개) 클러스터",
+                "readiness": {
+                  "staffFte": {
+                    "note": "워크북에 인원 수 자료가 없고 연간 인력비만 있다",
+                    "sourceRef": "Infra TCO!U72:X72"
+                  },
+                  "leadTimeWeeks": {
+                    "note": "워크북에 도입 기간 자료가 없다"
+                  },
+                  "commitmentMonths": {
+                    "note": "워크북은 3년 TCO로 비교하지만 최소 사용 기간 자료는 없다",
+                    "sourceRef": "Infra TCO!P76"
+                  }
+                },
+                "acquisition": {
+                  "kind": "purchase",
+                  "note": "예비 부품 25%를 포함한 금액은 290,000(V69)이다",
+                  "sourceRef": "Infra TCO!Q70",
+                  "pricePerUnit": "232000"
+                },
+                "gpusPerUnit": {
+                  "value": "16",
+                  "sourceRef": "Infra TCO!P69"
+                },
+                "qualityTier": "balanced",
+                "recurringCosts": [
+                  {
+                    "note": "2·3년차 250,000·260,000(W72:X72)을 1년차 값으로 단순화했다",
+                    "basis": "per_year",
+                    "amount": "240000",
+                    "component": "personnel",
+                    "sourceRef": "Infra TCO!V72"
+                  },
+                  {
+                    "basis": "per_year",
+                    "amount": "30000",
+                    "component": "software",
+                    "sourceRef": "Infra TCO!V71"
+                  },
+                  {
+                    "note": "2·3년차 64,000(W70:X70)을 1년차 값으로 단순화했다",
+                    "basis": "per_year",
+                    "amount": "79000",
+                    "component": "facility",
+                    "sourceRef": "Infra TCO!V70"
+                  },
+                  {
+                    "note": "1년차는 없고 3년차는 20,000(X73)이다",
+                    "basis": "per_year",
+                    "amount": "15000",
+                    "component": "maintenance",
+                    "sourceRef": "Infra TCO!W73"
+                  }
+                ],
+                "dataEnvironment": "self_managed",
+                "bundledComponents": []
+              },
+              {
+                "id": "claude-team-standard",
+                "kind": "seat",
+                "name": "Claude Team Standard",
+                "model": "Claude Opus 4.8",
+                "prices": [
+                  {
+                    "note": "워크북 표기 'Team Standard, $25/seat/mo'",
+                    "billing": "monthly",
+                    "sourceRef": "AI Models Competitive Research!N7",
+                    "pricePerSeatPerMonth": "25"
+                  },
+                  {
+                    "note": "워크북 표기 '($20 annual)'. 연 결제의 좌석당 월 단가로 해석했다",
+                    "billing": "annual",
+                    "sourceRef": "AI Models Competitive Research!N7",
+                    "pricePerSeatPerMonth": "20"
+                  }
+                ],
+                "readiness": {
+                  "staffFte": {
+                    "note": "워크북에 운영 인력 자료가 없다. 좌석형 구독은 공급업체가 모델을 운영한다"
+                  },
+                  "leadTimeWeeks": {
+                    "note": "워크북에 도입 기간 자료가 없다"
+                  }
+                },
+                "qualityTier": "flagship",
+                "minimumSeats": {
+                  "note": "워크북 표기 'Min. 5 seats'",
+                  "value": "5",
+                  "sourceRef": "AI Models Competitive Research!N7"
+                },
+                "recurringCosts": [],
+                "dataEnvironment": "provider_managed",
+                "bundledComponents": [
+                  "facility",
+                  "maintenance"
+                ]
+              },
+              {
+                "id": "claude-team-premium",
+                "kind": "seat",
+                "name": "Claude Team Premium",
+                "model": "Claude Opus 4.8",
+                "prices": [
+                  {
+                    "note": "워크북 표기 'Team Premium, $125/seat/mo'. Claude Code를 포함한다",
+                    "billing": "monthly",
+                    "sourceRef": "AI Models Competitive Research!N7",
+                    "pricePerSeatPerMonth": "125"
+                  },
+                  {
+                    "note": "워크북 표기 '($100 annual)'. 연 결제의 좌석당 월 단가로 해석했다",
+                    "billing": "annual",
+                    "sourceRef": "AI Models Competitive Research!N7",
+                    "pricePerSeatPerMonth": "100"
+                  }
+                ],
+                "readiness": {
+                  "staffFte": {
+                    "note": "워크북에 운영 인력 자료가 없다. 좌석형 구독은 공급업체가 모델을 운영한다"
+                  },
+                  "leadTimeWeeks": {
+                    "note": "워크북에 도입 기간 자료가 없다"
+                  }
+                },
+                "qualityTier": "flagship",
+                "minimumSeats": {
+                  "note": "워크북 표기 'Min. 5 seats'",
+                  "value": "5",
+                  "sourceRef": "AI Models Competitive Research!N7"
+                },
+                "recurringCosts": [],
+                "dataEnvironment": "provider_managed",
+                "bundledComponents": [
+                  "facility",
+                  "maintenance"
+                ]
+              },
+              {
+                "id": "chatgpt-business",
+                "kind": "seat",
+                "name": "ChatGPT Business",
+                "model": "GPT-5.5",
+                "prices": [
+                  {
+                    "note": "워크북 표기 'Business at $20–$25 per seat'. 월 결제 단가는 범위의 상한으로 기록했다",
+                    "billing": "monthly",
+                    "sourceRef": "AI Models Competitive Research!N9",
+                    "pricePerSeatPerMonth": "25"
+                  },
+                  {
+                    "note": "워크북 표기 'starts at $20/seat on annual billing'",
+                    "billing": "annual",
+                    "sourceRef": "AI Models Competitive Research!N9",
+                    "pricePerSeatPerMonth": "20"
+                  }
+                ],
+                "readiness": {
+                  "staffFte": {
+                    "note": "워크북에 운영 인력 자료가 없다. 좌석형 구독은 공급업체가 모델을 운영한다"
+                  },
+                  "leadTimeWeeks": {
+                    "note": "워크북에 도입 기간 자료가 없다"
+                  }
+                },
+                "qualityTier": "flagship",
+                "minimumSeats": {
+                  "note": "워크북 표기 'requires a 2-seat minimum'",
+                  "value": "2",
+                  "sourceRef": "AI Models Competitive Research!N9"
+                },
+                "recurringCosts": [],
+                "dataEnvironment": "provider_managed",
+                "bundledComponents": [
+                  "facility",
+                  "maintenance"
+                ]
+              },
+              {
+                "id": "grok-business",
+                "kind": "seat",
+                "name": "Grok Business",
+                "model": "Grok 4.3",
+                "prices": [
+                  {
+                    "note": "워크북 표기 'B business Plan – $30/seat per month'. 워크북에 연 결제 단가와 최소 좌석 수가 없다",
+                    "billing": "monthly",
+                    "sourceRef": "AI Models Competitive Research!N12",
+                    "pricePerSeatPerMonth": "30"
+                  }
+                ],
+                "readiness": {
+                  "staffFte": {
+                    "note": "워크북에 운영 인력 자료가 없다. 좌석형 구독은 공급업체가 모델을 운영한다"
+                  },
+                  "leadTimeWeeks": {
+                    "note": "워크북에 도입 기간 자료가 없다"
+                  }
+                },
+                "qualityTier": "flagship",
+                "recurringCosts": [],
+                "dataEnvironment": "provider_managed",
+                "bundledComponents": [
+                  "facility",
+                  "maintenance"
+                ]
+              }
+            ]
+          },
+          "benchmarkDocument": null,
+          "priceObservations": {
+            "scope": {
+              "kind": "public"
+            },
+            "releaseId": "pub-20260930-028ac2d57c99",
+            "contentHash": "717c7d9cabbc204a2f37e7d5a8ba70650f2b36115ba9b679679af3a841c2ef61",
+            "observations": [
+              {
+                "price": {
+                  "id": "00b3675f-a42d-4fa8-8b52-6d9657d94ff3",
+                  "rate": "2.5",
+                  "scope": {
+                    "kind": "public"
+                  },
+                  "region": "region-6",
+                  "channel": "native_api",
+                  "modelId": "gpt-5-4",
+                  "currency": "USD",
+                  "optionId": "native_api:gpt-5-4",
+                  "provider": "OpenAI",
+                  "dimension": "input_token",
+                  "conditions": {},
+                  "logicalKey": "native_api:gpt-5-4:input_token@region-6",
+                  "contentHash": "c6a64e894629e1e407b840cb346f3d68758e7df7cbdee61ff9ccb4f163e045a3",
+                  "evidenceIds": [
+                    "130dafb8-bfc9-42e3-a5c9-0205ea9afbdf"
+                  ],
+                  "unitQuantity": "1000000",
+                  "effectiveFrom": "2026-09-01",
+                  "effectiveUntil": null,
+                  "effectiveDateStatus": "confirmed",
+                  "conversionFxRevisionId": null
+                },
+                "evidence": [
+                  {
+                    "id": "130dafb8-bfc9-42e3-a5c9-0205ea9afbdf",
+                    "rawHash": "f49c078d81d0306796dc57c6ef4328c8486ee44ef78e28febfb70c781cdc4d9c",
+                    "sourceUrl": "upload:prices.csv",
+                    "observedAt": "2026-09-30T03:00:00.000Z"
+                  }
+                ]
+              },
+              {
+                "price": {
+                  "id": "17d0d104-f40b-44f1-9b31-3779d4bb09cd",
+                  "rate": "2.5",
+                  "scope": {
+                    "kind": "public"
+                  },
+                  "region": "region-1",
+                  "channel": "native_api",
+                  "modelId": "gpt-5-4",
+                  "currency": "USD",
+                  "optionId": "native_api:gpt-5-4",
+                  "provider": "OpenAI",
+                  "dimension": "input_token",
+                  "conditions": {},
+                  "logicalKey": "native_api:gpt-5-4:input_token@region-1",
+                  "contentHash": "6fa99e56ba140ab2238517ff2fced45fb891a4decc597de75c15c55c51c28dfb",
+                  "evidenceIds": [
+                    "130dafb8-bfc9-42e3-a5c9-0205ea9afbdf"
+                  ],
+                  "unitQuantity": "1000000",
+                  "effectiveFrom": "2026-09-01",
+                  "effectiveUntil": null,
+                  "effectiveDateStatus": "confirmed",
+                  "conversionFxRevisionId": null
+                },
+                "evidence": [
+                  {
+                    "id": "130dafb8-bfc9-42e3-a5c9-0205ea9afbdf",
+                    "rawHash": "f49c078d81d0306796dc57c6ef4328c8486ee44ef78e28febfb70c781cdc4d9c",
+                    "sourceUrl": "upload:prices.csv",
+                    "observedAt": "2026-09-30T03:00:00.000Z"
+                  }
+                ]
+              },
+              {
+                "price": {
+                  "id": "6c4a9715-e667-46f2-9707-9dc0990a25a4",
+                  "rate": "2.55",
+                  "scope": {
+                    "kind": "public"
+                  },
+                  "region": "region-0",
+                  "channel": "native_api",
+                  "modelId": "gpt-5-4",
+                  "currency": "USD",
+                  "optionId": "native_api:gpt-5-4",
+                  "provider": "OpenAI",
+                  "dimension": "input_token",
+                  "conditions": {},
+                  "logicalKey": "native_api:gpt-5-4:input_token@region-0",
+                  "contentHash": "3b1f4d60a1f401a2d9f1f0fe4999878df3079e410b012cb30bf954743953ce72",
+                  "evidenceIds": [
+                    "a0aae28b-0849-4f7c-a463-04dbf34115f0"
+                  ],
+                  "unitQuantity": "1000000",
+                  "effectiveFrom": "2026-09-01",
+                  "effectiveUntil": null,
+                  "effectiveDateStatus": "confirmed",
+                  "conversionFxRevisionId": null
+                },
+                "evidence": [
+                  {
+                    "id": "a0aae28b-0849-4f7c-a463-04dbf34115f0",
+                    "rawHash": "22dea81d107d72f2a68d15dfbec70864459c9b2cce5b5b1217f924b3a27aac59",
+                    "sourceUrl": "upload:prices.csv",
+                    "observedAt": "2026-09-30T03:00:00.000Z"
+                  }
+                ]
+              },
+              {
+                "price": {
+                  "id": "9dd0052c-394a-4e5b-84ef-efd43db6e67a",
+                  "rate": "2.5",
+                  "scope": {
+                    "kind": "public"
+                  },
+                  "region": "region-8",
+                  "channel": "native_api",
+                  "modelId": "gpt-5-4",
+                  "currency": "USD",
+                  "optionId": "native_api:gpt-5-4",
+                  "provider": "OpenAI",
+                  "dimension": "input_token",
+                  "conditions": {},
+                  "logicalKey": "native_api:gpt-5-4:input_token@region-8",
+                  "contentHash": "0d34bffd2a3cd7f1ac4669799910b92a777a18964fc749a4d6b024ac7a53c512",
+                  "evidenceIds": [
+                    "130dafb8-bfc9-42e3-a5c9-0205ea9afbdf"
+                  ],
+                  "unitQuantity": "1000000",
+                  "effectiveFrom": "2026-09-01",
+                  "effectiveUntil": null,
+                  "effectiveDateStatus": "confirmed",
+                  "conversionFxRevisionId": null
+                },
+                "evidence": [
+                  {
+                    "id": "130dafb8-bfc9-42e3-a5c9-0205ea9afbdf",
+                    "rawHash": "f49c078d81d0306796dc57c6ef4328c8486ee44ef78e28febfb70c781cdc4d9c",
+                    "sourceUrl": "upload:prices.csv",
+                    "observedAt": "2026-09-30T03:00:00.000Z"
+                  }
+                ]
+              },
+              {
+                "price": {
+                  "id": "aa7164c0-fa51-4aa1-80b0-393d4b0a0e86",
+                  "rate": "2.5",
+                  "scope": {
+                    "kind": "public"
+                  },
+                  "region": "region-2",
+                  "channel": "native_api",
+                  "modelId": "gpt-5-4",
+                  "currency": "USD",
+                  "optionId": "native_api:gpt-5-4",
+                  "provider": "OpenAI",
+                  "dimension": "input_token",
+                  "conditions": {},
+                  "logicalKey": "native_api:gpt-5-4:input_token@region-2",
+                  "contentHash": "d724e5f282dfb637feafaa15fc87b898c444f786e23b5e0ee08558e8f5cc9c1b",
+                  "evidenceIds": [
+                    "130dafb8-bfc9-42e3-a5c9-0205ea9afbdf"
+                  ],
+                  "unitQuantity": "1000000",
+                  "effectiveFrom": "2026-09-01",
+                  "effectiveUntil": null,
+                  "effectiveDateStatus": "confirmed",
+                  "conversionFxRevisionId": null
+                },
+                "evidence": [
+                  {
+                    "id": "130dafb8-bfc9-42e3-a5c9-0205ea9afbdf",
+                    "rawHash": "f49c078d81d0306796dc57c6ef4328c8486ee44ef78e28febfb70c781cdc4d9c",
+                    "sourceUrl": "upload:prices.csv",
+                    "observedAt": "2026-09-30T03:00:00.000Z"
+                  }
+                ]
+              },
+              {
+                "price": {
+                  "id": "bc737e43-d6ef-4736-817c-514fc4c82ed4",
+                  "rate": "2.5",
+                  "scope": {
+                    "kind": "public"
+                  },
+                  "region": "region-7",
+                  "channel": "native_api",
+                  "modelId": "gpt-5-4",
+                  "currency": "USD",
+                  "optionId": "native_api:gpt-5-4",
+                  "provider": "OpenAI",
+                  "dimension": "input_token",
+                  "conditions": {},
+                  "logicalKey": "native_api:gpt-5-4:input_token@region-7",
+                  "contentHash": "a87de23ebe439731f12d8b8f8833a7e8237bc8e7706c2f859efa8c92af8bbdde",
+                  "evidenceIds": [
+                    "130dafb8-bfc9-42e3-a5c9-0205ea9afbdf"
+                  ],
+                  "unitQuantity": "1000000",
+                  "effectiveFrom": "2026-09-01",
+                  "effectiveUntil": null,
+                  "effectiveDateStatus": "confirmed",
+                  "conversionFxRevisionId": null
+                },
+                "evidence": [
+                  {
+                    "id": "130dafb8-bfc9-42e3-a5c9-0205ea9afbdf",
+                    "rawHash": "f49c078d81d0306796dc57c6ef4328c8486ee44ef78e28febfb70c781cdc4d9c",
+                    "sourceUrl": "upload:prices.csv",
+                    "observedAt": "2026-09-30T03:00:00.000Z"
+                  }
+                ]
+              },
+              {
+                "price": {
+                  "id": "c0581af9-7a7d-40fa-8c27-d72b0c6cf493",
+                  "rate": "2.5",
+                  "scope": {
+                    "kind": "public"
+                  },
+                  "region": "region-3",
+                  "channel": "native_api",
+                  "modelId": "gpt-5-4",
+                  "currency": "USD",
+                  "optionId": "native_api:gpt-5-4",
+                  "provider": "OpenAI",
+                  "dimension": "input_token",
+                  "conditions": {},
+                  "logicalKey": "native_api:gpt-5-4:input_token@region-3",
+                  "contentHash": "cc86e4b30f641525151f3b0ed54383116aa523dc471bbe67de3d23b38afc7d8d",
+                  "evidenceIds": [
+                    "130dafb8-bfc9-42e3-a5c9-0205ea9afbdf"
+                  ],
+                  "unitQuantity": "1000000",
+                  "effectiveFrom": "2026-09-01",
+                  "effectiveUntil": null,
+                  "effectiveDateStatus": "confirmed",
+                  "conversionFxRevisionId": null
+                },
+                "evidence": [
+                  {
+                    "id": "130dafb8-bfc9-42e3-a5c9-0205ea9afbdf",
+                    "rawHash": "f49c078d81d0306796dc57c6ef4328c8486ee44ef78e28febfb70c781cdc4d9c",
+                    "sourceUrl": "upload:prices.csv",
+                    "observedAt": "2026-09-30T03:00:00.000Z"
+                  }
+                ]
+              },
+              {
+                "price": {
+                  "id": "d6c1796b-f2f5-4a7b-a541-1412441a1995",
+                  "rate": "2.5",
+                  "scope": {
+                    "kind": "public"
+                  },
+                  "region": "region-9",
+                  "channel": "native_api",
+                  "modelId": "gpt-5-4",
+                  "currency": "USD",
+                  "optionId": "native_api:gpt-5-4",
+                  "provider": "OpenAI",
+                  "dimension": "input_token",
+                  "conditions": {},
+                  "logicalKey": "native_api:gpt-5-4:input_token@region-9",
+                  "contentHash": "914bafa52188ba6973ec320ee018afee8ad7d7585771655139431b058311581c",
+                  "evidenceIds": [
+                    "130dafb8-bfc9-42e3-a5c9-0205ea9afbdf"
+                  ],
+                  "unitQuantity": "1000000",
+                  "effectiveFrom": "2026-09-01",
+                  "effectiveUntil": null,
+                  "effectiveDateStatus": "confirmed",
+                  "conversionFxRevisionId": null
+                },
+                "evidence": [
+                  {
+                    "id": "130dafb8-bfc9-42e3-a5c9-0205ea9afbdf",
+                    "rawHash": "f49c078d81d0306796dc57c6ef4328c8486ee44ef78e28febfb70c781cdc4d9c",
+                    "sourceUrl": "upload:prices.csv",
+                    "observedAt": "2026-09-30T03:00:00.000Z"
+                  }
+                ]
+              },
+              {
+                "price": {
+                  "id": "e1cee168-b0af-43c0-9dba-3f2a2ff0fc75",
+                  "rate": "2.5",
+                  "scope": {
+                    "kind": "public"
+                  },
+                  "region": "region-4",
+                  "channel": "native_api",
+                  "modelId": "gpt-5-4",
+                  "currency": "USD",
+                  "optionId": "native_api:gpt-5-4",
+                  "provider": "OpenAI",
+                  "dimension": "input_token",
+                  "conditions": {},
+                  "logicalKey": "native_api:gpt-5-4:input_token@region-4",
+                  "contentHash": "8ec905e8e16f3378d36ad79f072add7a27a9608ed3a7c95d225d94c7b96a1bf0",
+                  "evidenceIds": [
+                    "130dafb8-bfc9-42e3-a5c9-0205ea9afbdf"
+                  ],
+                  "unitQuantity": "1000000",
+                  "effectiveFrom": "2026-09-01",
+                  "effectiveUntil": null,
+                  "effectiveDateStatus": "confirmed",
+                  "conversionFxRevisionId": null
+                },
+                "evidence": [
+                  {
+                    "id": "130dafb8-bfc9-42e3-a5c9-0205ea9afbdf",
+                    "rawHash": "f49c078d81d0306796dc57c6ef4328c8486ee44ef78e28febfb70c781cdc4d9c",
+                    "sourceUrl": "upload:prices.csv",
+                    "observedAt": "2026-09-30T03:00:00.000Z"
+                  }
+                ]
+              },
+              {
+                "price": {
+                  "id": "e490bb72-737f-41b1-966e-a125c65ef787",
+                  "rate": "2.5",
+                  "scope": {
+                    "kind": "public"
+                  },
+                  "region": "region-5",
+                  "channel": "native_api",
+                  "modelId": "gpt-5-4",
+                  "currency": "USD",
+                  "optionId": "native_api:gpt-5-4",
+                  "provider": "OpenAI",
+                  "dimension": "input_token",
+                  "conditions": {},
+                  "logicalKey": "native_api:gpt-5-4:input_token@region-5",
+                  "contentHash": "9fd8e7ffd7f4366917888cd34bc68b0c6ae820919556287540ae83bbe2b340aa",
+                  "evidenceIds": [
+                    "130dafb8-bfc9-42e3-a5c9-0205ea9afbdf"
+                  ],
+                  "unitQuantity": "1000000",
+                  "effectiveFrom": "2026-09-01",
+                  "effectiveUntil": null,
+                  "effectiveDateStatus": "confirmed",
+                  "conversionFxRevisionId": null
+                },
+                "evidence": [
+                  {
+                    "id": "130dafb8-bfc9-42e3-a5c9-0205ea9afbdf",
+                    "rawHash": "f49c078d81d0306796dc57c6ef4328c8486ee44ef78e28febfb70c781cdc4d9c",
+                    "sourceUrl": "upload:prices.csv",
+                    "observedAt": "2026-09-30T03:00:00.000Z"
+                  }
+                ]
+              }
+            ]
+          },
+          "modelCatalogDocument": {
+            "models": [
+              {
+                "id": "claude-haiku-4-5",
+                "name": "Claude Haiku 4.5",
+                "company": "Anthropic",
+                "useCase": "Quick answers, summaries, and simple extraction",
+                "weights": "closed",
+                "sourceRef": "AI Source Model Cost Data Colle!B10:G10",
+                "qualityTier": "basic",
+                "capabilities": "Fastest inference among Claude models\nDesigned for efficiency and scalability"
+              },
+              {
+                "id": "claude-sonnet-4-6",
+                "name": "Claude Sonnet 4.6",
+                "company": "Anthropic",
+                "useCase": "Coding, writing, analysis, and multi-step workflows",
+                "weights": "closed",
+                "sourceRef": "AI Source Model Cost Data Colle!B11:G11",
+                "qualityTier": "balanced",
+                "capabilities": "Brings strong reasoning for every day work, which includes coding, writing, analysis, research, and complex problem-solving"
+              },
+              {
+                "id": "claude-opus-4-8",
+                "name": "Claude Opus 4.8",
+                "company": "Anthropic",
+                "useCase": "Deep research and complex reasoning that genuinely needs sustained thinking",
+                "weights": "closed",
+                "sourceRef": "AI Source Model Cost Data Colle!B12:G12",
+                "qualityTier": "flagship",
+                "capabilities": "Exceptional for specialized complex tasks requiring advanced reasoning. It's built for problems that genuinely need deep thinking over time"
+              },
+              {
+                "id": "claude-fable-5",
+                "name": "Claude Fable 5",
+                "company": "Anthropic",
+                "useCase": "Built for your most ambitious, long-running projects",
+                "weights": "closed",
+                "sourceRef": "AI Source Model Cost Data Colle!B13:G13",
+                "qualityTier": "flagship"
+              },
+              {
+                "id": "gpt-5-4-mini",
+                "name": "GPT-5.4 mini",
+                "company": "OpenAI",
+                "useCase": "Lightweight coding, chatbots, small-scale automation, cost-sensitive workloads",
+                "weights": "closed",
+                "sourceRef": "AI Source Model Cost Data Colle!B14:G14",
+                "qualityTier": "basic",
+                "capabilities": "Faster, more efficient model designed for high-volume workloads"
+              },
+              {
+                "id": "gpt-5-4",
+                "name": "GPT-5.4",
+                "company": "OpenAI",
+                "useCase": "Professional workflows, coding, structured business use cases",
+                "weights": "closed",
+                "sourceRef": "AI Source Model Cost Data Colle!B15:G15",
+                "qualityTier": "balanced",
+                "capabilities": "For complex professional work. Reasoning effort supports: none (default), low, medium, high and xhigh."
+              },
+              {
+                "id": "gpt-5-5",
+                "name": "GPT-5.5",
+                "company": "OpenAI",
+                "useCase": "Advanced reasoning, coding, research, document generation, enterprise workflows",
+                "weights": "closed",
+                "sourceRef": "AI Source Model Cost Data Colle!B16:G16",
+                "qualityTier": "flagship",
+                "capabilities": "Advanced reasoning and problem-solving\nAgentic workflows and computer use\nStrong performance across coding and research tasks"
+              },
+              {
+                "id": "gemini-3-1-flash-lite",
+                "name": "Gemini 3.1 Flash‑Lite",
+                "company": "Google",
+                "useCase": "A low-latency, cost-effective multimodal model optimized for high-frequency, lightweight tasks",
+                "weights": "closed",
+                "sourceRef": "AI Source Model Cost Data Colle!B17:G17",
+                "qualityTier": "balanced",
+                "capabilities": "Low-latency, cost-effective multimodal model"
+              },
+              {
+                "id": "gemini-3-5-flash",
+                "name": "Gemini 3.5 Flash",
+                "company": "Google",
+                "useCase": "Provides sustained frontier-level intelligence optimized for real-world tasks at a higher speed and lower cost",
+                "weights": "closed",
+                "sourceRef": "AI Source Model Cost Data Colle!B18:G18",
+                "qualityTier": "balanced",
+                "capabilities": "Google positions it as its most intelligent speed model, with frontier-level intelligence at Flash-tier speed/cost"
+              },
+              {
+                "id": "gemini-3-1-pro",
+                "name": "Gemini 3.1 Pro",
+                "company": "Google",
+                "useCase": "Provides better thinking, improved token efficiency, and a more grounded, factually consistent experience",
+                "weights": "closed",
+                "sourceRef": "AI Source Model Cost Data Colle!B19:G19",
+                "qualityTier": "flagship",
+                "capabilities": "Google offer it as the most advanced reasoning model in the currently surfaced Gemini 3.x docs"
+              },
+              {
+                "id": "deepseek-v4-flash",
+                "name": "DeepSeek‑V4‑Flash",
+                "company": "DeepSeek",
+                "useCase": "High-volume tasks (chatbots, summarization, classification) with low latency",
+                "weights": "open",
+                "sourceRef": "AI Source Model Cost Data Colle!B20:G20",
+                "qualityTier": "balanced",
+                "capabilities": "Strong reasoning close to Pro on simpler tasks\nFast response times"
+              },
+              {
+                "id": "deepseek-v4-pro",
+                "name": "DeepSeek‑V4‑Pro",
+                "company": "DeepSeek",
+                "useCase": "Advanced reasoning and coding\nAgentic workflows (multi-step execution, automation)",
+                "weights": "open",
+                "sourceRef": "AI Source Model Cost Data Colle!B21:G21",
+                "qualityTier": "flagship",
+                "capabilities": "Strongest model in DeepSeek lineup\nHigh capability in math, coding, reasoning, and agentic tasks"
+              },
+              {
+                "id": "grok-build-0-1",
+                "name": "Grok Build 0.1",
+                "company": "xAI",
+                "useCase": "Fast coding workflows\nAgentic coding loops",
+                "weights": "closed",
+                "sourceRef": "AI Source Model Cost Data Colle!B22:G22",
+                "qualityTier": "flagship",
+                "capabilities": "Built specifically for agentic coding rather than general chat"
+              },
+              {
+                "id": "grok-4-3",
+                "name": "Grok 4.3",
+                "company": "xAI",
+                "useCase": "Advanced reasoning\nSuited for agentic workflows\nInstruction following",
+                "weights": "closed",
+                "sourceRef": "AI Source Model Cost Data Colle!B23:G23",
+                "qualityTier": "flagship",
+                "capabilities": "High factual accuracy with configurable reasoning effort (none/low/medium/high)"
+              },
+              {
+                "id": "nemotron-3-nano",
+                "name": "Nemotron 3 Nano",
+                "company": "NVIDIA",
+                "useCase": "A general purpose reasoning and chat model intended to be used in English and coding languages",
+                "weights": "open",
+                "sourceRef": "AI Source Model Cost Data Colle!B24:G24",
+                "qualityTier": "basic",
+                "capabilities": "High efficiency with smaller compute footprint\nOptimized for high-throughput and scalable workflows\nSupports long-context reasoning at lower cost"
+              },
+              {
+                "id": "nemotron-3-super",
+                "name": "Nemotron 3 Super",
+                "company": "NVIDIA",
+                "useCase": "This model is optimized for collaborative agents and high-volume workloads",
+                "weights": "open",
+                "sourceRef": "AI Source Model Cost Data Colle!B25:G25",
+                "qualityTier": "balanced",
+                "capabilities": "Balanced capability vs cost\nDesigned for multi-agent collaboration\nStrong throughput with higher reasoning than Nano"
+              },
+              {
+                "id": "nemotron-3-ultra",
+                "name": "Nemotron 3 Ultra",
+                "company": "NVIDIA",
+                "useCase": "This model is optimized for complex agentic workflows, long-context reasoning, and high-stakes analytical workloads",
+                "weights": "open",
+                "sourceRef": "AI Source Model Cost Data Colle!B26:G26",
+                "qualityTier": "flagship",
+                "capabilities": "Strongest reasoning model in Nemotron family\nDesigned for multi-step agents and long-horizon reasoning\nHigh accuracy across complex tasks"
+              },
+              {
+                "id": "command-r7b",
+                "name": "Command R7B",
+                "company": "Cohere",
+                "useCase": "Described as the smallest and fastest model in the R family",
+                "weights": "open",
+                "sourceRef": "AI Source Model Cost Data Colle!B27:G27",
+                "qualityTier": "basic",
+                "capabilities": "Multilingual\nSafety Modes\nCitations\nTool Use\nStructured Outputs"
+              },
+              {
+                "id": "command-a-plus",
+                "name": "Command A+",
+                "company": "Cohere",
+                "useCase": "Described as the latest model in the Command A family and Cohere’s first Mixture of Experts model",
+                "weights": "open",
+                "sourceRef": "AI Source Model Cost Data Colle!B28:G28",
+                "qualityTier": "flagship",
+                "capabilities": "Reasoning\nMultilingual\nImage Inputs\nSafety Modes\nCitations\nTool Use\nStructured Outputs"
+              },
+              {
+                "id": "llama-3-1-8b",
+                "name": "Llama 3.1 8B",
+                "company": "Meta",
+                "useCase": "Everyday chat and summarization",
+                "weights": "open",
+                "sourceRef": "AI Source Model Cost Data Colle!B29:G29",
+                "qualityTier": "basic",
+                "capabilities": "Light-weight, ultra-fast model"
+              },
+              {
+                "id": "llama-4-scout",
+                "name": "Llama 4 Scout",
+                "company": "Meta",
+                "useCase": "Massive document analysis and long-context retrieval",
+                "weights": "open",
+                "sourceRef": "AI Source Model Cost Data Colle!B30:G30",
+                "qualityTier": "balanced",
+                "capabilities": "Class-leading natively multimodal model that offers superior text and visual intelligence"
+              },
+              {
+                "id": "llama-4-maverick",
+                "name": "Llama 4 Maverick",
+                "company": "Meta",
+                "useCase": "Higher-capability reasoning, coding, and multimodal tasks. Maverick is the stronger generalist/workhorse model in the Llama 4 pair",
+                "weights": "open",
+                "sourceRef": "AI Source Model Cost Data Colle!B31:G31",
+                "qualityTier": "flagship",
+                "capabilities": "Industry-leading natively multimodal model for image and text understanding with groundbreaking intelligence and fast responses at a low cost"
+              },
+              {
+                "id": "mistral-small-4",
+                "name": "Mistral Small 4",
+                "company": "Mistral AI",
+                "useCase": "Everyday production work\nGeneral reasoning, coding, and instruction-following",
+                "weights": "open",
+                "sourceRef": "AI Source Model Cost Data Colle!B32:G32",
+                "qualityTier": "basic",
+                "capabilities": "Combines instruct, reasoning, and coding in one efficient model"
+              },
+              {
+                "id": "mistral-large-3",
+                "name": "Mistral Large 3",
+                "company": "Mistral AI",
+                "useCase": "Stronger general-purpose multimodal work\nHigher-capability reasoning and assistant tasks",
+                "weights": "open",
+                "sourceRef": "AI Source Model Cost Data Colle!B33:G33",
+                "qualityTier": "balanced",
+                "capabilities": "General-purpose multimodal model"
+              },
+              {
+                "id": "mistral-medium-3-5",
+                "name": "Mistral Medium 3.5",
+                "company": "Mistral AI",
+                "useCase": "Agentic workflows\nCoding-heavy use cases\nAdvanced multimodal tasks",
+                "weights": "open",
+                "sourceRef": "AI Source Model Cost Data Colle!B34:G34",
+                "qualityTier": "flagship",
+                "capabilities": "Frontier-class multimodal capability\nOptimized for agentic and coding use cases"
+              },
+              {
+                "id": "qwen3-6-flash",
+                "name": "Qwen3.6-Flash",
+                "company": "Alibaba Cloud",
+                "useCase": "Ideal for chatbots, content generation, summarization, and document processing",
+                "weights": "closed",
+                "sourceRef": "AI Source Model Cost Data Colle!B35:G35",
+                "qualityTier": "basic",
+                "capabilities": "Fast and cost efficient model that blends reasoning with multimodal understanding"
+              },
+              {
+                "id": "qwen3-7-plus",
+                "name": "Qwen3.7-Plus",
+                "company": "Alibaba Cloud",
+                "useCase": "Multimodal agent workflows",
+                "weights": "closed",
+                "sourceRef": "AI Source Model Cost Data Colle!B36:G36",
+                "qualityTier": "balanced",
+                "capabilities": "Multimodal agent foundation that combines vision + language"
+              },
+              {
+                "id": "qwen3-7-max",
+                "name": "Qwen3.7-Max",
+                "company": "Alibaba Cloud",
+                "useCase": "Advanced agentic workflows",
+                "weights": "closed",
+                "sourceRef": "AI Source Model Cost Data Colle!B37:G37",
+                "qualityTier": "flagship",
+                "capabilities": "Proprietary flagship designed as a versatile agent foundation"
+              },
+              {
+                "id": "glm-5",
+                "name": "GLM 5",
+                "company": "Zhipu",
+                "useCase": "General reasoning",
+                "weights": "open",
+                "sourceRef": "AI Source Model Cost Data Colle!B38:G38",
+                "qualityTier": "balanced",
+                "capabilities": "General knowledge retention, cheaper token bills"
+              },
+              {
+                "id": "glm-5-2",
+                "name": "GLM 5.2",
+                "company": "Zhipu",
+                "useCase": "Advanced agentic workflows",
+                "weights": "open",
+                "sourceRef": "AI Source Model Cost Data Colle!B39:G39",
+                "qualityTier": "flagship",
+                "capabilities": "Advanced mathematics, coding, and multi-step agentic workflows"
+              },
+              {
+                "id": "minimax-m2-7",
+                "name": "MiniMax-M2.7",
+                "company": "MiniMax",
+                "useCase": "Excellent performance in real-world software engineering, including end-to-end project delivery, log analysis for bug hunting, code security, and machine learning tasks.",
+                "weights": "open",
+                "sourceRef": "AI Source Model Cost Data Colle!B40:G40",
+                "qualityTier": "balanced",
+                "capabilities": "Autonomous code generation, multi-agent collaboration"
+              },
+              {
+                "id": "minimax-m3",
+                "name": "MiniMax-M3",
+                "company": "MiniMax",
+                "useCase": "Deep research, complex reasoning, and Agentic Workflows",
+                "weights": "open",
+                "sourceRef": "AI Source Model Cost Data Colle!B41:G41",
+                "qualityTier": "flagship",
+                "capabilities": "Agentic capability, Multimodal model, multi-step reasoning capabilities — providing a reliable foundation for AI coding assistants and automated workflows"
+              },
+              {
+                "id": "kimi-k2-5",
+                "name": "Kimi-k2.5",
+                "company": "Moonshot",
+                "useCase": "Reasoning tasks",
+                "weights": "open",
+                "sourceRef": "AI Source Model Cost Data Colle!B42:G42",
+                "qualityTier": "balanced",
+                "capabilities": "Supports text, image, and video input, thinking and non-thinking modes, and dialogue and agent tasks."
+              },
+              {
+                "id": "kimi-k2-7-code",
+                "name": "Kimi K2.7 Code",
+                "company": "Moonshot",
+                "useCase": "More reliably in long contexts, completes coding tasks with higher success rates.",
+                "weights": "open",
+                "sourceRef": "AI Source Model Cost Data Colle!B43:G43",
+                "qualityTier": "flagship",
+                "capabilities": "Strong reasoning capabilities, supporting multi-step tool invocation and reasoning, excelling at solving complex problems"
+              }
+            ],
+            "aliases": [
+              {
+                "name": "NVIDIA Nemotron 3 Ultra",
+                "note": "모델 조사표는 모델 이름 앞에 공급사 이름을 붙였다. 조사표 설명의 개발사(NVIDIA)와 공개 가중치 표기가 모델 단가표와 같다.",
+                "modelId": "nemotron-3-ultra",
+                "sourceRef": "AI Models Competitive Research!C13"
+              },
+              {
+                "name": "Cohere Command A+",
+                "note": "모델 조사표는 모델 이름 앞에 공급사 이름을 붙였다. 조사표 단가(2.5/10)가 모델 단가표와 같다.",
+                "modelId": "command-a-plus",
+                "sourceRef": "AI Models Competitive Research!C14"
+              }
+            ],
+            "metrics": [
+              {
+                "kind": "context_window",
+                "value": "200K tokens",
+                "modelName": "Claude Haiku 4.5",
+                "sourceRef": "AI Source Model Cost Data Colle!K10"
+              },
+              {
+                "kind": "max_output",
+                "value": "64K tokens",
+                "modelName": "Claude Haiku 4.5",
+                "sourceRef": "AI Source Model Cost Data Colle!K10"
+              },
+              {
+                "kind": "speed",
+                "value": "Not publicly disclosed by Anthropic",
+                "modelName": "Claude Haiku 4.5",
+                "sourceRef": "AI Source Model Cost Data Colle!K10"
+              },
+              {
+                "kind": "context_window",
+                "value": "1,000,000 tokens (1M)",
+                "modelName": "Claude Sonnet 4.6",
+                "sourceRef": "AI Source Model Cost Data Colle!K11"
+              },
+              {
+                "kind": "max_output",
+                "value": "64K tokens",
+                "modelName": "Claude Sonnet 4.6",
+                "sourceRef": "AI Source Model Cost Data Colle!K11"
+              },
+              {
+                "kind": "speed",
+                "value": "Not explicitly quantified; described as balance of speed and intelligence",
+                "modelName": "Claude Sonnet 4.6",
+                "sourceRef": "AI Source Model Cost Data Colle!K11"
+              },
+              {
+                "kind": "context_window",
+                "value": "1,000,000 tokens (1M)",
+                "modelName": "Claude Opus 4.8",
+                "sourceRef": "AI Source Model Cost Data Colle!K12"
+              },
+              {
+                "kind": "max_output",
+                "value": "128K tokens",
+                "modelName": "Claude Opus 4.8",
+                "sourceRef": "AI Source Model Cost Data Colle!K12"
+              },
+              {
+                "kind": "speed",
+                "value": "Not publicly disclosed; implied slower than Sonnet due to higher reasoning complexity",
+                "modelName": "Claude Opus 4.8",
+                "sourceRef": "AI Source Model Cost Data Colle!K12"
+              },
+              {
+                "kind": "context_window",
+                "value": "400K",
+                "modelName": "GPT-5.4 mini",
+                "sourceRef": "AI Source Model Cost Data Colle!K14"
+              },
+              {
+                "kind": "max_output",
+                "value": "128K",
+                "modelName": "GPT-5.4 mini",
+                "sourceRef": "AI Source Model Cost Data Colle!K14"
+              },
+              {
+                "kind": "context_window",
+                "value": "1M",
+                "modelName": "GPT-5.4",
+                "sourceRef": "AI Source Model Cost Data Colle!K15"
+              },
+              {
+                "kind": "max_output",
+                "value": "128K",
+                "modelName": "GPT-5.4",
+                "sourceRef": "AI Source Model Cost Data Colle!K15"
+              },
+              {
+                "kind": "context_window",
+                "value": "1M",
+                "modelName": "GPT-5.5",
+                "sourceRef": "AI Source Model Cost Data Colle!K16"
+              },
+              {
+                "kind": "max_output",
+                "value": "128K",
+                "modelName": "GPT-5.5",
+                "sourceRef": "AI Source Model Cost Data Colle!K16"
+              },
+              {
+                "kind": "context_window",
+                "value": "1M",
+                "modelName": "Gemini 3.1 Flash‑Lite",
+                "sourceRef": "AI Source Model Cost Data Colle!K17"
+              },
+              {
+                "kind": "max_output",
+                "value": "65,536",
+                "modelName": "Gemini 3.1 Flash‑Lite",
+                "sourceRef": "AI Source Model Cost Data Colle!K17"
+              },
+              {
+                "kind": "context_window",
+                "value": "1M",
+                "modelName": "Gemini 3.5 Flash",
+                "sourceRef": "AI Source Model Cost Data Colle!K18"
+              },
+              {
+                "kind": "max_output",
+                "value": "65,536",
+                "modelName": "Gemini 3.5 Flash",
+                "sourceRef": "AI Source Model Cost Data Colle!K18"
+              },
+              {
+                "kind": "context_window",
+                "value": "1M",
+                "modelName": "Gemini 3.1 Pro",
+                "sourceRef": "AI Source Model Cost Data Colle!K19"
+              },
+              {
+                "kind": "max_output",
+                "value": "65,536",
+                "modelName": "Gemini 3.1 Pro",
+                "sourceRef": "AI Source Model Cost Data Colle!K19"
+              },
+              {
+                "kind": "context_window",
+                "value": "1M",
+                "modelName": "DeepSeek‑V4‑Flash",
+                "sourceRef": "AI Source Model Cost Data Colle!K20"
+              },
+              {
+                "kind": "max_output",
+                "value": "384K",
+                "modelName": "DeepSeek‑V4‑Flash",
+                "sourceRef": "AI Source Model Cost Data Colle!K20"
+              },
+              {
+                "kind": "context_window",
+                "value": "1M",
+                "modelName": "DeepSeek‑V4‑Pro",
+                "sourceRef": "AI Source Model Cost Data Colle!K21"
+              },
+              {
+                "kind": "max_output",
+                "value": "384K",
+                "modelName": "DeepSeek‑V4‑Pro",
+                "sourceRef": "AI Source Model Cost Data Colle!K21"
+              },
+              {
+                "kind": "context_window",
+                "value": "256K",
+                "modelName": "Grok Build 0.1",
+                "sourceRef": "AI Source Model Cost Data Colle!K22"
+              },
+              {
+                "kind": "max_output",
+                "value": "Not publicly disclosed in the surfaced official xAI docs",
+                "modelName": "Grok Build 0.1",
+                "sourceRef": "AI Source Model Cost Data Colle!K22"
+              },
+              {
+                "kind": "context_window",
+                "value": "1M",
+                "modelName": "Grok 4.3",
+                "sourceRef": "AI Source Model Cost Data Colle!K23"
+              },
+              {
+                "kind": "max_output",
+                "value": "Not publicly disclosed in the surfaced official xAI docs",
+                "modelName": "Grok 4.3",
+                "sourceRef": "AI Source Model Cost Data Colle!K23"
+              },
+              {
+                "kind": "context_window",
+                "value": "1M",
+                "modelName": "Nemotron 3 Nano",
+                "sourceRef": "AI Source Model Cost Data Colle!K24"
+              },
+              {
+                "kind": "max_output",
+                "value": "Not publicly disclosed",
+                "modelName": "Nemotron 3 Nano",
+                "sourceRef": "AI Source Model Cost Data Colle!K24"
+              },
+              {
+                "kind": "context_window",
+                "value": "1M",
+                "modelName": "Nemotron 3 Super",
+                "sourceRef": "AI Source Model Cost Data Colle!K25"
+              },
+              {
+                "kind": "max_output",
+                "value": "Not publicly disclosed",
+                "modelName": "Nemotron 3 Super",
+                "sourceRef": "AI Source Model Cost Data Colle!K25"
+              },
+              {
+                "kind": "context_window",
+                "value": "1M",
+                "modelName": "Nemotron 3 Ultra",
+                "sourceRef": "AI Source Model Cost Data Colle!K26"
+              },
+              {
+                "kind": "max_output",
+                "value": "Not publicly disclosed",
+                "modelName": "Nemotron 3 Ultra",
+                "sourceRef": "AI Source Model Cost Data Colle!K26"
+              },
+              {
+                "kind": "context_window",
+                "value": "128K",
+                "modelName": "Command R7B",
+                "sourceRef": "AI Source Model Cost Data Colle!K27"
+              },
+              {
+                "kind": "max_output",
+                "value": "4,000",
+                "modelName": "Command R7B",
+                "sourceRef": "AI Source Model Cost Data Colle!K27"
+              },
+              {
+                "kind": "context_window",
+                "value": "128K",
+                "modelName": "Command A+",
+                "sourceRef": "AI Source Model Cost Data Colle!K28"
+              },
+              {
+                "kind": "max_output",
+                "value": "64K",
+                "modelName": "Command A+",
+                "sourceRef": "AI Source Model Cost Data Colle!K28"
+              },
+              {
+                "kind": "context_window",
+                "value": "128K",
+                "modelName": "Llama 3.1 8B",
+                "sourceRef": "AI Source Model Cost Data Colle!K29"
+              },
+              {
+                "kind": "max_output",
+                "value": "Not publicly disclosed",
+                "modelName": "Llama 3.1 8B",
+                "sourceRef": "AI Source Model Cost Data Colle!K29"
+              },
+              {
+                "kind": "context_window",
+                "value": "10M",
+                "modelName": "Llama 4 Scout",
+                "sourceRef": "AI Source Model Cost Data Colle!K30"
+              },
+              {
+                "kind": "max_output",
+                "value": "Not publicly disclosed",
+                "modelName": "Llama 4 Scout",
+                "sourceRef": "AI Source Model Cost Data Colle!K30"
+              },
+              {
+                "kind": "context_window",
+                "value": "1M",
+                "modelName": "Llama 4 Maverick",
+                "sourceRef": "AI Source Model Cost Data Colle!K31"
+              },
+              {
+                "kind": "max_output",
+                "value": "Not publicly disclosed",
+                "modelName": "Llama 4 Maverick",
+                "sourceRef": "AI Source Model Cost Data Colle!K31"
+              },
+              {
+                "kind": "context_window",
+                "value": "256K",
+                "modelName": "Mistral Small 4",
+                "sourceRef": "AI Source Model Cost Data Colle!K32"
+              },
+              {
+                "kind": "max_output",
+                "value": "Not publicly disclosed",
+                "modelName": "Mistral Small 4",
+                "sourceRef": "AI Source Model Cost Data Colle!K32"
+              },
+              {
+                "kind": "context_window",
+                "value": "256K",
+                "modelName": "Mistral Large 3",
+                "sourceRef": "AI Source Model Cost Data Colle!K33"
+              },
+              {
+                "kind": "max_output",
+                "value": "Not publicly disclosed",
+                "modelName": "Mistral Large 3",
+                "sourceRef": "AI Source Model Cost Data Colle!K33"
+              },
+              {
+                "kind": "context_window",
+                "value": "256K",
+                "modelName": "Mistral Medium 3.5",
+                "sourceRef": "AI Source Model Cost Data Colle!K34"
+              },
+              {
+                "kind": "max_output",
+                "value": "262K",
+                "modelName": "Mistral Medium 3.5",
+                "sourceRef": "AI Source Model Cost Data Colle!K34"
+              },
+              {
+                "kind": "context_window",
+                "value": "1M",
+                "modelName": "Qwen3.6-Flash",
+                "sourceRef": "AI Source Model Cost Data Colle!K35"
+              },
+              {
+                "kind": "max_output",
+                "value": "Not publicly disclosed",
+                "modelName": "Qwen3.6-Flash",
+                "sourceRef": "AI Source Model Cost Data Colle!K35"
+              },
+              {
+                "kind": "context_window",
+                "value": "1M",
+                "modelName": "Qwen3.7-Plus",
+                "sourceRef": "AI Source Model Cost Data Colle!K36"
+              },
+              {
+                "kind": "max_output",
+                "value": "Not publicly disclosed",
+                "modelName": "Qwen3.7-Plus",
+                "sourceRef": "AI Source Model Cost Data Colle!K36"
+              },
+              {
+                "kind": "context_window",
+                "value": "1M",
+                "modelName": "Qwen3.7-Max",
+                "sourceRef": "AI Source Model Cost Data Colle!K37"
+              },
+              {
+                "kind": "max_output",
+                "value": "65,536",
+                "modelName": "Qwen3.7-Max",
+                "sourceRef": "AI Source Model Cost Data Colle!K37"
+              },
+              {
+                "kind": "context_window",
+                "value": "<1M",
+                "modelName": "GLM 5",
+                "sourceRef": "AI Source Model Cost Data Colle!K38"
+              },
+              {
+                "kind": "max_output",
+                "value": "Standard Limits",
+                "modelName": "GLM 5",
+                "sourceRef": "AI Source Model Cost Data Colle!K38"
+              },
+              {
+                "kind": "context_window",
+                "value": "1M",
+                "modelName": "GLM 5.2",
+                "sourceRef": "AI Source Model Cost Data Colle!K39"
+              },
+              {
+                "kind": "max_output",
+                "value": "131,072",
+                "modelName": "GLM 5.2",
+                "sourceRef": "AI Source Model Cost Data Colle!K39"
+              },
+              {
+                "kind": "context_window",
+                "value": "<1M",
+                "modelName": "MiniMax-M2.7",
+                "sourceRef": "AI Source Model Cost Data Colle!K40"
+              },
+              {
+                "kind": "max_output",
+                "value": "120K",
+                "modelName": "MiniMax-M2.7",
+                "sourceRef": "AI Source Model Cost Data Colle!K40"
+              },
+              {
+                "kind": "context_window",
+                "value": "1M",
+                "modelName": "MiniMax-M3",
+                "sourceRef": "AI Source Model Cost Data Colle!K41"
+              },
+              {
+                "kind": "max_output",
+                "value": "130K",
+                "modelName": "MiniMax-M3",
+                "sourceRef": "AI Source Model Cost Data Colle!K41"
+              },
+              {
+                "kind": "context_window",
+                "value": "262,144 Tokens",
+                "modelName": "Kimi-k2.5",
+                "sourceRef": "AI Source Model Cost Data Colle!K42"
+              },
+              {
+                "kind": "context_window",
+                "value": "Supports a 1M token context window by default on Claude API, Amazon Bedrock, and Google Vertex AI. On Microsoft Foundry, the context window is 200K tokens.",
+                "modelName": "Claude Opus 4.8",
+                "sourceRef": "AI Models Competitive Research!K7"
+              },
+              {
+                "kind": "max_output",
+                "value": "128K max output tokens in the synchronous Messages API",
+                "modelName": "Claude Opus 4.8",
+                "sourceRef": "AI Models Competitive Research!K7"
+              },
+              {
+                "kind": "context_window",
+                "value": "1M tokens",
+                "modelName": "Claude Fable 5",
+                "sourceRef": "AI Models Competitive Research!K8"
+              },
+              {
+                "kind": "max_output",
+                "value": "128K tokens",
+                "modelName": "Claude Fable 5",
+                "sourceRef": "AI Models Competitive Research!K8"
+              },
+              {
+                "kind": "context_window",
+                "value": "1,050,000 context window",
+                "modelName": "GPT-5.5",
+                "sourceRef": "AI Models Competitive Research!K9"
+              },
+              {
+                "kind": "max_output",
+                "value": "128,000 max output tokens",
+                "modelName": "GPT-5.5",
+                "sourceRef": "AI Models Competitive Research!K9"
+              },
+              {
+                "kind": "speed",
+                "value": "61 tokens per second",
+                "modelName": "GPT-5.5",
+                "sourceRef": "AI Models Competitive Research!K9"
+              },
+              {
+                "kind": "speed",
+                "value": "~280 tokens per second vs. around 60 or 70 for GPT-5.5 and Opus 4.7",
+                "modelName": "Gemini 3.5 Flash",
+                "sourceRef": "AI Models Competitive Research!K10"
+              },
+              {
+                "kind": "speed",
+                "value": "139 tokens per second",
+                "modelName": "Grok 4.3",
+                "sourceRef": "AI Models Competitive Research!K12"
+              },
+              {
+                "kind": "context_window",
+                "value": "1,000,000 (1M) tokens",
+                "modelName": "Grok 4.3",
+                "sourceRef": "AI Models Competitive Research!K12"
+              },
+              {
+                "kind": "context_window",
+                "value": "1M tokens",
+                "modelName": "NVIDIA Nemotron 3 Ultra",
+                "sourceRef": "AI Models Competitive Research!K13"
+              },
+              {
+                "kind": "speed",
+                "value": "140–158 tokens/sec (avg.)",
+                "modelName": "NVIDIA Nemotron 3 Ultra",
+                "sourceRef": "AI Models Competitive Research!K13"
+              },
+              {
+                "kind": "context_window",
+                "value": "1M tokens",
+                "modelName": "Cohere Command A+",
+                "sourceRef": "AI Models Competitive Research!K14"
+              },
+              {
+                "kind": "max_output",
+                "value": "128K",
+                "modelName": "Cohere Command A+",
+                "sourceRef": "AI Models Competitive Research!K14"
+              },
+              {
+                "kind": "context_window",
+                "value": "1M tokens",
+                "modelName": "Mistral Medium 3.5",
+                "sourceRef": "AI Models Competitive Research!K16"
+              },
+              {
+                "kind": "max_output",
+                "value": "262K",
+                "modelName": "Mistral Medium 3.5",
+                "sourceRef": "AI Models Competitive Research!K16"
+              },
+              {
+                "kind": "context_window",
+                "value": "1M tokens",
+                "modelName": "Qwen3.7-Max",
+                "sourceRef": "AI Models Competitive Research!K17"
+              },
+              {
+                "kind": "max_output",
+                "value": "65,536 tokens",
+                "modelName": "Qwen3.7-Max",
+                "sourceRef": "AI Models Competitive Research!K17"
+              },
+              {
+                "kind": "context_window",
+                "value": "1M tokens",
+                "modelName": "GLM 5.2",
+                "sourceRef": "AI Models Competitive Research!K18"
+              },
+              {
+                "kind": "max_output",
+                "value": "128K tokens",
+                "modelName": "GLM 5.2",
+                "sourceRef": "AI Models Competitive Research!K18"
+              },
+              {
+                "kind": "context_window",
+                "value": "1M tokens",
+                "modelName": "MiniMax-M3",
+                "sourceRef": "AI Models Competitive Research!K19"
+              },
+              {
+                "kind": "max_output",
+                "value": "512K tokens",
+                "modelName": "MiniMax-M3",
+                "sourceRef": "AI Models Competitive Research!K19"
+              },
+              {
+                "kind": "context_window",
+                "value": "1M tokens",
+                "modelName": "Kimi K2.7 Code",
+                "sourceRef": "AI Models Competitive Research!K20"
+              },
+              {
+                "kind": "max_output",
+                "value": "256K tokens",
+                "modelName": "Kimi K2.7 Code",
+                "sourceRef": "AI Models Competitive Research!K20"
+              },
+              {
+                "kind": "benchmark",
+                "label": "SWE-Bench Verified",
+                "value": "88.6%",
+                "modelName": "Claude Opus 4.8",
+                "sourceRef": "AI Models Competitive Research!P7"
+              },
+              {
+                "kind": "benchmark",
+                "label": "SWE-Bench Pro",
+                "value": "69.2%",
+                "modelName": "Claude Opus 4.8",
+                "sourceRef": "AI Models Competitive Research!P7"
+              },
+              {
+                "kind": "benchmark",
+                "label": "GPQA Diamond",
+                "value": "92.0%",
+                "modelName": "Claude Opus 4.8",
+                "sourceRef": "AI Models Competitive Research!P7"
+              },
+              {
+                "kind": "benchmark",
+                "label": "Humanity's Last Exam (With Tools)",
+                "value": "57.9%",
+                "modelName": "Claude Opus 4.8",
+                "sourceRef": "AI Models Competitive Research!P7"
+              },
+              {
+                "kind": "benchmark",
+                "label": "Online-Mind2Web",
+                "value": "84%",
+                "modelName": "Claude Opus 4.8",
+                "sourceRef": "AI Models Competitive Research!P7"
+              },
+              {
+                "kind": "benchmark",
+                "label": "SWE-Bench Pro",
+                "value": "80.3%",
+                "modelName": "Claude Fable 5",
+                "sourceRef": "AI Models Competitive Research!P8"
+              },
+              {
+                "kind": "benchmark",
+                "label": "Terminal Bench 2.1",
+                "value": "88%",
+                "modelName": "Claude Fable 5",
+                "sourceRef": "AI Models Competitive Research!P8"
+              },
+              {
+                "kind": "benchmark",
+                "label": "Blueprint Bench 2",
+                "value": "38.6%",
+                "modelName": "Claude Fable 5",
+                "sourceRef": "AI Models Competitive Research!P8"
+              },
+              {
+                "kind": "benchmark",
+                "label": "Humanity's Last Exam (With Tools)",
+                "value": "64.5%",
+                "modelName": "Claude Fable 5",
+                "sourceRef": "AI Models Competitive Research!P8"
+              },
+              {
+                "kind": "benchmark",
+                "label": "Terminal-Bench 2.0",
+                "value": "82.7%",
+                "modelName": "GPT-5.5",
+                "sourceRef": "AI Models Competitive Research!P9"
+              },
+              {
+                "kind": "benchmark",
+                "label": "Frontier Math ((Tiers 1–3)",
+                "value": "51.7%",
+                "modelName": "GPT-5.5",
+                "sourceRef": "AI Models Competitive Research!P9"
+              },
+              {
+                "kind": "benchmark",
+                "label": "Coding (Terminal bench)",
+                "value": "76.2%",
+                "modelName": "Gemini 3.5 Flash",
+                "sourceRef": "AI Models Competitive Research!P10"
+              },
+              {
+                "kind": "benchmark",
+                "label": "Abstract reasoning",
+                "value": "72.1%",
+                "modelName": "Gemini 3.5 Flash",
+                "sourceRef": "AI Models Competitive Research!P10"
+              },
+              {
+                "kind": "benchmark",
+                "label": "Agentic (Multi-step workflows using MCP)",
+                "value": "83.6%",
+                "modelName": "Gemini 3.5 Flash",
+                "sourceRef": "AI Models Competitive Research!P10"
+              },
+              {
+                "kind": "benchmark",
+                "label": "instruction-following evaluations",
+                "value": "81.3%",
+                "modelName": "Grok 4.3",
+                "sourceRef": "AI Models Competitive Research!P12"
+              },
+              {
+                "kind": "benchmark",
+                "label": "SWE-Bench Pro",
+                "value": "59.0%",
+                "modelName": "MiniMax-M3",
+                "sourceRef": "AI Models Competitive Research!P19"
+              },
+              {
+                "kind": "benchmark",
+                "label": "Terminal-Bench 2.1",
+                "value": "66.0%",
+                "modelName": "MiniMax-M3",
+                "sourceRef": "AI Models Competitive Research!P19"
+              },
+              {
+                "kind": "benchmark",
+                "label": "SWE-fficiency",
+                "value": "34.8%",
+                "modelName": "MiniMax-M3",
+                "sourceRef": "AI Models Competitive Research!P19"
+              },
+              {
+                "kind": "benchmark",
+                "label": "KernelBench Hard",
+                "value": "28.8%",
+                "modelName": "MiniMax-M3",
+                "sourceRef": "AI Models Competitive Research!P19"
+              },
+              {
+                "kind": "benchmark",
+                "label": "MCP Atlas",
+                "value": "74.2%",
+                "modelName": "MiniMax-M3",
+                "sourceRef": "AI Models Competitive Research!P19"
+              },
+              {
+                "kind": "benchmark",
+                "label": "Kimi Code Bench v2",
+                "value": "62%",
+                "modelName": "Kimi K2.7 Code",
+                "sourceRef": "AI Models Competitive Research!P20"
+              },
+              {
+                "kind": "benchmark",
+                "label": "Program Bench",
+                "value": "53.6%",
+                "modelName": "Kimi K2.7 Code",
+                "sourceRef": "AI Models Competitive Research!P20"
+              },
+              {
+                "kind": "benchmark",
+                "label": "Kimi Claw 24/7 Bench",
+                "value": "46.9%",
+                "modelName": "Kimi K2.7 Code",
+                "sourceRef": "AI Models Competitive Research!P20"
+              },
+              {
+                "kind": "benchmark",
+                "label": "MCP Mark Verified",
+                "value": "81.1%",
+                "modelName": "Kimi K2.7 Code",
+                "sourceRef": "AI Models Competitive Research!P20"
+              }
+            ],
+            "profiles": [
+              {
+                "agentic": "Yes",
+                "adoption": "Microsoft - Claude Opus 4.8 is now available in Microsoft Foundry, giving developers and enterprises access to Anthropic’s most capable Opus model for coding, agentic tasks, and professional work.\nCursor - Claude Opus 4.8 significantly improves tool-calling efficiency, completing complex coding tasks with fewer steps while maintaining the same intelligence level.\nHarvey - Claude Opus 4.8 achieved the highest score on Harvey’s Legal Agent Benchmark, marking a step-change in accuracy for legal reasoning tasks.",
+                "modelName": "Claude Opus 4.8",
+                "sourceRef": "AI Models Competitive Research!C7:O7",
+                "strengths": "- Strong complex coding and problem-solving\n- Advanced multimodal reasoning\n- Adaptive, context-aware decisioning",
+                "multimodal": "Input: Text, Image, Audio\nOutput: Text, Spreadsheets, Slides, Documents",
+                "description": "- Claude Opus 4.8 is a closed-source model developed by Anthropic (US) and released in late May / early June 2026.\n- It is available for both personal and enterprise use, with adoption currently predominantly enterprise-led, though consumer usage is growing significantly.",
+                "limitations": "- May underperform on open-ended creativity tasks\n- Occasionally exhibits reduced initiative on complex workflows\n- Premium pricing tier",
+                "pricingModel": "Subscription and API pricing\n\nSubscription Pricing:\n'- Free, $0, Casual use, testing, Rate-limited; no Claude Code\n- Pro, $20/mo ($17/mo annual), Daily power users, Standard usage limits\n- Max 5x, $100/mo, Heavy individual users, 5× Pro session capacity\n- Max 20x, $200/mo, Extreme power users / agents, 20× Pro session capacity\n- Team Standard, $25/seat/mo ($20 annual), Collaborative teams, Min. 5 seats\n- Team Premium, $125/seat/mo ($100 annual), Engineering teams + Claude Code, Min. 5 seats\n- Enterprise, Custom (~$20/seat + API), Compliance, governance, scale, Annual billing, custom terms",
+                "primaryUseCase": "- Agentic coding and software development\n- Legal, financial, and enterprise-grade analysis\n- Research synthesis for professional services\n- Workflow orchestration and automation",
+                "enterpriseVersion": "Yes\n(Claude Enterprise)"
+              },
+              {
+                "agentic": "Yes",
+                "modelName": "Claude Fable 5",
+                "sourceRef": "AI Models Competitive Research!C8:O8",
+                "strengths": "Ultra-Long Horizon Autonomy\nState-of-the-Art Visual Reasoning\nSeamless Tool & Agent Orchestration",
+                "multimodal": "-Input: Text, Image, Multi-minute Video\n-Output: Text, Code Blocks",
+                "description": "- Claude Fable 5 is a closed-source model developed by Anthropic (US) and released in June 2026 and after suspension, relaunched in July 2026.\n- It is available for both personal and enterprise use.",
+                "limitations": "High Regulatory Sensitivity\nExtremely High API Costs",
+                "pricingModel": "Subscription-Based Model (Chat & UI Platforms)\nPay-As-You-Go Consumption Model (API Workflows)\nPrompt Caching Discounts",
+                "primaryUseCase": "Autonomous Software Engineering\nLarge-Scale Document Auditing\nUI-to-Code System Overhauls\nComplex Data Extraction",
+                "enterpriseVersion": "Yes\n(Claude Enterprise)"
+              },
+              {
+                "agentic": "Yes",
+                "adoption": "NVIDIA - GPT 5.5 enables teams to build end to end features directly from natural language prompts while drastically reducing debugging and experimentation time.\nCisco - GPT 5.5 helps engineers navigate large-scale codebases with minimal guidance, delivering actionable insights like optimization and security improvements faster.\nLowe’s - GPT 5.5 improves operations with a 25% increase in plant recognition accuracy, along with stronger product matching and more reliable multi-tool agent workflows.",
+                "modelName": "GPT-5.5",
+                "sourceRef": "AI Models Competitive Research!C9:O9",
+                "strengths": "- Advanced reasoning controls and instruction following\n- Strong coding, debugging, and tool integration\n- Mature agentic and workflow capabilities",
+                "multimodal": "Input: Text, Image, Audio, Video\nOutput: Text, Images (via DALL-E 3), Video (via Sora, subscription-dependent)",
+                "description": "- GPT-5.5 is a closed-source model from OpenAI (US), released in April 2026\n- It is available for both personal and enterprise use and has the broadest reach among the listed models, spanning both consumer and enterprise adoption.",
+                "limitations": "- Prone to factual inaccuracies without validation layers\n- Tool-based workflows require orchestration and testing\n- Higher token cost vs. previous versions",
+                "pricingModel": "Subscription and API pricing\n\nSubscription Pricing:\n'- ChatGPT pricing ranges from $0 (Free) to $200/month (Pro),\n- Business at $20–$25 per seat and Enterprise custom.\n- Plus costs $20/month and includes GPT-5.5, Deep Research, Sora, and Agent Mode.\n- Pro splits into two tiers: $100/month (5x Plus limits) and $200/month (20x limits, 1M-token context).\n- Business requires a 2-seat minimum and starts at $20/seat on annual billing.",
+                "primaryUseCase": "- Coding, debugging, and application development\n- Research, analytics, and knowledge work\n- Business productivity and decision support\n- Agent-driven workflows with tool integration",
+                "enterpriseVersion": "Yes\n(ChatGPT Enterprise)"
+              },
+              {
+                "agentic": "Yes",
+                "adoption": "- Salesforce: Salesforce is integrating 3.5 Flash into Agentforce to reliably automate complicated enterprise tasks by deploying multiple subagents that retain context and execute complex, multi-turn tool calling.\n- 2:33\n- Macquarie Bank is piloting how 3.5 Flash can accelerate customer onboarding by reasoning over complex 100+ page documents, retrieving relevant information and making reliable recommendations with low latency.",
+                "modelName": "Gemini 3.5 Flash",
+                "sourceRef": "AI Models Competitive Research!C10:O10",
+                "strengths": "- High-speed, cost-efficient performance\n- Strong multimodal and long-context processing\n- Optimized for large-scale, continuous workloads",
+                "multimodal": "- Input: Text, Image, Audio, Video\n- Output: Text, Image, Audio, Video",
+                "description": "- Gemini 3.5 Flash is a closed-source model developed by Google DeepMind (US) and released on 26 May 2026.\n- It is available for both personal and enterprise use, with strong reach across both segments, especially in the personal/consumer space.",
+                "limitations": "Trails Claude Opus 4.8 and GPT-5.5 on highly complex multi-step reasoning and open-ended planning",
+                "pricingModel": "Subscription and API pricing\n\nSubscription Pricing:\nMonthly Cost: $6.00",
+                "primaryUseCase": "- Everyday tasks\n- Agentic coding\n- Advanced reasoning\n- Multimodal understanding\n- Long context understanding",
+                "enterpriseVersion": "- Gemini Enterprise Agent Platform\n- Gemini Enterprise"
+              },
+              {
+                "agentic": "Yes",
+                "adoption": "Unlike other closed source models, DeepSeek’s adoption is driven by open-source and developer-led deployment, with limited public enterprise collaborations or client case studies disclosed.\nDeepSeek models are hosted and actively used on platforms like Hugging Face, enabling companies to deploy them in production pipelines.",
+                "modelName": "DeepSeek V4",
+                "sourceRef": "AI Models Competitive Research!C11:O11",
+                "strengths": "- Long context logic capabilities\n- Offers Mixture-of-Experts model for Agentic tasks\n- Significantly lower cost per token vs. closed-source frontier models",
+                "multimodal": "Input: Primarily Text (limited multimodal depending on variant)\nOutput: Text",
+                "description": "- DeepSeek V4 is an open-weights model released under the MIT License by DeepSeek (China) on 24 April 2026\n- It is available for both personal and enterprise use, although usage is more heavily skewed toward enterprise deployments, particularly for cost-optimized API and self-hosted use cases.",
+                "limitations": "- High hallucination risk without guardrails\n- Tends to respond confidently in uncertain scenarios\n- Token-intensive modes require cost monitoring\n- Limited multimodal capability",
+                "pricingModel": "API pricing only\n\nDeepSeek does not use a classic “Plus/Pro/Advanced” subscription system. Instead, it combines a free consumer-facing tier, cheap pay-as-you-go API, off-peak discounts, open-source model releases, and integrations inside third-party subscription platforms",
+                "primaryUseCase": "- Cost-sensitive agentic pipelines\n- Regulated industry deployments\n- Document analysis, contract extraction, policy summarization over large corpuses",
+                "enterpriseVersion": "Not a dedicated SKU but enterprise-grade via self-hosted deployment"
+              },
+              {
+                "agentic": "Yes",
+                "adoption": "Pentagon (HQ of US Department of Defense) - The Pentagon is exploring Grok 4.3 for real-time analysis of large, dynamic defense data streams to enable faster, high-confidence decision-making in complex operational scenarios.",
+                "modelName": "Grok 4.3",
+                "sourceRef": "AI Models Competitive Research!C12:O12",
+                "strengths": "- Strong real-time data processing and analysis\n- Advanced multimodal (text, image, video) support\n- Effective for large-scale agentic workflows\n- Optimized for exploratory and high-volume use",
+                "multimodal": "- Input: Text, Image, and Video\n- Output: Text, Pdf, Presentation, Spreadsheets",
+                "description": "- Grok 4.3 is a closed-source model developed by xAI (US) and released on 30 April 2026\n- It is available for both personal and enterprise use, with adoption currently more personal/consumer leaning, though enterprise usage is growing.",
+                "limitations": "- Trails Claude Opus 4.8 in agentic coding benchmarks\n- Always-on chain-of-thought = higher time-to-first-token\n- Limited transparency in enterprise pricing",
+                "pricingModel": "Subscription and API pricing\n\nSubscription Pricing:\n- Basic, Free, Limited, Limited chat models only, Aurora image model, voice input, tasks, projects\nSuperGrok, $30/month, 128,000 tokens, Grok 3 + increased Grok 4, Imagine image model, companions, priority voice\n- SuperGrok Heavy, $300/month, 256,000 tokens, Full Grok 4 + Grok 4 Heavy, Unlimited Grok 3, early feature access\n- B business Plan – $30/seat per month\n- Enterprise Plan – Custom Pricing",
+                "primaryUseCase": "- Real-time market intelligence and insights\n- Sales, marketing, and customer-facing copilots\n- Large document and codebase analysis\n- Government and defense applications",
+                "enterpriseVersion": "Yes (Grok Business and Grok Enterprise)"
+              },
+              {
+                "agentic": "Yes",
+                "adoption": "- NAVER: Builds sovereign AI factory infrastructure and uses Nemotron Ultra to improve scalble, cost-efficient inference",
+                "modelName": "NVIDIA Nemotron 3 Ultra",
+                "sourceRef": "AI Models Competitive Research!C13:O13",
+                "strengths": "- Strong frontier reasoning\n- Optimized for complex agentic workflows\n- Offers multilingual reasoning\n- Pre-training cutoff: September 2025; Post-training cutoff: May 2026",
+                "multimodal": "- Input: Text\n- Output: Text",
+                "description": "- NVIDIA Nemotron 3 Ultra is an open-weight model developed by NVIDIA (US) in June 2026.\n- It is available for enterprise use, and the current adoption is clearly enterprise-led.",
+                "limitations": "- Requires significant infrastructure investment\n- Limited accessibility for end-consumer applications\n- Full multimodal capabilities require the Nano Omni variant",
+                "pricingModel": "API based pricing:\nPay-per-token - billed separately for input and output. No subscription or free tier",
+                "primaryUseCase": "- Long-running enterprise agents\n- Large-codebase analysis\n- Multi-step research\n- Complex coding / reasoning workflows",
+                "enterpriseVersion": "No separate enterprise model version"
+              },
+              {
+                "agentic": "Yes",
+                "adoption": "Mila: Collaborates with Cohere on multilingual AI evaluation for Quebec French nuances",
+                "modelName": "Cohere Command A+",
+                "sourceRef": "AI Models Competitive Research!C14:O14",
+                "strengths": "Reasoning & Agentic workflows\nOffers multilingual support (48 languages)\nMultimodal document processing",
+                "multimodal": "- Input: Text, Image, and Tool use\n- Output:  Text, Reasoning, and Tool use",
+                "description": "- Cohere Command A+ is an open-source model developed by Cohere (Canada) and released in May 2026.\n- It is available for both personal and enterprise use, with adoption currently more enterprise leaning.",
+                "limitations": "128K context window\nNo support for audio or video modalities\nOn-premise deployment requires significant infrastructure (GPU capacity, observability stack, patching, and incident response)",
+                "pricingModel": "Open-source:\nAPI - Usage-based pricing\nOpen-weight - Self-host cost based on infra",
+                "primaryUseCase": "Enterprise copilots\nComplex RAG\nMultimodal document intelligence\nSQL / financial analysis\nSovereign / Private AI agents",
+                "enterpriseVersion": "Cohere North enterprise platform"
+              },
+              {
+                "agentic": "Yes",
+                "adoption": "Unlike closed-source models, Llama 4’s adoption is driven by open-source and developer-led deployments, with limited public enterprise case studies. Still, the adoption is visible across companies such as IDT Corporation, Citi, AWS, Gorilla Logic, among others.",
+                "modelName": "Meta Llama 4 (Scout / Maverick)",
+                "sourceRef": "AI Models Competitive Research!C15:O15",
+                "strengths": "Scout - Positioned around 10M-token context and best-in-class multimodal performance\nMaverick - Positioned around strong reasoning, coding, and multimodal performance",
+                "multimodal": "- Input: Text, Images\n- Output: Text",
+                "description": "- Meta Llama 4 (Scout / Maverick)  is an open-weight model developed by Meta (US) and released in April 2026.\n- It is available for both personal and enterprise use, with strong reach across both segments.",
+                "limitations": "License is not OSI-certified open source\nMaverick requires a full H100 DGX server (8 GPUs) for unquantized on-premise deployment",
+                "pricingModel": "Managed API (pay-per-token) - Consumption-based billing via Meta Llama API\nSelf-hosted (zero token cost)\nCloud marketplace: Oracle Cloud lists Maverick at $0.0018 per 10,000 transactions",
+                "primaryUseCase": "Scout - Very long-context analysis, large document / codebase understanding, and multimodal assistance\nMaverick - More general reasoning, coding, and multimodal assistant use cases with better price/performance",
+                "enterpriseVersion": "No dedicated enterprise SKU"
+              },
+              {
+                "agentic": "Yes",
+                "adoption": "Emmi AI: Accelerates AI-native industry by acquiring Emmi AI to add physics-based modeling and engineering-tool integration.",
+                "modelName": "Mistral Medium 3.5",
+                "sourceRef": "AI Models Competitive Research!C16:O16",
+                "strengths": "Multimodal and Agentic\nCoding-optimized\n256K context, function calling, built-in tools, structured outputs",
+                "multimodal": "- Input: Text, Image, Documents (documents supported via OCR / Document Q&A features in the platform stack)\n- Output: Text, Code, Structured outputs",
+                "description": "- Mistral Medium 3.5  is an open-weights under the MIT license model developed by Mistral AI (France) and released in April 2026.\n- It is available for both personal and enterprise use, with strong enterprise adoption via Hugging Face and open-weight releases.",
+                "limitations": "Revenue-based licensing restriction: Enterprises generating >$20M/month require a commercial Mistral license for self-hosting\nNo native support for audio or video modalities",
+                "pricingModel": "Hybrid (Open-weight + API):\nOpen weights under MIT style license\nPaid API via Mistral platform / partners",
+                "primaryUseCase": "Coding copilots\nRemote coding agents\nDocument analysis\nWorkflow automation & structured-output business workflows",
+                "enterpriseVersion": "Le Chat Enterprise"
+              },
+              {
+                "agentic": "Yes",
+                "modelName": "Qwen3.7-Max",
+                "sourceRef": "AI Models Competitive Research!C17:O17",
+                "strengths": "Versatile agent foundation\nLong-horizon reasoning\nCoding and debugging\nMCP integrations & multi-agent orchestration",
+                "multimodal": "- Input: Text\n- Output: Text",
+                "description": "- Qwen3.7-Max is a closed-source model developed by Alibaba Cloud (China) and released in May 2026.\n- It is available for both personal and enterprise use, with strong enterprise adoption along with growing implementation in consumer apps.",
+                "limitations": "Closed, API-only access at the Max tier\nFull multimodal capabilities (vision and video) available only in Qwen3.7-Plus",
+                "pricingModel": "Closed (API-only via Alibaba Cloud Model Studio / DashScope):\nStrict usage-based pricing\nAdditional discounts: Batch (50%)",
+                "primaryUseCase": "Coding agents\nEnterprise workflow automation\nOffice productivity agents\nMulti-agent orchestration and other long-running autonomous tasks",
+                "enterpriseVersion": "Alibaba Cloud Model Studio + Qwen Cloud"
+              },
+              {
+                "agentic": "Yes",
+                "modelName": "GLM 5.2",
+                "sourceRef": "AI Models Competitive Research!C18:O18",
+                "strengths": "Designed for long-horizon reasoning\nAutonomous software development\nFeatures a stable 1-million-token context window for managing large codebases",
+                "multimodal": "- Input: Text, Source Code\n- Output: Text, Code Generation",
+                "description": "GLM-5.2 is an open-weight model released under a permissive MIT License developed by Zhipu (China) and released in June 2026. It is available for both personal and enterprise use.",
+                "limitations": "No Native Multimodality\nHigh Latency in Reasoning Modes\nMultilingual and Ecosystem Gaps",
+                "pricingModel": "Pay-As-You-Go API Model (First-Party & Third-Party)\nFixed Subscription Model (GLM Coding Plan)\nOpen-Weight Self-Hosting Model (Zero-Token Cost)",
+                "primaryUseCase": "Autonomous Coding Agents\nComplex Business Automation & Tool Chaining\nRepository-Scale Document Analysis",
+                "enterpriseVersion": "GLM 5.2 (distributed on platforms like Hugging Face and similar cloud inference providers)"
+              },
+              {
+                "agentic": "Yes",
+                "modelName": "MiniMax-M3",
+                "sourceRef": "AI Models Competitive Research!C19:O19",
+                "strengths": "Unified Native Multimodality\nHigh-Efficiency Sparse Attention (MSA)",
+                "multimodal": "- Input: Text, Image, Video\n- Output:  Text, Code Generation",
+                "description": "MiniMax-M3 is an open-weight model developed by MiniMax and released in June 2026.  MiniMax-M3 is available for both individual and enterprise use.",
+                "limitations": "Asymmetric output truncation\nImmature global ecosystem & English nuances",
+                "pricingModel": "Pay-As-You-Go API Model\nFixed Monthly Quota Model (MiniMax Token Plan)\nOpen-Weight Self-Hosting Model",
+                "primaryUseCase": "Multimodal understanding\nLong-form video understanding (up to 30 minutes)\nLong-horizon coding tasks (8+ hours)",
+                "enterpriseVersion": "MiniMax offers dedicated enterprise versions distributed through official enterprise platform tiers and specialized partner ecosystems"
+              },
+              {
+                "agentic": "Yes",
+                "modelName": "Kimi K2.7 Code",
+                "sourceRef": "AI Models Competitive Research!C20:O20",
+                "strengths": "Advanced Reasoning Efficiency\nLong-Horizon Software Engineering\nMulti-Agent Orchestration",
+                "multimodal": "- Input: Text, Image, and Video\n- Output: Text, Code",
+                "description": "- Kimi K2.7 Code  is an open-weights under the MIT license model developed by Moonshot AI (China) and released in June 2026.\n- It is available for both personal and enterprise use.",
+                "limitations": "Higher Output Token Consumption\nContext Degradation with Video",
+                "pricingModel": "Pay-As-You-Go Billing\nMulti-Tier Token Pricing\nContext Caching Discounts",
+                "primaryUseCase": "End-to-End Code Generation\nAutomated Code Auditing\nMulti-Agent DevOps Pipelines",
+                "enterpriseVersion": "Kimi Business"
+              }
+            ],
+            "nameNotes": [
+              {
+                "name": "Qwen3.6",
+                "note": "비용 분석표의 업무 블록 4개에서 Qwen3.7-Plus와 같은 단가(입력 0.276, 출력 1.101)로 기록되어 있고, GPU 대안의 모델 표기에도 있다. 그러나 같은 모델인지 원문으로 확인할 수 없으므로 Qwen3.6-Flash나 Qwen3.7-Plus에 연결하지 않았다."
+              },
+              {
+                "name": "Sarvam-105B",
+                "note": "비용 분석표에만 있고 모델 단가표에는 없다."
+              },
+              {
+                "name": "DeepSeek V4",
+                "note": "DeepSeek-V4-Flash와 DeepSeek-V4-Pro를 함께 설명하는 조사 기록이다. 원문 단가는 V4-Flash 입력 $0.14(캐시 미적중), $0.014(캐시 적중), 출력 $0.28이고, V4-Pro 입력 $0.435(캐시 미적중), $0.044(캐시 적중), 출력 $0.87이다."
+              },
+              {
+                "name": "Meta Llama 4 (Scout / Maverick)",
+                "note": "Llama 4 Scout와 Llama 4 Maverick을 함께 설명하는 조사 기록이다. 원문 단가는 Scout 입력 $0.10, 출력 $0.30이고, Maverick 입력 $0.15, 출력 $0.60이다."
+              }
+            ],
+            "releaseId": "pub-20260930-028ac2d57c99",
+            "sourceNote": "원본 워크북 'AI Tokenomics and AI Source Model Cost Analysis Research.xlsx'의 모델 단가표(AI Source Model Cost Data Colle), 비용 분석표(Cost Analysis), 모델 조사표(AI Models Competitive Research)에서 옮겼다. 문자열 값은 원문 표기이며, 워크북은 측정일을 기록하지 않는다. 또한 비용 분석표는 Nemotron 3 Ultra, DeepSeek‑V4‑Pro, Llama 4 Maverick의 단가가 NeoCloud API 단가이고, 다른 공개 가중치 모델은 개발사 API 단가라고 기록한다(Cost Analysis!B18).",
+            "priceRecords": [
+              {
+                "source": "model_price_sheet",
+                "modelName": "Claude Haiku 4.5",
+                "sourceRef": "AI Source Model Cost Data Colle!H10:I10",
+                "inputPerMillion": "1",
+                "outputPerMillion": "5"
+              },
+              {
+                "source": "model_price_sheet",
+                "modelName": "Claude Sonnet 4.6",
+                "sourceRef": "AI Source Model Cost Data Colle!H11:I11",
+                "inputPerMillion": "3",
+                "outputPerMillion": "15"
+              },
+              {
+                "source": "model_price_sheet",
+                "modelName": "Claude Opus 4.8",
+                "sourceRef": "AI Source Model Cost Data Colle!H12:I12",
+                "inputPerMillion": "5",
+                "outputPerMillion": "25"
+              },
+              {
+                "source": "model_price_sheet",
+                "modelName": "Claude Fable 5",
+                "sourceRef": "AI Source Model Cost Data Colle!H13:I13",
+                "inputPerMillion": "10",
+                "outputPerMillion": "50"
+              },
+              {
+                "source": "model_price_sheet",
+                "modelName": "GPT-5.4 mini",
+                "sourceRef": "AI Source Model Cost Data Colle!H14:I14",
+                "inputPerMillion": "0.75",
+                "outputPerMillion": "4.5"
+              },
+              {
+                "source": "model_price_sheet",
+                "modelName": "GPT-5.4",
+                "sourceRef": "AI Source Model Cost Data Colle!H15:I15",
+                "inputPerMillion": "2.5",
+                "outputPerMillion": "15"
+              },
+              {
+                "source": "model_price_sheet",
+                "modelName": "GPT-5.5",
+                "sourceRef": "AI Source Model Cost Data Colle!H16:I16",
+                "inputPerMillion": "5",
+                "outputPerMillion": "30"
+              },
+              {
+                "source": "model_price_sheet",
+                "modelName": "Gemini 3.1 Flash‑Lite",
+                "sourceRef": "AI Source Model Cost Data Colle!H17:I17",
+                "inputPerMillion": "0.25",
+                "outputPerMillion": "1.5"
+              },
+              {
+                "source": "model_price_sheet",
+                "modelName": "Gemini 3.5 Flash",
+                "sourceRef": "AI Source Model Cost Data Colle!H18:I18",
+                "inputPerMillion": "1.5",
+                "outputPerMillion": "9"
+              },
+              {
+                "source": "model_price_sheet",
+                "modelName": "Gemini 3.1 Pro",
+                "sourceRef": "AI Source Model Cost Data Colle!H19:I19",
+                "inputPerMillion": "2",
+                "outputPerMillion": "12"
+              },
+              {
+                "source": "model_price_sheet",
+                "modelName": "DeepSeek‑V4‑Flash",
+                "sourceRef": "AI Source Model Cost Data Colle!H20:I20",
+                "inputPerMillion": "0.14",
+                "outputPerMillion": "0.28"
+              },
+              {
+                "source": "model_price_sheet",
+                "modelName": "DeepSeek‑V4‑Pro",
+                "sourceRef": "AI Source Model Cost Data Colle!H21:I21",
+                "inputPerMillion": "0.435",
+                "outputPerMillion": "0.87"
+              },
+              {
+                "source": "model_price_sheet",
+                "modelName": "Grok Build 0.1",
+                "sourceRef": "AI Source Model Cost Data Colle!H22:I22",
+                "inputPerMillion": "1",
+                "outputPerMillion": "2"
+              },
+              {
+                "source": "model_price_sheet",
+                "modelName": "Grok 4.3",
+                "sourceRef": "AI Source Model Cost Data Colle!H23:I23",
+                "inputPerMillion": "1.25",
+                "outputPerMillion": "2.5"
+              },
+              {
+                "source": "model_price_sheet",
+                "modelName": "Nemotron 3 Nano",
+                "sourceRef": "AI Source Model Cost Data Colle!H24:I24",
+                "inputPerMillion": "0.05",
+                "outputPerMillion": "0.2"
+              },
+              {
+                "source": "model_price_sheet",
+                "modelName": "Nemotron 3 Super",
+                "sourceRef": "AI Source Model Cost Data Colle!H25:I25",
+                "inputPerMillion": "0.09",
+                "outputPerMillion": "0.45"
+              },
+              {
+                "source": "model_price_sheet",
+                "modelName": "Nemotron 3 Ultra",
+                "sourceRef": "AI Source Model Cost Data Colle!H26:I26",
+                "inputPerMillion": "5",
+                "outputPerMillion": "2.5"
+              },
+              {
+                "source": "model_price_sheet",
+                "modelName": "Command R7B",
+                "sourceRef": "AI Source Model Cost Data Colle!H27:I27",
+                "inputPerMillion": "0.0375",
+                "outputPerMillion": "0.15"
+              },
+              {
+                "source": "model_price_sheet",
+                "modelName": "Command A+",
+                "sourceRef": "AI Source Model Cost Data Colle!H28:I28",
+                "inputPerMillion": "2.5",
+                "outputPerMillion": "10"
+              },
+              {
+                "source": "model_price_sheet",
+                "modelName": "Llama 3.1 8B",
+                "sourceRef": "AI Source Model Cost Data Colle!H29:I29",
+                "inputPerMillion": "0.02",
+                "outputPerMillion": "0.03"
+              },
+              {
+                "source": "model_price_sheet",
+                "modelName": "Llama 4 Scout",
+                "sourceRef": "AI Source Model Cost Data Colle!H30:I30",
+                "inputPerMillion": "0.1",
+                "outputPerMillion": "0.3"
+              },
+              {
+                "source": "model_price_sheet",
+                "modelName": "Llama 4 Maverick",
+                "sourceRef": "AI Source Model Cost Data Colle!H31:I31",
+                "inputPerMillion": "0.15",
+                "outputPerMillion": "0.6"
+              },
+              {
+                "source": "model_price_sheet",
+                "modelName": "Mistral Small 4",
+                "sourceRef": "AI Source Model Cost Data Colle!H32:I32",
+                "inputPerMillion": "0.15",
+                "outputPerMillion": "0.6"
+              },
+              {
+                "source": "model_price_sheet",
+                "modelName": "Mistral Large 3",
+                "sourceRef": "AI Source Model Cost Data Colle!H33:I33",
+                "inputPerMillion": "0.5",
+                "outputPerMillion": "1.5"
+              },
+              {
+                "source": "model_price_sheet",
+                "modelName": "Mistral Medium 3.5",
+                "sourceRef": "AI Source Model Cost Data Colle!H34:I34",
+                "inputPerMillion": "1.5",
+                "outputPerMillion": "7.5"
+              },
+              {
+                "source": "model_price_sheet",
+                "modelName": "Qwen3.6-Flash",
+                "sourceRef": "AI Source Model Cost Data Colle!H35:I35",
+                "inputPerMillion": "0.19",
+                "outputPerMillion": "1.13"
+              },
+              {
+                "source": "model_price_sheet",
+                "modelName": "Qwen3.7-Plus",
+                "sourceRef": "AI Source Model Cost Data Colle!H36:I36",
+                "inputPerMillion": "0.32",
+                "outputPerMillion": "1.28"
+              },
+              {
+                "source": "model_price_sheet",
+                "modelName": "Qwen3.7-Max",
+                "sourceRef": "AI Source Model Cost Data Colle!H37:I37",
+                "inputPerMillion": "1.25",
+                "outputPerMillion": "3.75"
+              },
+              {
+                "source": "model_price_sheet",
+                "modelName": "GLM 5",
+                "sourceRef": "AI Source Model Cost Data Colle!H38:I38",
+                "inputPerMillion": "1",
+                "outputPerMillion": "3.2"
+              },
+              {
+                "source": "model_price_sheet",
+                "modelName": "GLM 5.2",
+                "sourceRef": "AI Source Model Cost Data Colle!H39:I39",
+                "inputPerMillion": "1.4",
+                "outputPerMillion": "4.4"
+              },
+              {
+                "source": "model_price_sheet",
+                "modelName": "MiniMax-M2.7",
+                "sourceRef": "AI Source Model Cost Data Colle!H40:I40",
+                "inputPerMillion": "0.3",
+                "outputPerMillion": "1.2"
+              },
+              {
+                "source": "model_price_sheet",
+                "modelName": "MiniMax-M3",
+                "sourceRef": "AI Source Model Cost Data Colle!H41:I41",
+                "inputPerMillion": "0.6",
+                "outputPerMillion": "2.4"
+              },
+              {
+                "source": "model_price_sheet",
+                "modelName": "Kimi-k2.5",
+                "sourceRef": "AI Source Model Cost Data Colle!H42:I42",
+                "inputPerMillion": "0.6",
+                "outputPerMillion": "3"
+              },
+              {
+                "source": "model_price_sheet",
+                "modelName": "Kimi K2.7 Code",
+                "sourceRef": "AI Source Model Cost Data Colle!H43:I43",
+                "inputPerMillion": "0.9",
+                "outputPerMillion": "4"
+              },
+              {
+                "note": "업무 블록 4개(행 21, 56, 90, 124)에 같은 단가로 기록되어 있다.",
+                "source": "cost_analysis",
+                "modelName": "Claude Haiku 4.5",
+                "sourceRef": "Cost Analysis!G21:H21",
+                "inputPerMillion": "1",
+                "outputPerMillion": "5"
+              },
+              {
+                "note": "업무 블록 6개(행 22, 57, 91, 125, 158, 185)에 같은 단가로 기록되어 있다.",
+                "source": "cost_analysis",
+                "modelName": "Claude Sonnet 4.6",
+                "sourceRef": "Cost Analysis!G22:H22",
+                "inputPerMillion": "3",
+                "outputPerMillion": "15"
+              },
+              {
+                "note": "업무 블록 8개(행 23, 58, 92, 126, 159, 186, 204, 219)에 같은 단가로 기록되어 있다.",
+                "source": "cost_analysis",
+                "modelName": "Claude Opus 4.8",
+                "sourceRef": "Cost Analysis!G23:H23",
+                "inputPerMillion": "5",
+                "outputPerMillion": "25"
+              },
+              {
+                "note": "업무 블록 8개(행 24, 59, 93, 127, 160, 187, 205, 220)에 같은 단가로 기록되어 있다.",
+                "source": "cost_analysis",
+                "modelName": "Claude Fable 5",
+                "sourceRef": "Cost Analysis!G24:H24",
+                "inputPerMillion": "10",
+                "outputPerMillion": "50"
+              },
+              {
+                "note": "업무 블록 4개(행 25, 60, 94, 128)에 같은 단가로 기록되어 있다.",
+                "source": "cost_analysis",
+                "modelName": "GPT-5.4 mini",
+                "sourceRef": "Cost Analysis!G25:H25",
+                "inputPerMillion": "0.75",
+                "outputPerMillion": "4.5"
+              },
+              {
+                "note": "업무 블록 6개(행 26, 61, 95, 129, 161, 188)에 같은 단가로 기록되어 있다.",
+                "source": "cost_analysis",
+                "modelName": "GPT-5.4",
+                "sourceRef": "Cost Analysis!G26:H26",
+                "inputPerMillion": "2.5",
+                "outputPerMillion": "15"
+              },
+              {
+                "note": "업무 블록 8개(행 27, 62, 96, 130, 162, 189, 206, 221)에 같은 단가로 기록되어 있다.",
+                "source": "cost_analysis",
+                "modelName": "GPT-5.5",
+                "sourceRef": "Cost Analysis!G27:H27",
+                "inputPerMillion": "5",
+                "outputPerMillion": "30"
+              },
+              {
+                "note": "업무 블록 6개(행 28, 63, 97, 131, 163, 190)에 같은 단가로 기록되어 있다.",
+                "source": "cost_analysis",
+                "modelName": "Gemini 3.1 Flash‑Lite",
+                "sourceRef": "Cost Analysis!G28:H28",
+                "inputPerMillion": "0.25",
+                "outputPerMillion": "1.5"
+              },
+              {
+                "note": "업무 블록 6개(행 29, 64, 98, 132, 164, 191)에 같은 단가로 기록되어 있다.",
+                "source": "cost_analysis",
+                "modelName": "Gemini 3.5 Flash",
+                "sourceRef": "Cost Analysis!G29:H29",
+                "inputPerMillion": "1.5",
+                "outputPerMillion": "9"
+              },
+              {
+                "note": "업무 블록 8개(행 30, 65, 99, 133, 165, 192, 207, 222)에 같은 단가로 기록되어 있다.",
+                "source": "cost_analysis",
+                "modelName": "Gemini 3.1 Pro",
+                "sourceRef": "Cost Analysis!G30:H30",
+                "inputPerMillion": "2",
+                "outputPerMillion": "12"
+              },
+              {
+                "note": "업무 블록 5개(행 31, 66, 100, 134, 166)에 같은 단가로 기록되어 있다.",
+                "source": "cost_analysis",
+                "modelName": "DeepSeek‑V4‑Flash",
+                "sourceRef": "Cost Analysis!G31:H31",
+                "inputPerMillion": "0.14",
+                "outputPerMillion": "0.28"
+              },
+              {
+                "note": "업무 블록 8개(행 32, 67, 101, 135, 167, 193, 208, 223)에 같은 단가로 기록되어 있다. 또한 비용 분석표의 설명(Cost Analysis!B18)은 이 모델의 단가가 NeoCloud API 단가라고 기록한다.",
+                "source": "cost_analysis",
+                "modelName": "DeepSeek‑V4‑Pro",
+                "sourceRef": "Cost Analysis!G32:H32",
+                "inputPerMillion": "2.1",
+                "outputPerMillion": "4.4"
+              },
+              {
+                "note": "업무 블록 8개(행 33, 68, 102, 136, 168, 194, 209, 224)에 같은 단가로 기록되어 있다.",
+                "source": "cost_analysis",
+                "modelName": "Grok Build 0.1",
+                "sourceRef": "Cost Analysis!G33:H33",
+                "inputPerMillion": "1",
+                "outputPerMillion": "2"
+              },
+              {
+                "note": "업무 블록 8개(행 34, 69, 103, 137, 169, 195, 210, 225)에 같은 단가로 기록되어 있다.",
+                "source": "cost_analysis",
+                "modelName": "Grok 4.3",
+                "sourceRef": "Cost Analysis!G34:H34",
+                "inputPerMillion": "1.25",
+                "outputPerMillion": "2.5"
+              },
+              {
+                "note": "업무 블록 4개(행 35, 70, 104, 138)에 같은 단가로 기록되어 있다.",
+                "source": "cost_analysis",
+                "modelName": "Nemotron 3 Nano",
+                "sourceRef": "Cost Analysis!G35:H35",
+                "inputPerMillion": "0.05",
+                "outputPerMillion": "0.2"
+              },
+              {
+                "note": "업무 블록 5개(행 36, 71, 105, 139, 170)에 같은 단가로 기록되어 있다.",
+                "source": "cost_analysis",
+                "modelName": "Nemotron 3 Super",
+                "sourceRef": "Cost Analysis!G36:H36",
+                "inputPerMillion": "0.08",
+                "outputPerMillion": "0.45"
+              },
+              {
+                "note": "업무 블록 7개(행 37, 72, 106, 140, 171, 211, 226)에 같은 단가로 기록되어 있다. 또한 비용 분석표의 설명(Cost Analysis!B18)은 이 모델의 단가가 NeoCloud API 단가라고 기록한다.",
+                "source": "cost_analysis",
+                "modelName": "Nemotron 3 Ultra",
+                "sourceRef": "Cost Analysis!G37:H37",
+                "inputPerMillion": "0.6",
+                "outputPerMillion": "3.6"
+              },
+              {
+                "note": "업무 블록 4개(행 38, 73, 107, 141)에 같은 단가로 기록되어 있다.",
+                "source": "cost_analysis",
+                "modelName": "Command R7B",
+                "sourceRef": "Cost Analysis!G38:H38",
+                "inputPerMillion": "0.0375",
+                "outputPerMillion": "0.15"
+              },
+              {
+                "note": "업무 블록 8개(행 39, 74, 108, 142, 172, 196, 212, 227)에 같은 단가로 기록되어 있다.",
+                "source": "cost_analysis",
+                "modelName": "Command A+",
+                "sourceRef": "Cost Analysis!G39:H39",
+                "inputPerMillion": "2.5",
+                "outputPerMillion": "10"
+              },
+              {
+                "note": "업무 블록 4개(행 40, 75, 109, 143)에 같은 단가로 기록되어 있다.",
+                "source": "cost_analysis",
+                "modelName": "Llama 3.1 8B",
+                "sourceRef": "Cost Analysis!G40:H40",
+                "inputPerMillion": "0.02",
+                "outputPerMillion": "0.03"
+              },
+              {
+                "note": "업무 블록 6개(행 41, 76, 110, 144, 173, 197)에 같은 단가로 기록되어 있다.",
+                "source": "cost_analysis",
+                "modelName": "Llama 4 Scout",
+                "sourceRef": "Cost Analysis!G41:H41",
+                "inputPerMillion": "0.1",
+                "outputPerMillion": "0.3"
+              },
+              {
+                "note": "업무 블록 8개(행 42, 77, 111, 145, 174, 198, 213, 228)에 같은 단가로 기록되어 있다. 또한 비용 분석표의 설명(Cost Analysis!B18)은 이 모델의 단가가 NeoCloud API 단가라고 기록한다.",
+                "source": "cost_analysis",
+                "modelName": "Llama 4 Maverick",
+                "sourceRef": "Cost Analysis!G42:H42",
+                "inputPerMillion": "0.27",
+                "outputPerMillion": "0.85"
+              },
+              {
+                "note": "업무 블록 4개(행 43, 78, 112, 146)에 같은 단가로 기록되어 있다.",
+                "source": "cost_analysis",
+                "modelName": "Mistral Small 4",
+                "sourceRef": "Cost Analysis!G43:H43",
+                "inputPerMillion": "0.15",
+                "outputPerMillion": "0.6"
+              },
+              {
+                "note": "업무 블록 6개(행 44, 79, 113, 147, 175, 199)에 같은 단가로 기록되어 있다.",
+                "source": "cost_analysis",
+                "modelName": "Mistral Large 3",
+                "sourceRef": "Cost Analysis!G44:H44",
+                "inputPerMillion": "0.5",
+                "outputPerMillion": "1.5"
+              },
+              {
+                "note": "업무 블록 8개(행 45, 80, 114, 148, 176, 200, 214, 229)에 같은 단가로 기록되어 있다.",
+                "source": "cost_analysis",
+                "modelName": "Mistral Medium 3.5",
+                "sourceRef": "Cost Analysis!G45:H45",
+                "inputPerMillion": "1.5",
+                "outputPerMillion": "7.5"
+              },
+              {
+                "note": "업무 블록 4개(행 46, 81, 115, 149)에 같은 단가로 기록되어 있다.",
+                "source": "cost_analysis",
+                "modelName": "Qwen3.6-Flash",
+                "sourceRef": "Cost Analysis!G46:H46",
+                "inputPerMillion": "0.165",
+                "outputPerMillion": "0.99"
+              },
+              {
+                "source": "cost_analysis",
+                "modelName": "Qwen3.7-Plus",
+                "sourceRef": "Cost Analysis!G47:H47",
+                "inputPerMillion": "0.276",
+                "outputPerMillion": "1.101"
+              },
+              {
+                "note": "업무 블록 7개(행 48, 83, 117, 151, 178, 215, 230)에 같은 단가로 기록되어 있다.",
+                "source": "cost_analysis",
+                "modelName": "Qwen3.7-Max",
+                "sourceRef": "Cost Analysis!G48:H48",
+                "inputPerMillion": "1.65",
+                "outputPerMillion": "4.951"
+              },
+              {
+                "note": "업무 블록 5개(행 49, 84, 118, 152, 179)에 같은 단가로 기록되어 있다.",
+                "source": "cost_analysis",
+                "modelName": "GLM 5",
+                "sourceRef": "Cost Analysis!G49:H49",
+                "inputPerMillion": "1",
+                "outputPerMillion": "3.2"
+              },
+              {
+                "note": "업무 블록 7개(행 50, 85, 119, 153, 180, 216, 231)에 같은 단가로 기록되어 있다.",
+                "source": "cost_analysis",
+                "modelName": "GLM 5.2",
+                "sourceRef": "Cost Analysis!G50:H50",
+                "inputPerMillion": "1.4",
+                "outputPerMillion": "4.4"
+              },
+              {
+                "note": "업무 블록 5개(행 51, 86, 120, 154, 181)에 같은 단가로 기록되어 있다.",
+                "source": "cost_analysis",
+                "modelName": "MiniMax-M2.7",
+                "sourceRef": "Cost Analysis!G51:H51",
+                "inputPerMillion": "0.3",
+                "outputPerMillion": "1.2"
+              },
+              {
+                "note": "업무 블록 8개(행 52, 87, 121, 155, 182, 201, 217, 232)에 같은 단가로 기록되어 있다.",
+                "source": "cost_analysis",
+                "modelName": "MiniMax-M3",
+                "sourceRef": "Cost Analysis!G52:H52",
+                "inputPerMillion": "0.6",
+                "outputPerMillion": "2.4"
+              },
+              {
+                "source": "cost_analysis",
+                "modelName": "Sarvam-105B",
+                "sourceRef": "Cost Analysis!G53:H53",
+                "inputPerMillion": "0.042",
+                "outputPerMillion": "0.17"
+              },
+              {
+                "note": "업무 블록 6개(행 54, 88, 122, 156, 183, 202)에 같은 단가로 기록되어 있다.",
+                "source": "cost_analysis",
+                "modelName": "Kimi-k2.5",
+                "sourceRef": "Cost Analysis!G54:H54",
+                "inputPerMillion": "0.6",
+                "outputPerMillion": "3"
+              },
+              {
+                "note": "업무 블록 8개(행 55, 89, 123, 157, 184, 203, 218, 233)에 같은 단가로 기록되어 있다.",
+                "source": "cost_analysis",
+                "modelName": "Kimi K2.7 Code",
+                "sourceRef": "Cost Analysis!G55:H55",
+                "inputPerMillion": "0.9",
+                "outputPerMillion": "4"
+              },
+              {
+                "note": "업무 블록 4개(행 82, 116, 150, 177)에 같은 단가로 기록되어 있다.",
+                "source": "cost_analysis",
+                "modelName": "Qwen3.6",
+                "sourceRef": "Cost Analysis!G82:H82",
+                "inputPerMillion": "0.276",
+                "outputPerMillion": "1.101"
+              },
+              {
+                "source": "research",
+                "modelName": "Claude Opus 4.8",
+                "sourceRef": "AI Models Competitive Research!L7:M7",
+                "inputPerMillion": "5",
+                "outputPerMillion": "25"
+              },
+              {
+                "source": "research",
+                "modelName": "Claude Fable 5",
+                "sourceRef": "AI Models Competitive Research!L8:M8",
+                "inputPerMillion": "10",
+                "outputPerMillion": "50"
+              },
+              {
+                "source": "research",
+                "modelName": "GPT-5.5",
+                "sourceRef": "AI Models Competitive Research!L9:M9",
+                "inputPerMillion": "5",
+                "outputPerMillion": "30"
+              },
+              {
+                "source": "research",
+                "modelName": "Gemini 3.5 Flash",
+                "sourceRef": "AI Models Competitive Research!L10:M10",
+                "inputPerMillion": "1.5",
+                "outputPerMillion": "9"
+              },
+              {
+                "source": "research",
+                "modelName": "Grok 4.3",
+                "sourceRef": "AI Models Competitive Research!L12:M12",
+                "inputPerMillion": "1.25",
+                "outputPerMillion": "2.5"
+              },
+              {
+                "source": "research",
+                "modelName": "NVIDIA Nemotron 3 Ultra",
+                "sourceRef": "AI Models Competitive Research!L13:M13",
+                "inputPerMillion": "0.5",
+                "outputPerMillion": "2.5"
+              },
+              {
+                "source": "research",
+                "modelName": "Cohere Command A+",
+                "sourceRef": "AI Models Competitive Research!L14:M14",
+                "inputPerMillion": "2.5",
+                "outputPerMillion": "10"
+              },
+              {
+                "source": "research",
+                "modelName": "Mistral Medium 3.5",
+                "sourceRef": "AI Models Competitive Research!L16:M16",
+                "inputPerMillion": "1.5",
+                "outputPerMillion": "7.5"
+              },
+              {
+                "source": "research",
+                "modelName": "Qwen3.7-Max",
+                "sourceRef": "AI Models Competitive Research!L17:M17",
+                "inputPerMillion": "1.25",
+                "outputPerMillion": "3.75"
+              },
+              {
+                "source": "research",
+                "modelName": "GLM 5.2",
+                "sourceRef": "AI Models Competitive Research!L18:M18",
+                "inputPerMillion": "1.4",
+                "outputPerMillion": "4.4"
+              },
+              {
+                "source": "research",
+                "modelName": "MiniMax-M3",
+                "sourceRef": "AI Models Competitive Research!L19:M19",
+                "inputPerMillion": "0.6",
+                "outputPerMillion": "2.4"
+              },
+              {
+                "source": "research",
+                "modelName": "Kimi K2.7 Code",
+                "sourceRef": "AI Models Competitive Research!L20:M20",
+                "inputPerMillion": "0.9",
+                "outputPerMillion": "4"
+              }
+            ],
+            "schemaVersion": 1
+          }
+        }
+      }
+    ],
+    "contentHash": "04546772c968082f6fb313948ed98d70775376c58b9504abc83cc6674d09c37c"
+  },
+  "input": {
+    "schemaVersion": 3,
+    "releaseId": "pub-20260930-028ac2d57c99",
+    "workloadSetId": "enterprise",
+    "pricingCondition": "reserved_1_year",
+    "periods": [
+      {
+        "periodId": "Y1",
+        "employees": "6000"
+      },
+      {
+        "periodId": "Y2",
+        "employees": "30000"
+      },
+      {
+        "periodId": "Y3",
+        "employees": "90000"
+      }
+    ],
+    "workloads": [
+      {
+        "workloadId": "productivity",
+        "requiredTier": "basic",
+        "dataRequirement": "any",
+        "participationRates": {
+          "Y1": "0.8",
+          "Y2": "0.8",
+          "Y3": "0.8"
+        }
+      },
+      {
+        "workloadId": "data-analysis",
+        "requiredTier": "balanced",
+        "dataRequirement": "any",
+        "participationRates": {
+          "Y1": "0.5",
+          "Y2": "0.5",
+          "Y3": "0.5"
+        }
+      },
+      {
+        "workloadId": "research",
+        "requiredTier": "balanced",
+        "dataRequirement": "any",
+        "participationRates": {
+          "Y1": "0.3",
+          "Y2": "0.3",
+          "Y3": "0.3"
+        }
+      },
+      {
+        "workloadId": "agentic",
+        "requiredTier": "flagship",
+        "dataRequirement": "any",
+        "participationRates": {
+          "Y1": "0.02",
+          "Y2": "0.03",
+          "Y3": "0.03"
+        }
+      }
+    ],
+    "selection": {
+      "agentic": "open-api-flagship",
+      "research": "neocloud-a100",
+      "productivity": "open-api-basic",
+      "data-analysis": "open-api-balanced"
+    },
+    "baselineSelection": {
+      "agentic": "closed-api-flagship",
+      "research": "closed-api-balanced",
+      "productivity": "closed-api-basic",
+      "data-analysis": "closed-api-balanced"
+    }
+  },
+  "events": [
+    {
+      "code": "run_validated",
+      "details": {
+        "automaticCount": 1,
+        "candidateCount": 10,
+        "reviewRequired": false
+      },
+      "created_at": "2026-09-30T03:00:00.000Z"
+    },
+    {
+      "code": "catalog_published",
+      "details": {
+        "stage": "manifest",
+        "reason": null,
+        "status": "running",
+        "releaseId": "pub-20260930-028ac2d57c99",
+        "snapshotId": null,
+        "changeSetId": "826d2766-f79f-4c79-b267-4a707fdecde4"
+      },
+      "created_at": "2026-09-30T03:00:00.000Z"
+    },
+    {
+      "code": "manifest_ready",
+      "details": {
+        "stage": "complete",
+        "reason": null,
+        "status": "completed",
+        "releaseId": "pub-20260930-028ac2d57c99",
+        "snapshotId": "8e998ee4-6377-4db8-8fed-4c2c8124ccd4",
+        "changeSetId": "826d2766-f79f-4c79-b267-4a707fdecde4"
+      },
+      "created_at": "2026-09-30T03:00:00.000Z"
+    },
+    {
+      "code": "publication_prepared",
+      "details": {
+        "stage": "publication",
+        "reason": null,
+        "status": "running",
+        "releaseId": null,
+        "snapshotId": null,
+        "changeSetId": "826d2766-f79f-4c79-b267-4a707fdecde4"
+      },
+      "created_at": "2026-09-30T03:00:00.000Z"
+    }
+  ]
+}

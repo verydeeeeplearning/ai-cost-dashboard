@@ -1,0 +1,278 @@
+{
+  "schemaVersion": "tso-implementation-plan-validation/1",
+  "asOf": "2026-10-13",
+  "checkedAtUtc": "2026-10-12T17:48:31.763671+00:00",
+  "status": "plan_document_checks_passed_not_runtime",
+  "planRef": "../PLAN_token-supply-chain-optimization.md",
+  "scopeAuthority": "../../design/token-supply-chain-optimization/scope-decisions.json",
+  "currentWorktree": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration",
+  "currentBranch": "codex/windows-enterprise-integration",
+  "counts": {
+    "tasks": 24,
+    "phases": {
+      "DP1": 7,
+      "DP2": 7,
+      "DP3": 6,
+      "DP4": 4
+    },
+    "currentCoreResponsibilities": 9,
+    "newHTTPProposals": 4,
+    "analysisPresentationPurposes": 7,
+    "currentAcceptance": 64,
+    "retiredAcceptance": 16,
+    "commonGuardrails": 16,
+    "taskCards": 24,
+    "csvRows": 64,
+    "knownExistingFiles": 30,
+    "planMarkdownFiles": 7,
+    "localLinks": 85,
+    "documentChecks": 27,
+    "runtimeChecks": 0
+  },
+  "checks": [
+    {
+      "check": "24_unique_tasks_I01_to_I24",
+      "passed": true
+    },
+    {
+      "check": "4_phases_7_7_6_4",
+      "passed": true,
+      "detail": {
+        "DP1": 7,
+        "DP2": 7,
+        "DP3": 6,
+        "DP4": 4
+      }
+    },
+    {
+      "check": "all_planned_no_execution_evidence",
+      "passed": true
+    },
+    {
+      "check": "dependencies_exist_and_acyclic",
+      "passed": true,
+      "detail": {
+        "invalid": [],
+        "topologicalOrder": [
+          "TSC-I01",
+          "TSC-I02",
+          "TSC-I03",
+          "TSC-I05",
+          "TSC-I04",
+          "TSC-I06",
+          "TSC-I07",
+          "TSC-I15",
+          "TSC-I16",
+          "TSC-I17",
+          "TSC-I08",
+          "TSC-I09",
+          "TSC-I10",
+          "TSC-I12",
+          "TSC-I11",
+          "TSC-I13",
+          "TSC-I19",
+          "TSC-I14",
+          "TSC-I18",
+          "TSC-I20",
+          "TSC-I21",
+          "TSC-I22",
+          "TSC-I23",
+          "TSC-I24"
+        ],
+        "unresolved": []
+      }
+    },
+    {
+      "check": "I16_requires_registered_requirement_result_and_cost",
+      "passed": true
+    },
+    {
+      "check": "I18_closes_capacity_supply_cash",
+      "passed": true
+    },
+    {
+      "check": "I23_after_protection_and_browser_I24_after_quality",
+      "passed": true
+    },
+    {
+      "check": "64_unique_primary_current_16_retired_excluded",
+      "passed": true
+    },
+    {
+      "check": "all_16_common_guardrails_retained",
+      "passed": true
+    },
+    {
+      "check": "CSV_64_unique_matches_owner_phase_feature_evidence",
+      "passed": true,
+      "detail": {
+        "mismatched": []
+      }
+    },
+    {
+      "check": "core_9_no_retired_feature_reintroduced",
+      "passed": true
+    },
+    {
+      "check": "only_N01_N02_N06_N07_new_HTTP",
+      "passed": true
+    },
+    {
+      "check": "7_presentation_purposes_design_unchanged",
+      "passed": true
+    },
+    {
+      "check": "customer_connection_held_operational_separate",
+      "passed": true
+    },
+    {
+      "check": "knownExistingFiles_references_exist",
+      "passed": true,
+      "detail": {
+        "uniqueFiles": 30,
+        "missing": []
+      }
+    },
+    {
+      "check": "master_24_open_rows_match_ledger",
+      "passed": true,
+      "detail": {
+        "mismatched": []
+      }
+    },
+    {
+      "check": "24_cards_owner_dependencies_primary_RED_GREEN_exit_match",
+      "passed": true,
+      "detail": {
+        "mismatched": []
+      }
+    },
+    {
+      "check": "independent_final_review_ready_with_gates_not_runtime",
+      "passed": true
+    },
+    {
+      "check": "guard_per_run_new_DB_8_not_request_concurrency",
+      "passed": true
+    },
+    {
+      "check": "arithmetic_only_heavy_checks_serialized_usage_unmeasured",
+      "passed": true
+    },
+    {
+      "check": "each_API_wires_during_DP2_preserves_old_SQL_immutable",
+      "passed": true
+    },
+    {
+      "check": "producer_implemented_not_consumer_verified_and_I16_boundary",
+      "passed": true
+    },
+    {
+      "check": "plan_markdown_local_links_resolve",
+      "passed": true,
+      "detail": {
+        "checkedLinks": 85,
+        "sourceLineTargets": 0,
+        "missing": []
+      }
+    },
+    {
+      "check": "README.md_new_plan_entry_present",
+      "passed": true
+    },
+    {
+      "check": "HANDOFF.md_new_plan_entry_present",
+      "passed": true
+    },
+    {
+      "check": "markdown_encoding_fences_conflicts_whitespace",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "existing_design_manifest_and_original_ZIP_unchanged",
+      "passed": true,
+      "detail": {
+        "manifestFilesChecked": 21,
+        "mismatches": []
+      }
+    }
+  ],
+  "errors": [],
+  "fileManifest": [
+    {
+      "path": "docs/plans/PLAN_token-supply-chain-optimization.md",
+      "bytes": 23835,
+      "sha256": "c12f3342fca6fd100487aef219d9b8a91cfa65bc288661d553ca70cb9245ec18"
+    },
+    {
+      "path": "docs/plans/token-supply-chain-optimization/01-backend-change-map.md",
+      "bytes": 16125,
+      "sha256": "9b915d15898dd984365dac455f707c76c082c102bbfd9a35017fbf5e8c83421f"
+    },
+    {
+      "path": "docs/plans/token-supply-chain-optimization/02-ui-change-map.md",
+      "bytes": 13811,
+      "sha256": "283919387205f5fe1eb388bdbacf52ccbb0f3d5e13038d6b97767159eaabaad6"
+    },
+    {
+      "path": "docs/plans/token-supply-chain-optimization/03-data-calculation-validation-map.md",
+      "bytes": 15519,
+      "sha256": "61a33fef57781f70c8dd23ad56ad6c82a7fae5164890bd235a9fa6a7882a6df4"
+    },
+    {
+      "path": "docs/plans/token-supply-chain-optimization/04-task-cards.md",
+      "bytes": 21552,
+      "sha256": "01e36e4882e364b5c76f9e3d72a138a0f664a5244a94700f5f29ed4333d5b449"
+    },
+    {
+      "path": "docs/plans/token-supply-chain-optimization/05-plan-review.md",
+      "bytes": 14475,
+      "sha256": "4cf256576dbe4c752ff843c717c2f3636f29a032b55368cc4a3191f76f1bacd8"
+    },
+    {
+      "path": "docs/plans/token-supply-chain-optimization/acceptance-task-map.csv",
+      "bytes": 3871,
+      "sha256": "9ca66777bb981f0a97d9312e9a1a079eecdb32a477fd3eed9445f464bb427353"
+    },
+    {
+      "path": "docs/plans/token-supply-chain-optimization/implementation-ledger.json",
+      "bytes": 20224,
+      "sha256": "310a1891569f16849bf99cc4fca702eb02701814efd73bb4b375a409a6339fd0"
+    },
+    {
+      "path": "docs/plans/token-supply-chain-optimization/README.md",
+      "bytes": 1613,
+      "sha256": "e3bacfb4f0f7b8ba196a7136aec84537ebdc8a30cf80932c4f259fc53cd9e5e6"
+    },
+    {
+      "path": "docs/README.md",
+      "bytes": 11999,
+      "sha256": "5e85fae16d3f97521ba8a915e8600da5938edb768974a81a324f22fda463e0cf"
+    },
+    {
+      "path": "HANDOFF.md",
+      "bytes": 8088,
+      "sha256": "df46bb7dda4a50019c18a94ce1114a39131fce84a840a072dbcce9b69f5200d3"
+    }
+  ],
+  "verificationBoundary": {
+    "productImplementation": "not_started_by_this_plan_request",
+    "productTestsBuildBrowserDatabase": "not_executed",
+    "customerIntegration": "held",
+    "operationalDeployment": "not_executed_separate_authorization",
+    "trialUsageFreeSpaceActiveRuns": "not_measured",
+    "futureCompletionEvidence": "implemented_local then criterion-level verified_local with producer and consumer evidence"
+  },
+  "remainingImplementationGates": [
+    "I01: explicit HTTP/entity/fixed-input/result/fragment/artifact version and minimal SQL CHECK compatibility decision",
+    "Before each run: remeasure current storage and free space, inspect existing runs, serialize heavy checks; existing guard limits unchanged",
+    "Future 24 tasks and all 64 criteria remain planned until actual evidence is recorded"
+  ],
+  "limitations": [
+    "Local file existence and documentation agreement do not prove source behavior, migration compatibility, customer usability, or performance.",
+    "Bare source aliases and proposed files are not automatically treated as implemented modules; file-map authors performed source reading.",
+    "No Graft completeness or graph freshness claim is made.",
+    "This report hashes plan files and current document entries; future document edits require a new verification report."
+  ]
+}

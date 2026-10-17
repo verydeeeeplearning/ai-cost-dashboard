@@ -4,15 +4,15 @@
   "data": "synthetic demo",
   "ordinaryReader": "reject",
   "oracle": "restore must reject strict invalid payload",
-  "restoreAccepted": true,
-  "status": "FAIL",
-  "error": null,
+  "restoreAccepted": false,
+  "status": "PASS",
+  "error": "[\n  {\n    \"code\": \"unrecognized_keys\",\n    \"keys\": [\n      \"v5UnexpectedField\"\n    ],\n    \"path\": [],\n    \"message\": \"Unrecognized key: \\\"v5UnexpectedField\\\"\"\n  }\n]",
   "outerSnapshot": {
     "schema": "public",
     "name": "enterprise_portfolio_evaluations",
     "count": 1,
-    "contentHash": "cef62b13593c9bfc4eac6299216b231cf034c6c13d0da53954a58130a6dde061"
+    "contentHash": "c331dbbfa18bb39ef3892d58ed2972d561e7b3ec6898515d9c485c31397d63ac"
   },
-  "archiveHash": "2ab2284e86dac11843c247af0019fc13d6f45765308c5b2337fd2af6e1202bbd",
+  "archiveHash": "eced0a1f7ba9c4a2956eb1ad34ab8cf2a5601d9251263dec1d58e9668369a604",
   "boundary": "own in-memory PGlite; no product SQL or common backup code changes"
 }

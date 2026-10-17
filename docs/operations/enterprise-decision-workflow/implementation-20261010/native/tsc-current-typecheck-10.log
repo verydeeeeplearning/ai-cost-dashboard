@@ -1,0 +1,14 @@
+
+> ai-cost-dashboard@0.1.0 typecheck C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> tsc --noEmit
+
+scripts/model-cross-check.ts(48,48): error TS2339: Property 'benchmarkModelKey' does not exist on type '{ kind: "self_host_candidate"; benchmarkModelKey: string; } | { kind: "source_model"; sourceModelKey: string; }'.
+  Property 'benchmarkModelKey' does not exist on type '{ kind: "source_model"; sourceModelKey: string; }'.
+scripts/model-cross-check.ts(50,23): error TS2339: Property 'scores' does not exist on type '{ subject: { kind: "catalog"; catalogModelId: string; } | { kind: "self_host_candidate"; benchmarkModelKey: string; }; sourceModel: string; organization: string; accessibility: string; releaseDate: string; scores: { ...; }[]; } | { ...; } | { ...; }'.
+  Property 'scores' does not exist on type '{ subject: { kind: "catalog"; catalogModelId: string; } | { kind: "self_host_candidate"; benchmarkModelKey: string; } | { kind: "source_model"; sourceModelKey: string; }; sourceModel: string; organization: string | null; accessibility: string | null; releaseDate: string | null; measurements: { ...; }[]; }'.
+scripts/model-cross-check.ts(50,38): error TS7031: Binding element 'metric' implicitly has an 'any' type.
+test/unit/infrastructure/ingestion/artificial-analysis-free.test.ts(188,36): error TS2339: Property 'referenceValues' does not exist on type 'ModelPerformanceRecord | { readonly subject: ModelPerformanceSubjectV3; readonly sourceModel: string; readonly organization: string | null; readonly accessibility: string | null; readonly releaseDate: string | null; readonly measurements: readonly ModelPerformanceMeasurementV3[]; }'.
+  Property 'referenceValues' does not exist on type '{ readonly subject: ModelPerformanceSubjectV3; readonly sourceModel: string; readonly organization: string | null; readonly accessibility: string | null; readonly releaseDate: string | null; readonly measurements: readonly ModelPerformanceMeasurementV3[]; }'.
+test/unit/infrastructure/ingestion/artificial-analysis-free.test.ts(214,32): error TS2339: Property 'referenceValues' does not exist on type 'ModelPerformanceRecord | { readonly subject: ModelPerformanceSubjectV3; readonly sourceModel: string; readonly organization: string | null; readonly accessibility: string | null; readonly releaseDate: string | null; readonly measurements: readonly ModelPerformanceMeasurementV3[]; }'.
+  Property 'referenceValues' does not exist on type '{ readonly subject: ModelPerformanceSubjectV3; readonly sourceModel: string; readonly organization: string | null; readonly accessibility: string | null; readonly releaseDate: string | null; readonly measurements: readonly ModelPerformanceMeasurementV3[]; }'.
+ ELIFECYCLE  Command failed with exit code 2.

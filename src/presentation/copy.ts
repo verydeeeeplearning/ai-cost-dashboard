@@ -33,7 +33,12 @@ export const AUDIT_ACTION_LABELS = {
   'enterprise.review_request_changed': '고정 평가 검토 요청 변경',
   'enterprise.work_item_managed': '검토 작업 관리',
   'enterprise.work_signal_changed': '변화 신호 갱신',
+  'enterprise.decision_monitor_registered': '합성 기업의 변화 관측 기준 등록',
+  'enterprise.followup_comparison_recorded': '실행 시점·cohort를 고정한 실적 비교 저장',
+  'enterprise.application_coverage_recorded': '실행 원천의 명시된 적용 범위 저장',
+  'enterprise.value_attribution_recorded': '검토한 가치의 안건 귀속 저장',
   'enterprise.quality_binding_registered': '고정 품질 해석 정책 등록',
+  'enterprise.payment_classification_recorded': '고정 지급의 초기 단계·자본 성격 분류 저장',
   'enterprise.quality_binding_withdrawn': '고정 품질 해석 정책 철회',
   'enterprise.analysis_model_fixed': '수요·운영 분석 모델 고정',
   'enterprise.feed_mapping_revised': '원천 업무 배부 매핑 개정',
@@ -94,6 +99,7 @@ export const AUDIT_ACTION_LABELS = {
   'enterprise.decision_case.created': '안건 생성',
   'enterprise.decision_case.revised': '안건 개정',
   'enterprise.service.created': '전사 업무 생성',
+  'enterprise.organizational_unit.registered': '부서 참조 등록',
   'enterprise.customer_review_created': '고객 검토 입력서 생성',
   'enterprise.service.revised': '전사 업무 개정',
   'enterprise.decision_evaluated': '안건 평가 저장',
@@ -170,6 +176,25 @@ export const AUDIT_ACTION_LABELS = {
 
 /** 미산정·적용 불가 사유 코드의 설명이다. */
 export const REASON_LABELS: Readonly<Record<string, string>> = {
+  PUBLIC_MACRO_CAPTURE_NOT_READY:
+    '공개 금리 근거가 준비되지 않았습니다. 게시 담당자가 가격 관리에서 근거를 먼저 준비해야 합니다.',
+  PUBLIC_TARIFF_CAPTURE_NOT_READY:
+    '국내 전기요금 근거가 준비되지 않았습니다. 게시 담당자가 가격 관리에서 근거를 먼저 준비해야 합니다.',
+  SYNTHETIC_CASH_FLOW_PROFILE_NOT_AVAILABLE:
+    '이 기간과 통화에 맞는 회사의 합성 현금 계획이 없습니다.',
+  MACRO_TARGET_AMBIGUOUS: '투자 가정을 적용할 업무를 하나로 정해야 합니다.',
+  MACRO_POLICY_NOT_SELECTED: '회사의 고정 할인율 정책을 선택해야 합니다.',
+  FIXED_PROFILE_SCAN_LIMIT:
+    '고정 정책 후보가 조회 한도를 넘었습니다. 정책을 명시해 조회해야 합니다.',
+  FIXED_CASH_FLOW_NOT_READY: '비교 기간에 적용할 고정 현금흐름이 필요합니다.',
+  FIXED_CASH_FLOW_EVALUATION_MISMATCH:
+    '이전 평가의 현금 계획입니다. 현재 평가의 순현재가치를 확정할 수 없습니다.',
+  OPERATING_CASH_SCOPE_UNCONFIRMED: '운영 현금흐름의 포함 범위가 미확인입니다.',
+  ANNUAL_MACRO_POLICY_REQUIRED: '공개 금리를 적용할 연 할인율 정책이 필요합니다.',
+  MACRO_DISCOUNT_BASIS_MISMATCH: '금리와 현금흐름의 통화·명목 또는 실질 기준을 맞춰야 합니다.',
+  FIXED_DISCOUNT_POLICY_CONFLICT: '이미 고정한 할인율과 공개 금리를 적용한 정책이 다릅니다.',
+  LEDGER_INPUTS_MISSING: '비용 자료가 아직 부족합니다',
+  COST_SCOPE_UNCONFIRMED: '비용의 포함 범위가 아직 확인되지 않았습니다',
   EMPLOYER_BURDEN_UNCONFIRMED: '임금 외 사용자 부담금 미확인',
   FIXED_COST_CLASSIFICATION_UNCONFIRMED: '고정비 분류 미확인',
   MISSING_PRICE: '단가 없음',
@@ -199,6 +224,19 @@ export const REASON_LABELS: Readonly<Record<string, string>> = {
 
 /** 누락 입력 필드의 이름이다. */
 export const FIELD_LABELS: Readonly<Record<string, string>> = {
+  period_cost: '기간 원가',
+  nominal_cash: '현금 지출',
+  'category.model_api': 'API 사용료',
+  'category.ai_seats': 'AI 좌석',
+  'category.compute': '컴퓨팅',
+  'category.facility_energy': '시설·전력',
+  'category.data_search': '데이터·검색',
+  'category.platform': '플랫폼',
+  'category.personnel': '인력',
+  'category.security_controls': '보안·통제',
+  'category.model_development': '모델 개발',
+  'category.change_management': '교육·변화 관리',
+  'category.maintenance_support': '유지·지원',
   employerBurden: '사회보험·퇴직·복리후생 등 사용자 부담금',
   fixedCostClassification: '고정비 분류',
   pricePerGpu: 'GPU 단가',
@@ -592,8 +630,8 @@ const SELECTED_MIX = '선택 조합'
 const SELECTED_MIX_STATEMENT = '업무별로 선택한 배포 방식 조합'
 
 export const COPY = {
-  appTitle: 'AI 비용 의사결정 대시보드',
-  appDescription: '업무별 조건을 충족하는 AI 배포 방식을 비교하고, 비용 근거를 확인한다.',
+  appTitle: 'ACP Token Supply Chain Optimizer',
+  appDescription: '업무별 AI 공급 방식과 투자 대안을 비교하고, 비용·품질·예산 근거로 판단합니다.',
   unexpectedError: '예상하지 못한 오류가 발생했다. 페이지를 새로 고친 뒤 다시 시도한다.',
   staleResult: '다시 계산하지 못해 이전 입력 기준 결과를 표시한다.',
   /** 가로로 스크롤하는 영역의 이름이다. 영역을 감싼 절과 이름이 겹치지 않도록 표와 차트를 구분한다. */
@@ -2205,6 +2243,15 @@ export const COPY = {
       input_price: '입력 단가 낮은 순',
     },
     inconsistentCount: (count: number) => `단가 기록 불일치 ${count}개`,
+    asOf: {
+      label: '가격 기준일',
+      priceBasis: '가격 기준',
+      priceBasisValue: (title: string, priceAsOf: string) => `${title} · ${priceAsOf}`,
+      verification: '검증 상태',
+      observed: '수집 가격 확인일',
+      observedDate: (date: string) => `${date} (서울 시간)`,
+      noObserved: '수집 가격 없음',
+    },
     empty: '조건에 맞는 모델이 없다. 필터를 바꾼다.',
     table: {
       caption: '모델 목록',

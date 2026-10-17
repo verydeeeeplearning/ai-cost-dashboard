@@ -1,0 +1,31 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |dom| test/unit/presentation/enterprise/decision-synthetic-sync.test.tsx (4 tests | 1 failed) 597ms
+   × 새로 고정한 합성 사용료 계획은 부분 범위와 선언·채택일을 표시하고 재조회 시 지웁니다 322ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/decision-synthetic-sync.test.tsx > 새로 고정한 합성 사용료 계획은 부분 범위와 선언·채택일을 표시하고 재조회 시 지웁니다
+Error: expect(element).toHaveTextContent()
+
+Expected element to have text content:
+  이미 받은 합성 자료로 비교를 갱신했습니다.
+Received:
+  합성 연동 자료를 갱신했습니다. 적용 관측과 비교 결과를 다시 확인합니다. 사용료만 비교하는 합성 가정입니다. 월 API 사용료 계획 1,200 USD · 선언일 2026-03-01 · 채택일 2026-10-12. 전체 비용과 실현 성과는 별도로 확인합니다.
+ ❯ test/unit/presentation/enterprise/decision-synthetic-sync.test.tsx:61:44
+     59|   )
+     60|   expect(screen.getByText(/월 API 사용료 계획/)).toHaveTextContent('사용료만 비교하…
+     61|   expect(screen.getByText(/월 API 사용료 계획/)).toHaveTextContent('이미 받은 합성…
+       |                                            ^
+     62|   expect(screen.getByText(/월 API 사용료 계획/)).toHaveTextContent('원천 확인 기록…
+     63|   expect(screen.queryByText(/원천을 새로 수집했습니다/)).toBeNull()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  04:24:03
+   Duration  2.83s (environment 40%, tests 22%, transform 18%, setup 12%, import 8%)
+

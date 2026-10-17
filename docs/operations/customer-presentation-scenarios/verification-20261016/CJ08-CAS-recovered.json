@@ -1,0 +1,160 @@
+{
+  "case": "CS-H01",
+  "rebase": {
+    "stored": "고정 실적의 공동 통과 결과: 980건",
+    "input": "960"
+  },
+  "status": 201,
+  "body": {
+    "expectedImportGeneration": 1,
+    "validationHash": "6606c18dc71ed1d41606be2a02f1a0d83efc745f91c9d4b52690e43a783dda99",
+    "datasetId": "3fc3a3ee-6d17-4ff7-b03f-40a571918b33",
+    "expectedRevisionId": "df0eb021-3dd5-401f-83be-2149e00f9cbb",
+    "expectedGeneration": 3,
+    "dataMode": "demo"
+  },
+  "confirmed": {
+    "revision": {
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "dataMode": "demo",
+      "id": "b9d3f325-b3a0-4adb-852e-b86d2fd41e4f",
+      "entityId": "3fc3a3ee-6d17-4ff7-b03f-40a571918b33",
+      "revisionNo": 4,
+      "parentRevisionId": "df0eb021-3dd5-401f-83be-2149e00f9cbb",
+      "schemaVersion": 1,
+      "payloadHash": "48f4869ccdb49741ff81ce600a3ec81612547473e0d1fbb2b04285c6af817676",
+      "createdBy": "00000000-0000-4000-8000-000000000101",
+      "createdAt": "2026-10-16T17:30:58.562Z",
+      "serviceId": "f59f2042-946e-42fb-b5b1-2c96aa2d4d46",
+      "definitionRevisionId": "734026c3-86ad-4448-8426-5a1aeb7a6e56",
+      "sourceImportId": "592e7ded-a23c-456b-85a0-da68c41e0b6b",
+      "sourceHash": "5e959ac745d7b76fa48d175610ab67d4fa0af8a9726d97e32095c516e2da1412",
+      "mappingRevisionId": "95160ab6-f25b-84e1-a947-592a41fc62e7",
+      "measurementKind": "quality",
+      "period": {
+        "start": "2026-09-01T00:00:00+09:00",
+        "end": "2026-10-01T00:00:00+09:00",
+        "timeZone": "Asia/Seoul"
+      },
+      "populationId": "828ed404-1d8e-46c2-ae1e-8bdd94d52d64:U01:2026-09:h01",
+      "unit": "request",
+      "cohort": {
+        "cohortId": "828ed404-1d8e-46c2-ae1e-8bdd94d52d64:U01:2026-09:h01",
+        "basis": "cohort_complete",
+        "closed": true,
+        "observedUntil": "2026-10-01T00:00:00+09:00",
+        "expectedPopulationCount": "1000"
+      },
+      "datumBasis": "assumed",
+      "provenance": {
+        "sourceKind": "user_assumption",
+        "syntheticDependency": true
+      },
+      "supersedesRevisionId": "df0eb021-3dd5-401f-83be-2149e00f9cbb",
+      "completeness": {
+        "kind": "complete"
+      },
+      "records": [
+        {
+          "sourceRecordKey": "CS-H01:h01:quality",
+          "serviceId": "f59f2042-946e-42fb-b5b1-2c96aa2d4d46",
+          "definitionRevisionId": "734026c3-86ad-4448-8426-5a1aeb7a6e56",
+          "populationId": "828ed404-1d8e-46c2-ae1e-8bdd94d52d64:U01:2026-09:h01",
+          "period": {
+            "start": "2026-09-01T00:00:00+09:00",
+            "end": "2026-10-01T00:00:00+09:00",
+            "timeZone": "Asia/Seoul"
+          },
+          "occurredAt": "2026-09-30T17:00:00+09:00",
+          "kind": "quality",
+          "evaluationStage": "joint_quality_slo",
+          "populationCount": "1000",
+          "eligibleCount": "1000",
+          "missingCount": "0",
+          "qualityPassedCount": "960",
+          "sloPassedCount": "1000",
+          "jointPassedCount": "960",
+          "jointBasis": "direct_joint",
+          "sampleMethod": "full_population"
+        }
+      ]
+    },
+    "generation": 4,
+    "syntheticDependency": true
+  },
+  "oldA": {
+    "id": "df0eb021-3dd5-401f-83be-2149e00f9cbb",
+    "outcome": {
+      "status": "calculated",
+      "value": "980",
+      "measurementKind": "joint_quality_slo",
+      "confidence": "assumed"
+    },
+    "revision": {
+      "id": "df0eb021-3dd5-401f-83be-2149e00f9cbb",
+      "entityId": "3fc3a3ee-6d17-4ff7-b03f-40a571918b33",
+      "revisionNo": 3,
+      "parentRevisionId": "a93cef29-2d0e-4c69-a341-70fea0cf918a",
+      "schemaVersion": 1,
+      "payloadHash": "ae6ad543d6dd409152363c7e595e14be2bf7e8db1a6c5dada654df3f733f97e1",
+      "createdAt": "2026-10-16T17:30:02.279Z",
+      "createdBy": "00000000-0000-4000-8000-000000000101",
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "dataMode": "demo",
+      "serviceId": "f59f2042-946e-42fb-b5b1-2c96aa2d4d46",
+      "definitionRevisionId": "734026c3-86ad-4448-8426-5a1aeb7a6e56",
+      "measurementKind": "quality",
+      "sourceHash": "3c46839f6ccdfa99ff8525d8a3029fbd7b3300b1002259c478cf7354b5c67f09",
+      "mappingRevisionId": "95160ab6-f25b-84e1-a947-592a41fc62e7",
+      "period": {
+        "start": "2026-09-01T00:00:00+09:00",
+        "end": "2026-10-01T00:00:00+09:00",
+        "timeZone": "Asia/Seoul"
+      },
+      "populationId": "828ed404-1d8e-46c2-ae1e-8bdd94d52d64:U01:2026-09:h01",
+      "unit": "request",
+      "cohort": {
+        "cohortId": "828ed404-1d8e-46c2-ae1e-8bdd94d52d64:U01:2026-09:h01",
+        "basis": "cohort_complete",
+        "closed": true,
+        "observedUntil": "2026-10-01T00:00:00+09:00",
+        "expectedPopulationCount": "1000"
+      },
+      "datumBasis": "assumed",
+      "provenance": {
+        "sourceKind": "user_assumption",
+        "syntheticDependency": true
+      },
+      "completeness": {
+        "kind": "complete"
+      },
+      "records": [
+        {
+          "sourceRecordKey": "CS-H01:h01:quality",
+          "serviceId": "f59f2042-946e-42fb-b5b1-2c96aa2d4d46",
+          "definitionRevisionId": "734026c3-86ad-4448-8426-5a1aeb7a6e56",
+          "populationId": "828ed404-1d8e-46c2-ae1e-8bdd94d52d64:U01:2026-09:h01",
+          "period": {
+            "start": "2026-09-01T00:00:00+09:00",
+            "end": "2026-10-01T00:00:00+09:00",
+            "timeZone": "Asia/Seoul"
+          },
+          "occurredAt": "2026-09-30T17:00:00+09:00",
+          "kind": "quality",
+          "evaluationStage": "joint_quality_slo",
+          "populationCount": "1000",
+          "eligibleCount": "1000",
+          "missingCount": "0",
+          "qualityPassedCount": "980",
+          "sloPassedCount": "1000",
+          "jointPassedCount": "980",
+          "jointBasis": "direct_joint",
+          "sampleMethod": "full_population"
+        }
+      ],
+      "sourceImportId": "f325f51a-9e8c-4ecf-941d-26521f65f010",
+      "supersedesRevisionId": "a93cef29-2d0e-4c69-a341-70fea0cf918a"
+    }
+  },
+  "restored": "고정 실적의 공동 통과 결과: 960건"
+}

@@ -1,0 +1,29 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/decision-followup-comparison.test.ts (1 test | 1 failed) 11724ms
+   ❯ 고정 적용 범위의 후속 비교 SQL·HTTP (1)
+     × 실행 fact와 명시 coverage·원가·품질·공수를 고정하고 GET에서 쓰지 않습니다 11722ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-followup-comparison.test.ts > 고정 적용 범위의 후속 비교 SQL·HTTP > 실행 fact와 명시 coverage·원가·품질·공수를 고정하고 GET에서 쓰지 않습니다
+Error: 고정된 양수 사용료 원천이 필요합니다.
+ ❯ seedDecisionFollowupCostFixture test/support/decision-followup-cost-fixture.ts:22:71
+     20|   const draft = await calculateDecisionServiceCostsV1(inputs, { curren…
+     21|   const source = draft.ledger.lines.find(line => line.originalAmount.s…
+     22|   if (!source || source.originalAmount.status !== 'calculated') throw …
+       |                                                                       ^
+     23|   const amount = source.originalAmount.value
+     24|   const createdAt = context.now.toISOString()
+ ❯ createDecisionFollowupSqlFixture test/support/decision-followup-sql.ts:20:39
+ ❯ test/integration/http/enterprise/decision-followup-comparison.test.ts:8:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  00:22:58
+   Duration  20.41s (tests 58%, transform 33%, import 10%)
+

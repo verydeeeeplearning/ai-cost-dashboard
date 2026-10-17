@@ -1,0 +1,88 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/application/enterprise/decision-followup-comparison.test.ts (4 tests | 1 failed) 68ms
+   ❯ 고정 후속 비교 저장과 실제 관측 sample (4)
+     × 같은 snapshot의 긴 원천 조회가 끝난 뒤 실제 요청 시각으로 권리 만료를 다시 검사합니다 34ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/application/enterprise/decision-followup-comparison.test.ts > 고정 후속 비교 저장과 실제 관측 sample > 같은 snapshot의 긴 원천 조회가 끝난 뒤 실제 요청 시각으로 권리 만료를 다시 검사합니다
+AssertionError: promise resolved "{ …(20) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "cohort": {
++     "basis": "cohort_complete",
++     "closed": true,
++     "cohortId": "cohort-1",
++     "definitionRevisionIds": [
++       "00000000-0000-4000-8000-000000001002",
++     ],
++     "observedUntil": "2026-11-01T00:00:00.000Z",
++     "populationId": "cohort-1",
++   },
++   "dataMode": "demo",
++   "dataReferences": [
++     {
++       "dataKind": "measurement",
++       "kind": "organization",
++       "organizationId": "00000000-0000-4000-8000-000000000201",
++     },
++   ],
++   "economicSampleKey": "92146940e8fcc35d2f832f02b3bd4620ff3952d8b9fb9dab88912abfac334c3f",
++   "execution": {
++     "actualAppliedAt": "2026-10-16T00:00:00.000Z",
++     "appliedCount": "60",
++     "observationRevisionId": "33333333-3333-4333-8333-000000000020",
++     "planId": "33333333-3333-4333-8333-000000000022",
++     "planRevisionId": "33333333-3333-4333-8333-000000000024",
++     "targetCount": "100",
++   },
++   "generatedAt": "2026-11-02T00:00:00.000Z",
++   "metric": "cost_delta",
++   "observedAt": "2026-11-01T00:00:00.000Z",
++   "organizationId": "00000000-0000-4000-8000-000000000201",
++   "period": {
++     "end": "2026-11-01T00:00:00.000Z",
++     "start": "2026-10-16T00:00:00.000Z",
++     "timeZone": "Asia/Seoul",
++   },
++   "producerEventKey": "synthetic-source-event-one",
++   "reasonCodes": [],
++   "serviceId": "00000000-0000-4000-8000-000000001001",
++   "sourceComparisonHash": "fb12f55d0dedfe24a8048abf96935c6dbafe8b2c0adb7cc802e46f9d0166e13a",
++   "sourceComparisonId": "33333333-3333-4333-8333-000000000200",
++   "sourcePins": [
++     {
++       "id": "33333333-3333-4333-8333-000000000042",
++       "kind": "fixture",
++       "payloadHash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
++     },
++   ],
++   "status": "calculated",
++   "syntheticDependency": true,
++   "unit": "KRW",
++   "value": "-90",
+  }
+
+ ❯ test/unit/application/enterprise/decision-followup-comparison.test.ts:158:125
+    156|       f.now.mockReturnValue(expiry)
+    157|     })
+    158|     await expect(f.service.readSampleInSnapshot(f.context,f.f.scope,{c…
+       |                                                                                                                             ^
+    159|   })
+    160|   it('새 비교만 저장·감사·캡처하고 성공 재전송은 현재 권리만 다시 검사합니다', async () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  00:31:52
+   Duration  674ms (transform 60%, import 27%, tests 13%, worker 1%)
+

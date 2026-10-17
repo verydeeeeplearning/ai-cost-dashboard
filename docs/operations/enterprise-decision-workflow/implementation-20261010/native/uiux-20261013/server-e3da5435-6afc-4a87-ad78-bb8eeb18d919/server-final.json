@@ -1,0 +1,3250 @@
+{
+  "runId": "e3da5435-6afc-4a87-ad78-bb8eeb18d919",
+  "pid": 298444,
+  "bootstrap": {
+    "runId": "e3da5435-6afc-4a87-ad78-bb8eeb18d919",
+    "pid": 298444,
+    "origin": "http://localhost:3201",
+    "requestAt": "2026-10-14T08:39:26.501Z",
+    "scope": {
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "dataMode": "demo"
+    },
+    "syntheticAuth": true,
+    "customerIntegration": false,
+    "publicReference": {
+      "snapshotId": "epoch-2026-09-30",
+      "snapshotHash": "03cb438aec70e172ad284a168494e9d39b39a75fc05b2113b2a7832b580cdf87",
+      "originalCatalogHash": "85b5bf681f1c36840aad58fbefc5384bc8a13f7ebaeb174071c5163841675741",
+      "priceRevisionIds": [
+        "b4264fd0-73c6-4b80-b056-f4a293f81ea8",
+        "7403e218-b224-4292-a91a-7c25d3c4f3ac"
+      ],
+      "priceStatus": "unavailable",
+      "reasonCode": "PRICE_EFFECTIVE_DATE_UNKNOWN",
+      "compilerDetail": "신규 공급 대안의 같은 조건 입력·출력 가격 개정을 확인해야 한다.",
+      "publishedReleaseId": null
+    },
+    "syntheticEdge": {
+      "kind": "synthetic-fixed-evaluation-clones",
+      "customerIntegration": false,
+      "portfolioCandidates": [
+        {
+          "caseId": "f40296a1-96ac-8be1-8edb-8915d9ba6ed5",
+          "evaluationRunId": "f14adaf0-b522-48ef-b43d-22b7f067ca75",
+          "fingerprint": "c0eed2cb70ab96a464ec635f9d4479215270b31272c05305b01e59174c0fe973"
+        },
+        {
+          "caseId": "d0d8a687-099d-8876-86aa-70cad8057af8",
+          "evaluationRunId": "dc547255-9390-8e6c-8480-d62fc96b866b",
+          "fingerprint": "7f0407e9fe8ad8122b40f968780700429a22204b424e723f71cd64a368abdd26"
+        },
+        {
+          "caseId": "b6d3cfcd-8d92-871b-816d-102594615b43",
+          "evaluationRunId": "58574c4e-3cfc-8360-8255-fbadd914191f",
+          "fingerprint": "df5b2aeb0458e9615b930d13cc65d440a66cae85f1059f0d9d0806dc598fb47f"
+        },
+        {
+          "caseId": "8212ffe1-1d73-88b5-8586-914179d7680b",
+          "evaluationRunId": "49abb980-d215-80c3-8f3d-34e87d787a0e",
+          "fingerprint": "a954630d38ed03d598acd2cd7c5204515ebba157f7ac1a2aa382ba705c92c77d"
+        }
+      ],
+      "caseId": "f40296a1-96ac-8be1-8edb-8915d9ba6ed5",
+      "caseRevisionId": "e58dec7e-7feb-89ad-8e64-ae51a50a7a8c",
+      "sourceEvaluationRunId": "11f2a612-dab2-87c5-8ed2-24acd79e6a49",
+      "sourceFingerprint": "c0eed2cb70ab96a464ec635f9d4479215270b31272c05305b01e59174c0fe973",
+      "sourceDocumentSha256": "79dff321ca2bebd457ac07eec54817a96e00cc0643c2c3c11a97751f497de07a",
+      "sourceRowsSha256Before": "abc53a80f4dc30d32e355695821bed44164cca1d99c58516b1177392ba6e6cb0",
+      "sourceRowsSha256After": "abc53a80f4dc30d32e355695821bed44164cca1d99c58516b1177392ba6e6cb0",
+      "cloneEvaluationIds": [
+        "a502af9c-f4c7-405a-9a97-4dca3c01deb4",
+        "c207564a-71f4-4cd6-9de2-9176b55cca87",
+        "f14adaf0-b522-48ef-b43d-22b7f067ca75",
+        "c7d360e9-659c-4c81-857d-9e366b180141",
+        "4bdd0181-3d86-490c-aeb2-0fd469ce01a8",
+        "78174aa0-acaf-4ef7-a822-4ca328eb7481",
+        "10f7c7a3-57ad-4270-a82f-642fef4541d8",
+        "19e3cc63-f832-4721-abcf-4fa11c80e552",
+        "7d6db50d-b100-470b-8f5e-4ebefb80e160",
+        "4b40898a-c22d-49fa-91a7-7fc8c65183ed",
+        "5da5baf0-f90c-4bb9-bab0-0ee8a0bf2ae4",
+        "b27de9e5-f9f9-43c7-99b2-aec0b75a28a5",
+        "45757bb8-af14-482e-addf-7598151972ad",
+        "a093de48-8f9c-4a00-82b6-5b3f81a3ec59",
+        "2fd410c0-1e06-4590-b6f0-f15e688725e8",
+        "251bd9da-e8de-4ac3-8e9b-a54f11fbd32a",
+        "bc30b1bb-de66-4d47-b672-97aa71cc6c66",
+        "9e79ee14-5171-4d47-bde1-15937cfa75b0",
+        "d496ce74-641e-4203-a95d-bc454d3d4136",
+        "aac738f5-0aba-473e-ba64-341e2e58fd44",
+        "656f3c5a-ccc1-46df-96f1-1ec337ca6a7e",
+        "9f76e839-7a87-4914-a7e9-59a419151884",
+        "79848fda-2570-42c6-a4ca-ba7413f7c5df",
+        "429831b1-442d-4c90-9c6e-93d196a541db"
+      ],
+      "exactSqlOrder": [
+        {
+          "evaluationRunId": "f14adaf0-b522-48ef-b43d-22b7f067ca75",
+          "createdAt": "2026-11-01 09:00:00+09",
+          "fingerprint": "c0eed2cb70ab96a464ec635f9d4479215270b31272c05305b01e59174c0fe973"
+        },
+        {
+          "evaluationRunId": "d496ce74-641e-4203-a95d-bc454d3d4136",
+          "createdAt": "2026-11-01 09:00:00+09",
+          "fingerprint": "c0eed2cb70ab96a464ec635f9d4479215270b31272c05305b01e59174c0fe973"
+        },
+        {
+          "evaluationRunId": "c7d360e9-659c-4c81-857d-9e366b180141",
+          "createdAt": "2026-11-01 09:00:00+09",
+          "fingerprint": "c0eed2cb70ab96a464ec635f9d4479215270b31272c05305b01e59174c0fe973"
+        },
+        {
+          "evaluationRunId": "c207564a-71f4-4cd6-9de2-9176b55cca87",
+          "createdAt": "2026-11-01 09:00:00+09",
+          "fingerprint": "c0eed2cb70ab96a464ec635f9d4479215270b31272c05305b01e59174c0fe973"
+        },
+        {
+          "evaluationRunId": "bc30b1bb-de66-4d47-b672-97aa71cc6c66",
+          "createdAt": "2026-11-01 09:00:00+09",
+          "fingerprint": "c0eed2cb70ab96a464ec635f9d4479215270b31272c05305b01e59174c0fe973"
+        },
+        {
+          "evaluationRunId": "b27de9e5-f9f9-43c7-99b2-aec0b75a28a5",
+          "createdAt": "2026-11-01 09:00:00+09",
+          "fingerprint": "c0eed2cb70ab96a464ec635f9d4479215270b31272c05305b01e59174c0fe973"
+        },
+        {
+          "evaluationRunId": "aac738f5-0aba-473e-ba64-341e2e58fd44",
+          "createdAt": "2026-11-01 09:00:00+09",
+          "fingerprint": "c0eed2cb70ab96a464ec635f9d4479215270b31272c05305b01e59174c0fe973"
+        },
+        {
+          "evaluationRunId": "a502af9c-f4c7-405a-9a97-4dca3c01deb4",
+          "createdAt": "2026-11-01 09:00:00+09",
+          "fingerprint": "c0eed2cb70ab96a464ec635f9d4479215270b31272c05305b01e59174c0fe973"
+        },
+        {
+          "evaluationRunId": "a093de48-8f9c-4a00-82b6-5b3f81a3ec59",
+          "createdAt": "2026-11-01 09:00:00+09",
+          "fingerprint": "c0eed2cb70ab96a464ec635f9d4479215270b31272c05305b01e59174c0fe973"
+        },
+        {
+          "evaluationRunId": "9f76e839-7a87-4914-a7e9-59a419151884",
+          "createdAt": "2026-11-01 09:00:00+09",
+          "fingerprint": "c0eed2cb70ab96a464ec635f9d4479215270b31272c05305b01e59174c0fe973"
+        },
+        {
+          "evaluationRunId": "9e79ee14-5171-4d47-bde1-15937cfa75b0",
+          "createdAt": "2026-11-01 09:00:00+09",
+          "fingerprint": "c0eed2cb70ab96a464ec635f9d4479215270b31272c05305b01e59174c0fe973"
+        },
+        {
+          "evaluationRunId": "7d6db50d-b100-470b-8f5e-4ebefb80e160",
+          "createdAt": "2026-11-01 09:00:00+09",
+          "fingerprint": "c0eed2cb70ab96a464ec635f9d4479215270b31272c05305b01e59174c0fe973"
+        },
+        {
+          "evaluationRunId": "79848fda-2570-42c6-a4ca-ba7413f7c5df",
+          "createdAt": "2026-11-01 09:00:00+09",
+          "fingerprint": "c0eed2cb70ab96a464ec635f9d4479215270b31272c05305b01e59174c0fe973"
+        },
+        {
+          "evaluationRunId": "78174aa0-acaf-4ef7-a822-4ca328eb7481",
+          "createdAt": "2026-11-01 09:00:00+09",
+          "fingerprint": "c0eed2cb70ab96a464ec635f9d4479215270b31272c05305b01e59174c0fe973"
+        },
+        {
+          "evaluationRunId": "656f3c5a-ccc1-46df-96f1-1ec337ca6a7e",
+          "createdAt": "2026-11-01 09:00:00+09",
+          "fingerprint": "c0eed2cb70ab96a464ec635f9d4479215270b31272c05305b01e59174c0fe973"
+        },
+        {
+          "evaluationRunId": "5da5baf0-f90c-4bb9-bab0-0ee8a0bf2ae4",
+          "createdAt": "2026-11-01 09:00:00+09",
+          "fingerprint": "c0eed2cb70ab96a464ec635f9d4479215270b31272c05305b01e59174c0fe973"
+        },
+        {
+          "evaluationRunId": "4bdd0181-3d86-490c-aeb2-0fd469ce01a8",
+          "createdAt": "2026-11-01 09:00:00+09",
+          "fingerprint": "c0eed2cb70ab96a464ec635f9d4479215270b31272c05305b01e59174c0fe973"
+        },
+        {
+          "evaluationRunId": "4b40898a-c22d-49fa-91a7-7fc8c65183ed",
+          "createdAt": "2026-11-01 09:00:00+09",
+          "fingerprint": "c0eed2cb70ab96a464ec635f9d4479215270b31272c05305b01e59174c0fe973"
+        },
+        {
+          "evaluationRunId": "45757bb8-af14-482e-addf-7598151972ad",
+          "createdAt": "2026-11-01 09:00:00+09",
+          "fingerprint": "c0eed2cb70ab96a464ec635f9d4479215270b31272c05305b01e59174c0fe973"
+        },
+        {
+          "evaluationRunId": "429831b1-442d-4c90-9c6e-93d196a541db",
+          "createdAt": "2026-11-01 09:00:00+09",
+          "fingerprint": "c0eed2cb70ab96a464ec635f9d4479215270b31272c05305b01e59174c0fe973"
+        },
+        {
+          "evaluationRunId": "2fd410c0-1e06-4590-b6f0-f15e688725e8",
+          "createdAt": "2026-11-01 09:00:00+09",
+          "fingerprint": "c0eed2cb70ab96a464ec635f9d4479215270b31272c05305b01e59174c0fe973"
+        },
+        {
+          "evaluationRunId": "251bd9da-e8de-4ac3-8e9b-a54f11fbd32a",
+          "createdAt": "2026-11-01 09:00:00+09",
+          "fingerprint": "c0eed2cb70ab96a464ec635f9d4479215270b31272c05305b01e59174c0fe973"
+        },
+        {
+          "evaluationRunId": "19e3cc63-f832-4721-abcf-4fa11c80e552",
+          "createdAt": "2026-11-01 09:00:00+09",
+          "fingerprint": "c0eed2cb70ab96a464ec635f9d4479215270b31272c05305b01e59174c0fe973"
+        },
+        {
+          "evaluationRunId": "11f2a612-dab2-87c5-8ed2-24acd79e6a49",
+          "createdAt": "2026-11-01 09:00:00+09",
+          "fingerprint": "c0eed2cb70ab96a464ec635f9d4479215270b31272c05305b01e59174c0fe973"
+        },
+        {
+          "evaluationRunId": "10f7c7a3-57ad-4270-a82f-642fef4541d8",
+          "createdAt": "2026-11-01 09:00:00+09",
+          "fingerprint": "c0eed2cb70ab96a464ec635f9d4479215270b31272c05305b01e59174c0fe973"
+        }
+      ],
+      "preflightSourceRead": {
+        "method": "ReadDecisionEvaluationOptions.read",
+        "pageCounts": [
+          20,
+          5
+        ],
+        "currentRightsChecked": true,
+        "httpTransportVerified": false
+      },
+      "seedMethod": "EnterpriseUnitOfWork.writeSnapshot/evaluations.insert",
+      "meaning": "같은 정상 원문의 합성 평가 24개를 새 ID로 저장했습니다. 새 계산·고객 성과가 아닙니다."
+    },
+    "distinctPortfolioPair": {
+      "portfolioId": "41b2c6eb-b3c7-4ec6-870a-d06b9ebca045",
+      "first": {
+        "evaluationId": "275f40bd-a1e8-4ab5-b4a6-c0b25f72c837",
+        "fingerprint": "b4027a842baeb5e2cedfa817902e93c5809d771e91d74c217a1e68858570cde7",
+        "revisionId": "84fd3bcb-76cb-40d6-ab76-d810a498511c",
+        "portfolioName": "합성 대상 구분 · 서울 검토",
+        "period": {
+          "start": "2026-09-01T00:00:00Z",
+          "end": "2026-10-01T00:00:00Z",
+          "timeZone": "UTC"
+        },
+        "choices": [
+          {
+            "id": "c726cf9e-a3d9-4b27-b77e-63f3efc67826",
+            "caseRevisionId": "e58dec7e-7feb-89ad-8e64-ae51a50a7a8c",
+            "alternativeRevisionId": "95473cf4-7f0f-8c99-8c87-405e7e754766",
+            "evaluationRunId": "11f2a612-dab2-87c5-8ed2-24acd79e6a49",
+            "evaluationFingerprint": "c0eed2cb70ab96a464ec635f9d4479215270b31272c05305b01e59174c0fe973",
+            "startsAt": "2026-09-01T00:00:00Z",
+            "readyAt": "2026-09-01T00:00:00Z",
+            "scale": "1",
+            "laborRoleId": "operator",
+            "required": false,
+            "dependsOnChoiceIds": [],
+            "exclusiveGroupId": null,
+            "resourceUsageRevisionIds": []
+          },
+          {
+            "id": "7b54fbbb-22c4-4211-ae54-f368c8001daf",
+            "caseRevisionId": "8b0135db-2325-85fe-82cc-bc5fc69ef124",
+            "alternativeRevisionId": "73649edd-44db-8d08-8d38-3661bf79d957",
+            "evaluationRunId": "dc547255-9390-8e6c-8480-d62fc96b866b",
+            "evaluationFingerprint": "7f0407e9fe8ad8122b40f968780700429a22204b424e723f71cd64a368abdd26",
+            "startsAt": "2026-09-01T00:00:00Z",
+            "readyAt": "2026-09-01T00:00:00Z",
+            "scale": "1",
+            "laborRoleId": "operator",
+            "required": false,
+            "dependsOnChoiceIds": [],
+            "exclusiveGroupId": null,
+            "resourceUsageRevisionIds": []
+          }
+        ]
+      },
+      "second": {
+        "evaluationId": "a86f589b-2869-4f91-98c8-6668b12a42e7",
+        "fingerprint": "d086045d56a443e67c2ac1cf6ec34c6c84246055c5a1a07b7252051eeb3b7db2",
+        "revisionId": "b8f5cbb5-2050-4954-9ad7-ff3d561f56ee",
+        "portfolioName": "합성 대상 구분 · 싱가포르 검토",
+        "period": {
+          "start": "2026-09-01T00:00:00Z",
+          "end": "2026-10-01T00:00:00Z",
+          "timeZone": "UTC"
+        },
+        "choices": [
+          {
+            "id": "5229a642-4143-4187-a889-0d2e4a409e3b",
+            "caseRevisionId": "f2a46110-eb84-8d5a-8524-0724a7bb3c5a",
+            "alternativeRevisionId": "1dac4608-17e3-8374-8e14-ae698f61fbfb",
+            "evaluationRunId": "58574c4e-3cfc-8360-8255-fbadd914191f",
+            "evaluationFingerprint": "df5b2aeb0458e9615b930d13cc65d440a66cae85f1059f0d9d0806dc598fb47f",
+            "startsAt": "2026-09-01T00:00:00Z",
+            "readyAt": "2026-09-01T00:00:00Z",
+            "scale": "1",
+            "laborRoleId": "operator",
+            "required": false,
+            "dependsOnChoiceIds": [],
+            "exclusiveGroupId": null,
+            "resourceUsageRevisionIds": []
+          },
+          {
+            "id": "f9168a6c-8504-4ba1-96c2-28d17e4c6912",
+            "caseRevisionId": "6d5fd740-37a5-804b-8302-4006c9e3ce16",
+            "alternativeRevisionId": "7e44e383-eff4-888e-80e7-2f65fc605107",
+            "evaluationRunId": "49abb980-d215-80c3-8f3d-34e87d787a0e",
+            "evaluationFingerprint": "a954630d38ed03d598acd2cd7c5204515ebba157f7ac1a2aa382ba705c92c77d",
+            "startsAt": "2026-09-01T00:00:00Z",
+            "readyAt": "2026-09-01T00:00:00Z",
+            "scale": "1",
+            "laborRoleId": "operator",
+            "required": false,
+            "dependsOnChoiceIds": [],
+            "exclusiveGroupId": null,
+            "resourceUsageRevisionIds": []
+          }
+        ]
+      }
+    },
+    "s": {
+      "portfolioId": "4d32dbcd-fdb8-40a8-b7cb-2199c65c1927",
+      "portfolioRevisionId": "e3cc5115-97c4-4e76-bed0-e018323fb7fe",
+      "portfolioEvaluationId": "8879e38c-7408-44da-a1c6-da54ca1d1583",
+      "portfolioFingerprint": "fca1eb73e9168974bfd4606427ef7260bcca1517b4dccab0dbb021feab42f3df",
+      "comparisonEvaluationId": "c1b1f993-3ae4-4abb-a585-4b1c92ac695a",
+      "comparisonFingerprint": "fca1eb73e9168974bfd4606427ef7260bcca1517b4dccab0dbb021feab42f3df",
+      "portfolioDecisionId": "2ba730ec-b394-449a-afc8-3ee301b42e32",
+      "legacyEvaluationRunId": "11f2a612-dab2-87c5-8ed2-24acd79e6a49",
+      "portfolioPath": "/enterprise/synthetic-server/screens/portfolio?portfolio=4d32dbcd-fdb8-40a8-b7cb-2199c65c1927&portfolioRun=8879e38c-7408-44da-a1c6-da54ca1d1583&portfolioFingerprint=fca1eb73e9168974bfd4606427ef7260bcca1517b4dccab0dbb021feab42f3df",
+      "x01Path": "/enterprise/00000000-0000-4000-8000-000000000201/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927/decision?dataMode=demo&evaluationId=8879e38c-7408-44da-a1c6-da54ca1d1583&fingerprint=fca1eb73e9168974bfd4606427ef7260bcca1517b4dccab0dbb021feab42f3df"
+    },
+    "decisionHomePath": "/enterprise/00000000-0000-4000-8000-000000000201/decision-home",
+    "cases": [
+      {
+        "name": "실시간 고객 지원",
+        "serviceId": "dd0afe48-ba6e-418f-875e-bc0df422686e",
+        "caseId": "0ff6d286-eac7-807e-8bc8-f71219373fe2",
+        "caseRevisionId": "02987a36-71b5-86c0-8f91-d6e1b9b1650c",
+        "alternativeRevisionId": "5265f81b-0ed7-83a8-8630-f0199124269f",
+        "scenarioId": "2cba9a29-4dfa-4047-b3f5-9c034a22a926",
+        "jobId": "80b048d3-be53-4fef-8352-05089dead851",
+        "supplyChainEvaluationId": "908e16e4-44c0-8e39-8d85-d2625c4ad3a7",
+        "supplyChainFingerprint": "ed50fa98ce4d395af4a0e2aa0ffefb042141a3b4c408a56ca1e496b1210465c0",
+        "decisionRecordId": "e8695b9a-9d9a-8742-89bd-856d16241cfe",
+        "selectedAt": "2026-10-14T05:39:26.501Z",
+        "executionPlanId": "5ad9b5c9-77f6-4354-890b-f45cf7ece247",
+        "appliedAt": "2026-10-14T05:49:26.501Z",
+        "observationEvidenceRevisionId": "4d5d1ddd-8c84-43cf-a566-9b1455688bd8",
+        "workspacePath": "/enterprise/00000000-0000-4000-8000-000000000201/decision-cases/0ff6d286-eac7-807e-8bc8-f71219373fe2/workspace",
+        "followupPath": "/enterprise/00000000-0000-4000-8000-000000000201/decision-cases/0ff6d286-eac7-807e-8bc8-f71219373fe2/follow-up"
+      },
+      {
+        "name": "문서 일괄 검토",
+        "serviceId": "bbe4433d-5e28-44a9-a675-5e619ae0aaad",
+        "caseId": "62bd69e4-bf72-8d01-8d40-98fb87e1a4ab",
+        "caseRevisionId": "5cd4d2a1-6a5e-8a43-8b60-079d96cbdaa7",
+        "alternativeRevisionId": "47f6176e-89bb-8f5e-88c3-69ff499d3a48",
+        "scenarioId": "b73fb932-92a9-4077-8c7e-73766fa8c9c5",
+        "jobId": "7f1dcda4-8c33-4fd3-8516-0e57a752ebab",
+        "supplyChainEvaluationId": "d2a699ed-1551-8fa5-870d-42b3eb6934cd",
+        "supplyChainFingerprint": "f878f2e2a4799c800dabbba14aaf17c09c9cb102704ccc0935746bbfe8b64e0c",
+        "decisionRecordId": "3475face-df76-88f6-8ba7-a4c0ddfc56c3",
+        "selectedAt": "2026-10-14T06:39:26.501Z",
+        "executionPlanId": "86742257-e96f-494d-b916-14106de49176",
+        "appliedAt": "2026-10-14T06:49:26.501Z",
+        "observationEvidenceRevisionId": "5fbf755a-8241-494c-bd80-f47e07bdfe0f",
+        "workspacePath": "/enterprise/00000000-0000-4000-8000-000000000201/decision-cases/62bd69e4-bf72-8d01-8d40-98fb87e1a4ab/workspace",
+        "followupPath": "/enterprise/00000000-0000-4000-8000-000000000201/decision-cases/62bd69e4-bf72-8d01-8d40-98fb87e1a4ab/follow-up"
+      },
+      {
+        "name": "상품 API 운영",
+        "serviceId": "740099d0-5127-4d61-971f-e36b741dc11e",
+        "caseId": "c835539b-4f21-8a5b-8eca-91472aacbd85",
+        "caseRevisionId": "838d9fe4-343d-8694-8f81-aa98eeb5d270",
+        "alternativeRevisionId": "b7c3e5a9-4fe9-8e62-8cfd-e13d3bac61c5",
+        "scenarioId": "7ab58d4a-95fe-4e82-a48f-954d7e59bb3b",
+        "jobId": "6d2ceead-9f58-4b4f-b8f0-a0a6f999f361",
+        "supplyChainEvaluationId": "ad7e0f75-864b-8aa5-8c44-ff60629a6458",
+        "supplyChainFingerprint": "190807dc1b5ab4842a13a1016ffd64609d39ab31c8b964a59968fe3a55d88d77",
+        "decisionRecordId": "298c94d7-7907-8113-8764-10d021aff6c5",
+        "selectedAt": "2026-10-14T07:39:26.501Z",
+        "executionPlanId": "b55744d0-d5cb-4a48-b9a8-52c5508c0042",
+        "appliedAt": "2026-10-14T07:49:26.501Z",
+        "observationEvidenceRevisionId": "42396795-dbf5-47e5-a7e4-5d02613acc5d",
+        "workspacePath": "/enterprise/00000000-0000-4000-8000-000000000201/decision-cases/c835539b-4f21-8a5b-8eca-91472aacbd85/workspace",
+        "followupPath": "/enterprise/00000000-0000-4000-8000-000000000201/decision-cases/c835539b-4f21-8a5b-8eca-91472aacbd85/follow-up"
+      }
+    ]
+  },
+  "requests": [
+    {
+      "path": "/enterprise/synthetic-server/screens/portfolio",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 13768
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases?dataMode=demo&limit=20",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 18815
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/services?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 5182
+    },
+    {
+      "path": "/api/projects/785c9a8b-1395-465c-9158-d3a5b7e0491a/budget-baselines",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 9236
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/f40296a1-96ac-8be1-8edb-8915d9ba6ed5/evaluation-options?dataMode=demo&limit=20",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 5718
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 5437
+    },
+    {
+      "path": "/enterprise/00000000-0000-4000-8000-000000000201/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927/decision?dataMode=demo&evaluationId=8879e38c-7408-44da-a1c6-da54ca1d1583&fingerprint=fca1eb73e9168974bfd4606427ef7260bcca1517b4dccab0dbb021feab42f3df",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 3992
+    },
+    {
+      "path": "/enterprise/00000000-0000-4000-8000-000000000201/decision-home?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 2465
+    },
+    {
+      "path": "/enterprise/00000000-0000-4000-8000-000000000201/decision-cases/0ff6d286-eac7-807e-8bc8-f71219373fe2/workspace?dataMode=demo&contractVersion=token-supply-chain%2F1&evaluationRunId=908e16e4-44c0-8e39-8d85-d2625c4ad3a7&fingerprint=ed50fa98ce4d395af4a0e2aa0ffefb042141a3b4c408a56ca1e496b1210465c0",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 11526
+    },
+    {
+      "path": "/enterprise/00000000-0000-4000-8000-000000000201/decision-cases/0ff6d286-eac7-807e-8bc8-f71219373fe2/review?dataMode=demo&contractVersion=token-supply-chain%2F1&evaluationRunId=908e16e4-44c0-8e39-8d85-d2625c4ad3a7&fingerprint=ed50fa98ce4d395af4a0e2aa0ffefb042141a3b4c408a56ca1e496b1210465c0",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 3798
+    },
+    {
+      "path": "/enterprise/00000000-0000-4000-8000-000000000201/decision-cases/0ff6d286-eac7-807e-8bc8-f71219373fe2/follow-up?dataMode=demo&contractVersion=token-supply-chain%2F1&decisionRecordId=e8695b9a-9d9a-8742-89bd-856d16241cfe&supplyChainEvaluationId=908e16e4-44c0-8e39-8d85-d2625c4ad3a7&supplyChainFingerprint=ed50fa98ce4d395af4a0e2aa0ffefb042141a3b4c408a56ca1e496b1210465c0&alternativeRevisionId=5265f81b-0ed7-83a8-8630-f0199124269f&observationEvidenceRevisionId=4d5d1ddd-8c84-43cf-a566-9b1455688bd8",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 3103
+    },
+    {
+      "path": "/enterprise/demo/analysis?tab=models",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 3231
+    },
+    {
+      "path": "/enterprise/demo/analysis?tab=hardware",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 79
+    },
+    {
+      "path": "/models",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 1839
+    },
+    {
+      "path": "/api/me",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 4113
+    },
+    {
+      "path": "/enterprise/synthetic-server/screens/portfolio?portfolio=4d32dbcd-fdb8-40a8-b7cb-2199c65c1927&portfolioRun=8879e38c-7408-44da-a1c6-da54ca1d1583&portfolioFingerprint=fca1eb73e9168974bfd4606427ef7260bcca1517b4dccab0dbb021feab42f3df",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 780
+    },
+    {
+      "path": "/icon.svg?b029c6fa81b46cee",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 4
+    },
+    {
+      "path": "/api/projects/785c9a8b-1395-465c-9158-d3a5b7e0491a/budget-baselines",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 1441
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 3414
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases?dataMode=demo&limit=20",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 3419
+    },
+    {
+      "path": "/__nextjs_font/geist-latin.woff2",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 24
+    },
+    {
+      "path": "/api/projects/785c9a8b-1395-465c-9158-d3a5b7e0491a/budget-baselines",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 7038
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases?dataMode=demo&limit=20",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 8659
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927/evaluations/8879e38c-7408-44da-a1c6-da54ca1d1583?dataMode=demo&fingerprint=fca1eb73e9168974bfd4606427ef7260bcca1517b4dccab0dbb021feab42f3df",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 9554
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases?dataMode=demo&limit=20",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 9163
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927/budget-links?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 18750
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927/authorizations?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 18778
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927/current-decision?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 17036
+    },
+    {
+      "path": "/enterprise/synthetic-server/screens/portfolio?portfolio=4d32dbcd-fdb8-40a8-b7cb-2199c65c1927&portfolioRun=8879e38c-7408-44da-a1c6-da54ca1d1583&portfolioFingerprint=fca1eb73e9168974bfd4606427ef7260bcca1517b4dccab0dbb021feab42f3df",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 435
+    },
+    {
+      "path": "/icon.svg?b029c6fa81b46cee",
+      "method": "GET",
+      "status": 304,
+      "durationMs": 2
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases?dataMode=demo&limit=20",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 1023
+    },
+    {
+      "path": "/api/projects/785c9a8b-1395-465c-9158-d3a5b7e0491a/budget-baselines",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 1605
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 2276
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927/evaluations/8879e38c-7408-44da-a1c6-da54ca1d1583?dataMode=demo&fingerprint=fca1eb73e9168974bfd4606427ef7260bcca1517b4dccab0dbb021feab42f3df",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 1695
+    },
+    {
+      "path": "/api/projects/785c9a8b-1395-465c-9158-d3a5b7e0491a/budget-baselines",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 1169
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927/authorizations?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 1666
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927/budget-links?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 2173
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases?dataMode=demo&limit=20",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 2763
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927/current-decision?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 2190
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases?dataMode=demo&limit=20",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 1010
+    },
+    {
+      "path": "/enterprise/00000000-0000-4000-8000-000000000201/decision-cases/0ff6d286-eac7-807e-8bc8-f71219373fe2/workspace?dataMode=demo&contractVersion=token-supply-chain%2F1&evaluationRunId=908e16e4-44c0-8e39-8d85-d2625c4ad3a7&fingerprint=ed50fa98ce4d395af4a0e2aa0ffefb042141a3b4c408a56ca1e496b1210465c0",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 316
+    },
+    {
+      "path": "/api/me",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 421
+    },
+    {
+      "path": "/icon.svg?b029c6fa81b46cee",
+      "method": "GET",
+      "status": 304,
+      "durationMs": 4
+    },
+    {
+      "path": "/api/me",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 44
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/0ff6d286-eac7-807e-8bc8-f71219373fe2?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 11784
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/decision-cases/0ff6d286-eac7-807e-8bc8-f71219373fe2?dataMode=demo&evaluationRunId=908e16e4-44c0-8e39-8d85-d2625c4ad3a7&contractVersion=token-supply-chain%2F1",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 12344
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/0ff6d286-eac7-807e-8bc8-f71219373fe2?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 252
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/0ff6d286-eac7-807e-8bc8-f71219373fe2/decisions/e8695b9a-9d9a-8742-89bd-856d16241cfe?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 8472
+    },
+    {
+      "path": "/enterprise/00000000-0000-4000-8000-000000000201/decision-cases/0ff6d286-eac7-807e-8bc8-f71219373fe2/workspace?dataMode=demo&contractVersion=token-supply-chain%2F1&evaluationRunId=908e16e4-44c0-8e39-8d85-d2625c4ad3a7&fingerprint=ed50fa98ce4d395af4a0e2aa0ffefb042141a3b4c408a56ca1e496b1210465c0",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 668
+    },
+    {
+      "path": "/api/me",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 617
+    },
+    {
+      "path": "/icon.svg?b029c6fa81b46cee",
+      "method": "GET",
+      "status": 304,
+      "durationMs": 3
+    },
+    {
+      "path": "/api/me",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 29
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/0ff6d286-eac7-807e-8bc8-f71219373fe2?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 602
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/decision-cases/0ff6d286-eac7-807e-8bc8-f71219373fe2?dataMode=demo&evaluationRunId=908e16e4-44c0-8e39-8d85-d2625c4ad3a7&contractVersion=token-supply-chain%2F1",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 1536
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/0ff6d286-eac7-807e-8bc8-f71219373fe2?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 242
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/0ff6d286-eac7-807e-8bc8-f71219373fe2/decisions/e8695b9a-9d9a-8742-89bd-856d16241cfe?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 746
+    },
+    {
+      "path": "/enterprise/00000000-0000-4000-8000-000000000201/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927/decision?dataMode=demo&evaluationId=8879e38c-7408-44da-a1c6-da54ca1d1583&fingerprint=fca1eb73e9168974bfd4606427ef7260bcca1517b4dccab0dbb021feab42f3df",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 3989
+    },
+    {
+      "path": "/icon.svg?b029c6fa81b46cee",
+      "method": "GET",
+      "status": 304,
+      "durationMs": 7
+    },
+    {
+      "path": "/api/me",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 88
+    },
+    {
+      "path": "/api/me",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 58
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927?dataMode=demo&evaluationId=8879e38c-7408-44da-a1c6-da54ca1d1583&fingerprint=fca1eb73e9168974bfd4606427ef7260bcca1517b4dccab0dbb021feab42f3df",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 9940
+    },
+    {
+      "path": "/enterprise/00000000-0000-4000-8000-000000000201/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927/decision?dataMode=demo&evaluationId=8879e38c-7408-44da-a1c6-da54ca1d1583&fingerprint=fca1eb73e9168974bfd4606427ef7260bcca1517b4dccab0dbb021feab42f3df&_rsc=W3XVH6VYb7JqJAIc",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 214
+    },
+    {
+      "path": "/enterprise/00000000-0000-4000-8000-000000000201/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927/decision?dataMode=demo&evaluationId=8879e38c-7408-44da-a1c6-da54ca1d1583&fingerprint=fca1eb73e9168974bfd4606427ef7260bcca1517b4dccab0dbb021feab42f3df",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 461
+    },
+    {
+      "path": "/icon.svg?b029c6fa81b46cee",
+      "method": "GET",
+      "status": 304,
+      "durationMs": 3
+    },
+    {
+      "path": "/api/me",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 1405
+    },
+    {
+      "path": "/api/me",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 61
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927?dataMode=demo&evaluationId=8879e38c-7408-44da-a1c6-da54ca1d1583&fingerprint=fca1eb73e9168974bfd4606427ef7260bcca1517b4dccab0dbb021feab42f3df",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 652
+    },
+    {
+      "path": "/enterprise/00000000-0000-4000-8000-000000000201/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927/decision?dataMode=demo&evaluationId=8879e38c-7408-44da-a1c6-da54ca1d1583&fingerprint=fca1eb73e9168974bfd4606427ef7260bcca1517b4dccab0dbb021feab42f3df&_rsc=W3XVH6VYb7JqJAIc",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 84
+    },
+    {
+      "path": "/enterprise/00000000-0000-4000-8000-000000000201/decision-cases/11111111-1111-4111-8111-000000000003/workspace?dataMode=demo&evaluationRunId=11111111-1111-4111-8111-000000000090",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 259
+    },
+    {
+      "path": "/icon.svg?b029c6fa81b46cee",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 12
+    },
+    {
+      "path": "/api/me",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 54
+    },
+    {
+      "path": "/api/me",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 80
+    },
+    {
+      "path": "/enterprise/00000000-0000-4000-8000-000000000201/decision-cases/11111111-1111-4111-8111-000000000003/workspace?dataMode=demo&evaluationRunId=11111111-1111-4111-8111-000000000090",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 94
+    },
+    {
+      "path": "/icon.svg?b029c6fa81b46cee",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 12
+    },
+    {
+      "path": "/api/me",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 43
+    },
+    {
+      "path": "/api/me",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 64
+    },
+    {
+      "path": "/enterprise/synthetic-server/screens/portfolio",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 327
+    },
+    {
+      "path": "/icon.svg?b029c6fa81b46cee",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 4
+    },
+    {
+      "path": "/api/projects/785c9a8b-1395-465c-9158-d3a5b7e0491a/budget-baselines",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 1810
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases?dataMode=demo&limit=20",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 25
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases?dataMode=demo&limit=20",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 598
+    },
+    {
+      "path": "/__nextjs_font/geist-latin.woff2",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 49
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/f40296a1-96ac-8be1-8edb-8915d9ba6ed5/evaluations/f14adaf0-b522-48ef-b43d-22b7f067ca75?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 14205
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/f40296a1-96ac-8be1-8edb-8915d9ba6ed5/evaluation-options?dataMode=demo&limit=20",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 2358
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases?dataMode=demo&limit=20",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 1684
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/d0d8a687-099d-8876-86aa-70cad8057af8/evaluations/dc547255-9390-8e6c-8480-d62fc96b866b?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 235
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/d0d8a687-099d-8876-86aa-70cad8057af8/evaluation-options?dataMode=demo&limit=20",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 380
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases?dataMode=demo&limit=20",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 1034
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/b6d3cfcd-8d92-871b-816d-102594615b43/evaluations/58574c4e-3cfc-8360-8255-fbadd914191f?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 222
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/b6d3cfcd-8d92-871b-816d-102594615b43/evaluation-options?dataMode=demo&limit=20",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 217
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases?dataMode=demo&limit=20",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 961
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/8212ffe1-1d73-88b5-8586-914179d7680b/evaluations/49abb980-d215-80c3-8f3d-34e87d787a0e?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 295
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/8212ffe1-1d73-88b5-8586-914179d7680b/evaluation-options?dataMode=demo&limit=20",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 248
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios",
+      "method": "POST",
+      "status": 201,
+      "durationMs": 15794
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/86ded97e-842a-41f5-9ea5-f8f000c3cf6c?dataMode=demo&revisionId=128747fb-0b43-417b-b1b0-a5e335b42430",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 2324
+    },
+    {
+      "path": "/icon.svg?b029c6fa81b46cee",
+      "method": "GET",
+      "status": 304,
+      "durationMs": 2262
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/86ded97e-842a-41f5-9ea5-f8f000c3cf6c?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 465
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases?dataMode=demo&limit=20",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 1237
+    },
+    {
+      "path": "/api/projects/785c9a8b-1395-465c-9158-d3a5b7e0491a/budget-baselines",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 1926
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/86ded97e-842a-41f5-9ea5-f8f000c3cf6c/authorizations?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 2639
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/86ded97e-842a-41f5-9ea5-f8f000c3cf6c/budget-links?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 3337
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases?dataMode=demo&limit=20",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 720
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases?dataMode=demo&limit=20",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 8765
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases?dataMode=demo&limit=20",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 558
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/86ded97e-842a-41f5-9ea5-f8f000c3cf6c/previews",
+      "method": "POST",
+      "status": 200,
+      "durationMs": 10579
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/86ded97e-842a-41f5-9ea5-f8f000c3cf6c/evaluations",
+      "method": "POST",
+      "status": 201,
+      "durationMs": 8382
+    },
+    {
+      "path": "/icon.svg?b029c6fa81b46cee",
+      "method": "GET",
+      "status": 304,
+      "durationMs": 2
+    },
+    {
+      "path": "/enterprise/synthetic-server/screens/portfolio?portfolio=86ded97e-842a-41f5-9ea5-f8f000c3cf6c&portfolioRun=a5108e37-945e-4e00-a1e8-07b06df7d927&portfolioFingerprint=243dce467187173905780a918a99d2419724d62bb4e462d91c3ee4c36985af00",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 714
+    },
+    {
+      "path": "/icon.svg?b029c6fa81b46cee",
+      "method": "GET",
+      "status": 304,
+      "durationMs": 2
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases?dataMode=demo&limit=20",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 1536
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/86ded97e-842a-41f5-9ea5-f8f000c3cf6c?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 2481
+    },
+    {
+      "path": "/api/projects/785c9a8b-1395-465c-9158-d3a5b7e0491a/budget-baselines",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 3179
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases?dataMode=demo&limit=20",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 42
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/86ded97e-842a-41f5-9ea5-f8f000c3cf6c/evaluations/a5108e37-945e-4e00-a1e8-07b06df7d927?dataMode=demo&fingerprint=243dce467187173905780a918a99d2419724d62bb4e462d91c3ee4c36985af00",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 1376
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/86ded97e-842a-41f5-9ea5-f8f000c3cf6c/authorizations?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 2035
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/86ded97e-842a-41f5-9ea5-f8f000c3cf6c/budget-links?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 2544
+    },
+    {
+      "path": "/api/projects/785c9a8b-1395-465c-9158-d3a5b7e0491a/budget-baselines",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 2564
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases?dataMode=demo&limit=20",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 3068
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/86ded97e-842a-41f5-9ea5-f8f000c3cf6c/current-decision?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 2298
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases?dataMode=demo&limit=20",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 2301
+    },
+    {
+      "path": "/enterprise/synthetic-server/screens/portfolio",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 155
+    },
+    {
+      "path": "/icon.svg?b029c6fa81b46cee",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 6
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases?dataMode=demo&limit=20",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 739
+    },
+    {
+      "path": "/api/projects/785c9a8b-1395-465c-9158-d3a5b7e0491a/budget-baselines",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 782
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases?dataMode=demo&limit=20",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 775
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/f40296a1-96ac-8be1-8edb-8915d9ba6ed5/evaluation-options?dataMode=demo&limit=20",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 1003
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/f40296a1-96ac-8be1-8edb-8915d9ba6ed5/evaluation-options?dataMode=demo&limit=20&cursor=eyJ2ZXJzaW9uIjoxLCJvcmdhbml6YXRpb25JZCI6IjAwMDAwMDAwLTAwMDAtNDAwMC04MDAwLTAwMDAwMDAwMDIwMSIsImRhdGFNb2RlIjoiZGVtbyIsImNhc2VJZCI6ImY0MDI5NmExLTk2YWMtOGJlMS04ZWRiLTg5MTVkOWJhNmVkNSIsImNhc2VSZXZpc2lvbklkIjpudWxsLCJzb3J0IjoiY3JlYXRlZEF0X2Rlc2NfaWRfZGVzYyIsImNyZWF0ZWRBdCI6IjIwMjYtMTEtMDFUMDA6MDA6MDAuMDAwWiIsImNyZWF0ZWRBdEtleSI6IjIwMjYtMTEtMDFUMDA6MDA6MDAuMDAwMDAwWiIsImlkIjoiNDI5ODMxYjEtNDQyZC00YzkwLTljNmUtOTNkMTk2YTU0MWRiIn0",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 208
+    },
+    {
+      "path": "/enterprise/synthetic-server/screens/portfolio?portfolio=4d32dbcd-fdb8-40a8-b7cb-2199c65c1927&portfolioRun=8879e38c-7408-44da-a1c6-da54ca1d1583&portfolioFingerprint=fca1eb73e9168974bfd4606427ef7260bcca1517b4dccab0dbb021feab42f3df",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 152
+    },
+    {
+      "path": "/icon.svg?b029c6fa81b46cee",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 4
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases?dataMode=demo&limit=20",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 793
+    },
+    {
+      "path": "/api/projects/785c9a8b-1395-465c-9158-d3a5b7e0491a/budget-baselines",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 830
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 1088
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927/evaluations/8879e38c-7408-44da-a1c6-da54ca1d1583?dataMode=demo&fingerprint=fca1eb73e9168974bfd4606427ef7260bcca1517b4dccab0dbb021feab42f3df",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 920
+    },
+    {
+      "path": "/api/projects/785c9a8b-1395-465c-9158-d3a5b7e0491a/budget-baselines",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 380
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927/authorizations?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 421
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927/budget-links?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 463
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases?dataMode=demo&limit=20",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 1078
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927/current-decision?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 1154
+    },
+    {
+      "path": "/enterprise/synthetic-server/screens/portfolio?portfolio=4d32dbcd-fdb8-40a8-b7cb-2199c65c1927&portfolioRun=8879e38c-7408-44da-a1c6-da54ca1d1583&portfolioFingerprint=fca1eb73e9168974bfd4606427ef7260bcca1517b4dccab0dbb021feab42f3df",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 1169
+    },
+    {
+      "path": "/icon.svg?b029c6fa81b46cee",
+      "method": "GET",
+      "status": 304,
+      "durationMs": 2
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases?dataMode=demo&limit=20",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 708
+    },
+    {
+      "path": "/api/projects/785c9a8b-1395-465c-9158-d3a5b7e0491a/budget-baselines",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 755
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 1088
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases?dataMode=demo&limit=20",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 119
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927/evaluations/8879e38c-7408-44da-a1c6-da54ca1d1583?dataMode=demo&fingerprint=fca1eb73e9168974bfd4606427ef7260bcca1517b4dccab0dbb021feab42f3df",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 486
+    },
+    {
+      "path": "/api/projects/785c9a8b-1395-465c-9158-d3a5b7e0491a/budget-baselines",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 537
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927/authorizations?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 584
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927/budget-links?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 631
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases?dataMode=demo&limit=20",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 1392
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927/current-decision?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 1366
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases?dataMode=demo&limit=20",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 1226
+    },
+    {
+      "path": "/enterprise/00000000-0000-4000-8000-000000000201/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927/decision?dataMode=demo&evaluationId=8879e38c-7408-44da-a1c6-da54ca1d1583&fingerprint=fca1eb73e9168974bfd4606427ef7260bcca1517b4dccab0dbb021feab42f3df",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 338
+    },
+    {
+      "path": "/icon.svg?b029c6fa81b46cee",
+      "method": "GET",
+      "status": 304,
+      "durationMs": 2
+    },
+    {
+      "path": "/api/me",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 731
+    },
+    {
+      "path": "/api/me",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 70
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927?dataMode=demo&evaluationId=8879e38c-7408-44da-a1c6-da54ca1d1583&fingerprint=fca1eb73e9168974bfd4606427ef7260bcca1517b4dccab0dbb021feab42f3df",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 1123
+    },
+    {
+      "path": "/enterprise/00000000-0000-4000-8000-000000000201/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927/decision?dataMode=demo&evaluationId=8879e38c-7408-44da-a1c6-da54ca1d1583&fingerprint=fca1eb73e9168974bfd4606427ef7260bcca1517b4dccab0dbb021feab42f3df&_rsc=W3XVH6VYb7JqJAIc",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 82
+    },
+    {
+      "path": "/enterprise/00000000-0000-4000-8000-000000000201/decision-cases/0ff6d286-eac7-807e-8bc8-f71219373fe2/workspace?dataMode=demo&contractVersion=token-supply-chain%2F1&evaluationRunId=908e16e4-44c0-8e39-8d85-d2625c4ad3a7&fingerprint=ed50fa98ce4d395af4a0e2aa0ffefb042141a3b4c408a56ca1e496b1210465c0",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 261
+    },
+    {
+      "path": "/api/me",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 36
+    },
+    {
+      "path": "/api/me",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 36
+    },
+    {
+      "path": "/icon.svg?b029c6fa81b46cee",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 4
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/0ff6d286-eac7-807e-8bc8-f71219373fe2?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 730
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/decision-cases/0ff6d286-eac7-807e-8bc8-f71219373fe2?dataMode=demo&evaluationRunId=908e16e4-44c0-8e39-8d85-d2625c4ad3a7&contractVersion=token-supply-chain%2F1",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 1865
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/0ff6d286-eac7-807e-8bc8-f71219373fe2?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 229
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/0ff6d286-eac7-807e-8bc8-f71219373fe2/decisions/e8695b9a-9d9a-8742-89bd-856d16241cfe?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 1130
+    },
+    {
+      "path": "/enterprise/synthetic-server/screens/portfolio?portfolio=4d32dbcd-fdb8-40a8-b7cb-2199c65c1927&portfolioRun=8879e38c-7408-44da-a1c6-da54ca1d1583&portfolioFingerprint=fca1eb73e9168974bfd4606427ef7260bcca1517b4dccab0dbb021feab42f3df",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 150
+    },
+    {
+      "path": "/icon.svg?b029c6fa81b46cee",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 4
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases?dataMode=demo&limit=20",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 1113
+    },
+    {
+      "path": "/api/projects/785c9a8b-1395-465c-9158-d3a5b7e0491a/budget-baselines",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 1163
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 1768
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927/evaluations/8879e38c-7408-44da-a1c6-da54ca1d1583?dataMode=demo&fingerprint=fca1eb73e9168974bfd4606427ef7260bcca1517b4dccab0dbb021feab42f3df",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 1181
+    },
+    {
+      "path": "/api/projects/785c9a8b-1395-465c-9158-d3a5b7e0491a/budget-baselines",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 123
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927/authorizations?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 173
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927/budget-links?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 219
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases?dataMode=demo&limit=20",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 1084
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927/current-decision?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 1662
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases?dataMode=demo&limit=20",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 1104
+    },
+    {
+      "path": "/enterprise/synthetic-server/screens/contracts?organizationId=00000000-0000-4000-8000-000000000201&dataMode=demo&serviceRevisionId=630778bd-476a-45b5-a414-93d619d4b8cf&periodStart=2026-09-01T00%3A00%3A00Z&periodEnd=2026-10-01T00%3A00%3A00Z&timeZone=UTC&recognitionBasis=period_cost&baselineAlternativeRevisionId=51212550-ec98-8deb-85aa-51129545b961&_rsc=l4a8zVHhpoBhXLKT",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 93
+    },
+    {
+      "path": "/icon.svg?b029c6fa81b46cee",
+      "method": "GET",
+      "status": 304,
+      "durationMs": 3
+    },
+    {
+      "path": "/enterprise/synthetic-server/screens/overview",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 188
+    },
+    {
+      "path": "/icon.svg?b029c6fa81b46cee",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 3
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/services?dataMode=demo&limit=20",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 925
+    },
+    {
+      "path": "/enterprise/synthetic-server/screens/overview?organizationId=00000000-0000-4000-8000-000000000201&dataMode=demo&serviceRevisionId=630778bd-476a-45b5-a414-93d619d4b8cf&periodStart=2026-09-01T00%3A00%3A00Z&periodEnd=2026-10-01T00%3A00%3A00Z&timeZone=UTC&recognitionBasis=period_cost&baselineAlternativeRevisionId=51212550-ec98-8deb-85aa-51129545b961&_rsc=U8DE4rP1iWBEKyw3",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 65
+    },
+    {
+      "path": "/icon.svg?b029c6fa81b46cee",
+      "method": "GET",
+      "status": 304,
+      "durationMs": 2
+    },
+    {
+      "path": "/enterprise/synthetic-server/screens/overview",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 114
+    },
+    {
+      "path": "/icon.svg?b029c6fa81b46cee",
+      "method": "GET",
+      "status": 304,
+      "durationMs": 2
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/services?dataMode=demo&limit=20",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 50
+    },
+    {
+      "path": "/enterprise/synthetic-server/screens/service?organizationId=00000000-0000-4000-8000-000000000201&dataMode=demo&serviceRevisionId=630778bd-476a-45b5-a414-93d619d4b8cf&periodStart=2026-09-01T00%3A00%3A00Z&periodEnd=2026-10-01T00%3A00%3A00Z&timeZone=UTC&recognitionBasis=period_cost&baselineAlternativeRevisionId=51212550-ec98-8deb-85aa-51129545b961&_rsc=U8DE4rP1iWBEKyw3",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 59
+    },
+    {
+      "path": "/icon.svg?b029c6fa81b46cee",
+      "method": "GET",
+      "status": 304,
+      "durationMs": 1
+    },
+    {
+      "path": "/__nextjs_font/geist-latin.woff2",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 56
+    },
+    {
+      "path": "/enterprise/synthetic-server/screens/overview",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 8424
+    },
+    {
+      "path": "/icon.svg?b029c6fa81b46cee",
+      "method": "GET",
+      "status": 304,
+      "durationMs": 2
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/services?dataMode=demo&limit=20",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 1779
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/services/2f722dc0-6c77-4507-8d1b-c6a12175b79d?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 11501
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/projects/785c9a8b-1395-465c-9158-d3a5b7e0491a/scenario-revisions/d121b1d7-16b7-4668-a52c-68039c03ca8c/workload-source?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 11536
+    },
+    {
+      "path": "/enterprise/synthetic-server/screens/comparison?organizationId=00000000-0000-4000-8000-000000000201&dataMode=demo&serviceRevisionId=630778bd-476a-45b5-a414-93d619d4b8cf&periodStart=2026-09-01T00%3A00%3A00Z&periodEnd=2026-10-01T00%3A00%3A00Z&timeZone=UTC&recognitionBasis=period_cost&baselineAlternativeRevisionId=51212550-ec98-8deb-85aa-51129545b961&_rsc=U8DE4rP1iWBEKyw3",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 49
+    },
+    {
+      "path": "/icon.svg?b029c6fa81b46cee",
+      "method": "GET",
+      "status": 304,
+      "durationMs": 3
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/f40296a1-96ac-8be1-8edb-8915d9ba6ed5?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 631
+    },
+    {
+      "path": "/enterprise/synthetic-server/screens/overview",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 96
+    },
+    {
+      "path": "/icon.svg?b029c6fa81b46cee",
+      "method": "GET",
+      "status": 304,
+      "durationMs": 6
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/services?dataMode=demo&limit=20",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 86
+    },
+    {
+      "path": "/enterprise/synthetic-server/screens/economics?organizationId=00000000-0000-4000-8000-000000000201&dataMode=demo&serviceRevisionId=630778bd-476a-45b5-a414-93d619d4b8cf&periodStart=2026-09-01T00%3A00%3A00Z&periodEnd=2026-10-01T00%3A00%3A00Z&timeZone=UTC&recognitionBasis=period_cost&baselineAlternativeRevisionId=51212550-ec98-8deb-85aa-51129545b961&_rsc=U8DE4rP1iWBEKyw3",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 61
+    },
+    {
+      "path": "/icon.svg?b029c6fa81b46cee",
+      "method": "GET",
+      "status": 304,
+      "durationMs": 2
+    },
+    {
+      "path": "/enterprise/synthetic-server/screens/overview",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 7833
+    },
+    {
+      "path": "/icon.svg?b029c6fa81b46cee",
+      "method": "GET",
+      "status": 304,
+      "durationMs": 1
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/services?dataMode=demo&limit=20",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 1685
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/provider-offerings?dataMode=demo&limit=100",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 10758
+    },
+    {
+      "path": "/enterprise/synthetic-server/screens/operations?organizationId=00000000-0000-4000-8000-000000000201&dataMode=demo&serviceRevisionId=630778bd-476a-45b5-a414-93d619d4b8cf&periodStart=2026-09-01T00%3A00%3A00Z&periodEnd=2026-10-01T00%3A00%3A00Z&timeZone=UTC&recognitionBasis=period_cost&baselineAlternativeRevisionId=51212550-ec98-8deb-85aa-51129545b961&_rsc=U8DE4rP1iWBEKyw3",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 142
+    },
+    {
+      "path": "/icon.svg?b029c6fa81b46cee",
+      "method": "GET",
+      "status": 304,
+      "durationMs": 2
+    },
+    {
+      "path": "/enterprise/synthetic-server/screens/overview",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 152
+    },
+    {
+      "path": "/icon.svg?b029c6fa81b46cee",
+      "method": "GET",
+      "status": 304,
+      "durationMs": 6
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/services?dataMode=demo&limit=20",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 61
+    },
+    {
+      "path": "/enterprise/synthetic-server/screens/resources?organizationId=00000000-0000-4000-8000-000000000201&dataMode=demo&serviceRevisionId=630778bd-476a-45b5-a414-93d619d4b8cf&periodStart=2026-09-01T00%3A00%3A00Z&periodEnd=2026-10-01T00%3A00%3A00Z&timeZone=UTC&recognitionBasis=period_cost&baselineAlternativeRevisionId=51212550-ec98-8deb-85aa-51129545b961&_rsc=U8DE4rP1iWBEKyw3",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 61
+    },
+    {
+      "path": "/icon.svg?b029c6fa81b46cee",
+      "method": "GET",
+      "status": 304,
+      "durationMs": 2
+    },
+    {
+      "path": "/enterprise/synthetic-server/screens/overview",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 104
+    },
+    {
+      "path": "/icon.svg?b029c6fa81b46cee",
+      "method": "GET",
+      "status": 304,
+      "durationMs": 2
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/services?dataMode=demo&limit=20",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 75
+    },
+    {
+      "path": "/enterprise/synthetic-server/screens/contracts?organizationId=00000000-0000-4000-8000-000000000201&dataMode=demo&serviceRevisionId=630778bd-476a-45b5-a414-93d619d4b8cf&periodStart=2026-09-01T00%3A00%3A00Z&periodEnd=2026-10-01T00%3A00%3A00Z&timeZone=UTC&recognitionBasis=period_cost&baselineAlternativeRevisionId=51212550-ec98-8deb-85aa-51129545b961&_rsc=U8DE4rP1iWBEKyw3",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 56
+    },
+    {
+      "path": "/icon.svg?b029c6fa81b46cee",
+      "method": "GET",
+      "status": 304,
+      "durationMs": 1
+    },
+    {
+      "path": "/enterprise/synthetic-server/screens/overview",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 99
+    },
+    {
+      "path": "/icon.svg?b029c6fa81b46cee",
+      "method": "GET",
+      "status": 304,
+      "durationMs": 5
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/services?dataMode=demo&limit=20",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 59
+    },
+    {
+      "path": "/enterprise/synthetic-server/screens/portfolio?organizationId=00000000-0000-4000-8000-000000000201&dataMode=demo&serviceRevisionId=630778bd-476a-45b5-a414-93d619d4b8cf&periodStart=2026-09-01T00%3A00%3A00Z&periodEnd=2026-10-01T00%3A00%3A00Z&timeZone=UTC&recognitionBasis=period_cost&baselineAlternativeRevisionId=51212550-ec98-8deb-85aa-51129545b961&_rsc=U8DE4rP1iWBEKyw3",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 45
+    },
+    {
+      "path": "/icon.svg?b029c6fa81b46cee",
+      "method": "GET",
+      "status": 304,
+      "durationMs": 1
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases?dataMode=demo&limit=20",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 1005
+    },
+    {
+      "path": "/api/projects/785c9a8b-1395-465c-9158-d3a5b7e0491a/budget-baselines",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 1545
+    },
+    {
+      "path": "/enterprise/synthetic-server/screens/overview",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 627
+    },
+    {
+      "path": "/icon.svg?b029c6fa81b46cee",
+      "method": "GET",
+      "status": 304,
+      "durationMs": 2
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/services?dataMode=demo&limit=20",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 53
+    },
+    {
+      "path": "/enterprise/synthetic-server/screens/reviews?organizationId=00000000-0000-4000-8000-000000000201&dataMode=demo&serviceRevisionId=630778bd-476a-45b5-a414-93d619d4b8cf&periodStart=2026-09-01T00%3A00%3A00Z&periodEnd=2026-10-01T00%3A00%3A00Z&timeZone=UTC&recognitionBasis=period_cost&baselineAlternativeRevisionId=51212550-ec98-8deb-85aa-51129545b961&_rsc=U8DE4rP1iWBEKyw3",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 51
+    },
+    {
+      "path": "/icon.svg?b029c6fa81b46cee",
+      "method": "GET",
+      "status": 304,
+      "durationMs": 2
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/f40296a1-96ac-8be1-8edb-8915d9ba6ed5?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 696
+    },
+    {
+      "path": "/enterprise/synthetic-server/screens/overview",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 86
+    },
+    {
+      "path": "/icon.svg?b029c6fa81b46cee",
+      "method": "GET",
+      "status": 304,
+      "durationMs": 1
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/services?dataMode=demo&limit=20",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 66
+    },
+    {
+      "path": "/enterprise/synthetic-server/screens/actuals?organizationId=00000000-0000-4000-8000-000000000201&dataMode=demo&serviceRevisionId=630778bd-476a-45b5-a414-93d619d4b8cf&periodStart=2026-09-01T00%3A00%3A00Z&periodEnd=2026-10-01T00%3A00%3A00Z&timeZone=UTC&recognitionBasis=period_cost&baselineAlternativeRevisionId=51212550-ec98-8deb-85aa-51129545b961&_rsc=U8DE4rP1iWBEKyw3",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 65
+    },
+    {
+      "path": "/icon.svg?b029c6fa81b46cee",
+      "method": "GET",
+      "status": 304,
+      "durationMs": 1
+    },
+    {
+      "path": "/enterprise/synthetic-server/screens/overview",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 7583
+    },
+    {
+      "path": "/icon.svg?b029c6fa81b46cee",
+      "method": "GET",
+      "status": 304,
+      "durationMs": 4
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/services?dataMode=demo&limit=20",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 1219
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/billing-demo-fixtures?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 10071
+    },
+    {
+      "path": "/enterprise/synthetic-server/screens/product?organizationId=00000000-0000-4000-8000-000000000201&dataMode=demo&serviceRevisionId=630778bd-476a-45b5-a414-93d619d4b8cf&periodStart=2026-09-01T00%3A00%3A00Z&periodEnd=2026-10-01T00%3A00%3A00Z&timeZone=UTC&recognitionBasis=period_cost&baselineAlternativeRevisionId=51212550-ec98-8deb-85aa-51129545b961&_rsc=U8DE4rP1iWBEKyw3",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 54
+    },
+    {
+      "path": "/icon.svg?b029c6fa81b46cee",
+      "method": "GET",
+      "status": 304,
+      "durationMs": 2
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/provider-offerings?dataMode=demo&limit=100",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 519
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios",
+      "method": "POST",
+      "status": 201,
+      "durationMs": 2457
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/699e5056-1b2e-4f4d-a190-839a9b7957ea?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 1135
+    },
+    {
+      "path": "/enterprise/synthetic-server/screens/overview",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 128
+    },
+    {
+      "path": "/icon.svg?b029c6fa81b46cee",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 4
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/services?dataMode=demo&limit=20",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 101
+    },
+    {
+      "path": "/enterprise/synthetic-server/screens/overview",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 131
+    },
+    {
+      "path": "/icon.svg?b029c6fa81b46cee",
+      "method": "GET",
+      "status": 304,
+      "durationMs": 2
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/services?dataMode=demo&limit=20",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 72
+    },
+    {
+      "path": "/models",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 208
+    },
+    {
+      "path": "/icon.svg?b029c6fa81b46cee",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 3
+    },
+    {
+      "path": "/icon.svg?b029c6fa81b46cee",
+      "method": "GET",
+      "status": 304,
+      "durationMs": 1
+    },
+    {
+      "path": "/models",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 57
+    },
+    {
+      "path": "/icon.svg?b029c6fa81b46cee",
+      "method": "GET",
+      "status": 304,
+      "durationMs": 1
+    },
+    {
+      "path": "/icon.svg?b029c6fa81b46cee",
+      "method": "GET",
+      "status": 304,
+      "durationMs": 1
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/portfolios/41b2c6eb-b3c7-4ec6-870a-d06b9ebca045?dataMode=demo&evaluationId=275f40bd-a1e8-4ab5-b4a6-c0b25f72c837&fingerprint=b4027a842baeb5e2cedfa817902e93c5809d771e91d74c217a1e68858570cde7&comparisonEvaluationId=a86f589b-2869-4f91-98c8-6668b12a42e7&comparisonFingerprint=d086045d56a443e67c2ac1cf6ec34c6c84246055c5a1a07b7252051eeb3b7db2",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 968
+    },
+    {
+      "path": "/enterprise/00000000-0000-4000-8000-000000000201/portfolios/41b2c6eb-b3c7-4ec6-870a-d06b9ebca045/decision?dataMode=demo&evaluationId=275f40bd-a1e8-4ab5-b4a6-c0b25f72c837&fingerprint=b4027a842baeb5e2cedfa817902e93c5809d771e91d74c217a1e68858570cde7&comparisonEvaluationId=a86f589b-2869-4f91-98c8-6668b12a42e7&comparisonFingerprint=d086045d56a443e67c2ac1cf6ec34c6c84246055c5a1a07b7252051eeb3b7db2",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 200
+    },
+    {
+      "path": "/icon.svg?b029c6fa81b46cee",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 3
+    },
+    {
+      "path": "/api/me",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 607
+    },
+    {
+      "path": "/api/me",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 40
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/portfolios/41b2c6eb-b3c7-4ec6-870a-d06b9ebca045?dataMode=demo&evaluationId=275f40bd-a1e8-4ab5-b4a6-c0b25f72c837&fingerprint=b4027a842baeb5e2cedfa817902e93c5809d771e91d74c217a1e68858570cde7&comparisonEvaluationId=a86f589b-2869-4f91-98c8-6668b12a42e7&comparisonFingerprint=d086045d56a443e67c2ac1cf6ec34c6c84246055c5a1a07b7252051eeb3b7db2",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 513
+    },
+    {
+      "path": "/enterprise/00000000-0000-4000-8000-000000000201/portfolios/41b2c6eb-b3c7-4ec6-870a-d06b9ebca045/decision?dataMode=demo&evaluationId=275f40bd-a1e8-4ab5-b4a6-c0b25f72c837&fingerprint=b4027a842baeb5e2cedfa817902e93c5809d771e91d74c217a1e68858570cde7&comparisonEvaluationId=a86f589b-2869-4f91-98c8-6668b12a42e7&comparisonFingerprint=d086045d56a443e67c2ac1cf6ec34c6c84246055c5a1a07b7252051eeb3b7db2&_rsc=JLXE30-J6hADtGOj",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 54
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/portfolios/41b2c6eb-b3c7-4ec6-870a-d06b9ebca045?dataMode=demo&evaluationId=275f40bd-a1e8-4ab5-b4a6-c0b25f72c837&fingerprint=b4027a842baeb5e2cedfa817902e93c5809d771e91d74c217a1e68858570cde7&comparisonEvaluationId=a86f589b-2869-4f91-98c8-6668b12a42e7&comparisonFingerprint=d086045d56a443e67c2ac1cf6ec34c6c84246055c5a1a07b7252051eeb3b7db2",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 575
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/portfolios/41b2c6eb-b3c7-4ec6-870a-d06b9ebca045?dataMode=demo&evaluationId=275f40bd-a1e8-4ab5-b4a6-c0b25f72c837&fingerprint=b4027a842baeb5e2cedfa817902e93c5809d771e91d74c217a1e68858570cde7&comparisonEvaluationId=a86f589b-2869-4f91-98c8-6668b12a42e7&comparisonFingerprint=d086045d56a443e67c2ac1cf6ec34c6c84246055c5a1a07b7252051eeb3b7db2",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 409
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 142
+    },
+    {
+      "path": "/enterprise/synthetic-server/screens/portfolio?portfolio=4d32dbcd-fdb8-40a8-b7cb-2199c65c1927&portfolioRun=8879e38c-7408-44da-a1c6-da54ca1d1583&portfolioFingerprint=fca1eb73e9168974bfd4606427ef7260bcca1517b4dccab0dbb021feab42f3df",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 69
+    },
+    {
+      "path": "/icon.svg?b029c6fa81b46cee",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 2
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases?dataMode=demo&limit=20",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 588
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases?dataMode=demo&limit=20",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 916
+    },
+    {
+      "path": "/api/projects/785c9a8b-1395-465c-9158-d3a5b7e0491a/budget-baselines",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 1190
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 1391
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927/evaluations/8879e38c-7408-44da-a1c6-da54ca1d1583?dataMode=demo&fingerprint=fca1eb73e9168974bfd4606427ef7260bcca1517b4dccab0dbb021feab42f3df",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 802
+    },
+    {
+      "path": "/api/projects/785c9a8b-1395-465c-9158-d3a5b7e0491a/budget-baselines",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 1158
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927/authorizations?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 1635
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927/budget-links?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 2171
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927/current-decision?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 2170
+    },
+    {
+      "path": "/enterprise/00000000-0000-4000-8000-000000000201/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927/decision?dataMode=demo&evaluationId=8879e38c-7408-44da-a1c6-da54ca1d1583&fingerprint=fca1eb73e9168974bfd4606427ef7260bcca1517b4dccab0dbb021feab42f3df",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 121
+    },
+    {
+      "path": "/icon.svg?b029c6fa81b46cee",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 15
+    },
+    {
+      "path": "/api/me",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 65
+    },
+    {
+      "path": "/api/me",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 103
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927?dataMode=demo&evaluationId=8879e38c-7408-44da-a1c6-da54ca1d1583&fingerprint=fca1eb73e9168974bfd4606427ef7260bcca1517b4dccab0dbb021feab42f3df",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 569
+    },
+    {
+      "path": "/enterprise/00000000-0000-4000-8000-000000000201/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927/decision?dataMode=demo&evaluationId=8879e38c-7408-44da-a1c6-da54ca1d1583&fingerprint=fca1eb73e9168974bfd4606427ef7260bcca1517b4dccab0dbb021feab42f3df&_rsc=W3XVH6VYb7JqJAIc",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 82
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927?dataMode=demo&evaluationId=8879e38c-7408-44da-a1c6-da54ca1d1583&fingerprint=fca1eb73e9168974bfd4606427ef7260bcca1517b4dccab0dbb021feab42f3df",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 513
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927?dataMode=demo&evaluationId=8879e38c-7408-44da-a1c6-da54ca1d1583&fingerprint=fca1eb73e9168974bfd4606427ef7260bcca1517b4dccab0dbb021feab42f3df&comparisonEvaluationId=c1b1f993-3ae4-4abb-a585-4b1c92ac695a&comparisonFingerprint=fca1eb73e9168974bfd4606427ef7260bcca1517b4dccab0dbb021feab42f3df",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 350
+    },
+    {
+      "path": "/enterprise/00000000-0000-4000-8000-000000000201/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927/decision?dataMode=demo&evaluationId=8879e38c-7408-44da-a1c6-da54ca1d1583&fingerprint=fca1eb73e9168974bfd4606427ef7260bcca1517b4dccab0dbb021feab42f3df&comparisonEvaluationId=c1b1f993-3ae4-4abb-a585-4b1c92ac695a&comparisonFingerprint=fca1eb73e9168974bfd4606427ef7260bcca1517b4dccab0dbb021feab42f3df&_rsc=W3XVH6VYb7JqJAIc",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 48
+    },
+    {
+      "path": "/icon.svg?b029c6fa81b46cee",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 5
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927?dataMode=demo&evaluationId=8879e38c-7408-44da-a1c6-da54ca1d1583&fingerprint=fca1eb73e9168974bfd4606427ef7260bcca1517b4dccab0dbb021feab42f3df&comparisonEvaluationId=c1b1f993-3ae4-4abb-a585-4b1c92ac695a&comparisonFingerprint=fca1eb73e9168974bfd4606427ef7260bcca1517b4dccab0dbb021feab42f3df",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 320
+    },
+    {
+      "path": "/enterprise/00000000-0000-4000-8000-000000000201/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927/decision?dataMode=demo&evaluationId=8879e38c-7408-44da-a1c6-da54ca1d1583&fingerprint=fca1eb73e9168974bfd4606427ef7260bcca1517b4dccab0dbb021feab42f3df&comparisonEvaluationId=c1b1f993-3ae4-4abb-a585-4b1c92ac695a&comparisonFingerprint=fca1eb73e9168974bfd4606427ef7260bcca1517b4dccab0dbb021feab42f3df&_rsc=W3XVH6VYb7JqJAIc",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 40
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927?dataMode=demo&evaluationId=8879e38c-7408-44da-a1c6-da54ca1d1583&fingerprint=fca1eb73e9168974bfd4606427ef7260bcca1517b4dccab0dbb021feab42f3df&comparisonEvaluationId=c1b1f993-3ae4-4abb-a585-4b1c92ac695a&comparisonFingerprint=fca1eb73e9168974bfd4606427ef7260bcca1517b4dccab0dbb021feab42f3df",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 384
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 169
+    },
+    {
+      "path": "/enterprise/synthetic-server/screens/portfolio?portfolio=4d32dbcd-fdb8-40a8-b7cb-2199c65c1927&portfolioRun=8879e38c-7408-44da-a1c6-da54ca1d1583&portfolioFingerprint=fca1eb73e9168974bfd4606427ef7260bcca1517b4dccab0dbb021feab42f3df",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 87
+    },
+    {
+      "path": "/icon.svg?b029c6fa81b46cee",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 3
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases?dataMode=demo&limit=20",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 581
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases?dataMode=demo&limit=20",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 1148
+    },
+    {
+      "path": "/api/projects/785c9a8b-1395-465c-9158-d3a5b7e0491a/budget-baselines",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 1185
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 1441
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927/evaluations/8879e38c-7408-44da-a1c6-da54ca1d1583?dataMode=demo&fingerprint=fca1eb73e9168974bfd4606427ef7260bcca1517b4dccab0dbb021feab42f3df",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 348
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases?dataMode=demo&limit=20",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 647
+    },
+    {
+      "path": "/api/projects/785c9a8b-1395-465c-9158-d3a5b7e0491a/budget-baselines",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 1382
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927/authorizations?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 1423
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927/budget-links?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 1470
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927/current-decision?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 1468
+    },
+    {
+      "path": "/enterprise/00000000-0000-4000-8000-000000000201/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927/decision?dataMode=demo&evaluationId=8879e38c-7408-44da-a1c6-da54ca1d1583&fingerprint=fca1eb73e9168974bfd4606427ef7260bcca1517b4dccab0dbb021feab42f3df",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 120
+    },
+    {
+      "path": "/icon.svg?b029c6fa81b46cee",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 15
+    },
+    {
+      "path": "/api/me",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 62
+    },
+    {
+      "path": "/api/me",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 95
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927?dataMode=demo&evaluationId=8879e38c-7408-44da-a1c6-da54ca1d1583&fingerprint=fca1eb73e9168974bfd4606427ef7260bcca1517b4dccab0dbb021feab42f3df",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 566
+    },
+    {
+      "path": "/enterprise/00000000-0000-4000-8000-000000000201/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927/decision?dataMode=demo&evaluationId=8879e38c-7408-44da-a1c6-da54ca1d1583&fingerprint=fca1eb73e9168974bfd4606427ef7260bcca1517b4dccab0dbb021feab42f3df&_rsc=W3XVH6VYb7JqJAIc",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 72
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927?dataMode=demo&evaluationId=8879e38c-7408-44da-a1c6-da54ca1d1583&fingerprint=fca1eb73e9168974bfd4606427ef7260bcca1517b4dccab0dbb021feab42f3df",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 540
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927?dataMode=demo&evaluationId=8879e38c-7408-44da-a1c6-da54ca1d1583&fingerprint=fca1eb73e9168974bfd4606427ef7260bcca1517b4dccab0dbb021feab42f3df&comparisonEvaluationId=c1b1f993-3ae4-4abb-a585-4b1c92ac695a&comparisonFingerprint=fca1eb73e9168974bfd4606427ef7260bcca1517b4dccab0dbb021feab42f3df",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 446
+    },
+    {
+      "path": "/enterprise/00000000-0000-4000-8000-000000000201/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927/decision?dataMode=demo&evaluationId=8879e38c-7408-44da-a1c6-da54ca1d1583&fingerprint=fca1eb73e9168974bfd4606427ef7260bcca1517b4dccab0dbb021feab42f3df&comparisonEvaluationId=c1b1f993-3ae4-4abb-a585-4b1c92ac695a&comparisonFingerprint=fca1eb73e9168974bfd4606427ef7260bcca1517b4dccab0dbb021feab42f3df&_rsc=W3XVH6VYb7JqJAIc",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 56
+    },
+    {
+      "path": "/icon.svg?b029c6fa81b46cee",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 9
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927?dataMode=demo&evaluationId=8879e38c-7408-44da-a1c6-da54ca1d1583&fingerprint=fca1eb73e9168974bfd4606427ef7260bcca1517b4dccab0dbb021feab42f3df&comparisonEvaluationId=c1b1f993-3ae4-4abb-a585-4b1c92ac695a&comparisonFingerprint=fca1eb73e9168974bfd4606427ef7260bcca1517b4dccab0dbb021feab42f3df",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 413
+    },
+    {
+      "path": "/enterprise/00000000-0000-4000-8000-000000000201/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927/decision?dataMode=demo&evaluationId=8879e38c-7408-44da-a1c6-da54ca1d1583&fingerprint=fca1eb73e9168974bfd4606427ef7260bcca1517b4dccab0dbb021feab42f3df&comparisonEvaluationId=c1b1f993-3ae4-4abb-a585-4b1c92ac695a&comparisonFingerprint=fca1eb73e9168974bfd4606427ef7260bcca1517b4dccab0dbb021feab42f3df&_rsc=W3XVH6VYb7JqJAIc",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 45
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927?dataMode=demo&evaluationId=8879e38c-7408-44da-a1c6-da54ca1d1583&fingerprint=fca1eb73e9168974bfd4606427ef7260bcca1517b4dccab0dbb021feab42f3df&comparisonEvaluationId=c1b1f993-3ae4-4abb-a585-4b1c92ac695a&comparisonFingerprint=fca1eb73e9168974bfd4606427ef7260bcca1517b4dccab0dbb021feab42f3df",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 343
+    },
+    {
+      "path": "/enterprise/synthetic-server/screens/portfolio?portfolio=4d32dbcd-fdb8-40a8-b7cb-2199c65c1927&portfolioRun=8879e38c-7408-44da-a1c6-da54ca1d1583&portfolioFingerprint=fca1eb73e9168974bfd4606427ef7260bcca1517b4dccab0dbb021feab42f3df",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 124
+    },
+    {
+      "path": "/icon.svg?b029c6fa81b46cee",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 2
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases?dataMode=demo&limit=20",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 336
+    },
+    {
+      "path": "/api/projects/785c9a8b-1395-465c-9158-d3a5b7e0491a/budget-baselines",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 359
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 498
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927/evaluations/8879e38c-7408-44da-a1c6-da54ca1d1583?dataMode=demo&fingerprint=fca1eb73e9168974bfd4606427ef7260bcca1517b4dccab0dbb021feab42f3df",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 657
+    },
+    {
+      "path": "/api/projects/785c9a8b-1395-465c-9158-d3a5b7e0491a/budget-baselines",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 361
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927/authorizations?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 403
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927/budget-links?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 440
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases?dataMode=demo&limit=20",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 1162
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927/current-decision?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 1980
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases?dataMode=demo&limit=20",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 1928
+    },
+    {
+      "path": "/enterprise/synthetic-server/screens/portfolio?portfolio=4d32dbcd-fdb8-40a8-b7cb-2199c65c1927&portfolioRun=8879e38c-7408-44da-a1c6-da54ca1d1583&portfolioFingerprint=fca1eb73e9168974bfd4606427ef7260bcca1517b4dccab0dbb021feab42f3df",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 1944
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases?dataMode=demo&limit=20",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 819
+    },
+    {
+      "path": "/api/projects/785c9a8b-1395-465c-9158-d3a5b7e0491a/budget-baselines",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 855
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 1117
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases?dataMode=demo&limit=20",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 70
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927/evaluations/8879e38c-7408-44da-a1c6-da54ca1d1583?dataMode=demo&fingerprint=fca1eb73e9168974bfd4606427ef7260bcca1517b4dccab0dbb021feab42f3df",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 423
+    },
+    {
+      "path": "/api/projects/785c9a8b-1395-465c-9158-d3a5b7e0491a/budget-baselines",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 490
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927/authorizations?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 542
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927/budget-links?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 590
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases?dataMode=demo&limit=20",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 1458
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927/current-decision?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 1534
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases?dataMode=demo&limit=20",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 1164
+    },
+    {
+      "path": "/enterprise/00000000-0000-4000-8000-000000000201/decision-cases/0ff6d286-eac7-807e-8bc8-f71219373fe2/workspace?dataMode=demo&contractVersion=token-supply-chain%2F1&evaluationRunId=908e16e4-44c0-8e39-8d85-d2625c4ad3a7&fingerprint=ed50fa98ce4d395af4a0e2aa0ffefb042141a3b4c408a56ca1e496b1210465c0",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 992
+    },
+    {
+      "path": "/api/me",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 44
+    },
+    {
+      "path": "/api/me",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 37
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/decision-cases/0ff6d286-eac7-807e-8bc8-f71219373fe2?dataMode=demo&evaluationRunId=908e16e4-44c0-8e39-8d85-d2625c4ad3a7&contractVersion=token-supply-chain%2F1",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 703
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/0ff6d286-eac7-807e-8bc8-f71219373fe2?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 1327
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/0ff6d286-eac7-807e-8bc8-f71219373fe2?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 205
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/0ff6d286-eac7-807e-8bc8-f71219373fe2/decisions/e8695b9a-9d9a-8742-89bd-856d16241cfe?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 1017
+    },
+    {
+      "path": "/enterprise/00000000-0000-4000-8000-000000000201/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927/decision?dataMode=demo&evaluationId=8879e38c-7408-44da-a1c6-da54ca1d1583&fingerprint=fca1eb73e9168974bfd4606427ef7260bcca1517b4dccab0dbb021feab42f3df",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 70
+    },
+    {
+      "path": "/api/me",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 43
+    },
+    {
+      "path": "/api/me",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 49
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927?dataMode=demo&evaluationId=8879e38c-7408-44da-a1c6-da54ca1d1583&fingerprint=fca1eb73e9168974bfd4606427ef7260bcca1517b4dccab0dbb021feab42f3df",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 516
+    },
+    {
+      "path": "/enterprise/00000000-0000-4000-8000-000000000201/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927/decision?dataMode=demo&evaluationId=8879e38c-7408-44da-a1c6-da54ca1d1583&fingerprint=fca1eb73e9168974bfd4606427ef7260bcca1517b4dccab0dbb021feab42f3df&_rsc=W3XVH6VYb7JqJAIc",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 64
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios",
+      "method": "POST",
+      "status": 201,
+      "durationMs": 428
+    },
+    {
+      "path": "/enterprise/synthetic-server/screens/portfolio?portfolio=b2d4e64c-24c2-48ad-a616-19596467d612",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 151
+    },
+    {
+      "path": "/icon.svg?b029c6fa81b46cee",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 4
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases?dataMode=demo&limit=20",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 434
+    },
+    {
+      "path": "/api/projects/785c9a8b-1395-465c-9158-d3a5b7e0491a/budget-baselines",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 465
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/b2d4e64c-24c2-48ad-a616-19596467d612?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 640
+    },
+    {
+      "path": "/api/projects/785c9a8b-1395-465c-9158-d3a5b7e0491a/budget-baselines",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 51
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/b2d4e64c-24c2-48ad-a616-19596467d612/authorizations?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 79
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/b2d4e64c-24c2-48ad-a616-19596467d612/budget-links?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 117
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases?dataMode=demo&limit=20",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 530
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases?dataMode=demo&limit=20",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 365
+    },
+    {
+      "path": "/__nextjs_font/geist-latin.woff2",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 31
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/b2d4e64c-24c2-48ad-a616-19596467d612/revisions",
+      "method": "POST",
+      "status": 201,
+      "durationMs": 8993
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/b2d4e64c-24c2-48ad-a616-19596467d612/revisions",
+      "method": "POST",
+      "status": 201,
+      "durationMs": 452
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/b2d4e64c-24c2-48ad-a616-19596467d612?dataMode=demo&revisionId=37235601-6ccc-4499-a948-afe90bb7ee0b",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 530
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases?dataMode=demo&limit=20",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 841
+    },
+    {
+      "path": "/enterprise/synthetic-server/screens/portfolio",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 344
+    },
+    {
+      "path": "/icon.svg?b029c6fa81b46cee",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 3
+    },
+    {
+      "path": "/api/projects/785c9a8b-1395-465c-9158-d3a5b7e0491a/budget-baselines",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 764
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases?dataMode=demo&limit=20",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 16
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases?dataMode=demo&limit=20",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 363
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/f40296a1-96ac-8be1-8edb-8915d9ba6ed5/evaluation-options?dataMode=demo&limit=20",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 751
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases?dataMode=demo&limit=20",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 481
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/f40296a1-96ac-8be1-8edb-8915d9ba6ed5/evaluation-options?dataMode=demo&limit=20",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 366
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios",
+      "method": "POST",
+      "status": 201,
+      "durationMs": 566
+    },
+    {
+      "path": "/enterprise/synthetic-server/screens/portfolio?portfolio=9a9068e1-b1d6-4186-860f-fffef0000e0a",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 96
+    },
+    {
+      "path": "/icon.svg?b029c6fa81b46cee",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 4
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases?dataMode=demo&limit=20",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 509
+    },
+    {
+      "path": "/api/projects/785c9a8b-1395-465c-9158-d3a5b7e0491a/budget-baselines",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 543
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/9a9068e1-b1d6-4186-860f-fffef0000e0a?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 753
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases?dataMode=demo&limit=20",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 91
+    },
+    {
+      "path": "/api/projects/785c9a8b-1395-465c-9158-d3a5b7e0491a/budget-baselines",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 626
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/9a9068e1-b1d6-4186-860f-fffef0000e0a/authorizations?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 925
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/9a9068e1-b1d6-4186-860f-fffef0000e0a/budget-links?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 1218
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases?dataMode=demo&limit=20",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 1608
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases?dataMode=demo&limit=20",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 371
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/9a9068e1-b1d6-4186-860f-fffef0000e0a/revisions",
+      "method": "POST",
+      "status": 201,
+      "durationMs": 646
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/9a9068e1-b1d6-4186-860f-fffef0000e0a?dataMode=demo&revisionId=2aa31e3a-6906-4c44-b844-7e22c10a3f30",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 152
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases?dataMode=demo&limit=20",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 371
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases?dataMode=demo&limit=20",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 761
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios",
+      "method": "POST",
+      "status": 201,
+      "durationMs": 267
+    },
+    {
+      "path": "/enterprise/synthetic-server/screens/portfolio?portfolio=3ff6fcbc-2151-4860-b702-05f5d42a7dc9",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 88
+    },
+    {
+      "path": "/icon.svg?b029c6fa81b46cee",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 11
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases?dataMode=demo&limit=20",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 406
+    },
+    {
+      "path": "/api/projects/785c9a8b-1395-465c-9158-d3a5b7e0491a/budget-baselines",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 438
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/3ff6fcbc-2151-4860-b702-05f5d42a7dc9?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 661
+    },
+    {
+      "path": "/api/projects/785c9a8b-1395-465c-9158-d3a5b7e0491a/budget-baselines",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 70
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/3ff6fcbc-2151-4860-b702-05f5d42a7dc9/authorizations?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 108
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/3ff6fcbc-2151-4860-b702-05f5d42a7dc9/budget-links?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 146
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases?dataMode=demo&limit=20",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 670
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/3ff6fcbc-2151-4860-b702-05f5d42a7dc9/revisions",
+      "method": "POST",
+      "status": 201,
+      "durationMs": 1128
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases?dataMode=demo&limit=20",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 486
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/3ff6fcbc-2151-4860-b702-05f5d42a7dc9/revisions",
+      "method": "POST",
+      "status": 409,
+      "durationMs": 518
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/3ff6fcbc-2151-4860-b702-05f5d42a7dc9?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 267
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/3ff6fcbc-2151-4860-b702-05f5d42a7dc9/revisions",
+      "method": "POST",
+      "status": 201,
+      "durationMs": 563
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/3ff6fcbc-2151-4860-b702-05f5d42a7dc9?dataMode=demo&revisionId=57929b14-295e-449e-98b7-7b0ef75c25b2",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 264
+    },
+    {
+      "path": "/enterprise/synthetic-server/screens/portfolio?portfolio=4d32dbcd-fdb8-40a8-b7cb-2199c65c1927&portfolioRun=8879e38c-7408-44da-a1c6-da54ca1d1583&portfolioFingerprint=fca1eb73e9168974bfd4606427ef7260bcca1517b4dccab0dbb021feab42f3df",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 140
+    },
+    {
+      "path": "/icon.svg?b029c6fa81b46cee",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 6
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases?dataMode=demo&limit=20",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 396
+    },
+    {
+      "path": "/api/projects/785c9a8b-1395-465c-9158-d3a5b7e0491a/budget-baselines",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 416
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 546
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927/evaluations/8879e38c-7408-44da-a1c6-da54ca1d1583?dataMode=demo&fingerprint=fca1eb73e9168974bfd4606427ef7260bcca1517b4dccab0dbb021feab42f3df",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 795
+    },
+    {
+      "path": "/api/projects/785c9a8b-1395-465c-9158-d3a5b7e0491a/budget-baselines",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 455
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927/authorizations?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 483
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927/budget-links?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 519
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases?dataMode=demo&limit=20",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 887
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927/current-decision?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 1867
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases?dataMode=demo&limit=20",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 1930
+    },
+    {
+      "path": "/enterprise/00000000-0000-4000-8000-000000000201/decision-cases/0ff6d286-eac7-807e-8bc8-f71219373fe2/workspace?dataMode=demo&contractVersion=token-supply-chain%2F1&evaluationRunId=908e16e4-44c0-8e39-8d85-d2625c4ad3a7&fingerprint=ed50fa98ce4d395af4a0e2aa0ffefb042141a3b4c408a56ca1e496b1210465c0",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 178
+    },
+    {
+      "path": "/api/me",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 294
+    },
+    {
+      "path": "/icon.svg?b029c6fa81b46cee",
+      "method": "GET",
+      "status": 304,
+      "durationMs": 3
+    },
+    {
+      "path": "/api/me",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 29
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/0ff6d286-eac7-807e-8bc8-f71219373fe2?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 601
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/decision-cases/0ff6d286-eac7-807e-8bc8-f71219373fe2?dataMode=demo&evaluationRunId=908e16e4-44c0-8e39-8d85-d2625c4ad3a7&contractVersion=token-supply-chain%2F1",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 1334
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/0ff6d286-eac7-807e-8bc8-f71219373fe2?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 568
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/0ff6d286-eac7-807e-8bc8-f71219373fe2/decisions/e8695b9a-9d9a-8742-89bd-856d16241cfe?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 632
+    },
+    {
+      "path": "/enterprise/00000000-0000-4000-8000-000000000201/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927/decision?dataMode=demo&evaluationId=8879e38c-7408-44da-a1c6-da54ca1d1583&fingerprint=fca1eb73e9168974bfd4606427ef7260bcca1517b4dccab0dbb021feab42f3df",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 168
+    },
+    {
+      "path": "/icon.svg?b029c6fa81b46cee",
+      "method": "GET",
+      "status": 304,
+      "durationMs": 2
+    },
+    {
+      "path": "/api/me",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 45
+    },
+    {
+      "path": "/api/me",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 42
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927?dataMode=demo&evaluationId=8879e38c-7408-44da-a1c6-da54ca1d1583&fingerprint=fca1eb73e9168974bfd4606427ef7260bcca1517b4dccab0dbb021feab42f3df",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 617
+    },
+    {
+      "path": "/enterprise/00000000-0000-4000-8000-000000000201/portfolios/4d32dbcd-fdb8-40a8-b7cb-2199c65c1927/decision?dataMode=demo&evaluationId=8879e38c-7408-44da-a1c6-da54ca1d1583&fingerprint=fca1eb73e9168974bfd4606427ef7260bcca1517b4dccab0dbb021feab42f3df&_rsc=W3XVH6VYb7JqJAIc",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 45
+    },
+    {
+      "path": "/enterprise/00000000-0000-4000-8000-000000000201/decision-cases/0ff6d286-eac7-807e-8bc8-f71219373fe2/workspace?dataMode=demo&contractVersion=token-supply-chain%2F1&evaluationRunId=908e16e4-44c0-8e39-8d85-d2625c4ad3a7&fingerprint=ed50fa98ce4d395af4a0e2aa0ffefb042141a3b4c408a56ca1e496b1210465c0",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 70
+    },
+    {
+      "path": "/api/me",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 32
+    },
+    {
+      "path": "/api/me",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 28
+    },
+    {
+      "path": "/icon.svg?b029c6fa81b46cee",
+      "method": "GET",
+      "status": 304,
+      "durationMs": 1
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/0ff6d286-eac7-807e-8bc8-f71219373fe2?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 135
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/decision-cases/0ff6d286-eac7-807e-8bc8-f71219373fe2?dataMode=demo&evaluationRunId=908e16e4-44c0-8e39-8d85-d2625c4ad3a7&contractVersion=token-supply-chain%2F1",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 416
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/0ff6d286-eac7-807e-8bc8-f71219373fe2?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 115
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/0ff6d286-eac7-807e-8bc8-f71219373fe2/decisions/e8695b9a-9d9a-8742-89bd-856d16241cfe?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 364
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/0ff6d286-eac7-807e-8bc8-f71219373fe2?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 123
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/decision-cases/0ff6d286-eac7-807e-8bc8-f71219373fe2?dataMode=demo&evaluationRunId=908e16e4-44c0-8e39-8d85-d2625c4ad3a7&contractVersion=token-supply-chain%2F1",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 376
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/0ff6d286-eac7-807e-8bc8-f71219373fe2?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 118
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/0ff6d286-eac7-807e-8bc8-f71219373fe2/decisions/e8695b9a-9d9a-8742-89bd-856d16241cfe?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 330
+    },
+    {
+      "path": "/__nextjs_font/geist-latin.woff2",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 3
+    },
+    {
+      "path": "/enterprise/00000000-0000-4000-8000-000000000201/decision-cases/0ff6d286-eac7-807e-8bc8-f71219373fe2/review?dataMode=demo&contractVersion=token-supply-chain%2F1&evaluationRunId=908e16e4-44c0-8e39-8d85-d2625c4ad3a7&fingerprint=ed50fa98ce4d395af4a0e2aa0ffefb042141a3b4c408a56ca1e496b1210465c0",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 145
+    },
+    {
+      "path": "/api/me",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 30
+    },
+    {
+      "path": "/icon.svg?b029c6fa81b46cee",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 24
+    },
+    {
+      "path": "/api/me",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 26
+    },
+    {
+      "path": "/__nextjs_font/geist-latin.woff2",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 25
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/decision-cases/0ff6d286-eac7-807e-8bc8-f71219373fe2/review?dataMode=demo&evaluationRunId=908e16e4-44c0-8e39-8d85-d2625c4ad3a7&fingerprint=ed50fa98ce4d395af4a0e2aa0ffefb042141a3b4c408a56ca1e496b1210465c0&contractVersion=token-supply-chain%2F1",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 9439
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/0ff6d286-eac7-807e-8bc8-f71219373fe2?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 582
+    },
+    {
+      "path": "/enterprise/00000000-0000-4000-8000-000000000201/decision-cases/0ff6d286-eac7-807e-8bc8-f71219373fe2/follow-up?dataMode=demo&contractVersion=token-supply-chain%2F1&decisionRecordId=e8695b9a-9d9a-8742-89bd-856d16241cfe&supplyChainEvaluationId=908e16e4-44c0-8e39-8d85-d2625c4ad3a7&supplyChainFingerprint=ed50fa98ce4d395af4a0e2aa0ffefb042141a3b4c408a56ca1e496b1210465c0&alternativeRevisionId=5265f81b-0ed7-83a8-8630-f0199124269f&observationEvidenceRevisionId=4d5d1ddd-8c84-43cf-a566-9b1455688bd8",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 6336
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/0ff6d286-eac7-807e-8bc8-f71219373fe2/review-requests?dataMode=demo&evaluationRunId=908e16e4-44c0-8e39-8d85-d2625c4ad3a7&contractVersion=token-supply-chain%2F1",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 10168
+    },
+    {
+      "path": "/icon.svg?b029c6fa81b46cee",
+      "method": "GET",
+      "status": 304,
+      "durationMs": 1
+    },
+    {
+      "path": "/api/me",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 399
+    },
+    {
+      "path": "/api/me",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 24
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/decision-cases/0ff6d286-eac7-807e-8bc8-f71219373fe2/follow-up?dataMode=demo&decisionRecordId=e8695b9a-9d9a-8742-89bd-856d16241cfe&contractVersion=token-supply-chain%2F1&supplyChainEvaluationId=908e16e4-44c0-8e39-8d85-d2625c4ad3a7&supplyChainFingerprint=ed50fa98ce4d395af4a0e2aa0ffefb042141a3b4c408a56ca1e496b1210465c0&alternativeRevisionId=5265f81b-0ed7-83a8-8630-f0199124269f&observationEvidenceRevisionId=4d5d1ddd-8c84-43cf-a566-9b1455688bd8",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 9453
+    },
+    {
+      "path": "/enterprise/demo/analysis?tab=models",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 395
+    },
+    {
+      "path": "/icon.svg?b029c6fa81b46cee",
+      "method": "GET",
+      "status": 304,
+      "durationMs": 2
+    },
+    {
+      "path": "/models",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 121
+    },
+    {
+      "path": "/icon.svg?b029c6fa81b46cee",
+      "method": "GET",
+      "status": 304,
+      "durationMs": 1
+    },
+    {
+      "path": "/icon.svg?b029c6fa81b46cee",
+      "method": "GET",
+      "status": 304,
+      "durationMs": 2
+    },
+    {
+      "path": "/enterprise/synthetic-server/screens/resources",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 199
+    },
+    {
+      "path": "/icon.svg?b029c6fa81b46cee",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 3
+    },
+    {
+      "path": "/enterprise/synthetic-server/screens/resources",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 82
+    },
+    {
+      "path": "/icon.svg?b029c6fa81b46cee",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 4
+    }
+  ],
+  "before": {
+    "audits": 75,
+    "decisions": 3,
+    "portfolio_evaluations": 4,
+    "evidence": 10,
+    "captures": 10
+  },
+  "after": {
+    "audits": 85,
+    "decisions": 3,
+    "portfolio_evaluations": 5,
+    "evidence": 10,
+    "captures": 10
+  },
+  "containerReads": 121,
+  "databaseReads": 86,
+  "sameDatabase": true,
+  "databaseCloseCount": 1,
+  "verified": true,
+  "syntheticAuth": true,
+  "customerIntegration": false,
+  "reviewRequests": [
+    {
+      "caseId": "0ff6d286-eac7-807e-8bc8-f71219373fe2",
+      "requestId": "e80dc491-dc69-4eec-9874-81ba4f8d9c35",
+      "workItemId": "bf99a876-cc45-4dba-bf4d-95a10c92d356"
+    },
+    {
+      "caseId": "62bd69e4-bf72-8d01-8d40-98fb87e1a4ab",
+      "requestId": "17bd631c-eb3c-49dd-a072-9ba113ae1a58",
+      "workItemId": "d146e6ab-e74b-4d75-b8c7-112a22a3d5ee"
+    },
+    {
+      "caseId": "c835539b-4f21-8a5b-8eca-91472aacbd85",
+      "requestId": "c875df5e-ef5b-47e7-9c21-da8a63bbf0ae",
+      "workItemId": "950817fd-3e6e-439b-ba1f-54cc9894624e"
+    }
+  ]
+}

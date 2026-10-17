@@ -1,0 +1,347 @@
+.card {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  min-width: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--card-radius);
+  box-shadow: var(--shadow-1);
+  background: var(--surface);
+}
+
+.card[data-enabled='true'] {
+  border-color: var(--line-strong);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+/*
+ * 실험 켜기 확인란을 감싸는 누르는 영역이다. 확인란 주변을 눌러도 확인란이 바뀌며, 휴대폰 너비에서는 44px로 넓힌다.
+ * 바깥 여백을 음수로 두어 머리 줄의 배치는 바꾸지 않는다.
+ */
+.toggleTarget {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  margin: -4px;
+  cursor: pointer;
+}
+
+@media (max-width: 720px) {
+  .toggleTarget {
+    width: 44px;
+    height: 44px;
+    margin: -10px;
+  }
+}
+
+.toggle {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.name {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: var(--text-md);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.status {
+  flex: none;
+  padding: 1px 9px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.status[data-status='ready'] {
+  background: color-mix(in srgb, var(--good) 14%, var(--surface));
+  color: var(--good-ink);
+}
+
+.status[data-status='needs_input'] {
+  background: var(--accent-weak);
+  color: var(--accent-ink);
+}
+
+.status[data-status='invalid'] {
+  background: color-mix(in srgb, var(--crit) 12%, var(--surface));
+  color: var(--crit-ink);
+}
+
+.description {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.body {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  padding-top: 4px;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px 16px;
+}
+
+.field {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  min-width: 0;
+}
+
+.label {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.input,
+.select {
+  width: 100%;
+  min-width: 0;
+  padding: 5px 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  font: inherit;
+  font-size: var(--text-sm);
+  color: var(--ink);
+}
+
+.input {
+  font-variant-numeric: tabular-nums;
+}
+
+.input::placeholder {
+  color: var(--muted);
+  opacity: 0.75;
+}
+
+.input[aria-invalid='true'],
+.select[aria-invalid='true'] {
+  border-color: var(--crit);
+}
+
+.note {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.error {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  color: var(--crit-ink);
+}
+
+.scope {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.legend {
+  margin-bottom: 6px;
+  padding: 0;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+/* 업무는 한 줄에 하나씩 두고, 적용할 수 없는 사유는 업무 이름 바로 뒤에 둔다. */
+.workloads {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.workload {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  font-size: var(--text-sm);
+}
+
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.check input {
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.check[data-skipped='true'] {
+  color: var(--muted);
+}
+
+/* 고를 수 없는 업무다. 초점을 유지하도록 disabled 대신 aria-disabled를 사용하므로 모양을 따로 정한다. */
+.check:has(input[aria-disabled='true']) {
+  cursor: not-allowed;
+}
+
+.check input[aria-disabled='true'] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* 키보드 초점이 있으면 초점 윤곽선이 흐려지지 않도록 흐림을 해제한다. 반면 마우스로 누른 초점에는 :focus-visible이
+   적용되지 않으므로 흐림을 유지한다. 고를 수 없는 상태는 사유 문구로 전달한다. */
+.check input[aria-disabled='true']:focus-visible {
+  opacity: 1;
+}
+
+.reason {
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+.missing {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--accent-ink);
+}
+
+.outcome {
+  display: grid;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+.outcome p {
+  margin: 0;
+}
+
+/* 계산 결과 줄과 근거 보기 버튼이다. 카드가 좁으면 버튼을 다음 줄로 보낸다. */
+.outcomeHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+
+.outcomeMain {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  min-width: 0;
+}
+
+.exampleBadge {
+  padding: 1px 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--ink-2);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.exampleButton {
+  align-self: end;
+  justify-self: start;
+  padding: 6px 12px;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--accent);
+  font: inherit;
+  font-size: var(--text-md);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .exampleButton:hover {
+    background: var(--surface-2);
+  }
+}
+
+.exampleButton:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.outcomeLine {
+  font-size: var(--text-md);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.outcomeLine[data-tone='lower'] {
+  color: var(--good-ink);
+}
+
+.outcomeLine[data-tone='higher'] {
+  color: var(--crit-ink);
+}
+
+.group {
+  display: grid;
+  gap: 2px;
+}
+
+.subTitle {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.list {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding-left: 18px;
+  font-size: var(--text-sm);
+}
+
+/* 계산 결과가 편집 중인 설정보다 이전 입력 기준이면 상태와 결과를 흐리게 표시한다. 입력 칸은 흐리게 하지 않는다. */
+.card[data-stale='true'] .status,
+.card[data-stale='true'] .outcome {
+  opacity: 0.6;
+}

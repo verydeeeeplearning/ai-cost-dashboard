@@ -1,0 +1,8 @@
+
+> ai-cost-dashboard@0.1.0 typecheck C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> tsc --noEmit
+
+src/app/enterprise/decision-investment-commands.tsx(379,11): error TS18047: 'saved.baseline' is possibly 'null'.
+src/presentation/components/platform/audit-log.tsx(134,24): error TS7053: Element implicitly has an 'any' type because expression of type 'ActivityAction' can't be used to index type '{ readonly 'enterprise.execution_plan_changed': "실행 계획과 적용 증거 변경"; readonly 'enterprise.review_request_changed': "고정 평가 검토 요청 변경"; readonly 'enterprise.work_item_managed': "검토 작업 관리"; ... 133 more ...; readonly 'comparison.created': "저장 비교 생성"; }'.
+  Property 'enterprise.payment_classification_recorded' does not exist on type '{ readonly 'enterprise.execution_plan_changed': "실행 계획과 적용 증거 변경"; readonly 'enterprise.review_request_changed': "고정 평가 검토 요청 변경"; readonly 'enterprise.work_item_managed': "검토 작업 관리"; ... 133 more ...; readonly 'comparison.created': "저장 비교 생성"; }'.
+ ELIFECYCLE  Command failed with exit code 2.

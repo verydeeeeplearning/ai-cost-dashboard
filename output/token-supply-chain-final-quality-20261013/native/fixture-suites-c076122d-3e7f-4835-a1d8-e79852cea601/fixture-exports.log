@@ -1,0 +1,214 @@
+
+Running 5 tests using 1 worker
+
+(node:282792) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 [chromium] › test\e2e\enterprise-ui-exports\exports.spec.ts:90:5 › S09/P01 PF-Q4 대사·취소·반복 클릭·실제 PDF/CSV 저장과 원본 복원 (24.7s)
+(node:320780) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  2 [chromium] › test\e2e\enterprise-ui-exports\exports.spec.ts:134:5 › 현재 권리 회수는 화면·receipt·원본·성공 replay를 차단하고 명시 제한 파일은 확장하지 않는다 (39.4s)
+(node:321176) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  3 [chromium] › test\e2e\enterprise-ui-exports\exports.spec.ts:186:5 › 오류·감사 실패 재시도는 입력과 같은 명령을 보존하고 반쪽 저장하지 않는다 (33.8s)
+(node:309608) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  4 [chromium] › test\e2e\enterprise-ui-exports\exports.spec.ts:225:5 › 모바일 320/390 재방문·다운로드·권한 회수와 키보드 취소 (48.8s)
+(node:290380) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  5 [chromium] › test\e2e\enterprise-ui-exports\exports.spec.ts:248:5 › S09 고정 안건의 같은 실행을 P01 CSV로 출력하고 stale 지문은 409로 제한한다 (39.2s)
+
+
+  1) [chromium] › test\e2e\enterprise-ui-exports\exports.spec.ts:90:5 › S09/P01 PF-Q4 대사·취소·반복 클릭·실제 PDF/CSV 저장과 원본 복원 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 400
+
+      42 |     { headers },
+      43 |   )
+    > 44 |   expect(r.status()).toBe(200)
+         |                      ^
+      45 |   return r.json()
+      46 | }
+      47 | async function save(page: Page, format = 'PDF', projection = '전체 고정 문서', twice = false) {
+        at receipt (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\enterprise-ui-exports\exports.spec.ts:44:22)
+        at download (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\enterprise-ui-exports\exports.spec.ts:62:13)
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\enterprise-ui-exports\exports.spec.ts:107:15
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\exports\browser\enterprise-ui-exports-expo-20428-·반복-클릭·실제-PDF-CSV-저장과-원본-복원-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\token-supply-chain-final-quality-20261013\native\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\exports\browser\enterprise-ui-exports-expo-20428-·반복-클릭·실제-PDF-CSV-저장과-원본-복원-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\exports\browser\enterprise-ui-exports-expo-20428-·반복-클릭·실제-PDF-CSV-저장과-원본-복원-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\token-supply-chain-final-quality-20261013\native\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\exports\browser\enterprise-ui-exports-expo-20428-·반복-클릭·실제-PDF-CSV-저장과-원본-복원-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [chromium] › test\e2e\enterprise-ui-exports\exports.spec.ts:134:5 › 현재 권리 회수는 화면·receipt·원본·성공 replay를 차단하고 명시 제한 파일은 확장하지 않는다 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('p[role=alert]')
+    Expected substring: "403"
+    Received string:    "현재 권한으로 이 자료를 확인할 수 없습니다. 제한된 표시를 초기화했습니다. 현재 조회 권한을 다시 확인하세요."
+    Timeout: 30000ms
+
+    Call log:
+      - Expect "toContainText" locator('p[role=alert]') with timeout 30000ms
+      - waiting for locator('p[role=alert]')
+        56 × locator resolved to <p role="alert">현재 권한으로 이 자료를 확인할 수 없습니다. 제한된 표시를 초기화했습니다. 현재 조회 …</p>
+           - unexpected value "현재 권한으로 이 자료를 확인할 수 없습니다. 제한된 표시를 초기화했습니다. 현재 조회 권한을 다시 확인하세요."
+
+
+      149 |   await control(request, { permissions: { internal_report: 'denied' } })
+      150 |   await page.getByRole('button', { name: '현재 권한으로 출력 다시 조회', exact: true }).click()
+    > 151 |   await expect(page.locator('p[role=alert]')).toContainText('403')
+          |                                               ^
+      152 |   await expect(page.getByTestId('server-review-report')).toHaveCount(0)
+      153 |   await expect(page.getByTestId('export-receipt')).toHaveCount(0)
+      154 |   await expect(page.getByLabel('파일 형식')).toHaveValue('csv')
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\enterprise-ui-exports\exports.spec.ts:151:47
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\exports\browser\enterprise-ui-exports-expo-f5ffd-ay를-차단하고-명시-제한-파일은-확장하지-않는다-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\token-supply-chain-final-quality-20261013\native\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\exports\browser\enterprise-ui-exports-expo-f5ffd-ay를-차단하고-명시-제한-파일은-확장하지-않는다-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\exports\browser\enterprise-ui-exports-expo-f5ffd-ay를-차단하고-명시-제한-파일은-확장하지-않는다-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\token-supply-chain-final-quality-20261013\native\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\exports\browser\enterprise-ui-exports-expo-f5ffd-ay를-차단하고-명시-제한-파일은-확장하지-않는다-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [chromium] › test\e2e\enterprise-ui-exports\exports.spec.ts:186:5 › 오류·감사 실패 재시도는 입력과 같은 명령을 보존하고 반쪽 저장하지 않는다 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('p[role=alert]')
+    Expected substring: "503"
+    Received string:    "서버 오류로 처리 결과를 확인하지 못했습니다. 표시 결과를 초기화했습니다. 현재 기록을 조회하고 필요한 경우 같은 요청으로 다시 확인하세요."
+    Timeout: 30000ms
+
+    Call log:
+      - Expect "toContainText" locator('p[role=alert]') with timeout 30000ms
+      - waiting for locator('p[role=alert]')
+        62 × locator resolved to <p role="alert">서버 오류로 처리 결과를 확인하지 못했습니다. 표시 결과를 초기화했습니다. 현재 기록을 …</p>
+           - unexpected value "서버 오류로 처리 결과를 확인하지 못했습니다. 표시 결과를 초기화했습니다. 현재 기록을 조회하고 필요한 경우 같은 요청으로 다시 확인하세요."
+
+
+      192 |   await page.getByRole('button', { name: '고정 출력 저장', exact: true }).click()
+      193 |   await page.getByRole('button', { name: '출력 저장 확인', exact: true }).click()
+    > 194 |   await expect(page.locator('p[role=alert]')).toContainText('503')
+          |                                               ^
+      195 |   await expect(page.getByLabel('파일 형식')).toHaveValue('pdf')
+      196 |   await control(request, { failure: false, auditFailure: true })
+      197 |   const before = await stats(request)
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\enterprise-ui-exports\exports.spec.ts:194:47
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\exports\browser\enterprise-ui-exports-expo-acd82-입력과-같은-명령을-보존하고-반쪽-저장하지-않는다-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\token-supply-chain-final-quality-20261013\native\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\exports\browser\enterprise-ui-exports-expo-acd82-입력과-같은-명령을-보존하고-반쪽-저장하지-않는다-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\exports\browser\enterprise-ui-exports-expo-acd82-입력과-같은-명령을-보존하고-반쪽-저장하지-않는다-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\token-supply-chain-final-quality-20261013\native\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\exports\browser\enterprise-ui-exports-expo-acd82-입력과-같은-명령을-보존하고-반쪽-저장하지-않는다-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [chromium] › test\e2e\enterprise-ui-exports\exports.spec.ts:225:5 › 모바일 320/390 재방문·다운로드·권한 회수와 키보드 취소 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('p[role=alert]')
+    Expected substring: "403"
+    Received string:    "현재 권한으로 이 자료를 확인할 수 없습니다. 제한된 표시를 초기화했습니다. 현재 조회 권한을 다시 확인하세요."
+    Timeout: 30000ms
+
+    Call log:
+      - Expect "toContainText" locator('p[role=alert]') with timeout 30000ms
+      - waiting for locator('p[role=alert]')
+        55 × locator resolved to <p role="alert">현재 권한으로 이 자료를 확인할 수 없습니다. 제한된 표시를 초기화했습니다. 현재 조회 …</p>
+           - unexpected value "현재 권한으로 이 자료를 확인할 수 없습니다. 제한된 표시를 초기화했습니다. 현재 조회 권한을 다시 확인하세요."
+
+
+      241 |   await control(request, { permissions: { read: 'denied' } })
+      242 |   await page.getByRole('button', { name: '현재 권한으로 출력 다시 조회', exact: true }).click()
+    > 243 |   await expect(page.locator('p[role=alert]')).toContainText('403')
+          |                                               ^
+      244 |   await expect(page.getByTestId('server-review-report')).toHaveCount(0)
+      245 |   await evidence(page, request, '07-mobile-withdrawn', { viewport: { width: 390, height: 844 } })
+      246 | })
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\enterprise-ui-exports\exports.spec.ts:243:47
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\exports\browser\enterprise-ui-exports-expo-53785--390-재방문·다운로드·권한-회수와-키보드-취소-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\token-supply-chain-final-quality-20261013\native\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\exports\browser\enterprise-ui-exports-expo-53785--390-재방문·다운로드·권한-회수와-키보드-취소-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\exports\browser\enterprise-ui-exports-expo-53785--390-재방문·다운로드·권한-회수와-키보드-취소-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\token-supply-chain-final-quality-20261013\native\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\exports\browser\enterprise-ui-exports-expo-53785--390-재방문·다운로드·권한-회수와-키보드-취소-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [chromium] › test\e2e\enterprise-ui-exports\exports.spec.ts:248:5 › S09 고정 안건의 같은 실행을 P01 CSV로 출력하고 stale 지문은 409로 제한한다 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('p[role=alert]')
+    Expected substring: "409"
+    Received string:    "다른 변경이 있습니다. 표시 결과를 초기화했습니다. 최신 내용을 다시 조회하고 남은 입력과 비교하세요."
+    Timeout: 30000ms
+
+    Call log:
+      - Expect "toContainText" locator('p[role=alert]') with timeout 30000ms
+      - waiting for locator('p[role=alert]')
+        62 × locator resolved to <p role="alert">다른 변경이 있습니다. 표시 결과를 초기화했습니다. 최신 내용을 다시 조회하고 남은 입력…</p>
+           - unexpected value "다른 변경이 있습니다. 표시 결과를 초기화했습니다. 최신 내용을 다시 조회하고 남은 입력과 비교하세요."
+
+
+      294 |   url.searchParams.delete('exportId')
+      295 |   await page.goto(url.href)
+    > 296 |   await expect(page.locator('p[role=alert]')).toContainText('409')
+          |                                               ^
+      297 |   await expect(page.getByTestId('server-review-report')).toHaveCount(0)
+      298 |   const before = await stats(request)
+      299 |   await page.getByRole('button', { name: '고정 출력 저장', exact: true }).click()
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\enterprise-ui-exports\exports.spec.ts:296:47
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\exports\browser\enterprise-ui-exports-expo-47190-V로-출력하고-stale-지문은-409로-제한한다-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\token-supply-chain-final-quality-20261013\native\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\exports\browser\enterprise-ui-exports-expo-47190-V로-출력하고-stale-지문은-409로-제한한다-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\exports\browser\enterprise-ui-exports-expo-47190-V로-출력하고-stale-지문은-409로-제한한다-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\token-supply-chain-final-quality-20261013\native\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\exports\browser\enterprise-ui-exports-expo-47190-V로-출력하고-stale-지문은-409로-제한한다-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5 failed
+    [chromium] › test\e2e\enterprise-ui-exports\exports.spec.ts:90:5 › S09/P01 PF-Q4 대사·취소·반복 클릭·실제 PDF/CSV 저장과 원본 복원 
+    [chromium] › test\e2e\enterprise-ui-exports\exports.spec.ts:134:5 › 현재 권리 회수는 화면·receipt·원본·성공 replay를 차단하고 명시 제한 파일은 확장하지 않는다 
+    [chromium] › test\e2e\enterprise-ui-exports\exports.spec.ts:186:5 › 오류·감사 실패 재시도는 입력과 같은 명령을 보존하고 반쪽 저장하지 않는다 
+    [chromium] › test\e2e\enterprise-ui-exports\exports.spec.ts:225:5 › 모바일 320/390 재방문·다운로드·권한 회수와 키보드 취소 
+    [chromium] › test\e2e\enterprise-ui-exports\exports.spec.ts:248:5 › S09 고정 안건의 같은 실행을 P01 CSV로 출력하고 stale 지문은 409로 제한한다 

@@ -1,0 +1,93 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+stderr | test/integration/db/enterprise/decision-workflow-restore.test.ts > 추가 이행 전 0076의 고정 workflow·품질 원천을 기존 복원 명령으로 재현합니다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+stderr | test/integration/db/enterprise/decision-workflow-restore.test.ts > 추가 이행 전 0076의 고정 workflow·품질 원천을 기존 복원 명령으로 재현합니다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+stderr | test/integration/db/enterprise/decision-workflow-restore.test.ts > 추가 이행 전 0076의 고정 workflow·품질 원천을 기존 복원 명령으로 재현합니다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+stderr | test/integration/db/enterprise/decision-workflow-restore.test.ts > 추가 이행 전 0076의 고정 workflow·품질 원천을 기존 복원 명령으로 재현합니다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+stderr | test/integration/db/enterprise/decision-workflow-restore.test.ts > 추가 이행 전 0076의 고정 workflow·품질 원천을 기존 복원 명령으로 재현합니다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+stderr | test/integration/db/enterprise/decision-workflow-restore.test.ts > 추가 이행 전 0076의 고정 workflow·품질 원천을 기존 복원 명령으로 재현합니다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+stderr | test/integration/db/enterprise/decision-workflow-restore.test.ts > 추가 이행 전 0076의 고정 workflow·품질 원천을 기존 복원 명령으로 재현합니다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+ ❯ |db| test/integration/db/enterprise/decision-workflow-restore.test.ts (1 test | 1 failed) 58619ms
+   × 추가 이행 전 0076의 고정 workflow·품질 원천을 기존 복원 명령으로 재현합니다 58618ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/db/enterprise/decision-workflow-restore.test.ts > 추가 이행 전 0076의 고정 workflow·품질 원천을 기존 복원 명령으로 재현합니다
+AssertionError: expected PlatformError: NOT_FOUND { …(5) } to match object { code: 'FORBIDDEN' }
+(5 matching properties omitted from actual)
+
+- Expected
++ Received
+
+- {
+-   "code": "FORBIDDEN",
++ PlatformError {
++   "code": "NOT_FOUND",
+  }
+
+ ❯ test/integration/db/enterprise/decision-workflow-restore.test.ts:200:67
+    198|         [f.bootstrap.scope.organizationId, USER_ID, f.context.now],
+    199|       )
+    200|       await expect(restoredDecisions.record(f.context, selection)).rej…
+       |                                                                   ^
+    201|         code: 'FORBIDDEN',
+    202|       })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  03:22:16
+   Duration  70.72s (tests 83%, transform 13%, import 4%)
+

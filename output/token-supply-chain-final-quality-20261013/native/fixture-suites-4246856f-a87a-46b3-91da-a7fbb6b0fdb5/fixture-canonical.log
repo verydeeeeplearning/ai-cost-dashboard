@@ -1,0 +1,134 @@
+
+Running 5 tests using 1 worker
+
+(node:315424) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 [chromium] › test\e2e\enterprise-ui-v6v7\canonical-approval-amount.spec.ts:13:5 › 완전 비용 합성 안건의 양의 승인 한도를 확인하고 미산정 기준·잘못된 금액은 저장하지 않습니다 (45.9s)
+(node:288836) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 2 [chromium] › test\e2e\enterprise-ui-v6v7\canonical-contract-tca.spec.ts:127:5 › canonical S07: 실제 정책 저장·네 지표·정정·취소·재방문·모바일 (49.8s)
+  ok 3 [chromium] › test\e2e\enterprise-ui-v6v7\canonical-contract-tca.spec.ts:215:5 › canonical TC/CSV: 고정 저장·drawer·실제 full/restricted 파일·현재 권한·뒤로·모바일 (1.2m)
+  x  4 [chromium] › test\e2e\enterprise-ui-v6v7\canonical-provider-input.spec.ts:58:5 › 공급 가격을 실제 원장·TC·상품 조건에 고정하고 독립 평가 정정 뒤 과거 금액을 보존합니다 (1.8m)
+(node:320672) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  5 [chromium] › test\e2e\enterprise-ui-v6v7\canonical-service-bridge.spec.ts:49:5 › canonical service bridge: 실제 고정 업무 매핑·별도 채택/TC·원천 drawer·재방문 (425ms)
+
+
+  1) [chromium] › test\e2e\enterprise-ui-v6v7\canonical-approval-amount.spec.ts:13:5 › 완전 비용 합성 안건의 양의 승인 한도를 확인하고 미산정 기준·잘못된 금액은 저장하지 않습니다 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('investment-revision')
+    Expected substring: "a6a63e0a-699c-4b41-838e-ffc4b30edcda"
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" getByTestId('investment-revision') with timeout 30000ms
+      - waiting for getByTestId('investment-revision')
+
+
+      33 |   }
+      34 |   await page.goto(`/enterprise/synthetic-server/screens/portfolio?portfolio=${portfolioId}`)
+    > 35 |   await expect(page.getByTestId('investment-revision')).toContainText(seed.portfolio.revision.id)
+         |                                                         ^
+      36 |   await click('서버 조합 미리보기')
+      37 |   await click('서버 조합 고정 저장')
+      38 |   await click('조합 고정 저장 확인')
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\enterprise-ui-v6v7\canonical-approval-amount.spec.ts:35:57
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-4246856f-a87a-46b3-91da-a7fbb6b0fdb5\canonical\browser\enterprise-ui-v6v7-canonic-d8776-하고-미산정-기준·잘못된-금액은-저장하지-않습니다-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\token-supply-chain-final-quality-20261013\native\fixture-suites-4246856f-a87a-46b3-91da-a7fbb6b0fdb5\canonical\browser\enterprise-ui-v6v7-canonic-d8776-하고-미산정-기준·잘못된-금액은-저장하지-않습니다-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-4246856f-a87a-46b3-91da-a7fbb6b0fdb5\canonical\browser\enterprise-ui-v6v7-canonic-d8776-하고-미산정-기준·잘못된-금액은-저장하지-않습니다-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\token-supply-chain-final-quality-20261013\native\fixture-suites-4246856f-a87a-46b3-91da-a7fbb6b0fdb5\canonical\browser\enterprise-ui-v6v7-canonic-d8776-하고-미산정-기준·잘못된-금액은-저장하지-않습니다-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [chromium] › test\e2e\enterprise-ui-v6v7\canonical-provider-input.spec.ts:58:5 › 공급 가격을 실제 원장·TC·상품 조건에 고정하고 독립 평가 정정 뒤 과거 금액을 보존합니다 
+
+    TimeoutError: locator.click: Timeout 30000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: '서버 TC 고정 저장', exact: true })
+        - locator resolved to <button disabled type="button" aria-describedby="_r_15_" class="screens_button__HViWj">서버 TC 고정 저장</button>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is not enabled
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is not enabled
+        - retrying click action
+          - waiting 100ms
+        57 × waiting for element to be visible, enabled and stable
+           - element is not enabled
+         - retrying click action
+           - waiting 500ms
+
+
+      144 |   await expect(page).toHaveURL(new RegExp(`editableLedger=${saved.ledgerId}`))
+      145 |   await page.getByRole('button', { name: '서버 TC 미리보기', exact: true }).click()
+    > 146 |   await page.getByRole('button', { name: '서버 TC 고정 저장', exact: true }).click()
+          |                                                                        ^
+      147 |   await responseFor(page, '/tca-evaluations', () =>
+      148 |     page.getByRole('button', { name: '고정 저장 확인', exact: true }).click(),
+      149 |   )
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\enterprise-ui-v6v7\canonical-provider-input.spec.ts:146:72
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-4246856f-a87a-46b3-91da-a7fbb6b0fdb5\canonical\browser\enterprise-ui-v6v7-canonic-e7301-정하고-독립-평가-정정-뒤-과거-금액을-보존합니다-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\token-supply-chain-final-quality-20261013\native\fixture-suites-4246856f-a87a-46b3-91da-a7fbb6b0fdb5\canonical\browser\enterprise-ui-v6v7-canonic-e7301-정하고-독립-평가-정정-뒤-과거-금액을-보존합니다-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-4246856f-a87a-46b3-91da-a7fbb6b0fdb5\canonical\browser\enterprise-ui-v6v7-canonic-e7301-정하고-독립-평가-정정-뒤-과거-금액을-보존합니다-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\token-supply-chain-final-quality-20261013\native\fixture-suites-4246856f-a87a-46b3-91da-a7fbb6b0fdb5\canonical\browser\enterprise-ui-v6v7-canonic-e7301-정하고-독립-평가-정정-뒤-과거-금액을-보존합니다-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [chromium] › test\e2e\enterprise-ui-v6v7\canonical-service-bridge.spec.ts:49:5 › canonical service bridge: 실제 고정 업무 매핑·별도 채택/TC·원천 drawer·재방문 
+
+    AggregateError: apiRequestContext.get: connect ECONNREFUSED ::1:3308
+    connect ECONNREFUSED 127.0.0.1:3308
+    Call log:
+      - → GET http://localhost:3308/__ui-fixture/canonical-mapping
+        - user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/153.0.8010.12 Safari/537.36
+        - accept: */*
+        - accept-encoding: gzip,deflate,br
+        - x-ui-next-http: 1
+        - Authorization: Bearer synthetic-session
+        - Origin: http://localhost:3308
+
+        at apiRequestContext.get: connect ECONNREFUSED ::1:3308
+        at get (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\enterprise-ui-v6v7\canonical-service-bridge.spec.ts:37:27)
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\enterprise-ui-v6v7\canonical-service-bridge.spec.ts:54:33
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-4246856f-a87a-46b3-91da-a7fbb6b0fdb5\canonical\browser\enterprise-ui-v6v7-canonic-59702-무-매핑·별도-채택-TC·원천-drawer·재방문-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\token-supply-chain-final-quality-20261013\native\fixture-suites-4246856f-a87a-46b3-91da-a7fbb6b0fdb5\canonical\browser\enterprise-ui-v6v7-canonic-59702-무-매핑·별도-채택-TC·원천-drawer·재방문-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-4246856f-a87a-46b3-91da-a7fbb6b0fdb5\canonical\browser\enterprise-ui-v6v7-canonic-59702-무-매핑·별도-채택-TC·원천-drawer·재방문-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\token-supply-chain-final-quality-20261013\native\fixture-suites-4246856f-a87a-46b3-91da-a7fbb6b0fdb5\canonical\browser\enterprise-ui-v6v7-canonic-59702-무-매핑·별도-채택-TC·원천-drawer·재방문-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3 failed
+    [chromium] › test\e2e\enterprise-ui-v6v7\canonical-approval-amount.spec.ts:13:5 › 완전 비용 합성 안건의 양의 승인 한도를 확인하고 미산정 기준·잘못된 금액은 저장하지 않습니다 
+    [chromium] › test\e2e\enterprise-ui-v6v7\canonical-provider-input.spec.ts:58:5 › 공급 가격을 실제 원장·TC·상품 조건에 고정하고 독립 평가 정정 뒤 과거 금액을 보존합니다 
+    [chromium] › test\e2e\enterprise-ui-v6v7\canonical-service-bridge.spec.ts:49:5 › canonical service bridge: 실제 고정 업무 매핑·별도 채택/TC·원천 drawer·재방문 
+  2 passed (4.6m)
+fetch failed

@@ -1,0 +1,1289 @@
+{
+  "format": "ai-cost-dashboard/token-supply-chain-performance-evidence",
+  "version": 1,
+  "capturedAt": "2026-10-13T00:25:41.321Z",
+  "status": "failed",
+  "failure": null,
+  "failureStackFrames": [],
+  "seedProgress": {
+    "stage": "ready",
+    "workloadIndex": null,
+    "completedWorkloads": 50
+  },
+  "seedMs": 108349.57489999999,
+  "seedQueries": {
+    "measurement": "drizzle_logger_callback_count",
+    "total": 94304,
+    "lifetimeTotal": 94304,
+    "retainedTotal": 94304,
+    "overflowStatementCount": 0,
+    "retainedSignatureCount": 97,
+    "retainedPreviewChars": 17853,
+    "topIncomplete": false,
+    "signatures": [
+      {
+        "digest": "2f3855ea6a98b84a99bc14187c90f6ec69d0c955b5a594a7ccc4de7bf9450d2d",
+        "preview": "select * from \"enterprise_evidence_source_revisions\" where id=$? and scope_key=$?",
+        "previewTruncated": false,
+        "count": 15550
+      },
+      {
+        "digest": "fb0799b2a870b3e6ce51b5872f6d14581add86d8ddbdc2c396251d0fb6db7d74",
+        "preview": "select * from outcome_definition_revisions where id=$? and organization_id=$? and data_mode=$?",
+        "previewTruncated": false,
+        "count": 11550
+      },
+      {
+        "digest": "758b2f0232d47f17e677d797c8846895e06469d11554cb76284f34805275440e",
+        "preview": "select * from \"enterprise_evidence_rights_revisions\" where id=$? and scope_key=$?",
+        "previewTruncated": false,
+        "count": 9750
+      },
+      {
+        "digest": "3d58407b815f6f0f3b61a0a6928475fdc86a63a32f8397083f009f1372c165a8",
+        "preview": "select * from workload_requirement_revisions where id=$? and organization_id=$? and data_mode=$?",
+        "previewTruncated": false,
+        "count": 5800
+      },
+      {
+        "digest": "9f513d835c1870331471575339bda9509a6e1ce85b8c4cf12b32ac071809e480",
+        "preview": "select * from business_service_revisions where id=$? and organization_id=$? and data_mode=$?",
+        "previewTruncated": false,
+        "count": 5350
+      },
+      {
+        "digest": "61230164e342a53ee3acf8d72abe1ed106ac5b719a1dc19f7401b4cdb65f4506",
+        "preview": "select * from \"enterprise_evidence_capture_revisions\" where id=$? and scope_key=$?",
+        "previewTruncated": false,
+        "count": 3950
+      },
+      {
+        "digest": "f0966378269cabb48b799f1a09aa441c57863e056469185d8e11a68a7d72a285",
+        "preview": "select raw_bytes,raw_bytes_hash,byte_length from enterprise_evidence_raw_blobs where scope_key=$? and id=$?",
+        "previewTruncated": false,
+        "count": 3950
+      },
+      {
+        "digest": "05965d4e91fd64d92d7b39b0d84facfeb215d0ed357583b55e552356fa33b1b0",
+        "preview": "select alternative_revision_id,display_order from enterprise_decision_case_alternatives where case_revision_id=$? and organization_id=$? and data_mode=$? order by display_order",
+        "previewTruncated": false,
+        "count": 3300
+      },
+      {
+        "digest": "f296a8af9cfa42f51ae4071eb48e13a7db8b9072ef2002a4fd043031d03de158",
+        "preview": "select service_id,service_revision_id from enterprise_decision_case_service_targets where case_revision_id=$? and organization_id=$? and data_mode=$? order by service_id",
+        "previewTruncated": false,
+        "count": 3300
+      },
+      {
+        "digest": "f9ebeb64defa1276ec5c3e98740c653d148a6a779b0310134cb4c8a4f67f907a",
+        "preview": "select * from enterprise_decision_case_revisions where id=$? and organization_id=$? and data_mode=$?",
+        "previewTruncated": false,
+        "count": 3300
+      },
+      {
+        "digest": "f40753af55ad99ca77b6ec9e3cf7e87f565e0469fabf4747d770efd356c5d04e",
+        "preview": "select u.id, u.email, u.deleted_at, m.roles from users u left join organizations o on o.id = $? left join memberships m on m.organization_id = o.id and m.user_id = u.id and m.status = 'active' where u.id = $?",
+        "previewTruncated": false,
+        "count": 3150
+      },
+      {
+        "digest": "464835bbc65d899829c06b540003af58cc19d8909e7c577a7049f974f2330ef5",
+        "preview": "select * from \"enterprise_evidence_source_states\" where id=$? and scope_key=$?",
+        "previewTruncated": false,
+        "count": 2100
+      },
+      {
+        "digest": "e89c0aae48fec81aba7b7311bba6a84b9167fffda3ac1c40ed22cfcbacca13ac",
+        "preview": "select * from enterprise_evidence_source_controls where scope_key=$? and source_revision_id=$? for update",
+        "previewTruncated": false,
+        "count": 2000
+      },
+      {
+        "digest": "b3e003ed014fd45c04dc4c193a4d646f8372ae1171db223e0faf5c40b7629911",
+        "preview": "select * from \"enterprise_evidence_revisions\" where id=$? and scope_key=$?",
+        "previewTruncated": false,
+        "count": 1600
+      },
+      {
+        "digest": "e490a1643cdc35766b6b9bf6e35f53432c0fed56ed722ea56bf3be61f428a7ca",
+        "preview": "select id from \"business_service_revisions\" where id=$? and \"service_id\"=$? and organization_id=$? and data_mode=$?",
+        "previewTruncated": false,
+        "count": 1150
+      },
+      {
+        "digest": "f22a0d7fa9e9af9e95863c970cd2c9f3963dd1d347ede267bd1d309b6b04dfde",
+        "preview": "select * from \"enterprise_applicability_revisions\" where id=$? and scope_key=$?",
+        "previewTruncated": false,
+        "count": 1100
+      },
+      {
+        "digest": "0431a4ef34a79a517968e83d9dbfe19d24b69ded06f6e7eec114a33f7203631e",
+        "preview": "select * from enterprise_decision_cases where id=$? and organization_id=$? and data_mode=$?",
+        "previewTruncated": false,
+        "count": 800
+      },
+      {
+        "digest": "6e27297c20e3230b11480461191d1fbeef377866d9a5ed8995b24c34427c48ab",
+        "preview": "select alternative_revision_id,id,service_id,service_revision_id,execution_kind,calculation_run_id,scenario_revision_id,execution_result_hash from enterprise_decision_alternative_components where organization_id=$? and data_mode=$? and alternative_revision_id in ($?, $?) order by alternative_revision_id,id",
+        "previewTruncated": false,
+        "count": 800
+      },
+      {
+        "digest": "b36e5825f4fa96863c57ac2c81c5223d8c4472aeba1a4a1b71bcb07f1327cbce",
+        "preview": "select a.* from enterprise_decision_alternative_revisions a join enterprise_decision_case_alternatives r on r.alternative_revision_id=a.id and r.case_revision_id=a.case_revision_id and r.organization_id=a.organization_id and r.data_mode=a.data_mode where a.case_revision_id=$? and a.organization_id=$? and a.data_mode=$? order by r.display_order",
+        "previewTruncated": false,
+        "count": 800
+      },
+      {
+        "digest": "bf751ecdbdace59dcb1057d9df80c51f276ca9cb373e35eca48e2d89ce25801e",
+        "preview": "select alternative_revision_id,component_id,id,economic_event_id,source_line_key,recognition_basis,inclusion,included_in_economic_event_id from enterprise_decision_alternative_cost_refs where organization_id=$? and data_mode=$? and alternative_revision_id in ($?, $?) order by alternative_revision_id,id",
+        "previewTruncated": false,
+        "count": 800
+      },
+      {
+        "digest": "f959243e0c1fdef1a3d2d7d273ec7978a67be2e06112d464795d991eceab8a1b",
+        "preview": "select alternative_revision_id,component_id,binding_revision_id from enterprise_decision_run_classification_refs where organization_id=$? and data_mode=$? and alternative_revision_id in ($?, $?) order by alternative_revision_id,component_id,binding_revision_id",
+        "previewTruncated": false,
+        "count": 800
+      },
+      {
+        "digest": "2ec79825b5ab9a30f144db38fba501ec379bf795c374a75566ae090c6ce8dca5",
+        "preview": "select component_id,id,economic_event_id,source_line_key,recognition_basis,inclusion,included_in_economic_event_id from enterprise_decision_alternative_cost_refs where alternative_revision_id=$? and organization_id=$? and data_mode=$? order by id",
+        "previewTruncated": false,
+        "count": 700
+      },
+      {
+        "digest": "6b6730f16dd5db31c8c49c906f3f90841037d8e3f5c15aead51c4db15da6473f",
+        "preview": "select component_id,binding_revision_id from enterprise_decision_run_classification_refs where alternative_revision_id=$? and organization_id=$? and data_mode=$? order by component_id,binding_revision_id",
+        "previewTruncated": false,
+        "count": 700
+      },
+      {
+        "digest": "8ea264ee5386688435f7cf795d4d622af47dffc16ebe82dc69809b2e60401569",
+        "preview": "select id, email, deleted_at from users where id = $? for no key update",
+        "previewTruncated": false,
+        "count": 700
+      },
+      {
+        "digest": "b45b5edb834561c700324a7501b8a72d473d929f7572d8505caebf335f89be5e",
+        "preview": "select roles from memberships where organization_id = $? and user_id = $? and status = 'active' for update",
+        "previewTruncated": false,
+        "count": 700
+      },
+      {
+        "digest": "d41fb73f15fc15be7d6f86f758a653051ea02b6c67d2582a79481e3b87e09654",
+        "preview": "select id from organizations where id = $? for update",
+        "previewTruncated": false,
+        "count": 700
+      },
+      {
+        "digest": "dc5bf39ba55b5b63b652c3a0ade4038a3d028bba305d618a4ffd7825f8abbf97",
+        "preview": "select * from enterprise_decision_alternative_revisions where id=$? and organization_id=$? and data_mode=$?",
+        "previewTruncated": false,
+        "count": 700
+      },
+      {
+        "digest": "def30134edaa613dc332b03f431f33f5464320f714f0f56179b00457eec83871",
+        "preview": "select id,service_id,service_revision_id,execution_kind,calculation_run_id,scenario_revision_id,execution_result_hash from enterprise_decision_alternative_components where alternative_revision_id=$? and organization_id=$? and data_mode=$? order by id",
+        "previewTruncated": false,
+        "count": 700
+      },
+      {
+        "digest": "6e89a4c3e03e7dab08896a0569550ae19940e2de311dc973ccda136a97c11df7",
+        "preview": "select * from enterprise_workflow_revisions where organization_id=$? and data_mode=$? and id=$?",
+        "previewTruncated": false,
+        "count": 650
+      },
+      {
+        "digest": "ef4a233f5d41efc02621c4b4bfe01db659494f3bcfbd0dc6584848dcf3a775aa",
+        "preview": "set transaction isolation level repeatable read read write",
+        "previewTruncated": false,
+        "count": 600
+      },
+      {
+        "digest": "073b93382945396a9a66a65d44e2db63f4e0ac5950b7a4fe2c5dec4fdb0a1fe0",
+        "preview": "insert into audit_events (organization_id, actor_kind, actor_user_id, actor_source, action, target_type, target_id, request_id, before_revision_id, after_revision_id, reason, details, occurred_at) values ($?, $?, $?, $?, $?, $?, $?, $?, $?, $?, $?, $?::jsonb, $?)",
+        "previewTruncated": false,
+        "count": 550
+      },
+      {
+        "digest": "b5a4ddb6174df7e522497bb9bcbec051f3b457442bc218234b7d12c47c541d15",
+        "preview": "select * from enterprise_analysis_job_results where organization_id=$?::uuid and data_mode=$? and job_id=$?::uuid",
+        "previewTruncated": false,
+        "count": 500
+      },
+      {
+        "digest": "766e9ce3905cb3c746c5bbcf2805d363e6c6356bc5bc2ad041fc7abeb1b9b346",
+        "preview": "select * from observation_revisions where organization_id=$? and data_mode=$? and record_kind=$? and id=$?",
+        "previewTruncated": false,
+        "count": 450
+      },
+      {
+        "digest": "4b29e9e84742be4df1f8b9be209ed24b42ea2ad07b9e393206a35c47c4303097",
+        "preview": "select * from enterprise_decision_evaluations where organization_id=$? and data_mode=$? and id=$? and format='ai-cost-dashboard/token-supply-chain-evaluation'",
+        "previewTruncated": false,
+        "count": 350
+      },
+      {
+        "digest": "9c7bc2ee407fff3159d287f2f76eea6bc62584c9e78f9ce8882f0df9f9333dba",
+        "preview": "select * from business_services where id=$? and organization_id=$? and data_mode=$?",
+        "previewTruncated": false,
+        "count": 350
+      },
+      {
+        "digest": "b13e937e02ce0e636f7f04b7e1fed7f6292b43d55b7ea535e60a6d1244ef2972",
+        "preview": "select * from enterprise_workflow_records where organization_id=$? and data_mode=$? and id=$?",
+        "previewTruncated": false,
+        "count": 300
+      },
+      {
+        "digest": "3d5bd0f012e8dedef85c2746afcd41700006f82edce70d51b1c25a07c0685323",
+        "preview": "update enterprise_workflow_records set current_revision_id=$?,generation=$?,updated_at=$? where organization_id=$? and data_mode=$? and id=$? and generation=$? and current_revision_id is not distinct from $?::uuid returning id",
+        "previewTruncated": false,
+        "count": 200
+      },
+      {
+        "digest": "59da19fd9c06bab8c3aa59958a8eb5260f98ee8250f46797810b34bd3c9158b4",
+        "preview": "select * from enterprise_workflow_records where organization_id=$? and data_mode=$? and id=$? for update",
+        "previewTruncated": false,
+        "count": 200
+      },
+      {
+        "digest": "70bad04e6afe4bb053dbad72a7d7075489790285e8faa79e609587eaeaf80ac4",
+        "preview": "insert into enterprise_workflow_revisions (id,organization_id,data_mode,entity_id,kind,state,revision_no,parent_revision_id,schema_version,payload_hash,payload,case_revision_id,evaluation_run_id,decision_record_id,created_by,created_at) values ($?,$?,$?,$?,$?,$?,$?,$?,$?,$?,$?::jsonb,$?,$?,$?,$?,$?)",
+        "previewTruncated": false,
+        "count": 200
+      },
+      {
+        "digest": "955c37b59ebcc9fe92bd3bffd2a7a1926b13514eb3c5917b17bece29209703ac",
+        "preview": "select * from enterprise_evidence_source_controls where scope_key=$? and source_revision_id=$?",
+        "previewTruncated": false,
+        "count": 200
+      },
+      {
+        "digest": "9dca99f819cd17ba38e08d07e11dc434457100810c8c6fbb85afd39262af8aa7",
+        "preview": "set transaction isolation level repeatable read read only",
+        "previewTruncated": false,
+        "count": 200
+      },
+      {
+        "digest": "254969e1613e94ab6ac00523e95009468e669cd21be1d37ea485cde5d53c59eb",
+        "preview": "select * from tca_evaluations where organization_id=$? and data_mode=$? and id=$?",
+        "previewTruncated": false,
+        "count": 150
+      },
+      {
+        "digest": "5dad96a03a16c66138940a3014c27d05e02fe0a99f0a1368b31d168d7b10761a",
+        "preview": "select * from enterprise_decision_evaluations where id=$? and organization_id=$? and data_mode=$? and format='ai-cost-dashboard/decision-evaluation'",
+        "previewTruncated": false,
+        "count": 150
+      },
+      {
+        "digest": "d615b444647ce9ffeb42265936c5b663caaa74e680a716ee40e8a281b510f779",
+        "preview": "select * from enterprise_decision_evaluations where id=$? and organization_id=$? and data_mode=$? and format='ai-cost-dashboard/decision-workflow-evaluation'",
+        "previewTruncated": false,
+        "count": 150
+      },
+      {
+        "digest": "04513867606cdbc341506fa9c72c9ba8c7381acafca8555fd955ea9fccd79f96",
+        "preview": "insert into enterprise_decision_alternative_revisions (id,organization_id,alternative_id,case_revision_id,data_mode,revision_no,parent_revision_id,schema_version,payload_hash,name,change_type,currency,period_start,period_end,time_zone,outcome_definition_revision_id,requirement_revision_id,synthetic_dependency,payload,created_at,created_by) values ($?,$?,$?,$?,$?,$?,$?,$?,$?,$?,$?,$?,$?,$?,$?,$?,$?,$?,$?::jsonb,$?,$?)",
+        "previewTruncated": false,
+        "count": 100
+      },
+      {
+        "digest": "1abcff57ae32cb49f5e0af3a0878e8f48a9cfa528809d14067da6229790f46f5",
+        "preview": "insert into enterprise_decision_case_alternatives (organization_id,case_revision_id,data_mode,alternative_revision_id,display_order) values ($?,$?,$?,$?,$?)",
+        "previewTruncated": false,
+        "count": 100
+      },
+      {
+        "digest": "2496b3994e5f3cfad5cac5139521b650c7619c5fab9bc37f2ebbbb577d109aeb",
+        "preview": "select * from observation_entities where id=$? for update",
+        "previewTruncated": false,
+        "count": 100
+      },
+      {
+        "digest": "55d13013d491bbc8a57fe04e71396946c14bcab53f2be66e29b4d28566ebecb0",
+        "preview": "insert into enterprise_decision_evaluation_alternatives (organization_id,data_mode,evaluation_run_id,case_revision_id,alternative_revision_id) values ($?,$?,$?,$?,$?)",
+        "previewTruncated": false,
+        "count": 100
+      },
+      {
+        "digest": "5da8f9a0174a29fd8880bb47c613a829a601d4cb5b21cb4aebbc2eb13feaf6ec",
+        "preview": "insert into enterprise_decision_alternative_components (organization_id,alternative_revision_id,data_mode,id,service_id,service_revision_id,execution_kind,calculation_run_id,scenario_revision_id,execution_result_hash) values ($?,$?,$?,$?,$?,$?,$?,$?,$?,$?)",
+        "previewTruncated": false,
+        "count": 100
+      },
+      {
+        "digest": "61b668094ff83de66280ed85f48e65cad101d4fc7db33c5f61d3b1beb7acd9d4",
+        "preview": "insert into idempotency_keys (actor_user_id, key, route, request_hash, status, response_status, response_body, created_at, expires_at) values ($?, $?, $?, $?, 'in_progress', null, null, $?, $?) on conflict (actor_user_id, key) do nothing returning key",
+        "previewTruncated": false,
+        "count": 100
+      },
+      {
+        "digest": "77b68754a9a7c3b2955a13f01ba9126aac11214b892c7864236329df0fa23807",
+        "preview": "delete from idempotency_keys where ctid in (select ctid from idempotency_keys where expires_at <= $? order by case when actor_user_id = $? and key = $? then 0 else 1 end, expires_at limit 100)",
+        "previewTruncated": false,
+        "count": 100
+      },
+      {
+        "digest": "82ce8136bc90159f00c81f7cda8a03d120ad0097e129f1d47bab62dd8d2a4d7c",
+        "preview": "update idempotency_keys set status = 'completed', response_status = $?, response_body = $?::jsonb where actor_user_id = $? and key = $? and created_at = $? and status = 'in_progress' returning key",
+        "previewTruncated": false,
+        "count": 100
+      },
+      {
+        "digest": "8513ff3134edb1060ed024f92ef8897a1e252a4e3ff14cadd0d7a2865ebc8a22",
+        "preview": "select * from enterprise_workflow_records where organization_id=$? and data_mode=$? and kind=$? and natural_key=$?",
+        "previewTruncated": false,
+        "count": 100
+      },
+      {
+        "digest": "894593371e62f169120faf49b13050fead7ffa1f197a2af0b75f25fe14a50434",
+        "preview": "select * from enterprise_decision_alternatives where id=$? and organization_id=$? and data_mode=$? for update",
+        "previewTruncated": false,
+        "count": 100
+      },
+      {
+        "digest": "966d09ef82914cc3b5aea7d57dcdce7d4ccd32948726e88983768a65df69bea6",
+        "preview": "insert into enterprise_decision_alternatives (id,organization_id,case_id,data_mode,created_at,created_by) values ($?,$?,$?,$?,$?,$?)",
+        "previewTruncated": false,
+        "count": 100
+      },
+      {
+        "digest": "a36c8b12912a05203607972dab24f57053f9ab4bfaa98fa71bf61401b3a0f36d",
+        "preview": "insert into observation_entities(id,organization_id,data_mode,service_id,record_kind,current_revision_id,generation,condition_revision_id,target_revision_id,cause_key) values($?,$?,$?,$?,$?,null,0,$?,$?,$?)",
+        "previewTruncated": false,
+        "count": 100
+      },
+      {
+        "digest": "b818ae9523a3d06a3e4fe6040e6fee8663bdc5d9a0fabb4b7c28472408824bfc",
+        "preview": "insert into enterprise_workflow_records (id,organization_id,data_mode,kind,natural_key,generation,created_by,created_at,updated_at) values ($?,$?,$?,$?,$?,0,$?,$?,$?)",
+        "previewTruncated": false,
+        "count": 100
+      },
+      {
+        "digest": "cfe48ac0db51c933d93cb199731a0c17cab0db9bd8a85cbbc7aec2bdfcf17a14",
+        "preview": "insert into observation_revisions(id,organization_id,data_mode,service_id,record_kind,entity_id,revision_no,parent_revision_id,schema_version,payload_hash,payload,created_by,created_at,definition_revision_id,segment_revision_id,condition_revision_id,source_import_id,cost_ledger_revision_id,boundary_revision_id,outcome_dataset_revision_id) values($?,$?,$?,$?,$?,$?,$?,$?,$?,$?,$?::jsonb,$?,$?,$?,$?,$?,$?,$?,$?,$?)",
+        "previewTruncated": false,
+        "count": 100
+      },
+      {
+        "digest": "d44ee691cd65f82db789285f49c06eb01170ad73ea26af19ad2b48ddbd5cb214",
+        "preview": "update observation_entities set current_revision_id=$?,generation=generation+1 where id=$?",
+        "previewTruncated": false,
+        "count": 100
+      },
+      {
+        "digest": "d5a7ff3ffffd05c197009e87fb53de28e913e3a71d05eca4d3a5d88af33c2e40",
+        "preview": "update business_services set generation=generation where organization_id=$? and data_mode=$? and id=$? and archived_at is null returning id",
+        "previewTruncated": false,
+        "count": 100
+      },
+      {
+        "digest": "f9ef42a529e88325327a99c77e0b7ff12e10a0ee353ee0a6c41f96edb11e3453",
+        "preview": "select * from observation_entities where organization_id=$? and data_mode=$? and record_kind=$? and id=$? for update",
+        "previewTruncated": false,
+        "count": 100
+      },
+      {
+        "digest": "02c07f03cea7780630c097c590fbf892a099bdf19cdaf4713508b93221ccd4eb",
+        "preview": "insert into enterprise_evidence_source_controls(scope_key,organization_id,data_mode,source_revision_id,current_rights_revision_id,rights_generation,current_state_revision_id,state_generation,state) values($?,$?,$?,$?,null,0,null,0,'unconfirmed')",
+        "previewTruncated": false,
+        "count": 50
+      },
+      {
+        "digest": "0c9d4e06383c8b6c70e2fb8fcb0230bb1c39010afd57982858be5ce76560f364",
+        "preview": "insert into enterprise_decision_cases (id,organization_id,data_mode,current_revision_id,generation,created_at,updated_at,created_by,archived_at) values ($?,$?,$?,null,0,$?,$?,$?,$?)",
+        "previewTruncated": false,
+        "count": 50
+      },
+      {
+        "digest": "13feb93976646c69c188a69b8fd0228fc56660399013f1aeaeb9fc832d8b8bd6",
+        "preview": "insert into \"enterprise_applicability_revisions\" (\"scope_key\",\"organization_id\",\"data_mode\",\"id\",\"entity_id\",\"revision_no\",\"parent_revision_id\",\"schema_version\",\"payload_hash\",\"payload\",\"created_by\",\"created_at\",\"evidence_scope_key\",\"evidence_revision_id\",\"target_type\",\"target_entity_id\",\"target_revision_id\",\"status\",\"reviewed_as\",\"reviewer_id\",\"reviewed_at\",\"service_entity_id\",\"service_revision_id\",\"catalog_target_revision_id\",\"catalog_target_scope_key\") values ($?,$?,$?,$?,$?,$?,$?,$?,$?,$?::jsonb,$?,$?,$?,$?,$?,$?,$?,$?,$?,$?,$?,$?,$?,$?,$?)",
+        "previewTruncated": false,
+        "count": 50
+      },
+      {
+        "digest": "143958de109047b19d1a557135d68c8925c5fa030aa244cf33af7eb4deea9da1",
+        "preview": "insert into \"enterprise_evidence_capture_revisions\" (\"scope_key\",\"organization_id\",\"data_mode\",\"id\",\"entity_id\",\"revision_no\",\"parent_revision_id\",\"schema_version\",\"payload_hash\",\"payload\",\"created_by\",\"created_at\",\"source_revision_id\",\"rights_revision_id\",\"capture_mode\",\"storage_kind\",\"blob_id\",\"catalog_evidence_id\",\"catalog_scope_key\",\"raw_bytes_hash\",\"byte_length\") values ($?,$?,$?,$?,$?,$?,$?,$?,$?,$?::jsonb,$?,$?,$?,$?,$?,$?,$?,$?,$?,$?,$?)",
+        "previewTruncated": false,
+        "count": 50
+      },
+      {
+        "digest": "25f2e67d35457f4bdced1d951c86b2aae9fb2687c696d8c400d87802409db2c9",
+        "preview": "select * from business_services where id=$? and organization_id=$? and data_mode=$? for update",
+        "previewTruncated": false,
+        "count": 50
+      },
+      {
+        "digest": "29b42e3f9dd88bc8e73a669c24728c81fb57a0959e1345082fc1b7d43a428522",
+        "preview": "update enterprise_decision_cases set current_revision_id=$?,generation=generation+1,updated_at=$? where id=$? and organization_id=$? and data_mode=$?",
+        "previewTruncated": false,
+        "count": 50
+      },
+      {
+        "digest": "2b1754ce7a2f5a40b4579204b116013e99ebd03a64e11dbc7ff0e9a4c1fbbb77",
+        "preview": "update enterprise_evidence_sources set current_revision_id=$?,generation=$?,updated_at=$? where scope_key=$? and id=$?",
+        "previewTruncated": false,
+        "count": 50
+      },
+      {
+        "digest": "31261c1553856f874ef92a687a5092ccf80e8ce3db4fc00a6dee7d94932c1d70",
+        "preview": "insert into enterprise_evidence_raw_blobs(scope_key,organization_id,data_mode,id,raw_bytes_hash,byte_length,raw_bytes,created_at) values($?,$?,$?,$?,$?,$?,$?,$?) on conflict(scope_key,raw_bytes_hash) where raw_bytes is not null do nothing returning id",
+        "previewTruncated": false,
+        "count": 50
+      },
+      {
+        "digest": "367417be469db86e6f1152fa3886ab73dc3170a6d1958451a7c84be7651bd9d0",
+        "preview": "select r.id from enterprise_decision_records r join enterprise_decision_case_revisions c on c.id=r.case_revision_id and c.organization_id=r.organization_id and c.data_mode=r.data_mode where c.case_id=$? and r.organization_id=$? and r.data_mode=$? and not exists (select 1 from enterprise_decision_records next where next.supersedes_record_id=r.id) limit 2",
+        "previewTruncated": false,
+        "count": 50
+      },
+      {
+        "digest": "379e18eb98957beb0de2e61cd30e052331f18fe448827f1a1c279d7e9df76f8f",
+        "preview": "insert into \"enterprise_evidence_source_revisions\" (\"scope_key\",\"organization_id\",\"data_mode\",\"id\",\"entity_id\",\"revision_no\",\"parent_revision_id\",\"schema_version\",\"payload_hash\",\"payload\",\"created_by\",\"created_at\",\"source_kind\",\"catalog_source_id\",\"catalog_scope_key\") values ($?,$?,$?,$?,$?,$?,$?,$?,$?,$?::jsonb,$?,$?,$?,$?,$?)",
+        "previewTruncated": false,
+        "count": 50
+      },
+      {
+        "digest": "42a60363da3919e8c41997e8177842b1ac0b0eeefe51e773af1e0800f8f4b598",
+        "preview": "select id,revision_no from outcome_definition_revisions where organization_id=$? and data_mode=$? and entity_id=$? order by revision_no desc limit 1",
+        "previewTruncated": false,
+        "count": 50
+      },
+      {
+        "digest": "444fcaf7c4fee9ef733a4894bd013f425b5373b136ee516ace142ee1582e619e",
+        "preview": "update enterprise_evidence_source_controls set current_rights_revision_id=$?,rights_generation=$? where source_revision_id=$? and scope_key=$?",
+        "previewTruncated": false,
+        "count": 50
+      },
+      {
+        "digest": "4fa65655adcf51323cf477333b4df2a3f5cc350489de5074f315875a52d0dac7",
+        "preview": "insert into \"enterprise_evidence_source_states\" (\"scope_key\",\"organization_id\",\"data_mode\",\"id\",\"entity_id\",\"revision_no\",\"parent_revision_id\",\"schema_version\",\"payload_hash\",\"payload\",\"created_by\",\"created_at\",\"source_revision_id\",\"state\",\"replacement_revision_id\") values ($?,$?,$?,$?,$?,$?,$?,$?,$?,$?::jsonb,$?,$?,$?,$?,$?)",
+        "previewTruncated": false,
+        "count": 50
+      },
+      {
+        "digest": "62bea5093cb2b41afe2ebcfdd36456357deb87db8186516ec551c6f1906c3b00",
+        "preview": "insert into \"enterprise_evidence_rights_revisions\" (\"scope_key\",\"organization_id\",\"data_mode\",\"id\",\"entity_id\",\"revision_no\",\"parent_revision_id\",\"schema_version\",\"payload_hash\",\"payload\",\"created_by\",\"created_at\",\"source_revision_id\",\"source_kind\") values ($?,$?,$?,$?,$?,$?,$?,$?,$?,$?::jsonb,$?,$?,$?,$?)",
+        "previewTruncated": false,
+        "count": 50
+      },
+      {
+        "digest": "67b16a1bc3c4543a4c4def4e3c9db494ab457585c6333a86e99237afb30be157",
+        "preview": "insert into workload_requirement_revisions (id,organization_id,data_mode,service_id,entity_id,revision_no,parent_revision_id,schema_version,payload_hash,payload,created_by,created_at,definition_revision_id,status,unit,population_id,period_start,period_end,time_zone) values ($?,$?,$?,$?,$?,$?,$?,$?,$?,$?::jsonb,$?,$?,$?,$?,$?,$?,$?,$?,$?)",
+        "previewTruncated": false,
+        "count": 50
+      },
+      {
+        "digest": "87541ee99fbd7f7d40c1bff56bf38c924019e188b9eb4746ffbdf3e84d604025",
+        "preview": "update business_services set current_revision_id=$?,generation=generation+1,updated_at=$? where id=$? and organization_id=$? and data_mode=$?",
+        "previewTruncated": false,
+        "count": 50
+      },
+      {
+        "digest": "8b8140475326e77c91b62af8f0b13c53944974287ffc48d62664026a9e44fb94",
+        "preview": "select id from enterprise_workflow_records where organization_id=$?::uuid and data_mode=$? and kind='work_item' and natural_key=$?",
+        "previewTruncated": false,
+        "count": 50
+      },
+      {
+        "digest": "97b987993e968773e545d7aa3736b22c11f2b7614b8b871e582ef16b9b21536b",
+        "preview": "select * from enterprise_decision_cases where id=$? and organization_id=$? and data_mode=$? for update",
+        "previewTruncated": false,
+        "count": 50
+      },
+      {
+        "digest": "9abfefa9a488944a935d13eaf6d4c021755bc4fecbafa5b9bea2d89321e5475b",
+        "preview": "insert into enterprise_decision_case_revisions (id,organization_id,case_id,data_mode,revision_no,parent_revision_id,schema_version,payload_hash,name,state,baseline_alternative_revision_id,outcome_definition_revision_id,requirement_revision_id,cost_boundary_revision_id,review_policy_revision_id,period_start,period_end,time_zone,currency,cost_basis,deadline,payload,created_at,created_by) values ($?,$?,$?,$?,$?,$?,$?,$?,$?,$?,$?,$?,$?,$?,$?,$?,$?,$?,$?,$?,$?,$?::jsonb,$?,$?)",
+        "previewTruncated": false,
+        "count": 50
+      },
+      {
+        "digest": "9c69c71e4a24b5dad7fddb15bc819a11f38fbe82a629d570ee09d7d3336d9eab",
+        "preview": "update enterprise_evidence_source_controls set current_state_revision_id=$?,state_generation=$?,state=$? where source_revision_id=$? and scope_key=$?",
+        "previewTruncated": false,
+        "count": 50
+      },
+      {
+        "digest": "b12162b3fa978aed4f20ed853385a4117695762758c8c59619ce16c7d256d252",
+        "preview": "select * from enterprise_evidence_sources where scope_key=$? and id=$? for update",
+        "previewTruncated": false,
+        "count": 50
+      },
+      {
+        "digest": "c3645d5060da054442040259827561dc51d5659e61faa8cdd5634b01d66c2608",
+        "preview": "insert into business_services (id,organization_id,data_mode,current_revision_id,generation,created_by,created_at,updated_at,archived_at) values ($?,$?,$?,null,0,$?,$?,$?,$?)",
+        "previewTruncated": false,
+        "count": 50
+      },
+      {
+        "digest": "c4f8c60043310a204680cac49fd74ac68b872812d757c75384790bb98fa181ab",
+        "preview": "insert into enterprise_work_signal_revisions (workflow_revision_id,work_item_id,organization_id,data_mode,payload_hash,document) values ($?::uuid,$?::uuid,$?::uuid,$?,$?,$?::jsonb)",
+        "previewTruncated": false,
+        "count": 50
+      },
+      {
+        "digest": "c7f8e6986f7780db46493758fc364e010d44269e0d7292094f652dc1ca94fe77",
+        "preview": "select id,revision_no from workload_requirement_revisions where organization_id=$? and data_mode=$? and entity_id=$? order by revision_no desc limit 1",
+        "previewTruncated": false,
+        "count": 50
+      },
+      {
+        "digest": "d015391a7ca5e7946611b1163fb47061c15636619c9288578cf51238558072f3",
+        "preview": "insert into enterprise_evidence_sources(scope_key,organization_id,data_mode,id,current_revision_id,generation,created_at,updated_at,created_by) values($?,$?,$?,$?,null,0,$?,$?,$?)",
+        "previewTruncated": false,
+        "count": 50
+      },
+      {
+        "digest": "d1e20410f5f68eae7bd4252a330130550f8f2d996874fe4640a20701f481e393",
+        "preview": "insert into enterprise_decision_case_service_targets (organization_id,case_revision_id,data_mode,service_id,service_revision_id) values ($?,$?,$?,$?,$?)",
+        "previewTruncated": false,
+        "count": 50
+      },
+      {
+        "digest": "d35653c81af90b196032b2b17643dc26ddbadf28d6ad2414b46a676eee2e12ed",
+        "preview": "insert into enterprise_decision_evaluations (id,organization_id,data_mode,case_revision_id,baseline_alternative_revision_id,format,version,engine_version,fingerprint,input_manifest_hash,result_hash,payload,created_at,created_by) values ($?,$?,$?,$?,$?,$?,$?,$?,$?,$?,$?,$?::jsonb,$?,$?)",
+        "previewTruncated": false,
+        "count": 50
+      },
+      {
+        "digest": "db0b4ad5a456ad93d0e88ebcc007635f5ab796b2d923479e7630c001cc475bb2",
+        "preview": "insert into \"enterprise_evidence_revisions\" (\"scope_key\",\"organization_id\",\"data_mode\",\"id\",\"entity_id\",\"revision_no\",\"parent_revision_id\",\"schema_version\",\"payload_hash\",\"payload\",\"created_by\",\"created_at\",\"source_revision_id\",\"capture_revision_id\",\"rights_revision_id\",\"source_kind\",\"synthetic_dependency\",\"reference_revision_id\",\"reference_scope_key\") values ($?,$?,$?,$?,$?,$?,$?,$?,$?,$?::jsonb,$?,$?,$?,$?,$?,$?,$?,$?,$?)",
+        "previewTruncated": false,
+        "count": 50
+      },
+      {
+        "digest": "eb37bf39307523534004ed87f9dff6fe53e88414ea9773539c0c5ff11b759df6",
+        "preview": "insert into business_service_revisions (id,organization_id,service_id,data_mode,revision_no,parent_revision_id,schema_version,payload_hash,name,lifecycle_state,period_start,period_end,payload,created_by,created_at) values ($?,$?,$?,$?,$?,$?,$?,$?,$?,$?,$?,$?,$?::jsonb,$?,$?)",
+        "previewTruncated": false,
+        "count": 50
+      },
+      {
+        "digest": "efba9ccd4bc2064ab5ba011bc52c7a8efaaf998fffd9d24a7c24e39fe77a3a28",
+        "preview": "select id from observation_entities where organization_id=$? and data_mode=$? and record_kind='review_signal' and condition_revision_id=$? and target_revision_id=$? and cause_key=$?",
+        "previewTruncated": false,
+        "count": 50
+      },
+      {
+        "digest": "f2429d9c1cdbc998b06110952f822dd28f9e1f0e8296eac6e1f6e9eec4c7789a",
+        "preview": "insert into enterprise_analysis_job_results(job_id,id,organization_id,data_mode,kind,completed_revision_id,input_hash,payload_hash,document,created_by,created_at) values($?::uuid,$?::uuid,$?::uuid,$?,'analysis_job',$?::uuid,$?,$?,$?::jsonb,$?::uuid,$?)",
+        "previewTruncated": false,
+        "count": 50
+      },
+      {
+        "digest": "fc7a0c7ae043bec1dc9a8638384bd7a1a3fc4a26192555888c8b4f5085da8b1e",
+        "preview": "insert into outcome_definition_revisions (id,organization_id,data_mode,service_id,entity_id,revision_no,parent_revision_id,schema_version,payload_hash,payload,created_by,created_at,status,outcome_kind,outcome_unit,unit,population_id,period_start,period_end,time_zone) values ($?,$?,$?,$?,$?,$?,$?,$?,$?,$?::jsonb,$?,$?,$?,$?,$?,$?,$?,$?,$?,$?)",
+        "previewTruncated": false,
+        "count": 50
+      },
+      {
+        "digest": "2ad81a61bf2614219fdf73a3d1de423bcade2e1905a81c9602c36e9edef68d91",
+        "preview": "insert into catalog_release_heads (scope_key,current_release_id,generation) select 'public',id,1 from reference_releases where id=$? and scope='public' on conflict (scope_key) do nothing returning current_release_id",
+        "previewTruncated": false,
+        "count": 1
+      },
+      {
+        "digest": "66e9e3377eb766f26e538d0ed60d48d6870fc843b110e33459a9b67ca822dbfb",
+        "preview": "insert into model_catalogs (release_id, content, content_hash) values ($?, $?::jsonb, $?)",
+        "previewTruncated": false,
+        "count": 1
+      },
+      {
+        "digest": "b2fe3cc1ca35fc7a1716c701e5042b3347090723d62c72bea926b55c315e96a5",
+        "preview": "select r.id as release_id, r.scope, r.content_hash as release_hash, m.content_hash as catalog_hash, r.is_default from reference_releases r left join model_catalogs m on m.release_id = r.id where r.id = $?",
+        "previewTruncated": false,
+        "count": 1
+      },
+      {
+        "digest": "f8520a4b27f76e9cbddf11aedf4f4fbc25b88d99fe2512dc0437e18c7f447824",
+        "preview": "insert into reference_releases (id, scope, organization_id, title, currency, price_as_of, verification, status, is_default, content, content_hash, loaded_by_source) values ($?, 'public', null, $?, $?, $?, $?, 'published', false, $?::jsonb, $?, $?) on conflict (id) do nothing returning id",
+        "previewTruncated": false,
+        "count": 1
+      }
+    ]
+  },
+  "batchMs": 60584.702900000004,
+  "warmQueries": {
+    "measurement": "drizzle_logger_callback_count",
+    "total": 29996,
+    "lifetimeTotal": 128609,
+    "retainedTotal": 29996,
+    "overflowStatementCount": 0,
+    "retainedSignatureCount": 49,
+    "retainedPreviewChars": 7006,
+    "topIncomplete": false,
+    "signatures": [
+      {
+        "digest": "766e9ce3905cb3c746c5bbcf2805d363e6c6356bc5bc2ad041fc7abeb1b9b346",
+        "preview": "select * from observation_revisions where organization_id=$? and data_mode=$? and record_kind=$? and id=$?",
+        "previewTruncated": false,
+        "count": 2100
+      },
+      {
+        "digest": "2ec79825b5ab9a30f144db38fba501ec379bf795c374a75566ae090c6ce8dca5",
+        "preview": "select component_id,id,economic_event_id,source_line_key,recognition_basis,inclusion,included_in_economic_event_id from enterprise_decision_alternative_cost_refs where alternative_revision_id=$? and organization_id=$? and data_mode=$? order by id",
+        "previewTruncated": false,
+        "count": 1428
+      },
+      {
+        "digest": "6b6730f16dd5db31c8c49c906f3f90841037d8e3f5c15aead51c4db15da6473f",
+        "preview": "select component_id,binding_revision_id from enterprise_decision_run_classification_refs where alternative_revision_id=$? and organization_id=$? and data_mode=$? order by component_id,binding_revision_id",
+        "previewTruncated": false,
+        "count": 1428
+      },
+      {
+        "digest": "dc5bf39ba55b5b63b652c3a0ade4038a3d028bba305d618a4ffd7825f8abbf97",
+        "preview": "select * from enterprise_decision_alternative_revisions where id=$? and organization_id=$? and data_mode=$?",
+        "previewTruncated": false,
+        "count": 1428
+      },
+      {
+        "digest": "def30134edaa613dc332b03f431f33f5464320f714f0f56179b00457eec83871",
+        "preview": "select id,service_id,service_revision_id,execution_kind,calculation_run_id,scenario_revision_id,execution_result_hash from enterprise_decision_alternative_components where alternative_revision_id=$? and organization_id=$? and data_mode=$? order by id",
+        "previewTruncated": false,
+        "count": 1428
+      },
+      {
+        "digest": "6e89a4c3e03e7dab08896a0569550ae19940e2de311dc973ccda136a97c11df7",
+        "preview": "select * from enterprise_workflow_revisions where organization_id=$? and data_mode=$? and id=$?",
+        "previewTruncated": false,
+        "count": 1400
+      },
+      {
+        "digest": "2f3855ea6a98b84a99bc14187c90f6ec69d0c955b5a594a7ccc4de7bf9450d2d",
+        "preview": "select * from \"enterprise_evidence_source_revisions\" where id=$? and scope_key=$?",
+        "previewTruncated": false,
+        "count": 898
+      },
+      {
+        "digest": "758b2f0232d47f17e677d797c8846895e06469d11554cb76284f34805275440e",
+        "preview": "select * from \"enterprise_evidence_rights_revisions\" where id=$? and scope_key=$?",
+        "previewTruncated": false,
+        "count": 826
+      },
+      {
+        "digest": "fb0799b2a870b3e6ce51b5872f6d14581add86d8ddbdc2c396251d0fb6db7d74",
+        "preview": "select * from outcome_definition_revisions where id=$? and organization_id=$? and data_mode=$?",
+        "previewTruncated": false,
+        "count": 792
+      },
+      {
+        "digest": "3d58407b815f6f0f3b61a0a6928475fdc86a63a32f8397083f009f1372c165a8",
+        "preview": "select * from workload_requirement_revisions where id=$? and organization_id=$? and data_mode=$?",
+        "previewTruncated": false,
+        "count": 756
+      },
+      {
+        "digest": "61230164e342a53ee3acf8d72abe1ed106ac5b719a1dc19f7401b4cdb65f4506",
+        "preview": "select * from \"enterprise_evidence_capture_revisions\" where id=$? and scope_key=$?",
+        "previewTruncated": false,
+        "count": 754
+      },
+      {
+        "digest": "f0966378269cabb48b799f1a09aa441c57863e056469185d8e11a68a7d72a285",
+        "preview": "select raw_bytes,raw_bytes_hash,byte_length from enterprise_evidence_raw_blobs where scope_key=$? and id=$?",
+        "previewTruncated": false,
+        "count": 754
+      },
+      {
+        "digest": "9f513d835c1870331471575339bda9509a6e1ce85b8c4cf12b32ac071809e480",
+        "preview": "select * from business_service_revisions where id=$? and organization_id=$? and data_mode=$?",
+        "previewTruncated": false,
+        "count": 750
+      },
+      {
+        "digest": "05965d4e91fd64d92d7b39b0d84facfeb215d0ed357583b55e552356fa33b1b0",
+        "preview": "select alternative_revision_id,display_order from enterprise_decision_case_alternatives where case_revision_id=$? and organization_id=$? and data_mode=$? order by display_order",
+        "previewTruncated": false,
+        "count": 738
+      },
+      {
+        "digest": "f296a8af9cfa42f51ae4071eb48e13a7db8b9072ef2002a4fd043031d03de158",
+        "preview": "select service_id,service_revision_id from enterprise_decision_case_service_targets where case_revision_id=$? and organization_id=$? and data_mode=$? order by service_id",
+        "previewTruncated": false,
+        "count": 738
+      },
+      {
+        "digest": "f9ebeb64defa1276ec5c3e98740c653d148a6a779b0310134cb4c8a4f67f907a",
+        "preview": "select * from enterprise_decision_case_revisions where id=$? and organization_id=$? and data_mode=$?",
+        "previewTruncated": false,
+        "count": 738
+      },
+      {
+        "digest": "464835bbc65d899829c06b540003af58cc19d8909e7c577a7049f974f2330ef5",
+        "preview": "select * from \"enterprise_evidence_source_states\" where id=$? and scope_key=$?",
+        "previewTruncated": false,
+        "count": 730
+      },
+      {
+        "digest": "0431a4ef34a79a517968e83d9dbfe19d24b69ded06f6e7eec114a33f7203631e",
+        "preview": "select * from enterprise_decision_cases where id=$? and organization_id=$? and data_mode=$?",
+        "previewTruncated": false,
+        "count": 726
+      },
+      {
+        "digest": "b3e003ed014fd45c04dc4c193a4d646f8372ae1171db223e0faf5c40b7629911",
+        "preview": "select * from \"enterprise_evidence_revisions\" where id=$? and scope_key=$?",
+        "previewTruncated": false,
+        "count": 724
+      },
+      {
+        "digest": "e490a1643cdc35766b6b9bf6e35f53432c0fed56ed722ea56bf3be61f428a7ca",
+        "preview": "select id from \"business_service_revisions\" where id=$? and \"service_id\"=$? and organization_id=$? and data_mode=$?",
+        "previewTruncated": false,
+        "count": 718
+      },
+      {
+        "digest": "f22a0d7fa9e9af9e95863c970cd2c9f3963dd1d347ede267bd1d309b6b04dfde",
+        "preview": "select * from \"enterprise_applicability_revisions\" where id=$? and scope_key=$?",
+        "previewTruncated": false,
+        "count": 718
+      },
+      {
+        "digest": "6e27297c20e3230b11480461191d1fbeef377866d9a5ed8995b24c34427c48ab",
+        "preview": "select alternative_revision_id,id,service_id,service_revision_id,execution_kind,calculation_run_id,scenario_revision_id,execution_result_hash from enterprise_decision_alternative_components where organization_id=$? and data_mode=$? and alternative_revision_id in ($?, $?) order by alternative_revision_id,id",
+        "previewTruncated": false,
+        "count": 712
+      },
+      {
+        "digest": "b36e5825f4fa96863c57ac2c81c5223d8c4472aeba1a4a1b71bcb07f1327cbce",
+        "preview": "select a.* from enterprise_decision_alternative_revisions a join enterprise_decision_case_alternatives r on r.alternative_revision_id=a.id and r.case_revision_id=a.case_revision_id and r.organization_id=a.organization_id and r.data_mode=a.data_mode where a.case_revision_id=$? and a.organization_id=$? and a.data_mode=$? order by r.display_order",
+        "previewTruncated": false,
+        "count": 712
+      },
+      {
+        "digest": "bf751ecdbdace59dcb1057d9df80c51f276ca9cb373e35eca48e2d89ce25801e",
+        "preview": "select alternative_revision_id,component_id,id,economic_event_id,source_line_key,recognition_basis,inclusion,included_in_economic_event_id from enterprise_decision_alternative_cost_refs where organization_id=$? and data_mode=$? and alternative_revision_id in ($?, $?) order by alternative_revision_id,id",
+        "previewTruncated": false,
+        "count": 712
+      },
+      {
+        "digest": "f959243e0c1fdef1a3d2d7d273ec7978a67be2e06112d464795d991eceab8a1b",
+        "preview": "select alternative_revision_id,component_id,binding_revision_id from enterprise_decision_run_classification_refs where organization_id=$? and data_mode=$? and alternative_revision_id in ($?, $?) order by alternative_revision_id,component_id,binding_revision_id",
+        "previewTruncated": false,
+        "count": 712
+      },
+      {
+        "digest": "955c37b59ebcc9fe92bd3bffd2a7a1926b13514eb3c5917b17bece29209703ac",
+        "preview": "select * from enterprise_evidence_source_controls where scope_key=$? and source_revision_id=$?",
+        "previewTruncated": false,
+        "count": 706
+      },
+      {
+        "digest": "254969e1613e94ab6ac00523e95009468e669cd21be1d37ea485cde5d53c59eb",
+        "preview": "select * from tca_evaluations where organization_id=$? and data_mode=$? and id=$?",
+        "previewTruncated": false,
+        "count": 700
+      },
+      {
+        "digest": "4b29e9e84742be4df1f8b9be209ed24b42ea2ad07b9e393206a35c47c4303097",
+        "preview": "select * from enterprise_decision_evaluations where organization_id=$? and data_mode=$? and id=$? and format='ai-cost-dashboard/token-supply-chain-evaluation'",
+        "previewTruncated": false,
+        "count": 700
+      },
+      {
+        "digest": "5dad96a03a16c66138940a3014c27d05e02fe0a99f0a1368b31d168d7b10761a",
+        "preview": "select * from enterprise_decision_evaluations where id=$? and organization_id=$? and data_mode=$? and format='ai-cost-dashboard/decision-evaluation'",
+        "previewTruncated": false,
+        "count": 700
+      },
+      {
+        "digest": "9c7bc2ee407fff3159d287f2f76eea6bc62584c9e78f9ce8882f0df9f9333dba",
+        "preview": "select * from business_services where id=$? and organization_id=$? and data_mode=$?",
+        "previewTruncated": false,
+        "count": 700
+      },
+      {
+        "digest": "a5130b2695aa81dab29cea918c4b2ace043a89164bc97fbb875f3cca6413942e",
+        "preview": "select * from enterprise_work_signal_revisions where organization_id=$?::uuid and data_mode=$? and workflow_revision_id=$?::uuid",
+        "previewTruncated": false,
+        "count": 700
+      },
+      {
+        "digest": "b13e937e02ce0e636f7f04b7e1fed7f6292b43d55b7ea535e60a6d1244ef2972",
+        "preview": "select * from enterprise_workflow_records where organization_id=$? and data_mode=$? and id=$?",
+        "previewTruncated": false,
+        "count": 700
+      },
+      {
+        "digest": "b5a4ddb6174df7e522497bb9bcbec051f3b457442bc218234b7d12c47c541d15",
+        "preview": "select * from enterprise_analysis_job_results where organization_id=$?::uuid and data_mode=$? and job_id=$?::uuid",
+        "previewTruncated": false,
+        "count": 700
+      },
+      {
+        "digest": "d615b444647ce9ffeb42265936c5b663caaa74e680a716ee40e8a281b510f779",
+        "preview": "select * from enterprise_decision_evaluations where id=$? and organization_id=$? and data_mode=$? and format='ai-cost-dashboard/decision-workflow-evaluation'",
+        "previewTruncated": false,
+        "count": 700
+      },
+      {
+        "digest": "f40753af55ad99ca77b6ec9e3cf7e87f565e0469fabf4747d770efd356c5d04e",
+        "preview": "select u.id, u.email, u.deleted_at, m.roles from users u left join organizations o on o.id = $? left join memberships m on m.organization_id = o.id and m.user_id = u.id and m.status = 'active' where u.id = $?",
+        "previewTruncated": false,
+        "count": 76
+      },
+      {
+        "digest": "9dca99f819cd17ba38e08d07e11dc434457100810c8c6fbb85afd39262af8aa7",
+        "preview": "set transaction isolation level repeatable read read only",
+        "previewTruncated": false,
+        "count": 34
+      },
+      {
+        "digest": "e89c0aae48fec81aba7b7311bba6a84b9167fffda3ac1c40ed22cfcbacca13ac",
+        "preview": "select * from enterprise_evidence_source_controls where scope_key=$? and source_revision_id=$? for update",
+        "previewTruncated": false,
+        "count": 24
+      },
+      {
+        "digest": "8ea264ee5386688435f7cf795d4d622af47dffc16ebe82dc69809b2e60401569",
+        "preview": "select id, email, deleted_at from users where id = $? for no key update",
+        "previewTruncated": false,
+        "count": 18
+      },
+      {
+        "digest": "b45b5edb834561c700324a7501b8a72d473d929f7572d8505caebf335f89be5e",
+        "preview": "select roles from memberships where organization_id = $? and user_id = $? and status = 'active' for update",
+        "previewTruncated": false,
+        "count": 18
+      },
+      {
+        "digest": "d41fb73f15fc15be7d6f86f758a653051ea02b6c67d2582a79481e3b87e09654",
+        "preview": "select id from organizations where id = $? for update",
+        "previewTruncated": false,
+        "count": 18
+      },
+      {
+        "digest": "18c74876989491330b903a9fe7fde67dbed519d33ee700612d0c604092052742",
+        "preview": "select u.id,u.display_name,m.roles from users u join memberships m on m.user_id=u.id where m.organization_id=$?::uuid and m.status='active' and u.deleted_at is null order by u.display_name nulls last,u.id limit 201",
+        "previewTruncated": false,
+        "count": 14
+      },
+      {
+        "digest": "53072beb87e6d6c4d9f4aab2f867f6c994b9e4ec344099deaf8e565888a748ca",
+        "preview": "select id from enterprise_workflow_records where organization_id=$?::uuid and data_mode=$? and kind='work_item' and current_revision_id is not null order by id limit 501",
+        "previewTruncated": false,
+        "count": 14
+      },
+      {
+        "digest": "8513ff3134edb1060ed024f92ef8897a1e252a4e3ff14cadd0d7a2865ebc8a22",
+        "preview": "select * from enterprise_workflow_records where organization_id=$? and data_mode=$? and kind=$? and natural_key=$?",
+        "previewTruncated": false,
+        "count": 12
+      },
+      {
+        "digest": "ef4a233f5d41efc02621c4b4bfe01db659494f3bcfbd0dc6584848dcf3a775aa",
+        "preview": "set transaction isolation level repeatable read read write",
+        "previewTruncated": false,
+        "count": 12
+      },
+      {
+        "digest": "073b93382945396a9a66a65d44e2db63f4e0ac5950b7a4fe2c5dec4fdb0a1fe0",
+        "preview": "insert into audit_events (organization_id, actor_kind, actor_user_id, actor_source, action, target_type, target_id, request_id, before_revision_id, after_revision_id, reason, details, occurred_at) values ($?, $?, $?, $?, $?, $?, $?, $?, $?, $?, $?, $?::jsonb, $?)",
+        "previewTruncated": false,
+        "count": 6
+      },
+      {
+        "digest": "3d5bd0f012e8dedef85c2746afcd41700006f82edce70d51b1c25a07c0685323",
+        "preview": "update enterprise_workflow_records set current_revision_id=$?,generation=$?,updated_at=$? where organization_id=$? and data_mode=$? and id=$? and generation=$? and current_revision_id is not distinct from $?::uuid returning id",
+        "previewTruncated": false,
+        "count": 6
+      },
+      {
+        "digest": "59da19fd9c06bab8c3aa59958a8eb5260f98ee8250f46797810b34bd3c9158b4",
+        "preview": "select * from enterprise_workflow_records where organization_id=$? and data_mode=$? and id=$? for update",
+        "previewTruncated": false,
+        "count": 6
+      },
+      {
+        "digest": "70bad04e6afe4bb053dbad72a7d7075489790285e8faa79e609587eaeaf80ac4",
+        "preview": "insert into enterprise_workflow_revisions (id,organization_id,data_mode,entity_id,kind,state,revision_no,parent_revision_id,schema_version,payload_hash,payload,case_revision_id,evaluation_run_id,decision_record_id,created_by,created_at) values ($?,$?,$?,$?,$?,$?,$?,$?,$?,$?,$?::jsonb,$?,$?,$?,$?,$?)",
+        "previewTruncated": false,
+        "count": 6
+      },
+      {
+        "digest": "b818ae9523a3d06a3e4fe6040e6fee8663bdc5d9a0fabb4b7c28472408824bfc",
+        "preview": "insert into enterprise_workflow_records (id,organization_id,data_mode,kind,natural_key,generation,created_by,created_at,updated_at) values ($?,$?,$?,$?,$?,0,$?,$?,$?)",
+        "previewTruncated": false,
+        "count": 6
+      }
+    ]
+  },
+  "results": [
+    {
+      "operation": "summary",
+      "samples": 7,
+      "expectedSamples": 7,
+      "correctSamples": 7,
+      "p95Ms": 59193.96040000001,
+      "targetMs": 2000,
+      "status": "failed",
+      "targetPassed": false,
+      "errors": []
+    },
+    {
+      "operation": "preview",
+      "samples": 7,
+      "expectedSamples": 7,
+      "correctSamples": 7,
+      "p95Ms": 59381.67499999999,
+      "targetMs": 3000,
+      "status": "failed",
+      "targetPassed": false,
+      "errors": []
+    },
+    {
+      "operation": "enqueue",
+      "samples": 6,
+      "expectedSamples": 6,
+      "correctSamples": 6,
+      "p95Ms": 60583.9338,
+      "targetMs": 2000,
+      "status": "failed",
+      "targetPassed": false,
+      "errors": []
+    }
+  ],
+  "samples": [
+    {
+      "operation": "summary",
+      "phase": "cold",
+      "index": 49,
+      "elapsedMs": 8600.16769999999,
+      "responseBytes": 83232,
+      "httpStatus": 200,
+      "correct": true,
+      "error": null,
+      "heapUsed": 233241880,
+      "rss": 1263685632
+    },
+    {
+      "operation": "preview",
+      "phase": "cold",
+      "index": 49,
+      "elapsedMs": 66.56459999999788,
+      "responseBytes": 21345,
+      "httpStatus": 200,
+      "correct": true,
+      "error": null,
+      "heapUsed": 230463904,
+      "rss": 1263669248
+    },
+    {
+      "operation": "enqueue",
+      "phase": "cold",
+      "index": 49,
+      "elapsedMs": 189.0694000000076,
+      "responseBytes": 13082,
+      "httpStatus": 202,
+      "correct": true,
+      "error": null,
+      "heapUsed": 232079312,
+      "rss": 1263747072
+    },
+    {
+      "operation": "summary",
+      "phase": "warm",
+      "index": 0,
+      "elapsedMs": 32669.646699999998,
+      "responseBytes": 83232,
+      "httpStatus": 200,
+      "correct": true,
+      "error": null,
+      "heapUsed": 266213168,
+      "rss": 1264312320
+    },
+    {
+      "operation": "summary",
+      "phase": "warm",
+      "index": 1,
+      "elapsedMs": 36953.851500000004,
+      "responseBytes": 83232,
+      "httpStatus": 200,
+      "correct": true,
+      "error": null,
+      "heapUsed": 307402528,
+      "rss": 1264660480
+    },
+    {
+      "operation": "summary",
+      "phase": "warm",
+      "index": 2,
+      "elapsedMs": 41420.267500000016,
+      "responseBytes": 83232,
+      "httpStatus": 200,
+      "correct": true,
+      "error": null,
+      "heapUsed": 192516400,
+      "rss": 1264467968
+    },
+    {
+      "operation": "summary",
+      "phase": "warm",
+      "index": 3,
+      "elapsedMs": 45977.515599999984,
+      "responseBytes": 83232,
+      "httpStatus": 200,
+      "correct": true,
+      "error": null,
+      "heapUsed": 234025272,
+      "rss": 1264873472
+    },
+    {
+      "operation": "summary",
+      "phase": "warm",
+      "index": 4,
+      "elapsedMs": 50274.93039999998,
+      "responseBytes": 83232,
+      "httpStatus": 200,
+      "correct": true,
+      "error": null,
+      "heapUsed": 274666344,
+      "rss": 1265201152
+    },
+    {
+      "operation": "summary",
+      "phase": "warm",
+      "index": 5,
+      "elapsedMs": 54624.08869999999,
+      "responseBytes": 83232,
+      "httpStatus": 200,
+      "correct": true,
+      "error": null,
+      "heapUsed": 196202760,
+      "rss": 1264562176
+    },
+    {
+      "operation": "summary",
+      "phase": "warm",
+      "index": 6,
+      "elapsedMs": 59193.96040000001,
+      "responseBytes": 83232,
+      "httpStatus": 200,
+      "correct": true,
+      "error": null,
+      "heapUsed": 237120816,
+      "rss": 1264947200
+    },
+    {
+      "operation": "preview",
+      "phase": "warm",
+      "index": 0,
+      "elapsedMs": 59221.782600000006,
+      "responseBytes": 21345,
+      "httpStatus": 200,
+      "correct": true,
+      "error": null,
+      "heapUsed": 235114936,
+      "rss": 1264795648
+    },
+    {
+      "operation": "preview",
+      "phase": "warm",
+      "index": 1,
+      "elapsedMs": 59250.59439999999,
+      "responseBytes": 21345,
+      "httpStatus": 200,
+      "correct": true,
+      "error": null,
+      "heapUsed": 233877104,
+      "rss": 1264852992
+    },
+    {
+      "operation": "preview",
+      "phase": "warm",
+      "index": 2,
+      "elapsedMs": 59275.37150000001,
+      "responseBytes": 21345,
+      "httpStatus": 200,
+      "correct": true,
+      "error": null,
+      "heapUsed": 233652800,
+      "rss": 1264893952
+    },
+    {
+      "operation": "preview",
+      "phase": "warm",
+      "index": 3,
+      "elapsedMs": 59302.994800000015,
+      "responseBytes": 21345,
+      "httpStatus": 200,
+      "correct": true,
+      "error": null,
+      "heapUsed": 234627824,
+      "rss": 1264959488
+    },
+    {
+      "operation": "preview",
+      "phase": "warm",
+      "index": 4,
+      "elapsedMs": 59333.9727,
+      "responseBytes": 21345,
+      "httpStatus": 200,
+      "correct": true,
+      "error": null,
+      "heapUsed": 235794768,
+      "rss": 1264959488
+    },
+    {
+      "operation": "preview",
+      "phase": "warm",
+      "index": 5,
+      "elapsedMs": 59360.071400000015,
+      "responseBytes": 21345,
+      "httpStatus": 200,
+      "correct": true,
+      "error": null,
+      "heapUsed": 236794032,
+      "rss": 1265025024
+    },
+    {
+      "operation": "preview",
+      "phase": "warm",
+      "index": 6,
+      "elapsedMs": 59381.67499999999,
+      "responseBytes": 21345,
+      "httpStatus": 200,
+      "correct": true,
+      "error": null,
+      "heapUsed": 237853888,
+      "rss": 1265025024
+    },
+    {
+      "operation": "enqueue",
+      "phase": "warm",
+      "index": 0,
+      "elapsedMs": 59736.558099999995,
+      "responseBytes": 13076,
+      "httpStatus": 202,
+      "correct": true,
+      "error": null,
+      "heapUsed": 245534696,
+      "rss": 1265025024
+    },
+    {
+      "operation": "enqueue",
+      "phase": "warm",
+      "index": 1,
+      "elapsedMs": 59903.06469999999,
+      "responseBytes": 13076,
+      "httpStatus": 202,
+      "correct": true,
+      "error": null,
+      "heapUsed": 233020008,
+      "rss": 1265025024
+    },
+    {
+      "operation": "enqueue",
+      "phase": "warm",
+      "index": 2,
+      "elapsedMs": 60063.9721,
+      "responseBytes": 13076,
+      "httpStatus": 202,
+      "correct": true,
+      "error": null,
+      "heapUsed": 235999512,
+      "rss": 1265025024
+    },
+    {
+      "operation": "enqueue",
+      "phase": "warm",
+      "index": 3,
+      "elapsedMs": 60239.9801,
+      "responseBytes": 13076,
+      "httpStatus": 202,
+      "correct": true,
+      "error": null,
+      "heapUsed": 239286640,
+      "rss": 1265025024
+    },
+    {
+      "operation": "enqueue",
+      "phase": "warm",
+      "index": 4,
+      "elapsedMs": 60410.9973,
+      "responseBytes": 13076,
+      "httpStatus": 202,
+      "correct": true,
+      "error": null,
+      "heapUsed": 242893560,
+      "rss": 1265025024
+    },
+    {
+      "operation": "enqueue",
+      "phase": "warm",
+      "index": 5,
+      "elapsedMs": 60583.9338,
+      "responseBytes": 13076,
+      "httpStatus": 202,
+      "correct": true,
+      "error": null,
+      "heapUsed": 246206720,
+      "rss": 1265025024
+    }
+  ],
+  "measurement": {
+    "method": "node-performance-now-handler-response-text-and-json",
+    "transport": "in-process-real-request-response-route-handler",
+    "server": false,
+    "browser": false,
+    "tlsOrNetworkMeasured": false,
+    "standaloneProcessColdStartMeasured": false,
+    "coldSamples": 3,
+    "coldMeaning": "seed 뒤 handler별 첫 계측입니다. N06은 seed에서 이미 사용했고 process/module cold start는 측정하지 않습니다.",
+    "warmConcurrentRequests": 20,
+    "allocation": {
+      "summary": 7,
+      "preview": 7,
+      "enqueue": 6
+    },
+    "percentile": "nearest_rank_ceil_0.95_n",
+    "smallSampleLimit": "summary/preview n=7, enqueue n=6이므로 p95는 각 표본 최댓값입니다. 안정적인 운영 SLO 보장은 아닙니다.",
+    "enqueueScope": "N06 현재 권리·등록 자료 resolve·접수 저장·202 응답; job 완료 시간은 제외합니다.",
+    "queryCounterScope": "Drizzle logger callback입니다. PostgreSQL wire 전체 SQL·외부 DB 성능을 뜻하지 않습니다."
+  },
+  "fixture": {
+    "businessDatabases": 1,
+    "databaseEngine": "PGlite-memory",
+    "migrationTemplateSeparateFromWorkloadDatabase": true,
+    "workloads": 50,
+    "persistedCounts": {
+      "services": 50,
+      "cases": 50,
+      "definitions": 50,
+      "requirements": 50,
+      "frozen": 50
+    },
+    "authorizationTime": "2026-10-13T09:00:00.000Z",
+    "registeredQualityDatasets": 0,
+    "quality": "unknown",
+    "actualCustomerData": false,
+    "dataMode": "demo",
+    "syntheticDependency": true,
+    "suppliedCosts": "unknown",
+    "allocatedCapacity": "unknown",
+    "externalApiCalls": 0,
+    "customerOrOperatingWrites": false,
+    "sqlWrites": "isolated-memory-fixture-only"
+  },
+  "environment": {
+    "node": "v22.20.0",
+    "platform": "win32",
+    "release": "10.0.26200",
+    "cpu": "Intel(R) Core(TM) Ultra 9 185H",
+    "logicalCpus": 22,
+    "totalMemory": 33827123200,
+    "finalMemory": {
+      "rss": 1265033216,
+      "heapTotal": 318316544,
+      "heapUsed": 250278616,
+      "external": 613632783,
+      "arrayBuffers": 243443695
+    },
+    "concurrentExternalWork": "unknown-not-measured",
+    "storageGuardEvidence": "별도 root runner start/result 기록입니다. 이 스크립트가 예약 잠금이나 저장 상한을 보증하지 않습니다."
+  }
+}

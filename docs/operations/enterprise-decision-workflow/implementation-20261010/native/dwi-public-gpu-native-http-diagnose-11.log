@@ -1,0 +1,30 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/public-gpu.test.ts (1 test | 1 failed) 10013ms
+   × 정상 회사 설정이 별도 클라우드 대안과 고정 공개 가격 후보를 만들고 GET은 저장하지 않습니다 3028ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/public-gpu.test.ts > 정상 회사 설정이 별도 클라우드 대안과 고정 공개 가격 후보를 만들고 GET은 저장하지 않습니다
+PlatformError: INTEGRITY_VIOLATION
+ ❯ Function.readInSnapshot src/application/enterprise/use-cases/prepare-synthetic-cloud-gpu-profile.ts:175:13
+    173|       binding.applicability.status !== 'approximate'
+    174|     )
+    175|       throw new PlatformError('INTEGRITY_VIOLATION')
+       |             ^
+    176|     return { body, evidence: { id: saved.id, payloadHash: saved.payloa…
+    177|   }
+ ❯ PrepareSyntheticCloudGpuProfile.prepare src/application/enterprise/use-cases/prepare-synthetic-cloud-gpu-profile.ts:360:20
+ ❯ PreparePublicGpuProviderInput.prepare src/application/enterprise/use-cases/prepare-public-gpu-provider-input.ts:31:19
+ ❯ work src/application/enterprise/use-cases/public-gpu-costs.ts:123:24
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/base.ts:514:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  09:49:11
+   Duration  19.25s (tests 52%, transform 37%, import 11%)
+

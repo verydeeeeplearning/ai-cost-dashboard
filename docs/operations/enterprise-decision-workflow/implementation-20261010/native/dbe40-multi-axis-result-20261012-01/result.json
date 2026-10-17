@@ -1,0 +1,40 @@
+{
+  "run_id": "dbe40-새receipt-복원-RED-01",
+  "actual_status": "pass",
+  "red_failure_observed": false,
+  "test_files": 1,
+  "tests": 5,
+  "vitest_seconds": 143.23,
+  "runner_seconds": 151.1,
+  "fixture_closed": true,
+  "source_hashes": [
+    {
+      "path": "test/integration/http/enterprise/decision-native-gpu-axis-jobs.test.ts",
+      "sha256": "4481de87c3bce2b781d3c47b6cd160458176236083f063b174c131e4af488d68"
+    },
+    {
+      "path": "test/support/decision-multi-axis-restore.ts",
+      "sha256": "37262533380dbc605216929177276e601130e26c78a295f07d970cc76cfd325d"
+    },
+    {
+      "path": "src/application/enterprise/decision-multi-axis-engine-artifact.json",
+      "sha256": "8ef6e8dd56ea1ed2922952bfb72150807c2abb1c12d770a93b768fb88b32ce5c"
+    },
+    {
+      "path": "drizzle/0078_decision_multi_axis_sensitivity.sql",
+      "sha256": "53baed2fa346c6a722344bb2d91ef66bffa2df5f848dc6a656bdf9053097666f"
+    }
+  ],
+  "backups": [
+    {
+      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\.data\\enterprise-test-runs\\dbaea876-df92-4580-bcd1-3a2c8840160b\\artifacts-dbe40-multi-axis-366b0e26-382f-4281-ba21-b5fe4a15e0bd\\completed-gpu-fx.aicdb",
+      "sha256": "bd15fe7295d2b1f7ef937bb8fd39b1b379ca63e9b8d570997be229bebb6001eb",
+      "bytes": 250786
+    },
+    {
+      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\.data\\enterprise-test-runs\\dbaea876-df92-4580-bcd1-3a2c8840160b\\artifacts-dbe40-multi-axis-366b0e26-382f-4281-ba21-b5fe4a15e0bd\\invalid-undeclared-receipt.aicdb",
+      "sha256": "b8b04ff2401e322b9c624536e417979aa9722a0042eb6098b367e5fb20935ef9",
+      "bytes": 250844
+    }
+  ]
+}

@@ -64,6 +64,12 @@ export function ModelScatterChart({ spec, loader = loadScatterRuntime }: ModelSc
   useEffect(() => {
     if (status === 'ready') {
       chart.current?.render(spec)
+      const observer = new MutationObserver(() => chart.current?.render(spec))
+      observer.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['data-theme'],
+      })
+      return () => observer.disconnect()
     }
   }, [spec, status])
 

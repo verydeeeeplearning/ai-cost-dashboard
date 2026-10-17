@@ -1,0 +1,28 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/token-supply-chain-demo-journey.test.ts (2 tests | 1 failed) 53947ms
+   ❯ 세 업무의 등록 공급망 시연 저장 (2)
+     × 한 DB의 세 실제 안건이 등록→job→고정→선택→적용→후속 원천을 고정 ID로 이어갑니다 32289ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/token-supply-chain-demo-journey.test.ts > 세 업무의 등록 공급망 시연 저장 > 한 DB의 세 실제 안건이 등록→job→고정→선택→적용→후속 원천을 고정 ID로 이어갑니다
+Error: Test timed out in 30000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ test/integration/http/enterprise/token-supply-chain-demo-journey.test.ts:10:3
+      8|     f = undefined
+      9|   })
+     10|   it('한 DB의 세 실제 안건이 등록→job→고정→선택→적용→후속 원천을 고정 ID로 이어갑니다', async () =>…
+       |   ^
+     11|     f = await createTokenSupplyChainDemoJourney()
+     12|     expect(f.publicReference).toMatchObject({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  1 failed | 10 passed (11)
+   Start at  09:04:29
+   Duration  99.87s (tests 78%, import 11%, transform 11%)
+

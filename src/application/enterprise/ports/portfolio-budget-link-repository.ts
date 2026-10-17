@@ -6,6 +6,16 @@ import type {
   AllocationCashPayment,
 } from '@/domain/enterprise/budget-commitment-link'
 import type { PortfolioAuthorizationRecord } from '@/domain/enterprise/portfolio-authorization'
+import type { ProjectBaselineMappingRevision } from '@/domain/enterprise/project-baseline-mapping'
+
+export interface CurrentProjectBaselineOption {
+  readonly projectId: string
+  readonly projectName: string
+  readonly baselineId: string
+  readonly mapping: ProjectBaselineMappingRevision | null
+  readonly baseline: FixedProjectBaselineRef | null
+  readonly evidenceTargets: readonly EnterpriseApplicabilityTarget[]
+}
 
 /** 저장 payload를 확장하지 않는 조회 projection이다. ID는 링크 행의 고정 FK에서 읽는다. */
 export interface PortfolioBudgetLinkReadRow extends BudgetCommitmentLink {
@@ -19,6 +29,9 @@ export interface PortfolioBudgetLinkReadRow extends BudgetCommitmentLink {
 
 /** 두 잠금과 링크 CAS·감사·멱등 완료를 같은 write transaction에서 실행해야 합니다. */
 export interface PortfolioBudgetLinkRepository {
+  listCurrentProjectBaselines?(
+    scope: EnterpriseScope,
+  ): Promise<readonly CurrentProjectBaselineOption[]>
   /** 제품의 지급 기록 참조입니다. 외부 계정의 지급을 실행하지 않습니다. */
   appendAllocationPayment(
     scope: EnterpriseScope,

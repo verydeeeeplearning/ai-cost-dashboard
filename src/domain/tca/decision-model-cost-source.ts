@@ -10,6 +10,7 @@ import {
 import { TCA_CATEGORIES, type TcaCategory } from './cost-boundary-revision'
 
 export const DECISION_MODEL_COST_POLICY = 'decision-model-costs/1' as const
+export const DECISION_MODEL_ROLE_LABOR_COST_POLICY = 'decision-model-costs/3' as const
 export const DECISION_MODEL_LABOR_COST_POLICY = 'decision-model-costs/2' as const
 export const DECISION_MODEL_COST_ROW_KINDS = [
   'input_tokens',
@@ -27,7 +28,7 @@ export interface DecisionModelFixedCostClassification {
 }
 export interface DecisionModelCostSource {
   readonly format: 'ai-cost-dashboard/decision-model-cost-source'
-  readonly version: 1 | 2
+  readonly version: 1 | 2 | 3
   readonly model: {
     readonly id: string
     readonly hash: string
@@ -37,7 +38,9 @@ export interface DecisionModelCostSource {
   readonly case: { readonly id: string; readonly revisionId: string }
   readonly alternativeRevisionId: string
   readonly projectionPolicyVersion:
-    typeof DECISION_MODEL_COST_POLICY | typeof DECISION_MODEL_LABOR_COST_POLICY
+    | typeof DECISION_MODEL_COST_POLICY
+    | typeof DECISION_MODEL_LABOR_COST_POLICY
+    | typeof DECISION_MODEL_ROLE_LABOR_COST_POLICY
   readonly analysisEngineArtifactHash: string
   readonly projectionHash: string
   readonly rowKind: DecisionModelCostRowKind
@@ -80,7 +83,10 @@ export function assertDecisionModelCostSource(
     source.format !== 'ai-cost-dashboard/decision-model-cost-source' ||
     !(
       (source.version === 1 && source.projectionPolicyVersion === DECISION_MODEL_COST_POLICY) ||
-      (source.version === 2 && source.projectionPolicyVersion === DECISION_MODEL_LABOR_COST_POLICY)
+      (source.version === 2 &&
+        source.projectionPolicyVersion === DECISION_MODEL_LABOR_COST_POLICY) ||
+      (source.version === 3 &&
+        source.projectionPolicyVersion === DECISION_MODEL_ROLE_LABOR_COST_POLICY)
     ) ||
     source.costScope !== 'direct_only' ||
     source.recognitionBasis !== 'period_cost' ||

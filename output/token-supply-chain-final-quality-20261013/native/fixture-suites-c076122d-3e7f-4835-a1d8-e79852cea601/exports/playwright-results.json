@@ -1,0 +1,457 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\node_modules\\.pnpm\\@playwright+test@1.63.0\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--config",
+      "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\fixture-stage.config.ts"
+    ],
+    "configFile": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\fixture-stage.config.ts",
+    "rootDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/output/token-supply-chain-final-quality-20261013/native/fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601/exports/browser",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "enterprise-ui-exports/exports.spec.ts"
+        ],
+        "timeout": 180000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\\exports\\playwright-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "enterprise-ui-exports\\exports.spec.ts",
+      "file": "enterprise-ui-exports/exports.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "S09/P01 PF-Q4 대사·취소·반복 클릭·실제 PDF/CSV 저장과 원본 복원",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 24704,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m200\u001b[39m\nReceived: \u001b[31m400\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m200\u001b[39m\nReceived: \u001b[31m400\u001b[39m\n    at receipt (C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-exports\\exports.spec.ts:44:22)\n    at download (C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-exports\\exports.spec.ts:62:13)\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-exports\\exports.spec.ts:107:15",
+                    "location": {
+                      "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-exports\\exports.spec.ts",
+                      "column": 22,
+                      "line": 44
+                    },
+                    "snippet": "  42 |     { headers },\n  43 |   )\n> 44 |   expect(r.status()).toBe(200)\n     |                      ^\n  45 |   return r.json()\n  46 | }\n  47 | async function save(page: Page, format = 'PDF', projection = '전체 고정 문서', twice = false) {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-exports\\exports.spec.ts",
+                        "column": 22,
+                        "line": 44
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m200\u001b[39m\nReceived: \u001b[31m400\u001b[39m\n\n  42 |     { headers },\n  43 |   )\n> 44 |   expect(r.status()).toBe(200)\n     |                      ^\n  45 |   return r.json()\n  46 | }\n  47 | async function save(page: Page, format = 'PDF', projection = '전체 고정 문서', twice = false) {\n    at receipt (C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-exports\\exports.spec.ts:44:22)\n    at download (C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-exports\\exports.spec.ts:62:13)\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-exports\\exports.spec.ts:107:15"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-14T01:45:54.633Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\\exports\\browser\\enterprise-ui-exports-expo-20428-·반복-클릭·실제-PDF-CSV-저장과-원본-복원-chromium\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\\exports\\browser\\enterprise-ui-exports-expo-20428-·반복-클릭·실제-PDF-CSV-저장과-원본-복원-chromium\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\\exports\\browser\\enterprise-ui-exports-expo-20428-·반복-클릭·실제-PDF-CSV-저장과-원본-복원-chromium\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-exports\\exports.spec.ts",
+                    "column": 22,
+                    "line": 44
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "e615b197c35ac311db9e-75b11b4d89f918e84c51",
+          "file": "enterprise-ui-exports/exports.spec.ts",
+          "line": 90,
+          "column": 5
+        },
+        {
+          "title": "현재 권리 회수는 화면·receipt·원본·성공 replay를 차단하고 명시 제한 파일은 확장하지 않는다",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 39385,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('p[role=alert]')\nExpected substring: \u001b[32m\"403\"\u001b[39m\nReceived string:    \u001b[31m\"현재 권한으로 이 자료를 확인할 수 없습니다. 제한된 표시를 초기화했습니다. 현재 조회 권한을 다시 확인하세요.\"\u001b[39m\nTimeout: 30000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('p[role=alert]') with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for locator('p[role=alert]')\u001b[22m\n\u001b[2m    56 × locator resolved to <p role=\"alert\">현재 권한으로 이 자료를 확인할 수 없습니다. 제한된 표시를 초기화했습니다. 현재 조회 …</p>\u001b[22m\n\u001b[2m       - unexpected value \"현재 권한으로 이 자료를 확인할 수 없습니다. 제한된 표시를 초기화했습니다. 현재 조회 권한을 다시 확인하세요.\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('p[role=alert]')\nExpected substring: \u001b[32m\"403\"\u001b[39m\nReceived string:    \u001b[31m\"현재 권한으로 이 자료를 확인할 수 없습니다. 제한된 표시를 초기화했습니다. 현재 조회 권한을 다시 확인하세요.\"\u001b[39m\nTimeout: 30000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('p[role=alert]') with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for locator('p[role=alert]')\u001b[22m\n\u001b[2m    56 × locator resolved to <p role=\"alert\">현재 권한으로 이 자료를 확인할 수 없습니다. 제한된 표시를 초기화했습니다. 현재 조회 …</p>\u001b[22m\n\u001b[2m       - unexpected value \"현재 권한으로 이 자료를 확인할 수 없습니다. 제한된 표시를 초기화했습니다. 현재 조회 권한을 다시 확인하세요.\"\u001b[22m\n\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-exports\\exports.spec.ts:151:47",
+                    "location": {
+                      "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-exports\\exports.spec.ts",
+                      "column": 47,
+                      "line": 151
+                    },
+                    "snippet": "  149 |   await control(request, { permissions: { internal_report: 'denied' } })\n  150 |   await page.getByRole('button', { name: '현재 권한으로 출력 다시 조회', exact: true }).click()\n> 151 |   await expect(page.locator('p[role=alert]')).toContainText('403')\n      |                                               ^\n  152 |   await expect(page.getByTestId('server-review-report')).toHaveCount(0)\n  153 |   await expect(page.getByTestId('export-receipt')).toHaveCount(0)\n  154 |   await expect(page.getByLabel('파일 형식')).toHaveValue('csv')"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-exports\\exports.spec.ts",
+                        "column": 47,
+                        "line": 151
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('p[role=alert]')\nExpected substring: \u001b[32m\"403\"\u001b[39m\nReceived string:    \u001b[31m\"현재 권한으로 이 자료를 확인할 수 없습니다. 제한된 표시를 초기화했습니다. 현재 조회 권한을 다시 확인하세요.\"\u001b[39m\nTimeout: 30000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('p[role=alert]') with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for locator('p[role=alert]')\u001b[22m\n\u001b[2m    56 × locator resolved to <p role=\"alert\">현재 권한으로 이 자료를 확인할 수 없습니다. 제한된 표시를 초기화했습니다. 현재 조회 …</p>\u001b[22m\n\u001b[2m       - unexpected value \"현재 권한으로 이 자료를 확인할 수 없습니다. 제한된 표시를 초기화했습니다. 현재 조회 권한을 다시 확인하세요.\"\u001b[22m\n\n\n  149 |   await control(request, { permissions: { internal_report: 'denied' } })\n  150 |   await page.getByRole('button', { name: '현재 권한으로 출력 다시 조회', exact: true }).click()\n> 151 |   await expect(page.locator('p[role=alert]')).toContainText('403')\n      |                                               ^\n  152 |   await expect(page.getByTestId('server-review-report')).toHaveCount(0)\n  153 |   await expect(page.getByTestId('export-receipt')).toHaveCount(0)\n  154 |   await expect(page.getByLabel('파일 형식')).toHaveValue('csv')\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-exports\\exports.spec.ts:151:47"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-14T01:46:20.373Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\\exports\\browser\\enterprise-ui-exports-expo-f5ffd-ay를-차단하고-명시-제한-파일은-확장하지-않는다-chromium\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\\exports\\browser\\enterprise-ui-exports-expo-f5ffd-ay를-차단하고-명시-제한-파일은-확장하지-않는다-chromium\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\\exports\\browser\\enterprise-ui-exports-expo-f5ffd-ay를-차단하고-명시-제한-파일은-확장하지-않는다-chromium\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-exports\\exports.spec.ts",
+                    "column": 47,
+                    "line": 151
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "e615b197c35ac311db9e-f927afd1141e9223ce76",
+          "file": "enterprise-ui-exports/exports.spec.ts",
+          "line": 134,
+          "column": 5
+        },
+        {
+          "title": "오류·감사 실패 재시도는 입력과 같은 명령을 보존하고 반쪽 저장하지 않는다",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 33752,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('p[role=alert]')\nExpected substring: \u001b[32m\"503\"\u001b[39m\nReceived string:    \u001b[31m\"서버 오류로 처리 결과를 확인하지 못했습니다. 표시 결과를 초기화했습니다. 현재 기록을 조회하고 필요한 경우 같은 요청으로 다시 확인하세요.\"\u001b[39m\nTimeout: 30000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('p[role=alert]') with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for locator('p[role=alert]')\u001b[22m\n\u001b[2m    62 × locator resolved to <p role=\"alert\">서버 오류로 처리 결과를 확인하지 못했습니다. 표시 결과를 초기화했습니다. 현재 기록을 …</p>\u001b[22m\n\u001b[2m       - unexpected value \"서버 오류로 처리 결과를 확인하지 못했습니다. 표시 결과를 초기화했습니다. 현재 기록을 조회하고 필요한 경우 같은 요청으로 다시 확인하세요.\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('p[role=alert]')\nExpected substring: \u001b[32m\"503\"\u001b[39m\nReceived string:    \u001b[31m\"서버 오류로 처리 결과를 확인하지 못했습니다. 표시 결과를 초기화했습니다. 현재 기록을 조회하고 필요한 경우 같은 요청으로 다시 확인하세요.\"\u001b[39m\nTimeout: 30000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('p[role=alert]') with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for locator('p[role=alert]')\u001b[22m\n\u001b[2m    62 × locator resolved to <p role=\"alert\">서버 오류로 처리 결과를 확인하지 못했습니다. 표시 결과를 초기화했습니다. 현재 기록을 …</p>\u001b[22m\n\u001b[2m       - unexpected value \"서버 오류로 처리 결과를 확인하지 못했습니다. 표시 결과를 초기화했습니다. 현재 기록을 조회하고 필요한 경우 같은 요청으로 다시 확인하세요.\"\u001b[22m\n\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-exports\\exports.spec.ts:194:47",
+                    "location": {
+                      "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-exports\\exports.spec.ts",
+                      "column": 47,
+                      "line": 194
+                    },
+                    "snippet": "  192 |   await page.getByRole('button', { name: '고정 출력 저장', exact: true }).click()\n  193 |   await page.getByRole('button', { name: '출력 저장 확인', exact: true }).click()\n> 194 |   await expect(page.locator('p[role=alert]')).toContainText('503')\n      |                                               ^\n  195 |   await expect(page.getByLabel('파일 형식')).toHaveValue('pdf')\n  196 |   await control(request, { failure: false, auditFailure: true })\n  197 |   const before = await stats(request)"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-exports\\exports.spec.ts",
+                        "column": 47,
+                        "line": 194
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('p[role=alert]')\nExpected substring: \u001b[32m\"503\"\u001b[39m\nReceived string:    \u001b[31m\"서버 오류로 처리 결과를 확인하지 못했습니다. 표시 결과를 초기화했습니다. 현재 기록을 조회하고 필요한 경우 같은 요청으로 다시 확인하세요.\"\u001b[39m\nTimeout: 30000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('p[role=alert]') with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for locator('p[role=alert]')\u001b[22m\n\u001b[2m    62 × locator resolved to <p role=\"alert\">서버 오류로 처리 결과를 확인하지 못했습니다. 표시 결과를 초기화했습니다. 현재 기록을 …</p>\u001b[22m\n\u001b[2m       - unexpected value \"서버 오류로 처리 결과를 확인하지 못했습니다. 표시 결과를 초기화했습니다. 현재 기록을 조회하고 필요한 경우 같은 요청으로 다시 확인하세요.\"\u001b[22m\n\n\n  192 |   await page.getByRole('button', { name: '고정 출력 저장', exact: true }).click()\n  193 |   await page.getByRole('button', { name: '출력 저장 확인', exact: true }).click()\n> 194 |   await expect(page.locator('p[role=alert]')).toContainText('503')\n      |                                               ^\n  195 |   await expect(page.getByLabel('파일 형식')).toHaveValue('pdf')\n  196 |   await control(request, { failure: false, auditFailure: true })\n  197 |   const before = await stats(request)\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-exports\\exports.spec.ts:194:47"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-14T01:47:00.823Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\\exports\\browser\\enterprise-ui-exports-expo-acd82-입력과-같은-명령을-보존하고-반쪽-저장하지-않는다-chromium\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\\exports\\browser\\enterprise-ui-exports-expo-acd82-입력과-같은-명령을-보존하고-반쪽-저장하지-않는다-chromium\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\\exports\\browser\\enterprise-ui-exports-expo-acd82-입력과-같은-명령을-보존하고-반쪽-저장하지-않는다-chromium\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-exports\\exports.spec.ts",
+                    "column": 47,
+                    "line": 194
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "e615b197c35ac311db9e-2f4094c560e4b478f843",
+          "file": "enterprise-ui-exports/exports.spec.ts",
+          "line": 186,
+          "column": 5
+        },
+        {
+          "title": "모바일 320/390 재방문·다운로드·권한 회수와 키보드 취소",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 48758,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('p[role=alert]')\nExpected substring: \u001b[32m\"403\"\u001b[39m\nReceived string:    \u001b[31m\"현재 권한으로 이 자료를 확인할 수 없습니다. 제한된 표시를 초기화했습니다. 현재 조회 권한을 다시 확인하세요.\"\u001b[39m\nTimeout: 30000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('p[role=alert]') with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for locator('p[role=alert]')\u001b[22m\n\u001b[2m    55 × locator resolved to <p role=\"alert\">현재 권한으로 이 자료를 확인할 수 없습니다. 제한된 표시를 초기화했습니다. 현재 조회 …</p>\u001b[22m\n\u001b[2m       - unexpected value \"현재 권한으로 이 자료를 확인할 수 없습니다. 제한된 표시를 초기화했습니다. 현재 조회 권한을 다시 확인하세요.\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('p[role=alert]')\nExpected substring: \u001b[32m\"403\"\u001b[39m\nReceived string:    \u001b[31m\"현재 권한으로 이 자료를 확인할 수 없습니다. 제한된 표시를 초기화했습니다. 현재 조회 권한을 다시 확인하세요.\"\u001b[39m\nTimeout: 30000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('p[role=alert]') with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for locator('p[role=alert]')\u001b[22m\n\u001b[2m    55 × locator resolved to <p role=\"alert\">현재 권한으로 이 자료를 확인할 수 없습니다. 제한된 표시를 초기화했습니다. 현재 조회 …</p>\u001b[22m\n\u001b[2m       - unexpected value \"현재 권한으로 이 자료를 확인할 수 없습니다. 제한된 표시를 초기화했습니다. 현재 조회 권한을 다시 확인하세요.\"\u001b[22m\n\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-exports\\exports.spec.ts:243:47",
+                    "location": {
+                      "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-exports\\exports.spec.ts",
+                      "column": 47,
+                      "line": 243
+                    },
+                    "snippet": "  241 |   await control(request, { permissions: { read: 'denied' } })\n  242 |   await page.getByRole('button', { name: '현재 권한으로 출력 다시 조회', exact: true }).click()\n> 243 |   await expect(page.locator('p[role=alert]')).toContainText('403')\n      |                                               ^\n  244 |   await expect(page.getByTestId('server-review-report')).toHaveCount(0)\n  245 |   await evidence(page, request, '07-mobile-withdrawn', { viewport: { width: 390, height: 844 } })\n  246 | })"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-exports\\exports.spec.ts",
+                        "column": 47,
+                        "line": 243
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('p[role=alert]')\nExpected substring: \u001b[32m\"403\"\u001b[39m\nReceived string:    \u001b[31m\"현재 권한으로 이 자료를 확인할 수 없습니다. 제한된 표시를 초기화했습니다. 현재 조회 권한을 다시 확인하세요.\"\u001b[39m\nTimeout: 30000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('p[role=alert]') with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for locator('p[role=alert]')\u001b[22m\n\u001b[2m    55 × locator resolved to <p role=\"alert\">현재 권한으로 이 자료를 확인할 수 없습니다. 제한된 표시를 초기화했습니다. 현재 조회 …</p>\u001b[22m\n\u001b[2m       - unexpected value \"현재 권한으로 이 자료를 확인할 수 없습니다. 제한된 표시를 초기화했습니다. 현재 조회 권한을 다시 확인하세요.\"\u001b[22m\n\n\n  241 |   await control(request, { permissions: { read: 'denied' } })\n  242 |   await page.getByRole('button', { name: '현재 권한으로 출력 다시 조회', exact: true }).click()\n> 243 |   await expect(page.locator('p[role=alert]')).toContainText('403')\n      |                                               ^\n  244 |   await expect(page.getByTestId('server-review-report')).toHaveCount(0)\n  245 |   await evidence(page, request, '07-mobile-withdrawn', { viewport: { width: 390, height: 844 } })\n  246 | })\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-exports\\exports.spec.ts:243:47"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-14T01:47:35.569Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\\exports\\browser\\enterprise-ui-exports-expo-53785--390-재방문·다운로드·권한-회수와-키보드-취소-chromium\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\\exports\\browser\\enterprise-ui-exports-expo-53785--390-재방문·다운로드·권한-회수와-키보드-취소-chromium\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\\exports\\browser\\enterprise-ui-exports-expo-53785--390-재방문·다운로드·권한-회수와-키보드-취소-chromium\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-exports\\exports.spec.ts",
+                    "column": 47,
+                    "line": 243
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "e615b197c35ac311db9e-569436d0c49d8b21dd23",
+          "file": "enterprise-ui-exports/exports.spec.ts",
+          "line": 225,
+          "column": 5
+        },
+        {
+          "title": "S09 고정 안건의 같은 실행을 P01 CSV로 출력하고 stale 지문은 409로 제한한다",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 39185,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('p[role=alert]')\nExpected substring: \u001b[32m\"409\"\u001b[39m\nReceived string:    \u001b[31m\"다른 변경이 있습니다. 표시 결과를 초기화했습니다. 최신 내용을 다시 조회하고 남은 입력과 비교하세요.\"\u001b[39m\nTimeout: 30000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('p[role=alert]') with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for locator('p[role=alert]')\u001b[22m\n\u001b[2m    62 × locator resolved to <p role=\"alert\">다른 변경이 있습니다. 표시 결과를 초기화했습니다. 최신 내용을 다시 조회하고 남은 입력…</p>\u001b[22m\n\u001b[2m       - unexpected value \"다른 변경이 있습니다. 표시 결과를 초기화했습니다. 최신 내용을 다시 조회하고 남은 입력과 비교하세요.\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('p[role=alert]')\nExpected substring: \u001b[32m\"409\"\u001b[39m\nReceived string:    \u001b[31m\"다른 변경이 있습니다. 표시 결과를 초기화했습니다. 최신 내용을 다시 조회하고 남은 입력과 비교하세요.\"\u001b[39m\nTimeout: 30000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('p[role=alert]') with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for locator('p[role=alert]')\u001b[22m\n\u001b[2m    62 × locator resolved to <p role=\"alert\">다른 변경이 있습니다. 표시 결과를 초기화했습니다. 최신 내용을 다시 조회하고 남은 입력…</p>\u001b[22m\n\u001b[2m       - unexpected value \"다른 변경이 있습니다. 표시 결과를 초기화했습니다. 최신 내용을 다시 조회하고 남은 입력과 비교하세요.\"\u001b[22m\n\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-exports\\exports.spec.ts:296:47",
+                    "location": {
+                      "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-exports\\exports.spec.ts",
+                      "column": 47,
+                      "line": 296
+                    },
+                    "snippet": "  294 |   url.searchParams.delete('exportId')\n  295 |   await page.goto(url.href)\n> 296 |   await expect(page.locator('p[role=alert]')).toContainText('409')\n      |                                               ^\n  297 |   await expect(page.getByTestId('server-review-report')).toHaveCount(0)\n  298 |   const before = await stats(request)\n  299 |   await page.getByRole('button', { name: '고정 출력 저장', exact: true }).click()"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-exports\\exports.spec.ts",
+                        "column": 47,
+                        "line": 296
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('p[role=alert]')\nExpected substring: \u001b[32m\"409\"\u001b[39m\nReceived string:    \u001b[31m\"다른 변경이 있습니다. 표시 결과를 초기화했습니다. 최신 내용을 다시 조회하고 남은 입력과 비교하세요.\"\u001b[39m\nTimeout: 30000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" locator('p[role=alert]') with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for locator('p[role=alert]')\u001b[22m\n\u001b[2m    62 × locator resolved to <p role=\"alert\">다른 변경이 있습니다. 표시 결과를 초기화했습니다. 최신 내용을 다시 조회하고 남은 입력…</p>\u001b[22m\n\u001b[2m       - unexpected value \"다른 변경이 있습니다. 표시 결과를 초기화했습니다. 최신 내용을 다시 조회하고 남은 입력과 비교하세요.\"\u001b[22m\n\n\n  294 |   url.searchParams.delete('exportId')\n  295 |   await page.goto(url.href)\n> 296 |   await expect(page.locator('p[role=alert]')).toContainText('409')\n      |                                               ^\n  297 |   await expect(page.getByTestId('server-review-report')).toHaveCount(0)\n  298 |   const before = await stats(request)\n  299 |   await page.getByRole('button', { name: '고정 출력 저장', exact: true }).click()\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-exports\\exports.spec.ts:296:47"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-14T01:48:25.284Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\\exports\\browser\\enterprise-ui-exports-expo-47190-V로-출력하고-stale-지문은-409로-제한한다-chromium\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\\exports\\browser\\enterprise-ui-exports-expo-47190-V로-출력하고-stale-지문은-409로-제한한다-chromium\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\\exports\\browser\\enterprise-ui-exports-expo-47190-V로-출력하고-stale-지문은-409로-제한한다-chromium\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-exports\\exports.spec.ts",
+                    "column": 47,
+                    "line": 296
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "e615b197c35ac311db9e-b7b3884c4ca87126e59c",
+          "file": "enterprise-ui-exports/exports.spec.ts",
+          "line": 248,
+          "column": 5
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-14T01:45:54.131Z",
+    "duration": 190949.658,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 5,
+    "flaky": 0
+  }
+}

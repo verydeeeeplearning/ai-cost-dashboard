@@ -1,0 +1,37 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/supply-chain-persistence.test.ts (1 test | 1 failed) 6579ms
+   ❯ 공급 초안과 동일 완료 receipt의 실제 SQL·HTTP 저장 (1)
+     × 한 메모리 DB에서 null 평가 초안 → 결과2 → 고정 → 재열람하고 구형 원본·CAS·취소·lease·현재 권리를 보존합니다 6578ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/supply-chain-persistence.test.ts > 공급 초안과 동일 완료 receipt의 실제 SQL·HTTP 저장 > 한 메모리 DB에서 null 평가 초안 → 결과2 → 고정 → 재열람하고 구형 원본·CAS·취소·lease·현재 권리를 보존합니다
+AssertionError: {"requestId":"project-http-4","method":"POST","route":"/api/organizations/:organizationId/enterprise/decision-cases/:caseId/supply-chain-analyses","status":202,"durationMs":0,"actorId":"00000000-0000-4000-8000-000000000101"}
+{"requestId":"project-http-5","method":"POST","route":"/api/organizations/:organizationId/enterprise/decision-cases/:caseId/supply-chain-analyses","status":202,"durationMs":0,"actorId":"00000000-0000-4000-8000-000000000101"}
+{"requestId":"project-http-6","method":"POST","route":"/api/organizations/:organizationId/enterprise/decision-cases/:caseId/supply-chain-analyses","status":404,"durationMs":0,"errorCode":"NOT_FOUND","actorId":"00000000-0000-4000-8000-000000000101"}
+{"requestId":"project-http-7","method":"POST","route":"/api/organizations/:organizationId/enterprise/analysis-jobs/:jobId/run","status":500,"durationMs":0,"errorCode":"INTERNAL_ERROR","errorName":"DrizzleQueryError","actorId":"00000000-0000-4000-8000-000000000101","dbCode":"22P02"}: expected 500 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 500
+
+ ❯ test/integration/http/enterprise/supply-chain-persistence.test.ts:61:55
+     59|     const jobPath = `/api/organizations/${scope.organizationId}/enterp…
+     60|     const completedResponse = await callRoute(jobs.analysisJobsRun, fi…
+     61|     expect(completedResponse.status, logs.join('\n')).toBe(200)
+       |                                                       ^
+     62|     const completed = completedResponse.body as DecisionAnalysisJobView
+     63|     expect(completed.state).toBe('completed')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  06:16:03
+   Duration  16.80s (transform 46%, tests 39%, import 14%)
+

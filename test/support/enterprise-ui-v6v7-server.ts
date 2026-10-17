@@ -1,3 +1,9 @@
+import {
+  enterpriseUiHostname,
+  enterpriseUiOrigin,
+  enterpriseUiPort,
+  enterpriseUiOutputRoot,
+} from './enterprise-ui-runtime-paths'
 import { seedCounterShared, seedSharedBoundary } from './enterprise-ui-counter-shared-seed'
 import { seedJ07Observations } from './enterprise-ui-j07-observations'
 import { seedJ08Materials } from './enterprise-ui-j08-materials'
@@ -34,6 +40,7 @@ import { createEnterpriseServiceRoutes } from '@/infrastructure/http/routes/ente
 import { createEnterpriseServiceOutcomeRoutes } from '@/infrastructure/http/routes/enterprise-service-outcomes-api'
 import { createWorkloadMappingRoutes } from '@/infrastructure/http/routes/enterprise-workload-mapping-api'
 import { createEnterpriseDecisionRoutes } from '@/infrastructure/http/routes/enterprise-decisions-api'
+import { createDecisionEvaluationOptionsRoute } from '@/infrastructure/http/routes/enterprise-decision-evaluation-options-api'
 import { DrizzleEnterpriseOperatingUnitOfWork } from '@/infrastructure/db/enterprise-operating-unit-of-work'
 import { DrizzleWorkloadMappingUnitOfWork } from '@/infrastructure/db/enterprise-workload-mapping-unit-of-work'
 import { recordOperatingAudit } from '@/application/enterprise/use-cases/enterprise-operations'
@@ -61,7 +68,9 @@ import type { RouteHandler } from '@/infrastructure/http/route'
 import type { ServerWorkspaceBootstrap } from '@/app/enterprise/server/server-workspace-types'
 import { USER_ID, ORG_ID } from './platform-db'
 async function main() {
-  const port = Number(process.env.ENTERPRISE_UI_SERVER_PORT ?? '3192')
+  const port = enterpriseUiPort(3192)
+  const hostname = enterpriseUiHostname(),
+    origin = enterpriseUiOrigin(port)
   if (!Number.isInteger(port) || port < 1024 || port > 65535)
     throw new Error('합성 서버 포트 범위가 유효하지 않습니다.')
   process.env.NEXT_PUBLIC_ENTERPRISE_SYNTHETIC_PORT = String(port)
@@ -172,6 +181,7 @@ async function main() {
     ...createEnterpriseServiceRoutes(deps),
     ...createEnterpriseServiceOutcomeRoutes(deps),
     ...createEnterpriseDecisionRoutes(deps),
+    decisionEvaluationOptionsRead: createDecisionEvaluationOptionsRoute(deps),
     ...operatingRoutes,
     operatingList: operatingRoutes.list,
     ...mappingRoutes,
@@ -405,6 +415,12 @@ async function main() {
     ['POST', 'decision-cases', 'casesCreate', []],
     ['GET', 'decision-cases', 'casesList', []],
     ['GET', 'decision-cases/([^/]+)', 'caseRead', ['caseId']],
+    [
+      'GET',
+      'decision-cases/([^/]+)/evaluation-options',
+      'decisionEvaluationOptionsRead',
+      ['caseId'],
+    ],
     ['POST', 'decision-cases/([^/]+)/revisions', 'caseRevise', ['caseId']],
     ['POST', 'decision-cases/([^/]+)/evaluations/preview', 'decisionPreview', ['caseId']],
     ['POST', 'decision-cases/([^/]+)/evaluations', 'decisionFreeze', ['caseId']],
@@ -447,6 +463,7 @@ async function main() {
     ['POST', 'tca-ledgers', 'tcaLedgerCreate', []],
     ['POST', 'tca-ledgers/([^/]+)/revisions', 'tcaLedgerRevise', ['ledgerId']],
     ['GET', 'tca-ledgers/([^/]+)', 'tcaLedgerRead', ['ledgerId']],
+    ['GET', 'tca-ledger-revisions/([^/]+)', 'tcaLedgerReadFixed', ['revisionId']],
     ['POST', 'tca-evaluations/preview', 'tcaPreview', []],
     ['POST', 'tca-evaluations', 'tcaFreeze', []],
     ['GET', 'tca-evaluations/([^/]+)', 'tcaRead', ['runId']],
@@ -543,7 +560,7 @@ async function main() {
   const { default: next } = await import('next')
   const application = next({
     dev: true,
-    hostname: '127.0.0.1',
+    hostname,
     port,
     dir: nextRoot,
     ...(nextHttp ? { webpack: true } : {}),
@@ -560,7 +577,7 @@ async function main() {
     ).rows[0]
   const server = createServer(async (req, res) => {
     try {
-      const url = new URL(req.url!, `http://127.0.0.1:${port}`)
+      const url = new URL(req.url!, origin)
       if (url.pathname === '/__ui-fixture/next-http-status') {
         res.setHeader('Content-Type', 'application/json')
         res.end(
@@ -568,6 +585,8 @@ async function main() {
             nextHttp
               ? {
                   enabled: true,
+                  hostname,
+                  origin,
                   injection:
                     'test-only DB resolver and synthetic actor; production route/composition/factory unchanged',
                   containerReads: readUiNextHttpRuntime().containerReads,
@@ -950,11 +969,12 @@ async function main() {
   // 계측 API와 브라우저가 같은 localhost HTTP 서버의 연결을 재사용한다.
   server.keepAliveTimeout = 60_000
   server.headersTimeout = 65_000
-  server.listen(port, '127.0.0.1', () =>
-    console.log(`UI V6/V7 synthetic HTTP/DB server http://127.0.0.1:${port}`),
-  )
+  server.listen(port, hostname, () => console.log(`UI V6/V7 synthetic HTTP/DB server ${origin}`))
   const close = async () => {
-    const output = process.env.ENTERPRISE_UI_OUTPUT_DIRECTORY ?? 'output/enterprise-ui-v6v7'
+    const output = enterpriseUiOutputRoot(
+      'output/enterprise-ui-v6v7',
+      'ENTERPRISE_UI_OUTPUT_DIRECTORY',
+    )
     await mkdir(output, { recursive: true })
     await writeFile(
       `${output}/server-journal.json`,

@@ -1,0 +1,52 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/infrastructure/db/decision-fact-batch.test.ts (7 tests | 1 failed) 118ms
+   × batch 반환의 organization 위반을 거부합니다 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/infrastructure/db/decision-fact-batch.test.ts > batch 반환의 organization 위반을 거부합니다
+AssertionError: expected ZodError: [
+  {
+    "origin": "string",
+ … { …(2) } to match object { code: 'INTEGRITY_VIOLATION' }
+(2 matching properties omitted from actual)
+
+- Expected
++ Received
+
+- {
+-   "code": "INTEGRITY_VIOLATION",
++ ZodError {
++   "message": "[
++   {
++     \"origin\": \"string\",
++     \"code\": \"invalid_format\",
++     \"format\": \"uuid\",
++     \"pattern\": \"/^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/\",
++     \"path\": [
++       \"organizationId\"
++     ],
++     \"message\": \"Invalid UUID\"
++   }
++ ]",
++   "name": "ZodError",
+  }
+
+ ❯ test/unit/infrastructure/db/decision-fact-batch.test.ts:87:30
+     85|     const result = f.repository.getFacts(factScope, f.a.sourceId, [f.a…
+     86|     if (reason === 'payload') await expect(result).rejects.toThrow('DE…
+     87|     else await expect(result).rejects.toMatchObject({ code: 'INTEGRITY…
+       |                              ^
+     88|   },
+     89| )
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 29 passed (30)
+   Start at  07:18:29
+   Duration  5.66s (transform 66%, import 31%, tests 2%)
+

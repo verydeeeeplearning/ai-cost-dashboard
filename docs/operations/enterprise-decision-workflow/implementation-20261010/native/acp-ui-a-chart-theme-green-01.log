@@ -1,0 +1,51 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |dom| test/unit/presentation/components/chart-theme-adapters.test.tsx (2 tests | 2 failed) 120ms
+   ❯ ECharts 테마 토큰 갱신 (2)
+     × 하드웨어 색은 새 토큰을 읽고 테마 전환은 현재 확대 범위를 덮어쓰지 않습니다 114ms
+     × 모델 산점도의 색을 갱신해도 같은 선택과 좌표를 유지합니다 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/components/chart-theme-adapters.test.tsx > ECharts 테마 토큰 갱신 > 하드웨어 색은 새 토큰을 읽고 테마 전환은 현재 확대 범위를 덮어쓰지 않습니다
+AssertionError: expected '#ffffff' to be '#14181d' // Object.is equality
+
+Expected: "#14181d"
+Received: "#ffffff"
+
+ ❯ test/unit/presentation/components/chart-theme-adapters.test.tsx:34:44
+     32|     mounted.render(spec, true)
+     33|     const second = chart.setOption.mock.calls[1]![0]
+     34|     expect(second.tooltip.backgroundColor).toBe('#14181d')
+       |                                            ^
+     35|     expect(second).not.toHaveProperty('dataZoom')
+     36|     expect(second.series.map((series: { data?: unknown }) => series.da…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |dom| test/unit/presentation/components/chart-theme-adapters.test.tsx > ECharts 테마 토큰 갱신 > 모델 산점도의 색을 갱신해도 같은 선택과 좌표를 유지합니다
+AssertionError: expected undefined to be '#ffffff' // Object.is equality
+
+- Expected:
+"#ffffff"
+
++ Received:
+undefined
+
+ ❯ test/unit/presentation/components/chart-theme-adapters.test.tsx:57:71
+     55|     element.style.setProperty('--surface', '#14181d')
+     56|     mounted.render(spec)
+     57|     expect(chart.setOption.mock.calls[0]![0].tooltip.backgroundColor).…
+       |                                                                       ^
+     58|     expect(chart.setOption.mock.calls[1]![0].tooltip.backgroundColor).…
+     59|     expect(chart.setOption.mock.calls[1]![0].series).toEqual(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 5 passed (6)
+      Tests  2 failed | 55 passed (57)
+   Start at  15:08:21
+   Duration  13.36s (import 42%, tests 22%, environment 19%, transform 11%, setup 6%)
+

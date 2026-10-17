@@ -1,0 +1,44 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/domain/platform/audit/audit-action.test.ts (2 tests | 1 failed) 15ms
+   ❯ 감사 동작 표 (2)
+     × 계획의 모든 동작에 대상 종류와 details 항목이 정의되어 있다 10ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/domain/platform/audit/audit-action.test.ts > 감사 동작 표 > 계획의 모든 동작에 대상 종류와 details 항목이 정의되어 있다
+AssertionError: expected [ 'actuals.periods_created', …(134) ] to deeply equal [ 'actuals.periods_created', …(135) ]
+
+- Expected
++ Received
+
+@@ -35,11 +35,10 @@
+    "enterprise.customer_review_evaluated",
+    "enterprise.customer_review_materials_revised",
+    "enterprise.decision_case.created",
+    "enterprise.decision_case.revised",
+    "enterprise.decision_evaluated",
+-   "enterprise.decision_monitor_registered",
+    "enterprise.decision_recorded",
+    "enterprise.demand_policy_revised",
+    "enterprise.evaluation_exported",
+    "enterprise.evidence.applicability_recorded",
+    "enterprise.evidence.raw_expired",
+
+ ❯ test/unit/domain/platform/audit/audit-action.test.ts:527:52
+    525| describe('감사 동작 표', () => {
+    526|   it('계획의 모든 동작에 대상 종류와 details 항목이 정의되어 있다', () => {
+    527|     expect(Object.keys(AUDIT_ACTION_SPECS).sort()).toEqual(Object.keys…
+       |                                                    ^
+    528|     for (const [action, specification] of Object.entries(expected)) {
+    529|       expect(AUDIT_ACTION_SPECS[action as keyof typeof AUDIT_ACTION_SP…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  23:50:22
+   Duration  233ms (transform 57%, import 22%, tests 16%, worker 5%)
+

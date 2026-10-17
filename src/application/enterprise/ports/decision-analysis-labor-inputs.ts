@@ -18,7 +18,7 @@ export interface DecisionAnalysisLaborInputs {
       readonly scope: EnterpriseScope
       readonly period: EnterprisePeriod
       readonly selections: readonly DecisionAnalysisLaborSelection[]
-      readonly purpose: 'read' | 'process'
+      readonly purpose: 'read' | 'process' | 'internal_report'
     },
     tx: EnterpriseReadPorts,
   ): Promise<readonly DecisionAnalysisLaborBasis[]>

@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 import { PlatformError } from '@/application/platform/platform-errors'
+import { tcaDecisionInputReferences } from '@/application/tca/decision-input-access'
 import { requireTcaEvidenceAccess } from '@/application/tca/evidence-access'
 import { requireEnterpriseAccess } from '@/application/enterprise/access'
 import { reviewFullAccess } from '@/application/enterprise/use-cases/list-enterprise-reviews'
@@ -382,5 +383,46 @@ describe('고정 fact 비용의 현재 권한과 파생 검토 경로', () => {
         sourceDecisionFact: f.line.sourceDecisionFact,
       }).success,
     ).toBe(false)
+  })
+})
+
+describe('고정 입력 snapshot과 참조의 명시적 단일 조회', () => {
+  it('batch 포트가 있으면 이중 재현 없이 참조를 받고 다음 호출은 다시 조회합니다', async () => {
+    const f = setup()
+    const snapshot = {
+      ...f.boundary,
+      boundaryRevisionId: f.boundary.id,
+      sourceFingerprint: 'b'.repeat(64),
+    }
+    const reference = {
+      kind: 'organization' as const,
+      organizationId: f.boundary.organizationId,
+      dataKind: 'billing' as const,
+    }
+    const batch = vi.fn(async () => ({ snapshot, references: [reference] }))
+    const legacy = vi.fn(async () => snapshot)
+    const references = vi.fn(async () => [reference])
+    Object.assign(f.common.inputSnapshots!, {
+      getByBoundaryWithReferences: batch,
+      getByBoundary: legacy,
+      requiredReferences: references,
+    })
+    await expect(
+      tcaDecisionInputReferences(f.common, f.boundary, [f.line]),
+    ).resolves.toContainEqual(reference)
+    await tcaDecisionInputReferences(f.common, f.boundary, [f.line])
+    expect(batch).toHaveBeenCalledTimes(2)
+    expect(legacy).not.toHaveBeenCalled()
+    expect(references).not.toHaveBeenCalled()
+    await requireTcaEvidenceAccess(f.common, f.context, f.boundary, [f.line], 'read')
+    f.revoke()
+    await expect(
+      requireTcaEvidenceAccess(f.common, f.context, f.boundary, [f.line], 'read'),
+    ).rejects.toMatchObject({ code: 'FORBIDDEN' })
+    expect(batch).toHaveBeenCalledTimes(4)
+    snapshot.sourceFingerprint = 'f'.repeat(64)
+    await expect(tcaDecisionInputReferences(f.common, f.boundary, [f.line])).rejects.toMatchObject({
+      code: 'INTEGRITY_VIOLATION',
+    })
   })
 })

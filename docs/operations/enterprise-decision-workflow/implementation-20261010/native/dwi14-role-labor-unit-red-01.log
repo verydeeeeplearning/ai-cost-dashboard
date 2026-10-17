@@ -1,0 +1,24 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/domain/enterprise/decision-role-labor.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/domain/enterprise/decision-role-labor.test.ts [ test/unit/domain/enterprise/decision-role-labor.test.ts ]
+Error: Cannot find package '@/domain/enterprise/decision-role-labor' imported from C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/unit/domain/enterprise/decision-role-labor.test.ts
+ ❯ test/unit/domain/enterprise/decision-role-labor.test.ts:2:1
+      1| import {describe,expect,it} from 'vitest'
+      2| import {calculateDecisionRoleLabor} from '@/domain/enterprise/decision…
+       | ^
+      3| import type {DecisionRoleLaborInput} from '@/domain/enterprise/decisio…
+      4| import {laborInput,costPeriod} from '../../../support/labor-and-fx'
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  01:53:55
+   Duration  209ms (worker 97%, environment 3%)
+

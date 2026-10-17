@@ -19,12 +19,6 @@ import {
 } from '../../../support/enterprise-observations-coverage-actions'
 
 let f: CoverageFixture
-beforeEach(async () => {
-  f = await createObservationCoverageFixture()
-})
-afterEach(async () => {
-  await f?.close()
-})
 async function preview() {
   return observations(f).previewMeasurement(f.context, {
     scope: f.scope,
@@ -58,6 +52,13 @@ const signal = (
 })
 
 describe('E06 관측·가치·reviewData 거부와 GET 저장 불변', () => {
+  beforeEach(async () => {
+    f = await createObservationCoverageFixture()
+  })
+  afterEach(async () => {
+    await f?.close()
+  })
+
   it.each(['service', 'definition'] as const)(
     '측정 preview는 없는 %s를 생성하지 않는다',
     async (kind) => {
@@ -221,35 +222,6 @@ describe('E06 관측·가치·reviewData 거부와 GET 저장 불변', () => {
         revisionId: draft.revision.id,
       }),
     ).toEqual(draft)
-  })
-  it('재무 승인과 동시에 금액 변경은 거부하고 검토한 금액 그대로만 승인한다: 합성 고객 계약 자료', async () => {
-    await f.close()
-    f = await createObservationCoverageFixture({ dataMode: 'customer' })
-    const fields = f.valueFields({ syntheticDependency: false })
-    let value = await coverageRevise(f, fields)
-    value = await coverageRevise(f, { ...fields, state: 'evidence_attached' }, value)
-    value = await coverageRevise(f, { ...fields, state: 'reviewed' }, value)
-    const before = await observationStoredState(f)
-    await expect(
-      coverageRevise(f, { ...fields, state: 'finance_confirmed', amount: '70000000' }, value),
-    ).rejects.toMatchObject({ code: 'VALIDATION_FAILED' })
-    expect(await observationStoredState(f)).toEqual(before)
-    const confirmed = await coverageRevise(f, { ...fields, state: 'finance_confirmed' }, value)
-    expect(confirmed).toMatchObject({
-      sourceMode: 'customer_input',
-      revision: {
-        amount: '60000000',
-        state: 'finance_confirmed',
-        syntheticDependency: false,
-      },
-    })
-    expect(
-      await observations(f).read(f.context, {
-        scope: f.scope,
-        recordKind: 'value_claim',
-        entityId: confirmed.revision.entityId,
-      }),
-    ).toEqual(confirmed)
   })
   it('ID 없는 조회와 다른 entity를 붙인 과거 조회는 GET 저장 없이 숨긴다', async () => {
     const value = await coverageRevise(f, f.valueFields()),
@@ -520,5 +492,41 @@ describe('E06 관측·가치·reviewData 거부와 GET 저장 불변', () => {
       }),
     ).toMatchObject({ judgement: 'undetermined' })
     expect(await observationStoredState(f)).toEqual(before)
+  })
+})
+
+describe('합성 고객 계약 자료의 재무 승인', () => {
+  beforeEach(async () => {
+    f = await createObservationCoverageFixture({ dataMode: 'customer' })
+  })
+  afterEach(async () => {
+    await f?.close()
+  })
+  it('재무 승인과 동시에 금액 변경은 거부하고 검토한 금액 그대로만 승인한다: 합성 고객 계약 자료', async () => {
+    const fields = f.valueFields({ syntheticDependency: false })
+    let value = await coverageRevise(f, fields)
+    value = await coverageRevise(f, { ...fields, state: 'evidence_attached' }, value)
+    value = await coverageRevise(f, { ...fields, state: 'reviewed' }, value)
+    const before = await observationStoredState(f)
+    await expect(
+      coverageRevise(f, { ...fields, state: 'finance_confirmed', amount: '70000000' }, value),
+    ).rejects.toMatchObject({ code: 'VALIDATION_FAILED' })
+    expect(await observationStoredState(f)).toEqual(before)
+    const confirmed = await coverageRevise(f, { ...fields, state: 'finance_confirmed' }, value)
+    expect(confirmed).toMatchObject({
+      sourceMode: 'customer_input',
+      revision: {
+        amount: '60000000',
+        state: 'finance_confirmed',
+        syntheticDependency: false,
+      },
+    })
+    expect(
+      await observations(f).read(f.context, {
+        scope: f.scope,
+        recordKind: 'value_claim',
+        entityId: confirmed.revision.entityId,
+      }),
+    ).toEqual(confirmed)
   })
 })

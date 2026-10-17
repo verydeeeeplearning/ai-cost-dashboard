@@ -1,0 +1,79 @@
+
+Running 4 tests using 1 worker
+
+(node:68616) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 test\e2e\uiux\finish-capture.spec.ts:3:5 › 독립 완성 검토에 현재 S·D02·X01 전체 페이지를 전달합니다 (1.4m)
+  x  2 test\e2e\uiux\hostile.spec.ts:12:7 › J09 320px 원래 그래프의 겹침·표 touch·키보드·큰 원값을 표시 stub으로 확인합니다 (5.6s)
+(node:51000) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  3 test\e2e\uiux\hostile.spec.ts:12:7 › J09 390px 원래 그래프의 겹침·표 touch·키보드·큰 원값을 표시 stub으로 확인합니다 (4.1s)
+(node:43472) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 4 test\e2e\uiux\mobile-target.spec.ts:3:5 › 모바일 전사 메뉴의 실제 누름 영역과 axe 상세를 대사합니다 (4.6s)
+
+
+  1) test\e2e\uiux\hostile.spec.ts:12:7 › J09 320px 원래 그래프의 겹침·표 touch·키보드·큰 원값을 표시 stub으로 확인합니다 ───
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      245 |     expect(overflow.viewport).toBe(width)
+      246 |     expect(overflow.scrollWidth).toBeLessThanOrEqual(overflow.documentWidth + 1)
+    > 247 |     expect(overflow.tables.some((region) => region.scrollWidth > region.width)).toBe(true)
+          |                                                                                 ^
+      248 |     expect(reads).toContain('status')
+      249 |     expect(reads).toContain('workflow-workspace-display-stub')
+      250 |     expect(reads).toContain('record-case-display-stub')
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\uiux\hostile.spec.ts:247:81
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\playwright\dfc85c9e-df65-468b-9942-0466526d52cf\uiux\browser\hostile-J09-320px-원래-그래프의--4c708-h·키보드·큰-원값을-표시-stub으로-확인합니다\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\playwright\dfc85c9e-df65-468b-9942-0466526d52cf\uiux\browser\hostile-J09-320px-원래-그래프의--4c708-h·키보드·큰-원값을-표시-stub으로-확인합니다\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\playwright\dfc85c9e-df65-468b-9942-0466526d52cf\uiux\browser\hostile-J09-320px-원래-그래프의--4c708-h·키보드·큰-원값을-표시-stub으로-확인합니다\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\playwright\dfc85c9e-df65-468b-9942-0466526d52cf\uiux\browser\hostile-J09-320px-원래-그래프의--4c708-h·키보드·큰-원값을-표시-stub으로-확인합니다\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) test\e2e\uiux\hostile.spec.ts:12:7 › J09 390px 원래 그래프의 겹침·표 touch·키보드·큰 원값을 표시 stub으로 확인합니다 ───
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      245 |     expect(overflow.viewport).toBe(width)
+      246 |     expect(overflow.scrollWidth).toBeLessThanOrEqual(overflow.documentWidth + 1)
+    > 247 |     expect(overflow.tables.some((region) => region.scrollWidth > region.width)).toBe(true)
+          |                                                                                 ^
+      248 |     expect(reads).toContain('status')
+      249 |     expect(reads).toContain('workflow-workspace-display-stub')
+      250 |     expect(reads).toContain('record-case-display-stub')
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\uiux\hostile.spec.ts:247:81
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\playwright\dfc85c9e-df65-468b-9942-0466526d52cf\uiux\browser\hostile-J09-390px-원래-그래프의--d35cc-h·키보드·큰-원값을-표시-stub으로-확인합니다\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\playwright\dfc85c9e-df65-468b-9942-0466526d52cf\uiux\browser\hostile-J09-390px-원래-그래프의--d35cc-h·키보드·큰-원값을-표시-stub으로-확인합니다\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\playwright\dfc85c9e-df65-468b-9942-0466526d52cf\uiux\browser\hostile-J09-390px-원래-그래프의--d35cc-h·키보드·큰-원값을-표시-stub으로-확인합니다\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\playwright\dfc85c9e-df65-468b-9942-0466526d52cf\uiux\browser\hostile-J09-390px-원래-그래프의--d35cc-h·키보드·큰-원값을-표시-stub으로-확인합니다\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    test\e2e\uiux\hostile.spec.ts:12:7 › J09 320px 원래 그래프의 겹침·표 touch·키보드·큰 원값을 표시 stub으로 확인합니다 ────
+    test\e2e\uiux\hostile.spec.ts:12:7 › J09 390px 원래 그래프의 겹침·표 touch·키보드·큰 원값을 표시 stub으로 확인합니다 ────
+  2 passed (1.7m)

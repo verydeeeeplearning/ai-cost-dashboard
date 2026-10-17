@@ -1,0 +1,136 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/infrastructure/enterprise/registered-public-selection-reader.test.ts (6 tests | 2 failed) 104ms
+   ❯ 공개 발행 참조의 서버 대사 (6)
+     × ECI의 원값·CI·단위와 endpoint 가격의 출처를 typed 행으로 분리합니다 10ms
+     × AA 무료가격 참조와 median의 0/null은 typed 행에서 보존하고 endpoint 단가와 합치지 않습니다 2ms
+ ❯ |node| test/unit/infrastructure/http/enterprise-evidence-transfers-api.test.ts (4 tests | 2 failed) 38ms
+   ❯ 전달 N01/N02의 엄격한 HTTP 경계 (4)
+     × 가격·점수·workload result·잘못된version은 strict body에서 거부합니다 8ms
+     × N02 같은 키/본문은 같은 receipt이며 다른본문은409이고 current replay를 재검사합니다 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/infrastructure/enterprise/registered-public-selection-reader.test.ts > 공개 발행 참조의 서버 대사 > ECI의 원값·CI·단위와 endpoint 가격의 출처를 typed 행으로 분리합니다
+AssertionError: expected [] to deeply equal ArrayContaining{…}
+
+- Expected
++ Received
+
+- ArrayContaining [
+-   ObjectContaining {
+-     "high": "1",
+-     "low": "0",
+-     "metric": "eci",
+-     "snapshotHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+-     "snapshotId": "epoch-fixed",
+-     "sourceKey": "epoch",
+-     "unit": "index",
+-     "value": "0",
+-   },
+-   ObjectContaining {
+-     "conditions": ObjectContaining {
+-       "priceBasis": "endpoint_catalog_price",
+-     },
+-     "high": null,
+-     "low": null,
+-     "metric": "input_token",
+-     "sourceKey": "model_catalog",
+-     "sourceRecordKey": "price-fixed",
+-     "value": "0",
+-   },
+- ]
++ []
+
+ ❯ test/unit/infrastructure/enterprise/registered-public-selection-reader.test.ts:45:35
+     43|     Object.assign(f.snapshot.models[0]!.scores[0]!, { value: Decimal.Z…
+     44|     const result = await f.reader.read(model, 'read')
+     45|     expect(result.publicEvidence).toEqual(expect.arrayContaining([
+       |                                   ^
+     46|       expect.objectContaining({ sourceKey: 'epoch', snapshotId: 'epoch…
+     47|         metric: 'eci', value: '0', low: '0', high: '1', unit: 'index' …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |node| test/unit/infrastructure/enterprise/registered-public-selection-reader.test.ts > 공개 발행 참조의 서버 대사 > AA 무료가격 참조와 median의 0/null은 typed 행에서 보존하고 endpoint 단가와 합치지 않습니다
+AssertionError: expected [] to deeply equal ArrayContaining{…}
+
+- Expected
++ Received
+
+- ArrayContaining [
+-   ObjectContaining {
+-     "conditions": ObjectContaining {
+-       "priceBasis": "public_model_reference",
+-     },
+-     "metric": "reference_price_input",
+-     "sourceKey": "artificial-analysis",
+-     "unit": "USD/1M tokens",
+-     "value": "0",
+-   },
+-   ObjectContaining {
+-     "metric": "reference_price_output",
+-     "value": null,
+-   },
+-   ObjectContaining {
+-     "conditions": ObjectContaining {
+-       "statistic": "median",
+-     },
+-     "metric": "output_tokens_per_second_median",
+-     "value": "0",
+-   },
+-   ObjectContaining {
+-     "metric": "ttft_seconds_median",
+-     "value": null,
+-   },
+- ]
++ []
+
+ ❯ test/unit/infrastructure/enterprise/registered-public-selection-reader.test.ts:63:35
+     61|     } })
+     62|     const result = await f.reader.read({ ...model, performance: { ...m…
+     63|     expect(result.publicEvidence).toEqual(expect.arrayContaining([
+       |                                   ^
+     64|       expect.objectContaining({ sourceKey: 'artificial-analysis', metr…
+     65|         conditions: expect.objectContaining({ priceBasis: 'public_mode…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |node| test/unit/infrastructure/http/enterprise-evidence-transfers-api.test.ts > 전달 N01/N02의 엄격한 HTTP 경계 > 가격·점수·workload result·잘못된version은 strict body에서 거부합니다
+AssertionError: expected 422 to be 400 // Object.is equality
+
+- Expected
++ Received
+
+- 400
++ 422
+
+ ❯ test/unit/infrastructure/http/enterprise-evidence-transfers-api.test.ts:54:79
+     52|     for (const candidate of [{ ...body, price: 1 }, { ...body, version…
+     53|       selection: { ...body.selection, score: '99' } }, { ...body, work…
+     54|       expect((await f.routes.preview(f.request(candidate), f.params)).…
+       |                                                                               ^
+     55|     }
+     56|     expect(f.preview).not.toHaveBeenCalled()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |node| test/unit/infrastructure/http/enterprise-evidence-transfers-api.test.ts > 전달 N01/N02의 엄격한 HTTP 경계 > N02 같은 키/본문은 같은 receipt이며 다른본문은409이고 current replay를 재검사합니다
+AssertionError: expected "vi.fn()" to be called 2 times, but got 1 times
+ ❯ test/unit/infrastructure/http/enterprise-evidence-transfers-api.test.ts:66:31
+     64|     expect(await first.json()).toEqual(await second.json())
+     65|     expect(f.save).toHaveBeenCalledTimes(1)
+     66|     expect(f.authorizeReplay).toHaveBeenCalledTimes(2)
+       |                               ^
+     67|     expect((await f.routes.save(f.request({ ...command, expectedPrevie…
+     68|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  2 failed | 2 passed (4)
+      Tests  4 failed | 13 passed (17)
+   Start at  05:03:57
+   Duration  1.84s (transform 50%, import 34%, tests 15%, worker 1%)
+

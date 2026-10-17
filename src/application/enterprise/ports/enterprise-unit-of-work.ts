@@ -1,4 +1,8 @@
+import type { DecisionRolePhaseBindingReader } from './decision-role-phase-bindings'
+import type { RegisteredPublicSelectionReader } from './registered-public-selection-reader'
+import type { DecisionCostScopeBindingReader } from './decision-cost-scope-bindings'
 import type { ContractRecognitionPolicyRepository } from './contract-recognition-policy-repository'
+import type { PaymentClassificationRepository } from './payment-classification-repository'
 import type { DecisionModelCostAccessReader } from '@/application/tca/ports/decision-model-cost-access'
 import type {
   DecisionServiceQualityBindingReader,
@@ -10,6 +14,10 @@ import type {
 } from './decision-analysis-models'
 import type { OperatingRepository } from './operating-repository'
 import type { PublicEconomicInputReader } from './public-economic-references'
+import type { PublicElectricityCostAccess } from './public-electricity-cost-access'
+import type { PublicFixedFxReader } from './public-fixed-fx'
+import type { PublicGpuCostAccess } from './public-gpu-cost-access'
+import type { PublicSourceProfileReader } from './public-source-profiles'
 import type {
   DecisionAnalysisJobReader,
   DecisionAnalysisJobRepository,
@@ -26,6 +34,7 @@ import type {
   EnterpriseCurrentWriteAccessReader,
 } from './current-access-reader'
 import type { BusinessServiceRepository } from './business-service-repository'
+import type { OrganizationalUnitReferenceRepository } from './organizational-unit-references'
 import type { DecisionCaseRepository } from './decision-case-repository'
 import type { EnterpriseEvaluationRepository } from './enterprise-evaluation-repository'
 import type { EnterpriseFixedReferenceReader } from './fixed-reference-reader'
@@ -61,9 +70,18 @@ import type {
 
 /** 읽기 snapshot에는 감사·멱등 완료·개정 저장 포트를 제공하지 않는다. */
 export interface EnterpriseReadPorts extends EnterpriseInvestmentReadPorts {
+  readonly organizationalUnits?: Pick<OrganizationalUnitReferenceRepository, 'getById'>
+  readonly registeredPublicSelections?: RegisteredPublicSelectionReader
+  readonly rolePhaseBindings?: DecisionRolePhaseBindingReader
+  readonly paymentClassifications?: Pick<PaymentClassificationRepository, 'getById' | 'list'>
   readonly decisionModelCostAccess?: DecisionModelCostAccessReader
   readonly qualityBindings?: DecisionServiceQualityBindingReader
   readonly publicEconomicInputs?: PublicEconomicInputReader
+  readonly publicElectricityCostAccess?: PublicElectricityCostAccess
+  readonly publicFixedFx?: PublicFixedFxReader
+  readonly publicGpuCostAccess?: PublicGpuCostAccess
+  readonly publicSourceProfiles?: PublicSourceProfileReader
+  readonly costScopeBindings?: DecisionCostScopeBindingReader
   readonly analysisModels?: DecisionAnalysisModelReader
   readonly operations?: Pick<
     OperatingRepository,
@@ -85,7 +103,7 @@ export interface EnterpriseReadPorts extends EnterpriseInvestmentReadPorts {
   readonly legacyPlanReplay?: LegacyPlanReplayReader
   readonly legacyPlanProjections?: Pick<
     LegacyPlanProjectionRepository,
-    'getById' | 'requireCurrentProcessing' | 'requiredAccessReferences'
+    'getById' | 'requireCurrentProcessing' | 'requireCurrentReporting' | 'requiredAccessReferences'
   >
   readonly decisionTargets?: DecisionTargetReader
   readonly tcaEvaluations: Pick<TcaEvaluationRepository, 'getById' | 'findByInputHash'>
@@ -138,8 +156,11 @@ export interface EnterpriseReadPorts extends EnterpriseInvestmentReadPorts {
     EnterpriseEvaluationRepository,
     | 'getById'
     | 'getWorkflowById'
+    | 'getSupplyChainById'
+    | 'listSupplyChainByCase'
     | 'listWorkflowByCase'
     | 'listByCaseRevision'
+    | 'listDecisionEvaluationOptions'
     | 'getDecisionRecord'
     | 'getCurrentDecisionRecord'
   >
@@ -159,9 +180,17 @@ export interface EnterpriseReadPorts extends EnterpriseInvestmentReadPorts {
 
 export interface EnterpriseTransactionalPorts
   extends TransactionalPorts, EnterpriseInvestmentWritePorts, EnterpriseEvidenceWriteContext {
+  readonly organizationalUnits?: OrganizationalUnitReferenceRepository
+  readonly registeredPublicSelections?: RegisteredPublicSelectionReader
+  readonly paymentClassifications?: PaymentClassificationRepository
   readonly decisionModelCostAccess?: DecisionModelCostAccessReader
   readonly qualityBindings?: DecisionServiceQualityBindingRepository
   readonly publicEconomicInputs?: PublicEconomicInputReader
+  readonly publicElectricityCostAccess?: PublicElectricityCostAccess
+  readonly publicFixedFx?: PublicFixedFxReader
+  readonly publicGpuCostAccess?: PublicGpuCostAccess
+  readonly publicSourceProfiles?: PublicSourceProfileReader
+  readonly costScopeBindings?: DecisionCostScopeBindingReader
   readonly analysisModels?: DecisionAnalysisModelRepository
   readonly operations?: OperatingRepository
   readonly analysisJobs?: DecisionAnalysisJobRepository
@@ -187,6 +216,7 @@ export interface EnterpriseTransactionalPorts
 }
 
 export interface EnterpriseUnitOfWork extends UnitOfWork<EnterpriseTransactionalPorts> {
+  readGroup?<T>(work: (unitOfWork: EnterpriseUnitOfWork) => Promise<T>): Promise<T>
   readSnapshot<T>(work: (tx: EnterpriseReadPorts) => Promise<T>): Promise<T>
   writeSnapshot<T>(work: (tx: EnterpriseTransactionalPorts) => Promise<T>): Promise<T>
 }

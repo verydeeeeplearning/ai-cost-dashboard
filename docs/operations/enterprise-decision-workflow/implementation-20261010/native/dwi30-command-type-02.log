@@ -1,0 +1,14 @@
+
+> ai-cost-dashboard@0.1.0 typecheck C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> tsc --noEmit
+
+test/unit/application/enterprise/consume-decision-monitor-samples.test.ts(2,47): error TS2307: Cannot find module '@/application/enterprise/use-cases/consume-decision-monitor-samples' or its corresponding type declarations.
+test/unit/application/enterprise/consume-decision-monitor-samples.test.ts(4,102): error TS2307: Cannot find module '@/application/enterprise/dtos/decision-monitor-samples' or its corresponding type declarations.
+test/unit/application/enterprise/consume-decision-monitor-samples.test.ts(5,55): error TS2307: Cannot find module '@/application/enterprise/ports/decision-monitor-samples' or its corresponding type declarations.
+test/unit/application/enterprise/consume-decision-monitor-samples.test.ts(31,31): error TS7006: Parameter '_scope' implicitly has an 'any' type.
+test/unit/application/enterprise/consume-decision-monitor-samples.test.ts(31,39): error TS7006: Parameter '_monitorId' implicitly has an 'any' type.
+test/unit/application/enterprise/consume-decision-monitor-samples.test.ts(31,51): error TS7006: Parameter '_policyHash' implicitly has an 'any' type.
+test/unit/application/enterprise/consume-decision-monitor-samples.test.ts(31,64): error TS7006: Parameter 'key' implicitly has an 'any' type.
+test/unit/application/enterprise/consume-decision-monitor-samples.test.ts(33,19): error TS7006: Parameter 'value' implicitly has an 'any' type.
+test/unit/domain/enterprise/decision-followup-cohort.test.ts(2,52): error TS2307: Cannot find module '@/domain/enterprise/decision-followup-comparison' or its corresponding type declarations.
+ ELIFECYCLE  Command failed with exit code 2.

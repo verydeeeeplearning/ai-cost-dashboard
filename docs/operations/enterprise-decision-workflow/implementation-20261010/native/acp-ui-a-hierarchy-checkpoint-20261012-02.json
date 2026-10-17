@@ -1,0 +1,51 @@
+{
+  "createdAt": "2026-10-12T06:03:43.825529+00:00",
+  "files": [
+    {
+      "path": "src/presentation/enterprise/acp-decision-review.module.css",
+      "sha256": "738424d16177fdd8a744f146d672a2b587c1e5bc43d5d1c42e40b9e0273a0e6e"
+    },
+    {
+      "path": "src/presentation/enterprise/decision-workspace-screen.tsx",
+      "sha256": "479a9dbb1980c195fc5e65b731cbda8b0c2ab59bb44d0271eeaacf5902b8b6d4"
+    },
+    {
+      "path": "src/presentation/enterprise/decision-portfolio-screen.tsx",
+      "sha256": "89e8700c12a70deedf2195ba51352fdbd0278205201f73173898bc3c41f860fc"
+    },
+    {
+      "path": "src/app/enterprise/decision-workspace-client.tsx",
+      "sha256": "897d130aecf657b479231b78817baeebe52aafdda7fefed24510ea0d06824fe3"
+    },
+    {
+      "path": "src/app/enterprise/decision-portfolio-client.tsx",
+      "sha256": "3199d99071331da6a99866d61cf81be13515fea90287c87873bffdb1ae06a506"
+    },
+    {
+      "path": "test/unit/presentation/enterprise/decision-workspace-screen.test.tsx",
+      "sha256": "f5399a7fdc58cbd135219503ca57a11d60e8046825ae61b455bcbebae3b61967"
+    },
+    {
+      "path": "test/unit/presentation/enterprise/decision-portfolio-screen.test.tsx",
+      "sha256": "e8b5387c0984f5afa5c66b275db55cafe7a6cff757dc40927a1e6e27b534a608"
+    },
+    {
+      "path": "test/unit/presentation/enterprise/decision-workspace-client.test.tsx",
+      "sha256": "b51e2fe844d78abfad3a6d6e9a9ca9561776ab40186d935a68f996493a243185"
+    }
+  ],
+  "red": "acp-ui-a-hierarchy-red-01",
+  "green": [
+    "acp-ui-a-hierarchy-green-01",
+    "acp-ui-a-client-green-01"
+  ],
+  "greenCases": 32,
+  "formatCheck": "passed",
+  "scopedEslint": "passed",
+  "directFragment": "review-requests open with fixed evaluation preserved",
+  "pending": [
+    "root browser desktop/mobile/200% and print verification",
+    "root integrated typecheck"
+  ],
+  "scope": "D02/X01 visual hierarchy; no backend API engine or shared CSS changes"
+}

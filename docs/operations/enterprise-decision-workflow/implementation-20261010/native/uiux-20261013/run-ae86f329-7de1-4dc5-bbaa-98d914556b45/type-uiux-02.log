@@ -1,0 +1,13 @@
+
+> ai-cost-dashboard@0.1.0 typecheck C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> tsc --noEmit
+
+src/app/enterprise/server/use-portfolio-choice-options.ts(157,16): error TS7006: Parameter 'alternative' implicitly has an 'any' type.
+test/integration/application/enterprise/decision-portfolio-view.test.ts(455,64): error TS2339: Property 'capabilities' does not exist on type '{ unitOfWork: EnterpriseReviewUnitOfWork; hasher: Sha256Hasher; cursorSigner: HmacEnterpriseReviewCursor; ... 12 more ...; json: JsonResultExporter; }'.
+test/support/uiux-next-server.ts(96,49): error TS2345: Argument of type '{ unitOfWork: DrizzleEnterpriseUnitOfWork; capabilities: Readonly<Record<"services" | "values" | "tca" | "revenue" | "decisions" | "decision_evaluations" | ... 7 more ... | "provider_offerings", boolean>>; ... 12 more ...; json: JsonResultExporter; }' is not assignable to parameter of type 'TcaEvaluationDependencies'.
+  Property 'currentAccess' is missing in type '{ unitOfWork: DrizzleEnterpriseUnitOfWork; capabilities: Readonly<Record<"services" | "values" | "tca" | "revenue" | "decisions" | "decision_evaluations" | ... 7 more ... | "provider_offerings", boolean>>; ... 12 more ...; json: JsonResultExporter; }' but required in type 'TcaEvaluationDependencies'.
+test/support/uiux-next-server.ts(98,26): error TS2345: Argument of type '{ unitOfWork: DrizzleEnterpriseUnitOfWork; capabilities: Readonly<Record<"services" | "values" | "tca" | "revenue" | "decisions" | "decision_evaluations" | ... 7 more ... | "provider_offerings", boolean>>; ... 12 more ...; json: JsonResultExporter; }' is not assignable to parameter of type 'TcaEvaluationDependencies'.
+  Property 'currentAccess' is missing in type '{ unitOfWork: DrizzleEnterpriseUnitOfWork; capabilities: Readonly<Record<"services" | "values" | "tca" | "revenue" | "decisions" | "decision_evaluations" | ... 7 more ... | "provider_offerings", boolean>>; ... 12 more ...; json: JsonResultExporter; }' but required in type 'TcaEvaluationDependencies'.
+test/support/uiux-next-server.ts(172,11): error TS7034: Variable 'reviewRequests' implicitly has type 'any[]' in some locations where its type cannot be determined.
+test/support/uiux-next-server.ts(370,13): error TS7005: Variable 'reviewRequests' implicitly has an 'any[]' type.
+ ELIFECYCLE  Command failed with exit code 2.

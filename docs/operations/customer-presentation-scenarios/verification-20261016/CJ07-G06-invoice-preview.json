@@ -1,0 +1,140 @@
+{
+  "status": 201,
+  "value": {
+    "import": {
+      "id": "29e49cff-96cc-4f69-bf64-5496d31ce5fc",
+      "provider": "openai",
+      "externalAccountId": "hb-008808c125971f991072e6be02cf4152",
+      "sourceKind": "csv",
+      "recordKind": "cost",
+      "costKind": "invoiced_cost",
+      "grain": "month",
+      "periodStart": "2026-09-01",
+      "periodEnd": "2026-10-01",
+      "fileName": "synthetic-presentation-g06-v1:00000000-0000-4000-8000-000000000201:828ed404-1d8e-46c2-ae1e-8bdd94d52d64.csv",
+      "fileHash": "104cbfbcac2a11480f58aaa32504a37cac1b4ade072f3df15496380a2230c2be",
+      "status": "confirmed",
+      "completeness": "complete",
+      "rowCount": 1,
+      "errorCount": 0,
+      "validRowCount": 1,
+      "totals": {
+        "costs": [
+          {
+            "amount": "110",
+            "currency": "USD",
+            "component": "charge"
+          }
+        ],
+        "usage": []
+      },
+      "createdAt": "2026-10-16T04:53:15.724Z",
+      "confirmedAt": "2026-10-16T04:53:16.790Z",
+      "rejectedAt": null,
+      "rejectReason": null
+    },
+    "duplicate": true,
+    "records": [
+      {
+        "rowNumber": 2,
+        "sourceRecordId": "event-008808c125971f991072e6be02cf4152",
+        "periodStart": "2026-09-01",
+        "periodEnd": "2026-10-01",
+        "component": "charge",
+        "amount": "110",
+        "currency": "USD",
+        "quantity": null,
+        "unit": null,
+        "externalProjectId": "quality-reports",
+        "workspaceId": "quality-reports",
+        "modelId": "report-model",
+        "dimension": null,
+        "issues": [],
+        "included": true
+      }
+    ],
+    "nextCursor": null,
+    "overlap": {
+      "currentImportIds": [],
+      "includesComplete": false
+    },
+    "confirmable": {
+      "complete": false,
+      "partial": false
+    },
+    "admission": {
+      "id": "37bc5d83-5672-40be-b330-fac8c028080a",
+      "entityId": "29e49cff-96cc-4f69-bf64-5496d31ce5fc",
+      "revisionNo": 1,
+      "parentRevisionId": null,
+      "schemaVersion": 1,
+      "payloadHash": "6153412f4f080cb890c1a8bb1e2f3acfaa081d42dd8082c8e90d776a2aca8ae8",
+      "createdAt": "2026-10-16T04:53:15.732Z",
+      "createdBy": "00000000-0000-4000-8000-000000000101",
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "dataMode": "demo",
+      "importId": "29e49cff-96cc-4f69-bf64-5496d31ce5fc",
+      "fixtureId": "presentation-g06-v1:00000000-0000-4000-8000-000000000201:828ed404-1d8e-46c2-ae1e-8bdd94d52d64",
+      "provider": "openai",
+      "externalAccountId": "hb-008808c125971f991072e6be02cf4152",
+      "costKind": "invoiced_cost",
+      "period": {
+        "start": "2026-09-01T00:00:00.000Z",
+        "end": "2026-10-01T00:00:00.000Z",
+        "timeZone": "UTC"
+      },
+      "origin": "bundled_synthetic_fixture",
+      "syntheticDependency": true,
+      "rawBytesHash": "104cbfbcac2a11480f58aaa32504a37cac1b4ade072f3df15496380a2230c2be",
+      "parser": {
+        "version": "billing-csv/1",
+        "artifactHash": "93bfcbfc41f810e6acf10f27ae073d8a7bce6fb8a1c375d402e13996a82a4003",
+        "fieldMappingHash": "21c5f51244b42249f032541853b6aae9c45722e59c6bf5ae623cc72d1d670f25",
+        "normalizedHash": "b558fff85018669a08a459568d80434bfcb8e9b3833466df835439862d72af30"
+      },
+      "source": {
+        "id": "13d0e681-99d2-42cd-af61-ade15baa762e",
+        "payloadHash": "d96fec541ec4d0538d607bbdcc81a6379d625f3f5c9da58651c778c6cd5adbe1"
+      },
+      "capture": {
+        "id": "de105cbb-6df3-4ef3-a0d4-195753951aef",
+        "payloadHash": "d0697e1304945ee6651a80de5d839c41763dcaa6ee76e78fbb0f49b0cd368c94"
+      },
+      "rights": {
+        "id": "107d8ec2-6eb1-4ebb-8117-2177879280a9",
+        "payloadHash": "0cf1919e7ed7697b37a0e9c1aaf5af75f1c021b9225868e2cf4f952d5555ebee"
+      },
+      "evidence": {
+        "id": "75940025-346d-4082-856c-66b987570b6f",
+        "payloadHash": "54033d50d377bea7d5fd71a74652fd113715cc40b981baa25d7ea266849f265a"
+      },
+      "rows": [
+        {
+          "recordId": "159df49e-ada7-4196-a7e9-22d775fe1eb4",
+          "original": {
+            "recordKind": "cost",
+            "periodStart": "2026-09-01",
+            "periodEnd": "2026-10-01",
+            "costKind": "invoiced_cost",
+            "component": "charge",
+            "amount": "110",
+            "currency": "USD",
+            "quantity": "",
+            "unit": "",
+            "sourceRecordId": "event-008808c125971f991072e6be02cf4152",
+            "externalProjectId": "quality-reports",
+            "workspaceId": "quality-reports",
+            "modelId": "report-model",
+            "dimension": null,
+            "taxIncluded": false,
+            "creditsIncluded": false,
+            "finalized": true,
+            "note": "같은 비용 사건의 다른 표현"
+          }
+        }
+      ]
+    }
+  },
+  "text": "한빛서비스\nAI 도입·운영 검토\n\n업무별 분석\n\nCS-G06 · 같은 비용의 중복 표현\n\n운영·품질 · 품질 이슈 보고서 요약\n\n원래 사례 CSV\n인쇄\n전체 사례\n대안 비교·검토 기록\n업무 조건 변경\n같은 유형의 다음 사례\n\n같은 사건의 사용 추정·청구 비용을 수입 미리보기에 함께 제공\n\n같은 비용의 표현 확인\n사용 추정과 청구의 중복\n같은 비용 사건의 사용 추정100 USD와 청구110 USD를 함께 더하지 않습니다. 두 표현이 섞인 원문을 먼저 검증하고, 비교에 사용할 청구 표현만 선택합니다.\n검증할 비용 표현\n사용 추정과 청구가 섞인 원문\n청구 표현만 선택\n비용 원문 검증·미리보기\n\n청구 1행 · 확정 자료\n\n행\t금액\t통화\t원천 오류\n2\t110\tUSD\t없음\n선택한 청구 확정이미 확정한 같은 원문입니다. 기존 자료를 보존합니다.\n\n계획 100 USD · 선택 청구 110 USD · 차이 10 USD\n\n원래 사례의 고정 결과",
+  "alreadyConfirmed": true
+}

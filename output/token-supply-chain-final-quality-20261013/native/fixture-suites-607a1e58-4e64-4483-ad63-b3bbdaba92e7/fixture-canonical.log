@@ -1,0 +1,52 @@
+
+Running 5 tests using 1 worker
+
+(node:309660) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 [chromium] › test\e2e\enterprise-ui-v6v7\canonical-approval-amount.spec.ts:14:5 › 완전 비용 합성 안건의 양의 승인 한도를 확인하고 미산정 기준·잘못된 금액은 저장하지 않습니다 (1.2m)
+  ok 2 [chromium] › test\e2e\enterprise-ui-v6v7\canonical-contract-tca.spec.ts:127:5 › canonical S07: 실제 정책 저장·네 지표·정정·취소·재방문·모바일 (54.2s)
+  ok 3 [chromium] › test\e2e\enterprise-ui-v6v7\canonical-contract-tca.spec.ts:215:5 › canonical TC/CSV: 고정 저장·drawer·실제 full/restricted 파일·현재 권한·뒤로·모바일 (1.1m)
+  ok 4 [chromium] › test\e2e\enterprise-ui-v6v7\canonical-provider-input.spec.ts:58:5 › 공급 가격을 실제 원장·TC·상품 조건에 고정하고 독립 평가 정정 뒤 과거 금액을 보존합니다 (2.8m)
+  x  5 [chromium] › test\e2e\enterprise-ui-v6v7\canonical-service-bridge.spec.ts:49:5 › canonical service bridge: 실제 고정 업무 매핑·별도 채택/TC·원천 drawer·재방문 (2.0m)
+
+
+  1) [chromium] › test\e2e\enterprise-ui-v6v7\canonical-service-bridge.spec.ts:49:5 › canonical service bridge: 실제 고정 업무 매핑·별도 채택/TC·원천 drawer·재방문 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('region', { name: '공급 후보 고정 계획 원장 채택' }).getByTestId('legacy-adoption-fixed')
+    Expected: visible
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('region', { name: '공급 후보 고정 계획 원장 채택' }).getByTestId('legacy-adoption-fixed') with timeout 30000ms
+      - waiting for getByRole('region', { name: '공급 후보 고정 계획 원장 채택' }).getByTestId('legacy-adoption-fixed')
+
+
+      186 |   await panel.getByRole('button', { name: '채택 원장 새 TC 고정', exact: true }).click()
+      187 |   await page.getByRole('button', { name: '채택 확인 실행', exact: true }).dblclick()
+    > 188 |   await expect(panel.getByTestId('legacy-adoption-fixed')).toBeVisible()
+          |                                                            ^
+      189 |   const url = new URL(page.url()),
+      190 |     run = url.searchParams.get('legacyTcaRun')!,
+      191 |     ledgerId = url.searchParams.get('legacyLedger')!,
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\enterprise-ui-v6v7\canonical-service-bridge.spec.ts:188:60
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-607a1e58-4e64-4483-ad63-b3bbdaba92e7\canonical\browser\enterprise-ui-v6v7-canonic-59702-무-매핑·별도-채택-TC·원천-drawer·재방문-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\token-supply-chain-final-quality-20261013\native\fixture-suites-607a1e58-4e64-4483-ad63-b3bbdaba92e7\canonical\browser\enterprise-ui-v6v7-canonic-59702-무-매핑·별도-채택-TC·원천-drawer·재방문-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-607a1e58-4e64-4483-ad63-b3bbdaba92e7\canonical\browser\enterprise-ui-v6v7-canonic-59702-무-매핑·별도-채택-TC·원천-drawer·재방문-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\token-supply-chain-final-quality-20261013\native\fixture-suites-607a1e58-4e64-4483-ad63-b3bbdaba92e7\canonical\browser\enterprise-ui-v6v7-canonic-59702-무-매핑·별도-채택-TC·원천-drawer·재방문-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [chromium] › test\e2e\enterprise-ui-v6v7\canonical-service-bridge.spec.ts:49:5 › canonical service bridge: 실제 고정 업무 매핑·별도 채택/TC·원천 drawer·재방문 
+  4 passed (8.1m)

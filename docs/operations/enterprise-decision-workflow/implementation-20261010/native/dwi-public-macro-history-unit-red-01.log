@@ -1,0 +1,27 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/application/enterprise/read-decision-macro-investment-history.test.ts (3 tests | 1 failed) 12ms
+   × 현재 안건이 새 개정이어도 정확한 과거 평가의 정책 읽기를 현재 권한으로 수행합니다 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/application/enterprise/read-decision-macro-investment-history.test.ts > 현재 안건이 새 개정이어도 정확한 과거 평가의 정책 읽기를 현재 권한으로 수행합니다
+PlatformError: STALE_REVISION
+ ❯ ReadDecisionMacroInvestment.readInSnapshot src/application/enterprise/use-cases/read-decision-macro-investment.ts:66:13
+     64|       alternative.caseRevisionId !== revision.id
+     65|     )
+     66|       throw new PlatformError('STALE_REVISION')
+       |             ^
+     67|     const targets = revision.targets.filter((t) => t.type === 'service…
+     68|     if (targets.length !== 1 || targets[0]?.type !== 'service')
+ ❯ test/unit/application/enterprise/read-decision-macro-investment-history.test.ts:79:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  12:00:05
+   Duration  1.07s (transform 80%, import 18%, tests 1%, worker 1%)
+

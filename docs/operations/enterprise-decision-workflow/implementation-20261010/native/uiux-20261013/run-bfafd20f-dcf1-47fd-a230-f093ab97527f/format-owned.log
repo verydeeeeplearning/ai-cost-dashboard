@@ -1,0 +1,94 @@
+src/app/api/organizations/[organizationId]/enterprise/decision-cases/[caseId]/evaluation-options/route.ts 37ms (unchanged)
+src/app/enterprise/decision-supply-chain-comparison.tsx 130ms
+src/app/enterprise/server-workspace-client.tsx 20ms
+src/app/enterprise/server/customer-review-preparation-client.tsx 22ms
+src/app/enterprise/server/portfolio-choice-editor.tsx 23ms
+src/app/enterprise/server/server-baseline-mapping-editor.tsx 19ms
+src/app/enterprise/server/server-billing-native-ledger-panel.tsx 25ms
+src/app/enterprise/server/server-billing-observation-panel.tsx 16ms
+src/app/enterprise/server/server-billing-scope-panel.tsx 43ms
+src/app/enterprise/server/server-customer-review-initial-panel.tsx 12ms
+src/app/enterprise/server/server-customer-review-materials-panel.tsx 34ms
+src/app/enterprise/server/server-decision-panel.tsx 18ms
+src/app/enterprise/server/server-investment-panel.tsx 31ms
+src/app/enterprise/server/server-investment-workflows-panel.tsx 50ms
+src/app/enterprise/server/server-ledger-tca-panel.tsx 14ms
+src/app/enterprise/server/server-legacy-plan-adoption-panel.tsx 11ms
+src/app/enterprise/server/server-navigation-guard.tsx 4ms
+src/app/enterprise/server/server-operations-panel.tsx 30ms
+src/app/enterprise/server/server-product-panel.tsx 21ms
+src/app/enterprise/server/server-product-revenue-panel.tsx 21ms
+src/app/enterprise/server/server-project-budget-panel.tsx 9ms
+src/app/enterprise/server/server-provider-input-panel.tsx 48ms
+src/app/enterprise/server/server-public-api-candidates-panel.tsx 21ms
+src/app/enterprise/server/server-review-output-client.tsx 17ms
+src/app/enterprise/server/server-review-share-client.tsx 15ms
+src/app/enterprise/server/server-service-panel.tsx 11ms
+src/app/enterprise/server/server-shared-resource-ledger-panel.tsx 18ms
+src/app/enterprise/server/server-workload-panel.tsx 13ms
+src/app/enterprise/server/server-workspace-session.ts 7ms (unchanged)
+src/app/enterprise/server/server-workspace-types.ts 5ms
+src/app/enterprise/server/use-portfolio-choice-options.ts 20ms
+src/application/enterprise/dtos/decision-evaluation-options.ts 3ms (unchanged)
+src/application/enterprise/dtos/decision-portfolio.ts 5ms (unchanged)
+src/application/enterprise/dtos/portfolio-choice-display.ts 2ms (unchanged)
+src/application/enterprise/mappers/portfolio-choice-display.ts 3ms
+src/application/enterprise/ports/enterprise-evaluation-repository.ts 3ms
+src/application/enterprise/ports/enterprise-unit-of-work.ts 6ms (unchanged)
+src/application/enterprise/use-cases/investments.ts 110ms
+src/application/enterprise/use-cases/read-decision-evaluation-options.ts 9ms
+src/application/enterprise/use-cases/read-decision-portfolio.ts 18ms
+src/infrastructure/api-client/enterprise-decision-api-client.ts 9ms
+src/infrastructure/db/enterprise-unit-of-work.ts 22ms (unchanged)
+src/infrastructure/db/repositories/enterprise-evaluation-repository.ts 41ms
+src/infrastructure/http/routes/enterprise-composition.ts 47ms
+src/infrastructure/http/routes/enterprise-decision-evaluation-options-api.ts 4ms
+src/presentation/enterprise/actuals-screen.tsx 16ms
+src/presentation/enterprise/contract-screen.tsx 6ms (unchanged)
+src/presentation/enterprise/contract-transition-panel.tsx 8ms
+src/presentation/enterprise/decision-analysis-graphs.module.css 27ms (unchanged)
+src/presentation/enterprise/decision-analysis-graphs.tsx 45ms
+src/presentation/enterprise/decision-commercial-screen.tsx 17ms
+src/presentation/enterprise/decision-home-screen.tsx 16ms
+src/presentation/enterprise/decision-portfolio-screen.module.css 6ms (unchanged)
+src/presentation/enterprise/decision-portfolio-screen.tsx 26ms
+src/presentation/enterprise/decision-review-screen.tsx 26ms (unchanged)
+src/presentation/enterprise/investment-fields-editor.tsx 10ms (unchanged)
+src/presentation/enterprise/portfolio-choice-draft.ts 5ms
+src/presentation/enterprise/portfolio-choice-selector.module.css 2ms
+src/presentation/enterprise/portfolio-choice-selector.tsx 7ms
+src/presentation/enterprise/screen-primitives.tsx 5ms (unchanged)
+src/presentation/enterprise/server-command-error-view.tsx 2ms
+src/presentation/enterprise/server-command-recovery.tsx 5ms
+src/presentation/enterprise/server-screen-definitions.ts 1ms (unchanged)
+src/presentation/enterprise/server-screen-navigation.module.css 4ms (unchanged)
+src/presentation/enterprise/server-screen-navigation.tsx 3ms
+src/presentation/enterprise/supply-chain-decision-summary.ts 2ms (unchanged)
+src/presentation/enterprise/supply-chain-display-labels.ts 2ms (unchanged)
+src/presentation/enterprise/supply-chain-followup-comparison.tsx 6ms
+src/presentation/styles/tokens.css 27ms (unchanged)
+test/integration/application/enterprise/decision-portfolio-view.test.ts 20ms
+test/integration/db/enterprise/decision-evaluation-options.test.ts 12ms
+test/integration/http/enterprise/decision-evaluation-options-api.test.ts 16ms
+test/support/decision-portfolio-ui.ts 5ms
+test/support/enterprise-test-storage-budget.mjs 21ms (unchanged)
+test/support/project-http.ts 6ms
+test/support/token-supply-chain-demo-journey.ts 37ms
+test/support/uiux-next-entry.ts 5ms
+test/support/uiux-next-server.ts 18ms
+test/unit/application/enterprise/decision-evaluation-options.test.ts 11ms
+test/unit/infrastructure/api-client/decision-evaluation-options-api-client.test.ts 6ms
+test/unit/presentation/enterprise/decision-portfolio-client.test.tsx 8ms
+test/unit/presentation/enterprise/decision-portfolio-screen.test.tsx 9ms
+test/unit/presentation/enterprise/decision-supply-chain-comparison.test.tsx 18ms
+test/unit/presentation/enterprise/portfolio-choice-draft.test.ts 5ms
+test/unit/presentation/enterprise/portfolio-choice-options.test.tsx 5ms
+test/unit/presentation/enterprise/portfolio-choice-selector.test.tsx 6ms
+test/unit/presentation/enterprise/screen-primitives.test.tsx 5ms
+test/unit/presentation/enterprise/server-command-error-view.test.tsx 3ms
+test/unit/presentation/enterprise/server-decision-preview.test.tsx 9ms (unchanged)
+test/unit/presentation/enterprise/server-navigation-guard.test.tsx 4ms
+test/unit/presentation/enterprise/server-screen-navigation.test.tsx 4ms
+test/unit/presentation/enterprise/server-workspace-command-error.test.tsx 5ms
+test/unit/presentation/enterprise/supply-chain-decision-summary.test.ts 7ms
+test/unit/presentation/enterprise/supply-chain-followup-comparison.test.tsx 5ms

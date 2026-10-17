@@ -1,5 +1,15 @@
 import type { EnterpriseScopeDto } from '@/application/enterprise/dtos/context'
 import type {
+  DecisionEvaluationOptionsDto,
+  DecisionEvaluationOptionsQuery,
+} from '@/application/enterprise/dtos/decision-evaluation-options'
+import type {
+  EvidenceTransferInputDto,
+  EvidenceTransferSaveInputDto,
+  EvidenceTransferPreviewDto,
+  EvidenceTransferReceiptDto,
+} from '@/application/enterprise/dtos/evidence-transfers'
+import type {
   DecisionCaseFieldsDto,
   DecisionCaseViewDto,
   DecisionPreviewDto,
@@ -12,6 +22,12 @@ import type {
   DecisionRecordInputDto,
 } from '@/application/enterprise/dtos/decision-commands'
 import { PlatformApiClient } from './platform-api-client'
+import type {
+  SupplyChainAnalysisRequest,
+  SupplyChainFreezeRequest,
+} from '@/application/enterprise/dtos/supply-chain-commands'
+import type { DecisionAnalysisJobView } from '@/application/enterprise/dtos/decision-analysis-jobs'
+import type { StoredSupplyChainEvaluation } from '@/application/enterprise/dtos/supply-chain-evaluation'
 import {
   enterpriseId as id,
   enterprisePath,
@@ -23,6 +39,83 @@ const base = (scope: EnterpriseScopeDto) => enterprisePath(scope, 'decision-case
 /** 고정 평가와 선택 기록은 분리하며, 화면이 보관한 기대 개정·요청 키를 그대로 보냅니다. */
 export class EnterpriseDecisionApiClient {
   constructor(private readonly api: PlatformApiClient) {}
+  listEvaluationOptions(
+    scope: EnterpriseScopeDto,
+    caseId: string,
+    options: DecisionEvaluationOptionsQuery & { readonly signal?: AbortSignal } = {},
+  ): Promise<DecisionEvaluationOptionsDto> {
+    if (
+      options.limit !== undefined &&
+      (!Number.isSafeInteger(options.limit) || options.limit < 1 || options.limit > 50)
+    )
+      throw new TypeError('목록 한도는 1~50의 정수여야 합니다.')
+    if (options.cursor !== undefined && (!options.cursor || options.cursor.length > 2048))
+      throw new TypeError('목록 cursor를 확인해야 합니다.')
+    const query = new URLSearchParams({ dataMode: scope.dataMode })
+    if (options.caseRevisionId !== undefined)
+      query.set('caseRevisionId', id(options.caseRevisionId))
+    if (options.limit !== undefined) query.set('limit', String(options.limit))
+    if (options.cursor !== undefined) query.set('cursor', options.cursor)
+    return this.api.request(
+      `${base(scope)}/${id(caseId)}/evaluation-options?${query}`,
+      cancellation(options.signal),
+    )
+  }
+  async enqueueSupplyChainAnalysis(
+    scope: EnterpriseScopeDto,
+    caseId: string,
+    input: SupplyChainAnalysisRequest,
+    idempotencyKey: string,
+    signal?: AbortSignal,
+  ): Promise<DecisionAnalysisJobView> {
+    return this.api.request(`${base(scope)}/${id(caseId)}/supply-chain-analyses`, {
+      method: 'POST',
+      body: { ...input, dataMode: scope.dataMode },
+      idempotencyKey,
+      ...cancellation(signal),
+    })
+  }
+  async freezeSupplyChainEvaluation(
+    scope: EnterpriseScopeDto,
+    caseId: string,
+    input: SupplyChainFreezeRequest,
+    idempotencyKey: string,
+    signal?: AbortSignal,
+  ): Promise<StoredSupplyChainEvaluation> {
+    return this.api.request(`${base(scope)}/${id(caseId)}/evaluations/workflow/supply-chain`, {
+      method: 'POST',
+      body: { ...input, dataMode: scope.dataMode },
+      idempotencyKey,
+      ...cancellation(signal),
+    })
+  }
+
+  previewEvidenceTransfer(
+    scope: EnterpriseScopeDto,
+    caseId: string,
+    input: EvidenceTransferInputDto,
+    signal?: AbortSignal,
+  ): Promise<EvidenceTransferPreviewDto> {
+    return this.api.request(`${base(scope)}/${id(caseId)}/evidence-transfers/preview`, {
+      method: 'POST',
+      body: { ...input, dataMode: scope.dataMode },
+      ...cancellation(signal),
+    })
+  }
+  saveEvidenceTransfer(
+    scope: EnterpriseScopeDto,
+    caseId: string,
+    input: EvidenceTransferSaveInputDto,
+    idempotencyKey: string,
+    signal?: AbortSignal,
+  ): Promise<EvidenceTransferReceiptDto> {
+    return this.api.request(`${base(scope)}/${id(caseId)}/evidence-transfers`, {
+      method: 'POST',
+      body: { ...input, dataMode: scope.dataMode },
+      idempotencyKey,
+      ...cancellation(signal),
+    })
+  }
 
   async list(
     scope: EnterpriseScopeDto,

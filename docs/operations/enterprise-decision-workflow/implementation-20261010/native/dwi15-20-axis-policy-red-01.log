@@ -1,0 +1,27 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/domain/enterprise/decision-axis-estimation-policy.test.ts (2 tests | 1 failed) 6ms
+   × 명시한 허용 조합만 실행하며 필수 품질 확인은 범위가 작아도 보존합니다 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/domain/enterprise/decision-axis-estimation-policy.test.ts > 명시한 허용 조합만 실행하며 필수 품질 확인은 범위가 작아도 보존합니다
+InvalidInputError: 고정 허용 조합 검증이 필요합니다.
+ ❯ resolveDecisionAxisScenarios src/domain/enterprise/decision-axis-estimation-policy.ts:23:9
+     21| }
+     22| export function resolveDecisionAxisScenarios(_policy: DecisionAxisScen…
+     23|   throw new InvalidInputError('policy', '고정 허용 조합 검증이 필요합니다.')
+       |         ^
+     24| }
+     25|
+ ❯ test/unit/domain/enterprise/decision-axis-estimation-policy.test.ts:11:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  06:29:04
+   Duration  255ms (transform 66%, import 24%, tests 5%, worker 5%)
+

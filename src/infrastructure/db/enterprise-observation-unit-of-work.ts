@@ -1,3 +1,14 @@
+import { NodeSha256Hasher } from '@/infrastructure/hashing/node-sha256-hasher'
+import { requireTcaLedgerReadAccess } from '@/application/tca/ledger-read-access'
+import { createSyntheticCompanyRegistryPorts } from './synthetic-company-registry-ports'
+import { createReadonlyQuerySnapshot } from './readonly-query-snapshot'
+import { requireTcaEvidenceAccess } from '@/application/tca/evidence-access'
+import {
+  createDecisionFollowupReadPorts,
+  createDecisionFollowupWritePorts,
+  type DecisionFollowupInfrastructureDependencies,
+} from './decision-followup-ports'
+import { createDecisionMonitorPorts } from './decision-monitor-ports'
 import { DrizzleDecisionWorkItemReader } from './repositories/decision-work-item-reader'
 import { DrizzleDecisionWorkSignalStore } from './repositories/decision-work-signal-store'
 import {
@@ -31,6 +42,7 @@ import { decideEnterpriseSourceUse } from '@/domain/enterprise/source-rights'
 import { summarizeOutcomeMeasurements } from '@/domain/enterprise/measurement'
 import type { EnterpriseDataKind, EnterpriseDataReference } from '@/application/enterprise/access'
 import type { PlatformDatabase } from './repositories/platform-database'
+import type { EnterpriseDecisions } from '@/application/enterprise/use-cases/decisions'
 import { DrizzleEnterpriseEvidenceRepository } from './repositories/enterprise-evidence-repository'
 import { DrizzleEnterpriseObservationRepository } from './repositories/enterprise-observation-repository'
 import {
@@ -50,7 +62,11 @@ const sourceDataKind = (kind: EnterpriseSourceKind): EnterpriseDataKind =>
 /** 조직·mode의 실제 고정 source와 현재 head를 확인한다. 과거 조회는 processing 권리를 요구하지 않는다. */
 export class DrizzleObservationSourceRightsReader implements ObservationSourceRightsReader {
   constructor(private readonly evidence: DrizzleEnterpriseEvidenceRepository) {}
-  async current(scope: EnterpriseScope, id: string, purpose: 'read' | 'process' = 'process') {
+  async current(
+    scope: EnterpriseScope,
+    id: string,
+    purpose: 'read' | 'process' | 'internal_report' = 'process',
+  ) {
     assertEnterpriseUuid(id)
     const context = { ...scope, scope: 'organization' as const }
     const source = await this.evidence.getSourceRevision(context, id)
@@ -78,6 +94,7 @@ export class DrizzleObservationReferenceReader implements ObservationReferenceRe
       this.ports,
       this.observations,
       this.evidence,
+      this.supplyChainReader,
     )
   }
   requiredReadReferences() {
@@ -88,6 +105,9 @@ export class DrizzleObservationReferenceReader implements ObservationReferenceRe
     private readonly ports: EnterpriseReadPorts,
     private readonly observations: DrizzleEnterpriseObservationRepository,
     private readonly evidence: DrizzleEnterpriseEvidenceRepository,
+    private readonly supplyChainReader?: Partial<
+      Pick<EnterpriseDecisions, 'readSupplyChainEvaluationInSnapshot'>
+    >,
   ) {}
   private async access(context: RequestContext, scope: EnterpriseScope, kind?: EnterpriseDataKind) {
     if (kind !== undefined)
@@ -129,14 +149,14 @@ export class DrizzleObservationReferenceReader implements ObservationReferenceRe
     context: RequestContext,
     scope: EnterpriseScope,
     caseRevisionId: string,
-    purpose: 'read' | 'process',
+    purpose: 'read' | 'process' | 'internal_report',
   ) {
     const owner = await this.ports.cases.getRevision(scope, caseRevisionId)
     if (!owner) throw new PlatformError('NOT_FOUND')
     const references = [
       ...(await resolveDecisionTargetReferences(this.ports, scope, owner.targets, {
         context,
-        purpose,
+        purpose: purpose === 'process' ? 'process' : 'read',
       })),
     ]
     for (const alternative of await this.ports.cases.listAlternativeRevisions(scope, owner.id)) {
@@ -178,7 +198,7 @@ export class DrizzleObservationReferenceReader implements ObservationReferenceRe
     scope: EnterpriseScope,
     kind: 'tca' | 'economic' | 'decision',
     id: string,
-    purpose: 'read' | 'process',
+    purpose: 'read' | 'process' | 'internal_report',
   ) {
     const reader = new DrizzleEnterpriseReviewReader(this.database, this.ports, this.observations)
     const packet = await reader.getFixed(scope, kind, id)
@@ -198,7 +218,12 @@ export class DrizzleObservationReferenceReader implements ObservationReferenceRe
         context,
       )
     else {
-      await reader.requireSourceUses(packet, ['read'], context.now.toISOString(), context)
+      await reader.requireSourceUses(
+        packet,
+        purpose === 'internal_report' ? ['read', 'internal_report'] : ['read'],
+        context.now.toISOString(),
+        context,
+      )
       for (const source of packet.sources) {
         const control = await this.evidence.getSourceControl(
           source.context,
@@ -222,7 +247,7 @@ export class DrizzleObservationReferenceReader implements ObservationReferenceRe
     kind: 'target_revision' | 'evaluation_run' | 'value_evidence',
     id: string,
     context?: RequestContext,
-    purpose: 'read' | 'process' = 'process',
+    purpose: 'read' | 'process' | 'internal_report' = 'process',
   ): Promise<void> {
     if (!context) throw new PlatformError('INTEGRITY_VIOLATION')
     assertEnterpriseUuid(id)
@@ -267,6 +292,44 @@ export class DrizzleObservationReferenceReader implements ObservationReferenceRe
         await this.evaluationAccess(context, scope, 'decision', id, purpose)
         return
       }
+      const supplyChain = await this.ports.evaluations.getSupplyChainById?.(scope, id)
+      if (supplyChain) {
+        const fixed = await this.ports.cases.getRevision(scope, supplyChain.caseRevisionId)
+        if (
+          !fixed ||
+          fixed.targets.length === 0 ||
+          !fixed.targets.every(
+            (target) => target.type === 'service' && target.serviceId === serviceId,
+          )
+        )
+          throw new PlatformError('NOT_FOUND')
+        if (!this.supplyChainReader?.readSupplyChainEvaluationInSnapshot)
+          throw new PlatformError('UNSUPPORTED_SCHEMA_VERSION')
+        await this.access(context, scope, 'billing')
+        await this.access(context, scope, 'measurement')
+        await this.caseAccess(context, scope, fixed.id, purpose)
+        const checked = await this.supplyChainReader.readSupplyChainEvaluationInSnapshot(
+          context,
+          { scope, caseId: fixed.entityId, evaluationRunId: id },
+          this.ports,
+          purpose === 'process' ? 'process' : 'read',
+        )
+        if (checked.document.fingerprint !== supplyChain.document.fingerprint)
+          throw new PlatformError('FINGERPRINT_CHANGED')
+        for (const wrapper of checked.document.inputManifest.input.canonicalInput.capacity ?? []) {
+          const ref = wrapper.sourceRef
+          const accessRef: EnterpriseDataReference =
+            ref.scope === 'public'
+              ? { kind: 'public' }
+              : {
+                  kind: 'organization',
+                  organizationId: ref.organizationId,
+                  dataKind: decisionEvidenceDataKind(ref.dataType),
+                }
+          this.references.set(JSON.stringify(accessRef), accessRef)
+        }
+        return
+      }
       if (kind === 'evaluation_run') throw new PlatformError('NOT_FOUND')
     }
     if (kind === 'target_revision') {
@@ -300,6 +363,29 @@ export class DrizzleObservationReferenceReader implements ObservationReferenceRe
         return
       }
     }
+    if (kind === 'value_evidence' || kind === 'target_revision') {
+      const ledger = await this.ports.costLedgers.getLedgerRevision(scope, id)
+      if (ledger) {
+        const boundary = await this.ports.costLedgers.getBoundaryRevision(
+          scope,
+          ledger.boundaryRevisionId,
+        )
+        if (boundary?.target.type !== 'service' || boundary.target.serviceId !== serviceId)
+          throw new PlatformError('NOT_FOUND')
+        await this.access(context, scope, 'billing')
+        if (purpose === 'internal_report')
+          await requireTcaLedgerReadAccess(
+            this.ports,
+            context,
+            boundary,
+            ledger,
+            new NodeSha256Hasher(),
+            purpose,
+          )
+        else await requireTcaEvidenceAccess(this.ports, context, boundary, ledger.lines, purpose)
+        return
+      }
+    }
     const dataset = await this.ports.measurements.getDatasetRevision(scope, id)
     if (dataset) {
       if (dataset.serviceId !== serviceId) throw new PlatformError('NOT_FOUND')
@@ -312,7 +398,11 @@ export class DrizzleObservationReferenceReader implements ObservationReferenceRe
         purpose,
       )
       const uses =
-        purpose === 'read' ? (['read'] as const) : (['read', 'process', 'internal_report'] as const)
+        purpose === 'process'
+          ? (['read', 'process', 'internal_report'] as const)
+          : purpose === 'internal_report'
+            ? (['read', 'internal_report'] as const)
+            : (['read'] as const)
       if (
         !uses.every(
           (use) => decideEnterpriseSourceUse(rights, use, context.now.toISOString()).allowed,
@@ -326,6 +416,13 @@ export class DrizzleObservationReferenceReader implements ObservationReferenceRe
       (kind === 'target_revision' ? await this.evidenceTarget(scope, serviceId, id, true) : null)
     if (!binding) throw new PlatformError('NOT_FOUND')
     await this.access(context, scope, sourceDataKind(binding.source.sourceKind))
+    if (purpose === 'internal_report')
+      await this.evidence.requireCurrentRights(
+        binding.source.context,
+        binding.source.id,
+        ['read', 'internal_report'],
+        context.now.toISOString(),
+      )
     if (purpose === 'process')
       await this.evidence.requireCurrentRights(
         binding.source.context,
@@ -410,12 +507,14 @@ export class DrizzleObservationReferenceReader implements ObservationReferenceRe
 /** 이미 시작한 부모 transaction에서 쓴다. 이 함수는 새 transaction을 만들지 않는다. */
 export function createObservationTransactionalPorts(
   db: PlatformDatabase,
+  followupDependencies?: DecisionFollowupInfrastructureDependencies,
 ): ObservationTransactionalPorts {
   const common = createEnterpriseTransactionalPorts(db)
   const observations = new DrizzleEnterpriseObservationRepository(db, true)
   const evidence = new DrizzleEnterpriseEvidenceRepository(db, true)
-  return {
+  const native: ObservationTransactionalPorts = {
     ...common,
+    syntheticCompanyRegistry: createSyntheticCompanyRegistryPorts(db),
     workItems: new DrizzleDecisionWorkItemReader(db, true),
     workSignals: new DrizzleDecisionWorkSignalStore(db, true),
     observations,
@@ -425,44 +524,69 @@ export function createObservationTransactionalPorts(
       common,
       observations,
       evidence,
+      followupDependencies?.decisions,
     ),
+  }
+  if (!followupDependencies) return native
+  const ports = { ...native, ...createDecisionFollowupWritePorts(db, native, followupDependencies) }
+  if (!followupDependencies.monitorSamplesEnabled) return ports
+  const monitor = createDecisionMonitorPorts(db, ports, followupDependencies)
+  return {
+    ...ports,
+    decisionMonitors: monitor.registration,
+    followupComparisons: { ...ports.followupComparisons, sampleConsumer: monitor.sampleConsumer },
   }
 }
 
 export class DrizzleEnterpriseObservationUnitOfWork implements EnterpriseObservationUnitOfWork {
-  constructor(private readonly database: PlatformDatabase) {}
+  constructor(
+    private readonly database: PlatformDatabase,
+    private readonly followupDependencies?: DecisionFollowupInfrastructureDependencies,
+  ) {}
   readSnapshot<T>(work: (tx: ObservationReadPorts) => Promise<T>): Promise<T> {
     return this.database.transaction(async (transaction) => {
-      const db = transaction as unknown as PlatformDatabase
-      await db.execute(sql`set transaction isolation level repeatable read read only`)
-      const common = createEnterpriseReadPorts(db)
-      const observations = new DrizzleEnterpriseObservationRepository(db, false)
-      const evidence = new DrizzleEnterpriseEvidenceRepository(db)
-      return work({
-        ...common,
-        workItems: new DrizzleDecisionWorkItemReader(db),
-        workSignals: new DrizzleDecisionWorkSignalStore(db),
-        observations: {
-          getRevision: observations.getRevision.bind(observations),
-          current: observations.current.bind(observations),
-          findSignal: observations.findSignal.bind(observations),
-          getRevenueImport: observations.getRevenueImport.bind(observations),
-        },
-        observationRights: new DrizzleObservationSourceRightsReader(evidence),
-        observationReferences: new DrizzleObservationReferenceReader(
-          db,
-          common,
-          observations,
-          evidence,
-        ),
-      })
+      const transactionDb = transaction as unknown as PlatformDatabase
+      await transactionDb.execute(sql`set transaction isolation level repeatable read read only`)
+      const snapshot = createReadonlyQuerySnapshot(transactionDb)
+      const db = snapshot.database
+      try {
+        const common = createEnterpriseReadPorts(db)
+        const observations = new DrizzleEnterpriseObservationRepository(db, false)
+        const evidence = new DrizzleEnterpriseEvidenceRepository(db)
+        const ports: ObservationReadPorts = {
+          ...common,
+          workItems: new DrizzleDecisionWorkItemReader(db),
+          workSignals: new DrizzleDecisionWorkSignalStore(db),
+          observations: {
+            getRevision: observations.getRevision.bind(observations),
+            current: observations.current.bind(observations),
+            findSignal: observations.findSignal.bind(observations),
+            getRevenueImport: observations.getRevenueImport.bind(observations),
+          },
+          observationRights: new DrizzleObservationSourceRightsReader(evidence),
+          observationReferences: new DrizzleObservationReferenceReader(
+            db,
+            common,
+            observations,
+            evidence,
+            this.followupDependencies?.decisions,
+          ),
+        }
+        return await work(
+          this.followupDependencies
+            ? { ...ports, ...createDecisionFollowupReadPorts(db, ports, this.followupDependencies) }
+            : ports,
+        )
+      } finally {
+        snapshot.close()
+      }
     })
   }
   writeSnapshot<T>(work: (tx: ObservationTransactionalPorts) => Promise<T>): Promise<T> {
     return this.database.transaction(async (transaction) => {
       const db = transaction as unknown as PlatformDatabase
       await db.execute(sql`set transaction isolation level repeatable read read write`)
-      return work(createObservationTransactionalPorts(db))
+      return work(createObservationTransactionalPorts(db, this.followupDependencies))
     })
   }
   run<T>(work: (tx: ObservationTransactionalPorts) => Promise<T>) {

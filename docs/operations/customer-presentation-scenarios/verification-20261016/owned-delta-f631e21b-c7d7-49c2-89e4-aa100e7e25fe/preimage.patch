@@ -1,0 +1,4537 @@
+--- a/src/app/enterprise/server/server-operations-panel.tsx
++++ b/src/app/enterprise/server/server-operations-panel.tsx
+@@ -1,4 +1,5 @@
+ 'use client'
++import { usePresentationEditGuard } from '@/presentation/enterprise/presentation-edit-guard'
+ import { ServerCommandErrorView } from '@/presentation/enterprise/server-command-error-view'
+ import { useWorkspaceShellContext } from './server-workspace-shell-context'
+ import { useState } from 'react'
+@@ -29,13 +30,43 @@
+ import type { OperatingEventInput } from '@/application/enterprise/use-cases/enterprise-operations'
+ import type { EnterpriseWire } from '@/infrastructure/api-client/enterprise-wire'
+ import { Decimal } from '@/domain/value-objects/decimal'
++import type { EnterpriseScope } from '@/domain/enterprise/context'
++import { usePresentationNavigation } from '@/presentation/enterprise/presentation-navigation-context'
++import { calculateAssistedOperatingTime } from '@/domain/enterprise/operating-time'
++import {
++  presentationLabel,
++  presentationScalar,
++} from '@/presentation/enterprise/presentation-values'
+ const api = new EnterpriseOperationsApiClient(serverWorkspaceApi)
+ export function ServerOperationsPanel({ bootstrap: b }: { bootstrap: ServerWorkspaceBootstrap }) {
++  useWorkspaceShellContext(b)
++  return <OperationsPanel bootstrap={b} />
++}
++export type OperationsBootstrap = Pick<ServerWorkspaceBootstrap, 'operatingFields'> & {
++  readonly scenario: { readonly tca: EnterpriseScope }
++  readonly operatingService: {
++    readonly service: { readonly id: string }
++    readonly revision: { readonly id: string }
++  }
++  readonly operatingPriceReference?: ServerWorkspaceBootstrap['operatingPriceReference']
++  readonly currentReferences?: Readonly<Record<string, string>>
++  readonly serviceOptions?: readonly {
++    readonly entityId: string
++    readonly revisionId: string
++    readonly name: string
++  }[]
++}
++export function OperationsPanel({ bootstrap: b }: { readonly bootstrap: OperationsBootstrap }) {
++  const presentation = usePresentationNavigation()
++  const [ready, setReady] = useState(false)
+   const scope = b.scenario.tca,
+     [model, setModel] = useState<OperatingServerView | null>(null),
+     [demand, setDemand] = useState<OperatingServerView | null>(null),
+     [plan, setPlan] = useState<OperatingServerView | null>(null),
+     [q, setQ] = useState('0.7'),
++    [retryFraction, setRetryFraction] = useState(
++      b.operatingFields.assisted.retryPolicy.retryFraction,
++    ),
+     [limit, setLimit] = useState('18000'),
+     [minutes, setMinutes] = useState('1000'),
+     [overflow, setOverflow] = useState<DemandPolicy['overflowDisposition']>('queued'),
+@@ -60,13 +91,31 @@
+     setPlan(null)
+     setSensitivity(null)
+   })
++  const currentAssisted =
++    model?.revision.kind === 'operating_model' ? model.revision.assisted : null
++  usePresentationEditGuard(
++    ready &&
++      !!currentAssisted &&
++      (q !== currentAssisted.acceptedFraction ||
++        retryFraction !== currentAssisted.retryPolicy.retryFraction),
++    command.busy,
++  )
++  function reference(name: string) {
++    const selected = serverRef(name),
++      expected = b.currentReferences?.[name]
++    if (presentation && expected && selected && selected !== expected)
++      throw new Error(
++        '현재 사례와 다른 저장 참조입니다. 사례의 업무 조건 변경 메뉴로 다시 열어 주세요.',
++      )
++    return expected ?? selected
++  }
+   const read = async (signal: AbortSignal, restoreDraft = false) => {
+     for (const [name, kind, set] of [
+       ['model', 'operating_model', setModel],
+       ['demand', 'demand_policy', setDemand],
+       ['redeployment', 'redeployment_plan', setPlan],
+     ] as const) {
+-      const id = serverRef(name)
++      const id = reference(name)
+       if (id) {
+         const v = await api.read(scope, kind, id, undefined, signal)
+         signal.throwIfAborted()
+@@ -74,6 +123,7 @@
+         if (restoreDraft) {
+           if (v.revision.kind === 'operating_model') {
+             setQ(v.revision.assisted.acceptedFraction)
++            setRetryFraction(v.revision.assisted.retryPolicy.retryFraction)
+             setModelLaborRevisionId(v.revision.laborDatasetRevisionId ?? '')
+           }
+           if (v.revision.kind === 'demand_policy') {
+@@ -86,6 +136,8 @@
+         }
+       }
+     }
++    signal.throwIfAborted()
++    setReady(true)
+   }
+   useServerInitialLoad((signal) => read(signal, true), command.run)
+   const capacity =
+@@ -94,13 +146,17 @@
+   let qValid = false
+   try {
+     const value = Decimal.parse(q)
+-    qValid = !value.isNegative() && value.compare(Decimal.ONE) <= 0
++    const retry = Decimal.parse(retryFraction)
++    qValid =
++      !value.isNegative() &&
++      value.compare(Decimal.ONE) <= 0 &&
++      (!presentation || (!retry.isNegative() && retry.compare(Decimal.ONE) <= 0))
+   } catch {
+     qValid = false
+   }
+   const saveModel = (rebase = false) =>
+     command.run(async (signal) => {
+-      const remembered = serverRef('model')
++      const remembered = reference('model')
+       const current =
+         rebase && remembered
+           ? await api.read(scope, 'operating_model', remembered, undefined, signal)
+@@ -108,11 +164,38 @@
+             (remembered
+               ? await api.read(scope, 'operating_model', remembered, undefined, signal)
+               : null))
++      const baselineRevision = reference('modelBaseline') ?? current?.revision.id
+       const prior = current ? operatingModelDraft(current) : b.operatingFields
++      const assisted = {
++        ...prior.assisted,
++        acceptedFraction: q,
++        retryPolicy: { ...prior.assisted.retryPolicy, retryFraction },
++      }
++      const time = calculateAssistedOperatingTime({ scope, ...assisted })
++      const times: Readonly<Record<string, string>> = {
++        review: time.reviewMinutes.toString(),
++        'accepted-adjustment': time.acceptedAdjustmentMinutes.toString(),
++        fallback: time.fallbackMinutes.toString(),
++        operations: time.operationsMinutes.toString(),
++      }
+       const fields = {
+         ...prior,
+         laborDatasetRevisionId: modelLaborRevisionId || null,
+-        assisted: { ...prior.assisted, acceptedFraction: q },
++        assisted,
++        ...(presentation
++          ? {
++              model: {
++                ...prior.model,
++                assignments: prior.model.assignments.map((a) => ({
++                  ...a,
++                  minutes: times[a.stepId] ?? a.minutes,
++                })),
++                retryPolicies: prior.model.retryPolicies.map((r) =>
++                  r.id === assisted.retryPolicy.id ? assisted.retryPolicy : r,
++                ),
++              },
++            }
++          : {}),
+       }
+       const v = current
+         ? await api.revise(
+@@ -128,13 +211,22 @@
+       signal.throwIfAborted()
+       setModel(v)
+       rememberServerRef('model', v.identity.id)
+-      if (!serverRef('modelBaseline')) rememberServerRef('modelBaseline', v.revision.id)
++      if (!reference('modelBaseline'))
++        rememberServerRef('modelBaseline', baselineRevision ?? v.revision.id)
+       setSensitivity(null)
+     })
+-  useWorkspaceShellContext(b)
++  if ([401, 403, 404].includes(command.errorDetails?.status ?? 0))
++    return (
++      <>
++        <ServerCommandErrorView error={command.error} details={command.errorDetails} />
++        <ScreenAction onClick={() => void command.run((signal) => read(signal, true))}>
++          현재 권한으로 업무 다시 조회
++        </ScreenAction>
++      </>
++    )
+   return (
+-    <ScreenPanel title="서버 운영 공수·수요·재투입">
+-      <ScreenNotice title="합성 공수 가정 · 실제 서버 개정">
++    <ScreenPanel title={presentation ? '업무 운영' : '서버 운영 공수·수요·재투입'}>
++      <ScreenNotice title={presentation ? '공수·수요 가정' : '합성 공수 가정 · 실제 서버 개정'}>
+         절약 가능 공수, 수요 정책, 계획 사건을 각각 저장합니다. 실제 실행 근거가 없는 단계는
+         실적으로 승격하지 않습니다.
+       </ScreenNotice>
+@@ -159,11 +251,22 @@
+         수용 비율
+         <input
+           value={q}
++          disabled={!!presentation && (!ready || command.busy)}
+           aria-invalid={!qValid}
+           aria-describedby={!qValid ? 'operating-q-error' : undefined}
+           onChange={(e) => setQ(e.target.value)}
+         />
+       </label>
++      {presentation && (
++        <label className={styles.form}>
++          재시도 비율
++          <input
++            disabled={!ready || command.busy}
++            value={retryFraction}
++            onChange={(e) => setRetryFraction(e.target.value)}
++          />
++        </label>
++      )}
+       {!qValid && (
+         <p role="alert" id="operating-q-error">
+           수용 비율은 0~1의 10진수로 입력해 주세요. 미확인은 0과 다릅니다.
+@@ -184,7 +287,7 @@
+         unavailableReason={
+           command.busy ? '요청을 처리하고 있습니다.' : '필요한 입력과 선행 저장을 확인해 주세요.'
+         }
+-        unavailable={command.busy || !!command.error || !qValid}
++        unavailable={command.busy || !!command.error || !qValid || (!!presentation && !ready)}
+         onClick={() => void saveModel()}
+       >
+         운영 공수 개정 저장
+@@ -197,10 +300,29 @@
+             : ''}
+         </p>
+       )}
++      {presentation && model && 'time' in model.summary && (
++        <dl>
++          {Object.entries(model.summary.time).map(([key, value]) => (
++            <div key={key}>
++              <dt>{presentationLabel(key)}</dt>
++              <dd>{presentationScalar(value)}</dd>
++            </div>
++          ))}
++        </dl>
++      )}
+       <p>
+-        API 단가 고정 자료 {b.operatingPriceReference.releaseId} · {b.operatingPriceReference.asOf}{' '}
+-        · {b.operatingPriceReference.sourceRef} · {b.operatingPriceReference.verification}.
+-        인건비·추가 비용은 합성 가정 USD 기준입니다.
++        {b.operatingPriceReference ? (
++          <>
++            API 단가 고정 자료 {b.operatingPriceReference.releaseId} ·{' '}
++            {b.operatingPriceReference.asOf} · {b.operatingPriceReference.sourceRef} ·{' '}
++            {b.operatingPriceReference.verification}.
++          </>
++        ) : (
++          '계산에는 이 운영 모델에 저장한 단가와 시간 가정을 사용합니다.'
++        )}
++        {presentation
++          ? '인건비와 추가 비용은 저장한 입력의 단위·통화를 따릅니다. 공수 차이는 현금 절감과 구분합니다.'
++          : '인건비·추가 비용은 합성 가정 USD 기준입니다.'}
+       </p>
+       <ScreenAction
+         unavailableReason={
+@@ -215,7 +337,7 @@
+         onClick={() =>
+           void command.run(async (signal) => {
+             if (!model) return
+-            const baseline = serverRef('modelBaseline') ?? model.revision.id
++            const baseline = reference('modelBaseline') ?? model.revision.id
+             const input = {
+               revisionIds: [...new Set([baseline, model.revision.id])],
+               baselineRevisionId: baseline,
+@@ -340,7 +462,7 @@
+         <select value={capacityId} onChange={(event) => setCapacityId(event.target.value)}>
+           {b.operatingFields.model.capacities.map((cap) => (
+             <option key={cap.id} value={cap.id}>
+-              {cap.capacitySourceId} · {cap.roleId}
++              {presentation ? cap.roleId : `${cap.capacitySourceId} · ${cap.roleId}`}
+             </option>
+           ))}
+         </select>
+@@ -350,20 +472,46 @@
+         {b.operatingFields.model.period.start} ~ {b.operatingFields.model.period.end}. 단계별 동일
+         공수를 합산하지 않습니다.
+       </p>
+-      <label className={styles.form}>
+-        재투입 대상 업무 ID
+-        <input
+-          value={targetServiceId}
+-          onChange={(event) => setTargetServiceId(event.target.value)}
+-        />
+-      </label>
+-      <label className={styles.form}>
+-        재투입 대상 고정 개정 ID
+-        <input
+-          value={targetRevisionId}
+-          onChange={(event) => setTargetRevisionId(event.target.value)}
+-        />
+-      </label>
++      {presentation && b.serviceOptions ? (
++        <label className={styles.form}>
++          재투입 대상 업무
++          <select
++            value={targetServiceId}
++            disabled={command.busy}
++            onChange={(event) => {
++              const selected = b.serviceOptions!.find((v) => v.entityId === event.target.value)
++              if (selected) {
++                setTargetServiceId(selected.entityId)
++                setTargetRevisionId(selected.revisionId)
++              }
++            }}
++          >
++            {b.serviceOptions.map((v) => (
++              <option key={v.entityId} value={v.entityId}>
++                {v.name}
++              </option>
++            ))}
++          </select>
++        </label>
++      ) : (
++        <>
++          {' '}
++          <label className={styles.form}>
++            재투입 대상 업무 ID
++            <input
++              value={targetServiceId}
++              onChange={(event) => setTargetServiceId(event.target.value)}
++            />
++          </label>
++          <label className={styles.form}>
++            재투입 대상 고정 개정 ID
++            <input
++              value={targetRevisionId}
++              onChange={(event) => setTargetRevisionId(event.target.value)}
++            />
++          </label>
++        </>
++      )}
+       <label className={styles.form}>
+         재투입 단계
+         <select
+--- a/src/app/enterprise/server/server-workspace-session.ts
++++ b/src/app/enterprise/server/server-workspace-session.ts
+@@ -7,25 +7,48 @@
+   PlatformApiClient,
+   PlatformApiError,
+ } from '@/infrastructure/api-client/platform-api-client'
+-export const localSyntheticToken = async () =>
+-  typeof window !== 'undefined' &&
+-  ['127.0.0.1', 'localhost'].includes(window.location.hostname) &&
+-  window.location.port === (process.env.NEXT_PUBLIC_ENTERPRISE_SYNTHETIC_PORT ?? '3188')
+-    ? 'synthetic-session'
+-    : null
++export const localSyntheticToken = async () => {
++  if (
++    typeof window === 'undefined' ||
++    window.location.protocol !== 'http:' ||
++    !['127.0.0.1', 'localhost'].includes(window.location.hostname)
++  )
++    return null
++  const ports = (process.env.NEXT_PUBLIC_ENTERPRISE_SYNTHETIC_PORT ?? '3188').split(',')
++  if (
++    ports.length > 5 ||
++    new Set(ports).size !== ports.length ||
++    ports.some((port) => !/^\d{4,5}$/.test(port) || Number(port) < 1024 || Number(port) > 65535)
++  )
++    return null
++  return ports.includes(window.location.port) ? 'synthetic-session' : null
++}
+ export const serverWorkspaceApi = new PlatformApiClient({ getToken: localSyntheticToken })
++function referenceKey(name: string) {
++  const query = new URL(window.location.href).searchParams
++  const keys = ['organizationId', 'dataMode', 'presentationSession', 'dataset', 'presentationCase']
++  if (
++    !query.has('presentationSession') &&
++    !query.has('presentationCase') &&
++    window.location.pathname !== '/enterprise/presentation'
++  )
++    return `enterprise-server-ref:${name}`
++  if (keys.some((k) => query.getAll(k).length !== 1 || !query.get(k))) return null
++  return `enterprise-server-ref:${keys.map((k) => encodeURIComponent(query.get(k)!)).join(':')}:${name}`
++}
+ /** 참조 ID만 보관한다. 결과·권한·금액은 방문할 때마다 서버에서 다시 받는다. */
+ export function rememberServerRef(name: string, id: string) {
+-  sessionStorage.setItem(`enterprise-server-ref:${name}`, id)
++  const key = referenceKey(name)
++  if (!key) throw new Error('현재 사례의 저장 문맥이 없습니다.')
++  sessionStorage.setItem(key, id)
+   const url = new URL(window.location.href)
+   url.searchParams.set(name, id)
+   window.history.replaceState(window.history.state, '', url)
+ }
+ export function serverRef(name: string) {
+-  return (
+-    new URL(window.location.href).searchParams.get(name) ??
+-    sessionStorage.getItem(`enterprise-server-ref:${name}`)
+-  )
++  const key = referenceKey(name)
++  if (!key) return null
++  return new URL(window.location.href).searchParams.get(name) ?? sessionStorage.getItem(key)
+ }
+ export function useServerCommand(clear: (error?: unknown) => void) {
+   const [busy, setBusy] = useState(false),
+--- a/src/app/enterprise/server/server-product-panel.tsx
++++ b/src/app/enterprise/server/server-product-panel.tsx
+@@ -1,4 +1,5 @@
+ 'use client'
++import { usePresentationEditGuard } from '@/presentation/enterprise/presentation-edit-guard'
+ import { ServerCommandErrorView } from '@/presentation/enterprise/server-command-error-view'
+ import { useWorkspaceShellContext } from './server-workspace-shell-context'
+ import { ServerProviderInputPanel } from './server-provider-input-panel'
+@@ -16,6 +17,8 @@
+ import { EnterpriseObservationRecordApiClient } from '@/infrastructure/api-client/enterprise-observation-record-api-client'
+ import type { Observations } from '@/application/enterprise/use-cases/observations'
+ import type { ServerWorkspaceBootstrap } from './server-workspace-types'
++import type { EnterpriseScope, EnterprisePeriod } from '@/domain/enterprise/context'
++import { usePresentationNavigation } from '@/presentation/enterprise/presentation-navigation-context'
+ import {
+   serverWorkspaceApi,
+   useServerCommand,
+@@ -32,8 +35,30 @@
+ import workspaceStyles from '@/presentation/enterprise/server-workspace.module.css'
+ const api = new EnterpriseObservationRecordApiClient(serverWorkspaceApi)
+ export function ServerProductPanel({ bootstrap: b }: { bootstrap: ServerWorkspaceBootstrap }) {
++  useWorkspaceShellContext(b)
++  return <ProductPanel bootstrap={b} />
++}
++export interface ProductBootstrap {
++  readonly scenario: { readonly tca: EnterpriseScope }
++  readonly serviceId: string
++  readonly planId?: string
++  readonly planRevisionId?: string
++  readonly measurement: {
++    readonly fields: {
++      readonly definitionRevisionId: string
++      readonly period: EnterprisePeriod
++      readonly sourceRevisionId?: string
++      readonly mappingRevisionId?: string
++      readonly revenueImportId?: string
++      readonly revenueEntityId?: string
++    }
++  }
++}
++export function ProductPanel({ bootstrap: b }: { readonly bootstrap: ProductBootstrap }) {
++  const presentation = usePresentationNavigation()
+   const scope = b.scenario.tca,
+     [view, setView] = useState<ObservationViewDto | null>(null),
++    [head, setHead] = useState<ObservationViewDto | null>(null),
+     [preview, setPreview] = useState<Awaited<ReturnType<Observations['commercialPreview']>> | null>(
+       null,
+     ),
+@@ -51,8 +76,15 @@
+     [baseFee, setBaseFee] = useState('0'),
+     [discount, setDiscount] = useState('0'),
+     [refund, setRefund] = useState('0'),
++    [conversion, setConversion] = useState(''),
++    [tiers, setTiers] = useState<
++      readonly { readonly upTo: string | null; readonly price: string }[]
++    >([]),
+     [overage, setOverage] = useState<'block' | 'charge'>('block')
+   const [fieldError, setFieldError] = useState('')
++  const [ready, setReady] = useState(false)
++  const [dirty, setDirty] = useState(false)
++  const [revenuePending, setRevenuePending] = useState(false)
+   const inputs = useRef<Record<string, HTMLInputElement | null>>({})
+   const validValues = useRef<Record<string, string>>({
+     '완료당 가격 가정': '1000',
+@@ -115,17 +147,23 @@
+   const providerCostLinked =
+     view?.revision.recordKind === 'commercial_plan' && !!view.revision.fields.providerInput
+   const clearStoredPlan = () => {
++    setReady(false)
+     if (providerCostLinked) {
+       setCost('')
+       setCostComplete(false)
+       validValues.current['상품 원가 가정'] = ''
+     }
+     setView(null)
++    setHead(null)
+     setPreview(null)
+   }
+   const command = useServerCommand(clearStoredPlan)
++  usePresentationEditGuard(dirty, command.busy)
+   const restoreStoredPlan = (v: ObservationViewDto) => {
+     setView(v)
++    setHead(v)
++    setReady(true)
++    setDirty(false)
+     if (v.revision.recordKind === 'commercial_plan') {
+       setCurrency(v.revision.fields.currency)
+       setPrice(v.revision.fields.price ?? '')
+@@ -141,6 +179,8 @@
+       setBaseFee(v.revision.fields.baseFee)
+       setDiscount(v.revision.fields.discount)
+       setRefund(v.revision.fields.refund)
++      setConversion(v.revision.fields.outcomeUnitsPerBillingUnit ?? '')
++      setTiers(v.revision.fields.priceTiers ?? [])
+       setOverage(v.revision.fields.overagePolicy)
+       validValues.current = {
+         '완료당 가격 가정': v.revision.fields.price ?? '',
+@@ -159,275 +199,400 @@
+     }
+   }
+   const load = async (signal: AbortSignal) => {
+-    const id = serverRef('commercialPlan')
++    const selected = serverRef('commercialPlan')
++    if (presentation && b.planId && selected && selected !== b.planId)
++      throw new Error('현재 사례와 다른 상품 참조입니다.')
++    const id = b.planId ?? selected
+     if (id) {
+-      const v = await api.read(scope, 'commercial_plan', id, undefined, signal)
++      const revisionId = presentation
++        ? (serverRef('commercialPlanRevision') ?? b.planRevisionId)
++        : undefined
++      const [v, currentHead] = await Promise.all([
++        api.read(scope, 'commercial_plan', id, revisionId, signal),
++        api.read(scope, 'commercial_plan', id, undefined, signal),
++      ])
+       signal.throwIfAborted()
+       restoreStoredPlan(v)
+-    }
++      setHead(currentHead)
++    } else setReady(!presentation)
+   }
+   useServerInitialLoad(load, command.run)
+-  useWorkspaceShellContext(b)
++  const controlsBusy = command.busy || (!!presentation && revenuePending)
++  if ([401, 403, 404].includes(command.errorDetails?.status ?? 0))
++    return (
++      <>
++        <ServerCommandErrorView error={command.error} details={command.errorDetails} />
++        <ScreenAction onClick={() => void command.run(load)}>
++          현재 권한으로 상품 다시 조회
++        </ScreenAction>
++      </>
++    )
+   return (
+     <>
+-      <ScreenPanel title="서버 상품 조건">
+-        <ScreenNotice title="사용자 가격 가정 · 합성 수요">
+-          청구 단위·포함량·초과 차단과 원가 확인 범위를 기록합니다. 합성 미리보기는 실제 매출이
+-          아닙니다.
+-        </ScreenNotice>
+-        <ServerCommandErrorView error={command.error} details={command.errorDetails} />
+-        {fieldError && (
+-          <p role="alert" id="commercial-field-error">
+-            {fieldError} 값을 확인해 주세요.{' '}
+-            {fieldError === '품질 비율'
+-              ? '0~1 범위가 필요합니다.'
+-              : '필수 값과 0 이상 소수 입력을 확인해 주세요.'}{' '}
+-            마지막 유효 입력을 복원했습니다.
++      <div onChangeCapture={() => setDirty(true)}>
++        <ScreenPanel title={presentation ? '상품 조건 변경' : '서버 상품 조건'}>
++          {presentation && revenuePending && (
++            <ScreenNotice title="매출 입력 확인 중">
++              매출 입력을 먼저 확정하거나 취소한 뒤 상품 조건을 변경해 주세요. 저장 전 입력은 매출
++              자료 다시 조회로 되돌릴 수 있습니다.
++            </ScreenNotice>
++          )}
++          <ScreenNotice
++            title={presentation ? '요금·수요·원가 가정' : '사용자 가격 가정 · 합성 수요'}
++          >
++            청구 단위·포함량·초과 차단과 원가 확인 범위를 기록합니다.{' '}
++            {presentation
++              ? '예상 결과는 관측 매출과 구분합니다.'
++              : '합성 미리보기는 실제 매출이 아닙니다.'}
++          </ScreenNotice>
++          <ServerCommandErrorView error={command.error} details={command.errorDetails} />
++          {fieldError && (
++            <p role="alert" id="commercial-field-error">
++              {fieldError} 값을 확인해 주세요.{' '}
++              {fieldError === '품질 비율'
++                ? '0~1 범위가 필요합니다.'
++                : '필수 값과 0 이상 소수 입력을 확인해 주세요.'}{' '}
++              마지막 유효 입력을 복원했습니다.
++            </p>
++          )}
++          <label className={styles.form}>
++            상품 원통화
++            <input
++              disabled={controlsBusy || !ready}
++              value={currency}
++              aria-invalid={fieldError === '상품 원통화'}
++              ref={(element) => {
++                inputs.current['상품 원통화'] = element
++              }}
++              onChange={(event) => {
++                setCurrency(event.target.value.toUpperCase())
++                setPreview(null)
++                setFieldError('')
++              }}
++            />
++          </label>
++          {fields.map(([label, value, set]) => (
++            <label className={styles.form} key={label}>
++              {presentation && label === '완료당 가격 가정' ? '청구 단위당 가격 가정' : label}
++              <input
++                value={value}
++                inputMode="decimal"
++                disabled={controlsBusy || !ready}
++                ref={(element) => {
++                  inputs.current[label] = element
++                }}
++                aria-invalid={fieldError === label}
++                aria-describedby={fieldError === label ? 'commercial-field-error' : undefined}
++                onChange={(event) => {
++                  if (valid(label, event.target.value))
++                    validValues.current[label] = event.target.value
++                  set(event.target.value)
++                  setFieldError('')
++                  setPreview(null)
++                }}
++              />
++            </label>
++          ))}
++          {presentation && view?.revision.recordKind === 'commercial_plan' && (
++            <>
++              <p>
++                청구 단위: {view.revision.fields.unit} · 청구 단위와 유효 결과의 대응을 별도로
++                확인합니다.
++              </p>
++              {view.revision.fields.unit !== 'effective_completion' && (
++                <label className={styles.form}>
++                  청구 단위 1개당 유효 결과 수
++                  <input
++                    inputMode="decimal"
++                    value={conversion}
++                    disabled={controlsBusy || !ready}
++                    onChange={(e) => {
++                      setConversion(e.target.value)
++                      setPreview(null)
++                    }}
++                  />
++                </label>
++              )}
++              {tiers.map((tier, index) => (
++                <fieldset key={index} disabled={controlsBusy || !ready}>
++                  <legend>사용량 요금 구간 {index + 1}</legend>
++                  {tier.upTo !== null ? (
++                    <label>
++                      누적 사용량 상한
++                      <input
++                        inputMode="decimal"
++                        value={tier.upTo}
++                        onChange={(e) => {
++                          setTiers(
++                            tiers.map((t, i) => (i === index ? { ...t, upTo: e.target.value } : t)),
++                          )
++                          setPreview(null)
++                        }}
++                      />
++                    </label>
++                  ) : (
++                    <p>이전 구간을 초과하는 나머지 사용량</p>
++                  )}
++                  <label>
++                    구간 단가 · {index + 1}
++                    <input
++                      inputMode="decimal"
++                      value={tier.price}
++                      onChange={(e) => {
++                        setTiers(
++                          tiers.map((t, i) => (i === index ? { ...t, price: e.target.value } : t)),
++                        )
++                        setPreview(null)
++                      }}
++                    />
++                  </label>
++                </fieldset>
++              ))}
++            </>
++          )}
++          <p>
++            지원·증분 비용·품질을 비우면 미확인으로 저장합니다. 실제 관측 매출과 실제 고객 지불
++            의사는 생성하지 않습니다.
+           </p>
+-        )}
+-        <label className={styles.form}>
+-          상품 원통화
+-          <input
+-            disabled={command.busy}
+-            value={currency}
+-            aria-invalid={fieldError === '상품 원통화'}
+-            ref={(element) => {
+-              inputs.current['상품 원통화'] = element
+-            }}
+-            onChange={(event) => {
+-              setCurrency(event.target.value.toUpperCase())
+-              setPreview(null)
+-              setFieldError('')
+-            }}
+-          />
+-        </label>
+-        {fields.map(([label, value, set]) => (
+-          <label className={styles.form} key={label}>
+-            {label}
++          <label className={styles.form}>
++            초과 처리 방식
++            <select
++              disabled={controlsBusy}
++              value={overage}
++              onChange={(event) => {
++                setOverage(event.target.value as typeof overage)
++                setPreview(null)
++              }}
++            >
++              <option value="block">처리 한도 차단</option>
++              <option value="charge">초과 사용 과금 가정</option>
++            </select>
++          </label>
++          <label className={workspaceStyles.checkboxLabel}>
+             <input
+-              value={value}
+-              inputMode="decimal"
+-              disabled={command.busy}
+-              ref={(element) => {
+-                inputs.current[label] = element
++              disabled={controlsBusy}
++              type="checkbox"
++              checked={supportIncluded}
++              onChange={(event) => {
++                setSupportIncluded(event.target.checked)
++                setPreview(null)
+               }}
+-              aria-invalid={fieldError === label}
+-              aria-describedby={fieldError === label ? 'commercial-field-error' : undefined}
+-              onChange={(event) => {
+-                if (valid(label, event.target.value))
+-                  validValues.current[label] = event.target.value
+-                set(event.target.value)
+-                setFieldError('')
++            />{' '}
++            지원 비용은 입력 원가에 이미 포함
++          </label>
++          <label className={workspaceStyles.checkboxLabel}>
++            <input
++              disabled={controlsBusy}
++              type="checkbox"
++              checked={costComplete}
++              onChange={(e) => {
++                setCostComplete(e.target.checked)
+                 setPreview(null)
+               }}
+             />
++            {presentation ? '입력 범위의 원가 확인' : '합성 범위의 완전 원가 가정 확인'}
+           </label>
+-        ))}
+-        <p>
+-          지원·증분 비용·품질을 비우면 미확인으로 저장합니다. 실제 관측 매출과 실제 고객 지불 의사는
+-          생성하지 않습니다.
+-        </p>
+-        <label className={styles.form}>
+-          초과 처리 방식
+-          <select
+-            disabled={command.busy}
+-            value={overage}
+-            onChange={(event) => {
+-              setOverage(event.target.value as typeof overage)
+-              setPreview(null)
++          <ScreenAction
++            unavailableReason={
++              controlsBusy
++                ? '요청을 처리하고 있습니다.'
++                : '필요한 입력과 선행 저장을 확인해 주세요.'
++            }
++            unavailable={controlsBusy || !!command.error || !ready}
++            onClick={() => {
++              if (!validate()) return
++              void command.run(async (signal) => {
++                let segmentId =
++                  view?.revision.recordKind === 'commercial_plan'
++                    ? view.revision.segmentRevisionId
++                    : serverRef('segmentRevision')
++                if (!segmentId) {
++                  const fields = {
++                    recordKind: 'customer_segment' as const,
++                    serviceId: b.serviceId,
++                    name: '합성 문의 고객군',
++                    description: '개인정보 없는 시연 수요 가정',
++                    syntheticDependency: true,
++                  }
++                  const s = await api.revise(
++                    scope,
++                    { fields, expectedRevisionId: null, expectedGeneration: 0 },
++                    command.key('segment', fields),
++                    signal,
++                  )
++                  segmentId = s.revision.id
++                  rememberServerRef('segmentRevision', segmentId)
++                }
++                const fields: Extract<ObservationFields, { recordKind: 'commercial_plan' }> = {
++                  recordKind: 'commercial_plan',
++                  serviceId: b.serviceId,
++                  segmentRevisionId: segmentId,
++                  definitionRevisionId: b.measurement.fields.definitionRevisionId,
++                  syntheticDependency: true,
++                  fields: {
++                    ...(view?.revision.recordKind === 'commercial_plan'
++                      ? view.revision.fields
++                      : {}),
++                    period:
++                      view?.revision.recordKind === 'commercial_plan'
++                        ? view.revision.fields.period
++                        : b.measurement.fields.period,
++                    unit:
++                      view?.revision.recordKind === 'commercial_plan'
++                        ? view.revision.fields.unit
++                        : 'effective_completion',
++                    currency,
++                    demand: demand.trim() || null,
++                    price: price.trim() || null,
++                    priceBasis:
++                      view?.revision.recordKind === 'commercial_plan'
++                        ? view.revision.fields.priceBasis
++                        : 'user_assumption',
++                    qualityRate: qualityRate.trim() || null,
++                    includedUnits,
++                    overagePolicy: overage,
++                    unitLimit: limit.trim() || null,
++                    baseFee,
++                    discount,
++                    refund,
++                    supportCost: supportCost.trim() || null,
++                    cost: { amount: cost, complete: costComplete, supportIncluded },
++                    incrementalCost: incrementalCost.trim() || null,
++                    ...(presentation
++                      ? { outcomeUnitsPerBillingUnit: conversion.trim() || null }
++                      : {}),
++                    ...(tiers.length ? { priceTiers: tiers } : {}),
++                    ...(view?.revision.recordKind === 'commercial_plan' &&
++                    view.revision.fields.providerInput
++                      ? { providerInput: view.revision.fields.providerInput }
++                      : {}),
++                  },
++                }
++                const input = {
++                  fields,
++                  ...(view ? { entityId: view.revision.entityId } : {}),
++                  expectedRevisionId: head?.revision.id ?? view?.revision.id ?? null,
++                  expectedGeneration: head?.generation ?? view?.generation ?? 0,
++                }
++                const v = await api.revise(
++                  scope,
++                  input,
++                  command.key('commercial-plan', input),
++                  signal,
++                )
++                signal.throwIfAborted()
++                restoreStoredPlan(v)
++                setPreview(null)
++                rememberServerRef('commercialPlan', v.revision.entityId)
++                rememberServerRef('commercialPlanRevision', v.revision.id)
++              })
+             }}
+           >
+-            <option value="block">처리 한도 차단</option>
+-            <option value="charge">초과 사용 과금 가정</option>
+-          </select>
+-        </label>
+-        <label className={workspaceStyles.checkboxLabel}>
+-          <input
+-            disabled={command.busy}
+-            type="checkbox"
+-            checked={supportIncluded}
+-            onChange={(event) => {
+-              setSupportIncluded(event.target.checked)
+-              setPreview(null)
+-            }}
+-          />{' '}
+-          지원 비용은 입력 원가에 이미 포함
+-        </label>
+-        <label className={workspaceStyles.checkboxLabel}>
+-          <input
+-            disabled={command.busy}
+-            type="checkbox"
+-            checked={costComplete}
+-            onChange={(e) => {
+-              setCostComplete(e.target.checked)
+-              setPreview(null)
+-            }}
+-          />
+-          합성 범위의 완전 원가 가정 확인
+-        </label>
+-        <ScreenAction
+-          unavailableReason={
+-            command.busy ? '요청을 처리하고 있습니다.' : '필요한 입력과 선행 저장을 확인해 주세요.'
++            상품 조건 개정 저장
++          </ScreenAction>
++          <ScreenAction
++            unavailableReason={
++              controlsBusy
++                ? '요청을 처리하고 있습니다.'
++                : '필요한 입력과 선행 저장을 확인해 주세요.'
++            }
++            unavailable={controlsBusy || !view || !ready || (!!presentation && dirty)}
++            onClick={() =>
++              void command.run(async (signal) => {
++                if (!view) return
++                const p = await api.commercialPreview(scope, view.revision.id, signal)
++                signal.throwIfAborted()
++                setPreview(p)
++              })
++            }
++          >
++            서버 상품 조건 미리보기
++          </ScreenAction>
++          {view && (
++            <p data-testid="commercial-plan-revision">
++              상품 고정 개정 {view.revision.id} · 세대 {view.generation}
++              {!presentation && ' · 합성 의존'}
++            </p>
++          )}
++          {preview &&
++            view?.revision.recordKind === 'commercial_plan' &&
++            preview.planRevisionId === view.revision.id && (
++              <div data-testid="commercial-preview">
++                <p>상품 고정 조건 {preview.planRevisionId} · 저장 개정으로 계산 · 실제 매출 아님</p>
++                <p>
++                  지원 비용 가정 {view.revision.fields.supportCost ?? '미확인'} · 원가 포함{' '}
++                  {view.revision.fields.cost.supportIncluded ? '예' : '아니오'} · 증분 비용{' '}
++                  {view.revision.fields.incrementalCost ?? '미확인'} · 품질{' '}
++                  {view.revision.fields.qualityRate ?? '미확인'} · 실제 관측 매출 없음
++                </p>
++                {preview.result.status === 'unknown' ? (
++                  <p>미산정 · {preview.result.reasonCode}</p>
++                ) : (
++                  <>
++                    <p>
++                      제공 {preview.result.deliveredUnits} {preview.result.unit} · 예상 매출{' '}
++                      {preview.result.expectedRevenue} {preview.result.currency}
++                    </p>
++                    <p>
++                      범위 차익 {preview.result.scopeMargin} · 단위 원가{' '}
++                      {preview.result.unitCost ?? '분모 없음'} · 지원 비용{' '}
++                      {preview.result.supportStatus}
++                    </p>
++                  </>
++                )}
++              </div>
++            )}
++
++          <ScreenAction
++            unavailableReason={
++              controlsBusy
++                ? '요청을 처리하고 있습니다.'
++                : '필요한 입력과 선행 저장을 확인해 주세요.'
++            }
++            unavailable={controlsBusy}
++            onClick={() => void command.run(load)}
++          >
++            현재 권한으로 상품 다시 조회
++          </ScreenAction>
++        </ScreenPanel>
++      </div>
++      {(!presentation ||
++        (view?.revision.recordKind === 'commercial_plan' &&
++          !!view.revision.fields.providerInput)) && (
++        <ServerProviderInputPanel
++          scope={scope}
++          period={
++            view?.revision.recordKind === 'commercial_plan'
++              ? view.revision.fields.period
++              : b.measurement.fields.period
+           }
+-          unavailable={command.busy || !!command.error}
+-          onClick={() => {
+-            if (!validate()) return
+-            void command.run(async (signal) => {
+-              let segmentId = serverRef('segmentRevision')
+-              if (!segmentId) {
+-                const fields = {
+-                  recordKind: 'customer_segment' as const,
+-                  serviceId: b.serviceId,
+-                  name: '합성 문의 고객군',
+-                  description: '개인정보 없는 시연 수요 가정',
+-                  syntheticDependency: true,
+-                }
+-                const s = await api.revise(
+-                  scope,
+-                  { fields, expectedRevisionId: null, expectedGeneration: 0 },
+-                  command.key('segment', fields),
+-                  signal,
+-                )
+-                segmentId = s.revision.id
+-                rememberServerRef('segmentRevision', segmentId)
+-              }
+-              const fields: Extract<ObservationFields, { recordKind: 'commercial_plan' }> = {
+-                recordKind: 'commercial_plan',
+-                serviceId: b.serviceId,
+-                segmentRevisionId: segmentId,
+-                definitionRevisionId: b.measurement.fields.definitionRevisionId,
+-                syntheticDependency: true,
+-                fields: {
+-                  period: b.measurement.fields.period,
+-                  unit: 'effective_completion',
+-                  currency,
+-                  demand: demand.trim() || null,
+-                  price: price.trim() || null,
+-                  priceBasis: 'user_assumption',
+-                  qualityRate: qualityRate.trim() || null,
+-                  includedUnits,
+-                  overagePolicy: overage,
+-                  unitLimit: limit.trim() || null,
+-                  baseFee,
+-                  discount,
+-                  refund,
+-                  supportCost: supportCost.trim() || null,
+-                  cost: { amount: cost, complete: costComplete, supportIncluded },
+-                  incrementalCost: incrementalCost.trim() || null,
+-                  ...(view?.revision.recordKind === 'commercial_plan' &&
+-                  view.revision.fields.providerInput
+-                    ? { providerInput: view.revision.fields.providerInput }
+-                    : {}),
+-                },
+-              }
+-              const input = {
+-                fields,
+-                ...(view ? { entityId: view.revision.entityId } : {}),
+-                expectedRevisionId: view?.revision.id ?? null,
+-                expectedGeneration: view?.generation ?? 0,
+-              }
+-              const v = await api.revise(
+-                scope,
+-                input,
+-                command.key('commercial-plan', input),
+-                signal,
+-              )
+-              signal.throwIfAborted()
+-              setView(v)
+-              setPreview(null)
+-              rememberServerRef('commercialPlan', v.revision.entityId)
+-            })
++          currency={currency}
++          commercial={view}
++          parentBusy={controlsBusy || (!!presentation && dirty)}
++          onCommercial={(saved) => {
++            restoreStoredPlan(saved)
++            setPreview(null)
+           }}
+-        >
+-          상품 조건 개정 저장
+-        </ScreenAction>
+-        <ScreenAction
+-          unavailableReason={
+-            command.busy ? '요청을 처리하고 있습니다.' : '필요한 입력과 선행 저장을 확인해 주세요.'
+-          }
+-          unavailable={command.busy || !view}
+-          onClick={() =>
+-            void command.run(async (signal) => {
+-              if (!view) return
+-              const p = await api.commercialPreview(scope, view.revision.id, signal)
+-              signal.throwIfAborted()
+-              setPreview(p)
+-            })
+-          }
+-        >
+-          서버 상품 조건 미리보기
+-        </ScreenAction>
+-        {view && (
+-          <p data-testid="commercial-plan-revision">
+-            상품 고정 개정 {view.revision.id} · 세대 {view.generation} · 합성 의존
+-          </p>
+-        )}
+-        {preview &&
+-          view?.revision.recordKind === 'commercial_plan' &&
+-          preview.planRevisionId === view.revision.id && (
+-            <div data-testid="commercial-preview">
+-              <p>상품 고정 조건 {preview.planRevisionId} · 저장 개정으로 계산 · 실제 매출 아님</p>
+-              <p>
+-                지원 비용 가정 {view.revision.fields.supportCost ?? '미확인'} · 원가 포함{' '}
+-                {view.revision.fields.cost.supportIncluded ? '예' : '아니오'} · 증분 비용{' '}
+-                {view.revision.fields.incrementalCost ?? '미확인'} · 품질{' '}
+-                {view.revision.fields.qualityRate ?? '미확인'} · 실제 관측 매출 없음
+-              </p>
+-              {preview.result.status === 'unknown' ? (
+-                <p>미산정 · {preview.result.reasonCode}</p>
+-              ) : (
+-                <>
+-                  <p>
+-                    제공 {preview.result.deliveredUnits} {preview.result.unit} · 예상 매출{' '}
+-                    {preview.result.expectedRevenue} {preview.result.currency}
+-                  </p>
+-                  <p>
+-                    범위 차익 {preview.result.scopeMargin} · 단위 원가{' '}
+-                    {preview.result.unitCost ?? '분모 없음'} · 지원 비용{' '}
+-                    {preview.result.supportStatus}
+-                  </p>
+-                </>
+-              )}
+-            </div>
+-          )}
+-
+-        <ScreenAction
+-          unavailableReason={
+-            command.busy ? '요청을 처리하고 있습니다.' : '필요한 입력과 선행 저장을 확인해 주세요.'
+-          }
+-          unavailable={command.busy}
+-          onClick={() => void command.run(load)}
+-        >
+-          현재 권한으로 상품 다시 조회
+-        </ScreenAction>
+-      </ScreenPanel>
+-      <ServerProviderInputPanel
+-        scope={scope}
+-        period={
+-          view?.revision.recordKind === 'commercial_plan'
+-            ? view.revision.fields.period
+-            : b.measurement.fields.period
+-        }
+-        currency={currency}
+-        commercial={view}
+-        parentBusy={command.busy}
+-        onCommercial={(saved) => {
+-          restoreStoredPlan(saved)
+-          setPreview(null)
+-        }}
+-        onAccessFailure={() => {
+-          if (providerCostLinked) clearStoredPlan()
+-        }}
+-      />
+-      {view?.revision.recordKind === 'commercial_plan' && (
+-        <ServerProductRevenuePanel
+-          key={view.revision.id}
+-          scope={scope}
+-          plan={view.revision}
+-          initialSourceRevisionId={b.measurement.fields.sourceRevisionId}
+-          mappingRevisionId={b.measurement.fields.mappingRevisionId}
++          onAccessFailure={() => {
++            if (providerCostLinked) clearStoredPlan()
++          }}
+         />
+       )}
++      {view?.revision.recordKind === 'commercial_plan' &&
++        b.measurement.fields.sourceRevisionId &&
++        b.measurement.fields.mappingRevisionId && (
++          <ServerProductRevenuePanel
++            key={view.revision.id}
++            scope={scope}
++            plan={view.revision}
++            initialSourceRevisionId={b.measurement.fields.sourceRevisionId}
++            mappingRevisionId={b.measurement.fields.mappingRevisionId}
++            initialImportId={b.measurement.fields.revenueImportId}
++            initialEntityId={b.measurement.fields.revenueEntityId}
++            parentBusy={command.busy || (!!presentation && dirty)}
++            onPendingChange={presentation ? setRevenuePending : undefined}
++          />
++        )}
+     </>
+   )
+ }
+--- a/src/app/enterprise/server/server-investment-panel.tsx
++++ b/src/app/enterprise/server/server-investment-panel.tsx
+@@ -627,7 +627,7 @@
+       {view && (
+         <ServerInvestmentWorkflowsPanel
+           parentBusy={command.busy || dirty || blocked}
+-          bootstrap={b}
++          bootstrap={{ ...b, ledgerScenario: b.scenario }}
+           view={view}
+           kind={kind}
+           evaluation={evaluation}
+--- a/src/app/enterprise/server/server-investment-workflows-panel.tsx
++++ b/src/app/enterprise/server/server-investment-workflows-panel.tsx
+@@ -5,6 +5,7 @@
+ import { ServerContractPrepaymentPanel } from './server-contract-prepayment-panel'
+ import { ServerSharedResourceLedgerPanel } from './server-shared-resource-ledger-panel'
+ import { useState, useRef } from 'react'
++import { usePresentationNavigation } from '@/presentation/enterprise/presentation-navigation-context'
+ import { editorNonNegative } from '@/application/enterprise/ui-number-input'
+ import {
+   EnterpriseInvestmentWorkflowsApiClient,
+@@ -20,7 +21,7 @@
+   InvestmentServerView,
+   PortfolioServerEvaluation,
+ } from '@/infrastructure/api-client/enterprise-investment-api-client'
+-import type { ServerWorkspaceBootstrap } from './server-workspace-types'
++import type { EnterpriseScope } from '@/domain/enterprise/context'
+ import {
+   serverWorkspaceApi,
+   useServerCommand,
+@@ -38,6 +39,8 @@
+ import { ServerCommandRecovery } from '@/presentation/enterprise/server-command-recovery'
+ import { InvestmentComparisonResult } from '@/presentation/enterprise/investment-comparison-result'
+ import styles from '@/presentation/enterprise/screens.module.css'
++import type { InvestmentBudgetTarget } from '@/application/enterprise/dtos/investment-command-options'
++import { usePresentationEditGuard } from '@/presentation/enterprise/presentation-edit-guard'
+ const api = new EnterpriseInvestmentWorkflowsApiClient(serverWorkspaceApi)
+ const approvalBasisLabels = {
+   cash: '현금 지출',
+@@ -61,15 +64,26 @@
+   selection,
+   onRevision,
+   parentBusy,
++  budgetTargets,
+ }: {
+   readonly parentBusy: boolean
+-  readonly bootstrap: ServerWorkspaceBootstrap
++  readonly budgetTargets?: readonly InvestmentBudgetTarget[]
++  readonly bootstrap: {
++    readonly scenario: { readonly tca: EnterpriseScope }
++    readonly operatingService: { readonly revision: { readonly id: string } }
++    readonly projectId?: string
++    readonly contractChoices?: readonly InvestmentServerView[]
++    readonly transitionAsOf?: string
++    readonly initialAllocation?: InvestmentAllocation
++    readonly ledgerScenario?: import('@/application/tca/documents').ScenarioInput7
++  }
+   readonly view: InvestmentServerView
+   readonly kind: 'resource' | 'contract' | 'portfolio'
+   readonly evaluation: PortfolioServerEvaluation | null
+   readonly selection: Selection
+   readonly onRevision: (view: InvestmentServerView) => void
+ }) {
++  const presentation = usePresentationNavigation()
+   const scope = b.scenario.tca,
+     revision = view.revision
+   const [allocation, setAllocation] = useState<InvestmentAllocation | null>(null),
+@@ -87,6 +101,12 @@
+     [sourceChoices, setSourceChoices] = useState<
+       Record<string, { kind: 'direct' | 'shared'; removed: boolean; removable: boolean | null }>
+     >({})
++  const [allocationPolicy, setAllocationPolicy] = useState<'fixed_ratio' | 'weighted'>(
++      'fixed_ratio',
++    ),
++    [extraRecipients, setExtraRecipients] = useState<
++      { serviceRevisionId: string; weight: string }[]
++    >([])
+   const [approvalLimit, setApprovalLimit] = useState(''),
+     [approvalReason, setApprovalReason] = useState(''),
+     [approvalConditions, setApprovalConditions] = useState(''),
+@@ -97,7 +117,7 @@
+   const [reserveAmount, setReserveAmount] = useState(''),
+     [allocationId, setAllocationId] = useState(''),
+     [baselineId, setBaselineId] = useState(''),
+-    [projectId, setProjectId] = useState(b.projectId),
++    [projectId, setProjectId] = useState(b.projectId ?? ''),
+     [mappingId, setMappingId] = useState(''),
+     [mapping, setMapping] = useState<BaselineMapping | null>(null)
+   const command = useServerCommand(() => {
+@@ -163,11 +183,14 @@
+         ),
+       )
+     }
+-    const id = serverRef(`allocationRevision-${view.identity.id}`)
++    const id =
++      serverRef(`allocationRevision-${view.identity.id}`) ?? b.initialAllocation?.revision.id
+     if (kind === 'resource' && id) {
+       const v = await api.readAllocation(scope, id, signal)
+       signal.throwIfAborted()
+       setAllocation(v)
++      setAllocationPolicy(v.revision.policy.kind)
++      setExtraRecipients(v.revision.recipients.slice(2).map((r) => ({ ...r })))
+       if (v.revision.recipients[0]) {
+         setRecipientA(v.revision.recipients[0].serviceRevisionId)
+         setWeightA(v.revision.recipients[0].weight)
+@@ -190,6 +213,10 @@
+   }
+   useServerInitialLoad(read, command.run)
+   const blocked = parentBusy || command.busy
++  usePresentationEditGuard(
++    !!(approvalLimit || approvalReason || approvalConditions || reserveAmount),
++    command.busy,
++  )
+   const selectedBudgetLink = budgetState
+       ? (budgetState.links.find(
+           (link) => link.allocationId === allocationId && link.status !== 'superseded',
+@@ -201,6 +228,8 @@
+     evaluation?.document.result.status === 'feasible' &&
+     evaluation.document.result.costScope === 'full_tca' &&
+     !!selection &&
++    selection.evaluationRunId === evaluation?.id &&
++    selection.fingerprint === evaluation?.document.fingerprint &&
+     (selection.disposition === undefined || selection.disposition === 'selected')
+   const approvalCost = evaluation?.document.result.costs[approvalBasis]
+   const approvalAmountReady =
+@@ -236,12 +265,27 @@
+           )}
+           <>
+             <label className={styles.form}>
++              배부 방식
++              <select
++                value={allocationPolicy}
++                disabled={blocked}
++                onChange={(e) => {
++                  setAllocationPolicy(e.target.value as typeof allocationPolicy)
++                  setResourceResult(null)
++                }}
++              >
++                <option value="fixed_ratio">고정 비율 · 남은 금액은 미배분</option>
++                <option value="weighted">가중치 · 원천 금액 전체 배부</option>
++              </select>
++            </label>
++            <label className={styles.form}>
+               배부 업무 A 고정 개정
+               <select value={recipientA} onChange={(event) => setRecipientA(event.target.value)}>
+                 <option value="">같은 기간 업무 선택</option>
+                 {services.map((item) => (
+                   <option key={item.revision.id} value={item.revision.id}>
+-                    {item.revision.name} · {item.revision.id}
++                    {item.revision.name}
++                    {!presentation && ` · ${item.revision.id}`}
+                   </option>
+                 ))}
+               </select>
+@@ -258,7 +302,8 @@
+                   .filter((item) => item.revision.id !== recipientA)
+                   .map((item) => (
+                     <option key={item.revision.id} value={item.revision.id}>
+-                      {item.revision.name} · {item.revision.id}
++                      {item.revision.name}
++                      {!presentation && ` · ${item.revision.id}`}
+                     </option>
+                   ))}
+               </select>
+@@ -267,6 +312,64 @@
+               배부 비율 · 업무 B
+               <input value={weightB} onChange={(event) => setWeightB(event.target.value)} />
+             </label>
++            {extraRecipients.map((recipient, index) => (
++              <fieldset key={index}>
++                <legend>추가 배부 업무 {index + 3}</legend>
++                <label className={styles.form}>
++                  배부 업무 · {index + 3}
++                  <select
++                    value={recipient.serviceRevisionId}
++                    disabled={blocked}
++                    onChange={(e) => {
++                      setExtraRecipients(
++                        extraRecipients.map((r, i) =>
++                          i === index ? { ...r, serviceRevisionId: e.target.value } : r,
++                        ),
++                      )
++                      setResourceResult(null)
++                    }}
++                  >
++                    <option value="">업무 선택</option>
++                    {services.map((s) => (
++                      <option key={s.revision.id} value={s.revision.id}>
++                        {s.revision.name}
++                      </option>
++                    ))}
++                  </select>
++                </label>
++                <label className={styles.form}>
++                  배부 값 · {index + 3}
++                  <input
++                    value={recipient.weight}
++                    disabled={blocked}
++                    onChange={(e) => {
++                      setExtraRecipients(
++                        extraRecipients.map((r, i) =>
++                          i === index ? { ...r, weight: e.target.value } : r,
++                        ),
++                      )
++                      setResourceResult(null)
++                    }}
++                  />
++                </label>
++                <button
++                  type="button"
++                  disabled={blocked}
++                  onClick={() => setExtraRecipients(extraRecipients.filter((_, i) => i !== index))}
++                >
++                  배부 업무 제거
++                </button>
++              </fieldset>
++            ))}
++            <button
++              type="button"
++              disabled={blocked || extraRecipients.length >= 10}
++              onClick={() =>
++                setExtraRecipients([...extraRecipients, { serviceRevisionId: '', weight: '1' }])
++              }
++            >
++              배부 업무 추가
++            </button>
+             <ScreenAction
+               unavailable={
+                 blocked ||
+@@ -281,10 +384,11 @@
+                   const fields = {
+                     poolRevisionId: revision.id,
+                     sourceCostLineId: revision.costLines[0]!.id,
+-                    policy: { kind: 'fixed_ratio' as const, minorUnit: '1' },
++                    policy: { kind: allocationPolicy, minorUnit: '1' },
+                     recipients: [
+                       { serviceRevisionId: recipientA, weight: weightA },
+                       { serviceRevisionId: recipientB, weight: weightB },
++                      ...extraRecipients,
+                     ],
+                   }
+                   const current =
+@@ -335,7 +439,9 @@
+                 <ScreenTable label="고정 공유 비용 배부" headings={['업무 고정 개정', '배부 금액']}>
+                   {allocation.result.allocations.map((row) => (
+                     <tr key={row.id}>
+-                      <th scope="row">{row.id}</th>
++                      <th scope="row">
++                        {services.find((s) => s.revision.id === row.id)?.revision.name ?? row.id}
++                      </th>
+                       <td>
+                         {row.amount.amount} {row.amount.currency}
+                       </td>
+@@ -346,13 +452,15 @@
+                   원천 합계 {allocation.result.total.amount} {allocation.result.total.currency} ·
+                   미배분 {allocation.result.unallocated.amount}
+                 </p>
+-                <ServerSharedResourceLedgerPanel
+-                  bootstrap={b}
+-                  poolId={view.identity.id}
+-                  poolRevisionId={revision.id}
+-                  allocationRevisionId={allocation.revision.id}
+-                  parentBusy={blocked}
+-                />
++                {b.ledgerScenario && (
++                  <ServerSharedResourceLedgerPanel
++                    bootstrap={{ scenario: b.ledgerScenario }}
++                    poolId={view.identity.id}
++                    poolRevisionId={revision.id}
++                    allocationRevisionId={allocation.revision.id}
++                    parentBusy={blocked}
++                  />
++                )}
+               </>
+             )}
+             {revision.costLines.map((line, index) => {
+@@ -423,7 +531,9 @@
+                           }}
+                         >
+                           <option value="unknown">미확인</option>
+-                          <option value="yes">제거 가능 합성 가정</option>
++                          <option value="yes">
++                            {presentation ? '제거 가능 가정' : '제거 가능 합성 가정'}
++                          </option>
+                           <option value="no">제거 불가</option>
+                         </select>
+                       </label>
+@@ -493,6 +603,8 @@
+             scope={scope}
+             contract={revision}
+             parentBusy={parentBusy || command.busy}
++            options={b.contractChoices?.map((v) => v.revision).filter((v) => 'paymentEvents' in v)}
++            initialAsOf={b.transitionAsOf}
+           />
+         </>
+       )}
+@@ -555,7 +667,8 @@
+             </>
+           )}
+           <ScreenNotice title="선택과 승인·예산은 별도입니다">
+-            미확인·직접비만 확인한 고정 평가를 승인하지 않습니다. 합성 승인·예산 기록은 실제
++            미확인·직접비만 확인한 고정 평가를 승인하지 않습니다.{' '}
++            {presentation ? '승인·예산 기록은 실제' : '합성 승인·예산 기록은 실제'}
+             집행·지급·고객 효과가 아닙니다.
+           </ScreenNotice>
+           <label className={styles.form}>
+@@ -643,7 +756,7 @@
+           )}
+           <ScreenDialog
+             open={approvalDialog}
+-            title="합성 투자 승인 저장 확인"
++            title={presentation ? '투자 승인 저장 확인' : '합성 투자 승인 저장 확인'}
+             onCancel={() => setApprovalDialog(false)}
+           >
+             <p>
+@@ -683,22 +796,32 @@
+                     scope,
+                     view.identity.id,
+                     input,
+-                    command.key('authorize', input),
++                    command.key('authorize', {
++                      input,
++                      currentBudgetLinks: budgetState?.links.map(({ id, status }) => ({
++                        id,
++                        status,
++                      })),
++                    }),
+                     signal,
+                   )
+                   signal.throwIfAborted()
+                   await readPortfolioState(signal)
++                  setApprovalLimit('')
++                  setApprovalReason('')
++                  setApprovalConditions('')
+                 })
+               }}
+             >
+-              합성 투자 승인 저장
++              {presentation ? '투자 승인 저장' : '합성 투자 승인 저장'}
+             </ScreenAction>
+           </ScreenDialog>
+           {authorization && (
+             <section aria-label="현재 고정 투자 승인">
+               <p data-testid="investment-authorization">
+-                합성 투자 승인 {authorization.id} · {authorization.budgetBasis} ·{' '}
+-                {authorization.limit.amount} {authorization.limit.currency} · {authorization.reason}
++                {presentation ? '투자 승인' : '합성 투자 승인'} {authorization.id} ·{' '}
++                {authorization.budgetBasis} · {authorization.limit.amount}{' '}
++                {authorization.limit.currency} · {authorization.reason}
+               </p>
+               <p data-testid="investment-authorization-target">
+                 승인 대상 조합 개정 {authorization.portfolioRevisionId} · 평가{' '}
+@@ -834,45 +957,83 @@
+                 await readPortfolioState(signal, v.link.allocationId)
+                 signal.throwIfAborted()
+                 setBudget(v)
++                setReserveAmount('')
+               })
+             }
+           >
+             승인 한도에서 예산 가정 예약
+           </ScreenAction>
+-          <label className={styles.form}>
+-            예산 기준선 ID
+-            <input value={baselineId} onChange={(event) => setBaselineId(event.target.value)} />
+-          </label>
+-          <label className={styles.form}>
+-            예산 프로젝트 ID
+-            <input value={projectId} onChange={(event) => setProjectId(event.target.value)} />
+-          </label>
+-          <ServerBaselineMappingEditor
+-            scope={scope}
+-            projectId={projectId}
+-            period={authorization?.period ?? revision.period}
+-            currency={revision.currency}
+-            budgetBasis={authorization?.budgetBasis ?? 'period_cost'}
+-            parentBusy={blocked}
+-            onSaved={(fixed) => {
+-              setMapping(fixed)
+-              setMappingId(fixed.id)
+-              setBaselineId(fixed.baselineId)
+-              setProjectId(fixed.projectId)
+-              rememberServerRef(`baselineMapping-${view.identity.id}`, fixed.id)
+-            }}
+-          />
+-          <label className={styles.form}>
+-            기간·비용 기준 매핑 고정 개정
+-            <input
+-              disabled={blocked}
+-              value={mappingId}
+-              onChange={(event) => {
+-                setMappingId(event.target.value)
+-                setMapping(null)
+-              }}
+-            />
+-          </label>
++          {presentation && budgetTargets && (
++            <label className={styles.form}>
++              예산 연결 대상
++              <select
++                disabled={blocked}
++                value={String(
++                  budgetTargets.findIndex(
++                    (target) => target.baselineId === baselineId && target.projectId === projectId,
++                  ),
++                )}
++                onChange={(e) => {
++                  const target = budgetTargets[Number(e.target.value)]
++                  if (!target) return
++                  setBaselineId(target.baselineId)
++                  setProjectId(target.projectId)
++                  setMappingId(target.periodMappingRevisionId ?? '')
++                  setMapping(null)
++                }}
++              >
++                <option value="-1">예산 원본을 선택하세요</option>
++                {budgetTargets.map((target, index) => (
++                  <option
++                    key={target.baselineId + ':' + target.periodMappingRevisionId}
++                    value={index}
++                  >
++                    {target.projectName} · {target.amount?.amount ?? '금액 미확인'}{' '}
++                    {target.amount?.currency ?? ''}
++                  </option>
++                ))}
++              </select>
++            </label>
++          )}
++          <details open={!presentation}>
++            <summary>예산 원본·기간 매핑·고정 참조</summary>
++            <label className={styles.form}>
++              예산 기준선 ID
++              <input value={baselineId} onChange={(event) => setBaselineId(event.target.value)} />
++            </label>
++            <label className={styles.form}>
++              예산 프로젝트 ID
++              <input value={projectId} onChange={(event) => setProjectId(event.target.value)} />
++            </label>
++            {(!presentation || !!projectId) && (
++              <ServerBaselineMappingEditor
++                scope={scope}
++                projectId={projectId}
++                period={authorization?.period ?? revision.period}
++                currency={revision.currency}
++                budgetBasis={authorization?.budgetBasis ?? 'period_cost'}
++                parentBusy={blocked}
++                onSaved={(fixed) => {
++                  setMapping(fixed)
++                  setMappingId(fixed.id)
++                  setBaselineId(fixed.baselineId)
++                  setProjectId(fixed.projectId)
++                  rememberServerRef(`baselineMapping-${view.identity.id}`, fixed.id)
++                }}
++              />
++            )}
++            <label className={styles.form}>
++              기간·비용 기준 매핑 고정 개정
++              <input
++                disabled={blocked}
++                value={mappingId}
++                onChange={(event) => {
++                  setMappingId(event.target.value)
++                  setMapping(null)
++                }}
++              />
++            </label>
++          </details>
+           <ScreenAction
+             unavailable={blocked || !mappingId.trim()}
+             unavailableReason={
+@@ -887,7 +1048,7 @@
+               })
+             }
+           >
+-            현재 권한으로 기간·비용 매핑 조회
++            {presentation ? '선택한 예산 근거 확인' : '현재 권한으로 기간·비용 매핑 조회'}
+           </ScreenAction>
+           {mapping && (
+             <section aria-label="고정 예산 기간·비용 매핑">
+--- a/src/app/enterprise/presentation/hub-client.tsx
++++ b/src/app/enterprise/presentation/hub-client.tsx
+@@ -22,6 +22,7 @@
+   presentationBusinessValue,
+ } from '@/presentation/enterprise/presentation-values'
+ import styles from './hub.module.css'
++import { PresentationCaseEditor, presentationEditorHref } from './case-editor'
+ function compact(value: unknown) {
+   if (!value || typeof value !== 'object' || Array.isArray(value)) return false
+   const r = value as Record<string, unknown>
+@@ -252,7 +253,11 @@
+           </p>
+         </div>
+         <button onClick={() => void download()} disabled={loading || !!error || exporting}>
+-          {exporting ? 'CSV 생성 중…' : 'CSV 다운로드'}
++          {exporting
++            ? 'CSV 생성 중…'
++            : search.get('edit') === '1'
++              ? '기준 사례 CSV'
++              : 'CSV 다운로드'}
+         </button>
+         <button onClick={() => window.print()} disabled={loading || !!error}>
+           인쇄
+@@ -262,6 +267,9 @@
+         <nav aria-label="사례 이동">
+           <a href={home}>전체 사례</a>
+           {detail?.workspaceHref && <a href={detail.workspaceHref}>대안 비교·검토 기록</a>}
++          {detail && presentationEditorHref(detail) && (
++            <a href={presentationEditorHref(detail)!}>업무 조건 변경</a>
++          )}
+           <a
+             href={
+               home +
+@@ -348,9 +356,24 @@
+       ) : detail ? (
+         <>
+           <p className={styles.summary}>{detail.item.conditionSummary}</p>
+-          {detail.sections.map((s) => (
+-            <Section key={detail.item.key + ':' + s.key} section={s} />
+-          ))}
++          {search.get('edit') === '1' && (
++            <PresentationCaseEditor
++              key={detail.item.key}
++              detail={detail}
++              bootstrap={bootstrap}
++              home={home}
++            />
++          )}
++          {search.get('edit') === '1' ? (
++            <details>
++              <summary>기준 입력·고정 평가·현재 업무 기록</summary>
++              {detail.sections.map((s) => (
++                <Section key={detail.item.key + ':' + s.key} section={s} />
++              ))}
++            </details>
++          ) : (
++            detail.sections.map((s) => <Section key={detail.item.key + ':' + s.key} section={s} />)
++          )}
+         </>
+       ) : (
+         <>
+--- a/src/app/enterprise/presentation-case-client.tsx
++++ b/src/app/enterprise/presentation-case-client.tsx
+@@ -7,6 +7,7 @@
+ import { PresentationNavigationProvider } from '@/presentation/enterprise/presentation-navigation-context'
+ import { DecisionWorkspaceClient } from './decision-workspace-client'
+ import { serverWorkspaceApi } from './server/server-workspace-session'
++import { PresentationReviewClient } from './presentation/review-client'
+ 
+ export function PresentationCaseClient({
+   bootstrap,
+@@ -54,18 +55,27 @@
+         <a href={navigation.homeHref}>전체 사례</a> ·{' '}
+         <a href={`${pathname}?${query.replace(/&workspace=1/g, '')}`}>현재 사례 상세</a>
+       </nav>
+-      <DecisionWorkspaceClient
+-        api={serverWorkspaceApi}
+-        scope={{ organizationId: bootstrap.organizationId, dataMode: 'demo' }}
+-        organizationName={bootstrap.organizationName}
+-        caseId={bootstrap.caseId}
+-        evaluationRunId={bootstrap.evaluationRunId}
+-        expectedFingerprint={bootstrap.expectedFingerprint}
+-        identityKey={identityKey}
+-        canEvaluate
+-        canRecord
+-        onEvaluation={onEvaluation}
+-      />
++      {bootstrap.catalogKey.startsWith('CS-J') ? (
++        <PresentationReviewClient
++          key={bootstrap.evaluationRunId ?? 'draft'}
++          bootstrap={bootstrap}
++          identityKey={identityKey}
++          caseHref={navigation.caseHref}
++        />
++      ) : (
++        <DecisionWorkspaceClient
++          api={serverWorkspaceApi}
++          scope={{ organizationId: bootstrap.organizationId, dataMode: 'demo' }}
++          organizationName={bootstrap.organizationName}
++          caseId={bootstrap.caseId}
++          evaluationRunId={bootstrap.evaluationRunId}
++          expectedFingerprint={bootstrap.expectedFingerprint}
++          identityKey={identityKey}
++          canEvaluate
++          canRecord
++          onEvaluation={onEvaluation}
++        />
++      )}
+     </PresentationNavigationProvider>
+   )
+ }
+--- a/test/support/presentation-hub-handler.ts
++++ b/test/support/presentation-hub-handler.ts
+@@ -1,4 +1,5 @@
+ import { randomUUID } from 'node:crypto'
++import { z } from 'zod'
+ import { ReadPresentationCases } from '@/application/enterprise/use-cases/read-presentation-cases'
+ import { createPresentationCaseAccess } from '@/infrastructure/enterprise/presentation-case-target-reader'
+ import { installPresentationHubRuntime } from '@/infrastructure/enterprise/presentation-hub-runtime'
+@@ -7,6 +8,7 @@
+ import type { EnterpriseApplicabilityTarget } from '@/domain/enterprise/evidence-source'
+ import { PlatformError } from '@/application/platform/platform-errors'
+ import type { PresentationHubDetail } from '@/application/enterprise/dtos/presentation-hub'
++import type { PresentationReadPlan } from '@/application/enterprise/dtos/presentation-cases'
+ import type { TcaEvaluationView } from '@/application/tca/evaluations'
+ import {
+   presentationCsv,
+@@ -15,10 +17,14 @@
+   presentationBusinessValue,
+ } from '@/presentation/enterprise/presentation-values'
+ import type { prepareFullPresentation } from './presentation-full-seed'
++import { presentationBillingFixture } from '@/infrastructure/enterprise/presentation-billing-inputs'
++import { presentationCapacityReadPlan } from '@/infrastructure/enterprise/presentation-read-plan'
++import { explainDecisionFollowupReason } from '@/presentation/enterprise/decision-followup-reasons'
+ 
+ export function installFullPresentationHub(
+   f: Awaited<ReturnType<typeof prepareFullPresentation>>,
+   origin: string,
++  additionalReads: ReadonlyMap<string, readonly PresentationReadPlan[]> = new Map(),
+ ) {
+   if (f.receipt.state !== 'ready' || f.receipt.bindings.length !== 60)
+     throw new Error('60개 사례의 준비가 끝나지 않았습니다.')
+@@ -54,6 +60,26 @@
+     dataset: receipt.datasetVersion,
+   })
+   const baseHref = `/enterprise/presentation?${query}`
++  const plansFor = (binding: (typeof receipt.bindings)[number]) => {
++    const capacity = presentationCapacityReadPlan(scope.organizationId, binding)
++    return [
++      ...(binding.reads ?? []),
++      ...(additionalReads.get(binding.catalogKey) ?? []),
++      ...(capacity ? [capacity] : []),
++    ]
++  }
++  const model = z.enum(['claude-haiku-4-5', 'claude-sonnet-4-6'])
++  const quantity = z.string().regex(/^[1-9][0-9]{0,11}$/)
++  const apiEditSchema = z.strictObject({
++    baselineModel: model,
++    comparisonModel: model,
++    requests: quantity,
++    baselineInputTokens: quantity,
++    comparisonInputTokens: quantity,
++    outputTokens: quantity,
++    cache: z.boolean(),
++    batch: z.boolean(),
++  })
+   const displayServiceNames = Object.fromEntries(
+     receipt.services.flatMap((s) => {
+       const name = dataset.services.find((d) => d.key === s.key)!.name
+@@ -87,10 +113,17 @@
+       departmentName: department.name,
+       period: binding.period,
+       state: target.state,
+-      href: baseHref + '&presentationCase=' + key,
++      href:
++        baseHref +
++        '&presentationCase=' +
++        key +
++        '&serviceId=' +
++        binding.serviceId +
++        '&serviceRevisionId=' +
++        receipt.services.find((s) => s.entityId === binding.serviceId)!.revisionId,
+     }
+     const sections = []
+-    for (const plan of binding.reads) {
++    for (const plan of plansFor(binding)) {
+       const response = await fetch(new URL(plan.path, origin), {
+         method: plan.method,
+         headers: {
+@@ -138,18 +171,47 @@
+             ? { ...source, displayServiceNames }
+             : source,
+       })
++      const restrictions =
++        source && typeof source === 'object' && 'currentRestrictions' in source
++          ? source.currentRestrictions
++          : null
++      if (Array.isArray(restrictions) && restrictions.length > 0) {
++        sections.push({
++          key: plan.key + '-current-status',
++          title: plan.title + ' · 현재 원천 상태',
++          view: 'records' as const,
++          status: response.status,
++          value: {
++            limitations: restrictions.map((reason) =>
++              explainDecisionFollowupReason(String(reason)),
++            ),
++          },
++        })
++      }
+     }
+     return {
+       item,
++      editing: {
++        target: binding.target,
++        serviceId: binding.serviceId,
++        serviceRevisionId: receipt.services.find((s) => s.entityId === binding.serviceId)!
++          .revisionId,
++        services: receipt.services.map((s) => ({
++          entityId: s.entityId,
++          revisionId: s.revisionId,
++          name: dataset.services.find((d) => d.key === s.key)!.name,
++        })),
++        requests: plansFor(binding),
++      },
+       sections,
+-      ...(binding.workspace?.evaluationRunId && key.startsWith('CS-A')
++      ...(binding.workspace
+         ? { workspaceHref: `${baseHref}&presentationCase=${key}&workspace=1` }
+         : {}),
+     }
+   }
+   async function reportRights(key: string, document: PresentationHubDetail, native = true) {
+     const binding = receipt.bindings.find((r) => r.catalogKey === key)!
+-    for (const plan of binding.reads!)
++    for (const plan of plansFor(binding))
+       if (plan.report && native) {
+         const response = await fetch(new URL(plan.report.path, origin), {
+           method: 'POST',
+@@ -213,6 +275,18 @@
+         organizationId: scope.organizationId,
+         action: 'enterprise.read',
+       })
++      const capacity = presentationCapacityReadPlan(scope.organizationId, binding)
++      if (capacity) {
++        for (const id of capacity.body!.usageRevisionIds as readonly string[]) {
++          const usage = await tx.resources.getUsageRevision(scope, id)
++          if (!usage || usage.poolRevisionId !== binding.target.revisionId)
++            throw new PlatformError('NOT_FOUND')
++          const source = await tx.resources.getUsageSource(scope, usage.sourceUsageId)
++          if (!source) throw new PlatformError('INTEGRITY_VIOLATION')
++          for (const ref of source.evidence)
++            refs.set(ref.revisionId + ':' + ref.applicabilityRevisionId, ref)
++        }
++      }
+       await requireEvidenceReferenceAccess(
+         tx,
+         c,
+@@ -226,7 +300,7 @@
+   installPresentationHubRuntime({
+     origin,
+     workspaces: receipt.bindings
+-      .filter((b) => b.catalogKey.startsWith('CS-A') && b.workspace?.evaluationRunId)
++      .filter((b) => b.workspace)
+       .map((b) => ({
+         ...scope,
+         sessionId: receipt.sessionId,
+@@ -235,7 +309,7 @@
+         serviceId: b.serviceId,
+         organizationName: dataset.organizationName,
+         caseId: b.workspace!.caseId,
+-        evaluationRunId: b.workspace!.evaluationRunId!,
++        evaluationRunId: b.workspace!.evaluationRunId,
+         expectedFingerprint: b.workspace!.fingerprint,
+       })),
+     bootstrap: {
+@@ -245,6 +319,38 @@
+       organizationName: dataset.organizationName,
+       families: dataset.families,
+       departments: dataset.departments,
++    },
++    mutate: async (request) => {
++      const url = new URL(request.url),
++        key = url.searchParams.get('case'),
++        command = request.headers.get('idempotency-key')
++      if (
++        url.searchParams.getAll('case').length !== 1 ||
++        url.searchParams.getAll('action').length !== 1 ||
++        url.searchParams.get('action') !== 'api-edit' ||
++        !['CS-A01', 'CS-A03', 'CS-A04', 'CS-A05'].includes(key ?? '') ||
++        !z.uuid().safeParse(command).success ||
++        url.searchParams.has('format')
++      )
++        throw new PlatformError('MALFORMED_REQUEST')
++      const text = await request.text()
++      if (text.length > 8192) throw new PlatformError('MALFORMED_REQUEST')
++      let raw: unknown
++      try {
++        raw = JSON.parse(text)
++      } catch {
++        throw new PlatformError('MALFORMED_REQUEST')
++      }
++      const parsed = apiEditSchema.safeParse(raw)
++      if (!parsed.success) throw new PlatformError('MALFORMED_REQUEST')
++      const binding = receipt.bindings.find((b) => b.catalogKey === key)
++      if (!binding) throw new PlatformError('NOT_FOUND')
++      await f.targets.read(await context(), scope, binding.target)
++      const value = await f.createApiEdit(key!, command!, parsed.data)
++      return Response.json(value, {
++        status: 201,
++        headers: { 'Cache-Control': 'private, no-store' },
++      })
+     },
+     handle: async (request) => {
+       const url = new URL(request.url),
+@@ -295,6 +401,22 @@
+           : Response.json({ items, total: items.length }, { headers })
+       }
+       const value = await detail(key)
++      if (url.searchParams.get('action') === 'billing-inputs') {
++        if (key !== 'CS-G06' || csv) throw new PlatformError('MALFORMED_REQUEST')
++        const source = presentationBillingFixture(
++          `presentation-g06-v1:${scope.organizationId}:${receipt.sessionId}`,
++          scope.organizationId,
++        )
++        return Response.json(
++          {
++            fixtureId: source.fixture.fixtureId,
++            provider: source.fixture.provider,
++            mixedCsv: source.mixedCsv,
++            invoiceCsv: source.invoiceCsv,
++          },
++          { headers },
++        )
++      }
+       if (!csv) return Response.json(value, { headers })
+       await reportRights(key, value, false)
+       const rows = [
+--- a/test/support/presentation-runtime-server.ts
++++ b/test/support/presentation-runtime-server.ts
+@@ -2,6 +2,7 @@
+ import { recoverPresentationLock } from './presentation-recover'
+ import { recoverPresentationReview } from './presentation-review-recovery'
+ import { installFullPresentationHub } from './presentation-hub-handler'
++import { readPresentationFollowupReadPlans } from './presentation-followup-reads'
+ import { createServer } from 'node:http'
+ import { randomUUID } from 'node:crypto'
+ import { mkdir, readFile, writeFile } from 'node:fs/promises'
+@@ -69,6 +70,10 @@
+ export async function runPresentationRuntime(options: {
+   port: number
+   skippedEnvLoads: () => number
++  production?: boolean
++  nextDirectory?: string
++  nextConfig?: import('next').NextConfig
++  organizationId?: string
+ }) {
+   const runId = enterpriseTestRunId(),
+     root = resolve('.data/enterprise-test-runs', runId),
+@@ -144,7 +149,7 @@
+     const restored =
+       previous || preparation
+         ? await new FilePresentationCaseCatalog(resolve(root, 'presentation-receipts')).get({
+-            organizationId: ORG_ID,
++            organizationId: previous?.bootstrap.organizationId ?? options.organizationId ?? ORG_ID,
+             dataMode: 'demo',
+             sessionId: (previous ?? preparation)!.sessionId,
+             datasetVersion: dataset.version,
+@@ -153,6 +158,7 @@
+     if ((previous || preparation) && !restored)
+       throw new Error('저장한 업무 참조가 없습니다. 기존 DB를 다시 준비하지 않습니다.')
+     const f = await createPresentationFixture({
++      organizationId: previous?.bootstrap.organizationId ?? options.organizationId ?? ORG_ID,
+       database,
+       initializeIdentity: previous === null && preparation === null,
+       requestNow,
+@@ -180,7 +186,9 @@
+     let bootstrap: LocalPresentationBootstrap
+     let full: Awaited<ReturnType<typeof prepareFullPresentation>> | undefined
+     if (!previous || previous.fullDataset) {
+-      full = await prepareFullPresentation(f, root, progress)
++      full = await prepareFullPresentation(f, root, progress, {
++        readCompleted: previous !== null || preparation !== null,
++      })
+       const b = full.receipt.bindings.find((r) => r.catalogKey === 'CS-A02')!
+       bootstrap = {
+         organizationId: f.input.organizationId,
+@@ -194,7 +202,19 @@
+         evaluationRunId: b.workspace!.evaluationRunId!,
+         expectedFingerprint: b.workspace!.fingerprint,
+       }
+-      installFullPresentationHub(full, origin)
++      const followup = full.receipt.bindings.find((row) => row.catalogKey === 'CS-J05')!
++      installFullPresentationHub(
++        full,
++        origin,
++        await readPresentationFollowupReadPlans(root, {
++          organizationId: full.receipt.organizationId,
++          dataMode: full.receipt.dataMode,
++          sessionId: full.receipt.sessionId,
++          datasetVersion: full.receipt.datasetVersion,
++          caseId: followup.target.entityId,
++          caseRevisionId: followup.target.revisionId,
++        }),
++      )
+     } else if (previous) {
+       const response = await callRoute(
+         createEnterpriseDecisionRoutes(f.deps).caseRead,
+@@ -328,8 +348,9 @@
+     const { default: next } = await import('next')
+     progress('next-prepare')
+     application = next({
+-      dev: true,
+-      dir: resolve('.'),
++      dev: !options.production,
++      dir: options.nextDirectory ?? resolve('.'),
++      conf: options.nextConfig,
+       hostname: 'localhost',
+       port: options.port,
+       webpack: true,
+@@ -364,10 +385,32 @@
+       }
+       res.setHeader('Cache-Control', 'private, no-store')
+       if (url.pathname === '/__presentation/status') {
++        let deepCounts: Record<string, string> | undefined
++        if (url.searchParams.get('deep') === '1') {
++          const tables = (
++            await database.client.query<{ table_name: string }>(
++              "select table_name from information_schema.tables where table_schema='public' and table_type='BASE TABLE' order by table_name",
++            )
++          ).rows
++          if (tables.some((t) => !/^[a-z_][a-z0-9_]*$/.test(t.table_name)))
++            throw new Error('검사할 테이블 이름이 다릅니다.')
++          const rows = await database.client.query<{ name: string; count: string }>(
++            tables
++              .map(
++                (t) =>
++                  `select '${t.table_name}' name,(select count(*)::text from "${t.table_name}") count`,
++              )
++              .join(' union all '),
++          )
++          deepCounts = Object.fromEntries(rows.rows.map((r) => [r.name, r.count]))
++        }
+         res.setHeader('Content-Type', 'application/json')
+         res.end(
+           JSON.stringify({
+             runId,
++            executionMode: options.production
++              ? 'production-local-fixture'
++              : 'development-local-fixture',
+             origin,
+             directory: database.directory,
+             descriptorFile,
+@@ -375,6 +418,7 @@
+             databaseReads: readUiNextHttpRuntime().databaseReads,
+             envFileLoadsSkipped: options.skippedEnvLoads(),
+             phase: full ? 'all-60-cases' : 'single-case-path-verification',
++            deepCounts,
+             counts: (
+               await database.client.query(
+                 'select (select count(*)::int from audit_events) audits,(select count(*)::int from enterprise_decision_evaluations) decisions,(select count(*)::int from tca_evaluations) tca',
+--- a/scripts/presentation.mjs
++++ b/scripts/presentation.mjs
+@@ -1,18 +1,40 @@
+ import { spawn } from 'node:child_process'
+ import { createRequire } from 'node:module'
+ import { randomUUID } from 'node:crypto'
+-import { readFile } from 'node:fs/promises'
++import { readFile, lstat } from 'node:fs/promises'
+ import { fileURLToPath } from 'node:url'
+ import { resolve } from 'node:path'
+ 
+ const root = fileURLToPath(new URL('../', import.meta.url)),
+   require = createRequire(import.meta.url)
+-const [action = '--new', argument] = process.argv.slice(2)
++const [action = '--new', argument, mode, buildId] = process.argv.slice(2)
++const production = mode === '--production'
++if (
++  mode !== undefined &&
++  (!production ||
++    !['--new', '--resume', '--recover'].includes(action) ||
++    !buildId ||
++    !/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(buildId))
++)
++  throw new Error('생산 모드는 --resume 또는 --recover <runId> --production <buildId>입니다.')
+ if (!['--new', '--resume', '--recover', '--stop'].includes(action))
+   throw new Error('실행 옵션은 --new, --resume <runId>, --recover <runId>, --stop <runId>입니다.')
+-const runId = action === '--new' ? randomUUID() : argument
++const runId = action === '--new' ? (argument ?? randomUUID()) : argument
+ if (!runId || !/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(runId))
+   throw new Error('실행 ID는 UUID여야 합니다.')
++if (action === '--new') {
++  let exists = false
++  try {
++    await lstat(resolve(root, '.data/enterprise-test-runs', runId))
++    exists = true
++  } catch (error) {
++    if (error.code !== 'ENOENT') throw error
++  }
++  if (exists)
++    throw new Error(
++      '이미 있는 실행은 --resume 또는 --recover로 이어갑니다. 새 자료를 덮어쓰지 않습니다.',
++    )
++}
+ if (action === '--stop') {
+   const state = JSON.parse(
+     await readFile(
+@@ -52,11 +74,12 @@
+     )
+       env[name] = value
+   Object.assign(env, {
+-    NODE_ENV: 'development',
++    NODE_ENV: production ? 'production' : 'development',
+     NODE_OPTIONS: '--max-old-space-size=8192',
+     NEXT_TELEMETRY_DISABLED: '1',
+     ENTERPRISE_TEST_STORAGE_RUN_ID: runId,
+     ENTERPRISE_PRESENTATION_ACTION: action,
++    ...(production ? { ENTERPRISE_PRESENTATION_BUILD_ID: buildId } : {}),
+   })
+   console.log(`PRESENTATION_START ${JSON.stringify({ runId, action })}`)
+   const child = spawn(
+@@ -66,7 +89,12 @@
+       require.resolve('tsx/cli'),
+       '--tsconfig',
+       resolve(root, 'tsconfig.json'),
+-      resolve(root, 'test/support/presentation-runtime-entry.ts'),
++      resolve(
++        root,
++        production
++          ? 'test/support/presentation-production-entry.ts'
++          : 'test/support/presentation-runtime-entry.ts',
++      ),
+     ],
+     { cwd: root, env, stdio: 'inherit', windowsHide: true },
+   )
+--- a/src/app/enterprise/server/server-contract-transition-panel.tsx
++++ b/src/app/enterprise/server/server-contract-transition-panel.tsx
+@@ -1,5 +1,6 @@
+ 'use client'
+ import { useEffect, useRef, useState } from 'react'
++import { usePresentationNavigation } from '@/presentation/enterprise/presentation-navigation-context'
+ import {
+   EnterpriseInvestmentWorkflowsApiClient,
+   type InvestmentContractTransition,
+@@ -35,16 +36,22 @@
+   scope,
+   contract,
+   parentBusy = false,
++  options,
++  initialAsOf,
+ }: {
+   readonly scope: EnterpriseScopeDto
+   readonly contract: Contract
+   readonly parentBusy?: boolean
++  readonly options?: readonly Contract[]
++  readonly initialAsOf?: string
+ }) {
+-  const [asOf, setAsOf] = useState(contract.effectivePeriod.start),
++  const presentation = usePresentationNavigation()
++  const counterpart = options?.find((v) => v.entityId !== contract.entityId)
++  const [asOf, setAsOf] = useState(initialAsOf ?? contract.effectivePeriod.start),
+     [keepId, setKeepId] = useState(contract.entityId),
+     [keepRevision, setKeepRevision] = useState(contract.id),
+-    [changeId, setChangeId] = useState(''),
+-    [changeRevision, setChangeRevision] = useState(''),
++    [changeId, setChangeId] = useState(counterpart?.entityId ?? ''),
++    [changeRevision, setChangeRevision] = useState(counterpart?.id ?? ''),
+     [retainKeep, setRetainKeep] = useState(true)
+   const [result, setResult] = useState<{
+       key: string
+@@ -167,38 +174,91 @@
+         전환 시점 (ISO)
+         <input value={asOf} onChange={(e) => dateChange(e.target.value)} disabled={parentBusy} />
+       </label>
+-      <label className={styles.form}>
+-        유지 계약 ID
+-        <input
+-          value={keepId}
+-          onChange={(e) => refChange(() => setKeepId(e.target.value))}
+-          disabled={parentBusy}
+-        />
+-      </label>
+-      <label className={styles.form}>
+-        유지 계약 고정 개정
+-        <input
+-          value={keepRevision}
+-          onChange={(e) => refChange(() => setKeepRevision(e.target.value))}
+-          disabled={parentBusy}
+-        />
+-      </label>
+-      <label className={styles.form}>
+-        전환 계약 ID
+-        <input
+-          value={changeId}
+-          onChange={(e) => refChange(() => setChangeId(e.target.value))}
+-          disabled={parentBusy}
+-        />
+-      </label>
+-      <label className={styles.form}>
+-        전환 계약 고정 개정
+-        <input
+-          value={changeRevision}
+-          onChange={(e) => refChange(() => setChangeRevision(e.target.value))}
+-          disabled={parentBusy}
+-        />
+-      </label>
++      {options ? (
++        <>
++          <label className={styles.form}>
++            유지 계약
++            <select
++              value={keepId}
++              disabled={parentBusy}
++              onChange={(event) =>
++                refChange(() => {
++                  const v = options.find((c) => c.entityId === event.target.value)
++                  if (v) {
++                    setKeepId(v.entityId)
++                    setKeepRevision(v.id)
++                  }
++                })
++              }
++            >
++              {options.map((v) => (
++                <option key={v.id} value={v.entityId}>
++                  {v.name} · 개정 {v.revisionNo}
++                </option>
++              ))}
++            </select>
++          </label>
++          <label className={styles.form}>
++            전환 계약
++            <select
++              value={changeId}
++              disabled={parentBusy}
++              onChange={(event) =>
++                refChange(() => {
++                  const v = options.find((c) => c.entityId === event.target.value)
++                  if (v) {
++                    setChangeId(v.entityId)
++                    setChangeRevision(v.id)
++                  }
++                })
++              }
++            >
++              <option value="">비교할 계약을 선택하세요</option>
++              {options.map((v) => (
++                <option key={v.id} value={v.entityId}>
++                  {v.name} · 개정 {v.revisionNo}
++                </option>
++              ))}
++            </select>
++          </label>
++        </>
++      ) : (
++        <>
++          {' '}
++          <label className={styles.form}>
++            유지 계약 ID
++            <input
++              value={keepId}
++              onChange={(e) => refChange(() => setKeepId(e.target.value))}
++              disabled={parentBusy}
++            />
++          </label>
++          <label className={styles.form}>
++            유지 계약 고정 개정
++            <input
++              value={keepRevision}
++              onChange={(e) => refChange(() => setKeepRevision(e.target.value))}
++              disabled={parentBusy}
++            />
++          </label>
++          <label className={styles.form}>
++            전환 계약 ID
++            <input
++              value={changeId}
++              onChange={(e) => refChange(() => setChangeId(e.target.value))}
++              disabled={parentBusy}
++            />
++          </label>
++          <label className={styles.form}>
++            전환 계약 고정 개정
++            <input
++              value={changeRevision}
++              onChange={(e) => refChange(() => setChangeRevision(e.target.value))}
++              disabled={parentBusy}
++            />
++          </label>
++        </>
++      )}
+       <label>
+         <input
+           type="checkbox"
+@@ -237,7 +297,11 @@
+             · {contract.effectivePeriod.timeZone}
+           </p>
+           {document.result.syntheticDependency && (
+-            <p>합성·가정 자료에 의존한 계산 미리보기입니다.</p>
++            <p>
++              {presentation
++                ? '입력한 계약 가정에 따른 미리보기이며 체결·지급 기록과 구분합니다.'
++                : '합성·가정 자료에 의존한 계산 미리보기입니다.'}
++            </p>
+           )}
+           <ScreenTable label="같은 전환 시점의 네 지표" headings={['지표', '유지', '전환']}>
+             <tr data-testid="transition-cash">
+--- a/src/application/enterprise/dtos/presentation-hub.ts
++++ b/src/application/enterprise/dtos/presentation-hub.ts
+@@ -14,6 +14,17 @@
+ }
+ export interface PresentationHubDetail {
+   readonly item: PresentationCaseListItem
++  readonly editing?: {
++    readonly target: import('./presentation-cases').PresentationTarget
++    readonly serviceId: string
++    readonly serviceRevisionId: string
++    readonly services: readonly {
++      readonly entityId: string
++      readonly revisionId: string
++      readonly name: string
++    }[]
++    readonly requests: readonly PresentationReadPlan[]
++  }
+   readonly sections: readonly {
+     readonly key: string
+     readonly title: string
+--- a/test/support/presentation-full-seed.ts
++++ b/test/support/presentation-full-seed.ts
+@@ -1,4 +1,5 @@
+ import { createHash } from 'node:crypto'
++import { canonicalJson } from '@/application/mappers/canonical-json'
+ import { readFile, writeFile, mkdir, readdir } from 'node:fs/promises'
+ import { resolve, relative } from 'node:path'
+ import type {
+@@ -49,6 +50,10 @@
+ import { USER_ID } from './platform-db'
+ import { Money } from '@/domain/value-objects/money'
+ import { Decimal } from '@/domain/value-objects/decimal'
++import type {
++  PresentationApiEdit,
++  PresentationApiEditResult,
++} from '@/application/enterprise/dtos/presentation-api-edit'
+ 
+ const digest = (s: string) => createHash('sha256').update(s).digest('hex')
+ function encode(value: unknown): unknown {
+@@ -107,6 +112,7 @@
+   f: Awaited<ReturnType<typeof createPresentationFixture>>,
+   root: string,
+   progress: (phase: string) => void,
++  options: { readonly readCompleted?: boolean } = {},
+ ) {
+   const input = f.input,
+     dataset = f.dataset,
+@@ -246,10 +252,46 @@
+     observations: new Observations(obs),
+     tcaLedgers: new TcaLedgerCommands(tca),
+   })
+-  await f.database.client.query(
+-    "insert into platform_roles(user_id,role,source) values($1,'price_publisher','environment') on conflict do nothing",
+-    [USER_ID],
+-  )
++  if (!options.readCompleted)
++    await f.database.client.query(
++      "insert into platform_roles(user_id,role,source) values($1,'price_publisher','environment') on conflict do nothing",
++      [USER_ID],
++    )
++  const createApiEdit = async (
++    catalogKey: string,
++    commandId: string,
++    inputs: PresentationApiEdit,
++  ): Promise<PresentationApiEditResult> => {
++    const capture = {
++      ...obs,
++      evidence: {
++        uow: { run: obs.unitOfWork.run.bind(obs.unitOfWork) },
++        clock: evidence.clock,
++        ids: deps.ids,
++        hasher: deps.hasher,
++      },
++    }
++    const publicDeps = {
++      ...deps,
++      clock: evidence.clock,
++      reader: new PublishedPublicEconomicRegistry(
++        new DrizzlePublishedPublicEconomicBindingReader(f.database.db),
++      ),
++      access: new ReadPublicEconomicAccess(deps.unitOfWork),
++    }
++    const rows = await seedPresentationApiCases(tca, publicDeps, evidence, capture, {
++      ...input,
++      commandNamespace: 'api-edit:' + commandId,
++      edit: { catalogKey, inputs },
++    })
++    const row = rows[0]!
++    return {
++      caseId: row.draft.decisionCase.id,
++      evaluationRunId: row.evaluation.id,
++      fingerprint: row.evaluation.document.fingerprint,
++      inputs,
++    }
++  }
+   const families: { id: string; execute: () => Promise<readonly PresentationCaseBinding[]> }[] = [
+     {
+       id: 'a',
+@@ -727,35 +769,55 @@
+         })),
+     },
+   ]
+-  const result = await preparePresentationSeed(
+-    {
+-      catalog,
+-      now: () => evidence.clock.now(),
+-      verify: async (b) => {
+-        if (!b.reads?.length) throw new Error('화면 조회 연결이 없습니다: ' + b.catalogKey)
+-        b.reads.forEach((r) => assertPresentationReadPlan(input.organizationId, r))
+-        await targets.read(
+-          {
+-            actor: await deps.currentActor.current(),
+-            requestId: deps.requestId(),
+-            now: deps.requestNow?.() ?? new Date(),
+-          },
+-          { organizationId: input.organizationId, dataMode: 'demo' },
+-          b.target,
+-        )
++  const verify = async (b: PresentationCaseBinding) => {
++    if (!b.reads?.length) throw new Error('화면 조회 연결이 없습니다: ' + b.catalogKey)
++    b.reads.forEach((r) => assertPresentationReadPlan(input.organizationId, r))
++    await targets.read(
++      {
++        actor: await deps.currentActor.current(),
++        requestId: deps.requestId(),
++        now: deps.requestNow?.() ?? new Date(),
+       },
+-    },
+-    input,
+-    families.map((family) => ({
+-      id: family.id,
+-      inputHash: hash,
+-      caseKeys: dataset.cases.filter((r) => r.family.toLowerCase() === family.id).map((r) => r.key),
+-      execute: async () => {
+-        progress('family-' + family.id)
+-        return family.execute()
++      { organizationId: input.organizationId, dataMode: 'demo' },
++      b.target,
++    )
++  }
++  const saved = options.readCompleted ? await catalog.get(input) : null
++  let result
++  if (saved?.state === 'ready') {
++    const sort = (pins: typeof input.services) =>
++      [...pins].sort((a, b) => a.key.localeCompare(b.key))
++    if (
++      canonicalJson(sort(saved.services)) !== canonicalJson(sort(input.services)) ||
++      saved.bindings.length !== dataset.cases.length ||
++      new Set(saved.bindings.map((b) => b.catalogKey)).size !== dataset.cases.length ||
++      dataset.cases.some((c) => !saved.bindings.some((b) => b.catalogKey === c.key))
++    )
++      throw new Error('저장한 완료 자료의 업무·사례 참조가 다릅니다.')
++    // 완료 자료는 현재 권리로 다시 읽습니다. 코드 지문이 다른 seed를 재실행하지 않습니다.
++    for (const binding of saved.bindings) await verify(binding)
++    progress('read-completed-receipt-without-reseeding')
++    result = { receipt: saved }
++  } else
++    result = await preparePresentationSeed(
++      {
++        catalog,
++        now: () => evidence.clock.now(),
++        verify,
+       },
+-    })),
+-  )
++      input,
++      families.map((family) => ({
++        id: family.id,
++        inputHash: hash,
++        caseKeys: dataset.cases
++          .filter((r) => r.family.toLowerCase() === family.id)
++          .map((r) => r.key),
++        execute: async () => {
++          progress('family-' + family.id)
++          return family.execute()
++        },
++      })),
++    )
+   return {
+     ...f,
+     deps,
+@@ -764,5 +826,6 @@
+     catalog,
+     targets,
+     receipt: result.receipt,
++    createApiEdit,
+   }
+ }
+--- a/drizzle/meta/_journal.json
++++ b/drizzle/meta/_journal.json
+@@ -617,6 +617,13 @@
+       "when": 1792126800000,
+       "tag": "0087_presentation_portfolio_artifact",
+       "breakpoints": true
++    },
++    {
++      "idx": 88,
++      "version": "7",
++      "when": 1792130400000,
++      "tag": "0088_current_decision_model_source_artifact",
++      "breakpoints": true
+     }
+   ]
+ }
+--- a/src/app/enterprise/server/server-product-revenue-panel.tsx
++++ b/src/app/enterprise/server/server-product-revenue-panel.tsx
+@@ -1,6 +1,10 @@
+ 'use client'
++import { PresentationRevenueRows } from '@/presentation/enterprise/presentation-revenue-rows'
++import { usePresentationEditGuard } from '@/presentation/enterprise/presentation-edit-guard'
+ import { ServerCommandErrorView } from '@/presentation/enterprise/server-command-error-view'
+-import { useState } from 'react'
++import { useEffect, useState } from 'react'
++import { usePresentationNavigation } from '@/presentation/enterprise/presentation-navigation-context'
++import { EnterpriseObservationRecordApiClient } from '@/infrastructure/api-client/enterprise-observation-record-api-client'
+ import type { EnterpriseScopeDto } from '@/application/enterprise/dtos/context'
+ import type { ObservationViewDto } from '@/application/enterprise/dtos/observations'
+ import {
+@@ -31,12 +35,21 @@
+   plan,
+   initialSourceRevisionId,
+   mappingRevisionId,
++  initialImportId,
++  initialEntityId,
++  parentBusy = false,
++  onPendingChange,
+ }: {
+   readonly scope: EnterpriseScopeDto
+   readonly plan: Plan
+   readonly initialSourceRevisionId: string
+   readonly mappingRevisionId: string
++  readonly initialImportId?: string
++  readonly initialEntityId?: string
++  readonly parentBusy?: boolean
++  readonly onPendingChange?: (pending: boolean) => void
+ }) {
++  const presentation = usePresentationNavigation()
+   const [text, setText] = useState('[]'),
+     [source, setSource] = useState(initialSourceRevisionId),
+     [format, setFormat] = useState<'enterprise-revenue-json/1' | 'enterprise-revenue-csv/1'>(
+@@ -48,7 +61,8 @@
+     [importView, setImportView] = useState<RevenueImportView | null>(null),
+     [dataset, setDataset] = useState<ObservationViewDto | null>(null),
+     [preview, setPreview] = useState<RevenueCommercialPreview | null>(null),
+-    [confirm, setConfirm] = useState(false)
++    [confirm, setConfirm] = useState(false),
++    [dirty, setDirty] = useState(false)
+   const command = useServerCommand(() => {
+     setImportView(null)
+     setDataset(null)
+@@ -59,12 +73,51 @@
+     setImportView(null)
+     setDataset(null)
+     setPreview(null)
+-    const importId = serverRef('productRevenueImport'),
++    const importId = serverRef('productRevenueImport') ?? initialImportId,
+       revisionId = serverRef('productRevenueDataset'),
+-      entityId = serverRef('productRevenueEntity')
+-    if (importId) {
+-      const i = await api.readImport(scope, importId, signal)
++      entityId = serverRef('productRevenueEntity') ?? initialEntityId
++    if (initialEntityId && entityId !== initialEntityId)
++      throw new Error('현재 상품과 다른 매출 자료입니다.')
++    const d = entityId
++      ? presentation
++        ? await new EnterpriseObservationRecordApiClient(serverWorkspaceApi).read(
++            scope,
++            'revenue_dataset',
++            entityId,
++            undefined,
++            signal,
++          )
++        : revisionId
++          ? await api.readDataset(scope, entityId, revisionId, signal)
++          : null
++      : null
++    signal.throwIfAborted()
++    const currentImportId =
++      d?.revision.recordKind === 'revenue_dataset' ? d.revision.sourceImportId : undefined
++    if (importId || currentImportId) {
++      let i = await api.readImport(scope, importId ?? currentImportId!, signal)
+       signal.throwIfAborted()
++      const checkScope = (value: RevenueImportView) => {
++        if (
++          value.serviceId !== plan.serviceId ||
++          value.definitionRevisionId !== plan.definitionRevisionId ||
++          value.segmentRevisionId !== plan.segmentRevisionId
++        )
++          throw new Error('현재 상품과 매출 원천의 범위가 다릅니다.')
++      }
++      checkScope(i)
++      // 미확정 편집은 보존하되, 과거 확정 참조를 현재 개정의 거래 행으로 표시하지 않습니다.
++      if (
++        presentation &&
++        currentImportId &&
++        i.id !== currentImportId &&
++        !['preview', 'validated'].includes(i.state)
++      ) {
++        i = await api.readImport(scope, currentImportId, signal)
++        signal.throwIfAborted()
++      }
++      signal.throwIfAborted()
++      checkScope(i)
+       setImportView(i)
+       setText(JSON.stringify(i.records, null, 2))
+       setSource(i.sourceRevisionId)
+@@ -72,13 +125,21 @@
+       setCompleteness(i.completeness)
+       setMissing(i.missingScope ?? '')
+     }
+-    if (revisionId && entityId) {
+-      const d = await api.readDataset(scope, entityId, revisionId, signal)
+-      signal.throwIfAborted()
+-      setDataset(d)
+-    }
++    setDataset(d)
++    setDirty(false)
+   }
+   useServerInitialLoad(load, command.run)
++  usePresentationEditGuard(
++    dirty || importView?.state === 'preview' || importView?.state === 'validated',
++    command.busy,
++  )
++  const pending =
++    dirty || command.busy || importView?.state === 'preview' || importView?.state === 'validated'
++  useEffect(() => {
++    onPendingChange?.(!!presentation && pending)
++    return () => onPendingChange?.(false)
++  }, [onPendingChange, pending, presentation])
++  const controlsBusy = command.busy || parentBusy
+   const draft = (): RevenueImportDraft => ({
+     fields: {
+       serviceId: plan.serviceId,
+@@ -97,52 +158,58 @@
+   })
+   const fixed = dataset?.revision.recordKind === 'revenue_dataset' ? dataset.revision : null
+   return (
+-    <ScreenPanel title="상품 매출 모의 자료">
+-      <ScreenNotice title="합성 가정 · 실제 고객 매출 아님">
++    <ScreenPanel title={presentation ? '상품 매출 기록' : '상품 매출 모의 자료'}>
++      <ScreenNotice title={presentation ? '예상과 관측 기록' : '합성 가정 · 실제 고객 매출 아님'}>
+         공급자 가격과 예상 매출은 고객 지불의사·실매출이 아닙니다. 수집 미리보기는 서버 import
+         초안을 저장하며, 검증·확정·정정은 별도 행동입니다. 가정 자료를 실측으로 승격하지 않습니다.
+-        재방문 편집값은 고정 행을 JSON으로 복원하며 원래 자료 hash와 개정을 보존합니다.
++        재방문하면 저장한 거래 행과 정정 이력을 다시 확인합니다.
+       </ScreenNotice>
+-      <p>
+-        연결 상품 고정 개정 {plan.id} · 업무 {plan.serviceId} · 고객군 {plan.segmentRevisionId}
+-      </p>
++      {!presentation && (
++        <p>
++          연결 상품 고정 개정 {plan.id} · 업무 {plan.serviceId} · 고객군 {plan.segmentRevisionId}
++        </p>
++      )}
+       <div className={styles.stack}>
+-        <label>
+-          매출 모의 원천 개정 ID
+-          <input
+-            value={source}
+-            disabled={command.busy}
+-            onChange={(e) => {
+-              setSource(e.target.value)
+-              setImportView(null)
+-            }}
+-          />
+-        </label>
+-        <label>
+-          매출 자료 형식
+-          <select
+-            value={format}
+-            disabled={command.busy}
+-            onChange={(e) => {
+-              setFormat(e.target.value as typeof format)
+-              setImportView(null)
+-            }}
+-          >
+-            <option value="enterprise-revenue-json/1">JSON</option>
+-            <option value="enterprise-revenue-csv/1">CSV</option>
+-          </select>
+-        </label>
++        {!presentation && (
++          <label>
++            매출 모의 원천 개정 ID
++            <input
++              value={source}
++              disabled={controlsBusy}
++              onChange={(e) => {
++                setSource(e.target.value)
++                setImportView(null)
++              }}
++            />
++          </label>
++        )}
++        {!presentation && (
++          <label>
++            매출 자료 형식
++            <select
++              value={format}
++              disabled={controlsBusy}
++              onChange={(e) => {
++                setFormat(e.target.value as typeof format)
++                setImportView(null)
++              }}
++            >
++              <option value="enterprise-revenue-json/1">JSON</option>
++              <option value="enterprise-revenue-csv/1">CSV</option>
++            </select>
++          </label>
++        )}
+         <label>
+           매출 자료 범위
+           <select
+             value={completeness}
+-            disabled={command.busy}
++            disabled={controlsBusy}
+             onChange={(e) => {
+               setCompleteness(e.target.value as typeof completeness)
+               setImportView(null)
+             }}
+           >
+-            <option value="complete">합성 범위 전체</option>
++            <option value="complete">{presentation ? '지정한 기간 전체' : '합성 범위 전체'}</option>
+             <option value="partial">부분 자료</option>
+           </select>
+         </label>
+@@ -151,7 +218,7 @@
+             매출 누락 범위
+             <input
+               value={missing}
+-              disabled={command.busy}
++              disabled={controlsBusy}
+               onChange={(e) => {
+                 setMissing(e.target.value)
+                 setImportView(null)
+@@ -159,22 +226,34 @@
+             />
+           </label>
+         )}
+-        <label>
+-          매출 모의 자료 입력
+-          <textarea
+-            value={text}
+-            disabled={command.busy}
+-            onChange={(e) => {
+-              setText(e.target.value)
++        {presentation ? (
++          <PresentationRevenueRows
++            text={text}
++            busy={controlsBusy}
++            onChange={(value) => {
++              setText(value)
+               setImportView(null)
++              setDirty(true)
+             }}
+           />
+-        </label>
++        ) : (
++          <label>
++            매출 모의 자료 입력
++            <textarea
++              value={text}
++              disabled={controlsBusy}
++              onChange={(e) => {
++                setText(e.target.value)
++                setImportView(null)
++              }}
++            />
++          </label>
++        )}
+         <label>
+           매출 인식 기준
+           <select
+             value={basis}
+-            disabled={command.busy}
++            disabled={controlsBusy}
+             onChange={(e) => {
+               setBasis(e.target.value as typeof basis)
+               setPreview(null)
+@@ -188,13 +267,13 @@
+       <ServerCommandErrorView error={command.error} details={command.errorDetails} />
+       <ScreenAction
+         unavailable={
+-          command.busy ||
++          controlsBusy ||
+           !source.trim() ||
+           !text.trim() ||
+           (completeness === 'partial' && !missing.trim())
+         }
+         unavailableReason={
+-          command.busy
++          controlsBusy
+             ? '요청을 처리하고 있습니다.'
+             : !source.trim()
+               ? '자료 출처를 먼저 확인하세요.'
+@@ -215,6 +294,7 @@
+             if (!i) throw new Error('매출 import 재조회가 필요합니다.')
+             rememberServerRef('productRevenueImport', i.id)
+             setImportView(i)
++            setDirty(i.errors.length > 0)
+             setPreview(null)
+           })
+         }
+@@ -222,9 +302,9 @@
+         매출 수집 미리보기 · 서버 초안 저장
+       </ScreenAction>
+       <ScreenAction
+-        unavailable={command.busy || importView?.state !== 'preview' || !!importView?.errors.length}
++        unavailable={controlsBusy || importView?.state !== 'preview' || !!importView?.errors.length}
+         unavailableReason={
+-          command.busy
++          controlsBusy
+             ? '요청을 처리하고 있습니다.'
+             : importView?.state !== 'preview'
+               ? '자료 미리보기를 먼저 준비하세요.'
+@@ -253,10 +333,10 @@
+       </ScreenAction>
+       <ScreenAction
+         unavailable={
+-          command.busy || importView?.state !== 'validated' || !importView?.validationHash
++          controlsBusy || importView?.state !== 'validated' || !importView?.validationHash
+         }
+         unavailableReason={
+-          command.busy
++          controlsBusy
+             ? '요청을 처리하고 있습니다.'
+             : importView?.state !== 'validated'
+               ? '자료 검증과 검증 참조를 먼저 확인하세요.'
+@@ -268,10 +348,10 @@
+       </ScreenAction>
+       <ScreenAction
+         unavailable={
+-          command.busy || !importView || !['preview', 'validated'].includes(importView.state)
++          controlsBusy || !importView || !['preview', 'validated'].includes(importView.state)
+         }
+         unavailableReason={
+-          command.busy
++          controlsBusy
+             ? '요청을 처리하고 있습니다.'
+             : !importView
+               ? '취소할 자료의 미리보기 또는 검증 상태를 확인하세요.'
+@@ -299,7 +379,7 @@
+         매출 import 폐기 · 고정 자료 유지
+       </ScreenAction>
+       <ScreenAction
+-        unavailable={command.busy}
++        unavailable={controlsBusy}
+         unavailableReason={'요청을 처리하고 있습니다.'}
+         onClick={() => void command.run(load)}
+       >
+@@ -307,16 +387,18 @@
+       </ScreenAction>
+       {importView && (
+         <div data-testid="product-revenue-import">
+-          <p>
+-            매출 import {importView.id} · 상태 {importView.state} · 세대 {importView.generation} ·
+-            원문 hash {importView.sourceHash} · 가정 · 합성 의존
+-          </p>
++          {!presentation && (
++            <p>
++              매출 import {importView.id} · 상태 {importView.state} · 세대 {importView.generation} ·
++              원문 hash {importView.sourceHash} · 가정 · 합성 의존
++            </p>
++          )}
+           <p>
+             검증 hash {importView.validationHash ?? '검증 전'} · parser {importView.parserVersion} ·
+             범위 {importView.completeness} · 누락 {importView.missingScope ?? '없음'}
+           </p>
+           <ScreenTable
+-            label="매출 모의 자료 행"
++            label={presentation ? '매출 거래 행' : '매출 모의 자료 행'}
+             headings={['거래', '원매출', '할인', '환불', '인식액', '기준']}
+           >
+             {importView.records.map((row) => (
+@@ -344,14 +426,15 @@
+       {fixed && (
+         <p data-testid="product-revenue-dataset">
+           매출 고정 개정 {fixed.id} · 자료 {fixed.entityId} · 세대 {dataset?.generation} · 기준{' '}
+-          {fixed.datumBasis} · 합성 의존 · {fixed.completeness} · 누락{' '}
++          {fixed.datumBasis === 'assumed' ? '기록된 가정' : '관측'}
++          {!presentation && ' · 합성 의존'} · {fixed.completeness} · 누락{' '}
+           {fixed.missingScope ?? '없음'}
+         </p>
+       )}
+       <ScreenAction
+-        unavailable={command.busy || !fixed}
++        unavailable={controlsBusy || !fixed}
+         unavailableReason={
+-          command.busy ? '요청을 처리하고 있습니다.' : '고정 매출 자료를 먼저 확인하세요.'
++          controlsBusy ? '요청을 처리하고 있습니다.' : '고정 매출 자료를 먼저 확인하세요.'
+         }
+         onClick={() =>
+           void command.run(async (signal) => {
+@@ -368,7 +451,7 @@
+         <div data-testid="product-revenue-preview">
+           <p>
+             상품 고정 개정 {preview.planRevisionId} · 매출 고정 개정 {fixed?.id} · 인식 {basis} ·
+-            합성 의존
++            {!presentation && '합성 의존'}
+           </p>
+           <p>
+             매출 가정 집계{' '}
+@@ -394,16 +477,16 @@
+           고정값을 보존합니다.
+         </p>
+         <ScreenAction
+-          unavailable={command.busy}
++          unavailable={controlsBusy}
+           unavailableReason={'요청을 처리하고 있습니다.'}
+           onClick={() => setConfirm(false)}
+         >
+           매출 확정 취소 · 초안 보존
+         </ScreenAction>
+         <ScreenAction
+-          unavailable={command.busy || !importView?.validationHash}
++          unavailable={controlsBusy || !importView?.validationHash}
+           unavailableReason={
+-            command.busy ? '요청을 처리하고 있습니다.' : '자료 검증과 검증 참조를 먼저 확인하세요.'
++            controlsBusy ? '요청을 처리하고 있습니다.' : '자료 검증과 검증 참조를 먼저 확인하세요.'
+           }
+           onClick={() =>
+             void command.run(async (signal) => {
+--- a/src/infrastructure/db/presentation-runtime-database.ts
++++ b/src/infrastructure/db/presentation-runtime-database.ts
+@@ -136,6 +136,25 @@
+   const expected = migrations.map((m) => ({ hash: m.hash, createdAt: m.when }))
+   if (canonicalJson(actual) !== canonicalJson(expected))
+     throw new PlatformError('UNSUPPORTED_SCHEMA_VERSION', 'PRESENTATION_MIGRATION_MISMATCH')
++}
++async function businessContents(client: PGlite) {
++  const tables = (
++    await client.query<{ table_name: string }>(
++      "select table_name from information_schema.tables where table_schema='public' and table_type='BASE TABLE' order by table_name",
++    )
++  ).rows.map((r) => r.table_name)
++  if (!tables.length || tables.some((name) => !/^[a-z_][a-z0-9_]*$/.test(name)))
++    throw new PlatformError('INTEGRITY_VIOLATION')
++  return (
++    await client.query<{ name: string; count: string; digest: string }>(
++      tables
++        .map(
++          (name) =>
++            `select '${name}' name, count(*)::text count, md5(coalesce(string_agg(h, '' order by h), '')) digest from (select md5(row_to_json(t)::text) h from "${name}" t) s`,
++        )
++        .join(' union all '),
++    )
++  ).rows
+ }
+ function connected(
+   options: RuntimeStorageOptions,
+@@ -215,6 +234,23 @@
+ export async function reopenPresentationRuntimeDatabase(
+   options: RuntimeStorageOptions & { readonly directory: string },
+ ) {
++  return openExistingPresentationDatabase(options)
++}
++
++/** 운영 DB와 분리된 소유 디스크를 명시적으로 이행합니다. 기존 migration 수정은 허용하지 않습니다. */
++export async function upgradePresentationRuntimeDatabase(
++  options: RuntimeStorageOptions & {
++    readonly directory: string
++    readonly expectedPreviousMigrations: Owner['migrations']
++  },
++) {
++  return openExistingPresentationDatabase(options, options.expectedPreviousMigrations)
++}
++
++async function openExistingPresentationDatabase(
++  options: RuntimeStorageOptions & { readonly directory: string },
++  upgradeFrom?: Owner['migrations'],
++) {
+   const paths = await location(options, options.directory)
+   await preflight(options, paths.directory)
+   let raw: Owner
+@@ -230,19 +266,67 @@
+     raw.runId !== options.runId ||
+     raw.directory !== paths.directory ||
+     raw.datasetVersion !== options.datasetVersion ||
+-    !Array.isArray(raw.migrations) ||
+-    canonicalJson(raw.migrations) !== canonicalJson(expectedMigrations())
++    !Array.isArray(raw.migrations)
+   )
+     throw new PlatformError(
+       'UNSUPPORTED_SCHEMA_VERSION',
+       'PRESENTATION_OWNER_OR_MIGRATION_MISMATCH',
+     )
++  const target = expectedMigrations()
++  const same = canonicalJson(raw.migrations) === canonicalJson(target)
++  if (upgradeFrom) {
++    if (
++      canonicalJson(raw.migrations) !== canonicalJson(upgradeFrom) ||
++      raw.migrations.length >= target.length ||
++      canonicalJson(raw.migrations) !== canonicalJson(target.slice(0, raw.migrations.length))
++    )
++      throw new PlatformError('UNSUPPORTED_SCHEMA_VERSION', 'PRESENTATION_UPGRADE_PREFIX_MISMATCH')
++  } else if (!same) {
++    throw new PlatformError(
++      'UNSUPPORTED_SCHEMA_VERSION',
++      'PRESENTATION_OWNER_OR_MIGRATION_MISMATCH',
++    )
++  }
+   const lease = await lock(paths.lockFile)
+   let client: PGlite | undefined
+   try {
+     client = options.createClient(paths.directory)
+     await client.waitReady
+-    await checkMigrations(client, raw.migrations)
++    if (upgradeFrom) {
++      const contents = await businessContents(client),
++        intent = { owner: raw, target, contents },
++        intentFile = paths.ownerFile + `.upgrade-${target.at(-1)!.hash}.json`
++      try {
++        await writeFile(intentFile, JSON.stringify(intent, null, 2) + '\n', {
++          flag: 'wx',
++          mode: 0o600,
++        })
++      } catch (error) {
++        if ((error as NodeJS.ErrnoException).code !== 'EEXIST') throw error
++        if (canonicalJson(JSON.parse(await readFile(intentFile, 'utf8'))) !== canonicalJson(intent))
++          throw new PlatformError('INTEGRITY_VIOLATION', 'PRESENTATION_UPGRADE_INTENT_MISMATCH')
++      }
++      const applied = toAppliedMigrations(
++        (await client.query<AppliedMigrationRow>(APPLIED_MIGRATIONS_QUERY)).rows,
++      )
++      const previous = raw.migrations.map((m) => ({ hash: m.hash, createdAt: m.when })),
++        current = target.map((m) => ({ hash: m.hash, createdAt: m.when }))
++      if (canonicalJson(applied) === canonicalJson(previous))
++        await migratePglite(drizzle({ client }))
++      else if (canonicalJson(applied) !== canonicalJson(current))
++        throw new PlatformError('UNSUPPORTED_SCHEMA_VERSION', 'PRESENTATION_MIGRATION_MISMATCH')
++      await checkMigrations(client, target)
++      if (canonicalJson(await businessContents(client)) !== canonicalJson(contents))
++        throw new PlatformError('INTEGRITY_VIOLATION', 'PRESENTATION_UPGRADE_CHANGED_BUSINESS_DATA')
++      await preflight(options, paths.directory)
++      await publish(paths.ownerFile, { ...raw, migrations: target })
++      await options.budget.record('presentation-disk-upgraded', {
++        directory: paths.directory,
++        intentFile,
++        previousMigrations: raw.migrations.length,
++        migrations: target.length,
++      })
++    } else await checkMigrations(client, raw.migrations)
+     await options.budget.record('presentation-disk-reopened', {
+       directory: paths.directory,
+       ownerFile: paths.ownerFile,
+--- a/src/application/enterprise/dtos/local-presentation.ts
++++ b/src/application/enterprise/dtos/local-presentation.ts
+@@ -5,6 +5,6 @@
+   readonly dataMode: 'demo'
+   readonly organizationName: string
+   readonly caseId: string
+-  readonly evaluationRunId: string
++  readonly evaluationRunId: string | null
+   readonly expectedFingerprint?: string
+ }
+--- a/src/infrastructure/enterprise/local-presentation-runtime.ts
++++ b/src/infrastructure/enterprise/local-presentation-runtime.ts
+@@ -27,7 +27,8 @@
+     throw new PlatformError('MALFORMED_REQUEST')
+   presentationCaseContext(value.bootstrap)
+   assertEnterpriseUuid(value.bootstrap.caseId)
+-  assertEnterpriseUuid(value.bootstrap.evaluationRunId)
++  if (value.bootstrap.evaluationRunId !== null)
++    assertEnterpriseUuid(value.bootstrap.evaluationRunId)
+   if (
+     !value.bootstrap.organizationName.trim() ||
+     value.bootstrap.organizationName.length > 200 ||
+--- a/src/presentation/enterprise/server-measurement-panel.tsx
++++ b/src/presentation/enterprise/server-measurement-panel.tsx
+@@ -1,5 +1,6 @@
+ 'use client'
+-import { useEffect, useState } from 'react'
++import { useEffect, useState, type ReactNode } from 'react'
++import { usePresentationNavigation } from './presentation-navigation-context'
+ import type { MeasurementKind } from '@/application/enterprise/dtos/ui-editing'
+ import type {
+   MeasurementImportViewDto,
+@@ -29,6 +30,9 @@
+   economic,
+   busy,
+   actions,
++  fixedKind = false,
++  economicUnavailableReason,
++  renderSourceEditor,
+ }: {
+   readonly initialKind?: MeasurementKind
+   readonly examples?: Readonly<Record<MeasurementKind, string>>
+@@ -39,7 +43,12 @@
+   readonly economic: ObservationViewDto | null
+   readonly busy: boolean
+   readonly actions: ServerMeasurementActions
++  readonly fixedKind?: boolean
++  readonly economicUnavailableReason?: string
++  readonly renderSourceEditor?: (text: string, onChange: (text: string) => void) => ReactNode
+ }) {
++  const presentation = usePresentationNavigation()
++  const [dataPage, setDataPage] = useState(0)
+   const [kind, setKind] = useState<MeasurementKind>(initialKind),
+     [text, setText] = useState(initialText),
+     [cohortId, setCohortId] = useState(initialCohortId),
+@@ -58,7 +67,7 @@
+     }
+   }, [initialCohortId])
+   return (
+-    <ScreenPanel title="서버 실적 확인·정정">
++    <ScreenPanel title={presentation ? '실적 확인·정정' : '서버 실적 확인·정정'}>
+       <ScreenNotice title="실적 자료 · 서버 고정 개정">
+         미리보기·검증·확정은 각각 저장 단계입니다. 정정은 새 import와 같은 dataset의 현재
+         개정·generation으로 저장합니다.
+@@ -67,7 +76,7 @@
+         실적 종류
+         <select
+           value={kind}
+-          disabled={busy}
++          disabled={busy || fixedKind}
+           onChange={(event) => {
+             const next = event.target.value as MeasurementKind
+             setKind(next)
+@@ -82,7 +91,7 @@
+           <option value="quality">품질 · 공동 판정</option>
+           <option value="labor">공수 · 원단위 시간</option>
+           <option value="billing" disabled>
+-            청구 · 위의 고정 CSV 경로 이용
++            {presentation ? '청구 · 청구 자료 화면에서 확인' : '청구 · 위의 고정 CSV 경로 이용'}
+           </option>
+         </select>
+       </label>
+@@ -97,63 +106,76 @@
+           actions.invalidateImport()
+         }}
+       >
+-        같은 종류의 실적 예시 불러오기
++        {presentation ? '저장한 입력 다시 불러오기' : '같은 종류의 실적 예시 불러오기'}
+       </ScreenAction>
+-      <label className={styles.form}>
+-        실적 JSON 입력
+-        <textarea
+-          value={text}
+-          rows={8}
+-          onChange={(event) => {
+-            setText(event.target.value)
+-            actions.invalidateImport()
+-          }}
+-        />
+-      </label>
+-      <label className={styles.form}>
+-        실적 코호트 ID
+-        <input
+-          value={cohortId}
+-          disabled={busy || !!dataset}
+-          onChange={(e) => {
+-            setCohortId(e.target.value)
+-            actions.invalidateImport()
+-          }}
+-        />
+-      </label>
++      {renderSourceEditor ? (
++        renderSourceEditor(text, (value) => {
++          setText(value)
++          actions.invalidateImport()
++        })
++      ) : (
++        <label className={styles.form}>
++          실적 JSON 입력
++          <textarea
++            value={text}
++            rows={8}
++            onChange={(event) => {
++              setText(event.target.value)
++              actions.invalidateImport()
++            }}
++          />
++        </label>
++      )}
++      {!presentation && (
++        <label className={styles.form}>
++          실적 코호트 ID
++          <input
++            value={cohortId}
++            disabled={busy || !!dataset}
++            onChange={(e) => {
++              setCohortId(e.target.value)
++              actions.invalidateImport()
++            }}
++          />
++        </label>
++      )}
+       <p>같은 업무·정의·기간·코호트의 확정 실적은 기존 dataset을 조회한 뒤 정정합니다.</p>
+-      <label className={styles.form}>
+-        실적 자료 파일
+-        <input
+-          type="file"
+-          disabled={busy || fileLoading}
+-          accept=".json,application/json"
+-          onChange={(e) => {
+-            const f = e.target.files?.[0]
+-            if (!f) return
+-            actions.invalidateImport()
+-            setFileError('')
+-            setFileLoading(true)
+-            if (f.size > 5 * 1024 * 1024) {
+-              setFileError('5 MB 이하의 실적 파일을 선택해 주세요.')
+-              setFileLoading(false)
+-              return
+-            }
+-            void f
+-              .text()
+-              .then((t) => {
+-                setText(t)
+-                setFilename(f.name)
++      {!presentation && (
++        <label className={styles.form}>
++          실적 자료 파일
++          <input
++            type="file"
++            disabled={busy || fileLoading}
++            accept=".json,application/json"
++            onChange={(e) => {
++              const f = e.target.files?.[0]
++              if (!f) return
++              actions.invalidateImport()
++              setFileError('')
++              setFileLoading(true)
++              if (f.size > 5 * 1024 * 1024) {
++                setFileError('5 MB 이하의 실적 파일을 선택해 주세요.')
+                 setFileLoading(false)
+-              })
+-              .catch(() => {
+-                setFileError('파일을 읽지 못했습니다.')
+-                setFileLoading(false)
+-              })
+-          }}
+-        />
+-      </label>
+-      <p>선택 파일: {filename} · 예시 JSON 실적 원천 · CSV parser 연결은 별도 검증 범위</p>
++                return
++              }
++              void f
++                .text()
++                .then((t) => {
++                  setText(t)
++                  setFilename(f.name)
++                  setFileLoading(false)
++                })
++                .catch(() => {
++                  setFileError('파일을 읽지 못했습니다.')
++                  setFileLoading(false)
++                })
++            }}
++          />
++        </label>
++      )}
++      {!presentation && (
++        <p>선택 파일: {filename} · 예시 JSON 실적 원천 · CSV parser 연결은 별도 검증 범위</p>
++      )}
+       {fileError && <p role="alert">{fileError}</p>}
+       <div className={styles.actions}>
+         <ScreenAction
+@@ -193,16 +215,27 @@
+       {imported && (
+         <section aria-label="서버 실적 import">
+           <p>
+-            서버 import {imported.import.id} · {imported.import.state} · generation{' '}
+-            {imported.import.generation} · 결과 확정 {imported.outcomeConfirmed ? '예' : '아니오'}
+-          </p>
+-          <p>
+-            원천 해시 {imported.import.sourceHash} · parser {imported.import.parserVersion}
+-          </p>
+-          <p>
+-            검증 오류 {imported.import.errors.length}건 · validation hash{' '}
+-            {imported.import.validationHash ?? '아직 없음'}
+-          </p>
++            입력 상태: {imported.import.state} · 검증 오류 {imported.import.errors.length}건
++          </p>
++          <details open={!presentation}>
++            <summary>입력 검증 이력</summary>
++            <p>
++              서버 import {imported.import.id} · {imported.import.state} · generation{' '}
++              {imported.import.generation} · 결과 확정 {imported.outcomeConfirmed ? '예' : '아니오'}
++            </p>
++            <p>
++              원천 해시 {imported.import.sourceHash} · parser {imported.import.parserVersion}
++            </p>
++            <p>
++              검증 오류 {imported.import.errors.length}건 · validation hash{' '}
++              {imported.import.validationHash ?? '아직 없음'}
++            </p>
++            {imported.import.errors.map((error, index) => (
++              <p key={index}>
++                {error.sourceRecordKey} · {error.code}
++              </p>
++            ))}
++          </details>
+         </section>
+       )}
+       <ScreenDialog
+@@ -225,13 +258,19 @@
+       </ScreenDialog>
+       {dataset && (
+         <section aria-label="서버 확정 실적">
+-          <p>
+-            자료 종류 {dataset.revision.measurementKind} · 고정 dataset {dataset.revision.entityId}{' '}
+-            · 개정 {dataset.revision.id} · revision {dataset.revision.revisionNo} · generation{' '}
+-            {dataset.generation} · 예시 입력 {String(dataset.syntheticDependency)}
+-          </p>
++          <details open={!presentation}>
++            <summary>
++              고정 실적 개정 {dataset.revision.revisionNo} · 총 {dataset.revision.records.length}행
++            </summary>
++            <p>
++              자료 종류 {dataset.revision.measurementKind} · 고정 dataset{' '}
++              {dataset.revision.entityId} · 개정 {dataset.revision.id} · revision{' '}
++              {dataset.revision.revisionNo} · generation {dataset.generation}
++              {!presentation && ` · 예시 입력 ${String(dataset.syntheticDependency)}`}
++            </p>
++          </details>
+           <ScreenTable label="서버 확정 실적 행" headings={['원천 행', '종류', '결과 ID']}>
+-            {dataset.revision.records.map((row, i) => (
++            {dataset.revision.records.slice(dataPage * 20, dataPage * 20 + 20).map((row, i) => (
+               <tr key={i}>
+                 <th scope="row">{row.sourceRecordKey}</th>
+                 <td>{row.kind}</td>
+@@ -239,6 +278,22 @@
+               </tr>
+             ))}
+           </ScreenTable>
++          <div className={styles.actions}>
++            <button
++              type="button"
++              disabled={busy || dataPage === 0}
++              onClick={() => setDataPage(dataPage - 1)}
++            >
++              이전 실적 행
++            </button>
++            <button
++              type="button"
++              disabled={busy || (dataPage + 1) * 20 >= dataset.revision.records.length}
++              onClick={() => setDataPage(dataPage + 1)}
++            >
++              다음 실적 행
++            </button>
++          </div>
+           <ScreenAction
+             unavailableReason="입력·이전 단계와 현재 처리 상태를 확인해 주세요."
+             unavailable={busy}
+@@ -246,17 +301,23 @@
+           >
+             현재 권한으로 실적 다시 조회
+           </ScreenAction>
+-          <label className={styles.form}>
+-            ROI 투자 가정 (KRW)
+-            <input
+-              value={investment}
+-              inputMode="decimal"
+-              onChange={(e) => setInvestment(e.target.value)}
+-            />
+-          </label>
++          {!economicUnavailableReason && (
++            <label className={styles.form}>
++              ROI 투자 가정 (KRW)
++              <input
++                value={investment}
++                inputMode="decimal"
++                onChange={(e) => setInvestment(e.target.value)}
++              />
++            </label>
++          )}
+           <ScreenAction
+-            unavailableReason="입력·이전 단계와 현재 처리 상태를 확인해 주세요."
+-            unavailable={busy || dataset.revision.measurementKind === 'labor'}
++            unavailableReason={
++              economicUnavailableReason ?? '입력·이전 단계와 현재 처리 상태를 확인해 주세요.'
++            }
++            unavailable={
++              busy || !!economicUnavailableReason || dataset.revision.measurementKind === 'labor'
++            }
+             onClick={() => void actions.economic(investment).catch(() => {})}
+           >
+             서버 경제성 고정 평가
+--- a/src/infrastructure/api-client/enterprise-observation-api-client.ts
++++ b/src/infrastructure/api-client/enterprise-observation-api-client.ts
+@@ -12,6 +12,10 @@
+ import { enterpriseId, enterpriseCancellation } from './enterprise-path'
+ import { enterpriseLeafPath } from './enterprise-tca-api-client'
+ import { PlatformApiClient } from './platform-api-client'
++import type { summarizeOutcomeMeasurements } from '@/domain/enterprise/measurement'
++export type MeasurementDatasetReadView = MeasurementDatasetViewDto & {
++  readonly outcome: ReturnType<typeof summarizeOutcomeMeasurements>
++}
+ type Confirm = Omit<Parameters<Observations['confirmMeasurement']>[1], 'scope' | 'importId'>
+ export class EnterpriseObservationApiClient {
+   constructor(private readonly api: PlatformApiClient) {}
+@@ -97,12 +101,23 @@
+     scope: EnterpriseScopeDto,
+     revisionId: string,
+     signal?: AbortSignal,
+-  ): Promise<MeasurementDatasetViewDto> {
+-    const view = await this.api.request<Omit<MeasurementDatasetViewDto, 'generation'>>(
++  ): Promise<MeasurementDatasetReadView> {
++    const view = await this.api.request<Omit<MeasurementDatasetReadView, 'generation'>>(
+       `${enterpriseLeafPath(scope, 'measurement-datasets')}/${enterpriseId(revisionId)}?dataMode=${scope.dataMode}`,
+       enterpriseCancellation(signal),
+     )
+     // GET는 고정 개정 번호를 반환합니다. 그 번호를 다음 정정 CAS generation으로 사용합니다.
++    return { ...view, generation: view.revision.revisionNo }
++  }
++  async readDatasetHead(
++    scope: EnterpriseScopeDto,
++    datasetId: string,
++    signal?: AbortSignal,
++  ): Promise<MeasurementDatasetReadView> {
++    const view = await this.api.request<Omit<MeasurementDatasetReadView, 'generation'>>(
++      `${enterpriseLeafPath(scope, 'measurement-dataset-heads')}/${enterpriseId(datasetId)}?dataMode=${scope.dataMode}`,
++      enterpriseCancellation(signal),
++    )
+     return { ...view, generation: view.revision.revisionNo }
+   }
+   evaluateEconomic(
+--- a/src/presentation/enterprise/decision-followup-screen.tsx
++++ b/src/presentation/enterprise/decision-followup-screen.tsx
+@@ -3,6 +3,7 @@
+ import { useState } from 'react'
+ import type { DecisionFollowupView } from '@/application/enterprise/dtos/decision-followup'
+ import type { DecisionFollowupComparisonDocument } from '@/application/enterprise/dtos/decision-followup-comparison'
++import type { UiWire } from '@/application/enterprise/dtos/ui-editing'
+ import {
+   ScreenLink,
+   ScreenNotice,
+@@ -62,7 +63,7 @@
+     dateStyle: 'medium',
+     timeStyle: 'short',
+   }).format(new Date(value))
+-type Result = DecisionFollowupComparisonDocument['result']
++type Result = UiWire<DecisionFollowupComparisonDocument['result']>
+ const redeploymentStages = {
+   planned: '계획',
+   assignment_confirmed: '배정 확인',
+@@ -200,7 +201,7 @@
+         확인은 별도로 판단합니다.
+       </ScreenNotice>
+       <p>
+-        {period} · {zone} · 같은 모집단과 결과 정의의 비교입니다.
++        {period} · {zone} · 모집단과 결과 정의의 일치 여부를 함께 확인합니다.
+       </p>
+       <details>
+         <summary>비교 모집단의 고정 근거</summary>
+--- a/src/infrastructure/enterprise/presentation-seed-commands.ts
++++ b/src/infrastructure/enterprise/presentation-seed-commands.ts
+@@ -14,10 +14,16 @@
+     readonly sessionId: string
+     readonly datasetVersion: string
+     readonly origin: string
++    readonly commandNamespace?: string
+   },
+ ) {
+   assertEnterpriseScope(input)
+   assertEnterpriseUuid(input.sessionId, 'sessionId')
++  if (
++    input.commandNamespace !== undefined &&
++    !/^[a-zA-Z0-9:_-]{1,100}$/.test(input.commandNamespace)
++  )
++    throw new PlatformError('MALFORMED_REQUEST')
+   if (input.dataMode !== 'demo') throw new PlatformError('FORBIDDEN')
+   let origin: URL
+   try {
+@@ -44,6 +50,9 @@
+         dataMode: 'demo',
+         sessionId: input.sessionId.toLowerCase(),
+         version: input.datasetVersion,
++        ...(input.commandNamespace === undefined
++          ? {}
++          : { commandNamespace: input.commandNamespace }),
+         kind,
+         key,
+       }),
+--- a/src/infrastructure/enterprise/presentation-api-seed.ts
++++ b/src/infrastructure/enterprise/presentation-api-seed.ts
+@@ -5,6 +5,7 @@
+ import type { EnterpriseEvidenceRef, EnterpriseScope } from '@/domain/enterprise/context'
+ import type { PresentationSeedReceipt } from '@/application/enterprise/dtos/presentation-cases'
+ import type { ObservedApiCostInput } from '@/application/enterprise/use-cases/preview-observed-api-cost'
++import type { PresentationApiEdit } from '@/application/enterprise/dtos/presentation-api-edit'
+ import { enterpriseCostFromDto } from '@/application/enterprise/mappers/alternative'
+ import { investmentToJson } from '@/application/enterprise/dtos/investment-json'
+ import type { TcaAssumptionLineFields, TcaBoundaryFields } from '@/application/tca/ledger-commands'
+@@ -206,6 +207,8 @@
+     readonly datasetVersion: string
+     readonly origin: string
+     readonly services: PresentationSeedReceipt['services']
++    readonly commandNamespace?: string
++    readonly edit?: { readonly catalogKey: string; readonly inputs: PresentationApiEdit }
+   },
+ ) {
+   const dataset = readPresentationDataset()
+@@ -224,7 +227,35 @@
+     ledgerRoutes = createEnterpriseTcaLedgerRoutes(deps),
+     decisions = createEnterpriseDecisionRoutes(deps)
+   const cases = []
+-  for (const definition of [...definitions].sort((a, b) => a.key.localeCompare(b.key))) {
++  const selectedDefinitions: typeof definitions = input.edit
++    ? definitions
++        .filter((d) => d.key === input.edit!.catalogKey)
++        .map((d) => ({
++          ...d,
++          requests: input.edit!.inputs.requests,
++          variants: [
++            {
++              key: 'before',
++              name: '기준 모델 · 입력 ' + input.edit!.inputs.baselineInputTokens + '토큰',
++              model: input.edit!.inputs.baselineModel,
++              input: input.edit!.inputs.baselineInputTokens,
++              output: input.edit!.inputs.outputTokens,
++            },
++            {
++              key: 'after',
++              name: '변경 모델 · 입력 ' + input.edit!.inputs.comparisonInputTokens + '토큰',
++              model: input.edit!.inputs.comparisonModel,
++              input: input.edit!.inputs.comparisonInputTokens,
++              output: input.edit!.inputs.outputTokens,
++              ...(input.edit!.inputs.cache ? { cache: true as const } : {}),
++              ...(input.edit!.inputs.batch ? { batch: true as const } : {}),
++            },
++          ] satisfies readonly Variant[],
++        }))
++    : definitions
++  if (input.edit && (selectedDefinitions.length !== 1 || !input.commandNamespace))
++    throw new PlatformError('MALFORMED_REQUEST')
++  for (const definition of [...selectedDefinitions].sort((a, b) => a.key.localeCompare(b.key))) {
+     const service = input.services.find((row) => row.key === definition.serviceKey),
+       catalog = dataset.cases.find((row) => row.key === definition.key)
+     if (!service || !catalog || catalog.serviceKey !== definition.serviceKey)
+@@ -485,7 +516,19 @@
+             ],
+           },
+         ],
+-        assumptions,
++        assumptions: [
++          ...assumptions,
++          ...(input.edit
++            ? [
++                ...Object.entries(input.edit.inputs).map(([field, value]) => ({
++                  field: 'apiInput.' + field,
++                  statement: String(value),
++                })),
++                { field: 'apiInput.catalogKey', statement: input.edit.catalogKey },
++                { field: 'apiInput.sessionId', statement: input.sessionId },
++              ]
++            : []),
++        ],
+         evidence,
+       })
+       variants.push({
+--- a/src/infrastructure/enterprise/presentation-hub-runtime.ts
++++ b/src/infrastructure/enterprise/presentation-hub-runtime.ts
+@@ -6,6 +6,7 @@
+   readonly origin: string
+   readonly bootstrap: PresentationHubBootstrap
+   readonly handle: (request: Request) => Promise<Response>
++  readonly mutate?: (request: Request) => Promise<Response>
+   readonly workspaces?: readonly LocalPresentationBootstrap[]
+ }
+ export function installPresentationHubRuntime(runtime: Runtime) {
+@@ -39,6 +40,10 @@
+ export function resolvePresentationHub(query: URLSearchParams, host: string | null) {
+   return match(query, host)?.bootstrap ?? null
+ }
++export function resolvePresentationHubEntry(host: string | null) {
++  const runtime = Reflect.get(globalThis, key) as Runtime | undefined
++  return runtime && host === new URL(runtime.origin).host ? runtime.bootstrap : null
++}
+ export function resolvePresentationHubWorkspace(query: URLSearchParams, host: string | null) {
+   if (query.getAll('presentationCase').length !== 1) return null
+   const workspace = match(query, host)?.workspaces?.find(
+@@ -66,11 +71,16 @@
+     runtime = match(url.searchParams, request.headers.get('host'))
+   if (!runtime) return new Response(null, { status: 404 })
+   if (
+-    request.method !== 'GET' ||
+-    (request.headers.get('origin') !== null && request.headers.get('origin') !== runtime.origin)
++    !['GET', 'POST'].includes(request.method) ||
++    (request.headers.get('origin') !== null && request.headers.get('origin') !== runtime.origin) ||
++    (request.method === 'POST' &&
++      (request.headers.get('origin') !== runtime.origin ||
++        request.headers.get('authorization') !== 'Bearer synthetic-session'))
+   )
+     return new Response(null, { status: 403 })
+   try {
++    if (request.method === 'POST')
++      return runtime.mutate ? await runtime.mutate(request) : new Response(null, { status: 405 })
+     return await runtime.handle(request)
+   } catch (error) {
+     console.error('PRESENTATION_QUERY_FAILED', error instanceof Error ? error.message : '조회 오류')
+@@ -85,7 +95,9 @@
+           ? 403
+           : code === 'NOT_FOUND'
+             ? 404
+-            : 409,
++            : code === 'MALFORMED_REQUEST'
++              ? 400
++              : 409,
+         headers: { 'Cache-Control': 'private, no-store' },
+       },
+     )
+--- a/src/app/api/enterprise/presentation/route.ts
++++ b/src/app/api/enterprise/presentation/route.ts
+@@ -1,3 +1,4 @@
+ import { handlePresentationHub } from '@/infrastructure/enterprise/presentation-hub-runtime'
+ export const dynamic = 'force-dynamic'
+ export const GET = handlePresentationHub
++export const POST = handlePresentationHub
+--- a/test/unit/infrastructure/enterprise/presentation-seed-commands.test.ts
++++ b/test/unit/infrastructure/enterprise/presentation-seed-commands.test.ts
+@@ -10,6 +10,22 @@
+   origin: 'http://localhost:3210',
+ }
+ describe('자료 준비 요청의 범위', () => {
++  it('조건 변경 요청을 원래 준비와 분리하고 같은 변경은 재시도 키를 보존합니다', async () => {
++    const hasher = new Sha256Hasher()
++    const original = createPresentationSeedCommands(hasher, input)
++    const a = createPresentationSeedCommands(hasher, { ...input, commandNamespace: 'edit:first' })
++    const retry = createPresentationSeedCommands(hasher, {
++      ...input,
++      commandNamespace: 'edit:first',
++    })
++    const b = createPresentationSeedCommands(hasher, { ...input, commandNamespace: 'edit:second' })
++    expect(await a.stable('source', 'CS-A01')).toBe(await retry.stable('source', 'CS-A01'))
++    expect(await a.stable('source', 'CS-A01')).not.toBe(await original.stable('source', 'CS-A01'))
++    expect(await b.stable('source', 'CS-A01')).not.toBe(await a.stable('source', 'CS-A01'))
++    expect(() =>
++      createPresentationSeedCommands(hasher, { ...input, commandNamespace: '' }),
++    ).toThrow()
++  })
+   it('TCA 경로만 같은 조직의 입력7 demo 본문을 허용한다', async () => {
+     const commands = createPresentationSeedCommands(new Sha256Hasher(), input)
+     const handler = vi.fn(async () => Response.json({ ok: true }))
+--- a/src/application/enterprise/use-cases/observations.ts
++++ b/src/application/enterprise/use-cases/observations.ts
+@@ -789,7 +789,7 @@
+     c: RequestContext,
+     scope: EnterpriseScope,
+     id: string,
+-    kind: 'import' | 'dataset',
++    kind: 'import' | 'dataset' | 'dataset_current',
+   ) {
+     return this.readCurrent(
+       c,
+@@ -807,7 +807,10 @@
+             syntheticDependency: value.provenance.syntheticDependency,
+           }
+         }
+-        const revision = await tx.measurements.getDatasetRevision(scope, id)
++        const revision =
++          kind === 'dataset_current'
++            ? await tx.measurements.currentDataset(scope, id)
++            : await tx.measurements.getDatasetRevision(scope, id)
+         if (!revision) throw new PlatformError('NOT_FOUND')
+         const source = await tx.measurements.getImport(scope, revision.sourceImportId)
+         if (!source) throw new PlatformError('INTEGRITY_VIOLATION')
+--- a/src/infrastructure/http/routes/enterprise-observations-api.ts
++++ b/src/infrastructure/http/routes/enterprise-observations-api.ts
+@@ -360,6 +360,27 @@
+       },
+       d,
+     ),
++    datasetHeadRead: defineRoute(
++      {
++        method: 'GET',
++        route: `${base}/measurement-dataset-heads/:datasetId`,
++        requires: ['database', 'auth'],
++        handle: async (c) => {
++          const q = query(c.request)
++          return {
++            status: 200,
++            body: await observations.readMeasurement(
++              { ...(await requestContext()), requestId: c.requestId },
++              scope(c.params, q.dataMode),
++              id(c.params, 'datasetId'),
++              'dataset_current',
++            ),
++            headers: { 'Cache-Control': 'private, no-store' },
++          }
++        },
++      },
++      d,
++    ),
+     observationRevise: defineMutationRoute(
+       {
+         method: 'POST',
+--- a/test/integration/http/enterprise/observation-cross-workflows.test.ts
++++ b/test/integration/http/enterprise/observation-cross-workflows.test.ts
+@@ -169,6 +169,20 @@
+     const corrected = await confirmMeasurement(2, first.dataset)
+     expect(corrected.dataset.revision.supersedesRevisionId).toBe(first.dataset.revision.id)
+     expect(corrected.dataset.revision.records).toHaveLength(2)
++    const beforeRead = await totals()
++    const current = await http(f.routes.datasetHeadRead, undefined, {
++      datasetId: first.dataset.revision.entityId,
++    })
++    expect(current.status).toBe(200)
++    expect(current.body).toMatchObject({
++      revision: { id: corrected.dataset.revision.id, revisionNo: 2 },
++    })
++    const foreign = await http(f.routes.datasetHeadRead, undefined, {
++      datasetId: first.dataset.revision.entityId,
++      organizationId: SECOND_ORG_ID,
++    })
++    expect([403, 404]).toContain(foreign.status)
++    expect(await totals()).toEqual(beforeRead)
+     const historical = await http(f.routes.datasetRead, undefined, {
+       revisionId: first.dataset.revision.id,
+     })
+--- a/test/support/presentation-review-crash.mjs
++++ b/test/support/presentation-review-crash.mjs
+@@ -6,73 +6,177 @@
+ import { PGlite } from '@electric-sql/pglite'
+ 
+ const require = createRequire(import.meta.url)
+-const { createPresentationRuntimeDatabase, reopenPresentationRuntimeDatabase } = require('../../src/infrastructure/db/presentation-runtime-database.ts')
+-const { EnterpriseDiskFixtureBudget, enterpriseTestStorageBytes } = require('./enterprise-test-storage.ts')
++const {
++  createPresentationRuntimeDatabase,
++  reopenPresentationRuntimeDatabase,
++} = require('../../src/infrastructure/db/presentation-runtime-database.ts')
++const {
++  EnterpriseDiskFixtureBudget,
++  enterpriseTestStorageBytes,
++} = require('./enterprise-test-storage.ts')
+ const { createPresentationFixture } = require('./enterprise-presentation.ts')
+ const { recoverPresentationLock } = require('./presentation-recover.ts')
+ const { recoverPresentationReview } = require('./presentation-review-recovery.ts')
+-const { seedPresentationMonthlyObservations } = require('../../src/infrastructure/enterprise/presentation-monthly-seed.ts')
++const {
++  seedPresentationMonthlyObservations,
++} = require('../../src/infrastructure/enterprise/presentation-monthly-seed.ts')
+ const runId = process.env.ENTERPRISE_TEST_STORAGE_RUN_ID
+ assert.match(runId ?? '', /^[a-f0-9-]{36}$/)
+ const root = resolve('.data/enterprise-test-runs', runId)
+ const metadataFile = resolve(root, 'review-crash.json')
+ const resume = process.argv[2] === '--resume'
+-const options = { runId, budget: new EnterpriseDiskFixtureBudget(runId), storageBytes: enterpriseTestStorageBytes, datasetVersion: 'enterprise-presentation/2026-10-v1', createClient: (directory) => new PGlite(directory) }
++const options = {
++  runId,
++  budget: new EnterpriseDiskFixtureBudget(runId),
++  storageBytes: enterpriseTestStorageBytes,
++  datasetVersion: 'enterprise-presentation/2026-10-v1',
++  createClient: (directory) => new PGlite(directory),
++}
+ let metadata
+ if (resume) {
+   metadata = JSON.parse(await readFile(metadataFile, 'utf8'))
+   assert.equal(metadata.runId, runId)
+-  try { await readFile(metadata.directory + '.runtime.lock'); await recoverPresentationLock(runId, metadata.directory, options.datasetVersion) } catch (error) { if (error.code !== 'ENOENT') throw error }
++  try {
++    await readFile(metadata.directory + '.runtime.lock')
++    await recoverPresentationLock(runId, metadata.directory, options.datasetVersion)
++  } catch (error) {
++    if (error.code !== 'ENOENT') throw error
++  }
+ }
+-const database = resume ? await reopenPresentationRuntimeDatabase({ ...options, directory: metadata.directory }) : await createPresentationRuntimeDatabase(options)
++const database = resume
++  ? await reopenPresentationRuntimeDatabase({ ...options, directory: metadata.directory })
++  : await createPresentationRuntimeDatabase(options)
+ const now = () => new Date('2026-10-16T00:00:00.000Z')
+-const f = await createPresentationFixture({ database, requestNow: now, ...(resume ? { initializeIdentity: false, sessionId: metadata.sessionId, services: metadata.services } : {}) })
+-const counts = async () => (await database.client.query('select (select count(*)::int from audit_events) audits,(select count(*)::int from enterprise_decision_records) records,(select count(*)::int from enterprise_evidence_rights_revisions) rights')).rows[0]
++const f = await createPresentationFixture({
++  database,
++  requestNow: now,
++  ...(resume
++    ? { initializeIdentity: false, sessionId: metadata.sessionId, services: metadata.services }
++    : {}),
++})
++const counts = async () =>
++  (
++    await database.client.query(
++      'select (select count(*)::int from audit_events) audits,(select count(*)::int from enterprise_decision_records) records,(select count(*)::int from enterprise_evidence_rights_revisions) rights',
++    )
++  ).rows[0]
+ if (!resume) {
+-  await writeFile(metadataFile, JSON.stringify({ runId, directory: database.directory, sessionId: f.input.sessionId, services: f.input.services }), { flag: 'wx' })
++  await writeFile(
++    metadataFile,
++    JSON.stringify({
++      runId,
++      directory: database.directory,
++      sessionId: f.input.sessionId,
++      services: f.input.services,
++    }),
++    { flag: 'wx' },
++  )
+   const key = require.resolve('../../src/infrastructure/http/routes/enterprise-evidence-api.ts')
+   const native = require(key)
+-  require.cache[key].exports = { ...native, createEnterpriseEvidenceRoutes: (...args) => {
+-    const routes = native.createEnterpriseEvidenceRoutes(...args)
+-    return { ...routes, evidenceReviewRights: async (request, context) => {
+-      const body = await request.clone().json()
+-      const response = await routes.evidenceReviewRights(request, context)
+-      if (response.ok && body.review?.permissions?.read === 'denied') {
+-        await writeFile(resolve(root, 'review-crash-witness.json'), JSON.stringify({ runId, pid: process.pid, status: response.status, sourceRevisionId: new URL(request.url).pathname.split('/').at(-2), counts: await counts(), at: now().toISOString() }), { flag: 'wx' })
+-        // 정상 API의 commit 이후, seed helper에 응답을 돌려주기 전에 실제 프로세스를 종료합니다.
+-        process.exit(86)
++  require.cache[key].exports = {
++    ...native,
++    createEnterpriseEvidenceRoutes: (...args) => {
++      const routes = native.createEnterpriseEvidenceRoutes(...args)
++      return {
++        ...routes,
++        evidenceReviewRights: async (request, context) => {
++          const body = await request.clone().json()
++          const response = await routes.evidenceReviewRights(request, context)
++          if (response.ok && body.review?.permissions?.read === 'denied') {
++            await writeFile(
++              resolve(root, 'review-crash-witness.json'),
++              JSON.stringify({
++                runId,
++                pid: process.pid,
++                status: response.status,
++                sourceRevisionId: new URL(request.url).pathname.split('/').at(-2),
++                counts: await counts(),
++                at: now().toISOString(),
++              }),
++              { flag: 'wx' },
++            )
++            // 정상 API의 commit 이후, seed helper에 응답을 돌려주기 전에 실제 프로세스를 종료합니다.
++            process.exit(86)
++          }
++          return response
++        },
+       }
+-      return response
+-    } }
+-  } }
++    },
++  }
+ }
+-const { seedPresentationReviewCases } = require('../../src/infrastructure/enterprise/presentation-review-seed.ts')
+-const deps = { ...f.deps, requestNow: now }, obs = { ...f.observationDeps, requestNow: now }, evidence = { ...f.evidenceDeps, requestNow: now, clock: { now: () => now().toISOString() } }, tca = { ...f.tcaDeps, requestNow: now }, platform = { ...f.platformDeps, requestNow: now }
++const {
++  seedPresentationReviewCases,
++} = require('../../src/infrastructure/enterprise/presentation-review-seed.ts')
++const deps = { ...f.deps, requestNow: now },
++  obs = { ...f.observationDeps, requestNow: now },
++  evidence = { ...f.evidenceDeps, requestNow: now, clock: { now: () => now().toISOString() } },
++  tca = { ...f.tcaDeps, requestNow: now },
++  platform = { ...f.platformDeps, requestNow: now }
+ try {
+-  const monthly = await seedPresentationMonthlyObservations(deps, obs, evidence, tca, { ...f.input, selections: [{ serviceKey: 'U07', month: '2026-09' }] })
++  const monthly = await seedPresentationMonthlyObservations(deps, obs, evidence, tca, {
++    ...f.input,
++    selections: [{ serviceKey: 'U07', month: '2026-09' }],
++  })
+   const input = { ...f.input, monthly }
+   if (!resume) {
+     await seedPresentationReviewCases(deps, obs, evidence, tca, platform, input)
+     throw Error('권리 회수 직후의 프로세스 종료를 관찰하지 못했습니다.')
+   }
+   const before = await counts()
+-  let failedWithoutRecovery = false, baselineRetryError = null
+-  try { await seedPresentationReviewCases(deps, obs, evidence, tca, platform, input) }
+-  catch (error) { failedWithoutRecovery = true; baselineRetryError = { code: error.code, message: error.message }; console.log('BASELINE_RETRY', JSON.stringify(baselineRetryError)) }
++  let failedWithoutRecovery = false,
++    baselineRetryError = null
++  try {
++    await seedPresentationReviewCases(deps, obs, evidence, tca, platform, input)
++  } catch (error) {
++    failedWithoutRecovery = true
++    baselineRetryError = { code: error.code, message: error.message }
++    console.log('BASELINE_RETRY', JSON.stringify(baselineRetryError))
++  }
+   assert.deepEqual(await counts(), before)
+   const previous = await recoverPresentationReview(f)
+   assert.equal(previous?.[0]?.catalogKey, 'CS-J06')
+-  const restored = await seedPresentationReviewCases(deps, obs, evidence, tca, platform, { ...input, previous })
++  const restored = await seedPresentationReviewCases(deps, obs, evidence, tca, platform, {
++    ...input,
++    previous,
++  })
+   assert.equal(restored.length, 6)
+   assert.deepEqual(await counts(), before)
+   const j = restored.find((r) => r.catalogKey === 'CS-J06')
+   assert.ok(j.restricted)
+-  const { createEnterpriseDecisionRoutes } = require('../../src/infrastructure/http/routes/enterprise-decisions-api.ts')
++  const {
++    createEnterpriseDecisionRoutes,
++  } = require('../../src/infrastructure/http/routes/enterprise-decisions-api.ts')
+   const { callRoute } = require('./http.ts')
+   const route = createEnterpriseDecisionRoutes(deps).caseRead
+-  const read = (caseId) => callRoute(route, f.request(`/api/organizations/${f.input.organizationId}/enterprise/decision-cases/${caseId}?dataMode=demo`), { organizationId: f.input.organizationId, caseId })
++  const read = (caseId) =>
++    callRoute(
++      route,
++      f.request(
++        `/api/organizations/${f.input.organizationId}/enterprise/decision-cases/${caseId}?dataMode=demo`,
++      ),
++      { organizationId: f.input.organizationId, caseId },
++    )
+   const original = await read(j.restricted.caseId)
+   assert.equal(original.status, 403)
+   assert.equal((await read(j.caseId)).status, 200)
+-  await writeFile(resolve(root, 'review-crash-recovered.json'), JSON.stringify({ runId, originalReadStatus: original.status, failedWithoutRecovery, baselineRetryError, before, after: await counts(), restored: j, cases: restored.length }, null, 2), { flag: 'wx' })
+-} finally { await database.close() }
++  await writeFile(
++    resolve(root, 'review-crash-recovered.json'),
++    JSON.stringify(
++      {
++        runId,
++        originalReadStatus: original.status,
++        failedWithoutRecovery,
++        baselineRetryError,
++        before,
++        after: await counts(),
++        restored: j,
++        cases: restored.length,
++      },
++      null,
++      2,
++    ),
++    { flag: 'wx' },
++  )
++} finally {
++  await database.close()
++}
+--- a/test/support/presentation-storage-snapshot.mjs
++++ b/test/support/presentation-storage-snapshot.mjs
+@@ -4,16 +4,56 @@
+ import { resolve } from 'node:path'
+ import { PGlite } from '@electric-sql/pglite'
+ import assert from 'node:assert/strict'
+-const require=createRequire(import.meta.url)
+-const { reopenPresentationRuntimeDatabase }=require('../../src/infrastructure/db/presentation-runtime-database.ts')
+-const { EnterpriseDiskFixtureBudget,enterpriseTestStorageBytes }=require('./enterprise-test-storage.ts')
+-const runId=process.argv[2];assert.match(runId??'',/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/)
+-const descriptor=JSON.parse(await readFile(resolve('.data/enterprise-test-runs',runId,'presentation-runtime.json'),'utf8'));assert.equal(descriptor.runId,runId)
+-const db=await reopenPresentationRuntimeDatabase({runId,directory:descriptor.directory,datasetVersion:descriptor.datasetVersion,budget:new EnterpriseDiskFixtureBudget(runId),storageBytes:enterpriseTestStorageBytes,createClient:directory=>new PGlite(directory)})
++const require = createRequire(import.meta.url)
++const {
++  reopenPresentationRuntimeDatabase,
++} = require('../../src/infrastructure/db/presentation-runtime-database.ts')
++const {
++  EnterpriseDiskFixtureBudget,
++  enterpriseTestStorageBytes,
++} = require('./enterprise-test-storage.ts')
++const runId = process.argv[2]
++assert.match(runId ?? '', /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/)
++const descriptor = JSON.parse(
++  await readFile(resolve('.data/enterprise-test-runs', runId, 'presentation-runtime.json'), 'utf8'),
++)
++assert.equal(descriptor.runId, runId)
++const db = await reopenPresentationRuntimeDatabase({
++  runId,
++  directory: descriptor.directory,
++  datasetVersion: descriptor.datasetVersion,
++  budget: new EnterpriseDiskFixtureBudget(runId),
++  storageBytes: enterpriseTestStorageBytes,
++  createClient: (directory) => new PGlite(directory),
++})
+ try {
+- const tables=(await db.client.query("select table_name from information_schema.tables where table_schema='public' and table_type='BASE TABLE' order by table_name")).rows
+- assert.ok(tables.length>150);assert.ok(tables.every(t=>/^[a-z_][a-z0-9_]*$/.test(t.table_name)))
+- const rows=(await db.client.query(tables.map(t=>`select '${t.table_name}' name,(select count(*)::text from "${t.table_name}") count`).join(' union all '))).rows
+- await writeFile('docs/operations/customer-presentation-scenarios/verification-20261016/storage-before-read-compat.json',JSON.stringify({runId,counts:Object.fromEntries(rows.map(r=>[r.name,r.count]))},null,2),{flag:'wx'})
+- console.log('STORAGE_SNAPSHOT',runId,tables.length)
+-} finally {await db.close()}
++  const tables = (
++    await db.client.query(
++      "select table_name from information_schema.tables where table_schema='public' and table_type='BASE TABLE' order by table_name",
++    )
++  ).rows
++  assert.ok(tables.length > 150)
++  assert.ok(tables.every((t) => /^[a-z_][a-z0-9_]*$/.test(t.table_name)))
++  const rows = (
++    await db.client.query(
++      tables
++        .map(
++          (t) =>
++            `select '${t.table_name}' name,(select count(*)::text from "${t.table_name}") count`,
++        )
++        .join(' union all '),
++    )
++  ).rows
++  await writeFile(
++    'docs/operations/customer-presentation-scenarios/verification-20261016/storage-before-read-compat.json',
++    JSON.stringify(
++      { runId, counts: Object.fromEntries(rows.map((r) => [r.name, r.count])) },
++      null,
++      2,
++    ),
++    { flag: 'wx' },
++  )
++  console.log('STORAGE_SNAPSHOT', runId, tables.length)
++} finally {
++  await db.close()
++}
+--- a/test/support/upgrade-presentation-runtime.mjs
++++ b/test/support/upgrade-presentation-runtime.mjs
+@@ -5,8 +5,13 @@
+ import assert from 'node:assert/strict'
+ import { PGlite } from '@electric-sql/pglite'
+ const require = createRequire(import.meta.url)
+-const { upgradePresentationRuntimeDatabase } = require('../../src/infrastructure/db/presentation-runtime-database.ts')
+-const { EnterpriseDiskFixtureBudget, enterpriseTestStorageBytes } = require('./enterprise-test-storage.ts')
++const {
++  upgradePresentationRuntimeDatabase,
++} = require('../../src/infrastructure/db/presentation-runtime-database.ts')
++const {
++  EnterpriseDiskFixtureBudget,
++  enterpriseTestStorageBytes,
++} = require('./enterprise-test-storage.ts')
+ const runId = process.argv[2]
+ assert.match(runId ?? '', /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/)
+ const root = resolve('.data/enterprise-test-runs', runId)
+@@ -17,7 +22,8 @@
+ assert.equal(origin.hostname, 'localhost')
+ assert.equal(origin.username, '')
+ assert.equal(origin.password, '')
+-const beforePath = 'docs/operations/customer-presentation-scenarios/verification-20261016/runtime-upgrade-before-0088.json'
++const beforePath =
++  'docs/operations/customer-presentation-scenarios/verification-20261016/runtime-upgrade-before-0088.json'
+ const offline = process.argv[3] === '--closed'
+ const before = offline
+   ? JSON.parse(await readFile(beforePath, 'utf8')).before
+@@ -29,28 +35,49 @@
+ if (!offline) {
+   await writeFile(beforePath, JSON.stringify({ before }, null, 2) + '\n', { flag: 'wx' })
+   const closed = await fetch(new URL('/__presentation/shutdown', origin), {
+-    method: 'POST', headers: { 'X-Presentation-Run': runId },
++    method: 'POST',
++    headers: { 'X-Presentation-Run': runId },
+   })
+   assert.equal(closed.status, 202)
+ }
+ for (let i = 0; ; i++) {
+-  try { await lstat(descriptor.directory + '.runtime.lock') }
+-  catch (error) { if (error.code === 'ENOENT') break; throw error }
++  try {
++    await lstat(descriptor.directory + '.runtime.lock')
++  } catch (error) {
++    if (error.code === 'ENOENT') break
++    throw error
++  }
+   assert.ok(i < 200, '정상 DB close를 기다렸지만 잠금이 남았습니다.')
+   await new Promise((ready) => setTimeout(ready, 100))
+ }
+-const db = await upgradePresentationRuntimeDatabase({ runId,
+-  directory: descriptor.directory, datasetVersion: descriptor.datasetVersion,
++const db = await upgradePresentationRuntimeDatabase({
++  runId,
++  directory: descriptor.directory,
++  datasetVersion: descriptor.datasetVersion,
+   expectedPreviousMigrations: owner.migrations,
+-  budget: new EnterpriseDiskFixtureBudget(runId), storageBytes: enterpriseTestStorageBytes,
++  budget: new EnterpriseDiskFixtureBudget(runId),
++  storageBytes: enterpriseTestStorageBytes,
+   createClient: (directory) => new PGlite(directory),
+ })
+ try {
+   const afterOwner = JSON.parse(await readFile(db.ownerFile, 'utf8'))
+   assert.equal(afterOwner.migrations.length, 89)
+-  const output = { runId, before, previousOwner: owner, owner: afterOwner,
+-    businessContentsVerified: true, migrated: ['0088_current_decision_model_source_artifact'],
+-    actualDatabase: 'owned-local-PGlite', productionDatabaseTouched: false }
+-  await writeFile('docs/operations/customer-presentation-scenarios/verification-20261016/runtime-upgrade-0088.json', JSON.stringify(output, null, 2) + '\n', { flag: 'wx' })
++  const output = {
++    runId,
++    before,
++    previousOwner: owner,
++    owner: afterOwner,
++    businessContentsVerified: true,
++    migrated: ['0088_current_decision_model_source_artifact'],
++    actualDatabase: 'owned-local-PGlite',
++    productionDatabaseTouched: false,
++  }
++  await writeFile(
++    'docs/operations/customer-presentation-scenarios/verification-20261016/runtime-upgrade-0088.json',
++    JSON.stringify(output, null, 2) + '\n',
++    { flag: 'wx' },
++  )
+   console.log('PRESENTATION_UPGRADE_VERIFIED', runId, 88, 89)
+-} finally { await db.close() }
++} finally {
++  await db.close()
++}
+--- a/test/support/verify-presentation-persisted-edits.mjs
++++ b/test/support/verify-presentation-persisted-edits.mjs
+@@ -2,42 +2,95 @@
+ import { resolve } from 'node:path'
+ import { createHash, randomUUID } from 'node:crypto'
+ import assert from 'node:assert/strict'
+-const runId=process.argv[2]
+-assert.match(runId??'',/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/)
+-const root=resolve('docs/operations/customer-presentation-scenarios/verification-20261016')
+-const read=async(name)=>JSON.parse(await readFile(resolve(root,name),'utf8'))
+-const descriptor=JSON.parse(await readFile(resolve('.data/enterprise-test-runs',runId,'presentation-runtime.json'),'utf8'))
+-assert.equal(descriptor.runId,runId)
+-const origin=new URL(descriptor.origin)
+-assert.equal(origin.protocol,'http:');assert.equal(origin.hostname,'localhost');assert.equal(origin.username,'');assert.equal(origin.password,'')
+-const rows=[]
+-const get=async(path)=>{
+- const response=await fetch(new URL(path,origin),{headers:{Origin:origin.origin,Authorization:'Bearer synthetic-session'},signal:AbortSignal.timeout(120000)})
+- const text=await response.text();assert.equal(response.status,200,path)
+- rows.push({path,status:response.status,sha256:createHash('sha256').update(text).digest('hex'),requestId:response.headers.get('x-request-id')})
+- console.log('EDIT_READ',response.status,path.split('?')[0])
+- return JSON.parse(text)
++const runId = process.argv[2]
++assert.match(runId ?? '', /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/)
++const root = resolve('docs/operations/customer-presentation-scenarios/verification-20261016')
++const read = async (name) => JSON.parse(await readFile(resolve(root, name), 'utf8'))
++const descriptor = JSON.parse(
++  await readFile(resolve('.data/enterprise-test-runs', runId, 'presentation-runtime.json'), 'utf8'),
++)
++assert.equal(descriptor.runId, runId)
++const origin = new URL(descriptor.origin)
++assert.equal(origin.protocol, 'http:')
++assert.equal(origin.hostname, 'localhost')
++assert.equal(origin.username, '')
++assert.equal(origin.password, '')
++const rows = []
++const get = async (path) => {
++  const response = await fetch(new URL(path, origin), {
++    headers: { Origin: origin.origin, Authorization: 'Bearer synthetic-session' },
++    signal: AbortSignal.timeout(120000),
++  })
++  const text = await response.text()
++  assert.equal(response.status, 200, path)
++  rows.push({
++    path,
++    status: response.status,
++    sha256: createHash('sha256').update(text).digest('hex'),
++    requestId: response.headers.get('x-request-id'),
++  })
++  console.log('EDIT_READ', response.status, path.split('?')[0])
++  return JSON.parse(text)
+ }
+-const before=await get('/__presentation/status?deep=1')
+-const org=descriptor.bootstrap.organizationId,base=`/api/organizations/${org}/enterprise`
+-const h=(await read('CJ08-quality-confirmed.json')).value.revision
+-const i=(await read('CJ09-product-I01.json')).saved.value.revision
+-const c=(await read('CJ03-frozen.json')).value
+-const g=(await read('CJ07-corrected-comparison.json')).value
+-const hd=await get(`${base}/measurement-datasets/${h.id}?dataMode=demo`)
+-assert.equal(hd.outcome.value,'970');assert.equal(hd.revision.entityId,h.entityId)
+-const id=await get(`${base}/observations/commercial_plan/${i.entityId}?revisionId=${i.id}&dataMode=demo`)
+-assert.equal(id.revision.fields.price,'250');assert.equal(id.revision.fields.supportCost,'50000')
+-const cd=await get(`${base}/tca-evaluations/${c.id}?dataMode=demo`)
+-assert.equal(cd.document.result.total.value.amount,'500000')
+-const gd=await get(`${base}/decision-cases/${g.caseId}/followup-comparisons/${g.id}?dataMode=demo`)
+-assert.equal(gd.document.result.cost.actual,'1100000');assert.equal(gd.document.result.cost.delta,'100000')
+-const old=JSON.parse(await readFile(resolve(root,'readbacks-7ada1c0b-c28e-4ca9-90f0-7243e2d8701a/CS-G01.json'),'utf8')).sections[0].value.document
+-const original=await get(`${base}/decision-cases/${old.caseId}/followup-comparisons/${old.id}?dataMode=demo`)
+-assert.equal(original.document.result.cost.actual,'1200000');assert.equal(original.document.payloadHash,old.payloadHash)
+-const after=await get('/__presentation/status?deep=1')
+-assert.deepEqual(after.deepCounts,before.deepCounts)
+-const output=resolve(root,'persisted-edits-'+randomUUID()+'.json')
+-await writeFile(output,JSON.stringify({runId,before,after,rows,noWrites:true,preservedAfterProcessExit:true,
+-  expected:{quality:'970',price:'250',support:'50000',totalCost:'500000',actualCost:'1100000',costDelta:'100000',oldActualCost:'1200000'}},null,2)+'\n',{flag:'wx'})
+-console.log('PERSISTED_EDITS_VERIFIED',output)
++const before = await get('/__presentation/status?deep=1')
++const org = descriptor.bootstrap.organizationId,
++  base = `/api/organizations/${org}/enterprise`
++const h = (await read('CJ08-quality-confirmed.json')).value.revision
++const i = (await read('CJ09-product-I01.json')).saved.value.revision
++const c = (await read('CJ03-frozen.json')).value
++const g = (await read('CJ07-corrected-comparison.json')).value
++const hd = await get(`${base}/measurement-datasets/${h.id}?dataMode=demo`)
++assert.equal(hd.outcome.value, '970')
++assert.equal(hd.revision.entityId, h.entityId)
++const id = await get(
++  `${base}/observations/commercial_plan/${i.entityId}?revisionId=${i.id}&dataMode=demo`,
++)
++assert.equal(id.revision.fields.price, '250')
++assert.equal(id.revision.fields.supportCost, '50000')
++const cd = await get(`${base}/tca-evaluations/${c.id}?dataMode=demo`)
++assert.equal(cd.document.result.total.value.amount, '500000')
++const gd = await get(
++  `${base}/decision-cases/${g.caseId}/followup-comparisons/${g.id}?dataMode=demo`,
++)
++assert.equal(gd.document.result.cost.actual, '1100000')
++assert.equal(gd.document.result.cost.delta, '100000')
++const old = JSON.parse(
++  await readFile(
++    resolve(root, 'readbacks-7ada1c0b-c28e-4ca9-90f0-7243e2d8701a/CS-G01.json'),
++    'utf8',
++  ),
++).sections[0].value.document
++const original = await get(
++  `${base}/decision-cases/${old.caseId}/followup-comparisons/${old.id}?dataMode=demo`,
++)
++assert.equal(original.document.result.cost.actual, '1200000')
++assert.equal(original.document.payloadHash, old.payloadHash)
++const after = await get('/__presentation/status?deep=1')
++assert.deepEqual(after.deepCounts, before.deepCounts)
++const output = resolve(root, 'persisted-edits-' + randomUUID() + '.json')
++await writeFile(
++  output,
++  JSON.stringify(
++    {
++      runId,
++      before,
++      after,
++      rows,
++      noWrites: true,
++      preservedAfterProcessExit: true,
++      expected: {
++        quality: '970',
++        price: '250',
++        support: '50000',
++        totalCost: '500000',
++        actualCost: '1100000',
++        costDelta: '100000',
++        oldActualCost: '1200000',
++      },
++    },
++    null,
++    2,
++  ) + '\n',
++  { flag: 'wx' },
++)
++console.log('PERSISTED_EDITS_VERIFIED', output)
+--- a/test/support/verify-presentation-review-crash.mjs
++++ b/test/support/verify-presentation-review-crash.mjs
+@@ -3,19 +3,40 @@
+ import { readFile, writeFile } from 'node:fs/promises'
+ import { resolve } from 'node:path'
+ import assert from 'node:assert/strict'
+-const runId = process.argv[2] ?? randomUUID(), env = {}
+-for (const [k,v] of Object.entries(process.env)) if (/^(PATH|PATHEXT|SYSTEMROOT|WINDIR|COMSPEC|TEMP|TMP|USERPROFILE|HOME|APPDATA|LOCALAPPDATA|HOMEDRIVE|HOMEPATH|NUMBER_OF_PROCESSORS)$/i.test(k)) env[k] = v
+-Object.assign(env, { ENTERPRISE_TEST_STORAGE_RUN_ID: runId, NODE_OPTIONS: '--max-old-space-size=8192 --conditions=react-server', NEXT_TELEMETRY_DISABLED: '1' })
+-const execute = (mode) => new Promise((ready, reject) => {
+-  const child = spawn(process.execPath, ['--import','tsx','test/support/presentation-review-crash.mjs',mode], { env, stdio: 'inherit', windowsHide: true })
+-  child.once('error', reject);child.once('exit', ready)
++const runId = process.argv[2] ?? randomUUID(),
++  env = {}
++for (const [k, v] of Object.entries(process.env))
++  if (
++    /^(PATH|PATHEXT|SYSTEMROOT|WINDIR|COMSPEC|TEMP|TMP|USERPROFILE|HOME|APPDATA|LOCALAPPDATA|HOMEDRIVE|HOMEPATH|NUMBER_OF_PROCESSORS)$/i.test(
++      k,
++    )
++  )
++    env[k] = v
++Object.assign(env, {
++  ENTERPRISE_TEST_STORAGE_RUN_ID: runId,
++  NODE_OPTIONS: '--max-old-space-size=8192 --conditions=react-server',
++  NEXT_TELEMETRY_DISABLED: '1',
+ })
++const execute = (mode) =>
++  new Promise((ready, reject) => {
++    const child = spawn(
++      process.execPath,
++      ['--import', 'tsx', 'test/support/presentation-review-crash.mjs', mode],
++      { env, stdio: 'inherit', windowsHide: true },
++    )
++    child.once('error', reject)
++    child.once('exit', ready)
++  })
+ console.log('REVIEW_CRASH_START', runId)
+ if (!process.argv[2]) assert.equal(await execute('--new'), 86)
+-const root = resolve('.data/enterprise-test-runs',runId)
+-const witness = JSON.parse(await readFile(resolve(root,'review-crash-witness.json'),'utf8'))
+-assert.equal(witness.runId,runId)
+-assert.equal(await execute('--resume'),0)
+-const result = JSON.parse(await readFile(resolve(root,'review-crash-recovered.json'),'utf8'))
+-await writeFile(`docs/operations/customer-presentation-scenarios/verification-20261016/review-crash-result-${runId}.json`, JSON.stringify({ witness, result }, null, 2), { flag:'wx' })
++const root = resolve('.data/enterprise-test-runs', runId)
++const witness = JSON.parse(await readFile(resolve(root, 'review-crash-witness.json'), 'utf8'))
++assert.equal(witness.runId, runId)
++assert.equal(await execute('--resume'), 0)
++const result = JSON.parse(await readFile(resolve(root, 'review-crash-recovered.json'), 'utf8'))
++await writeFile(
++  `docs/operations/customer-presentation-scenarios/verification-20261016/review-crash-result-${runId}.json`,
++  JSON.stringify({ witness, result }, null, 2),
++  { flag: 'wx' },
++)
+ console.log('REVIEW_CRASH_VERIFIED', runId)
+--- a/src/presentation/enterprise/server-tca-panel.tsx
++++ b/src/presentation/enterprise/server-tca-panel.tsx
+@@ -13,6 +13,7 @@
+ import { ScreenAction, ScreenPanel, ScreenNotice } from './screen-primitives'
+ import styles from './screens.module.css'
+ import { ScreenDialog } from './screen-dialog'
++import { usePresentationNavigation } from './presentation-navigation-context'
+ export interface ServerTcaActions {
+   readonly preview: (scenario: ScenarioInput7) => Promise<void>
+   readonly invalidatePreview: () => void
+@@ -53,6 +54,7 @@
+   readonly preview: ResultDocument3 | null
+   readonly actions: ServerTcaActions
+ }) {
++  const presentation = usePresentationNavigation()
+   const [label, setLabel] = useState(initial.workloadSetId),
+     [confirm, setConfirm] = useState(false),
+     [runId, setRunId] = useState(''),
+@@ -191,7 +193,12 @@
+             저장 전 미리보기 · 지문 {preview.fingerprint} · {cost(preview.result.total)} · DB 고정
+             전
+           </p>
+-          <TcaResultDetail document={preview} preview ledger={ledger} />
++          <TcaResultDetail
++            document={preview}
++            preview
++            ledger={ledger}
++            discloseInputOrigin={!presentation}
++          />
+         </section>
+       )}
+       <ScreenDialog
+@@ -257,7 +264,11 @@
+                     검토 {view.document.scenario.workloadSetId} · 총비용{' '}
+                     {cost(view.document.result.total)}
+                   </p>
+-                  <TcaResultDetail document={view.document} ledger={fixedLedger} />
++                  <TcaResultDetail
++                    document={view.document}
++                    ledger={fixedLedger}
++                    discloseInputOrigin={!presentation}
++                  />
+                   {view.sourceWarnings.map((w) => (
+                     <ScreenNotice key={w.sourceRevisionId} warning title={`원천 상태 ${w.state}`}>
+                       고정 근거 {w.sourceRevisionId}. 과거 결과의 현재 read 권한을 확인했습니다.
+--- a/src/infrastructure/enterprise/presentation-read-plan.ts
++++ b/src/infrastructure/enterprise/presentation-read-plan.ts
+@@ -1,6 +1,9 @@
+ import 'server-only'
+ import { PlatformError } from '@/application/platform/platform-errors'
+-import type { PresentationReadPlan } from '@/application/enterprise/dtos/presentation-cases'
++import type {
++  PresentationReadPlan,
++  PresentationCaseBinding,
++} from '@/application/enterprise/dtos/presentation-cases'
+ 
+ /** 내부 참조라도 로컬 조직의 조회·순수 preview·기존 보고서 계약만 실행합니다. */
+ export function assertPresentationReadPlan(organizationId: string, plan: PresentationReadPlan) {
+@@ -27,7 +30,7 @@
+     if (url.searchParams.get('dataMode') !== 'demo' || plan.body !== undefined)
+       throw new PlatformError('DATA_MODE_MISMATCH')
+   } else if (
+-    !/^\/api\/organizations\/[a-f0-9-]+\/enterprise\/(contract-transition-previews|contract-prepayment-previews|investment-cash-flow-previews)$/.test(
++    !/^\/api\/organizations\/[a-f0-9-]+\/enterprise\/(contract-transition-previews|contract-prepayment-previews|investment-cash-flow-previews|resource-usage-summaries)$/.test(
+       url.pathname,
+     ) ||
+     url.search ||
+@@ -47,3 +50,36 @@
+       throw new PlatformError('FORBIDDEN')
+   }
+ }
++
++/** 수요와 예약은 기존 API가 각각 합산하며 여기서는 고정 참조만 연결합니다. */
++export function presentationCapacityReadPlan(
++  organizationId: string,
++  binding: PresentationCaseBinding,
++): PresentationReadPlan | null {
++  if (binding.catalogKey !== 'CS-D05') return null
++  if (binding.target.kind !== 'resource') throw new PlatformError('INTEGRITY_VIOLATION')
++  const prefix = `/api/organizations/${organizationId}/enterprise/resource-usage-revisions/`
++  const usages = (binding.reads ?? []).filter((r) => /^usage-\d+$/.test(r.key))
++  const ids = usages.map((r) => {
++    assertPresentationReadPlan(organizationId, r)
++    const url = new URL(r.path, 'http://presentation.invalid')
++    const id = url.pathname.slice(prefix.length)
++    if (
++      !url.pathname.startsWith(prefix) ||
++      !/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(id)
++    )
++      throw new PlatformError('INTEGRITY_VIOLATION')
++    return id
++  })
++  if (ids.length !== 4 || new Set(ids).size !== 4) throw new PlatformError('INTEGRITY_VIOLATION')
++  const plan: PresentationReadPlan = {
++    key: 'capacity-summary',
++    title: '전체 수요·예약과 가용 용량',
++    path: `/api/organizations/${organizationId}/enterprise/resource-usage-summaries`,
++    method: 'POST',
++    view: 'records',
++    body: { dataMode: 'demo', poolRevisionId: binding.target.revisionId, usageRevisionIds: ids },
++  }
++  assertPresentationReadPlan(organizationId, plan)
++  return plan
++}
+--- a/src/app/enterprise/presentation/followup-editor.tsx
++++ b/src/app/enterprise/presentation/followup-editor.tsx
+@@ -19,6 +19,7 @@
+   ScreenNotice,
+ } from '@/presentation/enterprise/screen-primitives'
+ import { ServerCommandErrorView } from '@/presentation/enterprise/server-command-error-view'
++import { explainDecisionFollowupReason } from '@/presentation/enterprise/decision-followup-reasons'
+ import { PresentationCostEditor } from './cost-editor'
+ import { PresentationMeasurementEditor } from './measurement-editor'
+ import {
+@@ -48,11 +49,15 @@
+       initial.selection.actualOutcomeDatasetRevisionId,
+     )
+   const [costPending, setCostPending] = useState(false),
+-    [measurementPending, setMeasurementPending] = useState(false)
++    [measurementPending, setMeasurementPending] = useState(false),
++    [replacements, setReplacements] = useState<readonly string[]>([])
++  const recoverable = (reasons: readonly string[]) =>
++    reasons.every((r) => ['ACTUAL_COST_LEDGER_REPLACED', 'ACTUAL_MEASUREMENT_REPLACED'].includes(r))
+   const command = useServerCommand(() => {
+     setReady(false)
+     setLedger(null)
+     setDataset(null)
++    setReplacements([])
+   })
+   const load = async (signal: AbortSignal) => {
+     const read = await api.read(
+@@ -62,8 +67,9 @@
+       signal,
+     )
+     signal.throwIfAborted()
+-    if (read.currentRestrictions.length)
+-      throw new Error('현재 근거 권한으로 비교 입력을 읽을 수 없습니다.')
++    if (!recoverable(read.currentRestrictions))
++      throw new Error('현재 원천 상태로 비교 입력을 변경할 수 없습니다.')
++    setReplacements(read.currentRestrictions)
+     const value = read.document
+     if (value.caseId !== initial.caseId) throw new Error('현재 사례와 다른 비교입니다.')
+     setCurrent(value)
+@@ -86,16 +92,15 @@
+       setCostRevision(null)
+     }
+     if (value.selection.actualOutcomeDatasetRevisionId) {
+-      const fixed = await measurements.readDataset(
+-        scope,
+-        serverRef('measurementDatasetRevision') ?? value.selection.actualOutcomeDatasetRevisionId,
+-        signal,
+-      )
+       const source = await measurements.readDataset(
+         scope,
+         value.selection.actualOutcomeDatasetRevisionId,
+         signal,
+       )
++      const revision = serverRef('measurementDatasetRevision')
++      const fixed = revision
++        ? await measurements.readDataset(scope, revision, signal)
++        : await measurements.readDatasetHead(scope, source.revision.entityId, signal)
+       signal.throwIfAborted()
+       if (fixed.revision.entityId !== source.revision.entityId)
+         throw new Error('현재 사례와 다른 실적 자료입니다.')
+@@ -130,6 +135,14 @@
+           유지됩니다.
+         </ScreenNotice>
+         <ServerCommandErrorView error={command.error} details={command.errorDetails} />
++        {replacements.length > 0 && (
++          <ScreenNotice title="정정 자료 확인">
++            {replacements.map((r) => (
++              <p key={r}>{explainDecisionFollowupReason(r)}</p>
++            ))}
++            아래 비교는 고정 당시의 결과입니다. 현재 원가·실적을 확인하고 새 비교를 고정해 주세요.
++          </ScreenNotice>
++        )}
+         <ScreenAction unavailable={command.busy} onClick={() => void command.run(load)}>
+           현재 비교 다시 조회
+         </ScreenAction>
+@@ -185,8 +198,9 @@
+             )
+             const fresh = await api.read(scope, current.caseId, saved.id, signal)
+             signal.throwIfAborted()
+-            if (fresh.currentRestrictions.length)
+-              throw new Error('현재 근거 권한으로 저장 비교를 읽을 수 없습니다.')
++            if (!recoverable(fresh.currentRestrictions))
++              throw new Error('현재 원천 상태로 저장 비교를 변경할 수 없습니다.')
++            setReplacements(fresh.currentRestrictions)
+             setCurrent(fresh.document)
+             rememberServerRef('followupComparison', saved.id)
+           })
+--- a/src/app/enterprise/presentation/review-client.tsx
++++ b/src/app/enterprise/presentation/review-client.tsx
+@@ -38,18 +38,24 @@
+   })
+   const load = async (signal: AbortSignal) => {
+     setDenied(null)
+-    if (!bootstrap.evaluationRunId) {
++    let runId = bootstrap.evaluationRunId
++    if (!runId) {
+       const current = await api.read(scope, bootstrap.caseId, { signal })
+       signal.throwIfAborted()
+-      setView(current)
+-      return
++      if (!current.currentDecisionRecordId) {
++        setView(current)
++        return
++      }
++      const selected = await api.readRecord(
++        scope,
++        bootstrap.caseId,
++        current.currentDecisionRecordId,
++        signal,
++      )
++      signal.throwIfAborted()
++      runId = selected.evaluationRunId
+     }
+-    const result = await api.readEvaluation(
+-      scope,
+-      bootstrap.caseId,
+-      bootstrap.evaluationRunId,
+-      signal,
+-    )
++    const result = await api.readEvaluation(scope, bootstrap.caseId, runId, signal)
+     const record = await api.read(scope, bootstrap.caseId, {
+       revisionId: result.caseRevisionId,
+       signal,
+@@ -101,7 +107,7 @@
+             </p>
+           </>
+         )}
+-        {!bootstrap.evaluationRunId && view && (
++        {!fixed && view && (
+           <>
+             <ScreenNotice title="초안 입력">
+               두 후보의 직접비·공수 조건을 저장한 뒤 비교 평가를 고정합니다. 검토와 선택은 별도

@@ -1,3 +1,5 @@
+import * as currentUi from './current-ui-flows'
+import { enterpriseUiOutputRoot } from '../../support/enterprise-ui-runtime-paths'
 import { test, expect, type Page, type APIRequestContext } from '@playwright/test'
 import { mkdir, writeFile } from 'node:fs/promises'
 import type { ServerWorkspaceBootstrap } from '@/app/enterprise/server/server-workspace-types'
@@ -5,7 +7,7 @@ const headers = { Authorization: 'Bearer synthetic-session' }
 const org = '00000000-0000-4000-8000-000000000201'
 const base = `/api/organizations/${org}/enterprise`
 const root = '/enterprise/synthetic-server/screens'
-const output = `${process.env.ENTERPRISE_UI_REPAIR_OUTPUT ?? 'output/enterprise-ui-v6v7/final'}/evidence`
+const output = `${enterpriseUiOutputRoot('output/enterprise-ui-v6v7/final')}/evidence`
 const screens = [
   'overview',
   'comparison',
@@ -174,12 +176,13 @@ test('V6 U04: 200% CSS 확대·긴 한국어·회색조에서 핵심 본문을 �
   }
   const initial = await stats(request)
   await ready(page, 'economics', `?tcaRun=${initial.initialRunId}`)
-  await expect(page.getByRole('table', { name: '서버 고정 TC 비용 행' })).toBeVisible()
+  await currentUi.readFixedTca(page, request, initial.initialRunId)
+  await expect(page.getByRole('table', { name: '현재 권한의 고정 TC 금액' })).toBeVisible()
   await page.evaluate(() => {
     document.documentElement.style.zoom = '2'
     document.documentElement.style.filter = 'grayscale(1)'
   })
-  await expect(page.getByRole('region', { name: '서버 고정 TC 결과' })).toContainText('KRW')
+  await expect(currentUi.fixedTcaRegion(page)).toContainText('KRW')
   await evidence(page, request, 'zoom-fixed-money', {
     method: 'CSS zoom 2; browser toolbar unsupported in headless',
     runId: initial.initialRunId,
@@ -232,7 +235,7 @@ test('V6 UX02: 모바일 메뉴 Escape·현재 항목 재선택·초점 복귀 �
   await evidence(page, request, 'mobile-escape-return')
   if (!escaped) await menu.click()
   await menu.click()
-  await page.getByRole('link', { name: '전사 현황', exact: true }).click()
+  await page.getByRole('link', { name: '결정 현황', exact: true }).click()
   const closed = (await menu.getAttribute('aria-expanded')) === 'false'
   await fact(page, 'UX02', 'mobile-current-reselect', closed, { closed })
   await evidence(page, request, 'mobile-current-reselect')
@@ -258,15 +261,17 @@ test('V6 TC: 키보드 취소·한 번 저장·재방문·비용 입력 오류·
   await fact(page, 'U03', 'tc-modal-focus-return', focused, { focused })
   expect((await stats(request)).counts).toEqual(before)
   await freeze.click()
-  await page
-    .getByRole('button', { name: '고정 저장 확인', exact: true })
-    .evaluate((el: HTMLButtonElement) => {
-      el.click()
-      el.click()
-    })
-  await expect(page.getByTestId('tca-fingerprint')).toBeVisible()
+  await currentUi.confirmAndReadFixedTca(page, request, () =>
+    page
+      .getByRole('button', { name: '고정 저장 확인', exact: true })
+      .evaluate((el: HTMLButtonElement) => {
+        el.click()
+        el.click()
+      }),
+  )
+  await expect(currentUi.fixedTcaReference(page)).toBeVisible()
   expect((await stats(request)).counts.tca).toBe(before.tca! + 1)
-  const fingerprint = await page.getByTestId('tca-fingerprint').innerText(),
+  const fingerprint = await currentUi.fixedTcaFingerprint(page),
     url = page.url(),
     runId = new URL(url).searchParams.get('tcaRun')!
   const result = await request.get(`${base}/tca-evaluations/${runId}?dataMode=demo`, { headers })
@@ -274,18 +279,22 @@ test('V6 TC: 키보드 취소·한 번 저장·재방문·비용 입력 오류·
   const fixed = await result.json()
   await evidence(page, request, 'tc-fixed', { fixed, cancelledCounts: before })
   await name.fill('고정 뒤 편집 초안')
-  expect(await page.getByTestId('tca-fingerprint').innerText()).toBe(fingerprint)
+  expect(await currentUi.fixedTcaFingerprint(page)).toBe(fingerprint)
   await page.reload()
-  await expect(page.getByTestId('tca-fingerprint')).toHaveText(fingerprint)
+  await expect(currentUi.fixedTcaReference(page)).toContainText(fingerprint)
   await page.goto(`${root}/operations`)
   await page.goBack()
-  await expect(page.getByTestId('tca-fingerprint')).toHaveText(fingerprint)
+  await expect(currentUi.fixedTcaReference(page)).toContainText(fingerprint)
   await evidence(page, request, 'tc-deeplink-revisit', { runId, fingerprint })
   const amount = page.getByLabel('월간 API 비용 가정'),
     lastValid = await amount.inputValue()
   await amount.fill('-1')
   await page.getByRole('button', { name: '비용 가정 원장 개정 저장', exact: true }).click()
-  await expect(page.locator('p[role=alert]')).toBeVisible()
+  await expect(amount).toHaveAttribute('aria-describedby', /.+/)
+  const fieldAlert = page.locator(
+    `p[role="alert"][id="${await amount.getAttribute('aria-describedby')}"]`,
+  )
+  await expect(fieldAlert).toBeVisible()
   const fieldError = (await amount.getAttribute('aria-invalid')) === 'true',
     preserved = (await amount.inputValue()) === lastValid
   await fact(
@@ -298,7 +307,7 @@ test('V6 TC: 키보드 취소·한 번 저장·재방문·비용 입력 오류·
       fieldError,
       preserved,
       current: await amount.inputValue(),
-      alert: await page.locator('p[role=alert]').innerText(),
+      alert: await fieldAlert.innerText(),
     },
   )
   await fact(

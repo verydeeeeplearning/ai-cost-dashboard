@@ -1,3 +1,4 @@
+import { enterpriseUiOutputRoot } from '../../support/enterprise-ui-runtime-paths'
 import { test, expect, type Page } from '@playwright/test'
 import { mkdir, writeFile } from 'node:fs/promises'
 const base = '/api/organizations/00000000-0000-4000-8000-000000000201/enterprise',
@@ -106,7 +107,7 @@ test('J09 상품 전체 조건: 지원·증분·품질·요금 실제 저장/복
   expect((await read(original.revision.id)).revision).toEqual(original.revision)
   await page.setViewportSize({ width: 390, height: 844 })
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
-  const out = `${process.env.ENTERPRISE_UI_REPAIR_OUTPUT}/product-conditions`
+  const out = `${enterpriseUiOutputRoot('output/enterprise-ui-v6v7/final')}/product-conditions`
   await mkdir(out, { recursive: true })
   await page.screenshot({ path: `${out}/unknown-390.png`, fullPage: true })
   await writeFile(

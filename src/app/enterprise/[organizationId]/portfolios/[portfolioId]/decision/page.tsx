@@ -52,7 +52,7 @@ export default async function Page({
       <EnterpriseShell
         dto={{
           title: '저장된 투자 조합',
-          periodLabel: '합성 시연 자료',
+          periodLabel: '고정 검토 자료',
           dataMode: 'demo',
           actions: { freeze: { reason: '저장 공간에 로그인한 뒤 고정 평가를 엽니다.' } },
         }}
@@ -62,7 +62,7 @@ export default async function Page({
       >
         <ScreenPanel title="저장 공간 연결이 필요합니다">
           <p>고정 투자 조합을 보려면 로그인과 저장 공간이 연결된 환경에서 여세요.</p>
-          <ScreenLink href="/enterprise/demo">합성 시연으로 돌아가기</ScreenLink>
+          <ScreenLink href="/enterprise/demo">검토 공간으로 돌아가기</ScreenLink>
         </ScreenPanel>
       </EnterpriseShell>
     )

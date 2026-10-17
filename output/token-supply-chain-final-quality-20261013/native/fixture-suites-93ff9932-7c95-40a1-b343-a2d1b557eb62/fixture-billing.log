@@ -1,0 +1,91 @@
+
+Running 2 tests using 1 worker
+
+(node:58468) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 [chromium] › test\e2e\enterprise-ui-v6v7\billing-measurement-regression.spec.ts:34:5 › J07 기존 공수·품질 actual Next 저장·정정·재방문과 합성 계획 (50.9s)
+(node:55944) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  2 [chromium] › test\e2e\enterprise-ui-v6v7\billing-scope.spec.ts:53:5 › J07 청구 서버 import·명시정정·mapping CAS·현재head 비교·과거보존·재방문·모바일 (39.5s)
+
+
+  1) [chromium] › test\e2e\enterprise-ui-v6v7\billing-measurement-regression.spec.ts:34:5 › J07 기존 공수·품질 actual Next 저장·정정·재방문과 합성 계획 
+
+    Error: expect(locator).toBeEnabled() failed
+
+    Locator: getByRole('button', { name: '실적·경제성', exact: true })
+    Expected: enabled
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeEnabled" getByRole('button', { name: '실적·경제성', exact: true }) with timeout 30000ms
+      - waiting for getByRole('button', { name: '실적·경제성', exact: true })
+
+
+       at enterprise-ui-v6v7\repair-flows.ts:4
+
+      2 | export async function click(page: Page, name: string) {
+      3 |   const button = page.getByRole('button', { name, exact: true })
+    > 4 |   await expect(button).toBeEnabled()
+        |                        ^
+      5 |   await button.click()
+      6 | }
+      7 | async function categoryScope(page: Page, included: string[]) {
+        at click (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\enterprise-ui-v6v7\repair-flows.ts:4:24)
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\enterprise-ui-v6v7\billing-measurement-regression.spec.ts:36:14
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\billing\browser\enterprise-ui-v6v7-billing-a5ea6-ctual-Next-저장·정정·재방문과-합성-계획-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\token-supply-chain-final-quality-20261013\native\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\billing\browser\enterprise-ui-v6v7-billing-a5ea6-ctual-Next-저장·정정·재방문과-합성-계획-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\billing\browser\enterprise-ui-v6v7-billing-a5ea6-ctual-Next-저장·정정·재방문과-합성-계획-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\token-supply-chain-final-quality-20261013\native\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\billing\browser\enterprise-ui-v6v7-billing-a5ea6-ctual-Next-저장·정정·재방문과-합성-계획-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [chromium] › test\e2e\enterprise-ui-v6v7\billing-scope.spec.ts:53:5 › J07 청구 서버 import·명시정정·mapping CAS·현재head 비교·과거보존·재방문·모바일 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByRole('region', { name: '합성 청구 · 제한범위 비교', exact: true }).getByTestId('billing-import')
+    Expected substring: "previewed"
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" getByRole('region', { name: '합성 청구 · 제한범위 비교', exact: true }).getByTestId('billing-import') with timeout 30000ms
+      - waiting for getByRole('region', { name: '합성 청구 · 제한범위 비교', exact: true }).getByTestId('billing-import')
+
+
+      85 |     el.click()
+      86 |   })
+    > 87 |   await expect(panel.getByTestId('billing-import')).toContainText('previewed')
+         |                                                     ^
+      88 |   expect(network.filter((n) => n.path.endsWith('billing-demo-imports'))).toHaveLength(1)
+      89 |   const initialImport = await page.evaluate(() =>
+      90 |     sessionStorage.getItem('enterprise-server-ref:billingImport'),
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\enterprise-ui-v6v7\billing-scope.spec.ts:87:53
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\billing\browser\enterprise-ui-v6v7-billing-75e33--CAS·현재head-비교·과거보존·재방문·모바일-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\token-supply-chain-final-quality-20261013\native\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\billing\browser\enterprise-ui-v6v7-billing-75e33--CAS·현재head-비교·과거보존·재방문·모바일-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\billing\browser\enterprise-ui-v6v7-billing-75e33--CAS·현재head-비교·과거보존·재방문·모바일-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\token-supply-chain-final-quality-20261013\native\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\billing\browser\enterprise-ui-v6v7-billing-75e33--CAS·현재head-비교·과거보존·재방문·모바일-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [chromium] › test\e2e\enterprise-ui-v6v7\billing-measurement-regression.spec.ts:34:5 › J07 기존 공수·품질 actual Next 저장·정정·재방문과 합성 계획 
+    [chromium] › test\e2e\enterprise-ui-v6v7\billing-scope.spec.ts:53:5 › J07 청구 서버 import·명시정정·mapping CAS·현재head 비교·과거보존·재방문·모바일 

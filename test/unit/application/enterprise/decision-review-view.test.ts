@@ -10,13 +10,20 @@ vi.mock('@/application/enterprise/use-cases/decisions', () => ({
     readDecisionEvaluationInSnapshot = mocks.evaluation
   },
 }))
-vi.mock('@/application/enterprise/use-cases/manage-decision-review', () => ({
-  ManageDecisionReview: class {
-    list = mocks.reviews
-  },
-}))
+vi.mock('@/application/enterprise/use-cases/manage-decision-review', async (importOriginal) => {
+  const actual =
+    await importOriginal<
+      typeof import('@/application/enterprise/use-cases/manage-decision-review')
+    >()
+  return {
+    ...actual,
+    ManageDecisionReview: class {
+      list = mocks.reviews
+    },
+  }
+})
 
-function setup(requestNow?: () => Date) {
+function setup(requestNow?: () => Date, useProductionClock = false) {
   const fixture = timelineFixture(),
     fingerprint = 'a'.repeat(64),
     caseId = transitionId(50),
@@ -97,7 +104,7 @@ function setup(requestNow?: () => Date) {
   const service = new ReadDecisionReview({
     unitOfWork: { readSnapshot: async (work: (ports: typeof tx) => Promise<unknown>) => work(tx) },
     capabilities: enterpriseCapabilities({ decisions: true, portfolios: true }),
-    requestNow,
+    requestNow: useProductionClock ? undefined : (requestNow ?? (() => new Date(fixture.asOf))),
   } as never)
   return { service, input, c, tx }
 }
@@ -147,5 +154,23 @@ describe('고정 검토 현금 투영', () => {
       code: 'EVIDENCE_ACCESS_REVOKED',
     })
     expect(clock).toHaveBeenCalledTimes(2)
+  })
+  it('명시 clock이 없어도 새 현재 시각으로 만료 권리를 재검사합니다', async () => {
+    const f = setup(undefined, true),
+      fixed = await mocks.evaluation()
+    const expiresAt = f.c.now.getTime() + 500
+    vi.useFakeTimers()
+    vi.setSystemTime(new Date(expiresAt + 500))
+    mocks.evaluation.mockImplementation(async (c) => {
+      if (c.now.getTime() >= expiresAt) throw new PlatformError('EVIDENCE_ACCESS_REVOKED')
+      return fixed
+    })
+    try {
+      await expect(f.service.execute(f.c, f.input)).rejects.toMatchObject({
+        code: 'EVIDENCE_ACCESS_REVOKED',
+      })
+    } finally {
+      vi.useRealTimers()
+    }
   })
 })

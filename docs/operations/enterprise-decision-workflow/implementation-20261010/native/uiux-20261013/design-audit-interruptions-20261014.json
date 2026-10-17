@@ -1,0 +1,239 @@
+{
+  "utc": "2026-10-14T07:01:43.147745+00:00",
+  "serverExitCode": 134,
+  "guardStopped": false,
+  "maxObservedStorageBytes": 62156228716,
+  "storageCapBytes": 80000000000,
+  "cause": "실제6144MiB V8 heap 한도 초과입니다.",
+  "oldServerFinalFileExists": false,
+  "normalDatabaseCloseVerified": false,
+  "configurationRestoration": [
+    {
+      "path": "tsconfig.json",
+      "existedBefore": true,
+      "beforeHash": "977df5357c62b7824d83cec4fc8cf767fcbafa816d6442deaa27ad5f6c1fd418",
+      "afterHash": "b42a1073cc01a5b2fe54fc80babdc8ba6c72b1387c4f413e2524c93e2de7ac42",
+      "restoredHash": "977df5357c62b7824d83cec4fc8cf767fcbafa816d6442deaa27ad5f6c1fd418",
+      "changed": true,
+      "createdFileRemoved": false
+    },
+    {
+      "path": "next-env.d.ts",
+      "existedBefore": true,
+      "beforeHash": "fb51337aa1a56bc98b7080983953bfe1179c819f170f1324532c3b1844556f11",
+      "afterHash": "65ec2fd94c0cc4f197daaca13f6a46397da9dd0d28d217b59921b1f172779039",
+      "restoredHash": "fb51337aa1a56bc98b7080983953bfe1179c819f170f1324532c3b1844556f11",
+      "changed": true,
+      "createdFileRemoved": false
+    }
+  ],
+  "nextServerBaselineExactlyMatchesRestoredConfiguration": true,
+  "auditAttempts": [
+    {
+      "runId": "798a6f65-8e79-4f7c-90a1-8bcb0d2e142a",
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/run-798a6f65-8e79-4f7c-90a1-8bcb0d2e142a/design-audit-current.log",
+      "sha256": "f81685e55d5154e6f338f685dbadc6d88e90bbe728b3598542fc74d551400e8a",
+      "revision": "fs-b2c5b0c1fa032866",
+      "gates": [
+        {
+          "id": "capture",
+          "status": "ERROR",
+          "reason": "브라우저 검사를 실행하지 못했다: 브라우저 실행 오류: Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3201/enterprise/00000000-0000-4000-8000-000000000201/decision-home?dataMode=demo\nCall log:\n  - navigating to \"http://localhost:3201/enterprise/00000000-0000-4000-8000-000000000201/decision-home?dataMode=demo\", waiting until \"load\"\n",
+          "evidence": []
+        },
+        {
+          "id": "axe",
+          "status": "ERROR",
+          "reason": "브라우저 검사를 실행하지 못했다: 브라우저 실행 오류: Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3201/enterprise/00000000-0000-4000-8000-000000000201/decision-home?dataMode=demo\nCall log:\n  - navigating to \"http://localhost:3201/enterprise/00000000-0000-4000-8000-000000000201/decision-home?dataMode=demo\", waiting until \"load\"\n",
+          "evidence": []
+        },
+        {
+          "id": "hygiene.overflow",
+          "status": "ERROR",
+          "reason": "브라우저 검사를 실행하지 못했다: 브라우저 실행 오류: Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3201/enterprise/00000000-0000-4000-8000-000000000201/decision-home?dataMode=demo\nCall log:\n  - navigating to \"http://localhost:3201/enterprise/00000000-0000-4000-8000-000000000201/decision-home?dataMode=demo\", waiting until \"load\"\n",
+          "evidence": []
+        },
+        {
+          "id": "hygiene.clipping",
+          "status": "ERROR",
+          "reason": "브라우저 검사를 실행하지 못했다: 브라우저 실행 오류: Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3201/enterprise/00000000-0000-4000-8000-000000000201/decision-home?dataMode=demo\nCall log:\n  - navigating to \"http://localhost:3201/enterprise/00000000-0000-4000-8000-000000000201/decision-home?dataMode=demo\", waiting until \"load\"\n",
+          "evidence": []
+        },
+        {
+          "id": "hygiene.text-size",
+          "status": "ERROR",
+          "reason": "브라우저 검사를 실행하지 못했다: 브라우저 실행 오류: Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3201/enterprise/00000000-0000-4000-8000-000000000201/decision-home?dataMode=demo\nCall log:\n  - navigating to \"http://localhost:3201/enterprise/00000000-0000-4000-8000-000000000201/decision-home?dataMode=demo\", waiting until \"load\"\n",
+          "evidence": []
+        },
+        {
+          "id": "hygiene.tap-target",
+          "status": "ERROR",
+          "reason": "브라우저 검사를 실행하지 못했다: 브라우저 실행 오류: Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3201/enterprise/00000000-0000-4000-8000-000000000201/decision-home?dataMode=demo\nCall log:\n  - navigating to \"http://localhost:3201/enterprise/00000000-0000-4000-8000-000000000201/decision-home?dataMode=demo\", waiting until \"load\"\n",
+          "evidence": []
+        },
+        {
+          "id": "hygiene.names",
+          "status": "ERROR",
+          "reason": "브라우저 검사를 실행하지 못했다: 브라우저 실행 오류: Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3201/enterprise/00000000-0000-4000-8000-000000000201/decision-home?dataMode=demo\nCall log:\n  - navigating to \"http://localhost:3201/enterprise/00000000-0000-4000-8000-000000000201/decision-home?dataMode=demo\", waiting until \"load\"\n",
+          "evidence": []
+        },
+        {
+          "id": "hygiene.contrast",
+          "status": "ERROR",
+          "reason": "브라우저 검사를 실행하지 못했다: 브라우저 실행 오류: Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3201/enterprise/00000000-0000-4000-8000-000000000201/decision-home?dataMode=demo\nCall log:\n  - navigating to \"http://localhost:3201/enterprise/00000000-0000-4000-8000-000000000201/decision-home?dataMode=demo\", waiting until \"load\"\n",
+          "evidence": []
+        },
+        {
+          "id": "hygiene.focus",
+          "status": "ERROR",
+          "reason": "브라우저 검사를 실행하지 못했다: 브라우저 실행 오류: Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3201/enterprise/00000000-0000-4000-8000-000000000201/decision-home?dataMode=demo\nCall log:\n  - navigating to \"http://localhost:3201/enterprise/00000000-0000-4000-8000-000000000201/decision-home?dataMode=demo\", waiting until \"load\"\n",
+          "evidence": []
+        },
+        {
+          "id": "console",
+          "status": "ERROR",
+          "reason": "브라우저 검사를 실행하지 못했다: 브라우저 실행 오류: Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3201/enterprise/00000000-0000-4000-8000-000000000201/decision-home?dataMode=demo\nCall log:\n  - navigating to \"http://localhost:3201/enterprise/00000000-0000-4000-8000-000000000201/decision-home?dataMode=demo\", waiting until \"load\"\n",
+          "evidence": []
+        },
+        {
+          "id": "core-task:S-menu-current-and-destination",
+          "status": "ERROR",
+          "reason": "브라우저 검사를 실행하지 못했다: 브라우저 실행 오류: Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3201/enterprise/00000000-0000-4000-8000-000000000201/decision-home?dataMode=demo\nCall log:\n  - navigating to \"http://localhost:3201/enterprise/00000000-0000-4000-8000-000000000201/decision-home?dataMode=demo\", waiting until \"load\"\n",
+          "evidence": []
+        },
+        {
+          "id": "core-task:S-menu-contract-navigation",
+          "status": "ERROR",
+          "reason": "브라우저 검사를 실행하지 못했다: 브라우저 실행 오류: Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3201/enterprise/00000000-0000-4000-8000-000000000201/decision-home?dataMode=demo\nCall log:\n  - navigating to \"http://localhost:3201/enterprise/00000000-0000-4000-8000-000000000201/decision-home?dataMode=demo\", waiting until \"load\"\n",
+          "evidence": []
+        },
+        {
+          "id": "core-task:S-portfolio-name-selection-entry",
+          "status": "ERROR",
+          "reason": "브라우저 검사를 실행하지 못했다: 브라우저 실행 오류: Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3201/enterprise/00000000-0000-4000-8000-000000000201/decision-home?dataMode=demo\nCall log:\n  - navigating to \"http://localhost:3201/enterprise/00000000-0000-4000-8000-000000000201/decision-home?dataMode=demo\", waiting until \"load\"\n",
+          "evidence": []
+        },
+        {
+          "id": "core-task:modern-case-judgment",
+          "status": "ERROR",
+          "reason": "브라우저 검사를 실행하지 못했다: 브라우저 실행 오류: Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3201/enterprise/00000000-0000-4000-8000-000000000201/decision-home?dataMode=demo\nCall log:\n  - navigating to \"http://localhost:3201/enterprise/00000000-0000-4000-8000-000000000201/decision-home?dataMode=demo\", waiting until \"load\"\n",
+          "evidence": []
+        },
+        {
+          "id": "core-task:public-analysis-retained",
+          "status": "ERROR",
+          "reason": "브라우저 검사를 실행하지 못했다: 브라우저 실행 오류: Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3201/enterprise/00000000-0000-4000-8000-000000000201/decision-home?dataMode=demo\nCall log:\n  - navigating to \"http://localhost:3201/enterprise/00000000-0000-4000-8000-000000000201/decision-home?dataMode=demo\", waiting until \"load\"\n",
+          "evidence": []
+        }
+      ],
+      "captureCount": 0,
+      "cliExit0IsNotGatePass": true
+    },
+    {
+      "runId": "54f382f9-6a0a-407a-81ed-761cdfc5c58c",
+      "log": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/run-54f382f9-6a0a-407a-81ed-761cdfc5c58c/design-audit-fresh-server.log",
+      "sha256": "e6bce1c7ee23ca8b068e6a65e539e720502b874119cd01f08b2cb70b5bbdcc65",
+      "revision": "fs-b2c5b0c1fa032866",
+      "gates": [
+        {
+          "id": "capture",
+          "status": "ERROR",
+          "reason": "브라우저 검사를 실행하지 못했다: 브라우저 실행 오류: Page.goto: Timeout 20000ms exceeded.\nCall log:\n  - navigating to \"http://localhost:3201/enterprise/synthetic-server/screens/portfolio\", waiting until \"load\"\n",
+          "evidence": []
+        },
+        {
+          "id": "axe",
+          "status": "ERROR",
+          "reason": "브라우저 검사를 실행하지 못했다: 브라우저 실행 오류: Page.goto: Timeout 20000ms exceeded.\nCall log:\n  - navigating to \"http://localhost:3201/enterprise/synthetic-server/screens/portfolio\", waiting until \"load\"\n",
+          "evidence": []
+        },
+        {
+          "id": "hygiene.overflow",
+          "status": "ERROR",
+          "reason": "브라우저 검사를 실행하지 못했다: 브라우저 실행 오류: Page.goto: Timeout 20000ms exceeded.\nCall log:\n  - navigating to \"http://localhost:3201/enterprise/synthetic-server/screens/portfolio\", waiting until \"load\"\n",
+          "evidence": []
+        },
+        {
+          "id": "hygiene.clipping",
+          "status": "ERROR",
+          "reason": "브라우저 검사를 실행하지 못했다: 브라우저 실행 오류: Page.goto: Timeout 20000ms exceeded.\nCall log:\n  - navigating to \"http://localhost:3201/enterprise/synthetic-server/screens/portfolio\", waiting until \"load\"\n",
+          "evidence": []
+        },
+        {
+          "id": "hygiene.text-size",
+          "status": "ERROR",
+          "reason": "브라우저 검사를 실행하지 못했다: 브라우저 실행 오류: Page.goto: Timeout 20000ms exceeded.\nCall log:\n  - navigating to \"http://localhost:3201/enterprise/synthetic-server/screens/portfolio\", waiting until \"load\"\n",
+          "evidence": []
+        },
+        {
+          "id": "hygiene.tap-target",
+          "status": "ERROR",
+          "reason": "브라우저 검사를 실행하지 못했다: 브라우저 실행 오류: Page.goto: Timeout 20000ms exceeded.\nCall log:\n  - navigating to \"http://localhost:3201/enterprise/synthetic-server/screens/portfolio\", waiting until \"load\"\n",
+          "evidence": []
+        },
+        {
+          "id": "hygiene.names",
+          "status": "ERROR",
+          "reason": "브라우저 검사를 실행하지 못했다: 브라우저 실행 오류: Page.goto: Timeout 20000ms exceeded.\nCall log:\n  - navigating to \"http://localhost:3201/enterprise/synthetic-server/screens/portfolio\", waiting until \"load\"\n",
+          "evidence": []
+        },
+        {
+          "id": "hygiene.contrast",
+          "status": "ERROR",
+          "reason": "브라우저 검사를 실행하지 못했다: 브라우저 실행 오류: Page.goto: Timeout 20000ms exceeded.\nCall log:\n  - navigating to \"http://localhost:3201/enterprise/synthetic-server/screens/portfolio\", waiting until \"load\"\n",
+          "evidence": []
+        },
+        {
+          "id": "hygiene.focus",
+          "status": "ERROR",
+          "reason": "브라우저 검사를 실행하지 못했다: 브라우저 실행 오류: Page.goto: Timeout 20000ms exceeded.\nCall log:\n  - navigating to \"http://localhost:3201/enterprise/synthetic-server/screens/portfolio\", waiting until \"load\"\n",
+          "evidence": []
+        },
+        {
+          "id": "console",
+          "status": "ERROR",
+          "reason": "브라우저 검사를 실행하지 못했다: 브라우저 실행 오류: Page.goto: Timeout 20000ms exceeded.\nCall log:\n  - navigating to \"http://localhost:3201/enterprise/synthetic-server/screens/portfolio\", waiting until \"load\"\n",
+          "evidence": []
+        },
+        {
+          "id": "core-task:S-menu-current-and-destination",
+          "status": "ERROR",
+          "reason": "브라우저 검사를 실행하지 못했다: 브라우저 실행 오류: Page.goto: Timeout 20000ms exceeded.\nCall log:\n  - navigating to \"http://localhost:3201/enterprise/synthetic-server/screens/portfolio\", waiting until \"load\"\n",
+          "evidence": []
+        },
+        {
+          "id": "core-task:S-menu-contract-navigation",
+          "status": "ERROR",
+          "reason": "브라우저 검사를 실행하지 못했다: 브라우저 실행 오류: Page.goto: Timeout 20000ms exceeded.\nCall log:\n  - navigating to \"http://localhost:3201/enterprise/synthetic-server/screens/portfolio\", waiting until \"load\"\n",
+          "evidence": []
+        },
+        {
+          "id": "core-task:S-portfolio-name-selection-entry",
+          "status": "ERROR",
+          "reason": "브라우저 검사를 실행하지 못했다: 브라우저 실행 오류: Page.goto: Timeout 20000ms exceeded.\nCall log:\n  - navigating to \"http://localhost:3201/enterprise/synthetic-server/screens/portfolio\", waiting until \"load\"\n",
+          "evidence": []
+        },
+        {
+          "id": "core-task:modern-case-judgment",
+          "status": "ERROR",
+          "reason": "브라우저 검사를 실행하지 못했다: 브라우저 실행 오류: Page.goto: Timeout 20000ms exceeded.\nCall log:\n  - navigating to \"http://localhost:3201/enterprise/synthetic-server/screens/portfolio\", waiting until \"load\"\n",
+          "evidence": []
+        },
+        {
+          "id": "core-task:public-analysis-retained",
+          "status": "ERROR",
+          "reason": "브라우저 검사를 실행하지 못했다: 브라우저 실행 오류: Page.goto: Timeout 20000ms exceeded.\nCall log:\n  - navigating to \"http://localhost:3201/enterprise/synthetic-server/screens/portfolio\", waiting until \"load\"\n",
+          "evidence": []
+        }
+      ],
+      "captureCount": 0,
+      "cliExit0IsNotGatePass": true
+    }
+  ],
+  "source177Unchanged": true,
+  "freshServerRunId": "808c4f16-6fef-48ab-b72d-79ca1c2e3a6a",
+  "freshServerPid": 321312,
+  "freshServerStillActive": true,
+  "wholeQualityPassed": false,
+  "implementationAccepted": false
+}

@@ -92,6 +92,18 @@ export class ReadDecisionServiceInputs {
       if (mappings.length > 64) throw new PlatformError('PAYLOAD_TOO_LARGE')
       for (const mapping of mappings) await this.targets(tx, selected.scope, mapping)
       const validatedMappings = new Set(mappings.map((mapping) => mapping.id))
+      // 이 조회 호출 안에는 쓰기가 없습니다. 매핑 원본만 공유하고 근거별 현재 권리 검사는 유지합니다.
+      const mappingReader = tx.feedMappings
+      const currentMappings = new Map<string, Promise<DecisionFeedMappingRevision | null>>()
+      const currentMapping = (sourceId: string, serviceKey: string) => {
+        const key = canonicalJson([selected.scope, sourceId, serviceKey])
+        let pending = currentMappings.get(key)
+        if (!pending) {
+          pending = mappingReader.current(selected.scope, sourceId, serviceKey)
+          currentMappings.set(key, pending)
+        }
+        return pending
+      }
       const seen = new Set<string>(),
         usedKinds = new Set<DecisionFactKind>(),
         entries: DecisionServiceInputEntry[] = []
@@ -155,9 +167,7 @@ export class ReadDecisionServiceInputs {
           const captured = fact ? await tx.facts.getFact(selected.scope, sourceId, fact) : null
           if (fact && (!captured || captured.fact.payloadHash !== fact.payloadHash))
             throw new PlatformError('INTEGRITY_VIOLATION')
-          const mapping = fact
-            ? await tx.feedMappings.current(selected.scope, sourceId, fact.serviceKey)
-            : null
+          const mapping = fact ? await currentMapping(sourceId, fact.serviceKey) : null
           if (mapping) {
             if (!validatedMappings.has(mapping.id)) {
               await this.targets(tx, selected.scope, mapping)

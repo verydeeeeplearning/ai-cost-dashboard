@@ -29,7 +29,7 @@ export interface ChangeSetDetailDto extends ChangeSetDto {
   readonly changes: readonly CatalogChange[]
   /** 변경 세트 범위의 현재 발행 버전이다. 발행 창은 이 값으로 기반 버전과의 충돌을 미리 알린다. */
   readonly currentReleaseId: string | null
-  readonly createdBy: string
+  readonly createdBy: string | null
   readonly createdAt: string
   readonly updatedAt: string
 }
@@ -92,6 +92,7 @@ export interface IngestionCandidateDto {
 }
 
 export interface IngestionRunDetailDto {
+  readonly pipelineExecution?: import('@/domain/reference-data/published-data-manifest').PipelineExecution
   readonly id: string
   readonly sourceId: string
   readonly scope: ReferenceScope

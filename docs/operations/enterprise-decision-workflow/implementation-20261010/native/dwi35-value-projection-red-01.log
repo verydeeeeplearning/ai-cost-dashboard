@@ -1,0 +1,136 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/application/enterprise/read-decision-followup.test.ts (6 tests | 2 failed) 61ms
+   × 고정 선택의 빈 실행·관측을 두 snapshot에서 읽고 GET은 쓰지 않습니다 33ms
+   × 선택한 비교의 가치 귀속만 같은 snapshot에서 읽고 현재 검토 변화는 응답을 중단합니다 10ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/application/enterprise/read-decision-followup.test.ts > 고정 선택의 빈 실행·관측을 두 snapshot에서 읽고 GET은 쓰지 않습니다
+AssertionError: expected undefined to deeply equal []
+
+- Expected:
+[]
+
++ Received:
+undefined
+
+ ❯ test/unit/application/enterprise/read-decision-followup.test.ts:74:36
+     72|   expect(f.listInSnapshot).toHaveBeenCalledTimes(2)
+     73|   expect(f.writeSnapshot).not.toHaveBeenCalled()
+     74|   expect(result.valueAttributions).toEqual([])
+       |                                    ^
+     75|   expect(f.attributions.listInSnapshot).not.toHaveBeenCalled()
+     76| })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |node| test/unit/application/enterprise/read-decision-followup.test.ts > 선택한 비교의 가치 귀속만 같은 snapshot에서 읽고 현재 검토 변화는 응답을 중단합니다
+AssertionError: promise resolved "{ …(12) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "caseId": "11111111-1111-4111-8111-000000000003",
++   "caseRevision": {
++     "alternativeRevisionIds": [
++       "11111111-1111-4111-8111-000000000006",
++       "11111111-1111-4111-8111-000000000008",
++     ],
++     "baselineAlternativeRevisionId": "11111111-1111-4111-8111-000000000006",
++     "constraints": [],
++     "costBasis": "period_cost",
++     "costBoundaryRevisionId": "11111111-1111-4111-8111-000000000022",
++     "createdAt": "2026-10-07T00:00:00Z",
++     "createdBy": "11111111-1111-4111-8111-000000000101",
++     "currency": "KRW",
++     "dataMode": "demo",
++     "deadline": null,
++     "decisionType": "operating_model",
++     "entityId": "11111111-1111-4111-8111-000000000003",
++     "id": "11111111-1111-4111-8111-000000000004",
++     "name": "문의 처리 방식",
++     "organizationId": "11111111-1111-4111-8111-000000000100",
++     "outcomeDefinitionRevisionId": "11111111-1111-4111-8111-000000000020",
++     "ownerRole": "상담 운영 책임자",
++     "parentRevisionId": null,
++     "payloadHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
++     "period": {
++       "end": "2026-10-01T00:00:00Z",
++       "start": "2026-09-01T00:00:00Z",
++       "timeZone": "UTC",
++     },
++     "purpose": "대안 비교",
++     "requirementRevisionId": "11111111-1111-4111-8111-000000000021",
++     "reviewPolicyRevisionId": null,
++     "revisionNo": 1,
++     "schemaVersion": 1,
++     "state": "reviewing",
++     "targets": [
++       {
++         "dataMode": "demo",
++         "organizationId": "11111111-1111-4111-8111-000000000100",
++         "serviceId": "11111111-1111-4111-8111-000000000001",
++         "serviceRevisionId": "11111111-1111-4111-8111-000000000002",
++         "type": "service",
++       },
++     ],
++   },
++   "comparisons": {
++     "candidates": [],
++     "selected": {
++       "caseRevisionId": "11111111-1111-4111-8111-000000000004",
++       "decisionRecordId": "11111111-1111-4111-8111-000000000090",
++       "evaluationFingerprint": "f566d29e4780ec92359eb4e28bd61c6af9641a86e6c33a9b9aa6eaaf7295c526",
++       "evaluationRunId": "11111111-1111-4111-8111-000000000090",
++       "id": "11111111-1111-4111-8111-000000000990",
++       "payloadHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
++     },
++   },
++   "currentRestrictions": [],
++   "dataMode": "demo",
++   "evaluationFingerprint": "f566d29e4780ec92359eb4e28bd61c6af9641a86e6c33a9b9aa6eaaf7295c526",
++   "executionPlans": [],
++   "followup": {
++     "complete": true,
++     "items": [],
++   },
++   "investments": [],
++   "organizationId": "11111111-1111-4111-8111-000000000100",
++   "selection": {
++     "caseRevisionId": "11111111-1111-4111-8111-000000000004",
++     "conditions": [],
++     "dataMode": "demo",
++     "evaluationRunId": "11111111-1111-4111-8111-000000000090",
++     "id": "11111111-1111-4111-8111-000000000090",
++     "organizationId": "11111111-1111-4111-8111-000000000100",
++     "reason": "고정 합성 선택",
++     "recordedAt": "2026-10-11T00:00:00Z",
++     "recordedBy": "11111111-1111-4111-8111-000000000101",
++     "selectedAlternativeRevisionId": "11111111-1111-4111-8111-000000000006",
++     "selectionType": "select",
++     "supersedesRecordId": null,
++   },
++   "syntheticDependency": true,
+  }
+
+ ❯ test/unit/application/enterprise/read-decision-followup.test.ts:83:86
+     81|   f.readInSnapshot.mockResolvedValue({ document:comparison, currentRes…
+     82|   f.attributions.listInSnapshot.mockResolvedValueOnce({items:[]}).mock…
+     83|   await expect(f.service.execute(f.context,{...f.input, comparisonId:c…
+       |                                                                                      ^
+     84|   expect(f.attributions.listInSnapshot).toHaveBeenCalledWith(f.context…
+     85| })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 4 passed (6)
+   Start at  00:49:16
+   Duration  665ms (transform 70%, import 17%, tests 11%, worker 1%)
+

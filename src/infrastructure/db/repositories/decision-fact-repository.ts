@@ -24,6 +24,7 @@ import {
   type DecisionFactIdentity,
 } from '@/domain/enterprise/decision-fact-lineage'
 import type { PlatformDatabase } from './platform-database'
+import { memoReadonlyFixedProof } from '../readonly-query-snapshot'
 
 const iso = (value: unknown) =>
   value instanceof Date ? value.toISOString() : new Date(String(value)).toISOString()
@@ -73,7 +74,7 @@ export class DrizzleDecisionFactRepository implements DecisionFactRepository {
         sql`,`,
       )})
       order by source_record_key,source_revision limit ${input.limit}`)
-    return rows.rows.map((row) => this.parseFactRow(row))
+    return Promise.all(rows.rows.map((row) => this.parseFactRow(row)))
   }
   async readLineage(scope: EnterpriseScope, sourceId: string, key: DecisionFactIdentity) {
     scopeCheck(scope, sourceId)
@@ -102,7 +103,9 @@ export class DrizzleDecisionFactRepository implements DecisionFactRepository {
       scope,
       sourceId,
       key,
-      result.rows.filter((row) => row.id !== null).map((row) => this.parseFactRow(row)),
+      await Promise.all(
+        result.rows.filter((row) => row.id !== null).map((row) => this.parseFactRow(row)),
+      ),
     )
   }
   private receipt(r: Record<string, unknown>): DecisionFactReceipt {
@@ -166,7 +169,7 @@ export class DrizzleDecisionFactRepository implements DecisionFactRepository {
     )
     const row = rows.rows[0]
     if (!row) return null
-    const fact = this.parseFactRow(row)
+    const fact = await this.parseFactRow(row)
     if (fact.sourceRecordKey !== key.sourceRecordKey || fact.sourceRevision !== key.sourceRevision)
       throw new PlatformError('INTEGRITY_VIOLATION')
     return {
@@ -175,6 +178,58 @@ export class DrizzleDecisionFactRepository implements DecisionFactRepository {
       ingestedAt: iso(row.ingested_at),
       parentPresent: row.parent_identity_hash === null ? null : Boolean(row.parent_present),
     }
+  }
+  /** 하나의 검증 호출에 필요한 고정 identity를 source별로 조회합니다. 쓰기 cache는 만들지 않습니다. */
+  async getFacts(
+    scope: EnterpriseScope,
+    sourceId: string,
+    keys: readonly DecisionFactIdentity[],
+  ): Promise<readonly Awaited<ReturnType<DrizzleDecisionFactRepository['getFact']>>[]> {
+    scopeCheck(scope, sourceId)
+    const requested = new Map<string, DecisionFactIdentity>()
+    for (const key of keys) {
+      assertDecisionFactIdentity(key)
+      requested.set(identity(key.sourceRecordKey, key.sourceRevision), key)
+    }
+    const found = new Map<
+      string,
+      NonNullable<Awaited<ReturnType<DrizzleDecisionFactRepository['getFact']>>>
+    >()
+    const hashes = [...requested.keys()]
+    for (let offset = 0; offset < hashes.length; offset += 500) {
+      const chunk = hashes.slice(offset, offset + 500)
+      const result = await this.database.execute(sql`
+        select f.*, exists(select 1 from enterprise_fact_records p where p.organization_id=f.organization_id and p.data_mode=f.data_mode and p.source_id=f.source_id and p.identity_hash=f.parent_identity_hash) as parent_present
+        from enterprise_fact_records f where f.organization_id=${scope.organizationId} and f.data_mode=${scope.dataMode} and f.source_id=${sourceId}
+        and f.identity_hash in (${sql.join(
+          chunk.map((hash) => sql`${hash}`),
+          sql`, `,
+        )})
+      `)
+      for (const row of result.rows) {
+        const fact = await this.parseFactRow(row)
+        const hash = identity(fact.sourceRecordKey, fact.sourceRevision)
+        const key = requested.get(hash)
+        if (
+          !key ||
+          !chunk.includes(hash) ||
+          found.has(hash) ||
+          fact.organizationId.toLowerCase() !== scope.organizationId.toLowerCase() ||
+          fact.dataMode !== scope.dataMode ||
+          fact.sourceId !== sourceId ||
+          fact.sourceRecordKey !== key.sourceRecordKey ||
+          fact.sourceRevision !== key.sourceRevision
+        )
+          throw new PlatformError('INTEGRITY_VIOLATION')
+        found.set(hash, {
+          id: String(row.id),
+          fact,
+          ingestedAt: iso(row.ingested_at),
+          parentPresent: row.parent_identity_hash === null ? null : Boolean(row.parent_present),
+        })
+      }
+    }
+    return keys.map((key) => found.get(identity(key.sourceRecordKey, key.sourceRevision)) ?? null)
   }
   async getReceipt(scope: EnterpriseScope, sourceId: string, id: string) {
     scopeCheck(scope, sourceId)
@@ -196,7 +251,12 @@ export class DrizzleDecisionFactRepository implements DecisionFactRepository {
       recordCount: String(row.record_count),
     }))
   }
-  private parseFactRow(row: Record<string, unknown>) {
+  private async parseFactRow(row: Record<string, unknown>) {
+    // 본문·고정 열 대사만 공유하며 scope/parent/current 권리 판정은 호출 경로에 남깁니다.
+    if (this.writable) return this.decodeFactRow(row)
+    return memoReadonlyFixedProof(this.database, 'fact', row, async () => this.decodeFactRow(row))
+  }
+  private decodeFactRow(row: Record<string, unknown>) {
     const fact = parseDecisionFact(row.payload)
     const expected = {
       organization_id: fact.organizationId,

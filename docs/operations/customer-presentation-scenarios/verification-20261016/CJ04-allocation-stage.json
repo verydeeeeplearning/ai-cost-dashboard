@@ -1,0 +1,387 @@
+{
+  "journey": "CJ04",
+  "evidence": [
+    {
+      "key": "CS-D01",
+      "original": "업무 고정 개정\t배부 금액\n개발 코드 지원\t300000 KRW\n사내 문서 검색\t600000 KRW",
+      "status": 201,
+      "request": {
+        "fields": {
+          "poolRevisionId": "16eb1044-abd2-49ca-9b8b-bf8dc854b568",
+          "sourceCostLineId": "00111bbb-2ce7-4528-8577-aa64408853a6",
+          "policy": {
+            "kind": "fixed_ratio",
+            "minorUnit": "1"
+          },
+          "recipients": [
+            {
+              "serviceRevisionId": "69273a07-2554-4faa-bc61-73efeb0e0796",
+              "weight": "0.5"
+            },
+            {
+              "serviceRevisionId": "632fad0d-1e54-4d9e-bafa-2f6f96116d1f",
+              "weight": "0.3"
+            }
+          ]
+        },
+        "expectedRevisionId": "b93a1c21-0681-4a95-a431-6e2af8a9ab81",
+        "expectedGeneration": 1,
+        "dataMode": "demo"
+      },
+      "requestId": "8ca4bdc2-7bde-4c73-b95b-a47204d43707",
+      "revision": {
+        "poolRevisionId": "16eb1044-abd2-49ca-9b8b-bf8dc854b568",
+        "sourceCostLineId": "00111bbb-2ce7-4528-8577-aa64408853a6",
+        "policy": {
+          "kind": "fixed_ratio",
+          "minorUnit": "1"
+        },
+        "recipients": [
+          {
+            "serviceRevisionId": "69273a07-2554-4faa-bc61-73efeb0e0796",
+            "weight": "0.5"
+          },
+          {
+            "serviceRevisionId": "632fad0d-1e54-4d9e-bafa-2f6f96116d1f",
+            "weight": "0.3"
+          }
+        ],
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "dataMode": "demo",
+        "id": "76ff13d0-d672-4bee-8ecb-b634eab673bf",
+        "entityId": "12ed1e1a-55fe-4b86-b06b-a10e7739db5f",
+        "revisionNo": 2,
+        "parentRevisionId": "b93a1c21-0681-4a95-a431-6e2af8a9ab81",
+        "schemaVersion": 1,
+        "payloadHash": "93d3eefd4d590525eb1646e3591f7425ee36e8e2cf52dcbafd64f2566273ec60",
+        "createdAt": "2026-10-16T07:59:32.463Z",
+        "createdBy": "00000000-0000-4000-8000-000000000101"
+      },
+      "result": {
+        "total": {
+          "amount": "1000000",
+          "currency": "KRW"
+        },
+        "allocations": [
+          {
+            "id": "632fad0d-1e54-4d9e-bafa-2f6f96116d1f",
+            "amount": {
+              "amount": "300000",
+              "currency": "KRW"
+            }
+          },
+          {
+            "id": "69273a07-2554-4faa-bc61-73efeb0e0796",
+            "amount": {
+              "amount": "500000",
+              "currency": "KRW"
+            }
+          }
+        ],
+        "unallocated": {
+          "amount": "200000",
+          "currency": "KRW"
+        },
+        "policy": {
+          "kind": "fixed_ratio",
+          "minorUnit": "1"
+        }
+      },
+      "restored": true
+    },
+    {
+      "key": "CS-D02",
+      "original": "업무 고정 개정\t배부 금액\n품질 이슈 보고서 요약\t500000 KRW\n개발 코드 지원\t300000 KRW\n사내 문서 검색\t200000 KRW",
+      "status": 201,
+      "request": {
+        "fields": {
+          "poolRevisionId": "1fb41c00-8d71-4405-bc29-a16ed52f7745",
+          "sourceCostLineId": "9541acd8-da01-4897-88af-c68f69c05e79",
+          "policy": {
+            "kind": "weighted",
+            "minorUnit": "1"
+          },
+          "recipients": [
+            {
+              "serviceRevisionId": "69273a07-2554-4faa-bc61-73efeb0e0796",
+              "weight": "3"
+            },
+            {
+              "serviceRevisionId": "632fad0d-1e54-4d9e-bafa-2f6f96116d1f",
+              "weight": "2"
+            },
+            {
+              "serviceRevisionId": "4bf25d89-acb3-4fe2-b70d-311a71f3e9c8",
+              "weight": "5"
+            }
+          ]
+        },
+        "expectedRevisionId": "89b918e0-783f-472f-b3cb-db508405c92e",
+        "expectedGeneration": 1,
+        "dataMode": "demo"
+      },
+      "requestId": "8a7671ea-9a39-4ca8-a9a7-b7517c292263",
+      "revision": {
+        "poolRevisionId": "1fb41c00-8d71-4405-bc29-a16ed52f7745",
+        "sourceCostLineId": "9541acd8-da01-4897-88af-c68f69c05e79",
+        "policy": {
+          "kind": "weighted",
+          "minorUnit": "1"
+        },
+        "recipients": [
+          {
+            "serviceRevisionId": "69273a07-2554-4faa-bc61-73efeb0e0796",
+            "weight": "3"
+          },
+          {
+            "serviceRevisionId": "632fad0d-1e54-4d9e-bafa-2f6f96116d1f",
+            "weight": "2"
+          },
+          {
+            "serviceRevisionId": "4bf25d89-acb3-4fe2-b70d-311a71f3e9c8",
+            "weight": "5"
+          }
+        ],
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "dataMode": "demo",
+        "id": "c8ff3f63-54d6-4c44-b96a-b20ad7088efc",
+        "entityId": "7ae35734-221c-4f4f-8262-866c507d617c",
+        "revisionNo": 2,
+        "parentRevisionId": "89b918e0-783f-472f-b3cb-db508405c92e",
+        "schemaVersion": 1,
+        "payloadHash": "fed1641725e5c1f103d67b2f9a62bb3742a4b458796c461f5f5df2689c69baea",
+        "createdAt": "2026-10-16T07:59:38.862Z",
+        "createdBy": "00000000-0000-4000-8000-000000000101"
+      },
+      "result": {
+        "total": {
+          "amount": "1000000",
+          "currency": "KRW"
+        },
+        "allocations": [
+          {
+            "id": "4bf25d89-acb3-4fe2-b70d-311a71f3e9c8",
+            "amount": {
+              "amount": "500000",
+              "currency": "KRW"
+            }
+          },
+          {
+            "id": "632fad0d-1e54-4d9e-bafa-2f6f96116d1f",
+            "amount": {
+              "amount": "200000",
+              "currency": "KRW"
+            }
+          },
+          {
+            "id": "69273a07-2554-4faa-bc61-73efeb0e0796",
+            "amount": {
+              "amount": "300000",
+              "currency": "KRW"
+            }
+          }
+        ],
+        "unallocated": {
+          "amount": "0",
+          "currency": "KRW"
+        },
+        "policy": {
+          "kind": "weighted",
+          "minorUnit": "1"
+        }
+      },
+      "restored": true
+    },
+    {
+      "key": "CS-D03",
+      "original": "업무 고정 개정\t배부 금액\n품질 이슈 보고서 요약\t34 KRW\n개발 코드 지원\t34 KRW\n사내 문서 검색\t33 KRW",
+      "status": 201,
+      "request": {
+        "fields": {
+          "poolRevisionId": "b438fc07-8b12-4010-b149-b49038463308",
+          "sourceCostLineId": "28f07e32-4396-49de-86fc-70c76017c7bc",
+          "policy": {
+            "kind": "weighted",
+            "minorUnit": "1"
+          },
+          "recipients": [
+            {
+              "serviceRevisionId": "4bf25d89-acb3-4fe2-b70d-311a71f3e9c8",
+              "weight": "2"
+            },
+            {
+              "serviceRevisionId": "632fad0d-1e54-4d9e-bafa-2f6f96116d1f",
+              "weight": "1"
+            },
+            {
+              "serviceRevisionId": "69273a07-2554-4faa-bc61-73efeb0e0796",
+              "weight": "1"
+            }
+          ]
+        },
+        "expectedRevisionId": "c2fa8071-3917-4ac5-823b-b92a7a11c693",
+        "expectedGeneration": 1,
+        "dataMode": "demo"
+      },
+      "requestId": "85e99524-0a9c-4c66-aa7a-eb37d3d7968e",
+      "revision": {
+        "poolRevisionId": "b438fc07-8b12-4010-b149-b49038463308",
+        "sourceCostLineId": "28f07e32-4396-49de-86fc-70c76017c7bc",
+        "policy": {
+          "kind": "weighted",
+          "minorUnit": "1"
+        },
+        "recipients": [
+          {
+            "serviceRevisionId": "4bf25d89-acb3-4fe2-b70d-311a71f3e9c8",
+            "weight": "2"
+          },
+          {
+            "serviceRevisionId": "632fad0d-1e54-4d9e-bafa-2f6f96116d1f",
+            "weight": "1"
+          },
+          {
+            "serviceRevisionId": "69273a07-2554-4faa-bc61-73efeb0e0796",
+            "weight": "1"
+          }
+        ],
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "dataMode": "demo",
+        "id": "58e0165e-882e-4bbd-bf44-26bd25055c83",
+        "entityId": "2c4ce067-83f7-4ab5-99c5-acb7d80d1815",
+        "revisionNo": 2,
+        "parentRevisionId": "c2fa8071-3917-4ac5-823b-b92a7a11c693",
+        "schemaVersion": 1,
+        "payloadHash": "97956fd462296c96bee0e62df189a4b3585dd61ebbf01900e4f6ff2c8a8f095b",
+        "createdAt": "2026-10-16T07:59:43.630Z",
+        "createdBy": "00000000-0000-4000-8000-000000000101"
+      },
+      "result": {
+        "total": {
+          "amount": "101",
+          "currency": "KRW"
+        },
+        "allocations": [
+          {
+            "id": "4bf25d89-acb3-4fe2-b70d-311a71f3e9c8",
+            "amount": {
+              "amount": "51",
+              "currency": "KRW"
+            }
+          },
+          {
+            "id": "632fad0d-1e54-4d9e-bafa-2f6f96116d1f",
+            "amount": {
+              "amount": "25",
+              "currency": "KRW"
+            }
+          },
+          {
+            "id": "69273a07-2554-4faa-bc61-73efeb0e0796",
+            "amount": {
+              "amount": "25",
+              "currency": "KRW"
+            }
+          }
+        ],
+        "unallocated": {
+          "amount": "0",
+          "currency": "KRW"
+        },
+        "policy": {
+          "kind": "weighted",
+          "minorUnit": "1"
+        }
+      },
+      "restored": true
+    },
+    {
+      "key": "CS-D06",
+      "original": "업무 고정 개정\t배부 금액\n영업 제안서 작성\t600000 KRW\n외부 제공 문서 분석\t400000 KRW",
+      "status": 201,
+      "request": {
+        "fields": {
+          "poolRevisionId": "9620b291-c90c-41d8-b959-58427b1d2588",
+          "sourceCostLineId": "8759c9ec-c0b2-42d5-8e41-712e75a1de8e",
+          "policy": {
+            "kind": "weighted",
+            "minorUnit": "1"
+          },
+          "recipients": [
+            {
+              "serviceRevisionId": "09cc83cc-8eeb-444d-8de6-64fa3a08fb72",
+              "weight": "2"
+            },
+            {
+              "serviceRevisionId": "af74eb0f-c142-43fe-80d7-1c690c9c0952",
+              "weight": "3"
+            }
+          ]
+        },
+        "expectedRevisionId": "9fb7ae9a-8480-4672-8cac-2bda42a062e5",
+        "expectedGeneration": 2,
+        "dataMode": "demo"
+      },
+      "requestId": "80d3b1e6-9f71-4d7c-999d-dc52b602fc5c",
+      "revision": {
+        "poolRevisionId": "9620b291-c90c-41d8-b959-58427b1d2588",
+        "sourceCostLineId": "8759c9ec-c0b2-42d5-8e41-712e75a1de8e",
+        "policy": {
+          "kind": "weighted",
+          "minorUnit": "1"
+        },
+        "recipients": [
+          {
+            "serviceRevisionId": "09cc83cc-8eeb-444d-8de6-64fa3a08fb72",
+            "weight": "2"
+          },
+          {
+            "serviceRevisionId": "af74eb0f-c142-43fe-80d7-1c690c9c0952",
+            "weight": "3"
+          }
+        ],
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "dataMode": "demo",
+        "id": "d1c3b536-a9e0-43f9-a124-bcf1e3e5dbc2",
+        "entityId": "3e0fc18b-42a1-4f4e-9b7e-577969e11084",
+        "revisionNo": 3,
+        "parentRevisionId": "9fb7ae9a-8480-4672-8cac-2bda42a062e5",
+        "schemaVersion": 1,
+        "payloadHash": "050bf338f7e48c2e57966f97918cba57d8165c22a42f96a349c0e2049a9b2db4",
+        "createdAt": "2026-10-16T07:59:48.119Z",
+        "createdBy": "00000000-0000-4000-8000-000000000101"
+      },
+      "result": {
+        "total": {
+          "amount": "1000000",
+          "currency": "KRW"
+        },
+        "allocations": [
+          {
+            "id": "09cc83cc-8eeb-444d-8de6-64fa3a08fb72",
+            "amount": {
+              "amount": "400000",
+              "currency": "KRW"
+            }
+          },
+          {
+            "id": "af74eb0f-c142-43fe-80d7-1c690c9c0952",
+            "amount": {
+              "amount": "600000",
+              "currency": "KRW"
+            }
+          }
+        ],
+        "unallocated": {
+          "amount": "0",
+          "currency": "KRW"
+        },
+        "policy": {
+          "kind": "weighted",
+          "minorUnit": "1"
+        }
+      },
+      "restored": true
+    }
+  ]
+}

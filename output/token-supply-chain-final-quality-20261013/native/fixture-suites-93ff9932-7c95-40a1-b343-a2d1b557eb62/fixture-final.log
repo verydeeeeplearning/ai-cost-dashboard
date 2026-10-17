@@ -1,0 +1,58 @@
+
+Running 6 tests using 1 worker
+
+(node:80980) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 [chromium] › test\e2e\enterprise-ui-final\screens.spec.ts:46:5 › 업무 정의·요구 조건·활성화·작업량 매핑의 실제 저장과 정정 (26.3s)
+  ok 2 [chromium] › test\e2e\enterprise-ui-final\screens.spec.ts:90:5 › 운영 공수·수요·재투입의 실제 저장과 정정 (4.2s)
+  x  3 [chromium] › test\e2e\enterprise-ui-final\screens.spec.ts:116:5 › 자원·대안·조합·TC·상품의 실제 고정 저장 (39.4s)
+(node:54884) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 4 [chromium] › test\e2e\enterprise-ui-final\screens.spec.ts:213:5 › 현재 권리 회수·복원과 서버 실패는 화면 결과를 지우고 입력을 유지한다 (8.1s)
+  ok 5 [chromium] › test\e2e\enterprise-ui-final\screens.spec.ts:241:5 › 11개 실제 서버 화면의 320px 모바일·뒤로가기 (22.8s)
+  ok 6 [chromium] › test\e2e\enterprise-ui-final\screens.spec.ts:271:5 › 가정 계약 strict 서버 저장·정정 계약 (3.9s)
+
+
+  1) [chromium] › test\e2e\enterprise-ui-final\screens.spec.ts:116:5 › 자원·대안·조합·TC·상품의 실제 고정 저장 ────
+
+    Error: expect(locator).toBeEnabled() failed
+
+    Locator:  getByRole('button', { name: '서버 조합 CSV 받기', exact: true })
+    Expected: enabled
+    Received: disabled
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeEnabled" getByRole('button', { name: '서버 조합 CSV 받기', exact: true }) with timeout 5000ms
+      - waiting for getByRole('button', { name: '서버 조합 CSV 받기', exact: true })
+        14 × locator resolved to <button disabled type="button" class="screens_button__HViWj" title="고정 조합과 현재 처리 상태를 확인해 주세요.">서버 조합 CSV 받기</button>
+           - unexpected value "disabled"
+
+
+      37 | const click = async (page: Page, name: string) => {
+      38 |   const button = page.getByRole('button', { name, exact: true })
+    > 39 |   await expect(button).toBeEnabled()
+         |                        ^
+      40 |   await button.click()
+      41 | }
+      42 | const control = async (request: APIRequestContext, data: unknown) => {
+        at click (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\enterprise-ui-final\screens.spec.ts:39:24)
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\enterprise-ui-final\screens.spec.ts:164:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\final\browser\enterprise-ui-final-screens-자원·대안·조합·TC·상품의-실제-고정-저장-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\token-supply-chain-final-quality-20261013\native\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\final\browser\enterprise-ui-final-screens-자원·대안·조합·TC·상품의-실제-고정-저장-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\final\browser\enterprise-ui-final-screens-자원·대안·조합·TC·상품의-실제-고정-저장-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\token-supply-chain-final-quality-20261013\native\fixture-suites-93ff9932-7c95-40a1-b343-a2d1b557eb62\final\browser\enterprise-ui-final-screens-자원·대안·조합·TC·상품의-실제-고정-저장-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [chromium] › test\e2e\enterprise-ui-final\screens.spec.ts:116:5 › 자원·대안·조합·TC·상품의 실제 고정 저장 ─────
+  5 passed (1.8m)

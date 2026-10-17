@@ -1,0 +1,122 @@
+{
+  "format": "ai-cost-dashboard/decision-workflow-engine-archive",
+  "version": 1,
+  "engineArtifactHash": "6a10824356da286de8c2510b692ae36fc8f939e65b8ac4c8be55a35e1e8fdf87",
+  "bundleHash": "de38147b0bf2e6abc711a02b38860f20c6170a302f4b45d1c914be5f61f3c4aa",
+  "identity": {
+    "format": "ai-cost-dashboard/decision-workflow-source-artifact",
+    "version": 1,
+    "algorithm": "sha256-canonical-source-manifest-lf",
+    "entry": "src/application/enterprise/use-cases/evaluate-decision-workflow.ts",
+    "generatorHash": "ea00115f6bfdbdbbbf6bb160eaa44149a8352e116cbd7a42e32032b08a2c975a",
+    "excludedGeneratedIdentity": "src/application/enterprise/decision-workflow-engine-artifact.ts",
+    "files": [
+      {
+        "path": "src/application/enterprise/mappers/alternative.ts",
+        "sha256": "316aee476a0c754cb45d8e91051fdaf43f6af6986fcc90c51205b04e204fa832",
+        "bytes": 2022
+      },
+      {
+        "path": "src/application/enterprise/use-cases/evaluate-decision-workflow.ts",
+        "sha256": "ee8f50f0d7b091180d610521c1037cf67964ceb416608d3934a1e80f254042f0",
+        "bytes": 4562
+      },
+      {
+        "path": "src/application/mappers/canonical-json.ts",
+        "sha256": "f393183971916526857bd47f21c024bba4f9a49c0caf435e5cc8b0a7a5d90735",
+        "bytes": 677
+      },
+      {
+        "path": "src/domain/enterprise/alternative.ts",
+        "sha256": "7a0b80b28a347b7662534d80511f84f93337a5148a385a3cf46f9f62716b864d",
+        "bytes": 13918
+      },
+      {
+        "path": "src/domain/enterprise/business-service.ts",
+        "sha256": "99f290e51cba0381b7e6eb5ce479f6e6e004dc5768b629e8e4cc93ee0b08382f",
+        "bytes": 4611
+      },
+      {
+        "path": "src/domain/enterprise/context.ts",
+        "sha256": "3ea35917872adc250f2ab420469c1fe3dbee7289bdf0aaed0ba76d3a48bbb9af",
+        "bytes": 9496
+      },
+      {
+        "path": "src/domain/enterprise/decision-case.ts",
+        "sha256": "ce652d87e76d466d6555c62609bd7fed67eb403591aa0ed3f92947674777aeea",
+        "bytes": 11558
+      },
+      {
+        "path": "src/domain/enterprise/decision-evaluation.ts",
+        "sha256": "b7294b0eeccd49055a7da4542bbc33fbf19bb6d1984fe0f058757340c530a2c6",
+        "bytes": 16266
+      },
+      {
+        "path": "src/domain/enterprise/decision-workflow-evaluation.ts",
+        "sha256": "880c7036388b152c8fc6824c265093c2a399ac84d8b4cf668a83a221f9c1bde4",
+        "bytes": 8897
+      },
+      {
+        "path": "src/domain/enterprise/evidence-source.ts",
+        "sha256": "78540f39bf2de0b9aaa142d209142ec6a30e4bb2594012b3d6ae649cf3d89c6c",
+        "bytes": 10567
+      },
+      {
+        "path": "src/domain/enterprise/operating-model.ts",
+        "sha256": "fcd27ae189ab9fdbd771bad1df1dc0011478755511947afe562aba6e9315f7bf",
+        "bytes": 9894
+      },
+      {
+        "path": "src/domain/enterprise/public-evidence-selection.ts",
+        "sha256": "f5b10b9715e3372e34603e91b64268e50e981667090a9b9c8b7004fa823fdd8e",
+        "bytes": 4069
+      },
+      {
+        "path": "src/domain/enterprise/revision.ts",
+        "sha256": "0ac6f861e7e019866380ebf99b4edb432d1d2208c985185826fe71a03acc214b",
+        "bytes": 3963
+      },
+      {
+        "path": "src/domain/enterprise/workload-result-binding.ts",
+        "sha256": "38e42d95381edb46d30e1d95294edfdecfea1d53566952b22bb1cd56b29b55ef",
+        "bytes": 9850
+      },
+      {
+        "path": "src/domain/errors/domain-error.ts",
+        "sha256": "bee92b5752773ac51e700a276b3efca519e32de2bd860dbe8d4505c2a938dd32",
+        "bytes": 2874
+      },
+      {
+        "path": "src/domain/shared/missing-reasons.ts",
+        "sha256": "43cd69228c67352f407fc2d965f6c74669b010513d009f768726cd8543a1af0a",
+        "bytes": 1013
+      },
+      {
+        "path": "src/domain/shared/reason-codes.ts",
+        "sha256": "375834980dac3408ef6f7721e14ad5882f116eca6c252ee0b1fbf4d666d9b897",
+        "bytes": 6636
+      },
+      {
+        "path": "src/domain/tca/cost-boundary-revision.ts",
+        "sha256": "781cf907b5af008459c9e7cba731f686d62250359d9d4631d308d2d4d8ef50e3",
+        "bytes": 5134
+      },
+      {
+        "path": "src/domain/value-objects/cost-value.ts",
+        "sha256": "00eb353a9f1612311962f22b76fc2475e8c1daa8f679a37c54120b2cb429ffcf",
+        "bytes": 5390
+      },
+      {
+        "path": "src/domain/value-objects/decimal.ts",
+        "sha256": "2b708322cf3a726ba7e94205bb1e7d7142927ae9b5d267f293e24e23226652ae",
+        "bytes": 5751
+      },
+      {
+        "path": "src/domain/value-objects/money.ts",
+        "sha256": "8aa22427d770461c5c15af16c77542b40f1db78bff035504ff6cc155fb1a6e81",
+        "bytes": 2246
+      }
+    ],
+    "artifactHash": "6a10824356da286de8c2510b692ae36fc8f939e65b8ac4c8be55a35e1e8fdf87"
+  }
+}

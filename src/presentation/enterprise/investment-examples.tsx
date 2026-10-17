@@ -15,11 +15,11 @@ export function InvestmentExamples({
 }) {
   return (
     <ScreenPanel title={resource ? '별도 배부 계산 예시' : '별도 선납·자본·할인 계산 예시'}>
-      <ScreenNotice title="DEMO-FINANCE-r1 · 별도 합성 범위">
+      <ScreenNotice title="별도 재무 계산 범위">
         2026년 연간 자본·선납과 2026~2028년 할인 예시입니다. PF-Q4·B-CASH의 합계에 더하지 않습니다.
         정책·기간·원천이 다른 예시이며 실제 계약·지급·환급이 아닙니다.
       </ScreenNotice>
-      <ScreenTable label="별도 합성 경제성 결과" headings={['항목', '값', '해석']}>
+      <ScreenTable label="별도 경제성 결과" headings={['항목', '값', '해석']}>
         {resource ? (
           <>
             <tr>
@@ -68,7 +68,7 @@ export function InvestmentExamples({
               <td>월 임대 40만 + 운영 40만</td>
             </tr>
             <tr>
-              <th scope="row">합성 할인율 10% NPV</th>
+              <th scope="row">할인율 10% NPV</th>
               <td>{amount(dto.discount.npv)}원</td>
               <td>-1,000만, 연말 +600만씩 · 명목 순현금 {amount(dto.discount.cashTotal)}원</td>
             </tr>

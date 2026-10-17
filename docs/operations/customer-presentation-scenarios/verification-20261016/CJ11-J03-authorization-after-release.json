@@ -1,0 +1,28 @@
+{
+  "status": 422,
+  "value": {
+    "code": "VALIDATION_FAILED",
+    "message": "현재 예약·연결을 명시 해제한 뒤 투자 승인을 대체해야 합니다.",
+    "requestId": "917c8972-0cf1-4e27-81df-042e3d761a92",
+    "retryable": false
+  },
+  "request": {
+    "url": "http://localhost:56632/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/804a5e9e-b5fc-4abd-b980-6f26dc84f133/authorizations",
+    "body": {
+      "evaluationRunId": "e01e3e39-b584-4e7b-8209-d78e1135193a",
+      "fingerprint": "e85199c50482f2375ab9031cfbd9f75a5585afdbded8a0dfe0ad331b505b44a6",
+      "decisionRecordId": "ce71a3dd-a5c1-4697-86fd-4a7b649fe6fb",
+      "expectedCurrentAuthorizationId": "93a587c2-c799-4ed0-90da-15437f8b47cf",
+      "limit": {
+        "amount": "85000",
+        "currency": "USD"
+      },
+      "reason": "분기 계획과 연결한 재원 상한을 85000 USD로 정정합니다. 실제 지급은 별도입니다.",
+      "conditions": [
+        "기존 예산 배정과 실제 지급을 각각 확인"
+      ],
+      "budgetBasis": "cash",
+      "dataMode": "demo"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+
+> ai-cost-dashboard@0.1.0 typecheck C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> tsc --noEmit
+
+test/integration/db/enterprise/supply-chain-backup-restore.test.ts(46,64): error TS2345: Argument of type '{ unitOfWork: DrizzleEnterpriseUnitOfWork; idempotency: { unitOfWork: DrizzleEnterpriseUnitOfWork; store: DrizzleIdempotencyStore; hasher?: Hasher | undefined; }; ... 10 more ...; log: (line: string) => void; }' is not assignable to parameter of type 'EnterpriseDecisionApiDependencies'.
+  The types of 'idempotency.hasher' are incompatible between these types.
+    Type 'Hasher | undefined' is not assignable to type 'Hasher'.
+      Type 'undefined' is not assignable to type 'Hasher'.
+test/integration/db/enterprise/supply-chain-backup-restore.test.ts(73,5): error TS2322: Type 'DiskFixture' is not assignable to type '(StorageFixture & { directory: null; storage: "memory"; }) | undefined'.
+  Type 'DiskFixture' is not assignable to type 'StorageFixture & { directory: null; storage: "memory"; }'.
+    Type 'DiskFixture' is not assignable to type '{ directory: null; storage: "memory"; }'.
+      Types of property 'directory' are incompatible.
+        Type 'string' is not assignable to type 'null'.
+test/integration/db/enterprise/supply-chain-backup-restore.test.ts(74,11): error TS18048: 'restored' is possibly 'undefined'.
+test/integration/db/enterprise/supply-chain-backup-restore.test.ts(75,11): error TS18048: 'restored' is possibly 'undefined'.
+test/integration/db/enterprise/supply-chain-backup-restore.test.ts(76,11): error TS18048: 'restored' is possibly 'undefined'.
+test/integration/db/enterprise/supply-chain-backup-restore.test.ts(77,61): error TS18048: 'restored' is possibly 'undefined'.
+test/integration/db/enterprise/supply-chain-backup-restore.test.ts(94,73): error TS2345: Argument of type '{ unitOfWork: DrizzleEnterpriseUnitOfWork; idempotency: { unitOfWork: DrizzleEnterpriseUnitOfWork; store: DrizzleIdempotencyStore; hasher?: Hasher | undefined; }; ... 10 more ...; log: (line: string) => void; }' is not assignable to parameter of type 'EnterpriseDecisionApiDependencies'.
+  The types of 'idempotency.hasher' are incompatible between these types.
+    Type 'Hasher | undefined' is not assignable to type 'Hasher'.
+      Type 'undefined' is not assignable to type 'Hasher'.
+test/unit/infrastructure/enterprise/portfolio-e5787-replay.test.ts(14,7): error TS2367: This comparison appears to be unintentional because the types '1' and '2' have no overlap.
+test/unit/infrastructure/enterprise/portfolio-e5787-replay.test.ts(15,19): error TS2339: Property 'engineArtifactHash' does not exist on type 'LegacyPortfolioEvaluationDocument'.
+test/unit/infrastructure/enterprise/portfolio-e5787-replay.test.ts(17,59): error TS2353: Object literal may only specify known properties, and 'engineArtifactHash' does not exist in type 'LegacyPortfolioEvaluationDocument'.
+ ELIFECYCLE  Command failed with exit code 2.

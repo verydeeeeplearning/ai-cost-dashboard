@@ -1,0 +1,45 @@
+{
+  "status": 201,
+  "value": {
+    "organizationId": "00000000-0000-4000-8000-000000000201",
+    "dataMode": "demo",
+    "id": "da80d9bd-e14b-4e42-afd1-99389de47dfe",
+    "portfolioRevisionId": "c60d2b55-703e-480a-a94b-7d4dc711bf60",
+    "evaluationRunId": "e01e3e39-b584-4e7b-8209-d78e1135193a",
+    "fingerprint": "e85199c50482f2375ab9031cfbd9f75a5585afdbded8a0dfe0ad331b505b44a6",
+    "period": {
+      "start": "2026-10-01T00:00:00+09:00",
+      "end": "2027-01-01T00:00:00+09:00",
+      "timeZone": "Asia/Seoul"
+    },
+    "budgetBasis": "cash",
+    "limit": {
+      "amount": "85000",
+      "currency": "USD"
+    },
+    "reason": "기존 예산 연결을 해제한 뒤 재원 상한 85000 USD를 승인합니다. 실제 지급은 별도입니다.",
+    "conditions": [
+      "기존 예산 배정과 실제 지급을 각각 확인"
+    ],
+    "approvedAt": "2026-10-16T15:24:03.839Z",
+    "approvedBy": "00000000-0000-4000-8000-000000000101",
+    "supersedesAuthorizationId": "93a587c2-c799-4ed0-90da-15437f8b47cf"
+  },
+  "key": "80375fd3-7bf0-4426-b6ad-271fac860e4b",
+  "request": {
+    "evaluationRunId": "e01e3e39-b584-4e7b-8209-d78e1135193a",
+    "fingerprint": "e85199c50482f2375ab9031cfbd9f75a5585afdbded8a0dfe0ad331b505b44a6",
+    "decisionRecordId": "ce71a3dd-a5c1-4697-86fd-4a7b649fe6fb",
+    "expectedCurrentAuthorizationId": "93a587c2-c799-4ed0-90da-15437f8b47cf",
+    "limit": {
+      "amount": "85000",
+      "currency": "USD"
+    },
+    "reason": "기존 예산 연결을 해제한 뒤 재원 상한 85000 USD를 승인합니다. 실제 지급은 별도입니다.",
+    "conditions": [
+      "기존 예산 배정과 실제 지급을 각각 확인"
+    ],
+    "budgetBasis": "cash",
+    "dataMode": "demo"
+  }
+}

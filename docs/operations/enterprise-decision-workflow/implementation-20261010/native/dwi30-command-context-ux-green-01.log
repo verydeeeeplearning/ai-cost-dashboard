@@ -1,0 +1,85 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |dom| test/unit/presentation/enterprise/decision-investment-commands.test.tsx (8 tests | 1 failed) 4411ms
+   ❯ 고정 투자 평가의 선택·한도 승인·예산 배정 명령 (8)
+     × 추가 승인이 막혀도 저장된 승인 기준을 복원하고 기존 예산 연결을 오류로 설명하지 않습니다 1056ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/decision-investment-commands.test.tsx > 고정 투자 평가의 선택·한도 승인·예산 배정 명령 > 추가 승인이 막혀도 저장된 승인 기준을 복원하고 기존 예산 연결을 오류로 설명하지 않습니다
+TestingLibraryElementError: Unable to find role="combobox" and name "승인 예산 기준"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<section[39m
+      [33maria-label[39m=[32m"투자 선택·한도 승인·예산 배정"[39m
+      [33mclass[39m=[32m"_panel_ab6d17 "[39m
+    [36m>[39m
+      [36m<h2>[39m
+        [0m투자 선택·한도 승인·예산 배정[0m
+      [36m</h2>[39m
+      [36m<p>[39m
+        [0m합성 자료의 저장 명령입니다. 실제 송금·구매·계약을 실행하지 않습니다. 선택, 한도 승인, 예산 연결은 각각 별도 기록입니다.[0m
+      [36m</p>[39m
+      [36m<div[39m
+        [33mrole[39m=[32m"status"[39m
+      [36m>[39m
+        [0m현재 권한과 고정 평가를 확인하지 못해 승인·배정 자료와 초안을 지웠습니다.[0m
+      [36m</div>[39m
+      [36m<button[39m
+        [33mclass[39m=[32m"_button_ab6d17"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [0m현재 승인·배정 다시 조회[0m
+      [36m</button>[39m
+    [36m</section>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<section[39m
+      [33maria-label[39m=[32m"투자 선택·한도 승인·예산 배정"[39m
+      [33mclass[39m=[32m"_panel_ab6d17 "[39m
+    [36m>[39m
+      [36m<h2>[39m
+        [0m투자 선택·한도 승인·예산 배정[0m
+      [36m</h2>[39m
+      [36m<p>[39m
+        [0m합성 자료의 저장 명령입니다. 실제 송금·구매·계약을 실행하지 않습니다. 선택, 한도 승인, 예산 연결은 각각 별도 기록입니다.[0m
+      [36m</p>[39m
+      [36m<div[39m
+        [33mrole[39m=[32m"status"[39m
+      [36m>[39m
+        [0m현재 권한과 고정 평가를 확인하지 못해 승인·배정 자료와 초안을 지웠습니다.[0m
+      [36m</div>[39m
+      [36m<button[39m
+        [33mclass[39m=[32m"_button_ab6d17"[39m
+        [33mtype[39m=[32m"button"[39m
+      [36m>[39m
+        [0m현재 승인·배정 다시 조회[0m
+      [36m</button>[39m
+    [36m</section>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ test/unit/presentation/enterprise/decision-investment-commands.test.tsx:214:25
+    212|     f.options.budgetTargets = f.options.budgetTargets.map((target) => …
+    213|     render(<DecisionInvestmentCommands {...f.props} />)
+    214|     expect(await screen.findByRole('combobox', { name: '승인 예산 기준' })).…
+       |                         ^
+    215|     expect(screen.getByText('이미 연결된 예산입니다. 저장된 배정에서 연결 상태를 확인하세요.')).t…
+    216|     expect(screen.queryByText('기간 매핑과 프로젝트 승인 예산을 확인한 뒤 다시 조회하세요.')).t…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Start at  00:15:36
+   Duration  6.22s (tests 72%, environment 15%, transform 5%, setup 5%, import 3%)
+

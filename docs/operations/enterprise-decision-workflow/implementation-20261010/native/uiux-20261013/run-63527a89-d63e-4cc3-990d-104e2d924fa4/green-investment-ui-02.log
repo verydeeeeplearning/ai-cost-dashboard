@@ -1,0 +1,136 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ✓ |dom| test/unit/presentation/enterprise/decision-portfolio-screen.test.tsx > 저장된 투자 조합 그래프 > 평가 목록은 고정 당시 이름·기간·개정으로 구분하고 목록 순번으로 이름을 만들지 않습니다 171ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-portfolio-screen.test.tsx > 저장된 투자 조합 그래프 > 선택 후보와 고정 제약을 먼저 보여주고 현재 승인 기록은 별도 상세로 둡니다 56ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-portfolio-screen.test.tsx > 저장된 투자 조합 그래프 > 고정 제약과 선택 대안을 한국어로 설명하고 원문은 근거에 보존합니다 118ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-portfolio-screen.test.tsx > 저장된 투자 조합 그래프 > 비교 제한 COMPARISON_PERIOD_MISMATCH를 한국어로 설명합니다 32ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-portfolio-screen.test.tsx > 저장된 투자 조합 그래프 > 비교 제한 COMPARISON_CURRENCY_MISMATCH를 한국어로 설명합니다 24ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-portfolio-screen.test.tsx > 저장된 투자 조합 그래프 > 비교 제한 COMPARISON_COST_SCOPE_MISMATCH를 한국어로 설명합니다 23ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-portfolio-screen.test.tsx > 저장된 투자 조합 그래프 > 비교 제한 COMPARISON_COST_SCOPE_UNCONFIRMED를 한국어로 설명합니다 26ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-portfolio-screen.test.tsx > 저장된 투자 조합 그래프 > 조회 링크가 현재 선택을 보존하고 선택을 초기화하는 조합 self link는 제공하지 않습니다 29ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-portfolio-screen.test.tsx > 저장된 투자 조합 그래프 > 선택과 승인 일치를 각각 표시하고 승인 한도와 배정 잔액을 대사한다 27ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-portfolio-screen.test.tsx > 저장된 투자 조합 그래프 > 평가 미선택과 빈 저장 목록에서 금액이나 최신 평가를 만들지 않는다 11ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-portfolio-screen.test.tsx > 저장된 투자 조합 그래프 > 미확인 전체와 확인 부분을 구분하고 같은 그래프의 표와 고정 근거를 연다 140ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-portfolio-screen.test.tsx > 저장된 투자 조합 그래프 > 명시 선택만 요청하고 제한된 비교를 비용 차액·최적 순위로 바꾸지 않는다 62ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-analysis-graphs.test.tsx > D02 고정 분석 그래프와 작업 상태 > 실제 새 임금 문서는 고정한 축과 시나리오 범위를 그래프·표에서 표시합니다 282ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-analysis-graphs.test.tsx > D02 고정 분석 그래프와 작업 상태 > 실제 단일 조합 receipt는 빈 연속 구간에서도 라벨과 독립점으로 표시합니다 25ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-analysis-graphs.test.tsx > D02 고정 분석 그래프와 작업 상태 > 고정 모델의 조건부 대입을 그래프·표·현재 접근 상세에서 실제 원인과 구분합니다 275ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-analysis-graphs.test.tsx > D02 고정 분석 그래프와 작업 상태 > 실제 문서의 관측 부분합·전망 미확인·예산 0과 변화 기여·잔차를 표에도 그대로 표시합니다 156ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-analysis-graphs.test.tsx > D02 고정 분석 그래프와 작업 상태 > 접근 검사 후 같은 원값과 고정 근거를 열고 Escape로 원래 버튼에 초점을 돌립니다 289ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-analysis-graphs.test.tsx > D02 고정 분석 그래프와 작업 상태 > 현재 접근이 거부되면 이전 문서의 상세를 열지 않습니다 252ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-analysis-graphs.test.tsx > D02 고정 분석 그래프와 작업 상태 > 민감도 선은 증설 구간에서 끊고 미산정 대안은 0점이나 용량 밖 곡선으로 그리지 않습니다 178ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-analysis-graphs.test.tsx > D02 고정 분석 그래프와 작업 상태 > 총액 부분합과 비교 범위 불일치에서 완전한 변화·0원 잔차를 만들지 않습니다 9ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-analysis-graphs.test.tsx > D02 고정 분석 그래프와 작업 상태 > 대기·계산·실패·취소 상태를 실제 작업 상태로 표시하고 시작 기능을 구분합니다 13ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-analysis-graphs.test.tsx > D02 고정 분석 그래프와 작업 상태 > 대상이 바뀐 뒤 늦은 접근 허용 응답으로 이전 근거를 다시 열지 않습니다 149ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-analysis-graphs.test.tsx > D02 고정 분석 그래프와 작업 상태 > 관측 기준 시각이 없는 숫자는 전체 관측 비용으로 표시하지 않습니다 76ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-analysis-graphs.test.tsx > D02 고정 분석 그래프와 작업 상태 > 민감도 SVG 지점에서 Enter로 근거를 열고 Escape로 같은 지점에 초점을 돌립니다 241ms
+ ✓ |dom| test/unit/presentation/enterprise/decision-analysis-graphs.test.tsx > D02 고정 분석 그래프와 작업 상태 > 고정 기간의 시간대로 날짜를 환산하고 ISO 원값은 접힌 근거에 보존합니다 65ms
+ ✓ |dom| test/unit/presentation/enterprise/supply-chain-decision-review-consumer.test.tsx > 새 고정 원값과 전체 TCA·현금 미확인 사유를 기존 검토·예산 화면에 함께 표시한다 196ms
+ ✓ |dom| test/unit/presentation/enterprise/supply-chain-decision-review-consumer.test.tsx > 새 검토 제출은 명시 namespace·같은 pin을 보내고 같은 요청 재시도 key를 보존한다 104ms
+ ✓ |dom| test/unit/presentation/enterprise/supply-chain-decision-review-consumer.test.tsx > 같은 새 평가 ID에 구형 namespace 요청이 섞인 응답을 숨기고 현재 권리 재조회를 요구한다 29ms
+ ✓ |dom| test/unit/presentation/enterprise/supply-chain-decision-review-consumer.test.tsx > 새 검토 command의 namespace 거부는 브라우저 상세·초안·쓰기 버튼을 비우고 서버 고정을 유지한다 47ms
+ ✓ |dom| test/unit/presentation/enterprise/supply-chain-decision-review-consumer.test.tsx > D03 후보의 비용 범위·기준·필수 조건과 누락 근거를 한국어로 설명합니다 44ms
+ ✓ |dom| test/unit/presentation/enterprise/supply-chain-followup-comparison.test.tsx > server 원값의 0과 미확인 단위원가·현금을 구분하고 인과 효과를 주장하지 않습니다 220ms
+ ✓ |dom| test/unit/presentation/enterprise/supply-chain-followup-comparison.test.tsx > 고정 fingerprint·모드·부분 적용 제한과 평가·공동 충족·누락 수를 읽을 수 있습니다 17ms
+ ✓ |dom| test/unit/presentation/enterprise/supply-chain-followup-comparison.test.tsx > 적용·관측이 없으면 예상 문서를 보존한 채 누락 수를 0으로 채우지 않습니다 12ms
+ ✓ |dom| test/unit/presentation/enterprise/supply-chain-followup-comparison.test.tsx > D04의 적용 범위·청구 종료·직접 공동 결과 미확인을 다음 확인 조건으로 설명합니다 53ms
+ ✓ |dom| test/unit/presentation/enterprise/portfolio-choice-selector.test.tsx > 이름으로 고정 후보 선택 > 후보가 없는 조합에서도 이전 참조를 복제하지 않는 빈 편집 행을 추가합니다 201ms
+ ✓ |dom| test/unit/presentation/enterprise/portfolio-choice-selector.test.tsx > 이름으로 고정 후보 선택 > 평가가 하나여도 선택 전에는 대안이나 참조를 채우지 않습니다 67ms
+ ✓ |dom| test/unit/presentation/enterprise/portfolio-choice-selector.test.tsx > 이름으로 고정 후보 선택 > 이름으로 평가와 대안을 각각 고른 뒤 정확한 고정 참조를 표시합니다 195ms
+ × |dom| test/unit/presentation/enterprise/portfolio-choice-options.test.tsx > 투자 후보 조회 문맥 > 다른 조직의 안건 응답은 이름을 표시하거나 선택 가능한 목록으로 받지 않습니다 90ms
+   → expected [ { decisionCase: { …(9) }, …(3) } ] to deeply equal []
+ ✓ |dom| test/unit/presentation/enterprise/portfolio-choice-options.test.tsx > 투자 후보 조회 문맥 > 조직과 세션 변경 뒤 도착한 이전 목록을 버립니다 9ms
+ ✓ |dom| test/unit/presentation/enterprise/portfolio-choice-options.test.tsx > 투자 후보 조회 문맥 > 안건 변경 직전의 실패는 새 안건의 오류로 표시하지 않습니다 13ms
+ ✓ |node| test/unit/presentation/enterprise/portfolio-choice-draft.test.ts > 투자 후보 임시 편집 > 빈 후보는 평가 참조를 만들어 내거나 저장 후보로 변환하지 않습니다 2ms
+ ✓ |node| test/unit/presentation/enterprise/portfolio-choice-draft.test.ts > 투자 후보 임시 편집 > 대안이 하나여도 평가 선택만으로 저장 참조가 완성되지 않습니다 1ms
+ ✓ |node| test/unit/presentation/enterprise/portfolio-choice-draft.test.ts > 투자 후보 임시 편집 > 평가를 바꾸면 대안을 비우고 기존 자원 참조를 재확인하게 합니다 0ms
+ ✓ |node| test/unit/presentation/enterprise/portfolio-choice-draft.test.ts > 투자 후보 임시 편집 > 다른 후보가 의존하는 후보는 관계를 해제하기 전까지 제거하지 않습니다 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/portfolio-choice-options.test.tsx > 투자 후보 조회 문맥 > 다른 조직의 안건 응답은 이름을 표시하거나 선택 가능한 목록으로 받지 않습니다
+AssertionError: expected [ { decisionCase: { …(9) }, …(3) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "alternatives": [],
++     "currentDecisionRecordId": null,
++     "decisionCase": {
++       "archivedAt": null,
++       "createdAt": "2026-10-07T00:00:00Z",
++       "createdBy": "11111111-1111-4111-8111-000000000001",
++       "currentRevisionId": "11111111-1111-4111-8111-000000000004",
++       "dataMode": "demo",
++       "generation": 1,
++       "id": "11111111-1111-4111-8111-000000000100",
++       "organizationId": "11111111-1111-4111-8111-000000000999",
++       "updatedAt": "2026-10-07T00:00:00Z",
++     },
++     "revision": {
++       "alternativeRevisionIds": [
++         "11111111-1111-4111-8111-000000000006",
++         "11111111-1111-4111-8111-000000000008",
++       ],
++       "baselineAlternativeRevisionId": "11111111-1111-4111-8111-000000000006",
++       "constraints": [],
++       "costBasis": "period_cost",
++       "costBoundaryRevisionId": "11111111-1111-4111-8111-000000000022",
++       "createdAt": "2026-10-07T00:00:00Z",
++       "createdBy": "11111111-1111-4111-8111-000000000101",
++       "currency": "KRW",
++       "dataMode": "demo",
++       "deadline": null,
++       "decisionType": "operating_model",
++       "entityId": "11111111-1111-4111-8111-000000000003",
++       "id": "11111111-1111-4111-8111-000000000004",
++       "name": "다른 조직 제한 이름",
++       "organizationId": "11111111-1111-4111-8111-000000000999",
++       "outcomeDefinitionRevisionId": "11111111-1111-4111-8111-000000000020",
++       "ownerRole": "상담 운영 책임자",
++       "parentRevisionId": null,
++       "payloadHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
++       "period": {
++         "end": "2026-10-01T00:00:00Z",
++         "start": "2026-09-01T00:00:00Z",
++         "timeZone": "UTC",
++       },
++       "purpose": "대안 비교",
++       "requirementRevisionId": "11111111-1111-4111-8111-000000000021",
++       "reviewPolicyRevisionId": null,
++       "revisionNo": 1,
++       "schemaVersion": 1,
++       "state": "reviewing",
++       "targets": [
++         {
++           "dataMode": "demo",
++           "organizationId": "11111111-1111-4111-8111-000000000100",
++           "serviceId": "11111111-1111-4111-8111-000000000001",
++           "serviceRevisionId": "11111111-1111-4111-8111-000000000002",
++           "type": "service",
++         },
++       ],
++     },
++   },
++ ]
+
+ ❯ test/unit/presentation/enterprise/portfolio-choice-options.test.tsx:12:40
+     10|     const { result } = renderHook(() => usePortfolioChoiceOptions(scop…
+     11|     await waitFor(() => expect(result.current.cases.loading).toBe(fals…
+     12|     expect(result.current.cases.items).toEqual([])
+       |                                        ^
+     13|     expect(result.current.cases.nextCursor).toBeNull()
+     14|     expect(result.current.cases.error).toContain('다시 조회')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 6 passed (7)
+      Tests  1 failed | 43 passed (44)
+   Start at  23:24:38
+   Duration  15.11s (environment 40%, tests 28%, setup 12%, transform 12%, import 7%)
+

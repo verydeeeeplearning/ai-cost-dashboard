@@ -1,0 +1,173 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/domain/enterprise/supply-chain-capacity.test.ts (38 tests | 4 failed) 40ms
+   ❯ 등록 goodput과 선언 공급안의 정수 용량 (38)
+     × 공개 quota·가정의 숫자를 tenant 확보량으로 승격하지 않습니다 7ms
+     × 같은 조직의 다른 업무·기간 할당은 확보 unknown입니다 1ms
+     × 같은 조직의 다른 업무·기간 할당은 확보 unknown입니다 0ms
+     × 확인된 확보 0과 집계 맥락을 모르는 0을 구분합니다 1ms
+ ❯ |node| test/unit/application/enterprise/registered-workload-result.test.ts (7 tests | 3 failed) 43ms
+   ❯ 등록 업무 결과의 동등성 (7)
+     × 다른 구성·집단·split과 새 SLO 한도의 결과를 동일한 업무 합격 근거로 만들지 않습니다 10ms
+     × 개별 최소 점수와 합격률을 섞지 않으며 명시 rate 기준이 있을 때만 적격성을 비교합니다 3ms
+     × 다른 QA 점수 한도를 같은 업무 합격 근거로 바꾸지 않습니다 2ms
+ ❯ |node| test/unit/infrastructure/enterprise/service-outcomes-supply-chain-schema.test.ts (4 tests | 1 failed) 32ms
+   ❯ 기존 요구 HTTP의 명시 공급 조건 분기 (4)
+     × 명시 합격률 기준은 개별 점수 필드와 분리하며 0~1만 허용합니다 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/application/enterprise/registered-workload-result.test.ts > 등록 업무 결과의 동등성 > 다른 구성·집단·split과 새 SLO 한도의 결과를 동일한 업무 합격 근거로 만들지 않습니다
+AssertionError: expected 'direct' not to be 'direct' // Object.is equality
+ ❯ test/unit/application/enterprise/registered-workload-result.test.ts:63:38
+     61|     const result = await resolveRegisteredWorkloadResult(hasher, { ...…
+     62|     expect(result.quality.status).toBe('unknown')
+     63|     expect(result.applicability).not.toBe('direct')
+       |                                      ^
+     64|     expect(result.counts).toMatchObject({ evaluated: '1', jointPassed:…
+     65|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  |node| test/unit/application/enterprise/registered-workload-result.test.ts > 등록 업무 결과의 동등성 > 개별 최소 점수와 합격률을 섞지 않으며 명시 rate 기준이 있을 때만 적격성을 비교합니다
+AssertionError: expected 'fail' to be 'unknown' // Object.is equality
+
+Expected: "unknown"
+Received: "fail"
+
+ ❯ test/unit/application/enterprise/registered-workload-result.test.ts:112:87
+    110|     const withoutRates = await resolveRegisteredWorkloadResult(hasher,…
+    111|     expect(withoutRates.quality).toMatchObject({ status: 'calculated',…
+    112|     expect(withoutRates.checks.find((check) => check.condition === 'qu…
+       |                                                                                       ^
+    113|     expect(withoutRates.checks.find((check) => check.condition === 'sl…
+    114|     const explicit = { ...requirement, supplyChain: { format: 'workloa…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  |node| test/unit/application/enterprise/registered-workload-result.test.ts > 등록 업무 결과의 동등성 > 다른 QA 점수 한도를 같은 업무 합격 근거로 바꾸지 않습니다
+AssertionError: expected 'calculated' to be 'unknown' // Object.is equality
+
+Expected: "unknown"
+Received: "calculated"
+
+ ❯ test/unit/application/enterprise/registered-workload-result.test.ts:129:35
+    127|     const result = await resolveRegisteredWorkloadResult(hasher, { ...…
+    128|       dataset, sourceImport: { ...value.resolved.sourceImport, workloa…
+    129|     expect(result.quality.status).toBe('unknown')
+       |                                   ^
+    130|     expect(result.applicability).not.toBe('direct')
+    131|     expect(result.counts).toMatchObject({ evaluated: '1', jointPassed:…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/supply-chain-capacity.test.ts > 등록 goodput과 선언 공급안의 정수 용량 > 공개 quota·가정의 숫자를 tenant 확보량으로 승격하지 않습니다
+AssertionError: expected 'pass' to be 'unknown' // Object.is equality
+
+Expected: "unknown"
+Received: "pass"
+
+ ❯ test/unit/domain/enterprise/supply-chain-capacity.test.ts:151:37
+    149|     const alt = alternative()
+    150|     const result = evaluate(input({...alt,capacity:{...alt.capacity!,a…
+    151|     expect(result.allocation.state).toBe('unknown')
+       |                                     ^
+    152|     expect(result.executionEligible).toBe(false)
+    153|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/supply-chain-capacity.test.ts > 등록 goodput과 선언 공급안의 정수 용량 > 같은 조직의 다른 업무·기간 할당은 확보 unknown입니다
+ FAIL  |node| test/unit/domain/enterprise/supply-chain-capacity.test.ts > 등록 goodput과 선언 공급안의 정수 용량 > 같은 조직의 다른 업무·기간 할당은 확보 unknown입니다
+AssertionError: expected 'pass' to be 'unknown' // Object.is equality
+
+Expected: "unknown"
+Received: "pass"
+
+ ❯ test/unit/domain/enterprise/supply-chain-capacity.test.ts:160:37
+    158|     const alt = alternative()
+    159|     const result = evaluate(input({...alt,capacity:{...alt.capacity!,a…
+    160|     expect(result.allocation.state).toBe('unknown')
+       |                                     ^
+    161|     expect(result.allocation.shortfallPhysicalChips).toBeNull()
+    162|     expect(result.executionEligible).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/supply-chain-capacity.test.ts > 등록 goodput과 선언 공급안의 정수 용량 > 확인된 확보 0과 집계 맥락을 모르는 0을 구분합니다
+AssertionError: expected 'fail' to be 'unknown' // Object.is equality
+
+Expected: "unknown"
+Received: "fail"
+
+ ❯ test/unit/domain/enterprise/supply-chain-capacity.test.ts:169:38
+    167|     expect(known.allocation).toMatchObject({state:'fail',allocatedPhys…
+    168|     const unknown = evaluate(input({...alt,capacity:{...alt.capacity!,…
+    169|     expect(unknown.allocation.state).toBe('unknown')
+       |                                      ^
+    170|     expect(unknown.allocation.shortfallPhysicalChips).toBeNull()
+    171|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  |node| test/unit/infrastructure/enterprise/service-outcomes-supply-chain-schema.test.ts > 기존 요구 HTTP의 명시 공급 조건 분기 > 명시 합격률 기준은 개별 점수 필드와 분리하며 0~1만 허용합니다
+ZodError: [
+  {
+    "code": "invalid_union",
+    "errors": [
+      [
+        {
+          "code": "unrecognized_keys",
+          "keys": [
+            "supplyChain"
+          ],
+          "path": [
+            "fields"
+          ],
+          "message": "Unrecognized key: \"supplyChain\""
+        },
+        {
+          "code": "unrecognized_keys",
+          "keys": [
+            "contractVersion"
+          ],
+          "path": [],
+          "message": "Unrecognized key: \"contractVersion\""
+        }
+      ],
+      [
+        {
+          "code": "unrecognized_keys",
+          "keys": [
+            "minimumQualityPassRate",
+            "minimumSloPassRate"
+          ],
+          "path": [
+            "fields",
+            "supplyChain"
+          ],
+          "message": "Unrecognized keys: \"minimumQualityPassRate\", \"minimumSloPassRate\""
+        }
+      ]
+    ],
+    "path": [],
+    "message": "Invalid input"
+  }
+]
+ ❯ test/unit/infrastructure/enterprise/service-outcomes-supply-chain-schema.test.ts:71:41
+     69|     const criteria = { ...supplyChain, minimumQualityPassRate: '0.7', …
+     70|     const next = { ...legacy, contractVersion: 'token-supply-chain/1',…
+     71|     expect(serviceOutcomeSaveBodySchema.parse(next)).toEqual(next)
+       |                                         ^
+     72|     expect(serviceOutcomeSaveBodySchema.safeParse({ ...next, fields: {…
+     73|     expect(serviceOutcomeSaveBodySchema.parse(legacy).fields).not.toHa…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+
+ Test Files  3 failed | 4 passed (7)
+      Tests  8 failed | 79 passed (87)
+   Start at  04:25:01
+   Duration  3.82s (transform 61%, import 28%, tests 10%, worker 1%)
+

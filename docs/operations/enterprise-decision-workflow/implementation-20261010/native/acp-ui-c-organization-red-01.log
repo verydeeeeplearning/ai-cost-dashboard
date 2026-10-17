@@ -1,0 +1,86 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+stderr | test/unit/presentation/enterprise/decision-organization-context.test.tsx > 허용된 조직명을 셸에 전달하고 세션 교체 때 이전 조직명을 남기지 않습니다
+An error occurred in the <ScreenNotice> component.
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://react.dev/link/error-boundaries to learn more about error boundaries.
+
+
+ ❯ |dom| test/unit/presentation/enterprise/decision-organization-context.test.tsx (1 test | 1 failed) 1050ms
+   × 허용된 조직명을 셸에 전달하고 세션 교체 때 이전 조직명을 남기지 않습니다 1048ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/decision-organization-context.test.tsx > 허용된 조직명을 셸에 전달하고 세션 교체 때 이전 조직명을 남기지 않습니다
+TestingLibraryElementError: Unable to find an element with the text: 허용된 합성 기업. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div />[39m
+[36m</body>[39m
+ ❯ waitForWrapper node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ test/unit/presentation/enterprise/decision-organization-context.test.tsx:17:23
+     15|   const props = { api, scope: home.context, identityKey: 'allowed-sess…
+     16|   const ui = render(<DecisionHomeClient {...props} />)
+     17|   expect(await screen.findByText('허용된 합성 기업')).toBeInTheDocument()
+       |                       ^
+     18|   ui.rerender(<DecisionHomeClient {...props} identityKey="changed-sess…
+     19|   expect(screen.queryByText('허용된 합성 기업')).toBeNull()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 1 unhandled error during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯⎯ Uncaught Exception ⎯⎯⎯⎯⎯
+Error: [vitest] No "EnterpriseIcon" export is defined on the "@/presentation/enterprise/enterprise-shell" mock. Did you forget to return it from "vi.mock"?
+If you need to partially mock a module, you can use "importOriginal" helper inside:
+
+vi.mock(import("@/presentation/enterprise/enterprise-shell"), async (importOriginal) => {
+  const actual = await importOriginal()
+  return {
+    ...actual,
+    // your mocked methods
+  }
+})
+
+ ❯ VitestMocker.createError node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/index.hTNFpC24.js:63:17
+ ❯ Object.get node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/index.hTNFpC24.js:340:16
+ ❯ ScreenNotice src/presentation/enterprise/screen-primitives.tsx:41:8
+     39|   return (
+     40|     <div className={warning ? styles.warning : styles.notice}>
+     41|       <EnterpriseIcon name={warning ? 'warning' : 'info'} />
+       |        ^
+     42|       <div>
+     43|         <strong>{title}</strong>
+ ❯ Object.react_stack_bottom_frame node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:28571:20
+ ❯ renderWithHooks node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:8030:22
+ ❯ updateFunctionComponent node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:10569:19
+ ❯ beginWork node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:12205:18
+ ❯ runWithFiberInDEV node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:1048:13
+ ❯ performUnitOfWork node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:19176:22
+ ❯ workLoopSync node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js:19004:41
+
+This error originated in "test/unit/presentation/enterprise/decision-organization-context.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The last test to run before this error was "허용된 조직명을 셸에 전달하고 세션 교체 때 이전 조직명을 남기지 않습니다". This means either:
+- the error was thrown while Vitest was running this test, or
+- the error was thrown after the test completed, and this was the most recent test at that point.
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+     Errors  1 error
+   Start at  15:27:49
+   Duration  14.68s (environment 79%, tests 7%, setup 6%, transform 4%, import 3%)
+

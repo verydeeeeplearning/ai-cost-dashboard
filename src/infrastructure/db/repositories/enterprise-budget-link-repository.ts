@@ -1,5 +1,6 @@
 import { enterpriseApplicabilityRevisionSchema } from '@/infrastructure/persistence/enterprise-evidence-schema'
 import { DrizzleEnterpriseEvidenceRepository } from './enterprise-evidence-repository'
+import { enterpriseEvidenceScopeKey } from '@/domain/enterprise/evidence-source'
 import 'server-only'
 import { sql } from 'drizzle-orm'
 import { z } from 'zod'
@@ -8,6 +9,7 @@ import { PlatformError } from '@/application/platform/platform-errors'
 import type {
   PortfolioBudgetLinkRepository,
   PortfolioBudgetLinkReadRow,
+  CurrentProjectBaselineOption,
 } from '@/application/enterprise/ports/portfolio-budget-link-repository'
 import type { ProjectBaselineMappingRepository } from '@/application/enterprise/ports/project-baseline-mapping-repository'
 import type { EnterpriseEvidenceRepository } from '@/application/enterprise/ports/evidence-repository'
@@ -16,6 +18,7 @@ import {
   assertEnterpriseEvidenceRef,
   assertSameEnterpriseScope,
   type EnterpriseScope,
+  type EnterpriseEvidenceRef,
 } from '@/domain/enterprise/context'
 import type { ProjectBaselineMappingRevision } from '@/domain/enterprise/project-baseline-mapping'
 import {
@@ -155,11 +158,22 @@ export class DrizzleEnterpriseBudgetLinkRepository
     if (baseline.row.status !== 'approved') throw new PlatformError('STALE_REVISION')
     for (const ref of value.evidence) {
       assertEnterpriseEvidenceRef(ref, value)
-      if (ref.scope !== 'public' || ref.dataType !== 'user_assumption')
+      if (ref.dataType !== 'user_assumption')
         throw new PlatformError(
           'UNSUPPORTED_SCHEMA_VERSION',
           '기간 해석은 명시한 고정 검토 가정이며 원본 체결 근거로 승격하지 않습니다.',
         )
+      if (ref.scope === 'organization') {
+        const binding = await this.mappingEvidenceBinding(scope, ref)
+        await (
+          this.evidence ?? new DrizzleEnterpriseEvidenceRepository(this.database, false)
+        ).requireCurrentRights(
+          binding.source.context,
+          binding.source.id,
+          ['read', 'process', 'internal_report'],
+          value.createdAt,
+        )
+      }
     }
     const project = await this.database.execute(
       sql`select id from projects where id=${value.projectId} and organization_id=${scope.organizationId} for update`,
@@ -242,7 +256,7 @@ export class DrizzleEnterpriseBudgetLinkRepository
   async lockCurrentApprovedBaseline(scope: EnterpriseScope, projectId: string) {
     requireInvestmentWrite(this.writable)
     const project = await this.database.execute(
-      sql`select id from projects where id=${projectId} and organization_id=${scope.organizationId} for update`,
+      sql`select id from projects where id=${projectId} and organization_id=${scope.organizationId} and status='active' for update`,
     )
     if (!project.rows[0]) return null
     const baseline = await this.database.execute(
@@ -256,7 +270,9 @@ export class DrizzleEnterpriseBudgetLinkRepository
     requireInvestmentWrite(this.writable)
     const row = (
       await this.database.execute(
-        sql`select id from enterprise_portfolios where id=${portfolioId} and organization_id=${scope.organizationId} and data_mode=${scope.dataMode} for update`,
+        // 같은 repeatable snapshot에서 대기한 예약도 새 합계를 읽도록 행 버전을 갱신합니다.
+        // 고정 개정·generation·updated_at는 유지하며 경쟁 요청은 기존 40001 재시도를 사용합니다.
+        sql`update enterprise_portfolios set current_revision_id=current_revision_id where id=${portfolioId} and organization_id=${scope.organizationId} and data_mode=${scope.dataMode} returning id`,
       )
     ).rows[0]
     return row ? this.portfolios().getCurrentAuthorization(scope, portfolioId) : null
@@ -299,6 +315,72 @@ export class DrizzleEnterpriseBudgetLinkRepository
       throw new PlatformError('INTEGRITY_VIOLATION')
     return value
   }
+  private async mappingEvidenceBinding(scope: EnterpriseScope, ref: EnterpriseEvidenceRef) {
+    assertEnterpriseEvidenceRef(ref, scope)
+    const context =
+      ref.scope === 'public'
+        ? { scope: 'public' as const }
+        : { scope: 'organization' as const, ...scope }
+    const found = await this.database.execute(
+      sql`select payload from enterprise_applicability_revisions where scope_key=${enterpriseEvidenceScopeKey(context)} and id::text=lower(${ref.applicabilityRevisionId})`,
+    )
+    if (!found.rows[0]) throw new PlatformError('VALIDATION_REQUIRED')
+    const application = enterpriseApplicabilityRevisionSchema.parse(found.rows[0].payload)
+    const binding = await (
+      this.evidence ?? new DrizzleEnterpriseEvidenceRepository(this.database, false)
+    ).readFixedEvidenceBinding(
+      context,
+      ref.revisionId,
+      ref.applicabilityRevisionId,
+      application.target.revisionId,
+    )
+    if (!binding || binding.source.sourceKind !== ref.dataType)
+      throw new PlatformError('VALIDATION_REQUIRED')
+    return binding
+  }
+  async readMappingEvidenceTargets(scope: EnterpriseScope, revisionId: string) {
+    const mapping = await this.getMappingRevision(scope, revisionId)
+    if (!mapping) throw new PlatformError('NOT_FOUND')
+    const targets: import('@/domain/enterprise/evidence-source').EnterpriseApplicabilityTarget[] =
+      []
+    for (const ref of mapping.evidence) {
+      if (
+        scope.dataMode === 'demo' &&
+        ref.scope === 'public' &&
+        ref.dataType === 'user_assumption' &&
+        !/^[a-f0-9-]{36}$/i.test(ref.revisionId)
+      )
+        continue
+      const binding = await this.mappingEvidenceBinding(scope, ref)
+      targets.push(binding.applicability.target)
+    }
+    return targets
+  }
+  async listCurrentProjectBaselines(
+    scope: EnterpriseScope,
+  ): Promise<readonly CurrentProjectBaselineOption[]> {
+    const rows = await this.database.execute(
+      sql`select p.id project_id,p.name project_name,b.id baseline_id,m.current_revision_id mapping_revision_id from projects p join budget_baselines b on b.project_id=p.id and b.organization_id=p.organization_id and b.status='approved' left join enterprise_baseline_mapping_sources s on s.baseline_id=b.id and s.project_id=p.id and s.organization_id=p.organization_id and s.data_mode=${scope.dataMode} left join enterprise_baseline_mappings m on m.id=s.mapping_id and m.organization_id=s.organization_id and m.data_mode=s.data_mode where p.organization_id=${scope.organizationId} and p.status='active' order by p.name,p.id,b.id limit 101`,
+    )
+    if (rows.rows.length > 100)
+      throw new PlatformError(
+        'VALIDATION_FAILED',
+        '승인 예산 선택 목록이 100개를 넘습니다. 조회 범위를 나누어야 합니다.',
+      )
+    const result: CurrentProjectBaselineOption[] = []
+    for (const row of rows.rows) {
+      const id = row.mapping_revision_id == null ? null : String(row.mapping_revision_id)
+      result.push({
+        projectId: String(row.project_id),
+        projectName: String(row.project_name),
+        baselineId: String(row.baseline_id),
+        mapping: id ? await this.getMappingRevision(scope, id) : null,
+        baseline: id ? await this.fixedBaseline(scope, id) : null,
+        evidenceTargets: id ? await this.readMappingEvidenceTargets(scope, id) : [],
+      })
+    }
+    return result
+  }
   async lockCurrentAllocationLink(scope: EnterpriseScope, allocationId: string) {
     requireInvestmentWrite(this.writable)
     const row = (
@@ -326,20 +408,14 @@ export class DrizzleEnterpriseBudgetLinkRepository
         const mapping = await this.getMappingRevision(scope, mappingId)
         if (!mapping) throw new PlatformError('INTEGRITY_VIOLATION')
         for (const ref of mapping.evidence) {
-          const found = await this.database.execute(
-            sql`select payload from enterprise_applicability_revisions where scope_key='public' and id::text=lower(${ref.applicabilityRevisionId})`,
+          if (
+            scope.dataMode === 'demo' &&
+            ref.scope === 'public' &&
+            ref.dataType === 'user_assumption' &&
+            !/^[a-f0-9-]{36}$/i.test(ref.revisionId)
           )
-          if (found.rows.length === 0) continue
-          const application = enterpriseApplicabilityRevisionSchema.parse(found.rows[0]!.payload)
-          const binding = await (
-            this.evidence ?? new DrizzleEnterpriseEvidenceRepository(this.database, false)
-          ).readFixedEvidenceBinding(
-            { scope: 'public' },
-            ref.revisionId,
-            ref.applicabilityRevisionId,
-            application.target.revisionId,
-          )
-          if (!binding) throw new PlatformError('INTEGRITY_VIOLATION')
+            continue
+          const binding = await this.mappingEvidenceBinding(scope, ref)
           targets.push({
             evidenceRevisionId: ref.revisionId,
             applicabilityRevisionId: ref.applicabilityRevisionId,

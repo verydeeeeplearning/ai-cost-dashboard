@@ -15,7 +15,7 @@ export async function readAccessibleTcaSupportBindings(
   tx: EnterpriseReadPorts,
   context: RequestContext,
   lines: readonly CostLineRevision[],
-  purpose: 'read' | 'process',
+  purpose: 'read' | 'process' | 'internal_report',
   hasher?: Hasher,
 ) {
   if (!lines.some((line) => supportChargeSourceId(line.tags) !== null)) return []
@@ -33,7 +33,14 @@ export async function readAccessibleTcaSupportBindings(
         )
       ) {
         if (!hasher) throw new PlatformError('ENGINE_VERSION_UNAVAILABLE')
-        await readAccessibleSharedResourceBindings(tx, context, boundary, ledger.lines, hasher)
+        await readAccessibleSharedResourceBindings(
+          tx,
+          context,
+          boundary,
+          ledger.lines,
+          hasher,
+          purpose === 'internal_report' ? 'internal_report' : 'read',
+        )
       }
       const evidenceBindings = await requireTcaEvidenceAccess(
         tx,
@@ -86,6 +93,11 @@ export async function readAccessibleTcaSupportBindings(
           action: 'calculation.read',
           references: refs,
         })
+        if (purpose === 'internal_report') {
+          if (!tx.legacyPlanProjections!.requireCurrentReporting)
+            throw new PlatformError('ENGINE_VERSION_UNAVAILABLE')
+          await tx.legacyPlanProjections!.requireCurrentReporting(projection, actor.userId)
+        }
         if (purpose === 'process')
           await tx.legacyPlanProjections!.requireCurrentProcessing(projection, actor.userId)
       }

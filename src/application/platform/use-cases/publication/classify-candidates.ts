@@ -15,8 +15,11 @@ import {
   type ChangeGrade,
 } from '@/domain/policies/change-classification'
 import { Decimal } from '@/domain/value-objects/decimal'
+import type { ThroughputChangeItem } from '@/domain/platform/benchmarks/throughput-revision'
 
 export interface ClassifyCandidatesInput {
+  readonly throughputItems?: readonly ThroughputChangeItem[]
+  readonly throughputBaseKeys?: readonly string[]
   readonly base: readonly PriceRevision[]
   readonly changes: readonly PriceChange[]
   readonly validation: PriceValidation
@@ -99,7 +102,30 @@ export function classifyCandidates(input: ClassifyCandidatesInput): CandidateCla
     )
     return Object.freeze({ logicalKey: item.logicalKey, ...classification })
   })
-  const totalCount = new Set([...baseByKey.keys(), ...changeByKey.keys()]).size
+  for (const item of input.throughputItems ?? []) {
+    const blocked = input.validation.issues.some(
+      (issue) => issue.logicalKey === null || issue.logicalKey === item.logicalKey,
+    )
+    classified.push({
+      logicalKey: item.logicalKey,
+      kind:
+        item.action === 'added'
+          ? 'measurement_added'
+          : item.action === 'unchanged'
+            ? 'unchanged'
+            : 'outlier',
+      grade:
+        item.action === 'unchanged' ? 'record' : item.action === 'added' && !blocked ? 'A' : 'C',
+      overridable: item.action === 'added',
+      stopCandidate: false,
+    })
+  }
+  const totalCount = new Set([
+    ...baseByKey.keys(),
+    ...changeByKey.keys(),
+    ...(input.throughputBaseKeys ?? []),
+    ...(input.throughputItems ?? []).map((item) => item.logicalKey),
+  ]).size
   const items = escalateBulkAutomatic(classified, totalCount, policy)
   const counts: Record<ChangeGrade, number> = { record: 0, A: 0, B: 0, C: 0, hold: 0 }
   for (const item of items) counts[item.grade] += 1

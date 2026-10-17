@@ -1,13 +1,31 @@
+import {
+  enterpriseUiOrigin,
+  enterpriseUiArtifactPath,
+} from '../../support/enterprise-ui-runtime-paths'
 import { test, expect, type Page, type APIRequestContext } from '@playwright/test'
 import { createHash } from 'node:crypto'
 import { mkdir, writeFile, readFile } from 'node:fs/promises'
 import type { EnterpriseReviewExportReceipt } from '@/application/enterprise/ports/enterprise-review-export'
 const headers = {
     Authorization: 'Bearer synthetic-session',
-    Origin: `http://127.0.0.1:${process.env.ENTERPRISE_UI_SERVER_PORT ?? '3188'}`,
+    Origin: enterpriseUiOrigin(3188),
   },
   root = '/enterprise/synthetic-server/review-output',
-  out = 'output/enterprise-ui-exports/evidence'
+  out = enterpriseUiArtifactPath('output/enterprise-ui-exports/evidence')
+const permissionMessage =
+  '현재 권한으로 이 자료를 확인할 수 없습니다. 제한된 표시를 초기화했습니다. 현재 조회 권한을 다시 확인하세요.'
+const serverFailureMessage =
+  '서버 오류로 처리 결과를 확인하지 못했습니다. 표시 결과를 초기화했습니다. 현재 기록을 조회하고 필요한 경우 같은 요청으로 다시 확인하세요.'
+const conflictMessage =
+  '다른 변경이 있습니다. 표시 결과를 초기화했습니다. 최신 내용을 다시 조회하고 남은 입력과 비교하세요.'
+async function expectCommandError(page: Page, status: number, message: string) {
+  const alert = page.locator('p[role=alert]').filter({ hasText: message })
+  await expect(alert).toHaveText(message)
+  const details = alert.locator('..').locator('details')
+  if ((await details.getAttribute('open')) === null) await details.locator('summary').click()
+  await expect(details).toContainText(new RegExp(`\\bHTTP ${status}\\b`))
+  await details.locator('summary').click()
+}
 const control = async (request: APIRequestContext, data: unknown) => {
   const r = await request.post('/__ui-fixture/control', { headers, data })
   expect(r.status(), await r.text()).toBe(200)
@@ -32,13 +50,27 @@ async function receipt(
   request: APIRequestContext,
 ): Promise<EnterpriseReviewExportReceipt> {
   const s = await stats(request),
-    id = new URL(page.url()).searchParams.get('exportId')!
+    location = new URL(page.url())
+  let id = location.searchParams.get('exportId')
+  if (!id) {
+    const link = page.getByRole('link', { name: 'P01 고정 출력 페이지', exact: true })
+    await expect(link).toBeVisible()
+    const href = await link.getAttribute('href')
+    expect(href).toBeTruthy()
+    const target = new URL(href!, location)
+    expect(target.pathname).toBe(root)
+    id = target.searchParams.get('exportId')
+  }
+  expect(id).toMatch(/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i)
+  await expect(page.getByTestId('export-receipt')).toContainText(id!)
   const r = await request.get(
     `/api/organizations/${s.reviewTarget.scope.organizationId}/enterprise/review-exports/${id}?dataMode=demo`,
     { headers },
   )
   expect(r.status()).toBe(200)
-  return r.json()
+  const result: EnterpriseReviewExportReceipt = await r.json()
+  expect(result.id).toBe(id)
+  return result
 }
 async function save(page: Page, format = 'PDF', projection = '전체 고정 문서', twice = false) {
   await page.getByLabel('파일 형식').selectOption({ label: format })
@@ -144,7 +176,7 @@ test('현재 권리 회수는 화면·receipt·원본·성공 replay를 차단�
     .at(-1)
   await control(request, { permissions: { internal_report: 'denied' } })
   await page.getByRole('button', { name: '현재 권한으로 출력 다시 조회', exact: true }).click()
-  await expect(page.locator('p[role=alert]')).toContainText('403')
+  await expectCommandError(page, 403, permissionMessage)
   await expect(page.getByTestId('server-review-report')).toHaveCount(0)
   await expect(page.getByTestId('export-receipt')).toHaveCount(0)
   await expect(page.getByLabel('파일 형식')).toHaveValue('csv')
@@ -187,12 +219,12 @@ test('오류·감사 실패 재시도는 입력과 같은 명령을 보존하고
   await control(request, { failure: true })
   await page.getByRole('button', { name: '고정 출력 저장', exact: true }).click()
   await page.getByRole('button', { name: '출력 저장 확인', exact: true }).click()
-  await expect(page.locator('p[role=alert]')).toContainText('503')
+  await expectCommandError(page, 503, serverFailureMessage)
   await expect(page.getByLabel('파일 형식')).toHaveValue('pdf')
   await control(request, { failure: false, auditFailure: true })
   const before = await stats(request)
   await page.getByRole('button', { name: '같은 요청 다시 시도', exact: true }).click()
-  await expect(page.locator('p[role=alert]')).toContainText('500')
+  await expectCommandError(page, 500, serverFailureMessage)
   const failed = await stats(request)
   expect(failed.counts.receipts).toBe(before.counts.receipts)
   expect(failed.counts.artifacts).toBe(before.counts.artifacts)
@@ -236,7 +268,7 @@ test('모바일 320/390 재방문·다운로드·권한 회수와 키보드 취�
   await expect(page.getByRole('dialog')).toHaveCount(0)
   await control(request, { permissions: { read: 'denied' } })
   await page.getByRole('button', { name: '현재 권한으로 출력 다시 조회', exact: true }).click()
-  await expect(page.locator('p[role=alert]')).toContainText('403')
+  await expectCommandError(page, 403, permissionMessage)
   await expect(page.getByTestId('server-review-report')).toHaveCount(0)
   await evidence(page, request, '07-mobile-withdrawn', { viewport: { width: 390, height: 844 } })
 })
@@ -289,12 +321,12 @@ test('S09 고정 안건의 같은 실행을 P01 CSV로 출력하고 stale 지문
   url.searchParams.set('fingerprint', '0'.repeat(64))
   url.searchParams.delete('exportId')
   await page.goto(url.href)
-  await expect(page.locator('p[role=alert]')).toContainText('409')
+  await expectCommandError(page, 409, conflictMessage)
   await expect(page.getByTestId('server-review-report')).toHaveCount(0)
   const before = await stats(request)
   await page.getByRole('button', { name: '고정 출력 저장', exact: true }).click()
   await page.getByRole('button', { name: '출력 저장 확인', exact: true }).click()
-  await expect(page.locator('p[role=alert]')).toContainText('409')
+  await expectCommandError(page, 409, conflictMessage)
   const rejected = await stats(request)
   expect(rejected.counts.receipts).toBe(before.counts.receipts)
   expect(rejected.counts.artifacts).toBe(before.counts.artifacts)

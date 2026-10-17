@@ -1,4 +1,5 @@
 import 'server-only'
+import { ApplicationError } from '@/application/errors'
 import { z } from 'zod'
 import { PlatformError } from '@/application/platform/platform-errors'
 import type { ModelPerformanceReview } from '@/application/platform/use-cases/model-performance/review-model-performance'
@@ -10,11 +11,28 @@ import {
   LATEST_MODEL_PERFORMANCE_SNAPSHOT_ID,
 } from '@/infrastructure/reference-data/bundled-benchmarks'
 import { parseModelPerformanceSnapshot } from '@/infrastructure/reference-data/json-model-performance-repository'
+import { readBundledModelPerformanceProjection } from '@/infrastructure/reference-data/bundled-model-performance-projection'
 
 interface Dependencies extends MutationRouteDependencies<CatalogTransactionalPorts> {
   readonly review: ModelPerformanceReview
 }
 const noStore = { 'Cache-Control': 'private, no-store' }
+const parseRegisteredSnapshot = async (id: string, document: unknown) => {
+  try {
+    return await parseModelPerformanceSnapshot(id, document)
+  } catch (error) {
+    if (
+      error instanceof ApplicationError &&
+      error.issues.some((issue) => issue.code === 'UNSUPPORTED_SCHEMA_VERSION')
+    )
+      throw new PlatformError(
+        'UNSUPPORTED_SCHEMA_VERSION',
+        '지원하는 모델 성능 형식은 1, 2, 3입니다.',
+        { details: { supportedVersions: [1, 2, 3] } },
+      )
+    throw error
+  }
+}
 
 /** 원문은 불변 캐시하며, 현재·철회 상태와 조직 권한은 캐시하지 않는다. */
 export function createModelPerformanceReadRoutes(deps: Dependencies) {
@@ -47,7 +65,8 @@ export function createModelPerformanceReadRoutes(deps: Dependencies) {
           if (value === null) {
             const document = await loadBundledModelPerformanceDocument(id)
             if (document === null) throw new PlatformError('NOT_FOUND')
-            const parsed = await parseModelPerformanceSnapshot(id, document)
+            const parsed = await parseRegisteredSnapshot(id, document)
+            const projection = status ? await readBundledModelPerformanceProjection(id) : null
             if (parsed.source.scope?.kind === 'organization')
               throw new PlatformError('INTEGRITY_VIOLATION')
             const heads =
@@ -67,6 +86,7 @@ export function createModelPerformanceReadRoutes(deps: Dependencies) {
                       id === LATEST_MODEL_PERFORMANCE_SNAPSHOT_ID &&
                       !heads.some((row) => row.connectorType === 'epoch-model-performance'),
                     withdrawal: null,
+                    ...(projection ? { referenceProjection: projection.referenceProjection } : {}),
                   }
                 : document,
               headers: status
@@ -75,6 +95,8 @@ export function createModelPerformanceReadRoutes(deps: Dependencies) {
             }
           }
           const { publication, current } = value
+          const document = modelPerformanceDocumentOf(publication)
+          await parseRegisteredSnapshot(id, document)
           if (status)
             return {
               status: 200,
@@ -88,8 +110,6 @@ export function createModelPerformanceReadRoutes(deps: Dependencies) {
               },
               headers: noStore,
             }
-          const document = modelPerformanceDocumentOf(publication)
-          await parseModelPerformanceSnapshot(id, document)
           return {
             status: 200,
             body: document,

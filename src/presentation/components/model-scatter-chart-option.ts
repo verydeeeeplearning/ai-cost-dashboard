@@ -77,6 +77,7 @@ export function scatterOptionOf(spec: ModelScatterSpec, colors: ThemeColors): EC
         z: 2,
         // 이름표가 겹치면 뒤의 이름표를 숨긴다. 숨긴 모델의 이름은 정보 상자와 표에서 확인한다.
         labelLayout: { hideOverlap: true },
+        emphasis: { label: { show: true } },
         data: spec.points
           .filter((point) => point.tier === tier)
           .map((point) => ({

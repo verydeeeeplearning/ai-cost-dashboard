@@ -1,0 +1,35 @@
+{
+  "task": "DWI-44-investment",
+  "sourceFrozen": true,
+  "sourceHashes": {
+    "src/infrastructure/db/repositories/enterprise-budget-link-repository.ts": "3b44d0ffbe81e68b7dbb705f0ad73d789d6f1d88161f395273cc6b374d0d3117",
+    "test/integration/db/enterprise/decision-investment-concurrency.test.ts": "e2505b6985369b4968e6fbf8e6d78834512c5605e31968ee7afd2a549907b6c6",
+    "test/integration/db/enterprise/decision-investment-budget-commands.test.ts": "2ebd5a72aeefb3fd4e2f56fc0e4a6eae6e0af749ce77c1e475c4839f1ab233f3"
+  },
+  "postgresHost": "127.0.0.1",
+  "postgresPort": 55445,
+  "newDatabasePrefix": "dwi44_",
+  "preservedDatabases": true,
+  "ddlChanged": false,
+  "red": "dwi44-investment-concurrency-red-04",
+  "green": [
+    "dwi44-investment-concurrency-green-05",
+    "dwi44-investment-budget-commands-green-07",
+    "dwi44-investment-concurrency-green-08"
+  ],
+  "quality": [
+    "dwi44-investment-type-02",
+    "dwi44-investment-source-type-04",
+    "dwi44-investment-final-lint-09"
+  ],
+  "fixtureSetupFailures": [
+    "dwi44-investment-concurrency-red-01",
+    "dwi44-investment-concurrency-red-02",
+    "dwi44-investment-concurrency-red-03",
+    "dwi44-investment-budget-commands-green-06"
+  ],
+  "remaining": [
+    "root integrated final typecheck",
+    "other DWI44 cases outside investment and commercial"
+  ]
+}

@@ -4,6 +4,7 @@ import 'server-only'
 import { z } from 'zod'
 import { assertObservationRevision } from '@/domain/enterprise/observation-record'
 import { assertRevenueRow } from '@/domain/enterprise/revenue-dataset'
+import { COMMERCIAL_BILLING_UNITS } from '@/domain/enterprise/service-commercial-plan'
 import {
   enterpriseDecimalSchema as dec,
   enterprisePeriodSchema as period,
@@ -47,7 +48,7 @@ export const revenueRowSchema = z
     refund: dec,
     recognized: dec,
     recognitionPolicy: z.enum(['cash_received', 'service_period']),
-    unit: z.enum(['conversation', 'action', 'credit', 'effective_completion']),
+    unit: z.enum(COMMERCIAL_BILLING_UNITS),
     quantity: dec,
   })
   .superRefine((v, c) => {
@@ -74,7 +75,7 @@ export const commercialPlanFieldsSchema = z.strictObject({
     .optional(),
   outcomeUnitsPerBillingUnit: dec.nullable().optional(),
   period,
-  unit: z.enum(['conversation', 'action', 'credit', 'effective_completion']),
+  unit: z.enum(COMMERCIAL_BILLING_UNITS),
   currency: z.string().regex(/^[A-Z]{3}$/),
   demand: dec.nullable(),
   price: dec.nullable(),

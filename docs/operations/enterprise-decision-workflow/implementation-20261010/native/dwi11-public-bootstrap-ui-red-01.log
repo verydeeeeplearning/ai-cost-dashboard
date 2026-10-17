@@ -1,0 +1,109 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |dom| test/unit/presentation/platform/public-economic-preparation.test.tsx (4 tests | 1 failed) 403ms
+   × 공개 가격·임금·환율의 첫 등록은 기존 권리와 상태를 덮어쓰지 않은 응답만 인정합니다 131ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/platform/public-economic-preparation.test.tsx > 공개 가격·임금·환율의 첫 등록은 기존 권리와 상태를 덮어쓰지 않은 응답만 인정합니다
+TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "공개 가격·임금·환율 근거 준비"
+
+Here are the accessible roles:
+
+  region:
+
+  Name "Enterprise 공개 추정 근거 준비":
+  [36m<section[39m
+    [33maria-label[39m=[32m"Enterprise 공개 추정 근거 준비"[39m
+    [33mclass[39m=[32m"_page_6abbfa _tableSection_565b65"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  heading:
+
+  Name "Enterprise 공개 추정 근거 준비":
+  [36m<h2 />[39m
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  --------------------------------------------------
+  button:
+
+  Name "국내 전기요금 근거 준비":
+  [36m<button[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "한국은행 기준금리 근거 준비":
+  [36m<button[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<section[39m
+      [33maria-label[39m=[32m"Enterprise 공개 추정 근거 준비"[39m
+      [33mclass[39m=[32m"_page_6abbfa _tableSection_565b65"[39m
+    [36m>[39m
+      [36m<h2>[39m
+        [0mEnterprise 공개 추정 근거 준비[0m
+      [36m</h2>[39m
+      [36m<p>[39m
+        [0m게시 담당자가 고정 공개 원문을 한 번 준비합니다. 회사의 합성 설정은 이 근거를 사용하며, 금리나 요금을 반복 입력하지 않습니다. 과거 자료를 현재 계약 조건으로 표시하지 않습니다.[0m
+      [36m</p>[39m
+      [36m<div[39m
+        [33mclass[39m=[32m"_rowActions_565b65"[39m
+      [36m>[39m
+        [36m<button[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m국내 전기요금[0m
+          [0m 근거 준비[0m
+        [36m</button>[39m
+        [36m<button[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0m한국은행 기준금리[0m
+          [0m 근거 준비[0m
+        [36m</button>[39m
+      [36m</div>[39m
+      [36m<p>[39m
+        [0m국내 전기요금: [0m
+        [0m과거 공개 요금[0m
+        [0m · 한국은행 기준금리: [0m
+        [0m2024-11-28 관측값[0m
+      [36m</p>[39m
+    [36m</section>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ Object.getElementError node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ test/unit/presentation/platform/public-economic-preparation.test.tsx:22:32
+     20|   api.request = vi.fn().mockResolvedValue({ sources: [{ revisionId: 'p…
+     21|   render(<PublicEconomicPreparation api={api} organizationId={organiza…
+     22|   await userEvent.click(screen.getByRole('button', { name: '공개 가격·임금·환…
+       |                                ^
+     23|   expect(await screen.findByRole('status')).toHaveTextContent('공개 가격·임…
+     24|   expect(vi.mocked(api.request).mock.calls[0]![0]).toBe(`/api/organiza…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  06:38:44
+   Duration  2.59s (environment 53%, setup 17%, tests 16%, transform 9%, import 5%)
+

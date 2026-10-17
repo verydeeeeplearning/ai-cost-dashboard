@@ -1,0 +1,131 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/decision-multi-axis-jobs.test.ts (1 test | 1 failed) 14932ms
+   × 정상 E02 고정 범위 준비부터 새 축 job·receipt·GET까지 저장하고 과거 평가·모델을 보존합니다 14931ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-multi-axis-jobs.test.ts > 정상 E02 고정 범위 준비부터 새 축 job·receipt·GET까지 저장하고 과거 평가·모델을 보존합니다
+AssertionError: expected { …(7) } to deeply equal { …(7) }
+
+- Expected
++ Received
+
+@@ -16,11 +16,11 @@
+              "cashBasis": "nominal",
+              "currency": "KRW",
+              "dataMode": "demo",
+              "flows": [
+                {
+-                 "amount": Money {
++                 "amount": {
+                    "amount": "-1000000",
+                    "currency": "KRW",
+                  },
+                  "at": "2026-09-01T00:00:00.000Z",
+                  "confidence": "hypothesis",
+@@ -60,11 +60,11 @@
+                "timeZone": "Asia/Seoul",
+              },
+            },
+            "id": "36053e24-04df-880a-8124-9ab0fe09136e",
+            "operating": {
+-             "additionalCost": Money {
++             "additionalCost": {
+                "amount": "0",
+                "currency": "KRW",
+              },
+              "assumptions": {
+                "acceptedAdjustmentMinutesPerItem": "3",
+@@ -94,20 +94,20 @@
+                "scope": {
+                  "dataMode": "demo",
+                  "organizationId": "00000000-0000-4000-8000-000000000201",
+                },
+              },
+-             "humanPricePerMinute": Money {
++             "humanPricePerMinute": {
+                "amount": "400",
+                "currency": "KRW",
+              },
+              "id": "36053e24-04df-880a-8124-9ab0fe09136e",
+-             "inputPricePerMillion": Money {
++             "inputPricePerMillion": {
+                "amount": "402.446011065501",
+                "currency": "KRW",
+              },
+-             "outputPricePerMillion": Money {
++             "outputPricePerMillion": {
+                "amount": "3353.716758879172",
+                "currency": "KRW",
+              },
+            },
+          },
+@@ -121,11 +121,11 @@
+              "cashBasis": "nominal",
+              "currency": "KRW",
+              "dataMode": "demo",
+              "flows": [
+                {
+-                 "amount": Money {
++                 "amount": {
+                    "amount": "-1400000",
+                    "currency": "KRW",
+                  },
+                  "at": "2026-09-01T00:00:00.000Z",
+                  "confidence": "hypothesis",
+@@ -165,11 +165,11 @@
+                "timeZone": "Asia/Seoul",
+              },
+            },
+            "id": "d1441e25-af4a-81b0-85c7-c54a25516f68",
+            "operating": {
+-             "additionalCost": Money {
++             "additionalCost": {
+                "amount": "0",
+                "currency": "KRW",
+              },
+              "assumptions": {
+                "acceptedAdjustmentMinutesPerItem": "3",
+@@ -199,20 +199,20 @@
+                "scope": {
+                  "dataMode": "demo",
+                  "organizationId": "00000000-0000-4000-8000-000000000201",
+                },
+              },
+-             "humanPricePerMinute": Money {
++             "humanPricePerMinute": {
+                "amount": "400",
+                "currency": "KRW",
+              },
+              "id": "d1441e25-af4a-81b0-85c7-c54a25516f68",
+-             "inputPricePerMillion": Money {
++             "inputPricePerMillion": {
+                "amount": "134.148670355167",
+                "currency": "KRW",
+              },
+-             "outputPricePerMillion": Money {
++             "outputPricePerMillion": {
+                "amount": "536.594681420668",
+                "currency": "KRW",
+              },
+            },
+          },
+
+ ❯ test/integration/http/enterprise/decision-multi-axis-jobs.test.ts:162:54
+    160|       const doc = result.output.document
+    161|       expect(doc.inputManifest.fixedPolicy).toEqual(policy)
+    162|       expect(doc.inputManifest.sourceManifest.model).toEqual(f.model.m…
+       |                                                      ^
+    163|       expect(doc.inputManifest.policy).toEqual(f.model.policy)
+    164|       expect(doc.result.selectionRecommended).toBe(false)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  07:27:52
+   Duration  23.78s (tests 63%, transform 28%, import 9%)
+

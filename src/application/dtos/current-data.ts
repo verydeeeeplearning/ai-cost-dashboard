@@ -19,7 +19,17 @@ export function currentDataBundleDto(
     benchmarkSnapshotId: ids.benchmarkSnapshotId,
     gpuPriceCatalogId: ids.gpuPriceCatalogId,
     modelPerformanceSnapshotId: ids.modelPerformanceSnapshotId,
-    exchangeRateRevisionId: `release:${ids.priceReleaseId}`,
+    exchangeRateRevisionId: ids.exchangeRateRevisionId ?? `release:${ids.priceReleaseId}`,
+    ...(ids.referenceDataSnapshotId
+      ? { referenceDataSnapshotId: ids.referenceDataSnapshotId }
+      : {}),
+    ...(ids.offline !== undefined
+      ? {
+          offline: ids.offline,
+          syncedAt: ids.syncedAt ?? null,
+          lastCheckedAt: ids.lastCheckedAt ?? null,
+        }
+      : {}),
     source: fallbackReason === null ? 'published' : 'fallback',
     fallbackReason,
   }

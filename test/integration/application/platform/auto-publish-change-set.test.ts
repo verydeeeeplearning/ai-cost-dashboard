@@ -6,6 +6,19 @@ import type { RequestContext } from '@/application/platform/request-context'
 import { ImportReferenceFile } from '@/application/platform/use-cases/catalog/import-reference-file'
 import { ApproveChangeSet } from '@/application/platform/use-cases/publication/approve-change-set'
 import { AutoPublishChangeSet } from '@/application/platform/use-cases/publication/auto-publish-change-set'
+import { RunReferenceDataPipeline } from '@/application/reference-data/run-reference-data-pipeline'
+import { DbPipelineStateStore } from '@/infrastructure/db/repositories/pipeline-state-store'
+import { DbPublishedManifestStore } from '@/infrastructure/db/repositories/published-manifest-store'
+import { DbPublicManifestAssets } from '@/infrastructure/db/repositories/public-manifest-assets'
+import { PublishDataManifest } from '@/application/reference-data/publish-data-manifest'
+import { createReferenceDataRoutes } from '@/infrastructure/http/routes/reference-data-api'
+import { parsePlatformConfig } from '@/infrastructure/config/platform-config'
+import { createContainer } from '@/infrastructure/config/container'
+import { PUBLISHER } from '../../../support/change-set-fixture'
+import { callRoute } from '../../../support/http'
+import { mkdir, writeFile } from 'node:fs/promises'
+import { join } from 'node:path'
+import { canonicalJson } from '@/application/mappers/canonical-json'
 import { CreateChangeSet } from '@/application/platform/use-cases/publication/create-change-set'
 import { PublishCatalogRelease } from '@/application/platform/use-cases/publication/publish-catalog-release'
 import { SubmitChangeSet } from '@/application/platform/use-cases/publication/submit-change-set'
@@ -173,6 +186,484 @@ describe('변경 등급 A의 자동 발행(2D 단계 5)', () => {
     firstReleaseId = await publishFirst()
   })
   afterEach(async () => fixture.database.close())
+
+  async function pipelineRun(rates: readonly string[], realManifest = false, manifestFailures = 0) {
+    await fixture.database.client.query(
+      'update catalog_sources set auto_publish=true where id=$1',
+      [sourceId],
+    )
+    const inputs = await importRates(rates)
+    const row = (
+      await fixture.database.client.query<{ run_id: string }>(
+        'select run_id from staged_records where id=$1',
+        [(inputs[0] as { candidateId: string }).candidateId],
+      )
+    ).rows[0]!
+    const state = new DbPipelineStateStore(fixture.database.db)
+    await state.savePolicy(
+      {
+        sourceKey: 'manual_upload',
+        researchGroupId: null,
+        kind: 'catalog',
+        intervalDays: 1,
+        nextReleaseAt: null,
+        extraction: 'connector',
+        autoPublish: true,
+        rights: {
+          store: true,
+          publish: true,
+          redistribute: true,
+          offline: true,
+          requiresCurrentCheck: false,
+          evidence: 'fixture:license',
+          checkedAt: '2026-01-01T00:00:00.000Z',
+          validUntil: null,
+        },
+        fields: ['price'],
+        consumers: ['calculator'],
+        holdReason: null,
+      },
+      USER_ID,
+      CHANGE_SET_NOW,
+    )
+    await state.savePolicy(
+      { ...(await state.policy('manual_upload'))!, sourceKey: 'catalog:seed' },
+      USER_ID,
+      CHANGE_SET_NOW,
+    )
+    const manifests = new DbPublishedManifestStore(fixture.database.db)
+    const publishManifest = () =>
+      new PublishDataManifest({
+        ...fixture.deps(),
+        clock: { now: () => CHANGE_SET_NOW.toISOString() },
+        reader: new DbPublicManifestAssets(fixture.database.db),
+        store: manifests,
+      }).execute()
+    const pipeline = new RunReferenceDataPipeline({
+      ...fixture.deps(),
+      ...compilerDeps(),
+      clock: { now: () => CHANGE_SET_NOW.toISOString() },
+      requireSeparateApprover: false,
+      publishManifest: async () => {
+        if (manifestFailures-- > 0) throw new Error('temporary storage failure')
+        return realManifest
+          ? publishManifest()
+          : { snapshotId: '00000000-0000-4000-8000-000000001234' }
+      },
+    })
+    return { pipeline, runId: row.run_id, state, manifests, publishManifest }
+  }
+  async function addModelDiscovery(runId: string, count = 1, changed = false) {
+    const old = (
+      await fixture.database.client.query<{ run_id: string; evidence_id: string }>(
+        "select run_id,evidence_id from staged_records where source_id=$1 and run_id<>$2 and kind='price' and state='included' limit 1",
+        [sourceId, runId],
+      )
+    ).rows[0]!
+    const current = (
+      await fixture.database.client.query<{ evidence_id: string }>(
+        'select evidence_id from staged_records where run_id=$1 limit 1',
+        [runId],
+      )
+    ).rows[0]!
+    for (let index = 0; index < count; index++) {
+      const payload = {
+        modelId: 'gpt-5-4',
+        modelRevisionId: randomUUID(),
+        modelAliasId: randomUUID(),
+        providerModelId: `fixture-${index}`,
+        channel: 'native_api',
+        region: null,
+        name: 'GPT 5.4',
+        mappingStatus: 'resolved',
+        contextWindow: '64000',
+        modelMappingReleaseId: BASE,
+      }
+      for (const [id, evidenceId, included] of [
+        [old.run_id, old.evidence_id, true],
+        [runId, current.evidence_id, false],
+      ] as const) {
+        const value = { ...payload, ...(!included && changed ? { contextWindow: '128000' } : {}) }
+        const contentHash = await new Sha256Hasher().sha256Hex(
+          canonicalJson({ payload: value, issues: [] }),
+        )
+        await fixture.database.client.query(
+          "insert into staged_records(id,source_id,run_id,evidence_id,scope_key,kind,logical_key,content_hash,payload,issues,row_location,state) values($1,$2,$3,$4,'public','model',$5,$6,$7::jsonb,'[]'::jsonb,'fixture:model',$8)",
+          [
+            randomUUID(),
+            sourceId,
+            id,
+            evidenceId,
+            `model-discovery:${index}`,
+            contentHash,
+            JSON.stringify(value),
+            included ? 'included' : 'pending',
+          ],
+        )
+      }
+    }
+    for (const id of [old.run_id, runId])
+      await fixture.database.client.query(
+        'update ingestion_runs set record_count=record_count+$2 where id=$1',
+        [id, count],
+      )
+  }
+  function retryRoutes(
+    run: Awaited<ReturnType<typeof pipelineRun>>,
+    resumeCollection: (
+      context: RequestContext,
+      runId: string,
+      deadline?: Date,
+    ) => Promise<void> = async () => {},
+  ) {
+    const parsed = parsePlatformConfig({
+      DATABASE_URL: 'postgresql://postgres@localhost:5433/postgres?sslmode=disable',
+      NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: 'pk_test_fixture',
+      CLERK_SECRET_KEY: 'sk_test_fixture',
+    })
+    if (!parsed.ok) throw new Error('합성 설정 오류')
+    return createReferenceDataRoutes({
+      ...fixture.deps(),
+      config: parsed.config,
+      requestId: randomUUID,
+      requestNow: () => CHANGE_SET_NOW,
+      now: () => CHANGE_SET_NOW.getTime(),
+      log: () => undefined,
+      currentActor: { current: async () => PUBLISHER },
+      clock: { now: () => CHANGE_SET_NOW.toISOString() },
+      ...run,
+      resumeCollection,
+    })
+  }
+  const retryRequest = () =>
+    new Request('https://fixture.test/api/reference-data/runs/retry', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Origin: 'https://fixture.test',
+        Authorization: 'Bearer fixture',
+      },
+      body: JSON.stringify({ reason: '중단 위치에서 복구합니다' }),
+    })
+  it('수집 완료 직후 후처리 행이 없어도 관리 API가 원문 재조회 없이 복구한다', async () => {
+    const rates = [...BASE_RATES]
+    rates[0] = '2.55'
+    const run = await pipelineRun(rates)
+    let resumed = false
+    const routes = retryRoutes(run, async () => {
+      resumed = true
+    })
+    const management = await callRoute(
+      routes.management,
+      new Request('https://fixture.test/api/reference-data/management'),
+    )
+    expect(management.status).toBe(200)
+    expect((management.body as { items: unknown[] }).items).toContainEqual(
+      expect.objectContaining({
+        sourceId,
+        collection: expect.objectContaining({ runId: run.runId, status: 'completed' }),
+      }),
+    )
+    const response = await callRoute(routes.retry, retryRequest(), { runId: run.runId })
+    expect(response.status).toBe(200)
+    expect(resumed).toBe(false)
+    expect(await run.state.find(run.runId)).toMatchObject({ status: 'completed' })
+  })
+  it('수동 수집 재개와 후처리는 같은 240초 마감 시각을 전달한다', async () => {
+    const run = await pipelineRun(BASE_RATES)
+    const runId = randomUUID()
+    await fixture.database.client.query(
+      "insert into ingestion_runs(id,source_id,scope_key,trigger,dedup_key,parser_version,status,request_id,created_by) values($1,$2,'public','manual',$4,'price-file/1','pending','retry-fixture',$3)",
+      [runId, sourceId, USER_ID, `retry:${runId}`],
+    )
+    let deadline: Date | undefined
+    const routes = retryRoutes(run, async (_context, _runId, value) => {
+      deadline = value
+    })
+    const response = await callRoute(routes.retry, retryRequest(), { runId })
+    expect(response.status).toBe(200)
+    expect(deadline?.getTime()).toBe(CHANGE_SET_NOW.getTime() + 240_000)
+    expect(await run.state.find(runId)).toMatchObject({
+      stage: 'collection',
+      status: 'retry',
+      consecutiveFailures: 0,
+    })
+  })
+  it('관리 재시도는 살아 있는 lease를 거부하고 만료한 lease에서 재개한다', async () => {
+    const rates = [...BASE_RATES]
+    rates[0] = '2.55'
+    const run = await pipelineRun(rates)
+    const token = randomUUID()
+    await run.state.claim(
+      run.runId,
+      token,
+      CHANGE_SET_NOW,
+      new Date(CHANGE_SET_NOW.getTime() + 60_000),
+    )
+    const routes = retryRoutes(run)
+    expect((await callRoute(routes.retry, retryRequest(), { runId: run.runId })).status).toBe(409)
+    await fixture.database.client.query(
+      'update pipeline_executions set lease_until=$2 where run_id=$1',
+      [run.runId, new Date(CHANGE_SET_NOW.getTime() - 1)],
+    )
+    expect((await callRoute(routes.retry, retryRequest(), { runId: run.runId })).status).toBe(200)
+    const recovered = await run.state.find(run.runId)
+    expect(recovered, JSON.stringify(recovered)).toMatchObject({ status: 'completed' })
+  })
+  it('정상 변경만 부분 발행한 실행을 재시도해도 남은 후보의 검토 대기를 지우지 않는다', async () => {
+    const rates = [...BASE_RATES]
+    rates[0] = '2.55'
+    rates[1] = '2.80'
+    const run = await pipelineRun(rates)
+    await run.pipeline.advance(SYSTEM, run.runId)
+    const before = await run.state.find(run.runId)
+    expect(before).toMatchObject({ status: 'held', stage: 'complete', reason: 'REVIEW_REQUIRED' })
+    const release = await head()
+    const routes = retryRoutes(run)
+    expect((await callRoute(routes.retry, retryRequest(), { runId: run.runId })).status).toBe(200)
+    expect(await run.state.find(run.runId)).toMatchObject({
+      status: 'held',
+      reason: 'REVIEW_REQUIRED',
+      releaseId: release,
+    })
+    expect(await head()).toBe(release)
+  })
+  it('후처리의 나중 발행 시각으로 다음 수집일을 미루지 않고 검토 보류 중에도 다음 자료를 확인한다', async () => {
+    const run = await pipelineRun(BASE_RATES)
+    await fixture.database.client.query('update ingestion_runs set finished_at=$2 where id=$1', [
+      run.runId,
+      new Date(CHANGE_SET_NOW.getTime() - 86_400_000),
+    ])
+    await run.pipeline.advance(SYSTEM, run.runId)
+    const source = await fixture.deps().unitOfWork.run((tx) => tx.ingestion.findSource(sourceId))
+    expect(await run.pipeline.shouldCollect(source!)).toBe(true)
+    const state = (await run.state.find(run.runId))!
+    await run.state.save({ ...state, status: 'held', reason: 'REVIEW_REQUIRED' })
+    expect(await run.pipeline.shouldCollect(source!)).toBe(true)
+    await run.state.save({ ...state, status: 'held', reason: 'COLLECTION_INCOMPLETE' })
+    expect(await run.pipeline.shouldCollect(source!)).toBe(false)
+  })
+  it('모델 목록과 가격을 함께 수집해도 검토한 모델의 정상 가격은 발행한다', async () => {
+    const rates = [...BASE_RATES]
+    rates[0] = '2.55'
+    const { pipeline, runId, state } = await pipelineRun(rates)
+    await addModelDiscovery(runId)
+    await pipeline.advance(SYSTEM, runId)
+    expect(await state.find(runId)).toMatchObject({ status: 'completed', stage: 'complete' })
+    expect(await head()).not.toBe(firstReleaseId)
+  })
+  it('함께 수집한 모델 행으로 가격 변경 비중을 희석하지 않는다', async () => {
+    const rates = [...BASE_RATES]
+    rates[0] = '2.55'
+    rates[1] = '2.55'
+    rates[2] = '2.55'
+    const { pipeline, runId, state } = await pipelineRun(rates)
+    await addModelDiscovery(runId, 20)
+    await pipeline.advance(SYSTEM, runId)
+    expect(await state.find(runId)).toMatchObject({ status: 'held', reason: 'BULK_CHANGE' })
+    expect(await head()).toBe(firstReleaseId)
+  })
+  it('기존 모델 사양이 바뀌면 그 모델에 의존하는 가격을 보류한다', async () => {
+    const rates = [...BASE_RATES]
+    rates[0] = '2.55'
+    const { pipeline, runId, state } = await pipelineRun(rates)
+    await addModelDiscovery(runId, 1, true)
+    await pipeline.advance(SYSTEM, runId)
+    expect(await state.find(runId)).toMatchObject({ status: 'held', reason: 'REVIEW_REQUIRED' })
+    expect(await head()).toBe(firstReleaseId)
+  })
+  it('파이프라인은 전체 후보 중 정상 변경을 발행하고 중복 실행에서 같은 개정을 유지한다', async () => {
+    const rates = [...BASE_RATES]
+    rates[0] = '2.55'
+    const { pipeline, runId, state } = await pipelineRun(rates)
+    await pipeline.advance(SYSTEM, runId)
+    const result = await state.find(runId)
+    expect(result).toMatchObject({
+      status: 'completed',
+      stage: 'complete',
+      snapshotId: '00000000-0000-4000-8000-000000001234',
+    })
+    expect(result?.releaseId).not.toBe(firstReleaseId)
+    await pipeline.advance(SYSTEM, runId)
+    expect(await state.find(runId)).toEqual(result)
+    expect(await head()).toBe(result?.releaseId)
+  })
+  it('그룹의 후속 외부 확인도 두 집계기 출처의 현재 이용 조건이 모두 확인돼야 한다', async () => {
+    const { pipeline, state } = await pipelineRun(BASE_RATES)
+    expect(await pipeline.allowScheduledCheck('aggregator_cross_check')).toBe(false)
+    const policy = (await state.policy('manual_upload'))!
+    for (const sourceKey of ['openrouter-models', 'models-dev-api'])
+      await state.savePolicy({ ...policy, sourceKey, autoPublish: false }, USER_ID, CHANGE_SET_NOW)
+    expect(await pipeline.allowScheduledCheck('aggregator_cross_check')).toBe(true)
+    await state.savePolicy(
+      { ...policy, sourceKey: 'models-dev-api', holdReason: 'RIGHTS_UNCONFIRMED' },
+      USER_ID,
+      CHANGE_SET_NOW,
+    )
+    expect(await pipeline.allowScheduledCheck('aggregator_cross_check')).toBe(false)
+  })
+  it('파이프라인은 실행 전체의 20% 초과 변경을 부분 발행으로 우회하지 않는다', async () => {
+    const rates = [...BASE_RATES]
+    rates[0] = '2.55'
+    rates[1] = '2.55'
+    rates[2] = '2.55'
+    const { pipeline, runId, state } = await pipelineRun(rates)
+    await pipeline.advance(SYSTEM, runId)
+    expect(await state.find(runId)).toMatchObject({ status: 'held', reason: 'BULK_CHANGE' })
+    expect(await head()).toBe(firstReleaseId)
+  })
+  it('발행 후 실패는 원문·가격 발행을 반복하지 않고 자료 묶음 단계에서 재개한다', async () => {
+    const rates = [...BASE_RATES]
+    rates[0] = '2.55'
+    const { pipeline, runId, state } = await pipelineRun(rates, false, 1)
+    await pipeline.advance(SYSTEM, runId)
+    const failed = (await state.find(runId))!
+    expect(failed).toMatchObject({ stage: 'manifest', status: 'retry' })
+    const before = (
+      await fixture.database.client.query('select count(*)::int as count from source_evidence')
+    ).rows[0]
+    await pipeline.advance(SYSTEM, runId)
+    expect(await state.find(runId)).toMatchObject({
+      status: 'completed',
+      releaseId: failed.releaseId,
+      changeSetId: failed.changeSetId,
+    })
+    expect(
+      (await fixture.database.client.query('select count(*)::int as count from source_evidence'))
+        .rows[0],
+    ).toEqual(before)
+  })
+  it('중복 후처리는 실패 횟수를 늘리지 않고 실제 통신 시도 3회 뒤 보류한다', async () => {
+    const { pipeline, state } = await pipelineRun(BASE_RATES)
+    const runId = randomUUID()
+    await fixture.database.client.query(
+      "insert into ingestion_runs(id,source_id,scope_key,trigger,dedup_key,parser_version,status,request_id,created_by) values($1,$2,'public','manual',$4,'price-file/1','pending','retry-fixture',$3)",
+      [runId, sourceId, USER_ID, `retry-${runId}`],
+    )
+    await pipeline.advance(SYSTEM, runId)
+    expect((await state.find(runId))?.consecutiveFailures).toBe(0)
+    for (let attempt = 1; attempt <= 3; attempt++) {
+      await fixture.deps().unitOfWork.run(async (tx) => {
+        const lease = { token: randomUUID(), until: new Date(CHANGE_SET_NOW.getTime() + 60_000) }
+        expect(await tx.ingestion.acquireLease(runId, lease, CHANGE_SET_NOW)).not.toBeNull()
+        await tx.ingestion.finishRun(runId, {
+          status: 'failed',
+          pageCount: 0,
+          recordCount: 0,
+          lastErrorCode: 'SOURCE_RATE_LIMITED',
+          finishedAt: CHANGE_SET_NOW,
+          leaseToken: lease.token,
+        })
+      })
+      await pipeline.advance(SYSTEM, runId)
+      expect((await state.find(runId))?.consecutiveFailures).toBe(attempt)
+      await pipeline.advance(SYSTEM, runId)
+      expect((await state.find(runId))?.consecutiveFailures).toBe(attempt)
+    }
+    expect(await state.find(runId)).toMatchObject({ status: 'held', reason: 'SOURCE_RATE_LIMITED' })
+  })
+  it('파이프라인의 원문·후보·발행 묶음·API·새 계산이 같은 개정을 사용한다', async () => {
+    const rates = [...BASE_RATES]
+    rates[0] = '2.55'
+    const { pipeline, runId, state, manifests, publishManifest } = await pipelineRun(rates, true)
+    await pipeline.advance(SYSTEM, runId)
+    const execution = await state.find(runId)
+    expect(execution?.status).toBe('completed')
+    const parsed = parsePlatformConfig({
+      DATABASE_URL: 'postgresql://postgres@localhost:5433/postgres?sslmode=disable',
+      NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: 'pk_test_fixture',
+      CLERK_SECRET_KEY: 'sk_test_fixture',
+    })
+    if (!parsed.ok) throw new Error('합성 설정 오류')
+    let apiActor: typeof PUBLISHER | { kind: 'anonymous' } = PUBLISHER
+    const routes = createReferenceDataRoutes({
+      ...fixture.deps(),
+      config: parsed.config,
+      requestId: randomUUID,
+      now: () => 0,
+      log: () => undefined,
+      currentActor: { current: async () => apiActor },
+      clock: { now: () => CHANGE_SET_NOW.toISOString() },
+      manifests,
+      pipeline,
+      resumeCollection: async () => undefined,
+      publishManifest,
+    })
+    const current = await callRoute(
+      routes.current,
+      new Request('https://fixture.test/api/reference-data/current'),
+    )
+    expect(current.status).toBe(200)
+    expect(current.headers.get('cache-control')).toBe('no-store')
+    const services = createContainer({
+      catalogMode: 'http',
+      useReferencePipeline: true,
+      fetchJson: async (path) => {
+        if (path === '/api/reference-data/current')
+          return { status: current.status, body: current.body }
+        if (path === `/api/reference-data/snapshots/${execution?.snapshotId}`) {
+          const response = await callRoute(
+            routes.snapshot,
+            new Request(`https://fixture.test${path}`),
+            { snapshotId: execution!.snapshotId! },
+          )
+          return { status: response.status, body: response.body }
+        }
+        return { status: 404, body: null }
+      },
+    })
+    const created = await services.createDefaultScenario.execute()
+    expect(created.ok).toBe(true)
+    if (!created.ok) throw new Error(created.error.message)
+    expect(created.value.releaseId).toBe(execution?.releaseId)
+    expect((await services.calculateScenario.execute(created.value)).ok).toBe(true)
+    const before = created.value
+    await pipeline.advance(SYSTEM, runId)
+    expect(created.value).toEqual(before)
+    expect((await manifests.current())?.snapshotId).toBe(execution?.snapshotId)
+    apiActor = { kind: 'anonymous' }
+    expect(
+      (
+        await callRoute(
+          routes.management,
+          new Request('https://fixture.test/api/reference-data/management'),
+        )
+      ).status,
+    ).toBe(403)
+    const priorPolicy = (await state.policy('manual_upload'))!
+    await state.savePolicy(
+      { ...priorPolicy, holdReason: 'RIGHTS_WITHDRAWN' },
+      USER_ID,
+      CHANGE_SET_NOW,
+    )
+    expect((await services.calculateScenario.execute(created.value)).ok).toBe(false)
+    expect(created.value).toEqual(before)
+    await state.savePolicy(priorPolicy, USER_ID, CHANGE_SET_NOW)
+    if (process.env.REFERENCE_PIPELINE_EVIDENCE_DIR) {
+      const directory = join(process.env.REFERENCE_PIPELINE_EVIDENCE_DIR, runId)
+      await mkdir(directory, { recursive: true })
+      await writeFile(
+        join(directory, 'fixture-flow.json'),
+        JSON.stringify(
+          {
+            boundary: 'synthetic-file-real-pglite-real-publication-real-api-real-calculator',
+            runId,
+            execution,
+            manifest: await manifests.current(),
+            input: created.value,
+            events: (
+              await fixture.database.client.query(
+                'select code,details,created_at from reference_pipeline_events where run_id=$1 order by created_at,id',
+                [runId],
+              )
+            ).rows,
+          },
+          null,
+          2,
+        ),
+      )
+    }
+  })
 
   it('0010의 검사 조건은 2C의 사용자 승인·발행·감사 자료가 있는 DB에 다시 적용해도 통과한다', async () => {
     // Arrange: 첫 수동 발행으로 사용자 승인, 발행, 가격 개정, 감사 기록이 있다

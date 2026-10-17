@@ -1,0 +1,56 @@
+{
+  "format": "official-api-price-facts/1",
+  "revisionId": "claude-api-2026-10-16",
+  "publisher": "Anthropic",
+  "sourceLocation": "https://platform.claude.com/docs/en/about-claude/pricing",
+  "retrievedAt": "2026-10-15T18:16:53.000Z",
+  "observedAt": "2026-10-15T18:16:53.000Z",
+  "effectivePeriod": null,
+  "currency": "USD",
+  "unitQuantity": "1000000",
+  "provider": "anthropic",
+  "channel": "direct",
+  "region": "global",
+  "models": [
+    {
+      "model": "claude-haiku-4-5",
+      "name": "Claude Haiku 4.5",
+      "input": "1",
+      "output": "5",
+      "cacheRead": "0.10",
+      "cacheWrite300": "1.25",
+      "cacheWrite3600": "2",
+      "batchInput": "0.50",
+      "batchOutput": "2.50"
+    },
+    {
+      "model": "claude-sonnet-4-6",
+      "name": "Claude Sonnet 4.6",
+      "input": "3",
+      "output": "15",
+      "cacheRead": "0.30",
+      "cacheWrite300": "3.75",
+      "cacheWrite3600": "6",
+      "batchInput": "1.50",
+      "batchOutput": "7.50"
+    }
+  ],
+  "excludedCostComponents": [
+    "taxes_and_contract_discounts",
+    "partner_cloud_and_regional_endpoint_pricing",
+    "priority_fast_and_data_residency_modifiers",
+    "server_tools_and_search",
+    "joint_cache_and_batch_prices",
+    "customer_quality_latency_and_peak_capacity",
+    "model_context_limits_and_provider_availability",
+    "vendor_effective_period"
+  ],
+  "attribution": "Anthropic, Claude API pricing. Selected numeric prices normalized from the model, caching and batch tables. Observed snapshot; no future price or availability guarantee.",
+  "rightsScope": "Selected public numeric pricing facts only. No page prose, trademarks, images or document-content license is asserted.",
+  "restrictions": [
+    "출처와 확인 시점을 표시하고, 확인한 가격 수치만 사용합니다.",
+    "공식 문서 본문·상표·이미지의 복제·재배포 권한은 포함하지 않습니다.",
+    "두 캐시 쓰기 TTL을 구분하며 캐시와 배치의 결합 가격은 이 자료로 계산하지 않습니다.",
+    "문서에 가격 적용 기간이 없어 이후 기간 계산에는 고정 시점 참조 가정을 명시해야 합니다."
+  ]
+}

@@ -1,0 +1,33 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ × |dom| test/unit/presentation/enterprise/portfolio-result-detail.test.tsx > 고정 조합 제약의 여러 판정 > 같은 후보의 비용·품질 판정을 모두 유지하며 중복 React key를 만들지 않습니다 149ms
+   → expected 'Encountered two children with the sam…' not to match /same key/i
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/portfolio-result-detail.test.tsx > 고정 조합 제약의 여러 판정 > 같은 후보의 비용·품질 판정을 모두 유지하며 중복 React key를 만들지 않습니다
+AssertionError: expected 'Encountered two children with the sam…' not to match /same key/i
+
+- Expected:
+/same key/i
+
++ Received:
+"Encountered two children with the same key, `%s`. Keys should be unique so that components maintain their identity across updates. Non-unique keys may cause children to be duplicated and/or omitted — the behavior is unsupported and could change in a future version. .$11111111-1111-4111-8111-000000000301"
+
+ ❯ test/unit/presentation/enterprise/portfolio-result-detail.test.tsx:20:83
+     18|       expect(table).toHaveTextContent('COST_BOUNDARY_UNCONFIRMED')
+     19|       expect(table).toHaveTextContent('QUALITY_REQUIREMENT_UNCONFIRMED…
+     20|       expect(errors.mock.calls.flatMap((args) => args.map(String)).joi…
+       |                                                                                   ^
+     21|     } finally {
+     22|       errors.mockRestore()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  00:03:58
+   Duration  21.61s (environment 71%, setup 24%, transform 3%, import 1%, tests 1%)
+

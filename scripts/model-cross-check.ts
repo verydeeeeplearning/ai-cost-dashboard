@@ -22,6 +22,10 @@ async function main(): Promise<void> {
   const snapshot = modelPerformanceSnapshotSchema.parse(
     JSON.parse(await readFile(snapshotPath, 'utf8')),
   )
+  if (snapshot.schemaVersion === 3)
+    throw new Error(
+      '이 교차 확인기는 형식 1·2만 지원합니다. 형식3의 원천 지표를 구형 점수로 변환하지 않습니다.',
+    )
   const mapping = modelMappingSchema.parse(mappingJson)
   const result = await new ArtificialAnalysisConnector({
     apiKey: process.env.ARTIFICIAL_ANALYSIS_API_KEY,

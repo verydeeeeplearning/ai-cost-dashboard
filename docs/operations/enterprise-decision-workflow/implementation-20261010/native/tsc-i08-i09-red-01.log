@@ -1,0 +1,278 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/application/enterprise/evidence-transfers.test.ts (6 tests | 6 failed) 15ms
+   ❯ 공개 선택의 무쓰기 미리보기와 명시적 초안 저장 (6)
+     × N01은 기존 안건/requirement와 공개 refs를 해석하고 두 번 현재 권리를 확인하며 쓰지 않습니다 5ms
+     × GPU price=null recipe는 초안을 허용하지만 구매 offer·확보·원가를 만들지 않습니다 1ms
+     × 응답 전 현재 권리 철회는 preview 캐시나 과거 actor로 우회하지 않습니다 6ms
+     × N02는 preview를 다시 해석하고 같은 UOW의 기존 revise에 refs와 unknown 초안만 전달합니다 1ms
+     × source/권리 manifest가 바뀌면 예전 preview로 저장하지 않습니다 0ms
+     × 현재 case/requirement/조직이 다른 preview는 source를 쓰지 않고 거부합니다 1ms
+ ❯ |node| test/unit/infrastructure/enterprise/registered-public-selection-reader.test.ts (4 tests | 4 failed) 96ms
+   ❯ 공개 발행 참조의 서버 대사 (4)
+     × 모델 identity·endpoint·price revision을 같이 확인하며 공개 지수를 업무 품질로 바꾸지 않습니다 5ms
+     × 조직 성능 자료·다른source key·조작hash는 공개 선택으로 위장하지 않습니다 6ms
+     × 다른모델·endpoint·price와 철회한 공개 릴리스는 거부합니다 1ms
+     × GPU의 전체 recipe refs를 대사하고 price=null을 offer/확보 미확인으로 보존합니다 84ms
+ ❯ |node| test/unit/infrastructure/http/enterprise-evidence-transfers-api.test.ts (4 tests | 4 failed) 27ms
+   ❯ 전달 N01/N02의 엄격한 HTTP 경계 (4)
+     × N01은 키 없이 인증 POST로 읽고 멱등·쓰기 transaction을 만들지 않습니다 22ms
+     × 가격·점수·workload result·잘못된version은 strict body에서 거부합니다 2ms
+     × N02 같은 키/본문은 같은 receipt이며 다른본문은409이고 current replay를 재검사합니다 1ms
+     × 멱등 성공 이후 current 권리 철회를 과거receipt로 우회하지 않습니다 1ms
+ ❯ |node| test/unit/infrastructure/enterprise/public-evidence-transfer-persistence.test.ts (1 test | 1 failed) 30ms
+   ❯ 공개 전달 refs의 optional 저장 계약 (1)
+     × 새 고정 refs를 보존하고 구형 대안에는 새 필드나 hash를 주입하지 않습니다 29ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 15 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/application/enterprise/evidence-transfers.test.ts > 공개 선택의 무쓰기 미리보기와 명시적 초안 저장 > N01은 기존 안건/requirement와 공개 refs를 해석하고 두 번 현재 권리를 확인하며 쓰지 않습니다
+Error: I08 RED: 공개 전달 미리보기를 아직 구현하지 않았습니다.
+ ❯ EnterpriseEvidenceTransfers.preview src/application/enterprise/use-cases/evidence-transfers.ts:15:27
+
+ ❯ test/unit/application/enterprise/evidence-transfers.test.ts:53:36
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/15]⎯
+
+ FAIL  |node| test/unit/application/enterprise/evidence-transfers.test.ts > 공개 선택의 무쓰기 미리보기와 명시적 초안 저장 > GPU price=null recipe는 초안을 허용하지만 구매 offer·확보·원가를 만들지 않습니다
+Error: I08 RED: 공개 전달 미리보기를 아직 구현하지 않았습니다.
+ ❯ EnterpriseEvidenceTransfers.preview src/application/enterprise/use-cases/evidence-transfers.ts:15:27
+
+ ❯ test/unit/application/enterprise/evidence-transfers.test.ts:68:36
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/15]⎯
+
+ FAIL  |node| test/unit/application/enterprise/evidence-transfers.test.ts > 공개 선택의 무쓰기 미리보기와 명시적 초안 저장 > 응답 전 현재 권리 철회는 preview 캐시나 과거 actor로 우회하지 않습니다
+AssertionError: expected Error: I08 RED: 공개 전달 미리보기를 아직 구현하지 않았습니다. to match object { code: 'FORBIDDEN' }
+
+- Expected
++ Received
+
+- {
+-   "code": "FORBIDDEN",
++ Error {
++   "message": "I08 RED: 공개 전달 미리보기를 아직 구현하지 않았습니다.",
+  }
+
+ ❯ test/unit/application/enterprise/evidence-transfers.test.ts:79:67
+     77|       referenceManifestHash: 'b'.repeat(64), referenceManifest: [], co…
+     78|       .mockRejectedValueOnce(new PlatformError('FORBIDDEN'))
+     79|     await expect(f.service.preview(context, scope, uid(3), input)).rej…
+       |                                                                   ^
+     80|     expect(f.writeSnapshot).not.toHaveBeenCalled()
+     81|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/15]⎯
+
+ FAIL  |node| test/unit/application/enterprise/evidence-transfers.test.ts > 공개 선택의 무쓰기 미리보기와 명시적 초안 저장 > N02는 preview를 다시 해석하고 같은 UOW의 기존 revise에 refs와 unknown 초안만 전달합니다
+Error: I08 RED: 공개 전달 미리보기를 아직 구현하지 않았습니다.
+ ❯ EnterpriseEvidenceTransfers.preview src/application/enterprise/use-cases/evidence-transfers.ts:15:27
+
+ ❯ test/unit/application/enterprise/evidence-transfers.test.ts:83:52
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/15]⎯
+
+ FAIL  |node| test/unit/application/enterprise/evidence-transfers.test.ts > 공개 선택의 무쓰기 미리보기와 명시적 초안 저장 > source/권리 manifest가 바뀌면 예전 preview로 저장하지 않습니다
+Error: I08 RED: 공개 전달 미리보기를 아직 구현하지 않았습니다.
+ ❯ EnterpriseEvidenceTransfers.preview src/application/enterprise/use-cases/evidence-transfers.ts:15:27
+
+ ❯ test/unit/application/enterprise/evidence-transfers.test.ts:100:52
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/15]⎯
+
+ FAIL  |node| test/unit/application/enterprise/evidence-transfers.test.ts > 공개 선택의 무쓰기 미리보기와 명시적 초안 저장 > 현재 case/requirement/조직이 다른 preview는 source를 쓰지 않고 거부합니다
+AssertionError: expected Error: I08 RED: 공개 전달 미리보기를 아직 구현하지 않았습니다. to match object { code: 'REVISION_CONFLICT' }
+
+- Expected
++ Received
+
+- {
+-   "code": "REVISION_CONFLICT",
++ Error {
++   "message": "I08 RED: 공개 전달 미리보기를 아직 구현하지 않았습니다.",
+  }
+
+ ❯ test/unit/application/enterprise/evidence-transfers.test.ts:110:106
+    108|   it('현재 case/requirement/조직이 다른 preview는 source를 쓰지 않고 거부합니다', async …
+    109|     const f = fixture()
+    110|     await expect(f.service.preview(context, scope, uid(3), { ...input,…
+       |                                                                                                          ^
+    111|       .rejects.toMatchObject({ code: 'REVISION_CONFLICT' })
+    112|     f.identity.currentRevisionId = uid(99)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/15]⎯
+
+ FAIL  |node| test/unit/infrastructure/http/enterprise-evidence-transfers-api.test.ts > 전달 N01/N02의 엄격한 HTTP 경계 > N01은 키 없이 인증 POST로 읽고 멱등·쓰기 transaction을 만들지 않습니다
+AssertionError: expected 500 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 500
+
+ ❯ test/unit/infrastructure/http/enterprise-evidence-transfers-api.test.ts:44:29
+     42|   it('N01은 키 없이 인증 POST로 읽고 멱등·쓰기 transaction을 만들지 않습니다', async () => {
+     43|     const f = setup(), response = await f.routes.preview(f.request(), …
+     44|     expect(response.status).toBe(200)
+       |                             ^
+     45|     expect(response.headers.get('cache-control')).toBe('private, no-st…
+     46|     expect(f.preview).toHaveBeenCalledTimes(1)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/15]⎯
+
+ FAIL  |node| test/unit/infrastructure/http/enterprise-evidence-transfers-api.test.ts > 전달 N01/N02의 엄격한 HTTP 경계 > 가격·점수·workload result·잘못된version은 strict body에서 거부합니다
+AssertionError: expected 500 to be 400 // Object.is equality
+
+- Expected
++ Received
+
+- 400
++ 500
+
+ ❯ test/unit/infrastructure/http/enterprise-evidence-transfers-api.test.ts:54:79
+     52|     for (const candidate of [{ ...body, price: 1 }, { ...body, version…
+     53|       selection: { ...body.selection, score: '99' } }, { ...body, work…
+     54|       expect((await f.routes.preview(f.request(candidate), f.params)).…
+       |                                                                               ^
+     55|     }
+     56|     expect(f.preview).not.toHaveBeenCalled()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/15]⎯
+
+ FAIL  |node| test/unit/infrastructure/http/enterprise-evidence-transfers-api.test.ts > 전달 N01/N02의 엄격한 HTTP 경계 > N02 같은 키/본문은 같은 receipt이며 다른본문은409이고 current replay를 재검사합니다
+AssertionError: expected 500 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 500
+
+ ❯ test/unit/infrastructure/http/enterprise-evidence-transfers-api.test.ts:62:26
+     60|     const first = await f.routes.save(f.request(command, 'transfer-htt…
+     61|     const second = await f.routes.save(f.request(command, 'transfer-ht…
+     62|     expect(first.status).toBe(201)
+       |                          ^
+     63|     expect(second.status).toBe(201)
+     64|     expect(await first.json()).toEqual(await second.json())
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/15]⎯
+
+ FAIL  |node| test/unit/infrastructure/http/enterprise-evidence-transfers-api.test.ts > 전달 N01/N02의 엄격한 HTTP 경계 > 멱등 성공 이후 current 권리 철회를 과거receipt로 우회하지 않습니다
+AssertionError: expected 500 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 500
+
+ ❯ test/unit/infrastructure/http/enterprise-evidence-transfers-api.test.ts:71:93
+     69|   it('멱등 성공 이후 current 권리 철회를 과거receipt로 우회하지 않습니다', async () => {
+     70|     const f = setup(), command = { ...body, expectedGeneration: 1, exp…
+     71|     expect((await f.routes.save(f.request(command, 'transfer-http-002'…
+       |                                                                                             ^
+     72|     f.authorizeReplay.mockRejectedValue(new PlatformError('FORBIDDEN'))
+     73|     expect((await f.routes.save(f.request(command, 'transfer-http-002'…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/15]⎯
+
+ FAIL  |node| test/unit/infrastructure/enterprise/public-evidence-transfer-persistence.test.ts > 공개 전달 refs의 optional 저장 계약 > 새 고정 refs를 보존하고 구형 대안에는 새 필드나 hash를 주입하지 않습니다
+ZodError: [
+  {
+    "code": "unrecognized_keys",
+    "keys": [
+      "publicEvidenceTransfer"
+    ],
+    "path": [],
+    "message": "Unrecognized key: \"publicEvidenceTransfer\""
+  }
+]
+ ❯ test/unit/infrastructure/enterprise/public-evidence-transfer-persistence.test.ts:12:46
+     10|         modelKey: 'qwen', scenarioId: '8k/1k', precision: 'FP8', hardw…
+     11|       selectionHash: 'b'.repeat(64), previewHash: 'c'.repeat(64), refe…
+     12|     const parsed = alternativeRevisionSchema.parse(serializeAlternativ…
+       |                                              ^
+     13|     expect(parsed).toMatchObject({ publicEvidenceTransfer })
+     14|     expect(alternativeRevisionSchema.parse(serializeAlternativeRevisio…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/15]⎯
+
+ FAIL  |node| test/unit/infrastructure/enterprise/registered-public-selection-reader.test.ts > 공개 발행 참조의 서버 대사 > 모델 identity·endpoint·price revision을 같이 확인하며 공개 지수를 업무 품질로 바꾸지 않습니다
+Error: I08 RED: 고정 공개 참조 대사를 아직 구현하지 않았습니다.
+ ❯ RegisteredPublicSelectionAdapter.read src/infrastructure/enterprise/registered-public-selection-reader.ts:22:27
+     20|   constructor(private readonly deps: RegisteredPublicSelectionDependen…
+     21|   read(_selection: SupplyChainEvidenceSelection, _purpose: 'read' | 'p…
+     22|     return Promise.reject(new Error('I08 RED: 고정 공개 참조 대사를 아직 구현하지 않았습…
+       |                           ^
+     23|   }
+     24| }
+ ❯ test/unit/infrastructure/enterprise/registered-public-selection-reader.test.ts:42:50
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/15]⎯
+
+ FAIL  |node| test/unit/infrastructure/enterprise/registered-public-selection-reader.test.ts > 공개 발행 참조의 서버 대사 > 조직 성능 자료·다른source key·조작hash는 공개 선택으로 위장하지 않습니다
+AssertionError: expected Error: I08 RED: 고정 공개 참조 대사를 아직 구현하지 않았습니… to match object { code: 'NOT_FOUND' }
+
+- Expected
++ Received
+
+- {
+-   "code": "NOT_FOUND",
++ Error {
++   "message": "I08 RED: 고정 공개 참조 대사를 아직 구현하지 않았습니다.",
+  }
+
+ ❯ test/unit/infrastructure/enterprise/registered-public-selection-reader.test.ts:53:47
+     51|     const f = fixture()
+     52|     f.snapshot.source.scope = { kind: 'organization' } as never
+     53|     await expect(f.reader.read(model, 'read')).rejects.toMatchObject({…
+       |                                               ^
+     54|     f.snapshot.source.scope = { kind: 'public' }
+     55|     await expect(f.reader.read({ ...model, performance: { ...model.per…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/15]⎯
+
+ FAIL  |node| test/unit/infrastructure/enterprise/registered-public-selection-reader.test.ts > 공개 발행 참조의 서버 대사 > 다른모델·endpoint·price와 철회한 공개 릴리스는 거부합니다
+AssertionError: expected Error: I08 RED: 고정 공개 참조 대사를 아직 구현하지 않았습니… to match object { code: 'NOT_FOUND' }
+
+- Expected
++ Received
+
+- {
+-   "code": "NOT_FOUND",
++ Error {
++   "message": "I08 RED: 고정 공개 참조 대사를 아직 구현하지 않았습니다.",
+  }
+
+ ❯ test/unit/infrastructure/enterprise/registered-public-selection-reader.test.ts:62:120
+     60|   it('다른모델·endpoint·price와 철회한 공개 릴리스는 거부합니다', async () => {
+     61|     const f = fixture()
+     62|     await expect(f.reader.read({ ...model, catalog: { ...model.catalog…
+       |                                                                                                                        ^
+     63|       .rejects.toMatchObject({ code: 'NOT_FOUND' })
+     64|     f.publicRelease.mockRejectedValue(new Error('공개 릴리스 철회'))
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/15]⎯
+
+ FAIL  |node| test/unit/infrastructure/enterprise/registered-public-selection-reader.test.ts > 공개 발행 참조의 서버 대사 > GPU의 전체 recipe refs를 대사하고 price=null을 offer/확보 미확인으로 보존합니다
+Error: I08 RED: 고정 공개 참조 대사를 아직 구현하지 않았습니다.
+ ❯ RegisteredPublicSelectionAdapter.read src/infrastructure/enterprise/registered-public-selection-reader.ts:22:27
+     20|   constructor(private readonly deps: RegisteredPublicSelectionDependen…
+     21|   read(_selection: SupplyChainEvidenceSelection, _purpose: 'read' | 'p…
+     22|     return Promise.reject(new Error('I08 RED: 고정 공개 참조 대사를 아직 구현하지 않았습…
+       |                           ^
+     23|   }
+     24| }
+ ❯ test/unit/infrastructure/enterprise/registered-public-selection-reader.test.ts:74:35
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/15]⎯
+
+
+ Test Files  4 failed (4)
+      Tests  15 failed (15)
+   Start at  04:49:16
+   Duration  1.69s (transform 49%, import 34%, tests 15%, worker 2%)
+

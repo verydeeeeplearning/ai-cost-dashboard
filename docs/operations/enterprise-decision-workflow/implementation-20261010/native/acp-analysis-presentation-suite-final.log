@@ -1,0 +1,1758 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |dom| test/unit/presentation/enterprise/main-ui-reuse.test.tsx (8 tests | 1 failed) 2435ms
+   ❯ 전사 화면의 Main 공통 탭 연결 (8)
+     × 투자 비교를 두 개 열어도 근거 탭의 초점과 ID가 다른 화면으로 이동하지 않습니다 1141ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/main-ui-reuse.test.tsx > 전사 화면의 Main 공통 탭 연결 > 투자 비교를 두 개 열어도 근거 탭의 초점과 ID가 다른 화면으로 이동하지 않습니다
+TestingLibraryElementError: Unable to find an accessible element with the role "tablist" and name "합성 근거 자료 종류"
+
+Here are the accessible roles:
+
+  complementary:
+
+  Name "투자 조합 제약 조건":
+  [36m<aside[39m
+    [33maria-label[39m=[32m"투자 조합 제약 조건"[39m
+    [33mclass[39m=[32m"_constraints_871dbb"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<aside[39m
+    [33mclass[39m=[32m"_budgetCallout_871dbb"[39m
+  [36m/>[39m
+
+  Name "투자 조합 제약 조건":
+  [36m<aside[39m
+    [33maria-label[39m=[32m"투자 조합 제약 조건"[39m
+    [33mclass[39m=[32m"_constraints_871dbb"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<aside[39m
+    [33mclass[39m=[32m"_budgetCallout_871dbb"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  heading:
+
+  Name "검토할 제약 조건 선택":
+  [36m<h2 />[39m
+
+  Name "선택한 조합 현황":
+  [36m<h3 />[39m
+
+  Name "후보 과제 및 현재 선택안":
+  [36m<h2[39m
+    [33mid[39m=[32m"enterprise-candidate-title"[39m
+  [36m/>[39m
+
+  Name "현재 선택안 (B + C + S)":
+  [36m<h3 />[39m
+
+  Name "비교 대안 (A + C + S)":
+  [36m<h3 />[39m
+
+  Name "예산 한도 초과":
+  [36m<h3 />[39m
+
+  Name "선택된 과제의 근거 자료 미리보기":
+  [36m<h2[39m
+    [33mid[39m=[32m"enterprise-evidence-title"[39m
+  [36m/>[39m
+
+  Name "B사내 문서 검색":
+  [36m<h3 />[39m
+
+  Name "검토할 제약 조건 선택":
+  [36m<h2 />[39m
+
+  Name "선택한 조합 현황":
+  [36m<h3 />[39m
+
+  Name "후보 과제 및 현재 선택안":
+  [36m<h2[39m
+    [33mid[39m=[32m"enterprise-candidate-title"[39m
+  [36m/>[39m
+
+  Name "현재 선택안 (B + C + S)":
+  [36m<h3 />[39m
+
+  Name "비교 대안 (A + C + S)":
+  [36m<h3 />[39m
+
+  Name "예산 한도 초과":
+  [36m<h3 />[39m
+
+  Name "선택된 과제의 근거 자료 미리보기":
+  [36m<h2[39m
+    [33mid[39m=[32m"enterprise-evidence-title"[39m
+  [36m/>[39m
+
+  Name "B사내 문서 검색":
+  [36m<h3 />[39m
+
+  --------------------------------------------------
+  group:
+
+  Name "강조할 제약 조건":
+  [36m<fieldset[39m
+    [33mclass[39m=[32m"_constraintOptions_871dbb"[39m
+  [36m/>[39m
+
+  Name "강조할 제약 조건":
+  [36m<fieldset[39m
+    [33mclass[39m=[32m"_constraintOptions_871dbb"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  radio:
+
+  Name "예산 한도초기 실증 예산 범위 내 배분 여부":
+  [36m<input[39m
+    [33mchecked[39m=[32m""[39m
+    [33mname[39m=[32m"enterprise-constraint"[39m
+    [33mtype[39m=[32m"radio"[39m
+    [33mvalue[39m=[32m"budget"[39m
+  [36m/>[39m
+
+  Name "엔지니어 투입 시간가용 인력 시간 내 배분 여부":
+  [36m<input[39m
+    [33mname[39m=[32m"enterprise-constraint"[39m
+    [33mtype[39m=[32m"radio"[39m
+    [33mvalue[39m=[32m"people"[39m
+  [36m/>[39m
+
+  Name "필수 포함 항목공통 기반 등 필수 항목 포함 여부":
+  [36m<input[39m
+    [33mname[39m=[32m"enterprise-constraint"[39m
+    [33mtype[39m=[32m"radio"[39m
+    [33mvalue[39m=[32m"required"[39m
+  [36m/>[39m
+
+  Name "품질·자료 준비 상태검증에 필요한 근거 자료 확보 여부":
+  [36m<input[39m
+    [33mname[39m=[32m"enterprise-constraint"[39m
+    [33mtype[39m=[32m"radio"[39m
+    [33mvalue[39m=[32m"quality"[39m
+  [36m/>[39m
+
+  Name "예산 한도초기 실증 예산 범위 내 배분 여부":
+  [36m<input[39m
+    [33mchecked[39m=[32m""[39m
+    [33mname[39m=[32m"enterprise-constraint"[39m
+    [33mtype[39m=[32m"radio"[39m
+    [33mvalue[39m=[32m"budget"[39m
+  [36m/>[39m
+
+  Name "엔지니어 투입 시간가용 인력 시간 내 배분 여부":
+  [36m<input[39m
+    [33mname[39m=[32m"enterprise-constraint"[39m
+    [33mtype[39m=[32m"radio"[39m
+    [33mvalue[39m=[32m"people"[39m
+  [36m/>[39m
+
+  Name "필수 포함 항목공통 기반 등 필수 항목 포함 여부":
+  [36m<input[39m
+    [33mname[39m=[32m"enterprise-constraint"[39m
+    [33mtype[39m=[32m"radio"[39m
+    [33mvalue[39m=[32m"required"[39m
+  [36m/>[39m
+
+  Name "품질·자료 준비 상태검증에 필요한 근거 자료 확보 여부":
+  [36m<input[39m
+    [33mname[39m=[32m"enterprise-constraint"[39m
+    [33mtype[39m=[32m"radio"[39m
+    [33mvalue[39m=[32m"quality"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  strong:
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  Name "":
+  [36m<strong />[39m
+
+  --------------------------------------------------
+  region:
+
+  Name "선택한 조합 현황":
+  [36m<section[39m
+    [33maria-label[39m=[32m"선택한 조합 현황"[39m
+    [33mclass[39m=[32m"_constraintSummary_871dbb"[39m
+  [36m/>[39m
+
+  Name "후보 과제 및 현재 선택안":
+  [36m<section[39m
+    [33maria-labelledby[39m=[32m"enterprise-candidate-title"[39m
+    [33mclass[39m=[32m"_candidatePanel_871dbb"[39m
+  [36m/>[39m
+
+  Name "투자 후보 표 가로 스크롤":
+  [36m<div[39m
+    [33maria-label[39m=[32m"투자 후보 표 가로 스크롤"[39m
+    [33mclass[39m=[32m"_tableScroll_871dbb"[39m
+    [33mrole[39m=[32m"region"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "현재 선택안 (B + C + S)":
+  [36m<section[39m
+    [33maria-label[39m=[32m"현재 선택안 (B + C + S)"[39m
+    [33mclass[39m=[32m"_selectionSummary_871dbb"[39m
+  [36m/>[39m
+
+  Name "비교 대안 (A + C + S)":
+  [36m<section[39m
+    [33maria-label[39m=[32m"비교 대안 (A + C + S)"[39m
+    [33mclass[39m=[32m"_selectionSummary_871dbb"[39m
+  [36m/>[39m
+
+  Name "선택된 과제의 근거 자료 미리보기":
+  [36m<section[39m
+    [33maria-labelledby[39m=[32m"enterprise-evidence-title"[39m
+    [33mclass[39m=[32m"_evidencePanel_871dbb"[39m
+  [36m/>[39m
+
+  Name "선택한 조합 현황":
+  [36m<section[39m
+    [33maria-label[39m=[32m"선택한 조합 현황"[39m
+    [33mclass[39m=[32m"_constraintSummary_871dbb"[39m
+  [36m/>[39m
+
+  Name "후보 과제 및 현재 선택안":
+  [36m<section[39m
+    [33maria-labelledby[39m=[32m"enterprise-candidate-title"[39m
+    [33mclass[39m=[32m"_candidatePanel_871dbb"[39m
+  [36m/>[39m
+
+  Name "투자 후보 표 가로 스크롤":
+  [36m<div[39m
+    [33maria-label[39m=[32m"투자 후보 표 가로 스크롤"[39m
+    [33mclass[39m=[32m"_tableScroll_871dbb"[39m
+    [33mrole[39m=[32m"region"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "현재 선택안 (B + C + S)":
+  [36m<section[39m
+    [33maria-label[39m=[32m"현재 선택안 (B + C + S)"[39m
+    [33mclass[39m=[32m"_selectionSummary_871dbb"[39m
+  [36m/>[39m
+
+  Name "비교 대안 (A + C + S)":
+  [36m<section[39m
+    [33maria-label[39m=[32m"비교 대안 (A + C + S)"[39m
+    [33mclass[39m=[32m"_selectionSummary_871dbb"[39m
+  [36m/>[39m
+
+  Name "선택된 과제의 근거 자료 미리보기":
+  [36m<section[39m
+    [33maria-labelledby[39m=[32m"enterprise-evidence-title"[39m
+    [33mclass[39m=[32m"_evidencePanel_871dbb"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  img:
+
+  Name "예산 110% 사용":
+  [36m<div[39m
+    [33maria-label[39m=[32m"예산 110% 사용"[39m
+    [33mclass[39m=[32m"_bar_871dbb"[39m
+    [33mrole[39m=[32m"img"[39m
+    [33mstyle[39m=[32m"--used: 73.3333333333%; --limit: 66.6666666667%;"[39m
+  [36m/>[39m
+
+  Name "엔지니어 시간 94% 사용":
+  [36m<div[39m
+    [33maria-label[39m=[32m"엔지니어 시간 94% 사용"[39m
+    [33mclass[39m=[32m"_bar_871dbb"[39m
+    [33mrole[39m=[32m"img"[39m
+    [33mstyle[39m=[32m"--used: 93.75%; --limit: 100%;"[39m
+  [36m/>[39m
+
+  Name "예산 110% 사용":
+  [36m<div[39m
+    [33maria-label[39m=[32m"예산 110% 사용"[39m
+    [33mclass[39m=[32m"_bar_871dbb"[39m
+    [33mrole[39m=[32m"img"[39m
+    [33mstyle[39m=[32m"--used: 73.3333333333%; --limit: 66.6666666667%;"[39m
+  [36m/>[39m
+
+  Name "엔지니어 시간 94% 사용":
+  [36m<div[39m
+    [33maria-label[39m=[32m"엔지니어 시간 94% 사용"[39m
+    [33mclass[39m=[32m"_bar_871dbb"[39m
+    [33mrole[39m=[32m"img"[39m
+    [33mstyle[39m=[32m"--used: 93.75%; --limit: 100%;"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"_budgetWarning_871dbb _over_871dbb"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"_values_871dbb"[39m
+    [33mdata-confirm[39m=[32m"synthetic"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"_values_871dbb"[39m
+    [33mdata-confirm[39m=[32m"synthetic"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"_continuation_871dbb"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"_budgetWarning_871dbb _over_871dbb"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"_values_871dbb"[39m
+    [33mdata-confirm[39m=[32m"synthetic"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"_values_871dbb"[39m
+    [33mdata-confirm[39m=[32m"synthetic"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p[39m
+    [33mclass[39m=[32m"_continuation_871dbb"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  textbox:
+
+  Name "과제명, 설명으로 검색":
+  [36m<input[39m
+    [33mdata-testid[39m=[32m"enterprise-candidate-search"[39m
+    [33mplaceholder[39m=[32m"과제명, 설명으로 검색"[39m
+    [33mvalue[39m=[32m""[39m
+  [36m/>[39m
+
+  Name "과제명, 설명으로 검색":
+  [36m<input[39m
+    [33mdata-testid[39m=[32m"enterprise-candidate-search"[39m
+    [33mplaceholder[39m=[32m"과제명, 설명으로 검색"[39m
+    [33mvalue[39m=[32m""[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  button:
+
+  Name "표시 항목":
+  [36m<button[39m
+    [33mclass[39m=[32m"_columns_871dbb"[39m
+    [33mdisabled[39m=[32m""[39m
+    [33mtitle[39m=[32m"모든 항목을 표시합니다."[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "원가·계약 근거 (2건)":
+  [36m<button[39m
+    [33mclass[39m=[32m"_evidenceLink_871dbb"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "원가·계약 근거 (3건)":
+  [36m<button[39m
+    [33mclass[39m=[32m"_evidenceLink_871dbb"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "원가·계약 근거 (1건)":
+  [36m<button[39m
+    [33mclass[39m=[32m"_evidenceLink_871dbb"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "원가·계약 근거 (3건)":
+  [36m<button[39m
+    [33mclass[39m=[32m"_evidenceLink_871dbb"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "+ 선택한 항목으로 새 대안 저장":
+  [36m<button[39m
+    [33mclass[39m=[32m"_save_871dbb"[39m
+    [33mdisabled[39m=[32m""[39m
+    [33mtitle[39m=[32m"서버 저장·승인 기능이 연결되지 않았습니다."[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "선택 해제":
+  [36m<button[39m
+    [33mclass[39m=[32m"_clear_871dbb"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "대안으로 불러오기":
+  [36m<button[39m
+    [33mclass[39m=[32m"_load_871dbb"[39m
+    [33mdata-testid[39m=[32m"enterprise-load-reference"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "자료 전체보기":
+  [36m<button[39m
+    [33mdisabled[39m=[32m""[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "자료 부족 항목 보완 요청":
+  [36m<button[39m
+    [33mclass[39m=[32m"_request_871dbb"[39m
+    [33mdisabled[39m=[32m""[39m
+    [33mtitle[39m=[32m"서버 요청 기능이 연결되지 않았습니다."[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "B사내 문서 검색":
+  [36m<button[39m
+    [33maria-current[39m=[32m"true"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "C개발 업무 지원":
+  [36m<button[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "S공통 평가 기반":
+  [36m<button[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "표시 항목":
+  [36m<button[39m
+    [33mclass[39m=[32m"_columns_871dbb"[39m
+    [33mdisabled[39m=[32m""[39m
+    [33mtitle[39m=[32m"모든 항목을 표시합니다."[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "원가·계약 근거 (2건)":
+  [36m<button[39m
+    [33mclass[39m=[32m"_evidenceLink_871dbb"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "원가·계약 근거 (3건)":
+  [36m<button[39m
+    [33mclass[39m=[32m"_evidenceLink_871dbb"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "원가·계약 근거 (1건)":
+  [36m<button[39m
+    [33mclass[39m=[32m"_evidenceLink_871dbb"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "원가·계약 근거 (3건)":
+  [36m<button[39m
+    [33mclass[39m=[32m"_evidenceLink_871dbb"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "+ 선택한 항목으로 새 대안 저장":
+  [36m<button[39m
+    [33mclass[39m=[32m"_save_871dbb"[39m
+    [33mdisabled[39m=[32m""[39m
+    [33mtitle[39m=[32m"서버 저장·승인 기능이 연결되지 않았습니다."[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "선택 해제":
+  [36m<button[39m
+    [33mclass[39m=[32m"_clear_871dbb"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "대안으로 불러오기":
+  [36m<button[39m
+    [33mclass[39m=[32m"_load_871dbb"[39m
+    [33mdata-testid[39m=[32m"enterprise-load-reference"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "자료 전체보기":
+  [36m<button[39m
+    [33mdisabled[39m=[32m""[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "자료 부족 항목 보완 요청":
+  [36m<button[39m
+    [33mclass[39m=[32m"_request_871dbb"[39m
+    [33mdisabled[39m=[32m""[39m
+    [33mtitle[39m=[32m"서버 요청 기능이 연결되지 않았습니다."[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "B사내 문서 검색":
+  [36m<button[39m
+    [33maria-current[39m=[32m"true"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "C개발 업무 지원":
+  [36m<button[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "S공통 평가 기반":
+  [36m<button[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  table:
+
+  Name "투자 후보 과제":
+  [36m<table[39m
+    [33maria-label[39m=[32m"투자 후보 과제"[39m
+    [33mclass[39m=[32m"_table_871dbb"[39m
+  [36m/>[39m
+
+  Name "사내 문서 검색 근거 자료":
+  [36m<table[39m
+    [33maria-label[39m=[32m"사내 문서 검색 근거 자료"[39m
+    [33mclass[39m=[32m"_evidenceTable_871dbb"[39m
+  [36m/>[39m
+
+  Name "투자 후보 과제":
+  [36m<table[39m
+    [33maria-label[39m=[32m"투자 후보 과제"[39m
+    [33mclass[39m=[32m"_table_871dbb"[39m
+  [36m/>[39m
+
+  Name "사내 문서 검색 근거 자료":
+  [36m<table[39m
+    [33maria-label[39m=[32m"사내 문서 검색 근거 자료"[39m
+    [33mclass[39m=[32m"_evidenceTable_871dbb"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  rowgroup:
+
+  Name "":
+  [36m<thead />[39m
+
+  Name "":
+  [36m<tbody />[39m
+
+  Name "":
+  [36m<thead />[39m
+
+  Name "":
+  [36m<tbody />[39m
+
+  Name "":
+  [36m<thead />[39m
+
+  Name "":
+  [36m<tbody />[39m
+
+  Name "":
+  [36m<thead />[39m
+
+  Name "":
+  [36m<tbody />[39m
+
+  --------------------------------------------------
+  row:
+
+  Name "후보 전체 선택 구분 과제명 설명 예상 비용 (원) 엔지니어 시간(시간) 주요 근거 자료 선택 사유 / 상태":
+  [36m<tr />[39m
+
+  Name "A 상담 초안 실증 선택 A 상담 초안 실증 고객 상담 초안 생성을 위한 소규모 파일럿 예상 비용 (원)4,000,000 엔지니어 시간60 원가·계약 근거 (2건) 미선택-":
+  [36m<tr[39m
+    [33mclass[39m=[32m" "[39m
+  [36m/>[39m
+
+  Name "B 사내 문서 검색 선택 B 사내 문서 검색 사내 문서 기반 질의응답 검색 기능 실증 예상 비용 (원)5,000,000 엔지니어 시간80 원가·계약 근거 (3건) 선택됨공통 기반 필요":
+  [36m<tr[39m
+    [33mclass[39m=[32m"_selectedRow_871dbb "[39m
+  [36m/>[39m
+
+  Name "C 개발 업무 지원 선택 C 개발 업무 지원 개발자 생산성 향상을 위한 코드·문서 지원 실증 예상 비용 (원)3,000,000 엔지니어 시간30 원가·계약 근거 (1건) 선택됨공통 기반 필요":
+  [36m<tr[39m
+    [33mclass[39m=[32m"_selectedRow_871dbb "[39m
+  [36m/>[39m
+
+  Name "S 공통 평가 기반 선택 S 공통 평가 기반 모델 평가, 보안, 모니터링 등 공통 인프라 구축 예상 비용 (원)3,000,000 엔지니어 시간40 원가·계약 근거 (3건) 선택됨B, C에 필수 (1회만 계산)":
+  [36m<tr[39m
+    [33mclass[39m=[32m"_selectedRow_871dbb _sharedRow_871dbb"[39m
+  [36m/>[39m
+
+  Name "자료명 유형 작성일 주요 내용 상태":
+  [36m<tr />[39m
+
+  Name "견적서_문서검색_01 견적서 2026-09-10 개발 및 인프라 비용 견적 확인됨":
+  [36m<tr[39m
+    [33mdata-confirm[39m=[32m"synthetic"[39m
+  [36m/>[39m
+
+  Name "계약서(초안)_문서검색 계약서 2026-09-15 파일럿 범위 및 조건 확인됨":
+  [36m<tr[39m
+    [33mdata-confirm[39m=[32m"synthetic"[39m
+  [36m/>[39m
+
+  Name "기술검토서_문서검색_01 내부 자료 2026-09-18 모델 구성 및 보안검토 자료 부족":
+  [36m<tr[39m
+    [33mdata-confirm[39m=[32m"synthetic"[39m
+  [36m/>[39m
+
+  Name "후보 전체 선택 구분 과제명 설명 예상 비용 (원) 엔지니어 시간(시간) 주요 근거 자료 선택 사유 / 상태":
+  [36m<tr />[39m
+
+  Name "A 상담 초안 실증 선택 A 상담 초안 실증 고객 상담 초안 생성을 위한 소규모 파일럿 예상 비용 (원)4,000,000 엔지니어 시간60 원가·계약 근거 (2건) 미선택-":
+  [36m<tr[39m
+    [33mclass[39m=[32m" "[39m
+  [36m/>[39m
+
+  Name "B 사내 문서 검색 선택 B 사내 문서 검색 사내 문서 기반 질의응답 검색 기능 실증 예상 비용 (원)5,000,000 엔지니어 시간80 원가·계약 근거 (3건) 선택됨공통 기반 필요":
+  [36m<tr[39m
+    [33mclass[39m=[32m"_selectedRow_871dbb "[39m
+  [36m/>[39m
+
+  Name "C 개발 업무 지원 선택 C 개발 업무 지원 개발자 생산성 향상을 위한 코드·문서 지원 실증 예상 비용 (원)3,000,000 엔지니어 시간30 원가·계약 근거 (1건) 선택됨공통 기반 필요":
+  [36m<tr[39m
+    [33mclass[39m=[32m"_selectedRow_871dbb "[39m
+  [36m/>[39m
+
+  Name "S 공통 평가 기반 선택 S 공통 평가 기반 모델 평가, 보안, 모니터링 등 공통 인프라 구축 예상 비용 (원)3,000,000 엔지니어 시간40 원가·계약 근거 (3건) 선택됨B, C에 필수 (1회만 계산)":
+  [36m<tr[39m
+    [33mclass[39m=[32m"_selectedRow_871dbb _sharedRow_871dbb"[39m
+  [36m/>[39m
+
+  Name "자료명 유형 작성일 주요 내용 상태":
+  [36m<tr />[39m
+
+  Name "견적서_문서검색_01 견적서 2026-09-10 개발 및 인프라 비용 견적 확인됨":
+  [36m<tr[39m
+    [33mdata-confirm[39m=[32m"synthetic"[39m
+  [36m/>[39m
+
+  Name "계약서(초안)_문서검색 계약서 2026-09-15 파일럿 범위 및 조건 확인됨":
+  [36m<tr[39m
+    [33mdata-confirm[39m=[32m"synthetic"[39m
+  [36m/>[39m
+
+  Name "기술검토서_문서검색_01 내부 자료 2026-09-18 모델 구성 및 보안검토 자료 부족":
+  [36m<tr[39m
+    [33mdata-confirm[39m=[32m"synthetic"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  columnheader:
+
+  Name "후보 전체 선택":
+  [36m<th[39m
+    [33mscope[39m=[32m"col"[39m
+  [36m/>[39m
+
+  Name "구분":
+  [36m<th[39m
+    [33mscope[39m=[32m"col"[39m
+  [36m/>[39m
+
+  Name "과제명":
+  [36m<th[39m
+    [33mscope[39m=[32m"col"[39m
+  [36m/>[39m
+
+  Name "설명":
+  [36m<th[39m
+    [33mscope[39m=[32m"col"[39m
+  [36m/>[39m
+
+  Name "예상 비용 (원)":
+  [36m<th[39m
+    [33mclass[39m=[32m"_number_871dbb"[39m
+    [33mscope[39m=[32m"col"[39m
+  [36m/>[39m
+
+  Name "엔지니어 시간(시간)":
+  [36m<th[39m
+    [33mclass[39m=[32m"_number_871dbb"[39m
+    [33mscope[39m=[32m"col"[39m
+  [36m/>[39m
+
+  Name "주요 근거 자료":
+  [36m<th[39m
+    [33mscope[39m=[32m"col"[39m
+  [36m/>[39m
+
+  Name "선택 사유 / 상태":
+  [36m<th[39m
+    [33mscope[39m=[32m"col"[39m
+  [36m/>[39m
+
+  Name "자료명":
+  [36m<th[39m
+    [33mscope[39m=[32m"col"[39m
+  [36m/>[39m
+
+  Name "유형":
+  [36m<th[39m
+    [33mscope[39m=[32m"col"[39m
+  [36m/>[39m
+
+  Name "작성일":
+  [36m<th[39m
+    [33mscope[39m=[32m"col"[39m
+  [36m/>[39m
+
+  Name "주요 내용":
+  [36m<th[39m
+    [33mscope[39m=[32m"col"[39m
+  [36m/>[39m
+
+  Name "상태":
+  [36m<th[39m
+    [33mscope[39m=[32m"col"[39m
+  [36m/>[39m
+
+  Name "후보 전체 선택":
+  [36m<th[39m
+    [33mscope[39m=[32m"col"[39m
+  [36m/>[39m
+
+  Name "구분":
+  [36m<th[39m
+    [33mscope[39m=[32m"col"[39m
+  [36m/>[39m
+
+  Name "과제명":
+  [36m<th[39m
+    [33mscope[39m=[32m"col"[39m
+  [36m/>[39m
+
+  Name "설명":
+  [36m<th[39m
+    [33mscope[39m=[32m"col"[39m
+  [36m/>[39m
+
+  Name "예상 비용 (원)":
+  [36m<th[39m
+    [33mclass[39m=[32m"_number_871dbb"[39m
+    [33mscope[39m=[32m"col"[39m
+  [36m/>[39m
+
+  Name "엔지니어 시간(시간)":
+  [36m<th[39m
+    [33mclass[39m=[32m"_number_871dbb"[39m
+    [33mscope[39m=[32m"col"[39m
+  [36m/>[39m
+
+  Name "주요 근거 자료":
+  [36m<th[39m
+    [33mscope[39m=[32m"col"[39m
+  [36m/>[39m
+
+  Name "선택 사유 / 상태":
+  [36m<th[39m
+    [33mscope[39m=[32m"col"[39m
+  [36m/>[39m
+
+  Name "자료명":
+  [36m<th[39m
+    [33mscope[39m=[32m"col"[39m
+  [36m/>[39m
+
+  Name "유형":
+  [36m<th[39m
+    [33mscope[39m=[32m"col"[39m
+  [36m/>[39m
+
+  Name "작성일":
+  [36m<th[39m
+    [33mscope[39m=[32m"col"[39m
+  [36m/>[39m
+
+  Name "주요 내용":
+  [36m<th[39m
+    [33mscope[39m=[32m"col"[39m
+  [36m/>[39m
+
+  Name "상태":
+  [36m<th[39m
+    [33mscope[39m=[32m"col"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  checkbox:
+
+  Name "후보 전체 선택":
+  [36m<input[39m
+    [33maria-label[39m=[32m"후보 전체 선택"[39m
+    [33mtype[39m=[32m"checkbox"[39m
+  [36m/>[39m
+
+  Name "A 상담 초안 실증 선택":
+  [36m<input[39m
+    [33maria-label[39m=[32m"A 상담 초안 실증 선택"[39m
+    [33mtype[39m=[32m"checkbox"[39m
+  [36m/>[39m
+
+  Name "B 사내 문서 검색 선택":
+  [36m<input[39m
+    [33maria-label[39m=[32m"B 사내 문서 검색 선택"[39m
+    [33mchecked[39m=[32m""[39m
+    [33mtype[39m=[32m"checkbox"[39m
+  [36m/>[39m
+
+  Name "C 개발 업무 지원 선택":
+  [36m<input[39m
+    [33maria-label[39m=[32m"C 개발 업무 지원 선택"[39m
+    [33mchecked[39m=[32m""[39m
+    [33mtype[39m=[32m"checkbox"[39m
+  [36m/>[39m
+
+  Name "S 공통 평가 기반 선택":
+  [36m<input[39m
+    [33maria-label[39m=[32m"S 공통 평가 기반 선택"[39m
+    [33mchecked[39m=[32m""[39m
+    [33mtype[39m=[32m"checkbox"[39m
+  [36m/>[39m
+
+  Name "후보 전체 선택":
+  [36m<input[39m
+    [33maria-label[39m=[32m"후보 전체 선택"[39m
+    [33mtype[39m=[32m"checkbox"[39m
+  [36m/>[39m
+
+  Name "A 상담 초안 실증 선택":
+  [36m<input[39m
+    [33maria-label[39m=[32m"A 상담 초안 실증 선택"[39m
+    [33mtype[39m=[32m"checkbox"[39m
+  [36m/>[39m
+
+  Name "B 사내 문서 검색 선택":
+  [36m<input[39m
+    [33maria-label[39m=[32m"B 사내 문서 검색 선택"[39m
+    [33mchecked[39m=[32m""[39m
+    [33mtype[39m=[32m"checkbox"[39m
+  [36m/>[39m
+
+  Name "C 개발 업무 지원 선택":
+  [36m<input[39m
+    [33maria-label[39m=[32m"C 개발 업무 지원 선택"[39m
+    [33mchecked[39m=[32m""[39m
+    [33mtype[39m=[32m"checkbox"[39m
+  [36m/>[39m
+
+  Name "S 공통 평가 기반 선택":
+  [36m<input[39m
+    [33maria-label[39m=[32m"S 공통 평가 기반 선택"[39m
+    [33mchecked[39m=[32m""[39m
+    [33mtype[39m=[32m"checkbox"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  cell:
+
+  Name "A 상담 초안 실증 선택":
+  [36m<td />[39m
+
+  Name "A":
+  [36m<td[39m
+    [33mclass[39m=[32m"_code_871dbb"[39m
+  [36m/>[39m
+
+  Name "고객 상담 초안 생성을 위한 소규모 파일럿":
+  [36m<td[39m
+    [33mclass[39m=[32m"_description_871dbb"[39m
+  [36m/>[39m
+
+  Name "예상 비용 (원)4,000,000":
+  [36m<td[39m
+    [33mclass[39m=[32m"_number_871dbb"[39m
+    [33mdata-confirm[39m=[32m"synthetic"[39m
+  [36m/>[39m
+
+  Name "엔지니어 시간60":
+  [36m<td[39m
+    [33mclass[39m=[32m"_number_871dbb"[39m
+    [33mdata-confirm[39m=[32m"synthetic"[39m
+  [36m/>[39m
+
+  Name "원가·계약 근거 (2건)":
+  [36m<td />[39m
+
+  Name "미선택-":
+  [36m<td[39m
+    [33mclass[39m=[32m"_selectionState_871dbb"[39m
+  [36m/>[39m
+
+  Name "B 사내 문서 검색 선택":
+  [36m<td />[39m
+
+  Name "B":
+  [36m<td[39m
+    [33mclass[39m=[32m"_code_871dbb"[39m
+  [36m/>[39m
+
+  Name "사내 문서 기반 질의응답 검색 기능 실증":
+  [36m<td[39m
+    [33mclass[39m=[32m"_description_871dbb"[39m
+  [36m/>[39m
+
+  Name "예상 비용 (원)5,000,000":
+  [36m<td[39m
+    [33mclass[39m=[32m"_number_871dbb"[39m
+    [33mdata-confirm[39m=[32m"synthetic"[39m
+  [36m/>[39m
+
+  Name "엔지니어 시간80":
+  [36m<td[39m
+    [33mclass[39m=[32m"_number_871dbb"[39m
+    [33mdata-confirm[39m=[32m"synthetic"[39m
+  [36m/>[39m
+
+  Name "원가·계약 근거 (3건)":
+  [36m<td />[39m
+
+  Name "선택됨공통 기반 필요":
+  [36m<td[39m
+    [33mclass[39m=[32m"_selectionState_871dbb"[39m
+  [36m/>[39m
+
+  Name "C 개발 업무 지원 선택":
+  [36m<td />[39m
+
+  Name "C":
+  [36m<td[39m
+    [33mclass[39m=[32m"_code_871dbb"[39m
+  [36m/>[39m
+
+  Name "개발자 생산성 향상을 위한 코드·문서 지원 실증":
+  [36m<td[39m
+    [33mclass[39m=[32m"_description_871dbb"[39m
+  [36m/>[39m
+
+  Name "예상 비용 (원)3,000,000":
+  [36m<td[39m
+    [33mclass[39m=[32m"_number_871dbb"[39m
+    [33mdata-confirm[39m=[32m"synthetic"[39m
+  [36m/>[39m
+
+  Name "엔지니어 시간30":
+  [36m<td[39m
+    [33mclass[39m=[32m"_number_871dbb"[39m
+    [33mdata-confirm[39m=[32m"synthetic"[39m
+  [36m/>[39m
+
+  Name "원가·계약 근거 (1건)":
+  [36m<td />[39m
+
+  Name "선택됨공통 기반 필요":
+  [36m<td[39m
+    [33mclass[39m=[32m"_selectionState_871dbb"[39m
+  [36m/>[39m
+
+  Name "S 공통 평가 기반 선택":
+  [36m<td />[39m
+
+  Name "S":
+  [36m<td[39m
+    [33mclass[39m=[32m"_code_871dbb"[39m
+  [36m/>[39m
+
+  Name "모델 평가, 보안, 모니터링 등 공통 인프라 구축":
+  [36m<td[39m
+    [33mclass[39m=[32m"_description_871dbb"[39m
+  [36m/>[39m
+
+  Name "예상 비용 (원)3,000,000":
+  [36m<td[39m
+    [33mclass[39m=[32m"_number_871dbb"[39m
+    [33mdata-confirm[39m=[32m"synthetic"[39m
+  [36m/>[39m
+
+  Name "엔지니어 시간40":
+  [36m<td[39m
+    [33mclass[39m=[32m"_number_871dbb"[39m
+    [33mdata-confirm[39m=[32m"synthetic"[39m
+  [36m/>[39m
+
+  Name "원가·계약 근거 (3건)":
+  [36m<td />[39m
+
+  Name "선택됨B, C에 필수 (1회만 계산)":
+  [36m<td[39m
+    [33mclass[39m=[32m"_selectionState_871dbb"[39m
+  [36m/>[39m
+
+  Name "견적서_문서검색_01":
+  [36m<td />[39m
+
+  Name "견적서":
+  [36m<td />[39m
+
+  Name "2026-09-10":
+  [36m<td />[39m
+
+  Name "개발 및 인프라 비용 견적":
+  [36m<td />[39m
+
+  Name "확인됨":
+  [36m<td[39m
+    [33mclass[39m=[32m"_confirmed_871dbb"[39m
+  [36m/>[39m
+
+  Name "계약서(초안)_문서검색":
+  [36m<td />[39m
+
+  Name "계약서":
+  [36m<td />[39m
+
+  Name "2026-09-15":
+  [36m<td />[39m
+
+  Name "파일럿 범위 및 조건":
+  [36m<td />[39m
+
+  Name "확인됨":
+  [36m<td[39m
+    [33mclass[39m=[32m"_confirmed_871dbb"[39m
+  [36m/>[39m
+
+  Name "기술검토서_문서검색_01":
+  [36m<td />[39m
+
+  Name "내부 자료":
+  [36m<td />[39m
+
+  Name "2026-09-18":
+  [36m<td />[39m
+
+  Name "모델 구성 및 보안검토":
+  [36m<td />[39m
+
+  Name "자료 부족":
+  [36m<td[39m
+    [33mclass[39m=[32m"_missing_871dbb"[39m
+  [36m/>[39m
+
+  Name "A 상담 초안 실증 선택":
+  [36m<td />[39m
+
+  Name "A":
+  [36m<td[39m
+    [33mclass[39m=[32m"_code_871dbb"[39m
+  [36m/>[39m
+
+  Name "고객 상담 초안 생성을 위한 소규모 파일럿":
+  [36m<td[39m
+    [33mclass[39m=[32m"_description_871dbb"[39m
+  [36m/>[39m
+
+  Name "예상 비용 (원)4,000,000":
+  [36m<td[39m
+    [33mclass[39m=[32m"_number_871dbb"[39m
+    [33mdata-confirm[39m=[32m"synthetic"[39m
+  [36m/>[39m
+
+  Name "엔지니어 시간60":
+  [36m<td[39m
+    [33mclass[39m=[32m"_number_871dbb"[39m
+    [33mdata-confirm[39m=[32m"synthetic"[39m
+  [36m/>[39m
+
+  Name "원가·계약 근거 (2건)":
+  [36m<td />[39m
+
+  Name "미선택-":
+  [36m<td[39m
+    [33mclass[39m=[32m"_selectionState_871dbb"[39m
+  [36m/>[39m
+
+  Name "B 사내 문서 검색 선택":
+  [36m<td />[39m
+
+  Name "B":
+  [36m<td[39m
+    [33mclass[39m=[32m"_code_871dbb"[39m
+  [36m/>[39m
+
+  Name "사내 문서 기반 질의응답 검색 기능 실증":
+  [36m<td[39m
+    [33mclass[39m=[32m"_description_871dbb"[39m
+  [36m/>[39m
+
+  Name "예상 비용 (원)5,000,000":
+  [36m<td[39m
+    [33mclass[39m=[32m"_number_871dbb"[39m
+    [33mdata-confirm[39m=[32m"synthetic"[39m
+  [36m/>[39m
+
+  Name "엔지니어 시간80":
+  [36m<td[39m
+    [33mclass[39m=[32m"_number_871dbb"[39m
+    [33mdata-confirm[39m=[32m"synthetic"[39m
+  [36m/>[39m
+
+  Name "원가·계약 근거 (3건)":
+  [36m<td />[39m
+
+  Name "선택됨공통 기반 필요":
+  [36m<td[39m
+    [33mclass[39m=[32m"_selectionState_871dbb"[39m
+  [36m/>[39m
+
+  Name "C 개발 업무 지원 선택":
+  [36m<td />[39m
+
+  Name "C":
+  [36m<td[39m
+    [33mclass[39m=[32m"_code_871dbb"[39m
+  [36m/>[39m
+
+  Name "개발자 생산성 향상을 위한 코드·문서 지원 실증":
+  [36m<td[39m
+    [33mclass[39m=[32m"_description_871dbb"[39m
+  [36m/>[39m
+
+  Name "예상 비용 (원)3,000,000":
+  [36m<td[39m
+    [33mclass[39m=[32m"_number_871dbb"[39m
+    [33mdata-confirm[39m=[32m"synthetic"[39m
+  [36m/>[39m
+
+  Name "엔지니어 시간30":
+  [36m<td[39m
+    [33mclass[39m=[32m"_number_871dbb"[39m
+    [33mdata-confirm[39m=[32m"synthetic"[39m
+  [36m/>[39m
+
+  Name "원가·계약 근거 (1건)":
+  [36m<td />[39m
+
+  Name "선택됨공통 기반 필요":
+  [36m<td[39m
+    [33mclass[39m=[32m"_selectionState_871dbb"[39m
+  [36m/>[39m
+
+  Name "S 공통 평가 기반 선택":
+  [36m<td />[39m
+
+  Name "S":
+  [36m<td[39m
+    [33mclass[39m=[32m"_code_871dbb"[39m
+  [36m/>[39m
+
+  Name "모델 평가, 보안, 모니터링 등 공통 인프라 구축":
+  [36m<td[39m
+    [33mclass[39m=[32m"_description_871dbb"[39m
+  [36m/>[39m
+
+  Name "예상 비용 (원)3,000,000":
+  [36m<td[39m
+    [33mclass[39m=[32m"_number_871dbb"[39m
+    [33mdata-confirm[39m=[32m"synthetic"[39m
+  [36m/>[39m
+
+  Name "엔지니어 시간40":
+  [36m<td[39m
+    [33mclass[39m=[32m"_number_871dbb"[39m
+    [33mdata-confirm[39m=[32m"synthetic"[39m
+  [36m/>[39m
+
+  Name "원가·계약 근거 (3건)":
+  [36m<td />[39m
+
+  Name "선택됨B, C에 필수 (1회만 계산)":
+  [36m<td[39m
+    [33mclass[39m=[32m"_selectionState_871dbb"[39m
+  [36m/>[39m
+
+  Name "견적서_문서검색_01":
+  [36m<td />[39m
+
+  Name "견적서":
+  [36m<td />[39m
+
+  Name "2026-09-10":
+  [36m<td />[39m
+
+  Name "개발 및 인프라 비용 견적":
+  [36m<td />[39m
+
+  Name "확인됨":
+  [36m<td[39m
+    [33mclass[39m=[32m"_confirmed_871dbb"[39m
+  [36m/>[39m
+
+  Name "계약서(초안)_문서검색":
+  [36m<td />[39m
+
+  Name "계약서":
+  [36m<td />[39m
+
+  Name "2026-09-15":
+  [36m<td />[39m
+
+  Name "파일럿 범위 및 조건":
+  [36m<td />[39m
+
+  Name "확인됨":
+  [36m<td[39m
+    [33mclass[39m=[32m"_confirmed_871dbb"[39m
+  [36m/>[39m
+
+  Name "기술검토서_문서검색_01":
+  [36m<td />[39m
+
+  Name "내부 자료":
+  [36m<td />[39m
+
+  Name "2026-09-18":
+  [36m<td />[39m
+
+  Name "모델 구성 및 보안검토":
+  [36m<td />[39m
+
+  Name "자료 부족":
+  [36m<td[39m
+    [33mclass[39m=[32m"_missing_871dbb"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  rowheader:
+
+  Name "상담 초안 실증":
+  [36m<th[39m
+    [33mscope[39m=[32m"row"[39m
+  [36m/>[39m
+
+  Name "사내 문서 검색":
+  [36m<th[39m
+    [33mscope[39m=[32m"row"[39m
+  [36m/>[39m
+
+  Name "개발 업무 지원":
+  [36m<th[39m
+    [33mscope[39m=[32m"row"[39m
+  [36m/>[39m
+
+  Name "공통 평가 기반":
+  [36m<th[39m
+    [33mscope[39m=[32m"row"[39m
+  [36m/>[39m
+
+  Name "상담 초안 실증":
+  [36m<th[39m
+    [33mscope[39m=[32m"row"[39m
+  [36m/>[39m
+
+  Name "사내 문서 검색":
+  [36m<th[39m
+    [33mscope[39m=[32m"row"[39m
+  [36m/>[39m
+
+  Name "개발 업무 지원":
+  [36m<th[39m
+    [33mscope[39m=[32m"row"[39m
+  [36m/>[39m
+
+  Name "공통 평가 기반":
+  [36m<th[39m
+    [33mscope[39m=[32m"row"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  term:
+
+  Name "":
+  [36m<dt />[39m
+
+  Name "":
+  [36m<dt />[39m
+
+  Name "":
+  [36m<dt />[39m
+
+  Name "":
+  [36m<dt />[39m
+
+  Name "":
+  [36m<dt />[39m
+
+  Name "":
+  [36m<dt />[39m
+
+  Name "":
+  [36m<dt />[39m
+
+  Name "":
+  [36m<dt />[39m
+
+  Name "":
+  [36m<dt />[39m
+
+  Name "":
+  [36m<dt />[39m
+
+  Name "":
+  [36m<dt />[39m
+
+  Name "":
+  [36m<dt />[39m
+
+  --------------------------------------------------
+  definition:
+
+  Name "":
+  [36m<dd[39m
+    [33mclass[39m=[32m"_over_871dbb"[39m
+    [33mdata-confirm[39m=[32m"synthetic"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<dd[39m
+    [33mdata-confirm[39m=[32m"synthetic"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<dd />[39m
+
+  Name "":
+  [36m<dd[39m
+    [33mdata-confirm[39m=[32m"synthetic"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<dd[39m
+    [33mdata-confirm[39m=[32m"synthetic"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<dd />[39m
+
+  Name "":
+  [36m<dd[39m
+    [33mclass[39m=[32m"_over_871dbb"[39m
+    [33mdata-confirm[39m=[32m"synthetic"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<dd[39m
+    [33mdata-confirm[39m=[32m"synthetic"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<dd />[39m
+
+  Name "":
+  [36m<dd[39m
+    [33mdata-confirm[39m=[32m"synthetic"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<dd[39m
+    [33mdata-confirm[39m=[32m"synthetic"[39m
+  [36m/>[39m
+
+  Name "":
+  [36m<dd />[39m
+
+  --------------------------------------------------
+  navigation:
+
+  Name "근거 과제":
+  [36m<nav[39m
+    [33maria-label[39m=[32m"근거 과제"[39m
+    [33mclass[39m=[32m"_evidenceNavigation_871dbb"[39m
+  [36m/>[39m
+
+  Name "근거 과제":
+  [36m<nav[39m
+    [33maria-label[39m=[32m"근거 과제"[39m
+    [33mclass[39m=[32m"_evidenceNavigation_871dbb"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  tablist:
+
+  Name "근거 자료 종류":
+  [36m<div[39m
+    [33maria-label[39m=[32m"근거 자료 종류"[39m
+    [33mclass[39m=[32m"_tabs_6abbfa"[39m
+    [33mrole[39m=[32m"tablist"[39m
+  [36m/>[39m
+
+  Name "근거 자료 종류":
+  [36m<div[39m
+    [33maria-label[39m=[32m"근거 자료 종류"[39m
+    [33mclass[39m=[32m"_tabs_6abbfa"[39m
+    [33mrole[39m=[32m"tablist"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  tab:
+
+  Name "원가·계약 근거 (3)":
+  [36m<button[39m
+    [33maria-controls[39m=[32m"_r_d_"[39m
+    [33maria-selected[39m=[32m"true"[39m
+    [33mid[39m=[32m"_r_d_-cost"[39m
+    [33mrole[39m=[32m"tab"[39m
+    [33mtabindex[39m=[32m"0"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "품질 자료 (1)":
+  [36m<button[39m
+    [33maria-controls[39m=[32m"_r_d_"[39m
+    [33maria-selected[39m=[32m"false"[39m
+    [33mid[39m=[32m"_r_d_-quality"[39m
+    [33mrole[39m=[32m"tab"[39m
+    [33mtabindex[39m=[32m"-1"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "원가·계약 근거 (3)":
+  [36m<button[39m
+    [33maria-controls[39m=[32m"_r_e_"[39m
+    [33maria-selected[39m=[32m"true"[39m
+    [33mid[39m=[32m"_r_e_-cost"[39m
+    [33mrole[39m=[32m"tab"[39m
+    [33mtabindex[39m=[32m"0"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  Name "품질 자료 (1)":
+  [36m<button[39m
+    [33maria-controls[39m=[32m"_r_e_"[39m
+    [33maria-selected[39m=[32m"false"[39m
+    [33mid[39m=[32m"_r_e_-quality"[39m
+    [33mrole[39m=[32m"tab"[39m
+    [33mtabindex[39m=[32m"-1"[39m
+    [33mtype[39m=[32m"button"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  tabpanel:
+
+  Name "원가·계약 근거 (3)":
+  [36m<div[39m
+    [33maria-labelledby[39m=[32m"_r_d_-cost"[39m
+    [33mclass[39m=[32m"_evidenceTableScroll_871dbb"[39m
+    [33mid[39m=[32m"_r_d_"[39m
+    [33mrole[39m=[32m"tabpanel"[39m
+  [36m/>[39m
+
+  Name "원가·계약 근거 (3)":
+  [36m<div[39m
+    [33maria-labelledby[39m=[32m"_r_e_-cost"[39m
+    [33mclass[39m=[32m"_evidenceTableScroll_871dbb"[39m
+    [33mid[39m=[32m"_r_e_"[39m
+    [33mrole[39m=[32m"tabpanel"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"_workspace_871dbb"[39m
+    [36m>[39m
+      [36m<aside[39m
+        [33maria-label[39m=[32m"투자 조합 제약 조건"[39m
+        [33mclass[39m=[32m"_constraints_871dbb"[39m
+      [36m>[39m
+        [36m<h2>[39m
+          [0m검토할 제약 조건 선택[0m
+        [36m</h2>[39m
+        [36m<fieldset[39m
+          [33mclass[39m=[32m"_constraintOptions_871dbb"[39m
+        [36m>[39m
+          [36m<legend[39m
+            [33mclass[39m=[32m"_srOnly_871dbb"[39m
+          [36m>[39m
+            [0m강조할 제약 조건[0m
+          [36m</legend>[39m
+          [36m<label>[39m
+            [36m<input[39m
+              [33mchecked[39m=[32m""[39m
+              [33mname[39m=[32m"enterprise-constraint"[39m
+              [33mtype[39m=[32m"radio"[39m
+              [33mvalue[39m=[32m"budget"[39m
+            [36m/>[39m
+            [36m<span>[39m
+              [36m<strong>[39m
+                [0m예산 한도[0m
+              [36m</strong>[39m
+              [36m<small>[39m
+                [0m초기 실증 예산 범위 내 배분 여부[0m
+              [36m</small>[39m
+            [36m</span>[39m
+          [36m</label>[39m
+          [36m<label>[39m
+            [36m<input[39m
+              [33mname[39m=[32m"enterprise-constraint"[39m
+              [33mtype[39m=[32m"radio"[39m
+              [33mvalue[39m=[32m"people"[39m
+            [36m/>[39m
+            [36m<span>[39m
+              [36m<strong>[39m
+                [0m엔지니어 투입 시간[0m
+              [36m</strong>[39m
+              [36m<small>[39m
+                [0m가용 인력 시간 내 배분 여부[0m
+              [36m</small>[39m
+            [36m</span>[39m
+          [36m</label>[39m
+          [36m<label>[39m
+            [36m<input[39m
+              [33mname[39m=[32m"enterprise-constraint"[39m
+              [33mtype[39m=[32m"radio"[39m
+              [33mvalue[39m=[32m"required"[39m
+            [36m/>[39m
+            [36m<span>[39m
+              [36m<strong>[39m
+                [0m필수 포함 항목[0m
+              [36m</strong>[39m
+              [36m<small>[39m
+                [0m공통 기반 등 필수 항목 포함 여부[0m
+              [36m</small>[39m
+            [36m</span>[39m
+          [36m</label>[39m
+          [36m<label>[39m
+            [36m<input[39m
+              [33mname[39m=[32m"enterprise-constraint"[39m
+              [33mtype[39m=[32m"radio"[39m
+              [33mvalue[39m=[32m"quality"[39m
+            [36m/>[39m
+            [36m<span>[39m
+              [36m<strong>[39m
+                [0m품질·자료 준비 상태[0m
+              [36m</strong>[39m
+              [36m<small>[39m
+                [0m검증에 필요한 근거 자료 확보 여부[0m
+              [36m</small>[39m
+            [36m</span>[39m
+          [36m</label>[39m
+        [36m</fieldset>[39m
+        [36m<section[39m
+          [33maria-label[39m=[32m"선택한 조합 현황"[39m
+          [33mclass[39m=[32m"_constraintSummary_871dbb"[39m
+        [36m>[39m
+          [36m<h3>[39m
+            [0m선택한 조합 현황[0m
+          [36m</h3>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"_budgetLabel_871dbb"[39m
+          [36m>[39m
+            [36m<strong>[39m
+              [0m예산 사용 현황[0m
+            [36m</strong>[39m
+            [36m<span>[39m
+              [0m10,000,000[0m
+              [0m원[0m
+              [36m<small>[39m
+                [0m(예산 한도)[0m
+              [36m</small>[39m
+            [36m</span>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33maria-label[39m=[32m"예산 110% 사용"[39m
+            [33mclass[39m=[32m"_bar_871dbb"[39m
+            [33mrole[39m=[32m"img"[39m
+            [33mstyle[39m=[32m"--used: 73.3333333333%; --limit: 66.6666666667%;"[39m
+          [36m>[39m
+            [36m<span[39m
+              [33mclass[39m=[32m"_budgetFill_871dbb"[39m
+            [36m/>[39m
+            [36m<i />[39m
+          [36m</div>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"_budgetWarning_871dbb _over_871dbb"[39m
+          [36m>[39m
+            [0m예산 1,000,000원 초과[0m
+          [36m</p>[39m
+          [36m<p[39m
+            [33mclass[39m=[32m"_values_871dbb"[39m
+            [33mdata-confirm[39m=[32m"synthetic"[39m
+          [36m>[39m
+            [0m11,000,000[0m
+            [0m원 / [0m
+            [0m10,000,000[0m
+            [0m원 ([0m
+            [0m110[0m
+            [0m%)[0m
+          [36m</p>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"_peopleSummary_871dbb"[39m
+          [36m>[39m
+            [36m<strong>[39m
+              [0m엔지니어 투입 시간[0m
+            [36m</strong>[39m
+            [36m<div[39m
+              [33maria-label[39m=[32m"엔지니어 시간 94% 사용"[39m
+              [33mclass[39m=[32m"_bar_871dbb"[39m
+              [33mrole[39m=[32m"img"[39m
+              [33mstyle[39m=[32m"--used: 93.75%; --limit: 100%;"[39m
+            [36m>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"_peopleFill_871dbb"[39m
+              [36m/>[39m
+            [36m</div>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"_values_871dbb"[39m
+              [33mdata-confirm[39m=[32m"synthetic"[39m
+            [36m>[39m
+              [0m150[0m
+              [0m시간 / [0m
+              [0m160[0m
+              [0m시간 ([0m
+              [0m94[0m
+              [0m%)[0m
+            [36m</p>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"_sharedNote_871dbb"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"24"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"1.5"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"24"[39m
+            [36m>[39m
+              [36m<circle[39m
+                [33mcx[39m=[32m"12"[39m
+                [33mcy[39m=[32m"12"[39m
+                [33mr[39m=[32m"10"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M12 11v6m0-10v1"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+            [36m<div>[39m
+              [36m<strong>[39m
+                [0m공통 기반[0m
+                [0m [0m
+                [0m1개 포함[0m
+              [36m</strong>[39m
+              [36m<p>[39m
+                [0m사내 문서 검색, 개발 업무 지원에 필수인 공통 평가 기반이 포함되어 있으며, 비용은 1회만 계산됩니다.[0m
+              [36m</p>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</section>[39m
+      [36m</aside>[39m
+      [36m<section[39m
+        [33maria-labelledby[39m=[32m"enterprise-c...
+ ❯ Object.getElementError node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:109:15
+ ❯ test/unit/presentation/enterprise/main-ui-reuse.test.tsx:107:26
+    105|       </>,
+    106|     )
+    107|     const lists = screen.getAllByRole('tablist', { name: '합성 근거 자료 종류'…
+       |                          ^
+    108|     const second = within(lists[1]!)
+    109|     const cost = second.getByRole('tab', { name: /원가·계약/ })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 216 passed (217)
+      Tests  1 failed | 1709 passed (1710)
+   Start at  20:19:43
+   Duration  59.85s (environment 41%, tests 27%, setup 14%, transform 10%, import 7%)
+

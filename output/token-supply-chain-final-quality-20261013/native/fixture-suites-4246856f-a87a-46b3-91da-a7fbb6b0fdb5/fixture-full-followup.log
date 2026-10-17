@@ -1,0 +1,118 @@
+
+Running 3 tests using 1 worker
+
+(node:297780) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 [chromium] › test\e2e\enterprise-ui-v6v7\billing-native-full.spec.ts:42:5 › J07 같은 청구 업무 공수·품질/가치→native 원장→새 TC/Economic/CSV·정정·과거 보고 불변 (4.6m)
+(node:322116) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  2 [chromium] › test\e2e\enterprise-ui-v6v7\customer-materials-full-followup.spec.ts:99:5 › J08 공개 고정 pointer·Economic1·customer CSV·정정 후 과거 manifest를 실제 Next 브라우저로 대조 (9.3s)
+(node:319948) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  3 [chromium] › test\e2e\enterprise-ui-v6v7\customer-materials-full-followup.spec.ts:255:5 › J08 native 견적·가정 매출 선택은 미입수·합성·not_approved 상태를 보존한다 (474ms)
+
+
+  1) [chromium] › test\e2e\enterprise-ui-v6v7\billing-native-full.spec.ts:42:5 › J07 같은 청구 업무 공수·품질/가치→native 원장→새 TC/Economic/CSV·정정·과거 보고 불변 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByRole('region', { name: '청구 업무의 합성 실적·가치 입력', exact: true }).getByTestId('billing-native-measurement-import')
+    Expected substring: "preview"
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" getByRole('region', { name: '청구 업무의 합성 실적·가치 입력', exact: true }).getByTestId('billing-native-measurement-import') with timeout 30000ms
+      - waiting for getByRole('region', { name: '청구 업무의 합성 실적·가치 입력', exact: true }).getByTestId('billing-native-measurement-import')
+
+
+      218 |   await obs.getByLabel('청구 업무 실적 JSON', { exact: true }).fill(JSON.stringify(rows))
+      219 |   await obs.getByRole('button', { name: '청구 업무 실적 미리보기 저장', exact: true }).click()
+    > 220 |   await expect(obs.getByTestId('billing-native-measurement-import')).toContainText('preview')
+          |                                                                      ^
+      221 |   await obs.getByRole('button', { name: '청구 업무 실적 검증', exact: true }).click()
+      222 |   await expect(obs.getByTestId('billing-native-measurement-import')).toContainText('validated')
+      223 |   await obs.getByRole('button', { name: '청구 업무 실적 확정·정정 확인', exact: true }).click()
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\enterprise-ui-v6v7\billing-native-full.spec.ts:220:70
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-4246856f-a87a-46b3-91da-a7fbb6b0fdb5\full-followup\browser\enterprise-ui-v6v7-billing-85aa0-TC-Economic-CSV·정정·과거-보고-불변-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\token-supply-chain-final-quality-20261013\native\fixture-suites-4246856f-a87a-46b3-91da-a7fbb6b0fdb5\full-followup\browser\enterprise-ui-v6v7-billing-85aa0-TC-Economic-CSV·정정·과거-보고-불변-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-4246856f-a87a-46b3-91da-a7fbb6b0fdb5\full-followup\browser\enterprise-ui-v6v7-billing-85aa0-TC-Economic-CSV·정정·과거-보고-불변-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\token-supply-chain-final-quality-20261013\native\fixture-suites-4246856f-a87a-46b3-91da-a7fbb6b0fdb5\full-followup\browser\enterprise-ui-v6v7-billing-85aa0-TC-Economic-CSV·정정·과거-보고-불변-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [chromium] › test\e2e\enterprise-ui-v6v7\customer-materials-full-followup.spec.ts:99:5 › J08 공개 고정 pointer·Economic1·customer CSV·정정 후 과거 manifest를 실제 Next 브라우저로 대조 
+
+    Error: page.goto: net::ERR_CONNECTION_RESET at http://localhost:3308/enterprise/synthetic-server/prepare-customer-review
+    Call log:
+      - navigating to "http://localhost:3308/enterprise/synthetic-server/prepare-customer-review", waiting until "load"
+
+
+      28 | )
+      29 | async function initial(page: Page, fixture: EnterpriseEvidenceFixtureId, publicPointer = false) {
+    > 30 |   await page.goto('/enterprise/synthetic-server/prepare-customer-review')
+         |              ^
+      31 |   await page.getByLabel('합성 구조 선택', { exact: true }).selectOption(fixture)
+      32 |   const p = page.getByRole('region', { name: '서버 초기 고객 입력서 저장', exact: true })
+      33 |   await expect(
+        at initial (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\enterprise-ui-v6v7\customer-materials-full-followup.spec.ts:30:14)
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\enterprise-ui-v6v7\customer-materials-full-followup.spec.ts:104:19
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-4246856f-a87a-46b3-91da-a7fbb6b0fdb5\full-followup\browser\enterprise-ui-v6v7-custome-0e6e8--manifest를-실제-Next-브라우저로-대조-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\token-supply-chain-final-quality-20261013\native\fixture-suites-4246856f-a87a-46b3-91da-a7fbb6b0fdb5\full-followup\browser\enterprise-ui-v6v7-custome-0e6e8--manifest를-실제-Next-브라우저로-대조-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-4246856f-a87a-46b3-91da-a7fbb6b0fdb5\full-followup\browser\enterprise-ui-v6v7-custome-0e6e8--manifest를-실제-Next-브라우저로-대조-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\token-supply-chain-final-quality-20261013\native\fixture-suites-4246856f-a87a-46b3-91da-a7fbb6b0fdb5\full-followup\browser\enterprise-ui-v6v7-custome-0e6e8--manifest를-실제-Next-브라우저로-대조-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [chromium] › test\e2e\enterprise-ui-v6v7\customer-materials-full-followup.spec.ts:255:5 › J08 native 견적·가정 매출 선택은 미입수·합성·not_approved 상태를 보존한다 
+
+    Error: page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:3308/enterprise/synthetic-server/prepare-customer-review
+    Call log:
+      - navigating to "http://localhost:3308/enterprise/synthetic-server/prepare-customer-review", waiting until "load"
+
+
+      28 | )
+      29 | async function initial(page: Page, fixture: EnterpriseEvidenceFixtureId, publicPointer = false) {
+    > 30 |   await page.goto('/enterprise/synthetic-server/prepare-customer-review')
+         |              ^
+      31 |   await page.getByLabel('합성 구조 선택', { exact: true }).selectOption(fixture)
+      32 |   const p = page.getByRole('region', { name: '서버 초기 고객 입력서 저장', exact: true })
+      33 |   await expect(
+        at initial (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\enterprise-ui-v6v7\customer-materials-full-followup.spec.ts:30:14)
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\enterprise-ui-v6v7\customer-materials-full-followup.spec.ts:265:21
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-4246856f-a87a-46b3-91da-a7fbb6b0fdb5\full-followup\browser\enterprise-ui-v6v7-custome-b974a-입수·합성·not-approved-상태를-보존한다-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\token-supply-chain-final-quality-20261013\native\fixture-suites-4246856f-a87a-46b3-91da-a7fbb6b0fdb5\full-followup\browser\enterprise-ui-v6v7-custome-b974a-입수·합성·not-approved-상태를-보존한다-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-4246856f-a87a-46b3-91da-a7fbb6b0fdb5\full-followup\browser\enterprise-ui-v6v7-custome-b974a-입수·합성·not-approved-상태를-보존한다-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\token-supply-chain-final-quality-20261013\native\fixture-suites-4246856f-a87a-46b3-91da-a7fbb6b0fdb5\full-followup\browser\enterprise-ui-v6v7-custome-b974a-입수·합성·not-approved-상태를-보존한다-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3 failed
+    [chromium] › test\e2e\enterprise-ui-v6v7\billing-native-full.spec.ts:42:5 › J07 같은 청구 업무 공수·품질/가치→native 원장→새 TC/Economic/CSV·정정·과거 보고 불변 
+    [chromium] › test\e2e\enterprise-ui-v6v7\customer-materials-full-followup.spec.ts:99:5 › J08 공개 고정 pointer·Economic1·customer CSV·정정 후 과거 manifest를 실제 Next 브라우저로 대조 
+    [chromium] › test\e2e\enterprise-ui-v6v7\customer-materials-full-followup.spec.ts:255:5 › J08 native 견적·가정 매출 선택은 미입수·합성·not_approved 상태를 보존한다 
+fetch failed

@@ -11,6 +11,11 @@ export interface InvestmentPlanRepository {
   getCapitalPlan(scope: EnterpriseScope, id: string): Promise<BusinessService | null>
   getConsumption(scope: EnterpriseScope, id: string): Promise<BusinessService | null>
   getCapitalRevision(scope: EnterpriseScope, id: string): Promise<CapitalPlanRevision | null>
+  /** 새 계산은 고정 원문과 현재 처리·내부 보고 권리를 함께 확인합니다. */
+  getCapitalRevisionForProcessing(
+    scope: EnterpriseScope,
+    id: string,
+  ): Promise<CapitalPlanRevision | null>
   getConsumptionRevision(
     scope: EnterpriseScope,
     id: string,

@@ -13,6 +13,9 @@ import { CandidateModelPerformanceCompiler } from '@/infrastructure/publication/
 import { normalizeModelPerformanceRows } from '@/application/platform/catalog/normalize-model-performance-rows'
 import type { ModelPerformanceCompiler } from '@/application/platform/ports/model-performance-compiler'
 import { Sha256Hasher } from '@/infrastructure/hashing/sha256-hasher'
+import { parseModelPerformanceSnapshot } from '@/infrastructure/reference-data/json-model-performance-repository'
+import { HttpModelPerformanceRepository } from '@/infrastructure/reference-data/http-model-performance-repository'
+import { Decimal } from '@/domain/value-objects/decimal'
 
 const KEY = 'aa-fixture-secret-key'
 const fixture = (page = 1, totalPages = 1) => ({
@@ -145,6 +148,162 @@ describe('AA 무료 내부 성능 출처', () => {
     }
     return { ...input, evidence, candidates }
   }
+
+  async function compiledDocument(input: Awaited<ReturnType<typeof performanceInput>>) {
+    const compiled = await new CandidateModelPerformanceCompiler().compile(input)
+    return {
+      ...compiled.payload,
+      snapshotId: compiled.snapshotId,
+      contentHash: compiled.contentHash,
+      source: { ...compiled.payload.source, ...compiled.sourceMetadata },
+    }
+  }
+
+  function withReferenceValues(
+    input: Awaited<ReturnType<typeof performanceInput>>,
+    sourceValues: Record<string, unknown>,
+  ) {
+    return {
+      ...input,
+      candidates: input.candidates.map((row, index) =>
+        index === 0 ? { ...row, payload: { ...row.payload, sourceValues } } : row,
+      ),
+    }
+  }
+
+  it('보존한 AA 가격과 median을 단위 있는 읽기 값으로 소비하고 0과 누락을 구분합니다', async () => {
+    const input = await performanceInput()
+    const selected = withReferenceValues(input, {
+      pricing: { price_1m_input_tokens: '0.15', price_1m_cache_hit_tokens: '0' },
+      performance: {
+        median_output_tokens_per_second: '80.25',
+        median_time_to_first_token_seconds: null,
+        median_time_to_first_answer_token_seconds: '0',
+        median_end_to_end_response_time_seconds: '1.25',
+      },
+    })
+    const document = await compiledDocument(selected),
+      before = JSON.stringify(document),
+      snapshot = await parseModelPerformanceSnapshot(document.snapshotId, document)
+    if (
+      snapshot.schemaVersion !== 2 ||
+      snapshot.source.key !== 'artificial-analysis' ||
+      input.source.scope.kind !== 'organization' ||
+      snapshot.source.scope?.kind !== 'organization' ||
+      snapshot.source.scope.organizationId !== input.source.scope.organizationId
+    )
+      throw new Error('등록한 조직 AA 형식2 fixture의 조회 범위가 필요합니다.')
+    const values = snapshot.models[0]!.referenceValues!
+    expect(values.pricing?.unit).toBe('USD/1M tokens')
+    expect(values.pricing?.currency).toBe('USD')
+    expect(values.pricing?.inputTokens?.toString()).toBe('0.15')
+    expect(values.pricing?.cacheReadTokens?.toString()).toBe('0')
+    expect(values.pricing?.outputTokens).toBeNull()
+    expect(values.pricing?.cacheWriteTokens).toBeNull()
+    expect(values.performance?.statistic).toBe('median')
+    expect(values.performance?.outputTokensPerSecond?.toString()).toBe('80.25')
+    expect(values.performance?.timeToFirstTokenSeconds).toBeNull()
+    expect(values.performance?.timeToFirstAnswerTokenSeconds?.toString()).toBe('0')
+    expect(values.performance?.endToEndSeconds?.toString()).toBe('1.25')
+    expect(values.pricing?.inputTokens).toBeInstanceOf(Decimal)
+    expect(Object.isFrozen(values)).toBe(true)
+    expect(snapshot.contentHash).toBe(document.contentHash)
+    expect(snapshot.source.scope).toEqual(input.source.scope)
+    expect(snapshot.source.license).toContain('internal use only')
+    expect(JSON.stringify(document)).toBe(before)
+  })
+
+  it('미제공 가격과 성능을 0으로 채우지 않고 잘못된 선택 필드는 거부합니다', async () => {
+    const input = await performanceInput()
+    const document = await compiledDocument(
+        withReferenceValues(input, { pricing: null, performance: null }),
+      ),
+      snapshot = await parseModelPerformanceSnapshot(document.snapshotId, document)
+    if (
+      snapshot.schemaVersion !== 2 ||
+      snapshot.source.key !== 'artificial-analysis' ||
+      input.source.scope.kind !== 'organization' ||
+      snapshot.source.scope?.kind !== 'organization' ||
+      snapshot.source.scope.organizationId !== input.source.scope.organizationId
+    )
+      throw new Error('등록한 조직 AA 형식2 fixture의 조회 범위가 필요합니다.')
+    expect(snapshot.models[0]!.referenceValues).toEqual({ pricing: null, performance: null })
+    for (const invalid of ['-1', 'unknown', 1]) {
+      const invalidDocument = await compiledDocument(
+        withReferenceValues(input, { pricing: { price_1m_input_tokens: invalid } }),
+      )
+      await expect(
+        parseModelPerformanceSnapshot(invalidDocument.snapshotId, invalidDocument),
+      ).rejects.toMatchObject({ code: 'REFERENCE_DATA_INVALID' })
+    }
+  })
+
+  it('HTTP 조직 reader의 typed 값도 현재 권한을 재검사하고 이전 성공을 반환하지 않습니다', async () => {
+    const document = await compiledDocument(await performanceInput())
+    const parsed = await parseModelPerformanceSnapshot(document.snapshotId, document)
+    const scope = parsed.source.scope
+    if (scope?.kind !== 'organization')
+      throw new Error('조직 성능 fixture의 고정 조회 범위가 필요합니다.')
+    let allowed = true
+    const repository = new HttpModelPerformanceRepository(
+      async (path) => ({
+        status: allowed ? 200 : 403,
+        body: path.endsWith('/status')
+          ? {
+              snapshotId: document.snapshotId,
+              scope,
+              current: true,
+              withdrawal: null,
+            }
+          : document,
+      }),
+      {
+        getCurrent: async () => ({
+          priceReleaseId: 'price-fixture',
+          benchmarkSnapshotId: 'benchmark-fixture',
+          gpuPriceCatalogId: 'gpu-fixture',
+          modelPerformanceSnapshotId: document.snapshotId,
+        }),
+      },
+    )
+    expect(
+      (
+        await repository.getSnapshot(document.snapshotId)
+      ).models[0]!.referenceValues?.pricing?.inputTokens?.toString(),
+    ).toBe('0.15')
+    allowed = false
+    await expect(repository.getSnapshot(document.snapshotId)).rejects.toMatchObject({
+      code: 'MODEL_PERFORMANCE_SNAPSHOT_NOT_FOUND',
+    })
+  })
+
+  it('가격·시간·처리량 8개 필드의 음수를 읽기 값으로 승인하지 않습니다', async () => {
+    const input = await performanceInput()
+    const fields = {
+      pricing: [
+        'price_1m_input_tokens',
+        'price_1m_output_tokens',
+        'price_1m_cache_hit_tokens',
+        'price_1m_cache_write_tokens',
+      ],
+      performance: [
+        'median_output_tokens_per_second',
+        'median_time_to_first_token_seconds',
+        'median_time_to_first_answer_token_seconds',
+        'median_end_to_end_response_time_seconds',
+      ],
+    }
+    for (const [group, names] of Object.entries(fields)) {
+      for (const field of names) {
+        const document = await compiledDocument(
+          withReferenceValues(input, { [group]: { [field]: '-1' } }),
+        )
+        await expect(
+          parseModelPerformanceSnapshot(document.snapshotId, document),
+        ).rejects.toMatchObject({ code: 'REFERENCE_DATA_INVALID' })
+      }
+    }
+  })
 
   it('여러 페이지의 원문 해시·무료 지수·조건을 보존하고 날짜·근거 ID가 바뀌어도 같은 내용을 생성한다', async () => {
     const input = await performanceInput(),

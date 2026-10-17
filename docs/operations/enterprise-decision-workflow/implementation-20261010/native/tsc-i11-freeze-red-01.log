@@ -1,0 +1,28 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/application/enterprise/freeze-supply-chain-evaluation.test.ts (3 tests | 1 failed) 38ms
+   ❯ 같은 공급망 성공 receipt의 원자 고정 (3)
+     × unknown을 검토용으로 고정하고 같은 key의 재시도는 같은 ID와 현재 권리 검사를 보존합니다 23ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/application/enterprise/freeze-supply-chain-evaluation.test.ts > 같은 공급망 성공 receipt의 원자 고정 > unknown을 검토용으로 고정하고 같은 key의 재시도는 같은 ID와 현재 권리 검사를 보존합니다
+PlatformError: SUPPLY_CHAIN_FREEZE_NOT_IMPLEMENTED
+ ❯ FreezeSupplyChainEvaluation.execute src/application/enterprise/use-cases/freeze-supply-chain-evaluation.ts:39:11
+     37|     void input
+     38|     void tx
+     39|     throw new PlatformError('ENGINE_VERSION_UNAVAILABLE', 'SUPPLY_CHAI…
+       |           ^
+     40|   }
+     41| }
+ ❯ test/unit/application/enterprise/freeze-supply-chain-evaluation.test.ts:60:35
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  04:57:19
+   Duration  484ms (transform 70%, import 17%, tests 12%, worker 1%)
+

@@ -43,24 +43,22 @@ describe('실적 화면 저장과 상태 경계', () => {
         onLoadFixture={(kind) => DEMO_ACTUALS_FIXTURE[kind]}
       />,
     )
-    await user.click(screen.getByRole('button', { name: '합성 청구 예시 불러오기' }))
+    await user.click(screen.getByRole('button', { name: '청구 예시 불러오기' }))
     await user.click(screen.getByRole('button', { name: '자료 미리보기' }))
-    expect(screen.getByRole('region', { name: '합성 자료 미리보기' })).toHaveTextContent(
-      '2,000,000원',
-    )
+    expect(screen.getByRole('region', { name: '자료 미리보기' })).toHaveTextContent('2,000,000원')
     expect(workspace.save).not.toHaveBeenCalled()
     await user.click(screen.getByRole('button', { name: '미리보기 취소 · 입력 유지' }))
-    expect(screen.getByRole('textbox', { name: '합성 CSV 입력' })).toHaveValue(
+    expect(screen.getByRole('textbox', { name: 'CSV 입력' })).toHaveValue(
       DEMO_ACTUALS_FIXTURE.billing,
     )
-    await user.clear(screen.getByRole('textbox', { name: '합성 CSV 입력' }))
+    await user.clear(screen.getByRole('textbox', { name: 'CSV 입력' }))
     await user.type(
-      screen.getByRole('textbox', { name: '합성 CSV 입력' }),
+      screen.getByRole('textbox', { name: 'CSV 입력' }),
       'sourceRecordKey,value\nx,-1',
     )
     await user.click(screen.getByRole('button', { name: '자료 미리보기' }))
     expect(screen.getByRole('alert')).toHaveTextContent('2행')
-    expect(screen.getByRole('button', { name: '시연 자료 확정 확인' })).toBeDisabled()
+    expect(screen.getByRole('button', { name: '자료 확정 확인' })).toBeDisabled()
   })
   it.each(['K01', 'K02', 'K03', 'K04', 'K05', 'K06', 'K07', 'K08', 'K09'] as EnterpriseStateCode[])(
     '%s 상태는 이전 금액·순위·임의의 0 KPI를 노출하지 않는다',

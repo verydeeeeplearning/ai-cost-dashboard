@@ -1,7 +1,9 @@
 'use client'
+import { usePresentationNavigation } from '@/presentation/enterprise/presentation-navigation-context'
 
 import { useEffect, useEffectEvent, useMemo, useRef, useState } from 'react'
-import type { DecisionWorkspaceDto } from '@/application/enterprise/dtos/decision-workspace'
+import type { StoredSupplyChainEvaluation } from '@/application/enterprise/dtos/supply-chain-evaluation'
+import type { FixedDecisionReviewBasis } from '@/application/enterprise/dtos/fixed-decision-review-basis'
 import type {
   CreateDecisionReviewInput,
   TransitionDecisionReviewInput,
@@ -26,7 +28,7 @@ import styles from '@/presentation/enterprise/screens.module.css'
 
 interface Props {
   readonly api: PlatformApiClient
-  readonly view: DecisionWorkspaceDto
+  readonly view: FixedDecisionReviewBasis | StoredSupplyChainEvaluation
   readonly identityKey: string
   readonly onDenied: (error: unknown) => void
 }
@@ -43,18 +45,33 @@ const labels = {
   withdrawn: '철회',
   superseded: '새 요청으로 대체',
 } as const
+const reviewContext = (view: Props['view']) =>
+  'document' in view
+    ? {
+        organizationId: view.organizationId,
+        dataMode: view.dataMode,
+        caseId: view.document.result.context.caseId,
+        caseRevisionId: view.caseRevisionId,
+        evaluationRunId: view.id,
+      }
+    : view.context
+const reviewFingerprint = (view: Props['view']) =>
+  'document' in view ? view.document.fingerprint : view.basis.fingerprint
 export function DecisionWorkspaceReviewRequests(props: Props) {
-  const c = props.view.context
+  const c = reviewContext(props.view)
   return (
     <ReviewPanel
-      key={`${props.identityKey}:${c.organizationId}:${c.dataMode}:${c.caseId}:${c.evaluationRunId}:${props.view.basis.fingerprint}`}
+      key={`${'document' in props.view ? 'token-supply-chain/1' : 'legacy'}:${props.identityKey}:${c.organizationId}:${c.dataMode}:${c.caseId}:${c.evaluationRunId}:${reviewFingerprint(props.view)}`}
       {...props}
     />
   )
 }
 function ReviewPanel({ api, view, onDenied }: Props) {
+  const presentation = usePresentationNavigation()
   const client = useMemo(() => new DecisionReviewApiClient(api), [api])
-  const c = view.context
+  const c = reviewContext(view)
+  const contractVersion = 'document' in view ? ('token-supply-chain/1' as const) : undefined
+  const namespace = contractVersion ? { contractVersion } : {}
   const [list, setList] = useState<DecisionReviewRequestList | null>(null)
   const [detail, setDetail] = useState<DecisionReviewRequestView | null>(null)
   const [reason, setReason] = useState('')
@@ -75,11 +92,13 @@ function ReviewPanel({ api, view, onDenied }: Props) {
       item.caseId !== c.caseId ||
       item.reviewedMeans !== 'review_only' ||
       (item.evaluationRunId === c.evaluationRunId &&
-        (item.evaluationFingerprint !== view.basis.fingerprint ||
+        (item.evaluationContractVersion !== contractVersion ||
+          item.evaluationFingerprint !== reviewFingerprint(view) ||
           item.caseRevisionId !== c.caseRevisionId)) ||
       (expected &&
         (item.requestId !== expected.requestId ||
           item.evaluationRunId !== expected.evaluationRunId ||
+          item.evaluationContractVersion !== expected.evaluationContractVersion ||
           item.evaluationFingerprint !== expected.evaluationFingerprint ||
           item.caseRevisionId !== expected.caseRevisionId))
     )
@@ -97,7 +116,13 @@ function ReviewPanel({ api, view, onDenied }: Props) {
     onDenied(error)
   }
   const fail = (error: unknown, writing: boolean) => {
-    if (!writing || (error instanceof PlatformApiError && [401, 403, 404].includes(error.status))) {
+    if (
+      !writing ||
+      (error instanceof PlatformApiError &&
+        ([401, 403, 404].includes(error.status) ||
+          (contractVersion === 'token-supply-chain/1' &&
+            error.code === 'UNSUPPORTED_SCHEMA_VERSION')))
+    ) {
       redact(error)
       setMessage('검토 자료와 초안을 지웠습니다. 현재 권한과 고정 근거를 다시 확인하세요.')
     } else if (!(error instanceof PlatformApiError) || error.status >= 500) {
@@ -118,22 +143,35 @@ function ReviewPanel({ api, view, onDenied }: Props) {
     controller: AbortController,
     selected: DecisionReviewRequestDto | null = detail?.item ?? null,
   ) => {
-    const value = await client.list(c, c.caseId, c.evaluationRunId, controller.signal)
+    const value = await client.list(
+      c,
+      c.caseId,
+      c.evaluationRunId,
+      controller.signal,
+      contractVersion,
+    )
     controller.signal.throwIfAborted()
     if (
       value.organizationId !== c.organizationId ||
       value.dataMode !== c.dataMode ||
       value.caseId !== c.caseId ||
       value.evaluationRunId !== c.evaluationRunId ||
-      value.evaluationFingerprint !== view.basis.fingerprint ||
+      value.evaluationFingerprint !== reviewFingerprint(view) ||
       value.caseRevisionId !== c.caseRevisionId ||
+      value.evaluationContractVersion !== contractVersion ||
       value.reviewedMeans !== 'review_only'
     )
       throw new Error('검토 목록의 고정 근거가 변경되었습니다.')
     value.items.forEach((item) => checkItem(item))
     let opened: DecisionReviewRequestView | null = null
     if (selected) {
-      opened = await client.read(c, c.caseId, selected.requestId, controller.signal)
+      opened = await client.read(
+        c,
+        c.caseId,
+        selected.requestId,
+        controller.signal,
+        selected.evaluationContractVersion,
+      )
       controller.signal.throwIfAborted()
       checkItem(opened.item, selected)
     }
@@ -184,7 +222,13 @@ function ReviewPanel({ api, view, onDenied }: Props) {
     setBusy(true)
     setDetail(null)
     try {
-      const opened = await client.read(c, c.caseId, item.requestId, controller.signal)
+      const opened = await client.read(
+        c,
+        c.caseId,
+        item.requestId,
+        controller.signal,
+        item.evaluationContractVersion,
+      )
       controller.signal.throwIfAborted()
       checkItem(opened.item, item)
       if (alive.current) {
@@ -261,10 +305,11 @@ function ReviewPanel({ api, view, onDenied }: Props) {
       kind: 'create',
       key: crypto.randomUUID(),
       input: {
-        scope: c,
+        scope: { organizationId: c.organizationId, dataMode: c.dataMode },
+        ...namespace,
         caseId: c.caseId,
         evaluationRunId: c.evaluationRunId,
-        evaluationFingerprint: view.basis.fingerprint,
+        evaluationFingerprint: reviewFingerprint(view),
         ownerRole: role,
         assigneeUserId: assignee || null,
         reason: reason.trim(),
@@ -286,7 +331,10 @@ function ReviewPanel({ api, view, onDenied }: Props) {
       kind: 'transition',
       key: crypto.randomUUID(),
       input: {
-        scope: c,
+        scope: { organizationId: c.organizationId, dataMode: c.dataMode },
+        ...(item.evaluationContractVersion
+          ? { contractVersion: item.evaluationContractVersion }
+          : {}),
         caseId: c.caseId,
         requestId: item.requestId,
         expectedRevisionId: item.revisionId,
@@ -305,12 +353,21 @@ function ReviewPanel({ api, view, onDenied }: Props) {
         요청으로 제출합니다. 대체 초안을 저장해도 이전 요청은 유지됩니다.
       </ScreenNotice>
       {message && <p role="status">{message}</p>}
-      <ScreenAction unavailable={busy || uncertain} onClick={() => void reload()}>
+      <ScreenAction
+        unavailable={busy || uncertain}
+        unavailableReason={
+          busy
+            ? '요청을 처리하고 있습니다.'
+            : '처리 결과를 확인하지 못했습니다. 같은 요청으로 다시 확인하세요.'
+        }
+        onClick={() => void reload()}
+      >
         검토 요청 다시 조회
       </ScreenAction>
       {uncertain && (
         <ScreenAction
           unavailable={busy}
+          unavailableReason={'요청을 처리하고 있습니다.'}
           onClick={() => {
             if (pending.current) void send(pending.current)
           }}
@@ -318,13 +375,24 @@ function ReviewPanel({ api, view, onDenied }: Props) {
           같은 요청 다시 보내기
         </ScreenAction>
       )}
+      {list && !list.canCreate && (
+        <p role="status">새 검토 요청 제한: {list.canCreateReasonCode ?? 'FORBIDDEN'}</p>
+      )}
       {list && (
         <>
           <p>{list.items.length ? '저장된 검토 요청' : '아직 검토 요청이 없습니다.'}</p>
           <ul>
             {list.items.map((item) => (
               <li key={item.requestId}>
-                <ScreenAction unavailable={busy || uncertain} onClick={() => void open(item)}>
+                <ScreenAction
+                  unavailable={busy || uncertain}
+                  unavailableReason={
+                    busy
+                      ? '요청을 처리하고 있습니다.'
+                      : '처리 결과를 확인하지 못했습니다. 같은 요청으로 다시 확인하세요.'
+                  }
+                  onClick={() => void open(item)}
+                >
                   {labels[item.state]} ·{' '}
                   {item.evaluationRunId === c.evaluationRunId ? '현재 고정 평가' : '이전 고정 평가'}
                 </ScreenAction>
@@ -350,7 +418,9 @@ function ReviewPanel({ api, view, onDenied }: Props) {
             {detail.assigneeOptions.users.find((user) => user.userId === detail.item.assigneeUserId)
               ?.displayName ?? '역할 담당 · 현재 활성 구성원 배정 없음'}
           </p>
-          {detail.item.syntheticDependency && <p>합성 시연 자료에 의존합니다.</p>}
+          {detail.item.syntheticDependency && presentation?.discloseInputOrigin !== false && (
+            <p>예시 입력에 의존합니다.</p>
+          )}
         </ScreenPanel>
       )}
       {list && (
@@ -423,12 +493,38 @@ function ReviewPanel({ api, view, onDenied }: Props) {
         <>
           <ScreenAction
             unavailable={unavailable || !validAssignment}
+            unavailableReason={
+              busy
+                ? '요청을 처리하고 있습니다.'
+                : blocked
+                  ? '현재 권한과 변경된 검토 요청을 다시 확인하세요.'
+                  : uncertain
+                    ? '처리 결과를 확인하지 못했습니다. 같은 요청으로 다시 확인하세요.'
+                    : !list
+                      ? '현재 목록를 먼저 확인하세요.'
+                      : !validReason
+                        ? '변경 이유를 먼저 확인하세요.'
+                        : '현재 선택 가능한 담당과 역할를 먼저 확인하세요.'
+            }
             onClick={() => create('draft')}
           >
             검토 초안 저장
           </ScreenAction>
           <ScreenAction
             unavailable={unavailable || !validAssignment}
+            unavailableReason={
+              busy
+                ? '요청을 처리하고 있습니다.'
+                : blocked
+                  ? '현재 권한과 변경된 검토 요청을 다시 확인하세요.'
+                  : uncertain
+                    ? '처리 결과를 확인하지 못했습니다. 같은 요청으로 다시 확인하세요.'
+                    : !list
+                      ? '현재 목록를 먼저 확인하세요.'
+                      : !validReason
+                        ? '변경 이유를 먼저 확인하세요.'
+                        : '현재 선택 가능한 담당과 역할를 먼저 확인하세요.'
+            }
             onClick={() => create('submitted')}
           >
             검토 요청 제출
@@ -438,6 +534,13 @@ function ReviewPanel({ api, view, onDenied }: Props) {
       {detail && list?.canCreate && (
         <ScreenAction
           unavailable={busy || blocked || uncertain}
+          unavailableReason={
+            busy
+              ? '요청을 처리하고 있습니다.'
+              : blocked
+                ? '현재 권한과 변경된 검토 요청을 다시 확인하세요.'
+                : '처리 결과를 확인하지 못했습니다. 같은 요청으로 다시 확인하세요.'
+          }
           onClick={() => {
             if (busy || blocked || uncertain) return
             setDetail(null)
@@ -457,6 +560,17 @@ function ReviewPanel({ api, view, onDenied }: Props) {
           <ScreenAction
             key={state}
             unavailable={unavailable}
+            unavailableReason={
+              busy
+                ? '요청을 처리하고 있습니다.'
+                : blocked
+                  ? '현재 권한과 변경된 검토 요청을 다시 확인하세요.'
+                  : uncertain
+                    ? '처리 결과를 확인하지 못했습니다. 같은 요청으로 다시 확인하세요.'
+                    : !list
+                      ? '현재 목록를 먼저 확인하세요.'
+                      : '변경 이유를 먼저 확인하세요.'
+            }
             onClick={() => transition(state as TransitionDecisionReviewInput['state'])}
           >
             {state === 'submitted' ? '이 요청 제출' : labels[state] + ' 기록'}
@@ -465,13 +579,29 @@ function ReviewPanel({ api, view, onDenied }: Props) {
       {detail?.item.canAssign && (
         <ScreenAction
           unavailable={unavailable || !validAssignment}
+          unavailableReason={
+            busy
+              ? '요청을 처리하고 있습니다.'
+              : blocked
+                ? '현재 권한과 변경된 검토 요청을 다시 확인하세요.'
+                : uncertain
+                  ? '처리 결과를 확인하지 못했습니다. 같은 요청으로 다시 확인하세요.'
+                  : !list
+                    ? '현재 목록를 먼저 확인하세요.'
+                    : !validReason
+                      ? '변경 이유를 먼저 확인하세요.'
+                      : '현재 선택 가능한 담당과 역할를 먼저 확인하세요.'
+          }
           onClick={() => {
             const item = detail.item
             void send({
               kind: 'assign',
               key: crypto.randomUUID(),
               input: {
-                scope: c,
+                scope: { organizationId: c.organizationId, dataMode: c.dataMode },
+                ...(item.evaluationContractVersion
+                  ? { contractVersion: item.evaluationContractVersion }
+                  : {}),
                 caseId: c.caseId,
                 requestId: item.requestId,
                 expectedRevisionId: item.revisionId,

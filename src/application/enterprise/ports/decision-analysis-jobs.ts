@@ -20,8 +20,9 @@ export interface DecisionAnalysisJobReader {
     scope: EnterpriseScope,
     input: {
       readonly caseId: string
-      readonly evaluationRunId: string
+      readonly evaluationRunId: string | null
       readonly analysisKind: DecisionAnalysisKind
+      readonly caseRevisionId?: string
     },
   ): Promise<string | null>
   getResult(scope: EnterpriseScope, jobId: string): Promise<DecisionAnalysisJobResult | null>

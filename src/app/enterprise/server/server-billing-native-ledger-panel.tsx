@@ -1,4 +1,5 @@
 'use client'
+import { ServerCommandErrorView } from '@/presentation/enterprise/server-command-error-view'
 import { useState } from 'react'
 import type { ResultDocument3 } from '@/application/tca/documents'
 import type { TcaEvaluationView } from '@/application/tca/evaluations'
@@ -173,15 +174,29 @@ export function ServerBillingNativeLedgerPanel({
           고정 원문·mapping·현재 청구 지문을 서버가 대조합니다. 계획 원장은 보존합니다. 지급 근거가
           없어 현금 일자는 미확인이고 다른 포함 비용의 누락은 남습니다.
         </ScreenNotice>
-        {command.error && <p role="alert">{command.error}</p>}
-        <ScreenAction unavailable={command.busy || !comparison} onClick={() => setDialog('ledger')}>
+        <ServerCommandErrorView error={command.error} details={command.errorDetails} />
+        <ScreenAction
+          unavailable={command.busy || !comparison}
+          unavailableReason={
+            command.busy ? '요청을 처리하고 있습니다.' : '청구 비교 결과를 먼저 확인하세요.'
+          }
+          onClick={() => setDialog('ledger')}
+        >
           청구 native 원장 저장·정정 확인
         </ScreenAction>
-        <ScreenAction unavailable={command.busy} onClick={() => void command.run(load)}>
+        <ScreenAction
+          unavailable={command.busy}
+          unavailableReason={'요청을 처리하고 있습니다.'}
+          onClick={() => void command.run(load)}
+        >
           청구 native 고정 결과 현재 조회
         </ScreenAction>
         {command.error && (
-          <ScreenAction unavailable={command.busy} onClick={command.retry}>
+          <ScreenAction
+            unavailable={command.busy}
+            unavailableReason={'요청을 처리하고 있습니다.'}
+            onClick={command.retry}
+          >
             같은 청구 native 요청 재시도
           </ScreenAction>
         )}
@@ -210,6 +225,9 @@ export function ServerBillingNativeLedgerPanel({
         )}
         <ScreenAction
           unavailable={command.busy || !current}
+          unavailableReason={
+            command.busy ? '요청을 처리하고 있습니다.' : '현재 고정 기록를 먼저 확인하세요.'
+          }
           onClick={() =>
             void command.run(async (signal) => {
               if (!native) throw new Error('청구 원장 필요')
@@ -231,6 +249,13 @@ export function ServerBillingNativeLedgerPanel({
         </ScreenAction>
         <ScreenAction
           unavailable={command.busy || !preview || !current}
+          unavailableReason={
+            command.busy
+              ? '요청을 처리하고 있습니다.'
+              : !preview
+                ? '현재 미리보기를 먼저 확인하세요.'
+                : '현재 고정 기록를 먼저 확인하세요.'
+          }
           onClick={() => setDialog('tc')}
         >
           청구 새 TC 고정 확인
@@ -261,6 +286,9 @@ export function ServerBillingNativeLedgerPanel({
         )}
         <ScreenAction
           unavailable={command.busy || !view?.document}
+          unavailableReason={
+            command.busy ? '요청을 처리하고 있습니다.' : '읽을 수 있는 고정 문서를 먼저 조회하세요.'
+          }
           onClick={() =>
             void command.run(async (signal) => {
               if (!view) throw new Error('고정 TC 필요')
@@ -296,6 +324,13 @@ export function ServerBillingNativeLedgerPanel({
         </label>
         <ScreenAction
           unavailable={command.busy || !current || !dataset}
+          unavailableReason={
+            command.busy
+              ? '요청을 처리하고 있습니다.'
+              : !current
+                ? '현재 고정 기록를 먼저 확인하세요.'
+                : '고정 관측 dataset를 먼저 확인하세요.'
+          }
           onClick={() => setDialog('economic')}
         >
           청구 원장으로 새 경제성 평가 확인
@@ -310,7 +345,11 @@ export function ServerBillingNativeLedgerPanel({
             미산정으로 보존합니다. 과거 보고를 바꾸지 않습니다.
           </p>
           <ScreenAction onClick={() => setDialog(null)}>청구 결과 저장 취소</ScreenAction>
-          <ScreenAction unavailable={command.busy} onClick={() => void save()}>
+          <ScreenAction
+            unavailable={command.busy}
+            unavailableReason={'요청을 처리하고 있습니다.'}
+            onClick={() => void save()}
+          >
             청구 결과 서버 저장
           </ScreenAction>
         </ScreenDialog>

@@ -1,0 +1,100 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/infrastructure/reference-data/model-performance-snapshot-schema.test.ts (11 tests | 4 failed) 33ms
+   ❯ 명시적인 모델 성능 형식3과 구형 원문 보호 (5)
+     × 형식3에서 source별 선언 지수·정답률·점수·시간 단위를 보존하며 구형 metric enum으로 강제 변환하지 않습니다 8ms
+     × 형식3 reader는 시간·0 CI·미선언 confidence level·80% 성공 기준을 typed 값으로 별도 보존합니다 2ms
+     × 시간 음수·CI 역전·level 경계·성공 기준 범위 위반을 허용하지 않습니다 1ms
+     × 미지원 형식은 안전한 오류와 명시적인 지원 버전 1/2/3 정보로 거부합니다 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/infrastructure/reference-data/model-performance-snapshot-schema.test.ts > 명시적인 모델 성능 형식3과 구형 원문 보호 > 형식3에서 source별 선언 지수·정답률·점수·시간 단위를 보존하며 구형 metric enum으로 강제 변환하지 않습니다
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/unit/infrastructure/reference-data/model-performance-snapshot-schema.test.ts:100:28
+     98|     const document = version3Snapshot()
+     99|     const parsed = modelPerformanceSnapshotSchema.safeParse(document)
+    100|     expect(parsed.success).toBe(true)
+       |                            ^
+    101|     if (!parsed.success) throw new Error('형식3을 명시적으로 읽어야 합니다.')
+    102|     expect(parsed.data).toEqual(document)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |node| test/unit/infrastructure/reference-data/model-performance-snapshot-schema.test.ts > 명시적인 모델 성능 형식3과 구형 원문 보호 > 형식3 reader는 시간·0 CI·미선언 confidence level·80% 성공 기준을 typed 값으로 별도 보존합니다
+ApplicationError: 모델 성능 스냅숏 형식이 잘못되었다.
+ ❯ parseModelPerformanceSnapshot src/infrastructure/reference-data/json-model-performance-repository.ts:138:11
+    136|   const parsed = modelPerformanceSnapshotSchema.safeParse(content)
+    137|   if (!parsed.success) {
+    138|     throw new ApplicationError(
+       |           ^
+    139|       'REFERENCE_DATA_INVALID',
+    140|       '모델 성능 스냅숏 형식이 잘못되었다.',
+ ❯ test/unit/infrastructure/reference-data/model-performance-snapshot-schema.test.ts:107:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |node| test/unit/infrastructure/reference-data/model-performance-snapshot-schema.test.ts > 명시적인 모델 성능 형식3과 구형 원문 보호 > 시간 음수·CI 역전·level 경계·성공 기준 범위 위반을 허용하지 않습니다
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/unit/infrastructure/reference-data/model-performance-snapshot-schema.test.ts:136:72
+    134|   it('시간 음수·CI 역전·level 경계·성공 기준 범위 위반을 허용하지 않습니다', () => {
+    135|     const original = version3Snapshot()
+    136|     expect(modelPerformanceSnapshotSchema.safeParse(original).success)…
+       |                                                                        ^
+    137|     for (const patch of [
+    138|       { value: '-1' }, { low: '90', high: '0' },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |node| test/unit/infrastructure/reference-data/model-performance-snapshot-schema.test.ts > 명시적인 모델 성능 형식3과 구형 원문 보호 > 미지원 형식은 안전한 오류와 명시적인 지원 버전 1/2/3 정보로 거부합니다
+AssertionError: expected ApplicationError: 모델 성능 스냅숏 형식이 잘못되었다. { …(2) } to match object { Object (code, issues) }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+- {
++ ApplicationError {
+    "code": "REFERENCE_DATA_INVALID",
+    "issues": [
+      {
+-       "code": "UNSUPPORTED_SCHEMA_VERSION",
+-       "message": StringMatching /1.*2.*3/,
++       "code": "invalid_union",
++       "message": "Invalid discriminator value. Expected '1' | '2'",
+        "path": "schemaVersion",
+      },
+    ],
+  }
+
+ ❯ test/unit/infrastructure/reference-data/model-performance-snapshot-schema.test.ts:150:79
+    148|   it('미지원 형식은 안전한 오류와 명시적인 지원 버전 1/2/3 정보로 거부합니다', async () => {
+    149|     const document = { ...version3Snapshot(), schemaVersion: 4 }
+    150|     await expect(parseModelPerformanceSnapshot(document.snapshotId, do…
+       |                                                                               ^
+    151|       code: 'REFERENCE_DATA_INVALID',
+    152|       issues: expect.arrayContaining([expect.objectContaining({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  4 failed | 23 passed (27)
+   Start at  10:45:48
+   Duration  8.66s (environment 43%, transform 21%, tests 14%, setup 12%, import 9%)
+

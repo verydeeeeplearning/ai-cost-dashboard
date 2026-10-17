@@ -118,7 +118,9 @@ export class AutoPublishChangeSet {
       classification: validation.classification ?? null,
       everyChangeFromCandidate: revision.changes.every(
         (change) =>
-          change.action === 'upsert' && change.candidateId !== null && change.reason === null,
+          (change.action === 'upsert' || change.action === 'upsert_throughput') &&
+          change.candidateId !== null &&
+          change.reason === null,
       ),
       sources: await tx.ingestion.findCandidateSources(revision.candidateIds),
       warningCodes: validation.issues

@@ -1,0 +1,30 @@
+
+> ai-cost-dashboard@0.1.0 test C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> vitest run "test/integration/http/enterprise/synthetic-company-settings.test.ts"
+
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/synthetic-company-settings.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/synthetic-company-settings.test.ts [ test/integration/http/enterprise/synthetic-company-settings.test.ts ]
+Error: Cannot find package '@/infrastructure/http/routes/enterprise-synthetic-company-settings-api' imported from C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/integration/http/enterprise/synthetic-company-settings.test.ts
+ ❯ test/integration/http/enterprise/synthetic-company-settings.test.ts:5:1
+      3| import { createDecisionFollowupSqlFixture } from '../../../support/dec…
+      4| import { callRoute } from '../../../support/http'
+      5| import { createSyntheticCompanySettingsRoutes } from '@/infrastructure…
+       | ^
+      6| import { createFixedSyntheticCompanyProfiles } from '@/infrastructure/…
+      7| import { Observations } from '@/application/enterprise/use-cases/obser…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  01:31:04
+   Duration  7.35s (worker 96%, environment 4%)
+
+ ELIFECYCLE  Test failed. See above for more details.

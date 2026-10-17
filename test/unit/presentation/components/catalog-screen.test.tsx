@@ -53,6 +53,49 @@ function deferred() {
 }
 
 describe('CatalogScreen 모델 목록', () => {
+  it('목록 위에 가격 기준일과 검증 상태를 표시하고 수집 가격이 없으면 그 사실을 표시한다', async () => {
+    const base = valueOrThrow(await catalogLister().execute({ releaseId: RELEASE_ID }))
+    setup(async () => success(base))
+    const asOf = within(await screen.findByRole('region', { name: '가격 기준일' }))
+    expect(asOf.getByText(base.release.title, { exact: false })).toBeInTheDocument()
+    expect(asOf.getByText(base.release.priceAsOf, { exact: false })).toBeInTheDocument()
+    expect(
+      asOf.getByText(base.release.verification === 'verified' ? '가격 확인' : '검증 전'),
+    ).toBeInTheDocument()
+    expect(asOf.getByText('수집 가격 없음')).toBeInTheDocument()
+  })
+  it('수집 가격이 있으면 가장 최근 확인일을 서울 시간 날짜로 표시한다', async () => {
+    const base = valueOrThrow(await catalogLister().execute({ releaseId: RELEASE_ID }))
+    const observed = (observedAt: string | null) => ({
+      provider: 'OpenRouter',
+      channel: 'openrouter',
+      region: null,
+      conditions: {},
+      effectiveFrom: null,
+      effectiveUntil: null,
+      effectiveDateStatus: 'unknown' as const,
+      observedAt,
+      sourceUrls: ['https://openrouter.ai/api/v1/models'],
+      priceRevisionIds: ['revision'],
+      inputPerMillion: { amount: '2', currency: 'USD' },
+      outputPerMillion: { amount: '10', currency: 'USD' },
+    })
+    const [first, second, ...rest] = base.models
+    setup(async () =>
+      success({
+        ...base,
+        models: [
+          { ...first!, observedPrices: [observed('2026-10-03T00:46:56.882Z'), observed(null)] },
+          // UTC 10-09 16:00은 서울 시간으로 10-10 01:00이다.
+          { ...second!, observedPrices: [observed('2026-10-09T16:00:00.000Z')] },
+          ...rest,
+        ],
+      }),
+    )
+    const asOf = within(await screen.findByRole('region', { name: '가격 기준일' }))
+    expect(asOf.getByText('2026-10-10 (서울 시간)')).toBeInTheDocument()
+    expect(asOf.queryByText('수집 가격 없음')).toBeNull()
+  })
   it('수집 단가만 있는 최신 모델은 없음 대신 수집 가격과 계산 미확정을 표시한다', async () => {
     const base = valueOrThrow(await catalogLister().execute())
     const original = base.models[0]!

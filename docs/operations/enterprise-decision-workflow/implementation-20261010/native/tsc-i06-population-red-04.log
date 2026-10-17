@@ -1,0 +1,66 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/domain/enterprise/token-supply-chain-cost.test.ts (22 tests | 2 failed) 45ms
+   ❯ 전체 청구와 같은 집단의 직접 공동 결과 원가 (15)
+     × 미대사 사건의 여러 원천 credit은 부분합에서도 중복 차감하지 않습니다 8ms
+     × 전체 청구를 표본의 joint 분모로 나누지 않습니다 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/domain/enterprise/token-supply-chain-cost.test.ts > 전체 청구와 같은 집단의 직접 공동 결과 원가 > 미대사 사건의 여러 원천 credit은 부분합에서도 중복 차감하지 않습니다
+AssertionError: expected { …(17) } to match object { totalCost: null, …(2) }
+(14 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "knownSubtotal": "5.5",
++   "knownSubtotal": "4.5",
+    "totalCost": null,
+    "valueStatus": "partial",
+  }
+
+ ❯ test/unit/domain/enterprise/token-supply-chain-cost.test.ts:137:9
+    135|     expect(calculate([invoice, a, b, outcome()], {
+    136|       eventRelations: [{ refs: [ref(invoice), ref(a), ref(b)], relatio…
+    137|     })).toMatchObject({ totalCost: null, knownSubtotal: '5.5', valueSt…
+       |         ^
+    138|   })
+    139|   it('전체 청구를 표본의 joint 분모로 나누지 않습니다', () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |node| test/unit/domain/enterprise/token-supply-chain-cost.test.ts > 전체 청구와 같은 집단의 직접 공동 결과 원가 > 전체 청구를 표본의 joint 분모로 나누지 않습니다
+AssertionError: expected { …(17) } to match object { totalCost: '5', …(3) }
+(13 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "denominatorReason": "OUTCOME_POPULATION_COVERAGE_UNCONFIRMED",
++   "denominatorReason": null,
+    "jointAccepted": "2",
+    "totalCost": "5",
+-   "unitCost": null,
++   "unitCost": "2.5",
+  }
+
+ ❯ test/unit/domain/enterprise/token-supply-chain-cost.test.ts:143:60
+    141|     for (const sampleMethod of ['sampled', 'synthetic_sample']) {
+    142|       const sample = makeDecisionFact({ ...result, data: { ...result.d…
+    143|       expect(calculate([billing('invoice', '5'), sample])).toMatchObje…
+       |                                                            ^
+    144|         totalCost: '5', jointAccepted: '2', unitCost: null,
+    145|         denominatorReason: 'OUTCOME_POPULATION_COVERAGE_UNCONFIRMED',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 20 passed (22)
+   Start at  04:27:20
+   Duration  614ms (transform 70%, import 17%, tests 11%, worker 1%)
+

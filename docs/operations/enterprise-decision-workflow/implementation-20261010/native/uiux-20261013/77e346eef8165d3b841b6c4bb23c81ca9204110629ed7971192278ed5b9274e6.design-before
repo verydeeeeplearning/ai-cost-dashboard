@@ -1,0 +1,60 @@
+{
+  "entry": "http://localhost:3204/enterprise/demo/analysis?tab=models",
+  "pages": [
+    "http://localhost:3204/enterprise/demo/analysis?tab=hardware",
+    "http://localhost:3204/enterprise/demo/analysis?tab=catalog"
+  ],
+  "viewports": [
+    390,
+    1440
+  ],
+  "scenarios": [
+    {
+      "name": "analysis-model-entry",
+      "steps": [
+        {
+          "expect_text": "분석 센터"
+        },
+        {
+          "expect_text": "모델 성능 비교"
+        },
+        {
+          "expect_text": "자료 출처와 제한"
+        }
+      ]
+    },
+    {
+      "name": "analysis-hardware",
+      "steps": [
+        {
+          "click": "role=link[name=\"GPU 추론\"]"
+        },
+        {
+          "expect_text": "하드웨어 비교"
+        }
+      ]
+    },
+    {
+      "name": "analysis-price",
+      "steps": [
+        {
+          "click": "role=link[name=\"공급 가격\"]"
+        },
+        {
+          "expect_text": "공급 가격"
+        }
+      ]
+    },
+    {
+      "name": "source-basis",
+      "steps": [
+        {
+          "click": "text=자료 근거"
+        },
+        {
+          "expect_text": "공개 가격·벤치마크"
+        }
+      ]
+    }
+  ]
+}

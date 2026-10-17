@@ -1,0 +1,45 @@
+'use client'
+import { useEffect } from 'react'
+import { usePresentationNavigation } from './presentation-navigation-context'
+
+/** 일반 링크·뒤로가기·새로고침에서 편집 중인 입력을 보호합니다. */
+export function usePresentationEditGuard(dirty: boolean, busy = false) {
+  const presentation = usePresentationNavigation()
+  useEffect(() => {
+    if (!presentation || (!dirty && !busy)) return
+    const unload = (event: BeforeUnloadEvent) => {
+      event.preventDefault()
+      event.returnValue = ''
+    }
+    const leave = (event: MouseEvent) => {
+      const link =
+        event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[href]') : null
+      if (
+        !link ||
+        link.href === window.location.href ||
+        (link.hash &&
+          link.pathname === window.location.pathname &&
+          link.search === window.location.search)
+      )
+        return
+      if (busy) {
+        event.preventDefault()
+        event.stopImmediatePropagation()
+        window.alert('저장 결과를 확인하고 있습니다. 처리가 끝난 뒤 이동해 주세요.')
+      } else if (
+        !window.confirm(
+          '저장하지 않은 변경이 있습니다. 이동하면 입력이 사라집니다. 변경을 버리고 이동할까요?',
+        )
+      ) {
+        event.preventDefault()
+        event.stopImmediatePropagation()
+      }
+    }
+    window.addEventListener('beforeunload', unload)
+    document.addEventListener('click', leave, true)
+    return () => {
+      window.removeEventListener('beforeunload', unload)
+      document.removeEventListener('click', leave, true)
+    }
+  }, [presentation, dirty, busy])
+}

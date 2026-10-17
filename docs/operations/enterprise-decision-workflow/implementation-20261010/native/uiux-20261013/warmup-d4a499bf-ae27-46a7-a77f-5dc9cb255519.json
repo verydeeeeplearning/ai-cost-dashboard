@@ -1,0 +1,57 @@
+{
+  "fixtureRunId": "1f258da9-f4e5-43bd-8c57-87e34ce5b29f",
+  "runId": "d4a499bf-ae27-46a7-a77f-5dc9cb255519",
+  "kind": "development-route-compilation-only",
+  "productTestPassed": false,
+  "performanceTargetPassed": false,
+  "records": [
+    {
+      "path": "/enterprise/synthetic-server/screens/portfolio",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 21039
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases?dataMode=demo&limit=20",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 26875
+    },
+    {
+      "path": "/api/projects/d88aeb0d-bd80-4d62-83d9-34a11c6cd440/budget-baselines",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 13908
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/ee9d4ace-eb55-88e6-8aaa-7e0b0680795b/evaluation-options?dataMode=demo&limit=20",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 6675
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/b4d2e677-8e97-4f0e-8cba-560db82ed177?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 6178
+    },
+    {
+      "path": "/enterprise/00000000-0000-4000-8000-000000000201/portfolios/b4d2e677-8e97-4f0e-8cba-560db82ed177/decision?dataMode=demo&evaluationId=36e81d68-1f50-42d6-90f3-08f003d44e42&fingerprint=a5370e9376c83e5a6621ce4aad7d528c9516fb8ee87803f3d96ae51f06820f37",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 3946
+    },
+    {
+      "path": "/enterprise/00000000-0000-4000-8000-000000000201/decision-home?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 2910
+    },
+    {
+      "path": "/enterprise/00000000-0000-4000-8000-000000000201/decision-cases/98f1ae2e-0ccd-8936-84ee-53b16c6e8112/workspace?dataMode=demo&contractVersion=token-supply-chain%2F1&evaluationRunId=ebdabd7e-3a38-8985-8e9f-73083a1b4927&fingerprint=e727af682762eee28bca476b82d91423157d1d851a56c8be8970316a2823f1d9",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 13958
+    }
+  ]
+}

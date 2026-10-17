@@ -1,0 +1,25 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/infrastructure/performance-query-counter.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/infrastructure/performance-query-counter.test.ts [ test/unit/infrastructure/performance-query-counter.test.ts ]
+Error: Cannot find module '../../support/performance-query-counter' imported from C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/unit/infrastructure/performance-query-counter.test.ts
+ ❯ test/unit/infrastructure/performance-query-counter.test.ts:3:1
+      1| import { expect, it, vi } from 'vitest'
+      2| import { createHash } from 'node:crypto'
+      3| import { createPerformanceQueryCounter } from '../../support/performan…
+       | ^
+      4|
+      5| it('빈 계측은 정확한0과 완전한 빈 top을 반환합니다', () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  12:46:48
+   Duration  749ms (worker 99%, environment 1%)
+

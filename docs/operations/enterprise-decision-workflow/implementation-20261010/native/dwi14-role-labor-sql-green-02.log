@@ -1,0 +1,35 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/application/enterprise/decision-role-labor-workflow.test.ts (1 test | 1 failed) 12793ms
+   × 합성 시스템의 고정 역할 근거를 채택해 역할 모델3과 native 원장·새 평가를 저장한다 4954ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/application/enterprise/decision-role-labor-workflow.test.ts > 합성 시스템의 고정 역할 근거를 채택해 역할 모델3과 native 원장·새 평가를 저장한다
+ZodError: [
+  {
+    "code": "custom",
+    "message": "비밀 값이 없는 HTTPS 또는 불투명 문서 식별자가 필요합니다.",
+    "path": []
+  }
+]
+ ❯ DrizzleEnterpriseEvidenceRepository.saveRightsRevision src/infrastructure/db/repositories/enterprise-evidence-repository.ts:394:50
+    392|     )
+    393|       return false
+    394|     const value = enterpriseEvidenceRightsSchema.parse(input.revision),
+       |                                                  ^
+    395|       source = await this.getSourceRevision(context, value.sourceRevis…
+    396|     if (
+ ❯ src/application/enterprise/use-cases/review-source-rights.ts:82:11
+ ❯ work src/application/enterprise/use-cases/prepare-synthetic-role-phase-binding.ts:247:22
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/base.ts:514:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  02:55:05
+   Duration  20.98s (tests 61%, transform 29%, import 10%)
+

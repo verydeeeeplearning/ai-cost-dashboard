@@ -1,4 +1,9 @@
+import {
+  enterpriseUiOrigin,
+  enterpriseUiOutputRoot,
+} from '../../support/enterprise-ui-runtime-paths'
 import { test, expect, type Page, type APIRequestContext } from '@playwright/test'
+import { expectServerErrorDetails } from './server-error-details'
 import { mkdir, writeFile, readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { createHash } from 'node:crypto'
@@ -8,8 +13,9 @@ import type { SharedResourceNativeView } from '@/infrastructure/api-client/enter
 const base = '/api/organizations/00000000-0000-4000-8000-000000000201/enterprise',
   headers = { Authorization: 'Bearer synthetic-session', 'x-ui-next-http': '1' },
   output = resolve(
-    process.env.ENTERPRISE_UI_REPAIR_OUTPUT ??
+    enterpriseUiOutputRoot(
       'output/enterprise-ui-v6v7/counterfactual-shared-resource/browser-connection/browser-r1',
+    ),
   )
 const factors = ['범위', '수요', '모델 구성', '가격', '운영', '환율', '세금·크레딧']
 async function stats(request: APIRequestContext) {
@@ -122,7 +128,7 @@ test('actuals: 실제 Next 고정 반사실 선택·CAS·정정·재방문·현�
   await expect(panel.getByTestId('billing-comparison')).toContainText('미산정')
   await panel.getByLabel('범위 단계 고정 TC 실행 ID', { exact: true }).fill(seed.wrongRunId)
   await save(page, '청구 비교 범위 새 개정 확인', '청구 단계 저장')
-  await expect(panel.getByRole('alert')).toContainText('COMPARISON_SCOPE_MISMATCH · HTTP 422')
+  await expectServerErrorDetails(panel, 'COMPARISON_SCOPE_MISMATCH · HTTP 422')
   await expect(panel.getByTestId('billing-mapping')).toHaveCount(0)
   await expect(panel.getByLabel('범위 단계 고정 TC 실행 ID', { exact: true })).toHaveValue(
     seed.wrongRunId,
@@ -160,7 +166,11 @@ test('actuals: 실제 Next 고정 반사실 선택·CAS·정정·재방문·현�
     data: { sourceId, process: 'denied' },
   })
   const replay = await request.post(writes[0]!.path, {
-    headers: { ...headers, Origin: 'http://localhost:3192', 'Idempotency-Key': writes[0]!.key! },
+    headers: {
+      ...headers,
+      Origin: enterpriseUiOrigin(3192, 'localhost'),
+      'Idempotency-Key': writes[0]!.key!,
+    },
     data: writes[0]!.body,
   })
   expect(replay.status(), await replay.text()).toBe(422)
@@ -346,7 +356,7 @@ test('resources: 실제 Next 3M 공유 원천→.6/.3 배부→native TC·CSV·�
   const processReplay = await request.post(nativeWrites[0]!.path, {
     headers: {
       ...headers,
-      Origin: 'http://localhost:3192',
+      Origin: enterpriseUiOrigin(3192, 'localhost'),
       'Idempotency-Key': nativeWrites[0]!.key!,
     },
     data: nativeWrites[0]!.body,
@@ -362,7 +372,7 @@ test('resources: 실제 Next 3M 공유 원천→.6/.3 배부→native TC·CSV·�
   expect(readDeniedBody.code).toBe('NOT_FOUND')
   expect(readDeniedBody).not.toHaveProperty('document')
   await native.getByRole('button', { name: '공유 TC 현재 읽기 조회', exact: true }).click()
-  await expect(native.getByRole('alert')).toContainText('HTTP 404')
+  await expectServerErrorDetails(native, 'HTTP 404')
   await expect(native.getByTestId('tc-fixed-total')).toHaveCount(0)
   await expect(native.getByTestId('shared-resource-original')).toHaveCount(0)
   await expect(

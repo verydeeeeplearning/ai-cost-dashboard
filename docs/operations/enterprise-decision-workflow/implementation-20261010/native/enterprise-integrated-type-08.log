@@ -1,0 +1,17 @@
+
+> ai-cost-dashboard@0.1.0 typecheck C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> tsc --noEmit
+
+src/application/enterprise/use-cases/prepare-public-economic-sources.ts(103,13): error TS7034: Variable 'ids' implicitly has type 'any[]' in some locations where its type cannot be determined.
+src/application/enterprise/use-cases/prepare-public-economic-sources.ts(117,30): error TS7005: Variable 'ids' implicitly has an 'any[]' type.
+src/domain/enterprise/decision-axis-sensitivity-search.ts(42,12): error TS18048: 'a' is possibly 'undefined'.
+src/domain/enterprise/decision-axis-sensitivity-search.ts(42,46): error TS18048: 'b' is possibly 'undefined'.
+src/domain/enterprise/decision-axis-sensitivity-search.ts(42,79): error TS18048: 'b' is possibly 'undefined'.
+src/domain/enterprise/decision-axis-sensitivity-search.ts(42,98): error TS18048: 'a' is possibly 'undefined'.
+src/infrastructure/db/repositories/decision-analysis-job-repository.ts(121,7): error TS2345: Argument of type '{ format: "ai-cost-dashboard/decision-sensitivity"; version: 1; engineVersion: "decision-sensitivity-search/1"; engineArtifactHash: string; accessValidation: "required_at_caller"; ... 4 more ...; fingerprint: string; } | DecisionMultiAxisSensitivityDocument' is not assignable to parameter of type '{ format: "ai-cost-dashboard/decision-sensitivity"; version: 1; engineVersion: "decision-sensitivity-search/1"; engineArtifactHash: string; accessValidation: "required_at_caller"; ... 4 more ...; fingerprint: string; }'.
+  Type 'DecisionMultiAxisSensitivityDocument' is not assignable to type '{ format: "ai-cost-dashboard/decision-sensitivity"; version: 1; engineVersion: "decision-sensitivity-search/1"; engineArtifactHash: string; accessValidation: "required_at_caller"; ... 4 more ...; fingerprint: string; }'.
+    Types of property 'format' are incompatible.
+      Type '"ai-cost-dashboard/decision-multi-axis-sensitivity"' is not assignable to type '"ai-cost-dashboard/decision-sensitivity"'.
+test/integration/http/enterprise/synthetic-company-execution-producer.test.ts(1,15): error TS2724: '"@/application/enterprise/dtos/synthetic-company-sync"' has no exported member named 'SyntheticCompanySyncResult'. Did you mean 'SyncSyntheticCompanyResult'?
+test/unit/infrastructure/db/readonly-repository-hydration.test.ts(50,37): error TS2339: Property 'updatedAt' does not exist on type '{ id: string; currentRevisionId: string; generation: number; createdAt: string; createdBy: string; organizationId: string; dataMode: EnterpriseDataMode; }'.
+ ELIFECYCLE  Command failed with exit code 2.

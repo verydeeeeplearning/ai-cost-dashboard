@@ -1,0 +1,29 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+{"syntheticStepTimings":[{"name":"command-options GET","durationMs":15498,"queries":21032,"reads":21030},{"name":"decisions","durationMs":3801,"queries":5420,"reads":5413},{"name":"command-options GET","durationMs":16998,"queries":23594,"reads":23592},{"name":"authorizations","durationMs":5502,"queries":6705,"reads":6698},{"name":"command-options GET","durationMs":22484,"queries":30006,"reads":30004},{"name":"budget-links","durationMs":10159,"queries":11839,"reads":11831},{"name":"command-options GET","durationMs":22128,"queries":32570,"reads":32568},{"name":"budget-links","durationMs":14120,"queries":17072,"reads":17065},{"name":"command-options GET","durationMs":30158,"queries":35242,"reads":35240},{"name":"revisions","durationMs":2804,"queries":2851,"reads":2843},{"name":"command-options GET","durationMs":32519,"queries":39648,"reads":39646},{"name":"budget-links","durationMs":17966,"queries":18281,"reads":18274},{"name":"command-options GET","durationMs":29558,"queries":35246,"reads":35244},{"name":"command-options GET","durationMs":1283,"queries":1499,"reads":1498}]}
+ ❯ |db| test/integration/http/enterprise/investment-command-options.test.ts (2 tests | 1 failed) 246061ms
+   ❯ 서버 승인·예산 옵션으로 연결하는 실제 합성 SQL/HTTP (2)
+     × ID·기간 매핑·배정 금액은 조회한 옵션을 쓰며 선택·승인·예약·연결 뒤 GET도 복원합니다 224995ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/investment-command-options.test.ts > 서버 승인·예산 옵션으로 연결하는 실제 합성 SQL/HTTP > ID·기간 매핑·배정 금액은 조회한 옵션을 쓰며 선택·승인·예약·연결 뒤 GET도 복원합니다
+Error: Test timed out in 180000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ test/integration/http/enterprise/investment-command-options.test.ts:18:3
+     16|   })
+     17|
+     18|   it('ID·기간 매핑·배정 금액은 조회한 옵션을 쓰며 선택·승인·예약·연결 뒤 GET도 복원합니다', async () =…
+       |   ^
+     19|     const { f, post, routes, fixed, readOptions } = fixture
+     20|     const counts = async () =>
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  23:22:27
+   Duration  253.38s (tests 97%, transform 2%, import 1%)
+

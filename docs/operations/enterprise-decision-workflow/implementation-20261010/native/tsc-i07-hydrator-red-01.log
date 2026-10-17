@@ -1,0 +1,65 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/application/enterprise/registered-supply-chain-hydrator.test.ts (3 tests | 3 failed) 14ms
+   ❯ 같은 snapshot의 등록 공개 값 hydrate (3)
+     × 원값 null과 source hash를 전달하고 공개 p99를 새로 만들지 않습니다 5ms
+     × 같은 원천 값은 한번만 읽고 다른 hash의 행은 합치지 않습니다 1ms
+     × 등록되지 않은 선언 공급안과 공개 reader 부재는 정상 계산으로 위장하지 않습니다 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/application/enterprise/registered-supply-chain-hydrator.test.ts > 같은 snapshot의 등록 공개 값 hydrate > 원값 null과 source hash를 전달하고 공개 p99를 새로 만들지 않습니다
+Error: 공개 원값 hydrate 구현 전입니다.
+ ❯ RegisteredSupplyChainComparisonHydrator.prepare src/application/enterprise/registered-supply-chain-hydrator.ts:5:75
+      3| export class RegisteredSupplyChainComparisonHydrator implements Supply…
+      4|   constructor(private readonly _deps: { readonly hasher: Hasher }) {}
+      5|   prepare: SupplyChainComparisonHydrator['prepare'] = async () => { th…
+       |                                                                           ^
+      6|   requireAccess: SupplyChainComparisonHydrator['requireAccess'] = asyn…
+      7| }
+ ❯ test/unit/application/enterprise/registered-supply-chain-hydrator.test.ts:30:36
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |node| test/unit/application/enterprise/registered-supply-chain-hydrator.test.ts > 같은 snapshot의 등록 공개 값 hydrate > 같은 원천 값은 한번만 읽고 다른 hash의 행은 합치지 않습니다
+Error: 공개 원값 hydrate 구현 전입니다.
+ ❯ RegisteredSupplyChainComparisonHydrator.prepare src/application/enterprise/registered-supply-chain-hydrator.ts:5:75
+      3| export class RegisteredSupplyChainComparisonHydrator implements Supply…
+      4|   constructor(private readonly _deps: { readonly hasher: Hasher }) {}
+      5|   prepare: SupplyChainComparisonHydrator['prepare'] = async () => { th…
+       |                                                                           ^
+      6|   requireAccess: SupplyChainComparisonHydrator['requireAccess'] = asyn…
+      7| }
+ ❯ test/unit/application/enterprise/registered-supply-chain-hydrator.test.ts:41:29
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |node| test/unit/application/enterprise/registered-supply-chain-hydrator.test.ts > 같은 snapshot의 등록 공개 값 hydrate > 등록되지 않은 선언 공급안과 공개 reader 부재는 정상 계산으로 위장하지 않습니다
+AssertionError: expected Error: 공개 원값 hydrate 구현 전입니다. to match object { code: 'VALIDATION_REQUIRED' }
+
+- Expected
++ Received
+
+- {
+-   "code": "VALIDATION_REQUIRED",
++ Error {
++   "message": "공개 원값 hydrate 구현 전입니다.",
+  }
+
+ ❯ test/unit/application/enterprise/registered-supply-chain-hydrator.test.ts:48:109
+     46|   it('등록되지 않은 선언 공급안과 공개 reader 부재는 정상 계산으로 위장하지 않습니다', async () => {
+     47|     const f = fixture()
+     48|     await expect(f.service.prepare(f.context, await input(), f.tx, { s…
+       |                                                                                                             ^
+     49|     await expect(f.service.prepare(f.context, await input(), { ...f.tx…
+     50|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed (3)
+   Start at  05:10:30
+   Duration  276ms (transform 65%, import 22%, tests 10%, worker 3%)
+

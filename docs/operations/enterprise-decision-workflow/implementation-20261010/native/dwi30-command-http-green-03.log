@@ -1,0 +1,66 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/investment-command-options.test.ts (2 tests | 1 failed) 381353ms
+   ❯ 서버 승인·예산 옵션으로 연결하는 실제 합성 SQL/HTTP (2)
+     × ID·기간 매핑·배정 금액은 조회한 옵션을 쓰며 선택·승인·예약·연결 뒤 GET도 복원합니다 363377ms
+ ❯ |db| test/integration/http/enterprise/portfolio-state-read.test.ts (26 tests | 1 failed) 55501ms
+   ❯ 현재 투자 승인·예약 GET의 독립 저장·권한 oracle (26)
+     × 구형 불투명 근거 조회는 유지하되 고정 target 없는 새 GET은 검증 필요로 거부한다 2779ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/investment-command-options.test.ts > 서버 승인·예산 옵션으로 연결하는 실제 합성 SQL/HTTP > ID·기간 매핑·배정 금액은 조회한 옵션을 쓰며 선택·승인·예약·연결 뒤 GET도 복원합니다
+AssertionError: expected { status: 403, …(2) } to match object { status: 200, body: { …(1) } }
+(5 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "body": {
+-     "actions": {
+-       "approve": {
+-         "allowed": false,
+-       },
+-       "reserve": {
+-         "allowed": false,
++     "code": "FORBIDDEN",
++     "message": "요청한 작업에 필요한 권한이 없다. 조직 관리자에게 역할을 요청한다.",
++     "requestId": "project-http-23",
++     "retryable": false,
+    },
+-     },
+-   },
+-   "status": 200,
++   "status": 403,
+  }
+
+ ❯ test/integration/http/enterprise/investment-command-options.test.ts:133:33
+    131|     })
+    132|     await f.role('editor')
+    133|     expect(await readOptions()).toMatchObject({
+       |                                 ^
+    134|       status: 200,
+    135|       body: { actions: { approve: { allowed: false }, reserve: { allow…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |db| test/integration/http/enterprise/portfolio-state-read.test.ts > 현재 투자 승인·예약 GET의 독립 저장·권한 oracle > 구형 불투명 근거 조회는 유지하되 고정 target 없는 새 GET은 검증 필요로 거부한다
+AssertionError: expected 200 to be greater than or equal to 400
+ ❯ test/integration/http/enterprise/portfolio-state-read.test.ts:544:29
+    542|     ).toHaveLength(3)
+    543|     const response = await get()
+    544|     expect(response.status).toBeGreaterThanOrEqual(400)
+       |                             ^
+    545|     expect(response.body).toMatchObject({ code: 'VALIDATION_REQUIRED' …
+    546|     expect(JSON.stringify(response.body)).not.toContain(f.authorizatio…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 2 passed (4)
+      Tests  2 failed | 32 passed (34)
+   Start at  22:53:07
+   Duration  486.20s (tests 97%, import 1%, transform 1%)
+

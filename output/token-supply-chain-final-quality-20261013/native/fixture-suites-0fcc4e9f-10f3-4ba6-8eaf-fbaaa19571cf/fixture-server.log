@@ -1,0 +1,16 @@
+
+Running 9 tests using 1 worker
+
+(node:329984) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 [chromium] › test\e2e\enterprise-ui-server\server.spec.ts:85:5 › TC 실제 HTTP·DB 저장·취소·반복 클릭·재방문·CSV와 화면 고정 지문 (25.6s)
+  ok 2 [chromium] › test\e2e\enterprise-ui-server\server.spec.ts:139:5 › TC 현재 역할·read 회수 금액 제거와 제한 메타 CSV (3.3s)
+  ok 3 [chromium] › test\e2e\enterprise-ui-server\server.spec.ts:168:5 › TC cached 전체 CSV는 서버 current 역할을 다시 확인하고 지문 불일치는409 (1.9s)
+  ok 4 [chromium] › test\e2e\enterprise-ui-server\server.spec.ts:189:5 › TC process 회수 성공 replay의 계약403 확인 (488ms)
+  ok 5 [chromium] › test\e2e\enterprise-ui-server\server.spec.ts:216:5 › 실적 실제 preview·validate·cancel·confirm·CAS 정정과 과거 개정 보존 (4.2s)
+  ok 6 [chromium] › test\e2e\enterprise-ui-server\server.spec.ts:279:5 › Economic1 동일 명령 replay·process 회수403·복원 후 고정 동일 결과 (4.0s)
+  ok 7 [chromium] › test\e2e\enterprise-ui-server\server.spec.ts:330:5 › 서버503·감사실패 rollback 뒤 같은 키 재시도와 입력 보존 (2.8s)
+  ok 8 [chromium] › test\e2e\enterprise-ui-server\server.spec.ts:365:5 › 실적 current read403은 화면 결과를 제거하고 복원 후 같은 개정을 다시 읽는다 (2.3s)
+  ok 9 [chromium] › test\e2e\enterprise-ui-server\server.spec.ts:400:5 › TC withdrawn 과거 고정 조회와 비회원404 (4.7s)
+
+  9 passed (50.8s)

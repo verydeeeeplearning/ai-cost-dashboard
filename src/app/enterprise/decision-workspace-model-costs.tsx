@@ -21,7 +21,7 @@ import { platformScreenError } from '@/presentation/platform/platform-error'
 const unavailableReasons: Readonly<Record<string, string>> = {
   MODEL_PERIOD_COST_ONLY: '기간 원가 기준의 안건에서 비교할 수 있습니다.',
   BASELINE_TCA_UNAVAILABLE: '비교할 기준안 비용 평가를 먼저 고정해야 합니다.',
-  AUTOMATIC_DEMO_ONLY: '현재는 합성 시연 자료에서만 저장할 수 있습니다.',
+  AUTOMATIC_DEMO_ONLY: '현재 자료 범위에서만 저장할 수 있습니다.',
   WRITER_DISABLED: '이 환경에서는 대안 비용 저장이 활성화되지 않았습니다.',
   CASE_HEAD_CHANGED: '안건이 변경되었거나 보관되었습니다. 현재 안건을 다시 확인하세요.',
   CURRENT_PROCESS_PERMISSION_REQUIRED:
@@ -130,6 +130,13 @@ export function DecisionWorkspaceModelCosts({
           {origins.map((origin) => (
             <p key={origin.alternativeRevisionId}>
               {name(origin.alternativeRevisionId)} · 조건부 직접비
+              {origin.laborReferences?.map((ref) => (
+                <p key={ref.roleId}>
+                  {ref.roleId} ·{' '}
+                  <ScreenLink href={ref.sourceLocation}>{ref.publisher} 통계</ScreenLink> (
+                  {ref.periodLabel}). {ref.reason} 사용자 부담금은 미확인입니다.
+                </p>
+              ))}
               {origin.laborReference && (
                 <>
                   {' '}
@@ -181,6 +188,19 @@ export function DecisionWorkspaceModelCosts({
                   <th scope="row">{name(value.alternativeRevisionId)}</th>
                   <td>
                     <CostValueCell cost={value.cost} reasonLabel="전체 비용 미확인" />
+                    {value.roleLaborRows?.map((row) => (
+                      <p key={row.roleId}>
+                        {row.roleId} · 고정 공수 {row.minutes}분 ·{' '}
+                        <CostValueCell cost={row.cost} reasonLabel="사용자 총부담 미확인" />
+                      </p>
+                    ))}
+                    {value.laborReferences?.map((ref) => (
+                      <p key={ref.roleId}>
+                        {ref.roleId} ·{' '}
+                        <ScreenLink href={ref.sourceLocation}>{ref.publisher} 통계</ScreenLink> (
+                        {ref.periodLabel}). {ref.reason} 사용자 부담금은 미확인입니다.
+                      </p>
+                    ))}
                     {value.laborReference && (
                       <p>
                         공개 임금 부분만 반영 · 사용자 부담금 미확인.{' '}

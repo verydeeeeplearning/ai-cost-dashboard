@@ -1,0 +1,258 @@
+
+Running 6 tests using 1 worker
+
+(node:325564) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 [chromium] › test\e2e\enterprise-ui-final\screens.spec.ts:46:5 › 업무 정의·요구 조건·활성화·작업량 매핑의 실제 저장과 정정 (25.1s)
+(node:290220) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  2 [chromium] › test\e2e\enterprise-ui-final\screens.spec.ts:90:5 › 운영 공수·수요·재투입의 실제 저장과 정정 (6.9s)
+(node:321052) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  3 [chromium] › test\e2e\enterprise-ui-final\screens.spec.ts:116:5 › 자원·대안·조합·TC·상품의 실제 고정 저장 (6.9s)
+(node:324568) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  4 [chromium] › test\e2e\enterprise-ui-final\screens.spec.ts:213:5 › 현재 권리 회수·복원과 서버 실패는 화면 결과를 지우고 입력을 유지한다 (6.7s)
+(node:313900) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  5 [chromium] › test\e2e\enterprise-ui-final\screens.spec.ts:241:5 › 11개 실제 서버 화면의 320px 모바일·뒤로가기 (6.7s)
+(node:310360) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  6 [chromium] › test\e2e\enterprise-ui-final\screens.spec.ts:271:5 › 가정 계약 strict 서버 저장·정정 계약 (6.6s)
+
+
+  1) [chromium] › test\e2e\enterprise-ui-final\screens.spec.ts:46:5 › 업무 정의·요구 조건·활성화·작업량 매핑의 실제 저장과 정정 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('navigation', { name: '서버 11개 화면' })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('navigation', { name: '서버 11개 화면' }) with timeout 5000ms
+      - waiting for getByRole('navigation', { name: '서버 11개 화면' })
+
+
+      33 |   await page.goto(root + id)
+      34 |   await expect(page.getByRole('heading', { name: names[id], exact: true, level: 1 })).toBeVisible()
+    > 35 |   await expect(page.getByRole('navigation', { name: '서버 11개 화면' })).toBeVisible()
+         |                                                                     ^
+      36 | }
+      37 | const click = async (page: Page, name: string) => {
+      38 |   const button = page.getByRole('button', { name, exact: true })
+        at open (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\enterprise-ui-final\screens.spec.ts:35:69)
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\enterprise-ui-final\screens.spec.ts:47:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\final\browser\enterprise-ui-final-screen-f4619-요구-조건·활성화·작업량-매핑의-실제-저장과-정정-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\token-supply-chain-final-quality-20261013\native\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\final\browser\enterprise-ui-final-screen-f4619-요구-조건·활성화·작업량-매핑의-실제-저장과-정정-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\final\browser\enterprise-ui-final-screen-f4619-요구-조건·활성화·작업량-매핑의-실제-저장과-정정-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\token-supply-chain-final-quality-20261013\native\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\final\browser\enterprise-ui-final-screen-f4619-요구-조건·활성화·작업량-매핑의-실제-저장과-정정-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [chromium] › test\e2e\enterprise-ui-final\screens.spec.ts:90:5 › 운영 공수·수요·재투입의 실제 저장과 정정 ──────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('navigation', { name: '서버 11개 화면' })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('navigation', { name: '서버 11개 화면' }) with timeout 5000ms
+      - waiting for getByRole('navigation', { name: '서버 11개 화면' })
+
+
+      33 |   await page.goto(root + id)
+      34 |   await expect(page.getByRole('heading', { name: names[id], exact: true, level: 1 })).toBeVisible()
+    > 35 |   await expect(page.getByRole('navigation', { name: '서버 11개 화면' })).toBeVisible()
+         |                                                                     ^
+      36 | }
+      37 | const click = async (page: Page, name: string) => {
+      38 |   const button = page.getByRole('button', { name, exact: true })
+        at open (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\enterprise-ui-final\screens.spec.ts:35:69)
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\enterprise-ui-final\screens.spec.ts:91:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\final\browser\enterprise-ui-final-screens-운영-공수·수요·재투입의-실제-저장과-정정-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\token-supply-chain-final-quality-20261013\native\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\final\browser\enterprise-ui-final-screens-운영-공수·수요·재투입의-실제-저장과-정정-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\final\browser\enterprise-ui-final-screens-운영-공수·수요·재투입의-실제-저장과-정정-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\token-supply-chain-final-quality-20261013\native\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\final\browser\enterprise-ui-final-screens-운영-공수·수요·재투입의-실제-저장과-정정-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [chromium] › test\e2e\enterprise-ui-final\screens.spec.ts:116:5 › 자원·대안·조합·TC·상품의 실제 고정 저장 ────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('navigation', { name: '서버 11개 화면' })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('navigation', { name: '서버 11개 화면' }) with timeout 5000ms
+      - waiting for getByRole('navigation', { name: '서버 11개 화면' })
+
+
+      33 |   await page.goto(root + id)
+      34 |   await expect(page.getByRole('heading', { name: names[id], exact: true, level: 1 })).toBeVisible()
+    > 35 |   await expect(page.getByRole('navigation', { name: '서버 11개 화면' })).toBeVisible()
+         |                                                                     ^
+      36 | }
+      37 | const click = async (page: Page, name: string) => {
+      38 |   const button = page.getByRole('button', { name, exact: true })
+        at open (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\enterprise-ui-final\screens.spec.ts:35:69)
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\enterprise-ui-final\screens.spec.ts:118:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\final\browser\enterprise-ui-final-screens-자원·대안·조합·TC·상품의-실제-고정-저장-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\token-supply-chain-final-quality-20261013\native\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\final\browser\enterprise-ui-final-screens-자원·대안·조합·TC·상품의-실제-고정-저장-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\final\browser\enterprise-ui-final-screens-자원·대안·조합·TC·상품의-실제-고정-저장-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\token-supply-chain-final-quality-20261013\native\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\final\browser\enterprise-ui-final-screens-자원·대안·조합·TC·상품의-실제-고정-저장-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [chromium] › test\e2e\enterprise-ui-final\screens.spec.ts:213:5 › 현재 권리 회수·복원과 서버 실패는 화면 결과를 지우고 입력을 유지한다 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('navigation', { name: '서버 11개 화면' })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('navigation', { name: '서버 11개 화면' }) with timeout 5000ms
+      - waiting for getByRole('navigation', { name: '서버 11개 화면' })
+
+
+      33 |   await page.goto(root + id)
+      34 |   await expect(page.getByRole('heading', { name: names[id], exact: true, level: 1 })).toBeVisible()
+    > 35 |   await expect(page.getByRole('navigation', { name: '서버 11개 화면' })).toBeVisible()
+         |                                                                     ^
+      36 | }
+      37 | const click = async (page: Page, name: string) => {
+      38 |   const button = page.getByRole('button', { name, exact: true })
+        at open (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\enterprise-ui-final\screens.spec.ts:35:69)
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\enterprise-ui-final\screens.spec.ts:217:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\final\browser\enterprise-ui-final-screen-9af46--서버-실패는-화면-결과를-지우고-입력을-유지한다-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\token-supply-chain-final-quality-20261013\native\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\final\browser\enterprise-ui-final-screen-9af46--서버-실패는-화면-결과를-지우고-입력을-유지한다-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\final\browser\enterprise-ui-final-screen-9af46--서버-실패는-화면-결과를-지우고-입력을-유지한다-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\token-supply-chain-final-quality-20261013\native\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\final\browser\enterprise-ui-final-screen-9af46--서버-실패는-화면-결과를-지우고-입력을-유지한다-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [chromium] › test\e2e\enterprise-ui-final\screens.spec.ts:241:5 › 11개 실제 서버 화면의 320px 모바일·뒤로가기 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('navigation', { name: '서버 11개 화면' })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('navigation', { name: '서버 11개 화면' }) with timeout 5000ms
+      - waiting for getByRole('navigation', { name: '서버 11개 화면' })
+
+
+      33 |   await page.goto(root + id)
+      34 |   await expect(page.getByRole('heading', { name: names[id], exact: true, level: 1 })).toBeVisible()
+    > 35 |   await expect(page.getByRole('navigation', { name: '서버 11개 화면' })).toBeVisible()
+         |                                                                     ^
+      36 | }
+      37 | const click = async (page: Page, name: string) => {
+      38 |   const button = page.getByRole('button', { name, exact: true })
+        at open (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\enterprise-ui-final\screens.spec.ts:35:69)
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\enterprise-ui-final\screens.spec.ts:244:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\final\browser\enterprise-ui-final-screens-11개-실제-서버-화면의-320px-모바일·뒤로가기-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\token-supply-chain-final-quality-20261013\native\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\final\browser\enterprise-ui-final-screens-11개-실제-서버-화면의-320px-모바일·뒤로가기-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\final\browser\enterprise-ui-final-screens-11개-실제-서버-화면의-320px-모바일·뒤로가기-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\token-supply-chain-final-quality-20261013\native\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\final\browser\enterprise-ui-final-screens-11개-실제-서버-화면의-320px-모바일·뒤로가기-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) [chromium] › test\e2e\enterprise-ui-final\screens.spec.ts:271:5 › 가정 계약 strict 서버 저장·정정 계약 ────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('navigation', { name: '서버 11개 화면' })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('navigation', { name: '서버 11개 화면' }) with timeout 5000ms
+      - waiting for getByRole('navigation', { name: '서버 11개 화면' })
+
+
+      33 |   await page.goto(root + id)
+      34 |   await expect(page.getByRole('heading', { name: names[id], exact: true, level: 1 })).toBeVisible()
+    > 35 |   await expect(page.getByRole('navigation', { name: '서버 11개 화면' })).toBeVisible()
+         |                                                                     ^
+      36 | }
+      37 | const click = async (page: Page, name: string) => {
+      38 |   const button = page.getByRole('button', { name, exact: true })
+        at open (C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\enterprise-ui-final\screens.spec.ts:35:69)
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\enterprise-ui-final\screens.spec.ts:272:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\final\browser\enterprise-ui-final-screens-가정-계약-strict-서버-저장·정정-계약-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\token-supply-chain-final-quality-20261013\native\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\final\browser\enterprise-ui-final-screens-가정-계약-strict-서버-저장·정정-계약-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\final\browser\enterprise-ui-final-screens-가정-계약-strict-서버-저장·정정-계약-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\token-supply-chain-final-quality-20261013\native\fixture-suites-c076122d-3e7f-4835-a1d8-e79852cea601\final\browser\enterprise-ui-final-screens-가정-계약-strict-서버-저장·정정-계약-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6 failed
+    [chromium] › test\e2e\enterprise-ui-final\screens.spec.ts:46:5 › 업무 정의·요구 조건·활성화·작업량 매핑의 실제 저장과 정정 
+    [chromium] › test\e2e\enterprise-ui-final\screens.spec.ts:90:5 › 운영 공수·수요·재투입의 실제 저장과 정정 ───────
+    [chromium] › test\e2e\enterprise-ui-final\screens.spec.ts:116:5 › 자원·대안·조합·TC·상품의 실제 고정 저장 ─────
+    [chromium] › test\e2e\enterprise-ui-final\screens.spec.ts:213:5 › 현재 권리 회수·복원과 서버 실패는 화면 결과를 지우고 입력을 유지한다 
+    [chromium] › test\e2e\enterprise-ui-final\screens.spec.ts:241:5 › 11개 실제 서버 화면의 320px 모바일·뒤로가기 ─
+    [chromium] › test\e2e\enterprise-ui-final\screens.spec.ts:271:5 › 가정 계약 strict 서버 저장·정정 계약 ─────

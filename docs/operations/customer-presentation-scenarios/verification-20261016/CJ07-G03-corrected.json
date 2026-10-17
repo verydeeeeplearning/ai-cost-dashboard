@@ -1,0 +1,700 @@
+{
+  "case": "CS-G03",
+  "costStatus": 201,
+  "cost": {
+    "organizationId": "00000000-0000-4000-8000-000000000201",
+    "dataMode": "demo",
+    "ledgerId": "a3a3e80d-0ecb-4d7f-a8df-0649f6ca5b43",
+    "generation": 3,
+    "boundary": {
+      "target": {
+        "type": "service",
+        "serviceId": "063cb1da-2d7b-4368-ba26-25b120e392f4",
+        "serviceRevisionId": "7693e075-6ee9-4391-8fe1-87cf3f67fbfb"
+      },
+      "period": {
+        "start": "2026-09-01T00:00:00+09:00",
+        "end": "2026-10-01T00:00:00+09:00",
+        "timeZone": "Asia/Seoul"
+      },
+      "reportingCurrency": "KRW",
+      "recognitionBasis": "period_cost",
+      "taxonomyVersion": "tca-taxonomy/1",
+      "taxPolicy": "exclude",
+      "fxPolicyRevisionId": null,
+      "allocationPolicyRevisionId": null,
+      "categoryScope": [
+        {
+          "categoryId": "model_api",
+          "status": "included",
+          "reason": null,
+          "ownerRole": "업무운영"
+        },
+        {
+          "categoryId": "ai_seats",
+          "status": "excluded",
+          "reason": "월별 공급 비용 집계의 범위 밖이며 전체 운영비가 없다는 뜻이 아닙니다.",
+          "ownerRole": "업무운영"
+        },
+        {
+          "categoryId": "compute",
+          "status": "excluded",
+          "reason": "월별 공급 비용 집계의 범위 밖이며 전체 운영비가 없다는 뜻이 아닙니다.",
+          "ownerRole": "업무운영"
+        },
+        {
+          "categoryId": "facility_energy",
+          "status": "excluded",
+          "reason": "월별 공급 비용 집계의 범위 밖이며 전체 운영비가 없다는 뜻이 아닙니다.",
+          "ownerRole": "업무운영"
+        },
+        {
+          "categoryId": "data_search",
+          "status": "excluded",
+          "reason": "월별 공급 비용 집계의 범위 밖이며 전체 운영비가 없다는 뜻이 아닙니다.",
+          "ownerRole": "업무운영"
+        },
+        {
+          "categoryId": "platform",
+          "status": "excluded",
+          "reason": "월별 공급 비용 집계의 범위 밖이며 전체 운영비가 없다는 뜻이 아닙니다.",
+          "ownerRole": "업무운영"
+        },
+        {
+          "categoryId": "personnel",
+          "status": "excluded",
+          "reason": "월별 공급 비용 집계의 범위 밖이며 전체 운영비가 없다는 뜻이 아닙니다.",
+          "ownerRole": "업무운영"
+        },
+        {
+          "categoryId": "security_controls",
+          "status": "excluded",
+          "reason": "월별 공급 비용 집계의 범위 밖이며 전체 운영비가 없다는 뜻이 아닙니다.",
+          "ownerRole": "업무운영"
+        },
+        {
+          "categoryId": "model_development",
+          "status": "excluded",
+          "reason": "월별 공급 비용 집계의 범위 밖이며 전체 운영비가 없다는 뜻이 아닙니다.",
+          "ownerRole": "업무운영"
+        },
+        {
+          "categoryId": "change_management",
+          "status": "excluded",
+          "reason": "월별 공급 비용 집계의 범위 밖이며 전체 운영비가 없다는 뜻이 아닙니다.",
+          "ownerRole": "업무운영"
+        },
+        {
+          "categoryId": "maintenance_support",
+          "status": "excluded",
+          "reason": "월별 공급 비용 집계의 범위 밖이며 전체 운영비가 없다는 뜻이 아닙니다.",
+          "ownerRole": "업무운영"
+        }
+      ],
+      "expectedInputs": [
+        {
+          "key": "monthly-supply-cost",
+          "categoryId": "model_api",
+          "required": true
+        }
+      ],
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "dataMode": "demo",
+      "id": "21aefe05-8eee-4c40-97f9-9ebd16a02629",
+      "entityId": "8d773112-481b-42c3-8ff2-d69f3f984f1c",
+      "revisionNo": 3,
+      "parentRevisionId": "a8008def-259c-4294-a6dc-5f28352f3263",
+      "schemaVersion": 1,
+      "payloadHash": "fc8350b25ee9e233274a8a8dfa2929f7e29476a6673814eb0dea52df5f16c322",
+      "createdAt": "2026-10-16T17:51:34.827Z",
+      "createdBy": "00000000-0000-4000-8000-000000000101"
+    },
+    "revision": {
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "dataMode": "demo",
+      "id": "960cd891-a169-45df-b169-52f8056076b6",
+      "entityId": "a3a3e80d-0ecb-4d7f-a8df-0649f6ca5b43",
+      "revisionNo": 3,
+      "parentRevisionId": "b3a5189f-2bb2-4b75-b063-e059af090486",
+      "schemaVersion": 1,
+      "payloadHash": "b5cfa2ed1a7d488e4e0412b032b8a328d2570962cb96d101ad09334ec8e168cf",
+      "createdAt": "2026-10-16T17:51:34.827Z",
+      "createdBy": "00000000-0000-4000-8000-000000000101",
+      "boundaryRevisionId": "21aefe05-8eee-4c40-97f9-9ebd16a02629",
+      "lines": [
+        {
+          "sourceLineKey": "monthly-supply-cost",
+          "categoryId": "model_api",
+          "legacyComponent": "compute",
+          "tags": [
+            "presentation-monthly/U05:2026-09",
+            "basis/reported_model_api_period_cost"
+          ],
+          "chargeType": "charge",
+          "originalAmount": {
+            "status": "calculated",
+            "value": {
+              "amount": "1050000",
+              "currency": "KRW"
+            }
+          },
+          "fx": null,
+          "quantity": null,
+          "rate": null,
+          "rateUnitQuantity": null,
+          "servicePeriod": {
+            "start": "2026-09-01T00:00:00+09:00",
+            "end": "2026-10-01T00:00:00+09:00",
+            "timeZone": "Asia/Seoul"
+          },
+          "cashDate": null,
+          "recognitionPolicy": "as_reported",
+          "recurrence": "recurring",
+          "inclusion": "separate",
+          "scope": {
+            "kind": "unallocated"
+          },
+          "ownerRole": "업무운영",
+          "taxRecoverable": null,
+          "evidence": [
+            {
+              "scope": "organization",
+              "organizationId": "00000000-0000-4000-8000-000000000201",
+              "dataMode": "demo",
+              "dataType": "user_assumption",
+              "revisionId": "04e9ed53-d9dc-4e48-a932-aa4aaa45aae4",
+              "applicabilityRevisionId": "696b1eb9-7a36-4914-8ce8-8b7d3a0897da"
+            }
+          ],
+          "assumptions": [
+            "기간·업무에 한정한 공급 비용 집계 입력입니다. 실제 청구·원인 분해·전체 TCA·지급·실현 절감을 확인한 값이 아닙니다."
+          ],
+          "origin": "manual_assumption",
+          "evidenceLevel": "assumed",
+          "provenance": {
+            "sourceKind": "user_assumption",
+            "syntheticDependency": true
+          },
+          "organizationId": "00000000-0000-4000-8000-000000000201",
+          "dataMode": "demo",
+          "id": "f061fba7-b8cb-4992-8247-e4e4ac002eff",
+          "entityId": "068d7c79-414e-4b05-96e1-4f287bab6a88",
+          "revisionNo": 3,
+          "parentRevisionId": "8768104e-07e3-4f27-b8c7-5a657e6d27f5",
+          "schemaVersion": 1,
+          "payloadHash": "46559336352c875ce07d2b449579497aa799c6ebf88cc4aed1b4ee13ae8c65c5",
+          "createdAt": "2026-10-16T17:51:34.827Z",
+          "createdBy": "00000000-0000-4000-8000-000000000101",
+          "boundaryRevisionId": "21aefe05-8eee-4c40-97f9-9ebd16a02629",
+          "economicEventId": "6b9f0ec8-911a-49a1-bfb9-41602affe50f",
+          "includedInLineId": null
+        }
+      ]
+    }
+  },
+  "compareStatus": 201,
+  "comparison": {
+    "organizationId": "00000000-0000-4000-8000-000000000201",
+    "dataMode": "demo",
+    "id": "c6dc9c2f-57f2-4376-a0e1-bd5327ffdfaa",
+    "schemaVersion": 1,
+    "policyVersion": "decision-followup-comparison/1",
+    "caseId": "b1aa9ac5-2a33-8716-8ca2-985b1e3e420f",
+    "caseRevisionId": "1910101b-67ce-883c-81c0-5f3419085586",
+    "decisionRecordId": "7c073ac0-2259-8a58-8cfa-2119afda520e",
+    "evaluationRunId": "1767aecb-89eb-8fa4-8771-aff3c4e318df",
+    "evaluationFingerprint": "5faabded366d7839ca180008e6c49a30e7bc1b82158fc86bf7902835be438474",
+    "parentComparisonId": "bd715192-6227-4dbb-9a87-5d77a4da095b",
+    "selection": {
+      "dataMode": "demo",
+      "decisionRecordId": "7c073ac0-2259-8a58-8cfa-2119afda520e",
+      "evaluationRunId": "1767aecb-89eb-8fa4-8771-aff3c4e318df",
+      "evaluationFingerprint": "5faabded366d7839ca180008e6c49a30e7bc1b82158fc86bf7902835be438474",
+      "executionPlanRevisionId": "8b1be7f9-f0e4-42f0-b952-cce8a30ddc62",
+      "executionObservationRevisionId": "bb58013a-68a1-4e88-ac8e-478f4a7da8fd",
+      "applicationCoverageRevisionId": "ebc3cd1c-0809-4afe-b73c-cc5cef20caaf",
+      "adjustedPlanLedgerRevisionId": "0311a19b-6351-4191-b4c7-da9b94417568",
+      "actualCostLedgerRevisionId": "960cd891-a169-45df-b169-52f8056076b6",
+      "adjustedOutcomeDatasetRevisionId": "d055668d-cd2b-4b23-93f4-34f593f92978",
+      "actualOutcomeDatasetRevisionId": "89e29cf0-bc6b-44a3-afa8-a79472d36ad7",
+      "adjustedLaborDatasetRevisionId": "f358aa7b-1fab-4a00-bf7d-e0dd9f1a69c5",
+      "actualLaborDatasetRevisionId": "f6ec2431-8f31-472e-ae76-5dbd1afd387c",
+      "parentComparisonId": "bd715192-6227-4dbb-9a87-5d77a4da095b",
+      "producerEventKey": "presentation-edit:30176542-5934-42c8-8c20-d67ea60c6d53",
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "caseId": "b1aa9ac5-2a33-8716-8ca2-985b1e3e420f",
+      "logicalCommandId": "9e6064d8-f5d2-4147-9442-780d8daef1b8"
+    },
+    "sourcePins": [
+      {
+        "id": "ebc3cd1c-0809-4afe-b73c-cc5cef20caaf",
+        "payloadHash": "44f78de9aee072a6d46df95461de4d64d9b1a33ac5b0d71179dc725dad0fe47d",
+        "kind": "application_coverage"
+      },
+      {
+        "id": "1e1a24d6-ff6e-488a-bb07-cc868a4609b5",
+        "payloadHash": "6961d2de5803ec767aecb65eadf08dabe914dfd8fab3c5f873ad26c8c5c64322",
+        "kind": "cost_boundary"
+      },
+      {
+        "id": "21aefe05-8eee-4c40-97f9-9ebd16a02629",
+        "payloadHash": "fc8350b25ee9e233274a8a8dfa2929f7e29476a6673814eb0dea52df5f16c322",
+        "kind": "cost_boundary"
+      },
+      {
+        "id": "0311a19b-6351-4191-b4c7-da9b94417568",
+        "payloadHash": "20f840a232bfb033ff8cb70c11b67df5ff059a637e6143ac9465f68cf0321d87",
+        "kind": "cost_ledger"
+      },
+      {
+        "id": "960cd891-a169-45df-b169-52f8056076b6",
+        "payloadHash": "b5cfa2ed1a7d488e4e0412b032b8a328d2570962cb96d101ad09334ec8e168cf",
+        "kind": "cost_ledger"
+      },
+      {
+        "id": "1910101b-67ce-883c-81c0-5f3419085586",
+        "payloadHash": "c3309e30289b4ba6793d5b9b4022d0b702e481ec944b8e4d68ba4556c1c40dd9",
+        "kind": "decision_case"
+      },
+      {
+        "id": "1767aecb-89eb-8fa4-8771-aff3c4e318df",
+        "payloadHash": "5faabded366d7839ca180008e6c49a30e7bc1b82158fc86bf7902835be438474",
+        "kind": "decision_evaluation"
+      },
+      {
+        "id": "9a92a99e-7050-4b91-9835-14ae3e8afc9a",
+        "payloadHash": "da6a722d2d822688214085f2b5008bc0627178474aab61480fcccf401102d64f",
+        "kind": "decision_fact"
+      },
+      {
+        "id": "bb58013a-68a1-4e88-ac8e-478f4a7da8fd",
+        "payloadHash": "52fc4c17c86a87e4a7ba5c9cc0ac9d8a763ceb73e8982e51a158156a845ad5f7",
+        "kind": "execution_observation"
+      },
+      {
+        "id": "8b1be7f9-f0e4-42f0-b952-cce8a30ddc62",
+        "payloadHash": "dad1bad17a44eae73af0b5ad1a685f65d49efad89efe90d4829d93cfde43b487",
+        "kind": "execution_plan"
+      },
+      {
+        "id": "89e29cf0-bc6b-44a3-afa8-a79472d36ad7",
+        "payloadHash": "4018dd3b4fdb022bc3e077a3e01e6d0920e62358327aac5bd1c301031e745d25",
+        "kind": "measurement_dataset"
+      },
+      {
+        "id": "d055668d-cd2b-4b23-93f4-34f593f92978",
+        "payloadHash": "827e75da083bf7f8a900fc669ce272731b8837f96fea8a11d28ac905960bc248",
+        "kind": "measurement_dataset"
+      },
+      {
+        "id": "f358aa7b-1fab-4a00-bf7d-e0dd9f1a69c5",
+        "payloadHash": "e041acbc1535ef17cac65d632e37bb0e0d839952bc45bbce78a26cdd1b33d29e",
+        "kind": "measurement_dataset"
+      },
+      {
+        "id": "f6ec2431-8f31-472e-ae76-5dbd1afd387c",
+        "payloadHash": "133070198d4a0021397957d427eb577052cd4ec578682acb580b1150c2bd4af7",
+        "kind": "measurement_dataset"
+      },
+      {
+        "id": "2eec3d1b-c9f5-4869-aa5f-371cd7522e47",
+        "payloadHash": "819acc55ef497c988ef654667d9559271454895b5451ee4b3527f6564d3c5d86",
+        "kind": "outcome_definition"
+      }
+    ],
+    "commandHash": "aadab2a9fd01e70d59e760dc72c99ba94384f16c87127c9bf2c411fa110ea874",
+    "inputManifestHash": "fd080dd7fd1a8c624189d0dcfd0d30bca81242a5c21b09d4f876195102d87a71",
+    "createdAt": "2026-10-16T17:51:35.186Z",
+    "createdBy": "00000000-0000-4000-8000-000000000101",
+    "syntheticDependency": true,
+    "result": {
+      "policyVersion": "decision-followup-comparison/1",
+      "basis": {
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "dataMode": "demo",
+        "serviceId": "063cb1da-2d7b-4368-ba26-25b120e392f4",
+        "period": {
+          "start": "2026-09-01T00:00:00+09:00",
+          "end": "2026-10-01T00:00:00+09:00",
+          "timeZone": "Asia/Seoul"
+        },
+        "currency": "KRW",
+        "recognitionBasis": "period_cost",
+        "scopeKey": "tca:d27613912a045262338ca40f4dfb4073f829a1e447e670ed1e11e8b9869ca435",
+        "populationId": "828ed404-1d8e-46c2-ae1e-8bdd94d52d64:U05:2026-09",
+        "cohortId": "828ed404-1d8e-46c2-ae1e-8bdd94d52d64:U05:2026-09",
+        "cohortBasis": "cohort_complete",
+        "definitionRevisionIds": [
+          "2eec3d1b-c9f5-4869-aa5f-371cd7522e47"
+        ]
+      },
+      "originalPlan": {
+        "evaluationRunId": "1767aecb-89eb-8fa4-8771-aff3c4e318df",
+        "fingerprint": "5faabded366d7839ca180008e6c49a30e7bc1b82158fc86bf7902835be438474",
+        "caseRevisionId": "1910101b-67ce-883c-81c0-5f3419085586",
+        "alternativeRevisionId": "dacc59d1-d0f2-8ab3-8459-9af059604ee3",
+        "period": {
+          "start": "2026-09-01T00:00:00+09:00",
+          "end": "2026-10-01T00:00:00+09:00",
+          "timeZone": "Asia/Seoul"
+        },
+        "cost": {
+          "organizationId": "00000000-0000-4000-8000-000000000201",
+          "dataMode": "demo",
+          "serviceId": "063cb1da-2d7b-4368-ba26-25b120e392f4",
+          "period": {
+            "start": "2026-09-01T00:00:00+09:00",
+            "end": "2026-10-01T00:00:00+09:00",
+            "timeZone": "Asia/Seoul"
+          },
+          "currency": "KRW",
+          "recognitionBasis": "period_cost",
+          "scopeKey": "fixed-decision-plan",
+          "amount": "1000000",
+          "complete": true
+        }
+      },
+      "execution": {
+        "observation": {
+          "recordKind": "execution_observation",
+          "serviceId": "063cb1da-2d7b-4368-ba26-25b120e392f4",
+          "executionPlanId": "4f899513-5488-4cea-b802-7d77c6531186",
+          "decisionRecordId": "7c073ac0-2259-8a58-8cfa-2119afda520e",
+          "occurredAt": "2026-08-31T15:00:00.000Z",
+          "outcome": "applied",
+          "description": "대상 월에 업무 설정 1개를 적용한 구성 기록입니다. 모든 요청의 완료·품질·성과를 뜻하지 않습니다.",
+          "correctsObservationRevisionId": null,
+          "syntheticDependency": true,
+          "id": "bb58013a-68a1-4e88-ac8e-478f4a7da8fd",
+          "entityId": "f8f6c382-273a-4a35-97ab-e9a20c06afa8",
+          "revisionNo": 1,
+          "parentRevisionId": null,
+          "schemaVersion": 1,
+          "payloadHash": "52fc4c17c86a87e4a7ba5c9cc0ac9d8a763ceb73e8982e51a158156a845ad5f7",
+          "createdAt": "2026-10-16T04:53:02.566Z",
+          "createdBy": "00000000-0000-4000-8000-000000000101",
+          "organizationId": "00000000-0000-4000-8000-000000000201",
+          "dataMode": "demo"
+        },
+        "planRevisionId": "8b1be7f9-f0e4-42f0-b952-cce8a30ddc62",
+        "plannedStart": "2026-08-31T15:00:00.000Z",
+        "coverage": {
+          "actualAppliedAt": "2026-08-31T15:00:00.000Z",
+          "appliedCount": "1",
+          "targetCount": "1",
+          "populationId": "828ed404-1d8e-46c2-ae1e-8bdd94d52d64:U05:2026-09",
+          "cohortId": "828ed404-1d8e-46c2-ae1e-8bdd94d52d64:U05:2026-09",
+          "sourceRevisionId": "ebc3cd1c-0809-4afe-b73c-cc5cef20caaf",
+          "sourceHash": "44f78de9aee072a6d46df95461de4d64d9b1a33ac5b0d71179dc725dad0fe47d"
+        },
+        "rollbackAt": null,
+        "appliedRatio": "1"
+      },
+      "cost": {
+        "status": "calculated",
+        "planned": "1000000",
+        "actual": "1050000",
+        "delta": "50000",
+        "scopeKey": "tca:d27613912a045262338ca40f4dfb4073f829a1e447e670ed1e11e8b9869ca435",
+        "currency": "KRW",
+        "wholeTca": false
+      },
+      "outcome": {
+        "status": "calculated",
+        "planned": "11400",
+        "actual": "11520",
+        "delta": "120",
+        "unit": "item",
+        "measurementKind": "joint_quality_slo",
+        "confidence": "assumed"
+      },
+      "quality": {
+        "status": "calculated",
+        "planned": "0.95",
+        "actual": "0.96",
+        "unit": "ratio",
+        "denominator": "12000",
+        "denominatorBasis": "expected_population"
+      },
+      "labor": {
+        "status": "calculated",
+        "baseline": "96000",
+        "actual": "84000",
+        "saved": "12000",
+        "unit": "person_minute",
+        "estimatedValue": null,
+        "cashSaving": null,
+        "basis": "estimated"
+      },
+      "restrictionCodes": [],
+      "syntheticDependency": true,
+      "claimEligibility": {
+        "causalEffect": false,
+        "realizedSavings": false,
+        "financeConfirmed": false
+      },
+      "redeployment": {
+        "status": "unknown",
+        "reasonCode": "REDEPLOYMENT_PLAN_UNPINNED"
+      }
+    },
+    "samples": [
+      {
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "dataMode": "demo",
+        "serviceId": "063cb1da-2d7b-4368-ba26-25b120e392f4",
+        "sourceComparisonId": "c6dc9c2f-57f2-4376-a0e1-bd5327ffdfaa",
+        "economicSampleKey": "a1d0cc8dc860c8b44da8cd62004c778c0bb40f052a3d3fc849d148bb359b5a3e",
+        "producerEventKey": "presentation-edit:30176542-5934-42c8-8c20-d67ea60c6d53",
+        "metric": "cost_delta",
+        "status": "unknown",
+        "value": null,
+        "unit": "KRW",
+        "period": {
+          "start": "2026-09-01T00:00:00+09:00",
+          "end": "2026-10-01T00:00:00+09:00",
+          "timeZone": "Asia/Seoul"
+        },
+        "observedAt": null,
+        "generatedAt": "2026-10-16T17:51:35.186Z",
+        "reasonCodes": [
+          "OBSERVATION_TIME_UNKNOWN"
+        ],
+        "cohort": {
+          "populationId": "828ed404-1d8e-46c2-ae1e-8bdd94d52d64:U05:2026-09",
+          "cohortId": "828ed404-1d8e-46c2-ae1e-8bdd94d52d64:U05:2026-09",
+          "definitionRevisionIds": [
+            "2eec3d1b-c9f5-4869-aa5f-371cd7522e47"
+          ],
+          "basis": "cohort_complete",
+          "closed": true,
+          "observedUntil": "2026-10-01T00:00:00+09:00"
+        },
+        "execution": {
+          "planId": "4f899513-5488-4cea-b802-7d77c6531186",
+          "planRevisionId": "8b1be7f9-f0e4-42f0-b952-cce8a30ddc62",
+          "observationRevisionId": "bb58013a-68a1-4e88-ac8e-478f4a7da8fd",
+          "actualAppliedAt": "2026-08-31T15:00:00.000Z",
+          "appliedCount": "1",
+          "targetCount": "1"
+        },
+        "syntheticDependency": true,
+        "sourcePins": [
+          {
+            "id": "960cd891-a169-45df-b169-52f8056076b6",
+            "payloadHash": "b5cfa2ed1a7d488e4e0412b032b8a328d2570962cb96d101ad09334ec8e168cf",
+            "kind": "cost_ledger"
+          }
+        ],
+        "dataReferences": [
+          {
+            "kind": "organization",
+            "organizationId": "00000000-0000-4000-8000-000000000201",
+            "dataKind": "project"
+          },
+          {
+            "kind": "organization",
+            "organizationId": "00000000-0000-4000-8000-000000000201",
+            "dataKind": "billing"
+          },
+          {
+            "kind": "organization",
+            "organizationId": "00000000-0000-4000-8000-000000000201",
+            "dataKind": "measurement"
+          }
+        ]
+      },
+      {
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "dataMode": "demo",
+        "serviceId": "063cb1da-2d7b-4368-ba26-25b120e392f4",
+        "sourceComparisonId": "c6dc9c2f-57f2-4376-a0e1-bd5327ffdfaa",
+        "economicSampleKey": "300908e1ec8c6681e0aaeef260bb7ce05a5d4f6467e6465c25f0b2ac278c6506",
+        "producerEventKey": "presentation-edit:30176542-5934-42c8-8c20-d67ea60c6d53",
+        "metric": "valid_outcomes",
+        "status": "calculated",
+        "value": "11520",
+        "unit": "item",
+        "period": {
+          "start": "2026-09-01T00:00:00+09:00",
+          "end": "2026-10-01T00:00:00+09:00",
+          "timeZone": "Asia/Seoul"
+        },
+        "observedAt": "2026-10-01T00:00:00+09:00",
+        "generatedAt": "2026-10-16T17:51:35.186Z",
+        "reasonCodes": [],
+        "cohort": {
+          "populationId": "828ed404-1d8e-46c2-ae1e-8bdd94d52d64:U05:2026-09",
+          "cohortId": "828ed404-1d8e-46c2-ae1e-8bdd94d52d64:U05:2026-09",
+          "definitionRevisionIds": [
+            "2eec3d1b-c9f5-4869-aa5f-371cd7522e47"
+          ],
+          "basis": "cohort_complete",
+          "closed": true,
+          "observedUntil": "2026-10-01T00:00:00+09:00"
+        },
+        "execution": {
+          "planId": "4f899513-5488-4cea-b802-7d77c6531186",
+          "planRevisionId": "8b1be7f9-f0e4-42f0-b952-cce8a30ddc62",
+          "observationRevisionId": "bb58013a-68a1-4e88-ac8e-478f4a7da8fd",
+          "actualAppliedAt": "2026-08-31T15:00:00.000Z",
+          "appliedCount": "1",
+          "targetCount": "1"
+        },
+        "syntheticDependency": true,
+        "sourcePins": [
+          {
+            "id": "89e29cf0-bc6b-44a3-afa8-a79472d36ad7",
+            "payloadHash": "4018dd3b4fdb022bc3e077a3e01e6d0920e62358327aac5bd1c301031e745d25",
+            "kind": "measurement_dataset"
+          }
+        ],
+        "dataReferences": [
+          {
+            "kind": "organization",
+            "organizationId": "00000000-0000-4000-8000-000000000201",
+            "dataKind": "project"
+          },
+          {
+            "kind": "organization",
+            "organizationId": "00000000-0000-4000-8000-000000000201",
+            "dataKind": "billing"
+          },
+          {
+            "kind": "organization",
+            "organizationId": "00000000-0000-4000-8000-000000000201",
+            "dataKind": "measurement"
+          }
+        ]
+      },
+      {
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "dataMode": "demo",
+        "serviceId": "063cb1da-2d7b-4368-ba26-25b120e392f4",
+        "sourceComparisonId": "c6dc9c2f-57f2-4376-a0e1-bd5327ffdfaa",
+        "economicSampleKey": "b9824ce4e7f09d99e0b1f587a2676da73a977c07efd27159c7257cd687070e89",
+        "producerEventKey": "presentation-edit:30176542-5934-42c8-8c20-d67ea60c6d53",
+        "metric": "quality_ratio",
+        "status": "calculated",
+        "value": "0.96",
+        "unit": "ratio",
+        "period": {
+          "start": "2026-09-01T00:00:00+09:00",
+          "end": "2026-10-01T00:00:00+09:00",
+          "timeZone": "Asia/Seoul"
+        },
+        "observedAt": "2026-10-01T00:00:00+09:00",
+        "generatedAt": "2026-10-16T17:51:35.186Z",
+        "reasonCodes": [],
+        "cohort": {
+          "populationId": "828ed404-1d8e-46c2-ae1e-8bdd94d52d64:U05:2026-09",
+          "cohortId": "828ed404-1d8e-46c2-ae1e-8bdd94d52d64:U05:2026-09",
+          "definitionRevisionIds": [
+            "2eec3d1b-c9f5-4869-aa5f-371cd7522e47"
+          ],
+          "basis": "cohort_complete",
+          "closed": true,
+          "observedUntil": "2026-10-01T00:00:00+09:00"
+        },
+        "execution": {
+          "planId": "4f899513-5488-4cea-b802-7d77c6531186",
+          "planRevisionId": "8b1be7f9-f0e4-42f0-b952-cce8a30ddc62",
+          "observationRevisionId": "bb58013a-68a1-4e88-ac8e-478f4a7da8fd",
+          "actualAppliedAt": "2026-08-31T15:00:00.000Z",
+          "appliedCount": "1",
+          "targetCount": "1"
+        },
+        "syntheticDependency": true,
+        "sourcePins": [
+          {
+            "id": "89e29cf0-bc6b-44a3-afa8-a79472d36ad7",
+            "payloadHash": "4018dd3b4fdb022bc3e077a3e01e6d0920e62358327aac5bd1c301031e745d25",
+            "kind": "measurement_dataset"
+          }
+        ],
+        "dataReferences": [
+          {
+            "kind": "organization",
+            "organizationId": "00000000-0000-4000-8000-000000000201",
+            "dataKind": "project"
+          },
+          {
+            "kind": "organization",
+            "organizationId": "00000000-0000-4000-8000-000000000201",
+            "dataKind": "billing"
+          },
+          {
+            "kind": "organization",
+            "organizationId": "00000000-0000-4000-8000-000000000201",
+            "dataKind": "measurement"
+          }
+        ]
+      },
+      {
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "dataMode": "demo",
+        "serviceId": "063cb1da-2d7b-4368-ba26-25b120e392f4",
+        "sourceComparisonId": "c6dc9c2f-57f2-4376-a0e1-bd5327ffdfaa",
+        "economicSampleKey": "2634cd2b2912b283c422482085ec5f59523328a9c835c9c3d596281f89518347",
+        "producerEventKey": "presentation-edit:30176542-5934-42c8-8c20-d67ea60c6d53",
+        "metric": "labor_time_delta",
+        "status": "calculated",
+        "value": "-12000",
+        "unit": "person_minute",
+        "period": {
+          "start": "2026-09-01T00:00:00+09:00",
+          "end": "2026-10-01T00:00:00+09:00",
+          "timeZone": "Asia/Seoul"
+        },
+        "observedAt": "2026-10-01T00:00:00+09:00",
+        "generatedAt": "2026-10-16T17:51:35.186Z",
+        "reasonCodes": [],
+        "cohort": {
+          "populationId": "828ed404-1d8e-46c2-ae1e-8bdd94d52d64:U05:2026-09",
+          "cohortId": "828ed404-1d8e-46c2-ae1e-8bdd94d52d64:U05:2026-09",
+          "definitionRevisionIds": [
+            "2eec3d1b-c9f5-4869-aa5f-371cd7522e47"
+          ],
+          "basis": "cohort_complete",
+          "closed": true,
+          "observedUntil": "2026-10-01T00:00:00+09:00"
+        },
+        "execution": {
+          "planId": "4f899513-5488-4cea-b802-7d77c6531186",
+          "planRevisionId": "8b1be7f9-f0e4-42f0-b952-cce8a30ddc62",
+          "observationRevisionId": "bb58013a-68a1-4e88-ac8e-478f4a7da8fd",
+          "actualAppliedAt": "2026-08-31T15:00:00.000Z",
+          "appliedCount": "1",
+          "targetCount": "1"
+        },
+        "syntheticDependency": true,
+        "sourcePins": [
+          {
+            "id": "f6ec2431-8f31-472e-ae76-5dbd1afd387c",
+            "payloadHash": "133070198d4a0021397957d427eb577052cd4ec578682acb580b1150c2bd4af7",
+            "kind": "measurement_dataset"
+          }
+        ],
+        "dataReferences": [
+          {
+            "kind": "organization",
+            "organizationId": "00000000-0000-4000-8000-000000000201",
+            "dataKind": "project"
+          },
+          {
+            "kind": "organization",
+            "organizationId": "00000000-0000-4000-8000-000000000201",
+            "dataKind": "billing"
+          },
+          {
+            "kind": "organization",
+            "organizationId": "00000000-0000-4000-8000-000000000201",
+            "dataKind": "measurement"
+          }
+        ]
+      }
+    ],
+    "payloadHash": "8a69476f5daa2d24ae0a305fa451d0635db52188171a2caa8799c7bb82a73f29"
+  },
+  "url": "http://localhost:56632/enterprise/presentation?organizationId=00000000-0000-4000-8000-000000000201&dataMode=demo&presentationSession=828ed404-1d8e-46c2-ae1e-8bdd94d52d64&dataset=enterprise-presentation%2F2026-10-v1&presentationCase=CS-G03&edit=1&followupActualCostLedgerRevision=960cd891-a169-45df-b169-52f8056076b6"
+}

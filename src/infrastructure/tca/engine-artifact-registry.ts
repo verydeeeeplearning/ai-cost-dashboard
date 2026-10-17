@@ -1,4 +1,12 @@
+import {
+  evaluateArchivedTca as evaluate44Tca,
+  normalizeArchivedTcaScenario as normalize44Tca,
+} from './archives/tca-44ec57.mjs'
 import 'server-only'
+import {
+  evaluateArchivedTca as evaluate449971Tca,
+  normalizeArchivedTcaScenario as normalize449971Tca,
+} from './archives/tca-449971.mjs'
 import {
   evaluateArchivedTca as evaluateB376Tca,
   normalizeArchivedTcaScenario as normalizeB376Tca,
@@ -42,7 +50,13 @@ import {
   evaluateArchivedTca as evaluate11aTca,
   normalizeArchivedTcaScenario as normalize11aTca,
 } from './archives/tca-11a0b9.mjs'
+import {
+  evaluateArchivedTca as evaluate63Tca,
+  normalizeArchivedTcaScenario as normalize63Tca,
+} from './archives/tca-63f660.mjs'
 
+export const ARCHIVED_63_TCA_ARTIFACT_HASH =
+  '63f660212a7cc4428d640dd9a96fc3da4acea8a60efa371f79df1caa59f781e3'
 export const ARCHIVED_11A_TCA_ARTIFACT_HASH =
   '11a0b9c3f12b5b933bebd5461c3963c303c916ad171d5647a34379576b40f42b'
 export const ARCHIVED_A906_TCA_ARTIFACT_HASH =
@@ -59,6 +73,8 @@ export const ARCHIVED_TCA_ARTIFACT_HASH =
 export const ARCHIVED_95FE_TCA_ARTIFACT_HASH =
   '95fe799e6dd1df97f220770cea85ada3b581120b59c059346b5ce0127b5a7968'
 export const KNOWN_TCA_ARTIFACT_HASHES = [
+  '449971f17ad5ec5757bea2ec0a7404999e00e5f1436cc4a696f0e832bdc27447',
+  '44ec57a65310b69275d2d4c41b47585677b7ae17ff213bdba27b0a20331fd050',
   'b376610380b918c5be8a91f334d9fad9d9cce5e24dcc409c1534e644b2156ac8',
   'c613be657d102d873a4a080caa21adfda831a82f3627e0df09d0168ea0aef48f',
   'e2b887b09c54fe6b3ace2cfcc1fbff32588d161740f7054df4046612ff924ff5',
@@ -70,10 +86,15 @@ export const KNOWN_TCA_ARTIFACT_HASHES = [
   ARCHIVED_979_TCA_ARTIFACT_HASH,
   ARCHIVED_953_TCA_ARTIFACT_HASH,
   ARCHIVED_11A_TCA_ARTIFACT_HASH,
+  ARCHIVED_63_TCA_ARTIFACT_HASH,
 ] as const
 
 /** 보관된 정확 버전만 선택한다. 파일 경로나 임의 모듈을 요청값에서 해석하지 않는다. */
 function engine(artifactHash: string | undefined) {
+  if (artifactHash === '449971f17ad5ec5757bea2ec0a7404999e00e5f1436cc4a696f0e832bdc27447')
+    return { evaluate: evaluate449971Tca, normalize: normalize449971Tca }
+  if (artifactHash === '44ec57a65310b69275d2d4c41b47585677b7ae17ff213bdba27b0a20331fd050')
+    return { evaluate: evaluate44Tca, normalize: normalize44Tca }
   if (artifactHash === 'b376610380b918c5be8a91f334d9fad9d9cce5e24dcc409c1534e644b2156ac8')
     return { evaluate: evaluateB376Tca, normalize: normalizeB376Tca }
   if (artifactHash === 'c613be657d102d873a4a080caa21adfda831a82f3627e0df09d0168ea0aef48f')
@@ -90,6 +111,8 @@ function engine(artifactHash: string | undefined) {
     return { evaluate: evaluate95feTca, normalize: normalize95feTca }
   if (artifactHash === ARCHIVED_979_TCA_ARTIFACT_HASH)
     return { evaluate: evaluate979Tca, normalize: normalize979Tca }
+  if (artifactHash === ARCHIVED_63_TCA_ARTIFACT_HASH)
+    return { evaluate: evaluate63Tca, normalize: normalize63Tca }
   if (artifactHash === TCA_ENGINE_ARTIFACT_HASH)
     return { evaluate: evaluateTca, normalize: normalizeTcaScenario }
   if (artifactHash === ARCHIVED_953_TCA_ARTIFACT_HASH)

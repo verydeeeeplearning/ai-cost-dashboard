@@ -36,6 +36,30 @@ const observationSpec = (afterRevision = false, beforeRevision = false) =>
 
 /** 감사 기록에 허용하는 동작과 필드의 단일 정의다. */
 export const AUDIT_ACTION_SPECS = {
+  'enterprise.followup_comparison_recorded': spec(
+    'enterprise_followup_comparison',
+    ['evaluationRunId', 'fingerprint', 'syntheticDependency'],
+    false,
+    true,
+  ),
+  'enterprise.application_coverage_recorded': spec(
+    'enterprise_application_coverage',
+    ['executionObservationRevisionId', 'sourceFactRevisionId', 'syntheticDependency'],
+    false,
+    true,
+  ),
+  'enterprise.value_attribution_recorded': spec(
+    'enterprise_value_attribution',
+    ['comparisonId', 'valueClaimRevisionId', 'syntheticDependency'],
+    false,
+    true,
+  ),
+  'enterprise.decision_monitor_registered': spec(
+    'enterprise_decision_monitor',
+    ['conditionRevisionId', 'policyHash', 'syntheticDependency'],
+    false,
+    true,
+  ),
   'enterprise.execution_plan_changed': spec(
     'enterprise_execution_plan',
     ['revisionId', 'generation', 'state'],
@@ -61,6 +85,12 @@ export const AUDIT_ACTION_SPECS = {
     true,
   ),
   'enterprise.quality_binding_registered': spec('enterprise_quality_binding', [], false, true),
+  'enterprise.payment_classification_recorded': spec(
+    'enterprise_payment_classification',
+    ['evaluationRunId', 'fingerprint', 'lineCount'],
+    false,
+    true,
+  ),
   'enterprise.quality_binding_withdrawn': spec('enterprise_quality_binding', [], true, true),
   'enterprise.analysis_model_fixed': spec(
     'enterprise_analysis_model',
@@ -301,6 +331,7 @@ export const AUDIT_ACTION_SPECS = {
     false,
     true,
   ),
+  'enterprise.organizational_unit.registered': spec('enterprise_organizational_unit', ['dataMode']),
   'enterprise.service.revised': spec('enterprise_service', ['fields', 'generation'], true, true),
   'enterprise.decision_evaluated': spec('decision_evaluation', [
     'runId',
@@ -637,12 +668,39 @@ const ENTERPRISE_AUDIT_DETAILS = {
       ),
     notify: (v: unknown) => typeof v === 'boolean',
   },
+  'enterprise.followup_comparison_recorded': {
+    evaluationRunId: uuid,
+    fingerprint: hash,
+    syntheticDependency: (v: unknown) => v === true,
+  },
+  'enterprise.application_coverage_recorded': {
+    executionObservationRevisionId: uuid,
+    sourceFactRevisionId: uuid,
+    syntheticDependency: (v: unknown) => v === true,
+  },
+  'enterprise.value_attribution_recorded': {
+    comparisonId: uuid,
+    valueClaimRevisionId: uuid,
+    syntheticDependency: (v: unknown) => v === true,
+  },
+  'enterprise.decision_monitor_registered': {
+    conditionRevisionId: uuid,
+    policyHash: hash,
+    syntheticDependency: (v: unknown) => v === true,
+  },
   'enterprise.quality_binding_registered': {},
+  'enterprise.payment_classification_recorded': {
+    evaluationRunId: uuid,
+    fingerprint: hash,
+    lineCount: count,
+  },
   'enterprise.quality_binding_withdrawn': {},
   'enterprise.analysis_model_fixed': {
     dataMode: revisionDetails.dataMode,
     modelPolicy: (value: unknown) =>
-      value === 'decision-analysis-model/1' || value === 'decision-analysis-model/2',
+      value === 'decision-analysis-model/1' ||
+      value === 'decision-analysis-model/2' ||
+      value === 'decision-analysis-model/3',
     temporalPolicy: (value: unknown) => value === 'snapshot_reference',
   },
   'enterprise.analysis_job_requested': {
@@ -816,6 +874,9 @@ const ENTERPRISE_AUDIT_DETAILS = {
     dataMode: (value: unknown) => value === 'demo' || value === 'customer',
   },
   'enterprise.service.revised': { fields, generation },
+  'enterprise.organizational_unit.registered': {
+    dataMode: (value: unknown) => value === 'demo' || value === 'customer',
+  },
   'enterprise.decision_evaluated': {
     runId: uuid,
     inputHash: hash,
@@ -900,6 +961,11 @@ export function isValidEnterpriseAuditReferences(
   const specification = AUDIT_ACTION_SPECS[action]
   const before = input.beforeRevisionId ?? null
   const after = input.afterRevisionId ?? null
+  if (
+    action === 'enterprise.decision_monitor_registered' &&
+    (after !== input.targetId || before !== null)
+  )
+    return false
   return (
     uuid(input.targetId) &&
     (specification.beforeRevision ? uuid(before) : before === null || uuid(before)) &&

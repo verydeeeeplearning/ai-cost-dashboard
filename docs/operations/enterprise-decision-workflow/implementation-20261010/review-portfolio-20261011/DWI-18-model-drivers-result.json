@@ -1,0 +1,52 @@
+{
+  "status": "source_frozen_scoped_green_global_type_external_pending",
+  "conditionalModel": true,
+  "causalAttribution": false,
+  "unknownCache": "null",
+  "newMigration": false,
+  "engineArtifactChanged": false,
+  "unit": {
+    "run": "dwi18-reference-unit-15",
+    "tests": 18,
+    "passed": true
+  },
+  "sql": {
+    "run": "dwi18-model-receipt-sql-green-22",
+    "fixtures": 1,
+    "tests": 1,
+    "passed": true,
+    "scope": "normal prior/current evaluation options to persisted HTTP job receipt"
+  },
+  "lint": "dwi18-model-receipt-lint-24",
+  "format": [
+    "dwi18-reference-format-13",
+    "dwi18-reference-format-17",
+    "dwi18-model-purpose-format-21"
+  ],
+  "globalType": {
+    "run": "dwi18-model-receipt-type-23",
+    "ownedErrors": 0,
+    "passed": false,
+    "externalFailure": "root routing RED searchParams props, since fixed by root"
+  },
+  "sourceHashes": {
+    "src/application/enterprise/decision-model-api-drivers.ts": "c3934994e74bca71e2a8a2204844e93a4ad7047648b9f3a9f87ee1fe7d5dc1ef",
+    "src/application/enterprise/read-decision-model-api-drivers.ts": "a5f6b8864154cc32c9ee0cfdea812142d5c00ec34eec84294e0f32c55789bf7c",
+    "src/application/enterprise/use-cases/hydrate-decision-cost-graphs.ts": "737420a25f7aa8d9b75ba3b3f987933a3e05e2757379a6ee7484bafacf3c3764",
+    "src/presentation/enterprise/decision-analysis-graphs.tsx": "098a9c26d4d8eeb0fee51a6366c735adab2dd14eb124e05f0ab5e6968a0aa23a",
+    "test/unit/application/enterprise/decision-model-api-drivers.test.ts": "6332d7700f976cfc6ed602853d33183ef54a156e786cadcab9c8cdc1238dc8e3",
+    "test/unit/application/enterprise/read-decision-model-api-drivers.test.ts": "db1c6bbd2826c0f88c58b745dd52c2933f32f59a8a26b8a9328bd3e30856d23f",
+    "test/unit/presentation/enterprise/decision-analysis-graphs.test.tsx": "a815dd24fab65613b73f0ae90c243d09513958eb5785dcc3698ac532f59f1dfb",
+    "test/integration/application/enterprise/decision-model-api-driver-flow.test.ts": "34ba6d00b346d5d35393d25b7555fc294e13905dea737fa758778efdabf876c7",
+    "test/integration/application/enterprise/hydrate-decision-cost-graphs.test.ts": "85ac8bef0018215797ce5ddfdcc0048fbe7ea5e8ce700d434032bf0d6d0b50f4",
+    "docs/operations/enterprise-decision-workflow/implementation-20261010/review-portfolio-20261011/DWI-18-model-drivers.md": "072231290d79d3375fd473fd91f7882913b03fd01db1035675f07a3cc8e67ae7",
+    "src/application/enterprise/use-cases/resolve-decision-analysis-job.ts": "b8c285654c28211652001fbff8d3c55165f8b35daa3acda5cf2a848e0217d8a0",
+    "test/unit/application/enterprise/resolve-decision-cost-model-access.test.ts": "02c057488ed85aa122bc9228ef5c2c2fa75af18db8ed9a2bb8f3f1ca51842de6"
+  },
+  "purposeRegression": {
+    "red": "dwi18-model-purpose-red-19",
+    "failed": 2,
+    "green": "dwi18-model-purpose-green-20",
+    "passed": 3
+  }
+}

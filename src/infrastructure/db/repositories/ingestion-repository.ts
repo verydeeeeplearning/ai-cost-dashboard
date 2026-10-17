@@ -25,6 +25,7 @@ const scopeOf = (organizationId: string | null): ReferenceScope =>
   organizationId === null ? { kind: 'public' } : { kind: 'organization', organizationId }
 
 interface RunRow {
+  attempt_count: number
   model_mapping_alias_ids: string[] | null
   cursor: string | null
   model_mapping_release_id: string | null
@@ -44,6 +45,7 @@ interface RunRow {
   finished_at: Date | string | null
 }
 const runOf = (row: RunRow): IngestionRunRecord => ({
+  attemptCount: Number(row.attempt_count),
   ...(row.model_mapping_alias_ids === null
     ? {}
     : { modelMappingAliasIds: row.model_mapping_alias_ids }),
@@ -403,10 +405,13 @@ export class DrizzleIngestionRepository implements IngestionRepository {
   }
 
   async addEvidence(evidence: NewEvidence): Promise<EvidenceRecord> {
+    await this.database.execute(
+      sql`insert into source_evidence_blobs(scope_key,raw_hash,raw_bytes,byte_length) values(${scopeKeyOf(evidence.scope)},${evidence.rawHash},${Buffer.from(evidence.bytes)},${evidence.byteLength}) on conflict(scope_key,raw_hash) do nothing`,
+    )
     const inserted = await this.database.execute(sql`insert into source_evidence
-      (id,source_id,run_id,scope_key,organization_id,source_url,page_index,raw_hash,raw_bytes,byte_length,content_type,observed_at,parser_version,safe_response_metadata)
+      (id,source_id,run_id,scope_key,organization_id,source_url,page_index,raw_hash,raw_bytes,raw_blob_hash,byte_length,content_type,observed_at,parser_version,safe_response_metadata)
       values (${evidence.id},${evidence.sourceId},${evidence.runId},${scopeKeyOf(evidence.scope)},${organizationOf(evidence.scope)},
-        ${evidence.sourceUrl},${evidence.pageIndex},${evidence.rawHash},${Buffer.from(evidence.bytes)},${evidence.byteLength},
+        ${evidence.sourceUrl},${evidence.pageIndex},${evidence.rawHash},null,${evidence.rawHash},${evidence.byteLength},
         ${evidence.contentType},${evidence.observedAt},${evidence.parserVersion},${JSON.stringify(evidence.safeResponseMetadata)}::jsonb)
       on conflict (run_id,page_index,raw_hash) do nothing
       returning ${EVIDENCE_COLUMNS}`)

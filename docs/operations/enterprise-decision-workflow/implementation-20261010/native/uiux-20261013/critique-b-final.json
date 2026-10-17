@@ -1,0 +1,57 @@
+{
+  "assessment": "B",
+  "independent": true,
+  "readAssessmentA": false,
+  "readPriorCritiques": false,
+  "detector": {
+    "exitCode": 0,
+    "count": 0,
+    "findings": [],
+    "ruleCounts": {},
+    "locations": [],
+    "invocations": 1,
+    "scope": [
+      "src/presentation/enterprise",
+      "src/app/enterprise/server/server-investment-panel.tsx"
+    ],
+    "markupFileCount": 51,
+    "stdout": "detector-b-final.stdout.json",
+    "stderr": "detector-b-final.stderr.txt",
+    "falsePositives": []
+  },
+  "browser": {
+    "newTabAttempted": true,
+    "error": "Browser is not available: iab",
+    "inventory": {
+      "apps": [],
+      "browsers": []
+    },
+    "mutationPreflight": "unavailable_no_browser",
+    "overlay": false,
+    "consoleFindings": null,
+    "detectorLiveServerStarted": false,
+    "bootstrapGet": "success_then_connection_refused_on_later_attempt",
+    "livePagesVerified": false,
+    "fallback": "six_existing_pngs_and_current_source"
+  },
+  "manualCandidates": [
+    {
+      "severity": "P2",
+      "screen": "X01",
+      "issue": "평가 식별 ISO 기간 잘림과 여러 줄 설명",
+      "source": "decision-portfolio-screen.tsx:119"
+    },
+    {
+      "severity": "P2",
+      "screen": "S/X01",
+      "issue": "390px 첫 입력까지 긴 셸·안내 영역",
+      "basis": "existing PNG only"
+    }
+  ],
+  "testsRun": false,
+  "buildRun": false,
+  "serverStarted": false,
+  "customerConnected": false,
+  "postRequests": false,
+  "slug": "src-presentation-enterprise"
+}

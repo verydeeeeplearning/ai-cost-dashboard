@@ -3,6 +3,7 @@ import type { DecisionCostGraphsDto } from '../decision-cost-graphs'
 import type { DecisionWorkItemListDto } from './decision-work-items'
 
 export interface DecisionHomeCaseLink {
+  readonly contractVersion?: 'token-supply-chain/1'
   readonly name: string
   readonly purpose: string
   readonly caseId: string

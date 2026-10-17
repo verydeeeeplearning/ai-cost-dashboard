@@ -44,6 +44,11 @@ export const ENTERPRISE_DOCUMENT_CONTRACTS = Object.freeze([
     engineVersion: 'enterprise-portfolio-1.0.0',
   },
   {
+    format: 'ai-cost-dashboard/portfolio-evaluation',
+    version: 2,
+    engineVersion: 'enterprise-portfolio-2.0.0',
+  },
+  {
     format: 'ai-cost-dashboard/economic-evaluation',
     version: 1,
     engineVersion: 'enterprise-economic-1.0.0',
@@ -64,6 +69,8 @@ export function parseEnterpriseStoredDocument(raw: unknown): EnterpriseStoredDoc
     if (header.version === 1 || header.version === 2) return parseResultDocument(raw)
     if (header.version === 3) return parseTcaResultDocument(raw)
   }
+  if (header.format === 'ai-cost-dashboard/portfolio-evaluation' && header.version === 2)
+    return parsePortfolioEvaluationDocument(raw)
   if (header.version === 1)
     switch (header.format) {
       case 'ai-cost-dashboard/decision-workflow-evaluation':

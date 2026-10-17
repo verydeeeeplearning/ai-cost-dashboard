@@ -1,0 +1,302 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |dom| test/unit/presentation/enterprise/decision-followup-screen.test.tsx (7 tests | 1 failed) 708ms
+   × 선택만 있고 실행 증거가 없으면 성과 완료로 표시하지 않습니다 195ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/decision-followup-screen.test.tsx > 선택만 있고 실행 증거가 없으면 성과 완료로 표시하지 않습니다
+TestingLibraryElementError: Found multiple elements with the role "link" and name "같은 결정의 검토 근거"
+
+Here are the matching elements:
+
+Ignored nodes: comments, script, style
+[36m<a[39m
+  [33mclass[39m=[32m"_button_ab6d17"[39m
+  [33mhref[39m=[32m"/fixed-review"[39m
+[36m>[39m
+  [0m같은 결정의 검토 근거[0m
+[36m</a>[39m
+
+Ignored nodes: comments, script, style
+[36m<a[39m
+  [33mclass[39m=[32m"_button_ab6d17"[39m
+  [33mhref[39m=[32m"/fixed-review"[39m
+[36m>[39m
+  [0m같은 결정의 검토 근거[0m
+[36m</a>[39m
+
+(If this is intentional, then use the `*AllBy*` variant of the query (like `queryAllByText`, `getAllByText`, or `findAllByText`)).
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"_stack_ab6d17 _workspace_d42619"[39m
+    [36m>[39m
+      [36m<section[39m
+        [33maria-label[39m=[32m"현재 적용과 관측 상태"[39m
+        [33mclass[39m=[32m"_summary_d42619"[39m
+      [36m>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"_eyebrow_d42619"[39m
+        [36m>[39m
+          [0m실행 후 확인 · 고정 선택[0m
+        [36m</p>[39m
+        [36m<h2>[39m
+          [0m대안 비교[0m
+        [36m</h2>[39m
+        [36m<dl[39m
+          [33mclass[39m=[32m"_facts_d42619"[39m
+        [36m>[39m
+          [36m<div>[39m
+            [36m<dt>[39m
+              [0m선택 이유[0m
+            [36m</dt>[39m
+            [36m<dd>[39m
+              [0m고정 합성 선택[0m
+            [36m</dd>[39m
+          [36m</div>[39m
+          [36m<div>[39m
+            [36m<dt>[39m
+              [0m적용 증거[0m
+            [36m</dt>[39m
+            [36m<dd>[39m
+              [0m적용 증거 대기[0m
+            [36m</dd>[39m
+          [36m</div>[39m
+          [36m<div>[39m
+            [36m<dt>[39m
+              [0m계획·관측 비교[0m
+            [36m</dt>[39m
+            [36m<dd>[39m
+              [0m고정 비교 대기[0m
+            [36m</dd>[39m
+          [36m</div>[39m
+        [36m</dl>[39m
+        [36m<p>[39m
+          [0m승인 기록만으로 실제 적용이나 실현 성과를 완료로 표시하지 않습니다.[0m
+        [36m</p>[39m
+        [36m<a[39m
+          [33mclass[39m=[32m"_button_ab6d17"[39m
+          [33mhref[39m=[32m"/fixed-review"[39m
+        [36m>[39m
+          [0m같은 결정의 검토 근거[0m
+        [36m</a>[39m
+      [36m</section>[39m
+      [36m<section[39m
+        [33maria-label[39m=[32m"선택·승인·적용·관측"[39m
+        [33mclass[39m=[32m"_panel_ab6d17 "[39m
+      [36m>[39m
+        [36m<h2>[39m
+          [0m선택·승인·적용·관측[0m
+        [36m</h2>[39m
+        [36m<p>[39m
+          [0m대안 비교[0m
+        [36m</p>[39m
+        [36m<a[39m
+          [33mclass[39m=[32m"_button_ab6d17"[39m
+          [33mhref[39m=[32m"/fixed-review"[39m
+        [36m>[39m
+          [0m같은 결정의 검토 근거[0m
+        [36m</a>[39m
+        [36m<div[39m
+          [33maria-label[39m=[32m"결정 이후의 진행 단계 가로 스크롤"[39m
+          [33mclass[39m=[32m"_tableScroll_ab6d17"[39m
+          [33mrole[39m=[32m"region"[39m
+          [33mtabindex[39m=[32m"0"[39m
+        [36m>[39m
+          [36m<table[39m
+            [33maria-label[39m=[32m"결정 이후의 진행 단계"[39m
+            [33mclass[39m=[32m"_table_ab6d17"[39m
+          [36m>[39m
+            [36m<thead>[39m
+              [36m<tr>[39m
+                [36m<th[39m
+                  [33mscope[39m=[32m"col"[39m
+                [36m>[39m
+                  [0m단계[0m
+                [36m</th>[39m
+                [36m<th[39m
+                  [33mscope[39m=[32m"col"[39m
+                [36m>[39m
+                  [0m상태[0m
+                [36m</th>[39m
+                [36m<th[39m
+                  [33mscope[39m=[32m"col"[39m
+                [36m>[39m
+                  [0m확인 범위[0m
+                [36m</th>[39m
+              [36m</tr>[39m
+            [36m</thead>[39m
+            [36m<tbody>[39m
+              [36m<tr>[39m
+                [36m<th[39m
+                  [33mdata-label[39m=[32m"단계"[39m
+                  [33mscope[39m=[32m"row"[39m
+                [36m>[39m
+                  [0m선택[0m
+                [36m</th>[39m
+                [36m<td[39m
+                  [33mdata-label[39m=[32m"상태"[39m
+                [36m>[39m
+                  [0m2026. 10. 11. 오전 12:00[0m
+                [36m</td>[39m
+                [36m<td[39m
+                  [33mdata-label[39m=[32m"확인 범위"[39m
+                [36m>[39m
+                  [0m고정 합성 선택[0m
+                [36m</td>[39m
+              [36m</tr>[39m
+              [36m<tr>[39m
+                [36m<th[39m
+                  [33mdata-label[39m=[32m"단계"[39m
+                  [33mscope[39m=[32m"row"[39m
+                [36m>[39m
+                  [0m투자 승인[0m
+                [36m</th>[39m
+                [36m<td[39m
+                  [33mdata-label[39m=[32m"상태"[39m
+                [36m>[39m
+                  [0m같은 평가의 승인 기록 없음[0m
+                [36m</td>[39m
+                [36m<td[39m
+                  [33mdata-label[39m=[32m"확인 범위"[39m
+                [36m>[39m
+                  [0m실제 적용과 별도 기록입니다.[0m
+                [36m</td>[39m
+              [36m</tr>[39m
+            [36m</tbody>[39m
+          [36m</table>[39m
+        [36m</div>[39m
+        [36m<p>[39m
+          [0m실행 계획이 아직 없습니다.[0m
+        [36m</p>[39m
+      [36m</section>[39m
+      [36m<section[39m
+        [33maria-label[39m=[32m"같은 범위의 계획과 관측 비교"[39m
+        [33mclass[39m=[32m"_panel_ab6d17 "[39m
+      [36m>[39m
+        [36m<h2>[39m
+          [0m같은 범위의 계획과 관측 비교[0m
+        [36m</h2>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"_stack_8e1a84 _form_ab6d17"[39m
+        [36m>[39m
+          [36m<label>[39m
+            [0m고정 비교 자료[0m
+            [36m<select[39m
+              [33mdisabled[39m=[32m""[39m
+            [36m>[39m
+              [36m<option[39m
+                [33mvalue[39m=[32m""[39m
+              [36m>[39m
+                [0m비교 자료 선택 전 · 미확인[0m
+              [36m</option>[39m
+            [36m</select>[39m
+          [36m</label>[39m
+        [36m</div>[39m
+        [36m<p>[39m
+          [0m실행 시스템과 관측 자료에서 저장된 비교를 선택합니다. 아직 도착하지 않은 자료는 미확인 상태로 남습니다.[0m
+        [36m</p>[39m
+      [36m</section>[39m
+      [36m<section[39m
+        [33maria-label[39m=[32m"운영 변화와 가치 확인"[39m
+        [33mclass[39m=[32m"_panel_ab6d17 "[39m
+      [36m>[39m
+        [36m<h2>[39m
+          [0m운영 변화와 가치 확인[0m
+        [36m</h2>[39m
+        [36m<p>[39m
+          [0m확보한 작업 시간과 재배치, 잠재 가치, 현금 감소, 재무 확인을 각각 판단합니다.[0m
+        [36m</p>[39m
+        [36m<p>[39m
+          [0m확보한 작업 시간 미확인 · 같은 범위의 기준과 관측 자료가 필요합니다.[0m
+        [36m</p>[39m
+        [36m<p>[39m
+          [0m재배치 계획 미확인 · [0m
+          [0m같은 관측 자료에 고정된 재배치 계획이 필요합니다.[0m
+        [36m</p>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"_notice_ab6d17"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"24"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-linecap[39m=[32m"round"[39m
+            [33mstroke-linejoin[39m=[32m"round"[39m
+            [33mstroke-width[39m=[32m"1.5"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"24"[39m
+          [36m>[39m
+            [36m<circle[39m
+              [33mcx[39m=[32m"12"[39m
+              [33mcy[39m=[32m"12"[39m
+              [33mr[39m=[32m"10"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M12 11v6m0-10v1"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+          [36m<div>[39m
+            [36m<strong>[39m
+              [0m합성 자료의 가치 검토[0m
+            [36m</strong>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"_noticeBody_ab6d17"[39m
+            [36m>[39m
+              [0m실현 현금과 재무 확정으로 계산하지 않습니다.[0m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<p>[39m
+          [0m이 비교에 고정한 가치 검토가 없습니다. 미확인 금액은 0으로 표시하지 않습니다.[0m
+        [36m</p>[39m
+      [36m</section>[39m
+      [36m<section[39m
+        [33maria-label[39m=[32m"유지·확대·축소를 위한 후속 검토"[39m
+        [33mclass[39m=[32m"_panel_ab6d17 "[39m
+      [36m>[39m
+        [36m<h2>[39m
+          [0m유지·확대·축소를 위한 후속 검토[0m
+        [36m</h2>[39m
+        [36m<p>[39m
+          [0m현재 접근 가능한 후속 검토가 없습니다.[0m
+        [36m</p>[39m
+        [36m<a[39m
+          [33mclass[39m=[32m"_button_ab6d17"[39m
+          [33mhref[39m=[32m"/decision-home"[39m
+        [36m>[39m
+          [0m후속 검토와 담당 업무 확인[0m
+        [36m</a>[39m
+        [36m<p>[39m
+          [0m조건 도달은 검토를 시작할 근거입니다. 이전 선택·투자 승인·실적을 바꾸지 않습니다.[0m
+        [36m</p>[39m
+      [36m</section>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ Object.getElementError node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ getElementError node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:20:35
+ ❯ getMultipleElementsFoundError node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:23:10
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:55:13
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ test/unit/presentation/enterprise/decision-followup-screen.test.tsx:94:17
+     92|   expect(screen.getByText('비교 자료 선택 전 · 미확인')).toBeInTheDocument()
+     93|   expect(screen.queryByRole('figure')).toBeNull()
+     94|   expect(screen.getByRole('link', { name: '같은 결정의 검토 근거' })).toHaveAtt…
+       |                 ^
+     95|     'href',
+     96|     '/fixed-review',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  1 failed | 27 passed (28)
+   Start at  14:50:36
+   Duration  5.93s (environment 31%, tests 31%, transform 21%, setup 10%, import 6%)
+

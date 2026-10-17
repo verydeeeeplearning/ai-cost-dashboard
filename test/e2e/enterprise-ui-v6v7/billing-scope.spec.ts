@@ -1,15 +1,31 @@
-import { test, expect, type APIRequestContext } from '@playwright/test'
+import {
+  enterpriseUiOrigin,
+  enterpriseUiOutputRoot,
+} from '../../support/enterprise-ui-runtime-paths'
+import { test, expect, type APIRequestContext, type Locator } from '@playwright/test'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 const headers = { Authorization: 'Bearer synthetic-session', 'x-ui-next-http': '1' },
   base = '/api/organizations/00000000-0000-4000-8000-000000000201/enterprise',
   disabled = process.env.ENTERPRISE_UI_BILLING_TEST === 'disabled',
   output = resolve(
-    process.env.ENTERPRISE_UI_REPAIR_OUTPUT ?? 'output/enterprise-ui-v6v7/j07-followup/browser',
+    enterpriseUiOutputRoot('output/enterprise-ui-v6v7/j07-followup/browser'),
     'billing-scope',
   )
 async function stats(request: APIRequestContext) {
   return (await request.get('/__ui-fixture/stats', { headers })).json()
+}
+async function expectErrorDetails(panel: Locator, expected: string) {
+  await expect(panel.getByRole('alert')).toBeVisible()
+  const details = panel.locator('details').filter({ hasText: expected })
+  await expect(details).toHaveCount(1)
+  await expect(details).not.toHaveAttribute('open', '')
+  await details
+    .locator('summary')
+    .filter({ hasText: /^오류 상세$/ })
+    .click()
+  await expect(details).toHaveAttribute('open', '')
+  await expect(details).toContainText(expected)
 }
 test('J07 writer 비활성 actual Next422는 청구 저장을 만들지 않는다', async ({ page, request }) => {
   test.skip(!disabled, 'writer 비활성 격리 process')
@@ -21,8 +37,15 @@ test('J07 writer 비활성 actual Next422는 청구 저장을 만들지 않는�
     panel.getByRole('button', { name: '청구 미리보기 저장 확인', exact: true }),
   ).toBeEnabled()
   await panel.getByRole('button', { name: '청구 미리보기 저장 확인', exact: true }).click()
+  const rejected = page.waitForResponse(
+    (response) =>
+      response.request().method() === 'POST' &&
+      new URL(response.url()).pathname === `${base}/billing-demo-imports`,
+  )
   await page.getByRole('button', { name: '청구 단계 저장', exact: true }).click()
-  await expect(panel.getByRole('alert')).toContainText('HTTP 422')
+  const disabledResponse = await rejected
+  expect(disabledResponse.status(), await disabledResponse.text()).toBe(422)
+  await expectErrorDetails(panel, 'HTTP 422')
   const after = (await stats(request)).counts
   // 거부 응답의 공통 멱등 기록은 남지만 업무 저장·head·감사는 증가하지 않습니다.
   const { completed_keys: beforeKeys, ...beforeBusiness } = before.counts
@@ -140,8 +163,20 @@ test('J07 청구 서버 import·명시정정·mapping CAS·현재head 비교·�
   await save.click()
   await expect(panel.getByTestId('billing-import')).toContainText('previewed')
   await panel.getByRole('button', { name: '청구 확정·정정 확인', exact: true }).click()
+  const correctedImport = await page.evaluate(() =>
+    sessionStorage.getItem('enterprise-server-ref:billingImport'),
+  )
+  expect(correctedImport).not.toBeNull()
+  const rejected = page.waitForResponse(
+    (response) =>
+      response.request().method() === 'POST' &&
+      new URL(response.url()).pathname === `/api/billing/imports/${correctedImport}/confirm`,
+  )
   await save.click()
-  await expect(panel.getByRole('alert')).toContainText('HTTP 409')
+  const conflictResponse = await rejected
+  expect(conflictResponse.status(), await conflictResponse.text()).toBe(409)
+  await expect(panel.getByRole('alert')).toContainText('다른 변경이 있습니다.')
+  await expectErrorDetails(panel, 'HTTP 409')
   expect((await stats(request)).counts.review_signals).toBe(countsAfterBase.review_signals)
   await panel.getByRole('button', { name: '현재 권한으로 청구 다시 조회', exact: true }).click()
   await expect(panel.getByTestId('billing-import')).toContainText('previewed')
@@ -200,14 +235,18 @@ test('J07 청구 서버 import·명시정정·mapping CAS·현재head 비교·�
   expect(afterCorrection.baselines).toBe(before.counts.baselines)
   const confirmed = network.filter((n) => n.path.endsWith('/confirm')).at(-1)!
   const replay = await request.post(confirmed.path, {
-    headers: { ...headers, Origin: 'http://localhost:3192', 'Idempotency-Key': confirmed.key! },
+    headers: {
+      ...headers,
+      Origin: enterpriseUiOrigin(3192, 'localhost'),
+      'Idempotency-Key': confirmed.key!,
+    },
     data: confirmed.body,
   })
   expect(replay.status()).toBe(200)
   expect((await stats(request)).counts).toEqual(afterCorrection)
   await request.post('/__ui-fixture/control', { headers, data: { memberStatus: 'removed' } })
   await panel.getByRole('button', { name: '현재 권한으로 청구 다시 조회', exact: true }).click()
-  await expect(panel.getByRole('alert')).toContainText('HTTP 404')
+  await expectErrorDetails(panel, 'HTTP 404')
   await expect(panel.getByTestId('billing-comparison')).toHaveCount(0)
   await expect(panel.getByTestId('billing-mapping')).toHaveCount(0)
   await request.post('/__ui-fixture/control', { headers, data: { memberStatus: 'active' } })
@@ -223,7 +262,7 @@ test('J07 청구 서버 import·명시정정·mapping CAS·현재head 비교·�
     ).status(),
   ).toBe(200)
   await panel.getByRole('button', { name: '선택 범위 청구 비교 새 조회', exact: true }).click()
-  await expect(panel.getByRole('alert')).toContainText('VALIDATION_BLOCKED · HTTP 422')
+  await expectErrorDetails(panel, 'VALIDATION_BLOCKED · HTTP 422')
   await expect(panel.getByTestId('billing-comparison')).toHaveCount(0)
   await panel.getByRole('button', { name: '이전 고정 청구 범위 조회', exact: true }).click()
   await expect(panel.getByTestId('billing-historical')).toContainText(originalRevision!)
@@ -257,7 +296,8 @@ test('J07 청구 서버 import·명시정정·mapping CAS·현재head 비교·�
   await page.setViewportSize({ width: 390, height: 844 })
   await page.reload()
   await expect(panel.getByTestId('billing-comparison')).toContainText('같은 범위 청구 30 USD')
-  await page.getByRole('link', { name: '업무·검토 요약', exact: true }).click()
+  await page.getByRole('button', { name: '전사 메뉴', exact: true }).click()
+  await page.getByRole('link', { name: '결정 현황', exact: true }).click()
   await page.waitForURL('**/screens/overview*')
   await page.goBack()
   await expect(panel.getByTestId('billing-comparison')).toContainText('같은 범위 청구 30 USD')

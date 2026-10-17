@@ -1,0 +1,28 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/application/enterprise/read-decision-followup.test.ts (5 tests | 1 failed) 54ms
+   × 투자 후보에만 포함되고 선택되지 않은 대안의 승인은 가져오지 않습니다 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/application/enterprise/read-decision-followup.test.ts > 투자 후보에만 포함되고 선택되지 않은 대안의 승인은 가져오지 않습니다
+TypeError: Cannot read properties of undefined (reading 'fingerprint')
+ ❯ ReadDecisionFollowup.project src/application/enterprise/use-cases/read-decision-followup.ts:111:41
+    109|             portfolioId: revision.entityId,
+    110|             evaluationId: fixed.id,
+    111|             fingerprint: fixed.document.fingerprint,
+       |                                         ^
+    112|             limit: 1,
+    113|           },
+ ❯ ReadDecisionFollowup.execute src/application/enterprise/use-cases/read-decision-followup.ts:167:19
+ ❯ test/unit/application/enterprise/read-decision-followup.test.ts:106:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  23:33:02
+   Duration  682ms (transform 72%, import 17%, tests 10%, worker 1%)
+

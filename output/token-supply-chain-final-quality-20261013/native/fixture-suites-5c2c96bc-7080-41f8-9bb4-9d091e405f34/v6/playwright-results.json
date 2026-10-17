@@ -1,0 +1,100 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\node_modules\\.pnpm\\@playwright+test@1.63.0\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--config",
+      "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\fixture-stage.config.ts"
+    ],
+    "configFile": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\fixture-stage.config.ts",
+    "rootDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {},
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/output/token-supply-chain-final-quality-20261013/native/fixture-suites-5c2c96bc-7080-41f8-9bb4-9d091e405f34/v6/browser",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {},
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "enterprise-ui-v6v7/baseline-mapping.spec.ts",
+          "enterprise-ui-v6v7/boundaries.spec.ts",
+          "enterprise-ui-v6v7/budget-link-journey.spec.ts",
+          "enterprise-ui-v6v7/journeys.spec.ts",
+          "enterprise-ui-v6v7/keyboard-fields.spec.ts",
+          "enterprise-ui-v6v7/native-zoom.spec.ts",
+          "enterprise-ui-v6v7/operations-policy.spec.ts",
+          "enterprise-ui-v6v7/product-conditions.spec.ts",
+          "enterprise-ui-v6v7/product-revenue.spec.ts",
+          "enterprise-ui-v6v7/project-budget.spec.ts",
+          "enterprise-ui-v6v7/repair.spec.ts",
+          "enterprise-ui-v6v7/shell-context.spec.ts",
+          "enterprise-ui-v6v7/source-adoption.spec.ts",
+          "enterprise-ui-v6v7/states.spec.ts",
+          "enterprise-ui-v6v7/tca-lineage.spec.ts",
+          "enterprise-ui-v6v7/zz-current-rights.spec.ts"
+        ],
+        "timeout": 300000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\native\\fixture-suites-5c2c96bc-7080-41f8-9bb4-9d091e405f34\\v6\\playwright-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [],
+  "errors": [
+    {
+      "message": "SyntaxError: Cannot use 'import.meta' outside a module",
+      "stack": "SyntaxError: Cannot use 'import.meta' outside a module\n    at Object.<anonymous> (C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\native-zoom.spec.ts:8:1)",
+      "location": {
+        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\e2e\\enterprise-ui-v6v7\\native-zoom.spec.ts",
+        "column": 1,
+        "line": 8
+      },
+      "snippet": "\u001b[90m   at \u001b[39menterprise-ui-v6v7\\native-zoom.spec.ts:8\n\n   6 | import { resolve } from 'node:path'\n   7 | import { mkdir, writeFile } from 'node:fs/promises'\n>  8 | import { enterpriseTestArtifactDirectory } from '../../support/enterprise-test-storage'\n     | ^\n   9 | interface ZoomApi {\n  10 |   tabs: {\n  11 |     query(input: { url: string }): Promise<{ id: number }[]>"
+    }
+  ],
+  "stats": {
+    "startTime": "2026-10-15T21:55:22.484Z",
+    "duration": 1116.694,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

@@ -131,7 +131,10 @@ test('미분류 최신 모델의 수집 가격은 목록과 비교에 표시하�
   await expect(detail).toContainText('가격 적용일 미확인')
   await expect(detail).toContainText('견적 자동 적용 제외')
   await expect(detail).toContainText('https://openrouter.ai/api/v1/models')
-  await page.getByRole('link', { name: '대안 비교', exact: true }).click()
+  await Promise.all([
+    page.waitForURL((url) => url.pathname === '/models'),
+    page.getByRole('link', { name: '대안 비교', exact: true }).click(),
+  ])
   const performance = page
     .getByRole('table', { name: '모델별 성능과 비용' })
     .getByRole('row')

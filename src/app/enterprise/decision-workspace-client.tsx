@@ -1,11 +1,18 @@
 'use client'
 
+import { usePresentationNavigation } from '@/presentation/enterprise/presentation-navigation-context'
+import acp from '@/presentation/enterprise/acp-decision-review.module.css'
+import { DecisionHeaderTools } from './decision-header-tools'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { DecisionWorkspaceAnalysis } from './decision-workspace-analysis'
 import { DecisionWorkspaceModelCosts } from './decision-workspace-model-costs'
+import { DecisionWorkspaceElectricity } from './decision-workspace-electricity'
+import { DecisionWorkspaceGpu } from './decision-workspace-gpu'
+import type { DecisionMacroSelection } from './decision-macro-investment'
 import { DecisionWorkspaceLabor } from './decision-workspace-labor'
 import { DecisionWorkspaceRecord } from './decision-workspace-record'
 import { DecisionWorkspaceReviewRequests } from './decision-workspace-review-requests'
+import { DecisionSupplyChainWorkspace } from './decision-supply-chain-workspace'
 import type { EnterpriseScope } from '@/domain/enterprise/context'
 import type {
   DecisionWorkspaceDto,
@@ -36,11 +43,15 @@ interface Props {
   readonly scope: EnterpriseScope
   readonly caseId: string
   readonly evaluationRunId: string | null
+  readonly contractVersion?: 'token-supply-chain/1'
   readonly expectedFingerprint?: string
+  readonly paymentClassificationId?: string
+  readonly macroSelection?: DecisionMacroSelection
   readonly identityKey: string
+  readonly organizationName?: string
   readonly canEvaluate: boolean
   readonly canRecord?: boolean
-  readonly onEvaluation: (id: string) => void
+  readonly onEvaluation: (id: string, contractVersion?: 'token-supply-chain/1') => void
 }
 type State =
   | { status: 'loading' }
@@ -50,6 +61,46 @@ type State =
 
 /** 조직·세션·고정 평가가 바뀌면 화면과 진행 중인 요청을 함께 버립니다. */
 export function DecisionWorkspaceClient(props: Props) {
+  if (props.contractVersion === 'token-supply-chain/1')
+    return (
+      <EnterpriseShell
+        organizationLabel={props.organizationName}
+        headerTools={
+          <DecisionHeaderTools
+            api={props.api}
+            scope={props.scope}
+            identityKey={props.identityKey}
+            screen="D02"
+          />
+        }
+        dto={{
+          title: '공급망 안건 검토',
+          periodLabel: '등록 업무 결과 · 현재 원천 · 고정 근거',
+          dataMode: props.scope.dataMode,
+          actions: { freeze: { reason: '검토안 고정과 선택·승인은 별도입니다.' } },
+        }}
+        activeArea="case"
+        tabs={[]}
+        statusLabel="공급망 비교"
+        navHrefs={{
+          analysis: `/enterprise/${props.scope.organizationId}/analysis?dataMode=${props.scope.dataMode}`,
+          home: `/enterprise/${props.scope.organizationId}/decision-home?dataMode=${props.scope.dataMode}`,
+          case: `/enterprise/${props.scope.organizationId}/decision-cases/${props.caseId}/workspace?dataMode=${props.scope.dataMode}&contractVersion=token-supply-chain%2F1`,
+        }}
+      >
+        <DecisionSupplyChainWorkspace
+          api={props.api}
+          scope={props.scope}
+          caseId={props.caseId}
+          identityKey={props.identityKey}
+          canEvaluate={props.canEvaluate}
+          canRecord={props.canRecord}
+          frozenEvaluationId={props.evaluationRunId}
+          expectedFingerprint={props.expectedFingerprint}
+          onFrozen={(value) => props.onEvaluation(value.id, 'token-supply-chain/1')}
+        />
+      </EnterpriseShell>
+    )
   const key = [
     props.identityKey,
     props.scope.organizationId,
@@ -63,16 +114,20 @@ export function DecisionWorkspaceClient(props: Props) {
   return <WorkspaceTarget key={key} {...props} />
 }
 function WorkspaceTarget({
+  organizationName,
   api,
   scope,
   caseId,
   evaluationRunId,
   expectedFingerprint,
+  paymentClassificationId,
+  macroSelection,
   canEvaluate,
   identityKey,
   canRecord = false,
   onEvaluation,
 }: Props) {
+  const presentation = usePresentationNavigation()
   const client = useMemo(() => new DecisionWorkspaceApiClient(api), [api])
   const cases = useMemo(() => new EnterpriseDecisionApiClient(api), [api])
   const [state, setState] = useState<State>({ status: 'loading' })
@@ -230,13 +285,25 @@ function WorkspaceTarget({
   }
   const view = state.status === 'ready' ? state.value : null
   const record = view?.decisionCase ?? (state.status === 'case' ? state.value : null)
-  const currentHref = `/enterprise/${scope.organizationId}/decision-cases/${caseId}/workspace?dataMode=demo${evaluationRunId ? `&evaluationRunId=${evaluationRunId}` : ''}`
+  const currentQuery = new URLSearchParams({ dataMode: scope.dataMode })
+  if (evaluationRunId) currentQuery.set('evaluationRunId', evaluationRunId)
+  if (view) currentQuery.set('fingerprint', view.basis.fingerprint)
+  if (paymentClassificationId) currentQuery.set('paymentClassificationId', paymentClassificationId)
+  if (macroSelection) {
+    currentQuery.set('macroAlternativeId', macroSelection.alternativeRevisionId)
+    if (macroSelection.policyId) currentQuery.set('macroPolicyId', macroSelection.policyId)
+  }
+  const currentHref = `/enterprise/${scope.organizationId}/decision-cases/${caseId}/workspace?${currentQuery}`
   const close = () => {
     detailRequest.current?.abort()
     setDetail(null)
   }
   return (
     <EnterpriseShell
+      organizationLabel={organizationName}
+      headerTools={
+        <DecisionHeaderTools api={api} scope={scope} identityKey={identityKey} screen="D02" />
+      }
       dto={{
         title: record?.revision.name ?? '안건 검토',
         periodLabel: '자동 원천 · 고정 평가',
@@ -245,11 +312,12 @@ function WorkspaceTarget({
       }}
       activeArea="case"
       tabs={[]}
-      statusLabel="합성 시연 · 고정 비교"
+      statusLabel="고정 비교"
       readOnlyComparison={
         record ? { currency: record.revision.currency, costBasis: record.revision.costBasis } : null
       }
       navHrefs={{
+        analysis: `/enterprise/${scope.organizationId}/analysis?dataMode=${scope.dataMode}`,
         home: `/enterprise/${scope.organizationId}/decision-home?dataMode=${scope.dataMode}`,
         case: currentHref,
         cost: `${currentHref}#decision-comparison`,
@@ -258,7 +326,11 @@ function WorkspaceTarget({
       {message && (
         <div>
           <p role="alert">{message}</p>
-          <ScreenAction unavailable={busy} onClick={readAgain}>
+          <ScreenAction
+            unavailable={busy}
+            unavailableReason={'요청을 처리하고 있습니다.'}
+            onClick={readAgain}
+          >
             현재 자료 다시 조회
           </ScreenAction>
         </div>
@@ -280,7 +352,7 @@ function WorkspaceTarget({
       {state.status === 'case' && (
         <ScreenPanel title="자동 자료로 기준안을 평가하세요">
           <p>{state.value.revision.purpose}</p>
-          <ScreenNotice title="합성 시연 자료">
+          <ScreenNotice title="자료 범위">
             이미 수집된 업무·매핑·청구를 사용합니다. 원천 숫자를 다시 입력할 필요가 없습니다. 다른
             대안의 비용과 품질이 없으면 미확인으로 남습니다.
           </ScreenNotice>
@@ -302,7 +374,11 @@ function WorkspaceTarget({
       )}
       {view && (
         <ScreenLink
-          href={`/enterprise/${scope.organizationId}/decision-cases/${caseId}/review?${new URLSearchParams({ dataMode: scope.dataMode, evaluationRunId: view.context.evaluationRunId, fingerprint: view.basis.fingerprint })}`}
+          href={
+            presentation?.caseHref
+              ? presentation.caseHref + '#decision-record'
+              : `/enterprise/${scope.organizationId}/decision-cases/${caseId}/review?${currentQuery}`
+          }
         >
           이 고정 평가로 결정 검토
         </ScreenLink>
@@ -336,6 +412,21 @@ function WorkspaceTarget({
                 onFixed={() => setModelRevision((value) => value + 1)}
                 onDenied={clearForDenied}
               />
+              <DecisionWorkspaceElectricity
+                key={view.context.evaluationRunId}
+                api={api}
+                view={view}
+                canEvaluate={canEvaluate}
+                onEvaluation={onEvaluation}
+                onDenied={clearForDenied}
+              />
+              <DecisionWorkspaceGpu
+                api={api}
+                view={view}
+                canEvaluate={canEvaluate}
+                onEvaluation={onEvaluation}
+                onDenied={clearForDenied}
+              />
             </>
           }
           onDetails={(graph, point) => void openDetails(graph, point)}
@@ -344,20 +435,29 @@ function WorkspaceTarget({
         />
       )}
       {view && (
-        <DecisionWorkspaceRecord
-          api={api}
-          view={view}
-          canRecord={canRecord}
-          onDenied={clearForDenied}
-        />
-      )}
-      {view && (
-        <DecisionWorkspaceReviewRequests
-          api={api}
-          view={view}
-          identityKey={identityKey}
-          onDenied={clearForReviewDenied}
-        />
+        <details
+          className={acp.disclosure}
+          open={
+            typeof window !== 'undefined' &&
+            ['#decision-record', '#review-requests'].includes(window.location.hash)
+          }
+        >
+          <summary>선택 기록·검토 요청</summary>
+          <div className={acp.content}>
+            <DecisionWorkspaceRecord
+              api={api}
+              view={view}
+              canRecord={canRecord}
+              onDenied={clearForDenied}
+            />
+            <DecisionWorkspaceReviewRequests
+              api={api}
+              view={view}
+              identityKey={identityKey}
+              onDenied={clearForReviewDenied}
+            />
+          </div>
+        </details>
       )}
       {detail && (
         <DecisionWorkspaceDetail

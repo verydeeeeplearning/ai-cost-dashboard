@@ -1,0 +1,27 @@
+
+> ai-cost-dashboard@0.1.0 typecheck C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> tsc --noEmit
+
+src/infrastructure/http/routes/enterprise-decision-commercial-api.ts(25,81): error TS2345: Argument of type 'Readonly<Record<string, string | string[]>>' is not assignable to parameter of type 'Readonly<Record<string, string>>'.
+  'string' index signatures are incompatible.
+    Type 'string | string[]' is not assignable to type 'string'.
+      Type 'string[]' is not assignable to type 'string'.
+src/infrastructure/http/routes/enterprise-decision-commercial-api.ts(33,30): error TS2345: Argument of type 'Readonly<Record<string, string | string[]>>' is not assignable to parameter of type 'Readonly<Record<string, string>>'.
+  'string' index signatures are incompatible.
+    Type 'string | string[]' is not assignable to type 'string'.
+      Type 'string[]' is not assignable to type 'string'.
+src/infrastructure/http/routes/enterprise-decision-commercial-api.ts(38,30): error TS2345: Argument of type 'Readonly<Record<string, string | string[]>>' is not assignable to parameter of type 'Readonly<Record<string, string>>'.
+  'string' index signatures are incompatible.
+    Type 'string | string[]' is not assignable to type 'string'.
+      Type 'string[]' is not assignable to type 'string'.
+src/presentation/enterprise/decision-commercial-screen.tsx(26,86): error TS2322: Type '{ caption: string; headings: string[]; rows: string[][]; }' is not assignable to type 'IntrinsicAttributes & { readonly label: string; readonly headings: readonly string[]; readonly children: ReactNode; }'.
+  Property 'caption' does not exist on type 'IntrinsicAttributes & { readonly label: string; readonly headings: readonly string[]; readonly children: ReactNode; }'.
+src/presentation/enterprise/decision-commercial-screen.tsx(31,57): error TS2345: Argument of type 'string | undefined' is not assignable to parameter of type 'string'.
+  Type 'undefined' is not assignable to type 'string'.
+src/presentation/enterprise/decision-commercial-screen.tsx(40,20): error TS2322: Type '{ caption: string; headings: string[]; rows: string[][]; }' is not assignable to type 'IntrinsicAttributes & { readonly label: string; readonly headings: readonly string[]; readonly children: ReactNode; }'.
+  Property 'caption' does not exist on type 'IntrinsicAttributes & { readonly label: string; readonly headings: readonly string[]; readonly children: ReactNode; }'.
+src/presentation/enterprise/decision-commercial-screen.tsx(40,328): error TS2345: Argument of type 'string | undefined' is not assignable to parameter of type 'string'.
+  Type 'undefined' is not assignable to type 'string'.
+src/presentation/enterprise/decision-commercial-screen.tsx(47,124): error TS2322: Type '{ caption: string; headings: string[]; rows: string[][]; }' is not assignable to type 'IntrinsicAttributes & { readonly label: string; readonly headings: readonly string[]; readonly children: ReactNode; }'.
+  Property 'caption' does not exist on type 'IntrinsicAttributes & { readonly label: string; readonly headings: readonly string[]; readonly children: ReactNode; }'.
+ ELIFECYCLE  Command failed with exit code 2.

@@ -5,7 +5,7 @@ import { PlatformApiClient } from '@/infrastructure/api-client/platform-api-clie
 import { decisionWorkspaceScreenFixture } from '../../../support/decision-workspace-screen'
 const json = (v: unknown, status = 200) =>
   new Response(JSON.stringify(v), { status, headers: { 'Content-Type': 'application/json' } })
-async function setup(failures: number[] = [], fixedHash = 'b'.repeat(64)) {
+async function setup(failures: number[] = [], fixedHash = 'b'.repeat(64), multiRole = false) {
   const view = await decisionWorkspaceScreenFixture()
   const alternative = view.decisionCase.alternatives.find(
     (a) => a.id !== view.decisionCase.revision.baselineAlternativeRevisionId,
@@ -31,7 +31,34 @@ async function setup(failures: number[] = [], fixedHash = 'b'.repeat(64)) {
         alternativeRevisionId: alternative.id,
         name: alternative.name,
         isBaseline: false,
-        roleId: '검토 담당',
+        roleId: multiRole ? null : '검토 담당',
+        ...(multiRole
+          ? {
+              roles: [
+                { roleId: 'reviewer', phases: ['review'] },
+                { roleId: 'operator', phases: ['accepted_adjustment', 'fallback', 'operations'] },
+              ],
+              rolePhaseBinding: {
+                organizationId: view.context.organizationId,
+                dataMode: view.context.dataMode,
+                serviceId: '10000000-0000-4000-8000-000000000091',
+                period: view.decisionCase.revision.period,
+                operatingRevisionId: '10000000-0000-4000-8000-000000000092',
+                operatingHash: 'a'.repeat(64),
+                phases: [
+                  { phase: 'review', roleId: 'reviewer' },
+                  { phase: 'accepted_adjustment', roleId: 'operator' },
+                  { phase: 'fallback', roleId: 'operator' },
+                  { phase: 'operations', roleId: 'operator' },
+                ],
+                syntheticDependency: true,
+                sourcePin: {
+                  id: '10000000-0000-4000-8000-000000000093',
+                  payloadHash: 'b'.repeat(64),
+                },
+              },
+            }
+          : {}),
       },
     ],
     references: [
@@ -112,6 +139,24 @@ async function setup(failures: number[] = [], fixedHash = 'b'.repeat(64)) {
   return { view, selection, onFixed, onDenied, bodies, keys }
 }
 describe('공개 임금의 명시 선택', () => {
+  it('역할 대응을 서버 설정에서 받아 역할별 임금 근거를 숫자 재입력 없이 고정합니다', async () => {
+    const f = await setup([], 'b'.repeat(64), true)
+    expect(screen.getByText(/역할 대응은 고정 운영 설정/)).toBeTruthy()
+    expect(screen.getByLabelText(/reviewer · 검수/)).toBeTruthy()
+    expect(screen.getByLabelText(/operator · 수락 후 조정 · 대체 수행 · 운영/)).toBeTruthy()
+    expect(screen.queryAllByRole('spinbutton')).toHaveLength(0)
+    fireEvent.click(screen.getByRole('button', { name: '임금 근거 고정' }))
+    await vi.waitFor(() => expect(f.onFixed).toHaveBeenCalledOnce())
+    expect(f.bodies[0]).toMatchObject({
+      rolePhaseBindings: [{ sourcePin: { id: '10000000-0000-4000-8000-000000000093' } }],
+      laborSelections: [
+        { roleId: 'reviewer', phases: ['review'] },
+        { roleId: 'operator', phases: ['accepted_adjustment', 'fallback', 'operations'] },
+      ],
+    })
+    expect(JSON.stringify(f.bodies[0])).not.toContain('monthlyWage')
+    expect(JSON.stringify(f.bodies[0])).not.toContain('humanMinutesPerItem')
+  })
   it('저장 응답과 다시 읽은 근거가 다르면 완료로 표시하지 않는다', async () => {
     const f = await setup([], 'c'.repeat(64))
     fireEvent.click(screen.getByRole('button', { name: '임금 근거 고정' }))

@@ -1,0 +1,441 @@
+UI_NEXT_CONFIG_INJECTED
+✓ Running next.config took 25ms
+
+  We detected TypeScript in your project and reconfigured your tsconfig.json file for you.
+  The following suggested values were added to your tsconfig.json. These values can be changed to fit your project's needs:
+
+  	- include was updated to add '.data/enterprise-test-runs/d54886c4-4822-4133-913b-eaaff01cc4b3/uiux-next/types/**/*.ts'
+  	- include was updated to add '.data/enterprise-test-runs/d54886c4-4822-4133-913b-eaaff01cc4b3/uiux-next/dev/types/**/*.ts'
+
+UI_NEXT_CONFIG_INJECTED
+READY http://localhost:3201 PID 253684 RUN d54886c4-4822-4133-913b-eaaff01cc4b3
+○ Compiling /enterprise/[organizationId]/decision-home ...
+ GET /enterprise/00000000-0000-4000-8000-000000000201/decision-home?dataMode=demo 200 in 20.0s (next.js: 19.4s, application-code: 588ms)
+○ Compiling /enterprise/[organizationId]/decision-cases/[caseId]/workspace ...
+ GET /enterprise/00000000-0000-4000-8000-000000000201/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1/workspace?dataMode=demo&contractVersion=token-supply-chain/1&evaluationRunId=9cefd256-2ac3-8a3c-8476-aeab6ed5bf76&fingerprint=2b267e5aaca8f8e706dec29634c04485ea1be46d25f16cd2adac08eb56c712d5 200 in 14.8s (next.js: 13.4s, application-code: 1461ms)
+○ Compiling /api/me ...
+ GET /enterprise/00000000-0000-4000-8000-000000000201/decision-home 200 in 13.7s (next.js: 11.2s, application-code: 2.5s)
+ GET /api/me 200 in 45ms (next.js: 6ms, proxy.ts: 15ms, application-code: 25ms)
+○ Compiling /enterprise/[organizationId]/decision-cases/[caseId]/review ...
+ GET /api/me 200 in 4.5s (next.js: 764ms, proxy.ts: 1748ms, application-code: 2.0s)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo 200 in 14.8s (proxy.ts: 16ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo&evaluationRunId=9cefd256-2ac3-8a3c-8476-aeab6ed5bf76&contractVersion=token-supply-chain%2F1 200 in 14.8s (proxy.ts: 16ms)
+ GET /enterprise/00000000-0000-4000-8000-000000000201/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1/workspace?dataMode=demo&contractVersion=token-supply-chain/1&evaluationRunId=9cefd256-2ac3-8a3c-8476-aeab6ed5bf76&fingerprint=2b267e5aaca8f8e706dec29634c04485ea1be46d25f16cd2adac08eb56c712d5 200 in 10.8s (next.js: 7.0s, application-code: 3.7s)
+ GET /enterprise/00000000-0000-4000-8000-000000000201/decision-home 200 in 407ms (next.js: 173ms, application-code: 235ms)
+○ Compiling /api/organizations/[organizationId]/enterprise/views/decision-home ...
+ GET /api/me 200 in 1787ms (next.js: 380ms, proxy.ts: 34ms, application-code: 1372ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/decision-home?dataMode=demo&filter=all&limit=25 200 in 7.5s (proxy.ts: 56ms)
+ GET /enterprise/00000000-0000-4000-8000-000000000201/decision-home 200 in 2.3s (next.js: 158ms, application-code: 2.2s)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo 200 in 2.8s (next.js: 410ms, proxy.ts: 19ms, application-code: 2.4s)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo&evaluationRunId=9cefd256-2ac3-8a3c-8476-aeab6ed5bf76&contractVersion=token-supply-chain%2F1 200 in 2.8s (next.js: 905ms, proxy.ts: 19ms, application-code: 1905ms)
+○ Compiling / ...
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo 200 in 7.5s (next.js: 5.7s, proxy.ts: 15ms, application-code: 1795ms)
+ GET / 200 in 7.8s (next.js: 5.7s, application-code: 2.1s)
+○ Compiling /api/organizations/[organizationId]/enterprise/decision-cases/[caseId]/decisions/[recordId] ...
+ GET /api/me 200 in 3.3s (next.js: 749ms, proxy.ts: 877ms, application-code: 1722ms)
+ GET /enterprise/00000000-0000-4000-8000-000000000201/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1/workspace?dataMode=demo&contractVersion=token-supply-chain/1&evaluationRunId=9cefd256-2ac3-8a3c-8476-aeab6ed5bf76&fingerprint=2b267e5aaca8f8e706dec29634c04485ea1be46d25f16cd2adac08eb56c712d5 200 in 6.1s (next.js: 3.3s, application-code: 2.8s)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1/decisions/8668fd39-dea1-80c0-84a0-4b27b4a2c533?dataMode=demo 200 in 6.8s (proxy.ts: 12ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/decision-home?dataMode=demo&filter=all&limit=25 200 in 2.4s (next.js: 490ms, proxy.ts: 20ms, application-code: 1920ms)
+ GET /enterprise/00000000-0000-4000-8000-000000000201/decision-home 200 in 189ms (next.js: 92ms, application-code: 97ms)
+ GET /api/me 200 in 59ms (next.js: 6ms, proxy.ts: 20ms, application-code: 33ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo 200 in 687ms (next.js: 485ms, proxy.ts: 16ms, application-code: 186ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo&evaluationRunId=9cefd256-2ac3-8a3c-8476-aeab6ed5bf76&contractVersion=token-supply-chain%2F1 200 in 1541ms (next.js: 1109ms, proxy.ts: 16ms, application-code: 416ms)
+○ Compiling /workloads ...
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo 200 in 2.8s (next.js: 459ms, proxy.ts: 690ms, application-code: 1642ms)
+ GET /workloads 200 in 7.1s (next.js: 4.5s, application-code: 2.6s)
+ GET /enterprise/00000000-0000-4000-8000-000000000201/decision-home?dataMode=demo 200 in 7.1s (next.js: 4.4s, application-code: 2.6s)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1/decisions/8668fd39-dea1-80c0-84a0-4b27b4a2c533?dataMode=demo 200 in 1328ms (next.js: 723ms, proxy.ts: 24ms, application-code: 581ms)
+ GET /api/me 200 in 903ms (next.js: 623ms, proxy.ts: 55ms, application-code: 225ms)
+ GET /enterprise/00000000-0000-4000-8000-000000000201/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1/workspace?dataMode=demo&contractVersion=token-supply-chain/1&evaluationRunId=9cefd256-2ac3-8a3c-8476-aeab6ed5bf76&fingerprint=2b267e5aaca8f8e706dec29634c04485ea1be46d25f16cd2adac08eb56c712d5 200 in 2.2s (next.js: 128ms, application-code: 2.1s)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/decision-home?dataMode=demo&filter=all&limit=25 200 in 1413ms (next.js: 354ms, proxy.ts: 23ms, application-code: 1036ms)
+ GET /api/me 200 in 50ms (next.js: 6ms, proxy.ts: 15ms, application-code: 28ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo 200 in 221ms (next.js: 27ms, proxy.ts: 19ms, application-code: 175ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo&evaluationRunId=9cefd256-2ac3-8a3c-8476-aeab6ed5bf76&contractVersion=token-supply-chain%2F1 200 in 1080ms (next.js: 671ms, proxy.ts: 19ms, application-code: 389ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo 200 in 174ms (next.js: 12ms, proxy.ts: 10ms, application-code: 152ms)
+○ Compiling /models ...
+ GET /api/me 200 in 6.3s (next.js: 4.8s, proxy.ts: 13ms, application-code: 1533ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1/decisions/8668fd39-dea1-80c0-84a0-4b27b4a2c533?dataMode=demo 200 in 7.8s (next.js: 2.3s, proxy.ts: 4.8s, application-code: 726ms)
+ GET /models 200 in 7.9s (next.js: 4.8s, application-code: 3.1s)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/decision-home?dataMode=demo&filter=all&limit=25 200 in 2.7s (next.js: 848ms, proxy.ts: 697ms, application-code: 1121ms)
+ GET /enterprise/00000000-0000-4000-8000-000000000201/decision-home 200 in 685ms (next.js: 124ms, application-code: 560ms)
+ GET /enterprise/00000000-0000-4000-8000-000000000201/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1/workspace?dataMode=demo&contractVersion=token-supply-chain/1&evaluationRunId=9cefd256-2ac3-8a3c-8476-aeab6ed5bf76&fingerprint=2b267e5aaca8f8e706dec29634c04485ea1be46d25f16cd2adac08eb56c712d5 200 in 542ms (next.js: 151ms, application-code: 391ms)
+ GET /enterprise/00000000-0000-4000-8000-000000000201/decision-home?dataMode=demo 200 in 180ms (next.js: 11ms, application-code: 169ms)
+ GET /api/me 200 in 66ms (next.js: 13ms, proxy.ts: 18ms, application-code: 34ms)
+ GET /api/me 200 in 101ms (next.js: 54ms, proxy.ts: 17ms, application-code: 30ms)
+ GET /api/me 200 in 71ms (next.js: 17ms, proxy.ts: 19ms, application-code: 35ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/decision-home?dataMode=demo&filter=all&limit=25 200 in 1574ms (next.js: 202ms, proxy.ts: 76ms, application-code: 1296ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/decision-home?dataMode=demo&filter=all&limit=25 200 in 2.9s (next.js: 1395ms, proxy.ts: 161ms, application-code: 1296ms)
+ GET /enterprise/00000000-0000-4000-8000-000000000201/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1/workspace?dataMode=demo&contractVersion=token-supply-chain/1&evaluationRunId=9cefd256-2ac3-8a3c-8476-aeab6ed5bf76&fingerprint=2b267e5aaca8f8e706dec29634c04485ea1be46d25f16cd2adac08eb56c712d5 200 in 2.9s (next.js: 10ms, application-code: 2.9s)
+○ Compiling /hardware ...
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo 200 in 10.7s (next.js: 7.6s, proxy.ts: 1355ms, application-code: 1777ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo&evaluationRunId=9cefd256-2ac3-8a3c-8476-aeab6ed5bf76&contractVersion=token-supply-chain%2F1 200 in 10.7s (next.js: 7.6s, proxy.ts: 1355ms, application-code: 1779ms)
+ GET /hardware 200 in 9.8s (next.js: 7.6s, application-code: 2.2s)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo 200 in 187ms (next.js: 16ms, proxy.ts: 18ms, application-code: 153ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1/decisions/8668fd39-dea1-80c0-84a0-4b27b4a2c533?dataMode=demo 200 in 1261ms (next.js: 718ms, proxy.ts: 17ms, application-code: 527ms)
+ GET /enterprise/00000000-0000-4000-8000-000000000201/decision-home 200 in 594ms (next.js: 154ms, application-code: 440ms)
+ GET /enterprise/00000000-0000-4000-8000-000000000201/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1/workspace?dataMode=demo&contractVersion=token-supply-chain/1&evaluationRunId=9cefd256-2ac3-8a3c-8476-aeab6ed5bf76&fingerprint=2b267e5aaca8f8e706dec29634c04485ea1be46d25f16cd2adac08eb56c712d5 200 in 426ms (next.js: 129ms, application-code: 298ms)
+ GET /api/me 200 in 1181ms (next.js: 834ms, proxy.ts: 18ms, application-code: 329ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo 200 in 345ms (next.js: 102ms, proxy.ts: 29ms, application-code: 215ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo&evaluationRunId=9cefd256-2ac3-8a3c-8476-aeab6ed5bf76&contractVersion=token-supply-chain%2F1 200 in 962ms (next.js: 379ms, proxy.ts: 29ms, application-code: 554ms)
+ GET /api/me 200 in 973ms (next.js: 18ms, proxy.ts: 896ms, application-code: 59ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo 200 in 281ms (next.js: 43ms, proxy.ts: 23ms, application-code: 214ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/decision-home?dataMode=demo&filter=all&limit=25 200 in 2.6s (next.js: 781ms, proxy.ts: 247ms, application-code: 1533ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1/decisions/8668fd39-dea1-80c0-84a0-4b27b4a2c533?dataMode=demo 200 in 3.0s (next.js: 2.3s, proxy.ts: 39ms, application-code: 631ms)
+ GET /api/me 200 in 64ms (next.js: 7ms, proxy.ts: 27ms, application-code: 30ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo 200 in 259ms (next.js: 19ms, proxy.ts: 16ms, application-code: 225ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo&evaluationRunId=9cefd256-2ac3-8a3c-8476-aeab6ed5bf76&contractVersion=token-supply-chain%2F1 200 in 857ms (next.js: 253ms, proxy.ts: 16ms, application-code: 588ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo 200 in 222ms (next.js: 16ms, proxy.ts: 12ms, application-code: 195ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1/decisions/8668fd39-dea1-80c0-84a0-4b27b4a2c533?dataMode=demo 200 in 691ms (next.js: 20ms, proxy.ts: 20ms, application-code: 651ms)
+ GET /enterprise/00000000-0000-4000-8000-000000000201/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1/review?dataMode=demo&contractVersion=token-supply-chain/1&evaluationRunId=9cefd256-2ac3-8a3c-8476-aeab6ed5bf76&fingerprint=2b267e5aaca8f8e706dec29634c04485ea1be46d25f16cd2adac08eb56c712d5 200 in 260ms (next.js: 144ms, application-code: 116ms)
+ GET /api/me 200 in 43ms (next.js: 5ms, proxy.ts: 13ms, application-code: 25ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1/review?dataMode=demo&evaluationRunId=9cefd256-2ac3-8a3c-8476-aeab6ed5bf76&fingerprint=2b267e5aaca8f8e706dec29634c04485ea1be46d25f16cd2adac08eb56c712d5&contractVersion=token-supply-chain%2F1 200 in 10.5s (next.js: 6.0s, proxy.ts: 15ms, application-code: 4.6s)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo 200 in 509ms (next.js: 365ms, proxy.ts: 12ms, application-code: 131ms)
+○ Compiling /api/organizations/[organizationId]/enterprise/decision-cases/[caseId]/review-requests ...
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1/decisions/8668fd39-dea1-80c0-84a0-4b27b4a2c533?dataMode=demo 200 in 3.2s (next.js: 417ms, proxy.ts: 461ms, application-code: 2.4s)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1/review-requests?dataMode=demo&evaluationRunId=9cefd256-2ac3-8a3c-8476-aeab6ed5bf76&contractVersion=token-supply-chain%2F1 200 in 9.0s (next.js: 8.3s, proxy.ts: 12ms, application-code: 758ms)
+ GET /enterprise/00000000-0000-4000-8000-000000000201/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1/follow-up?dataMode=demo 404 in 5.5s (next.js: 5.0s, application-code: 460ms)
+[browser] Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozilla.org/en-US/docs/Web/HTML/Element/template). 
+ GET /hardware 200 in 849ms (next.js: 63ms, application-code: 785ms)
+ GET /enterprise/00000000-0000-4000-8000-000000000201/decision-home 200 in 699ms (next.js: 97ms, application-code: 602ms)
+ GET /enterprise/00000000-0000-4000-8000-000000000201/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1/workspace?dataMode=demo&contractVersion=token-supply-chain/1&evaluationRunId=9cefd256-2ac3-8a3c-8476-aeab6ed5bf76&fingerprint=2b267e5aaca8f8e706dec29634c04485ea1be46d25f16cd2adac08eb56c712d5 200 in 593ms (next.js: 127ms, application-code: 467ms)
+ GET /api/me 200 in 2.4s (next.js: 600ms, proxy.ts: 17ms, application-code: 1794ms)
+ GET /api/me 200 in 57ms (next.js: 13ms, proxy.ts: 22ms, application-code: 22ms)
+○ Compiling /enterprise/[organizationId]/portfolios/[portfolioId]/decision ...
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/decision-home?dataMode=demo&filter=all&limit=25 200 in 8.7s (next.js: 419ms, proxy.ts: 4.6s, application-code: 3.7s)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo 200 in 4.3s (next.js: 2.5s, proxy.ts: 161ms, application-code: 1615ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo&evaluationRunId=9cefd256-2ac3-8a3c-8476-aeab6ed5bf76&contractVersion=token-supply-chain%2F1 200 in 5.4s (next.js: 4.7s, proxy.ts: 161ms, application-code: 574ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo 200 in 259ms (next.js: 26ms, proxy.ts: 56ms, application-code: 177ms)
+ GET /enterprise/00000000-0000-4000-8000-000000000201/portfolios/a0259262-21bb-419d-a054-044b4a5b0196/decision?dataMode=demo&evaluationId=b5bebc7c-1872-4c48-bf8a-e66682ede58b&fingerprint=5c7f05a117f516991e74270ee8d835a84794742a57cc40655dad8ca0b833b0b7 200 in 10.6s (next.js: 8.7s, application-code: 1846ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1/decisions/8668fd39-dea1-80c0-84a0-4b27b4a2c533?dataMode=demo 200 in 1089ms (next.js: 501ms, proxy.ts: 17ms, application-code: 570ms)
+ GET /hardware 200 in 651ms (next.js: 72ms, application-code: 579ms)
+ GET /enterprise/00000000-0000-4000-8000-000000000201/decision-home 200 in 469ms (next.js: 98ms, application-code: 372ms)
+ GET /enterprise/00000000-0000-4000-8000-000000000201/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1/workspace?dataMode=demo&contractVersion=token-supply-chain/1&evaluationRunId=9cefd256-2ac3-8a3c-8476-aeab6ed5bf76&fingerprint=2b267e5aaca8f8e706dec29634c04485ea1be46d25f16cd2adac08eb56c712d5 200 in 313ms (next.js: 128ms, application-code: 186ms)
+ GET /api/me 200 in 690ms (next.js: 494ms, proxy.ts: 16ms, application-code: 180ms)
+○ Compiling /api/organizations/[organizationId]/enterprise/views/portfolios/[portfolioId] ...
+ GET /api/me 200 in 1638ms (next.js: 505ms, proxy.ts: 50ms, application-code: 1082ms)
+ GET /api/me 200 in 1658ms (next.js: 1592ms, proxy.ts: 50ms, application-code: 16ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/portfolios/a0259262-21bb-419d-a054-044b4a5b0196?dataMode=demo&evaluationId=b5bebc7c-1872-4c48-bf8a-e66682ede58b&fingerprint=5c7f05a117f516991e74270ee8d835a84794742a57cc40655dad8ca0b833b0b7 200 in 7.8s (proxy.ts: 15ms)
+ GET /enterprise/00000000-0000-4000-8000-000000000201/portfolios/a0259262-21bb-419d-a054-044b4a5b0196/decision?dataMode=demo&evaluationId=b5bebc7c-1872-4c48-bf8a-e66682ede58b&fingerprint=5c7f05a117f516991e74270ee8d835a84794742a57cc40655dad8ca0b833b0b7 200 in 2.4s (next.js: 186ms, application-code: 2.2s)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/decision-home?dataMode=demo&filter=all&limit=25 200 in 1934ms (next.js: 474ms, proxy.ts: 17ms, application-code: 1443ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo 200 in 2.6s (next.js: 2.4s, proxy.ts: 17ms, application-code: 190ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo&evaluationRunId=9cefd256-2ac3-8a3c-8476-aeab6ed5bf76&contractVersion=token-supply-chain%2F1 200 in 3.6s (next.js: 3.1s, proxy.ts: 17ms, application-code: 501ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo 200 in 237ms (next.js: 17ms, proxy.ts: 28ms, application-code: 191ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1/decisions/8668fd39-dea1-80c0-84a0-4b27b4a2c533?dataMode=demo 200 in 1126ms (next.js: 492ms, proxy.ts: 17ms, application-code: 616ms)
+ GET /api/me 200 in 48ms (next.js: 7ms, proxy.ts: 14ms, application-code: 27ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/portfolios/a0259262-21bb-419d-a054-044b4a5b0196?dataMode=demo&evaluationId=b5bebc7c-1872-4c48-bf8a-e66682ede58b&fingerprint=5c7f05a117f516991e74270ee8d835a84794742a57cc40655dad8ca0b833b0b7 200 in 508ms (next.js: 42ms, proxy.ts: 17ms, application-code: 449ms)
+ GET /enterprise/00000000-0000-4000-8000-000000000201/portfolios/a0259262-21bb-419d-a054-044b4a5b0196/decision?dataMode=demo&evaluationId=b5bebc7c-1872-4c48-bf8a-e66682ede58b&fingerprint=5c7f05a117f516991e74270ee8d835a84794742a57cc40655dad8ca0b833b0b7 200 in 72ms (next.js: 25ms, application-code: 46ms)
+ GET /enterprise/00000000-0000-4000-8000-000000000201/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1/workspace?dataMode=demo&evaluationRunId=9cefd256-2ac3-8a3c-8476-aeab6ed5bf76&fingerprint=2b267e5aaca8f8e706dec29634c04485ea1be46d25f16cd2adac08eb56c712d5&contractVersion=token-supply-chain%2F1 200 in 263ms (next.js: 131ms, application-code: 132ms)
+ GET /api/me 200 in 50ms (next.js: 8ms, proxy.ts: 13ms, application-code: 29ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo 200 in 248ms (next.js: 32ms, proxy.ts: 17ms, application-code: 200ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo&evaluationRunId=9cefd256-2ac3-8a3c-8476-aeab6ed5bf76&contractVersion=token-supply-chain%2F1 200 in 747ms (next.js: 250ms, proxy.ts: 17ms, application-code: 481ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo 200 in 209ms (next.js: 13ms, proxy.ts: 13ms, application-code: 183ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1/decisions/8668fd39-dea1-80c0-84a0-4b27b4a2c533?dataMode=demo 200 in 626ms (next.js: 28ms, proxy.ts: 14ms, application-code: 584ms)
+ GET /enterprise/00000000-0000-4000-8000-000000000201/portfolios/a0259262-21bb-419d-a054-044b4a5b0196/decision?dataMode=demo&evaluationId=b5bebc7c-1872-4c48-bf8a-e66682ede58b&fingerprint=5c7f05a117f516991e74270ee8d835a84794742a57cc40655dad8ca0b833b0b7 200 in 89ms (next.js: 18ms, application-code: 70ms)
+ GET /api/me 200 in 257ms (next.js: 26ms, proxy.ts: 91ms, application-code: 139ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/portfolios/a0259262-21bb-419d-a054-044b4a5b0196?dataMode=demo&evaluationId=b5bebc7c-1872-4c48-bf8a-e66682ede58b&fingerprint=5c7f05a117f516991e74270ee8d835a84794742a57cc40655dad8ca0b833b0b7 200 in 801ms (next.js: 185ms, proxy.ts: 93ms, application-code: 523ms)
+ GET /enterprise/00000000-0000-4000-8000-000000000201/portfolios/a0259262-21bb-419d-a054-044b4a5b0196/decision?dataMode=demo&evaluationId=b5bebc7c-1872-4c48-bf8a-e66682ede58b&fingerprint=5c7f05a117f516991e74270ee8d835a84794742a57cc40655dad8ca0b833b0b7 200 in 59ms (next.js: 19ms, application-code: 39ms)
+ GET /mix 200 in 3.2s (next.js: 2.7s, application-code: 455ms)
+⚠ Fast Refresh had to perform a full reload. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+ GET /enterprise/00000000-0000-4000-8000-000000000201/portfolios/a0259262-21bb-419d-a054-044b4a5b0196/decision?dataMode=demo&evaluationId=b5bebc7c-1872-4c48-bf8a-e66682ede58b&fingerprint=5c7f05a117f516991e74270ee8d835a84794742a57cc40655dad8ca0b833b0b7 200 in 428ms (next.js: 87ms, application-code: 341ms)
+ GET /enterprise/00000000-0000-4000-8000-000000000201/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1/workspace?dataMode=demo&contractVersion=token-supply-chain/1&evaluationRunId=9cefd256-2ac3-8a3c-8476-aeab6ed5bf76&fingerprint=2b267e5aaca8f8e706dec29634c04485ea1be46d25f16cd2adac08eb56c712d5 200 in 280ms (next.js: 129ms, application-code: 151ms)
+○ Compiling /crossover ...
+ GET /api/me 200 in 1614ms (next.js: 313ms, proxy.ts: 411ms, application-code: 890ms)
+ GET /api/me 200 in 1633ms (next.js: 1206ms, proxy.ts: 411ms, application-code: 15ms)
+ GET /crossover 200 in 6.7s (next.js: 5.2s, application-code: 1535ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/portfolios/a0259262-21bb-419d-a054-044b4a5b0196?dataMode=demo&evaluationId=b5bebc7c-1872-4c48-bf8a-e66682ede58b&fingerprint=5c7f05a117f516991e74270ee8d835a84794742a57cc40655dad8ca0b833b0b7 200 in 842ms (next.js: 320ms, proxy.ts: 19ms, application-code: 503ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo 200 in 1342ms (next.js: 1163ms, proxy.ts: 20ms, application-code: 159ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo&evaluationRunId=9cefd256-2ac3-8a3c-8476-aeab6ed5bf76&contractVersion=token-supply-chain%2F1 200 in 2.2s (next.js: 1735ms, proxy.ts: 20ms, application-code: 403ms)
+ GET /enterprise/00000000-0000-4000-8000-000000000201/portfolios/a0259262-21bb-419d-a054-044b4a5b0196/decision?dataMode=demo&evaluationId=b5bebc7c-1872-4c48-bf8a-e66682ede58b&fingerprint=5c7f05a117f516991e74270ee8d835a84794742a57cc40655dad8ca0b833b0b7 200 in 383ms (next.js: 93ms, application-code: 290ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo 200 in 420ms (next.js: 227ms, proxy.ts: 23ms, application-code: 170ms)
+ GET /enterprise/00000000-0000-4000-8000-000000000201/decision-home?dataMode=demo 200 in 427ms (next.js: 101ms, application-code: 326ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1/decisions/8668fd39-dea1-80c0-84a0-4b27b4a2c533?dataMode=demo 200 in 1029ms (next.js: 449ms, proxy.ts: 16ms, application-code: 564ms)
+ GET /enterprise/00000000-0000-4000-8000-000000000201/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1/workspace?dataMode=demo&contractVersion=token-supply-chain/1&evaluationRunId=9cefd256-2ac3-8a3c-8476-aeab6ed5bf76&fingerprint=2b267e5aaca8f8e706dec29634c04485ea1be46d25f16cd2adac08eb56c712d5 200 in 455ms (next.js: 135ms, application-code: 321ms)
+ GET /enterprise/00000000-0000-4000-8000-000000000201/portfolios/a0259262-21bb-419d-a054-044b4a5b0196/decision?dataMode=demo&evaluationId=b5bebc7c-1872-4c48-bf8a-e66682ede58b&fingerprint=5c7f05a117f516991e74270ee8d835a84794742a57cc40655dad8ca0b833b0b7 200 in 172ms (next.js: 27ms, application-code: 144ms)
+ GET /api/me 200 in 83ms (next.js: 9ms, proxy.ts: 38ms, application-code: 35ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/decision-home?dataMode=demo&filter=all&limit=25 200 in 2.3s (next.js: 707ms, proxy.ts: 13ms, application-code: 1571ms)
+○ Compiling /experiments ...
+ GET /api/me 200 in 1553ms (next.js: 341ms, proxy.ts: 54ms, application-code: 1158ms)
+ GET /experiments 200 in 9.0s (next.js: 6.3s, application-code: 2.7s)
+ GET /enterprise/00000000-0000-4000-8000-000000000201/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1/follow-up?dataMode=demo&contractVersion=token-supply-chain/1&evaluationRunId=9cefd256-2ac3-8a3c-8476-aeab6ed5bf76&fingerprint=2b267e5aaca8f8e706dec29634c04485ea1be46d25f16cd2adac08eb56c712d5 404 in 8.6s (next.js: 6.0s, application-code: 2.7s)
+ GET /api/me 200 in 70ms (next.js: 16ms, proxy.ts: 30ms, application-code: 24ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo 200 in 2.0s (next.js: 482ms, proxy.ts: 35ms, application-code: 1517ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo&evaluationRunId=9cefd256-2ac3-8a3c-8476-aeab6ed5bf76&contractVersion=token-supply-chain%2F1 200 in 2.0s (next.js: 1291ms, proxy.ts: 35ms, application-code: 710ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/portfolios/a0259262-21bb-419d-a054-044b4a5b0196?dataMode=demo&evaluationId=b5bebc7c-1872-4c48-bf8a-e66682ede58b&fingerprint=5c7f05a117f516991e74270ee8d835a84794742a57cc40655dad8ca0b833b0b7 200 in 3.0s (next.js: 2.5s, proxy.ts: 24ms, application-code: 520ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo 200 in 468ms (next.js: 179ms, proxy.ts: 105ms, application-code: 184ms)
+ GET /enterprise/00000000-0000-4000-8000-000000000201/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1/workspace?dataMode=demo&contractVersion=token-supply-chain/1&evaluationRunId=9cefd256-2ac3-8a3c-8476-aeab6ed5bf76&fingerprint=2b267e5aaca8f8e706dec29634c04485ea1be46d25f16cd2adac08eb56c712d5 200 in 679ms (next.js: 129ms, application-code: 549ms)
+ GET /enterprise/00000000-0000-4000-8000-000000000201/portfolios/a0259262-21bb-419d-a054-044b4a5b0196/decision?dataMode=demo&evaluationId=b5bebc7c-1872-4c48-bf8a-e66682ede58b&fingerprint=5c7f05a117f516991e74270ee8d835a84794742a57cc40655dad8ca0b833b0b7 200 in 394ms (next.js: 105ms, application-code: 289ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1/decisions/8668fd39-dea1-80c0-84a0-4b27b4a2c533?dataMode=demo 200 in 1168ms (next.js: 540ms, proxy.ts: 21ms, application-code: 606ms)
+ GET /api/me 200 in 39ms (next.js: 5ms, proxy.ts: 12ms, application-code: 22ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo 200 in 164ms (next.js: 19ms, proxy.ts: 9ms, application-code: 136ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo&evaluationRunId=9cefd256-2ac3-8a3c-8476-aeab6ed5bf76&contractVersion=token-supply-chain%2F1 200 in 578ms (next.js: 171ms, proxy.ts: 9ms, application-code: 398ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo 200 in 193ms (next.js: 13ms, proxy.ts: 11ms, application-code: 170ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1/decisions/8668fd39-dea1-80c0-84a0-4b27b4a2c533?dataMode=demo 200 in 544ms (next.js: 14ms, proxy.ts: 11ms, application-code: 520ms)
+⚠ Fast Refresh had to perform a full reload. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+ GET /catalog 200 in 3.3s (next.js: 2.9s, application-code: 410ms)
+ GET /enterprise/00000000-0000-4000-8000-000000000201/portfolios/a0259262-21bb-419d-a054-044b4a5b0196/decision?dataMode=demo&evaluationId=b5bebc7c-1872-4c48-bf8a-e66682ede58b&fingerprint=5c7f05a117f516991e74270ee8d835a84794742a57cc40655dad8ca0b833b0b7 200 in 432ms (next.js: 75ms, application-code: 357ms)
+ GET /enterprise/00000000-0000-4000-8000-000000000201/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1/workspace?dataMode=demo&contractVersion=token-supply-chain/1&evaluationRunId=9cefd256-2ac3-8a3c-8476-aeab6ed5bf76&fingerprint=2b267e5aaca8f8e706dec29634c04485ea1be46d25f16cd2adac08eb56c712d5 200 in 345ms (next.js: 112ms, application-code: 233ms)
+ GET /api/me 200 in 1599ms (next.js: 419ms, proxy.ts: 14ms, application-code: 1166ms)
+○ Compiling /report/brief ...
+ GET /api/me 200 in 6.8s (next.js: 596ms, proxy.ts: 5.6s, application-code: 608ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/portfolios/a0259262-21bb-419d-a054-044b4a5b0196?dataMode=demo&evaluationId=b5bebc7c-1872-4c48-bf8a-e66682ede58b&fingerprint=5c7f05a117f516991e74270ee8d835a84794742a57cc40655dad8ca0b833b0b7 200 in 2.4s (next.js: 281ms, proxy.ts: 1321ms, application-code: 755ms)
+ GET /report/brief 200 in 7.8s (next.js: 5.5s, application-code: 2.3s)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo 200 in 793ms (next.js: 512ms, proxy.ts: 33ms, application-code: 248ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo&evaluationRunId=9cefd256-2ac3-8a3c-8476-aeab6ed5bf76&contractVersion=token-supply-chain%2F1 200 in 1805ms (next.js: 1280ms, proxy.ts: 33ms, application-code: 491ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo 200 in 232ms (next.js: 25ms, proxy.ts: 23ms, application-code: 183ms)
+ GET /enterprise/00000000-0000-4000-8000-000000000201/portfolios/a0259262-21bb-419d-a054-044b4a5b0196/decision?dataMode=demo&evaluationId=b5bebc7c-1872-4c48-bf8a-e66682ede58b&fingerprint=5c7f05a117f516991e74270ee8d835a84794742a57cc40655dad8ca0b833b0b7 200 in 389ms (next.js: 107ms, application-code: 282ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1/decisions/8668fd39-dea1-80c0-84a0-4b27b4a2c533?dataMode=demo 200 in 1138ms (next.js: 519ms, proxy.ts: 13ms, application-code: 606ms)
+ GET /enterprise/00000000-0000-4000-8000-000000000201/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1/workspace?dataMode=demo&contractVersion=token-supply-chain/1&evaluationRunId=9cefd256-2ac3-8a3c-8476-aeab6ed5bf76&fingerprint=2b267e5aaca8f8e706dec29634c04485ea1be46d25f16cd2adac08eb56c712d5 200 in 827ms (next.js: 517ms, application-code: 310ms)
+ GET /enterprise/00000000-0000-4000-8000-000000000201/portfolios/a0259262-21bb-419d-a054-044b4a5b0196/decision?dataMode=demo&evaluationId=b5bebc7c-1872-4c48-bf8a-e66682ede58b&fingerprint=5c7f05a117f516991e74270ee8d835a84794742a57cc40655dad8ca0b833b0b7 200 in 296ms (next.js: 20ms, application-code: 276ms)
+○ Compiling /report ...
+ GET /api/me 200 in 1574ms (next.js: 307ms, proxy.ts: 499ms, application-code: 769ms)
+ GET /api/me 200 in 1610ms (next.js: 1083ms, proxy.ts: 499ms, application-code: 28ms)
+ GET /report 200 in 6.6s (next.js: 5.0s, application-code: 1541ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/portfolios/a0259262-21bb-419d-a054-044b4a5b0196?dataMode=demo&evaluationId=b5bebc7c-1872-4c48-bf8a-e66682ede58b&fingerprint=5c7f05a117f516991e74270ee8d835a84794742a57cc40655dad8ca0b833b0b7 200 in 1163ms (next.js: 479ms, proxy.ts: 18ms, application-code: 665ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo 200 in 1257ms (next.js: 530ms, proxy.ts: 513ms, application-code: 214ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo&evaluationRunId=9cefd256-2ac3-8a3c-8476-aeab6ed5bf76&contractVersion=token-supply-chain%2F1 200 in 2.2s (next.js: 1238ms, proxy.ts: 513ms, application-code: 454ms)
+ GET /enterprise/00000000-0000-4000-8000-000000000201/portfolios/a0259262-21bb-419d-a054-044b4a5b0196/decision?dataMode=demo&evaluationId=b5bebc7c-1872-4c48-bf8a-e66682ede58b&fingerprint=5c7f05a117f516991e74270ee8d835a84794742a57cc40655dad8ca0b833b0b7 200 in 183ms (next.js: 99ms, application-code: 84ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo 200 in 235ms (next.js: 22ms, proxy.ts: 21ms, application-code: 192ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1/decisions/8668fd39-dea1-80c0-84a0-4b27b4a2c533?dataMode=demo 200 in 1776ms (next.js: 835ms, proxy.ts: 17ms, application-code: 924ms)
+ GET /enterprise/00000000-0000-4000-8000-000000000201/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1/workspace?dataMode=demo&contractVersion=token-supply-chain/1&evaluationRunId=9cefd256-2ac3-8a3c-8476-aeab6ed5bf76&fingerprint=2b267e5aaca8f8e706dec29634c04485ea1be46d25f16cd2adac08eb56c712d5 200 in 422ms (next.js: 135ms, application-code: 288ms)
+ GET /enterprise/00000000-0000-4000-8000-000000000201/portfolios/a0259262-21bb-419d-a054-044b4a5b0196/decision?dataMode=demo&evaluationId=b5bebc7c-1872-4c48-bf8a-e66682ede58b&fingerprint=5c7f05a117f516991e74270ee8d835a84794742a57cc40655dad8ca0b833b0b7 200 in 269ms (next.js: 20ms, application-code: 249ms)
+ GET /api/me 200 in 51ms (next.js: 7ms, proxy.ts: 16ms, application-code: 29ms)
+ GET /api/me 200 in 44ms (next.js: 6ms, proxy.ts: 13ms, application-code: 26ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/portfolios/a0259262-21bb-419d-a054-044b4a5b0196?dataMode=demo&evaluationId=b5bebc7c-1872-4c48-bf8a-e66682ede58b&fingerprint=5c7f05a117f516991e74270ee8d835a84794742a57cc40655dad8ca0b833b0b7 200 in 527ms (next.js: 25ms, proxy.ts: 12ms, application-code: 491ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo 200 in 219ms (next.js: 24ms, proxy.ts: 13ms, application-code: 183ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo&evaluationRunId=9cefd256-2ac3-8a3c-8476-aeab6ed5bf76&contractVersion=token-supply-chain%2F1 200 in 719ms (next.js: 226ms, proxy.ts: 12ms, application-code: 481ms)
+ GET /enterprise/00000000-0000-4000-8000-000000000201/portfolios/a0259262-21bb-419d-a054-044b4a5b0196/decision?dataMode=demo&evaluationId=b5bebc7c-1872-4c48-bf8a-e66682ede58b&fingerprint=5c7f05a117f516991e74270ee8d835a84794742a57cc40655dad8ca0b833b0b7 200 in 98ms (next.js: 21ms, application-code: 77ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo 200 in 230ms (next.js: 18ms, proxy.ts: 15ms, application-code: 196ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1/decisions/8668fd39-dea1-80c0-84a0-4b27b4a2c533?dataMode=demo 200 in 598ms (next.js: 26ms, proxy.ts: 11ms, application-code: 561ms)
+ GET /enterprise/00000000-0000-4000-8000-000000000201/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1/follow-up?dataMode=demo&contractVersion=token-supply-chain/1&evaluationRunId=9cefd256-2ac3-8a3c-8476-aeab6ed5bf76&fingerprint=2b267e5aaca8f8e706dec29634c04485ea1be46d25f16cd2adac08eb56c712d5 404 in 257ms (next.js: 115ms, application-code: 141ms)
+[browser] Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozilla.org/en-US/docs/Web/HTML/Element/template). 
+ GET /enterprise/00000000-0000-4000-8000-000000000201/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1/follow-up?dataMode=demo&contractVersion=token-supply-chain%2F1&decisionRecordId=8668fd39-dea1-80c0-84a0-4b27b4a2c533&supplyChainEvaluationId=9cefd256-2ac3-8a3c-8476-aeab6ed5bf76&supplyChainFingerprint=2b267e5aaca8f8e706dec29634c04485ea1be46d25f16cd2adac08eb56c712d5&alternativeRevisionId=aa93a715-0876-898c-89db-122a5a25b3b6&observationEvidenceRevisionId=8fb019ba-9718-4a76-837f-4ed1dae948d1 200 in 129ms (next.js: 22ms, application-code: 108ms)
+ GET /api/me 200 in 44ms (next.js: 11ms, proxy.ts: 13ms, application-code: 20ms)
+○ Compiling /api/organizations/[organizationId]/enterprise/views/decision-cases/[caseId]/follow-up ...
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1/follow-up?dataMode=demo&decisionRecordId=8668fd39-dea1-80c0-84a0-4b27b4a2c533&contractVersion=token-supply-chain%2F1&supplyChainEvaluationId=9cefd256-2ac3-8a3c-8476-aeab6ed5bf76&supplyChainFingerprint=2b267e5aaca8f8e706dec29634c04485ea1be46d25f16cd2adac08eb56c712d5&alternativeRevisionId=aa93a715-0876-898c-89db-122a5a25b3b6&observationEvidenceRevisionId=8fb019ba-9718-4a76-837f-4ed1dae948d1 200 in 11.7s (next.js: 7.6s, proxy.ts: 8ms, application-code: 4.2s)
+○ Compiling /enterprise/[organizationId] ...
+ GET /enterprise/demo 200 in 5.2s (next.js: 4.9s, application-code: 340ms)
+ GET /enterprise/00000000-0000-4000-8000-000000000201/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1/workspace?dataMode=demo&contractVersion=token-supply-chain/1&evaluationRunId=9cefd256-2ac3-8a3c-8476-aeab6ed5bf76&fingerprint=2b267e5aaca8f8e706dec29634c04485ea1be46d25f16cd2adac08eb56c712d5 200 in 303ms (next.js: 165ms, application-code: 137ms)
+○ Compiling /enterprise/[organizationId]/services/[serviceId] ...
+ GET /api/me 200 in 1419ms (next.js: 402ms, proxy.ts: 15ms, application-code: 1002ms)
+ GET /enterprise/demo/services/support 200 in 6.8s (next.js: 6.3s, application-code: 545ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo 200 in 1683ms (next.js: 408ms, proxy.ts: 14ms, application-code: 1261ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo&evaluationRunId=9cefd256-2ac3-8a3c-8476-aeab6ed5bf76&contractVersion=token-supply-chain%2F1 200 in 1684ms (next.js: 1082ms, proxy.ts: 14ms, application-code: 588ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo 200 in 158ms (next.js: 15ms, proxy.ts: 13ms, application-code: 131ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1/decisions/8668fd39-dea1-80c0-84a0-4b27b4a2c533?dataMode=demo 200 in 1143ms (next.js: 593ms, proxy.ts: 10ms, application-code: 540ms)
+○ Compiling /enterprise/[organizationId]/decision-cases/[caseId] ...
+ GET /enterprise/00000000-0000-4000-8000-000000000201/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1/workspace?dataMode=demo&contractVersion=token-supply-chain/1&evaluationRunId=9cefd256-2ac3-8a3c-8476-aeab6ed5bf76&fingerprint=2b267e5aaca8f8e706dec29634c04485ea1be46d25f16cd2adac08eb56c712d5 200 in 624ms (next.js: 125ms, application-code: 499ms)
+ GET /enterprise/demo/decision-cases/assist 200 in 5.7s (next.js: 5.4s, application-code: 248ms)
+ GET /api/me 200 in 1285ms (next.js: 445ms, proxy.ts: 15ms, application-code: 825ms)
+○ Compiling /enterprise/[organizationId]/decision-cases/[caseId]/economics ...
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo 200 in 2.9s (next.js: 375ms, proxy.ts: 172ms, application-code: 2.4s)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo&evaluationRunId=9cefd256-2ac3-8a3c-8476-aeab6ed5bf76&contractVersion=token-supply-chain%2F1 200 in 2.9s (next.js: 2.0s, proxy.ts: 172ms, application-code: 726ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo 200 in 385ms (next.js: 16ms, proxy.ts: 157ms, application-code: 212ms)
+ GET /enterprise/demo/decision-cases/assist/economics 200 in 9.5s (next.js: 8.6s, application-code: 907ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1/decisions/8668fd39-dea1-80c0-84a0-4b27b4a2c533?dataMode=demo 200 in 1134ms (next.js: 500ms, proxy.ts: 19ms, application-code: 615ms)
+○ Compiling /enterprise/[organizationId]/services/[serviceId]/operations ...
+ GET /enterprise/00000000-0000-4000-8000-000000000201/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1/workspace?dataMode=demo&contractVersion=token-supply-chain/1&evaluationRunId=9cefd256-2ac3-8a3c-8476-aeab6ed5bf76&fingerprint=2b267e5aaca8f8e706dec29634c04485ea1be46d25f16cd2adac08eb56c712d5 200 in 4.9s (next.js: 4.4s, application-code: 520ms)
+ GET /api/me 200 in 2.4s (next.js: 458ms, proxy.ts: 16ms, application-code: 1879ms)
+ GET /enterprise/demo/services/support/operations 200 in 11.6s (next.js: 9.0s, application-code: 2.6s)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo 200 in 1920ms (next.js: 461ms, proxy.ts: 17ms, application-code: 1441ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo&evaluationRunId=9cefd256-2ac3-8a3c-8476-aeab6ed5bf76&contractVersion=token-supply-chain%2F1 200 in 1923ms (next.js: 1130ms, proxy.ts: 17ms, application-code: 776ms)
+○ Compiling /enterprise/[organizationId]/resources/[resourceId] ...
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo 200 in 2.3s (next.js: 452ms, proxy.ts: 248ms, application-code: 1569ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1/decisions/8668fd39-dea1-80c0-84a0-4b27b4a2c533?dataMode=demo 200 in 1015ms (next.js: 464ms, proxy.ts: 18ms, application-code: 532ms)
+ GET /enterprise/demo/resources/shared-eval 200 in 10.3s (next.js: 8.7s, application-code: 1556ms)
+ GET /enterprise/00000000-0000-4000-8000-000000000201/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1/workspace?dataMode=demo&contractVersion=token-supply-chain/1&evaluationRunId=9cefd256-2ac3-8a3c-8476-aeab6ed5bf76&fingerprint=2b267e5aaca8f8e706dec29634c04485ea1be46d25f16cd2adac08eb56c712d5 200 in 255ms (next.js: 118ms, application-code: 137ms)
+ GET /api/me 200 in 623ms (next.js: 457ms, proxy.ts: 12ms, application-code: 154ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo 200 in 242ms (next.js: 28ms, proxy.ts: 12ms, application-code: 202ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo&evaluationRunId=9cefd256-2ac3-8a3c-8476-aeab6ed5bf76&contractVersion=token-supply-chain%2F1 200 in 1197ms (next.js: 696ms, proxy.ts: 12ms, application-code: 489ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo 200 in 207ms (next.js: 14ms, proxy.ts: 12ms, application-code: 181ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1/decisions/8668fd39-dea1-80c0-84a0-4b27b4a2c533?dataMode=demo 200 in 533ms (next.js: 22ms, proxy.ts: 12ms, application-code: 499ms)
+○ Compiling /enterprise/[organizationId]/commercial-contracts/[contractId] ...
+ GET /enterprise/demo/commercial-contracts/contract-b 200 in 6.6s (next.js: 6.1s, application-code: 519ms)
+ GET /enterprise/00000000-0000-4000-8000-000000000201/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1/workspace?dataMode=demo&contractVersion=token-supply-chain/1&evaluationRunId=9cefd256-2ac3-8a3c-8476-aeab6ed5bf76&fingerprint=2b267e5aaca8f8e706dec29634c04485ea1be46d25f16cd2adac08eb56c712d5 200 in 197ms (next.js: 87ms, application-code: 110ms)
+○ Compiling /enterprise/[organizationId]/portfolios/[portfolioId] ...
+ GET /api/me 200 in 1502ms (next.js: 413ms, proxy.ts: 182ms, application-code: 907ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo 200 in 1558ms (next.js: 931ms, proxy.ts: 93ms, application-code: 534ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo&evaluationRunId=9cefd256-2ac3-8a3c-8476-aeab6ed5bf76&contractVersion=token-supply-chain%2F1 200 in 1559ms (next.js: 341ms, proxy.ts: 93ms, application-code: 1125ms)
+ GET /enterprise/demo/portfolios/q4-review 200 in 10.5s (next.js: 8.6s, application-code: 1942ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo 200 in 181ms (next.js: 12ms, proxy.ts: 10ms, application-code: 160ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1/decisions/8668fd39-dea1-80c0-84a0-4b27b4a2c533?dataMode=demo 200 in 997ms (next.js: 483ms, proxy.ts: 9ms, application-code: 504ms)
+ GET /enterprise/00000000-0000-4000-8000-000000000201/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1/workspace?dataMode=demo&contractVersion=token-supply-chain/1&evaluationRunId=9cefd256-2ac3-8a3c-8476-aeab6ed5bf76&fingerprint=2b267e5aaca8f8e706dec29634c04485ea1be46d25f16cd2adac08eb56c712d5 200 in 379ms (next.js: 199ms, application-code: 180ms)
+ GET /api/me 200 in 53ms (next.js: 8ms, proxy.ts: 14ms, application-code: 32ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo 200 in 285ms (next.js: 31ms, proxy.ts: 14ms, application-code: 240ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo&evaluationRunId=9cefd256-2ac3-8a3c-8476-aeab6ed5bf76&contractVersion=token-supply-chain%2F1 200 in 797ms (next.js: 297ms, proxy.ts: 14ms, application-code: 486ms)
+○ Compiling /enterprise/[organizationId]/portfolios/[portfolioId]/review ...
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo 200 in 1686ms (next.js: 416ms, proxy.ts: 193ms, application-code: 1077ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1/decisions/8668fd39-dea1-80c0-84a0-4b27b4a2c533?dataMode=demo 200 in 1714ms (next.js: 957ms, proxy.ts: 277ms, application-code: 480ms)
+ GET /enterprise/demo/portfolios/q4-review/review 200 in 11.2s (next.js: 9.1s, application-code: 2.1s)
+ GET /enterprise/00000000-0000-4000-8000-000000000201/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1/workspace?dataMode=demo&contractVersion=token-supply-chain/1&evaluationRunId=9cefd256-2ac3-8a3c-8476-aeab6ed5bf76&fingerprint=2b267e5aaca8f8e706dec29634c04485ea1be46d25f16cd2adac08eb56c712d5 200 in 268ms (next.js: 125ms, application-code: 142ms)
+ GET /api/me 200 in 679ms (next.js: 456ms, proxy.ts: 11ms, application-code: 212ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo 200 in 241ms (next.js: 30ms, proxy.ts: 14ms, application-code: 198ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo&evaluationRunId=9cefd256-2ac3-8a3c-8476-aeab6ed5bf76&contractVersion=token-supply-chain%2F1 200 in 1231ms (next.js: 741ms, proxy.ts: 14ms, application-code: 476ms)
+○ Compiling /enterprise/[organizationId]/services/[serviceId]/actuals ...
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo 200 in 1539ms (next.js: 301ms, proxy.ts: 180ms, application-code: 1058ms)
+ GET /enterprise/demo/services/support/actuals 200 in 9.4s (next.js: 9.0s, application-code: 363ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1/decisions/8668fd39-dea1-80c0-84a0-4b27b4a2c533?dataMode=demo 200 in 875ms (next.js: 300ms, proxy.ts: 9ms, application-code: 566ms)
+ GET /enterprise/00000000-0000-4000-8000-000000000201/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1/workspace?dataMode=demo&contractVersion=token-supply-chain/1&evaluationRunId=9cefd256-2ac3-8a3c-8476-aeab6ed5bf76&fingerprint=2b267e5aaca8f8e706dec29634c04485ea1be46d25f16cd2adac08eb56c712d5 200 in 255ms (next.js: 118ms, application-code: 137ms)
+○ Compiling /enterprise/[organizationId]/services/[serviceId]/commercial ...
+ GET /api/me 200 in 1243ms (next.js: 296ms, proxy.ts: 179ms, application-code: 768ms)
+ GET /enterprise/demo/services/commercial/commercial 200 in 8.6s (next.js: 7.0s, application-code: 1584ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo 200 in 1378ms (next.js: 274ms, proxy.ts: 18ms, application-code: 1086ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo&evaluationRunId=9cefd256-2ac3-8a3c-8476-aeab6ed5bf76&contractVersion=token-supply-chain%2F1 200 in 1379ms (next.js: 677ms, proxy.ts: 18ms, application-code: 684ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo 200 in 214ms (next.js: 18ms, proxy.ts: 14ms, application-code: 182ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1/decisions/8668fd39-dea1-80c0-84a0-4b27b4a2c533?dataMode=demo 200 in 1328ms (next.js: 709ms, proxy.ts: 12ms, application-code: 606ms)
+○ Compiling /enterprise/[organizationId]/analysis ...
+ GET /enterprise/00000000-0000-4000-8000-000000000201/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1/workspace?dataMode=demo&contractVersion=token-supply-chain/1&evaluationRunId=9cefd256-2ac3-8a3c-8476-aeab6ed5bf76&fingerprint=2b267e5aaca8f8e706dec29634c04485ea1be46d25f16cd2adac08eb56c712d5 200 in 624ms (next.js: 113ms, application-code: 511ms)
+ GET /enterprise/demo/analysis?tab=models 200 in 6.4s (next.js: 6.3s, application-code: 179ms)
+ GET /api/me 200 in 1179ms (next.js: 363ms, proxy.ts: 12ms, application-code: 805ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo 200 in 1558ms (next.js: 368ms, proxy.ts: 11ms, application-code: 1179ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo&evaluationRunId=9cefd256-2ac3-8a3c-8476-aeab6ed5bf76&contractVersion=token-supply-chain%2F1 200 in 1559ms (next.js: 922ms, proxy.ts: 11ms, application-code: 626ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo 200 in 184ms (next.js: 12ms, proxy.ts: 12ms, application-code: 160ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1/decisions/8668fd39-dea1-80c0-84a0-4b27b4a2c533?dataMode=demo 200 in 1202ms (next.js: 555ms, proxy.ts: 11ms, application-code: 636ms)
+ GET /enterprise/demo/analysis?tab=hardware 200 in 147ms (next.js: 20ms, application-code: 127ms)
+ GET /enterprise/demo/analysis?tab=catalog 200 in 108ms (next.js: 15ms, application-code: 93ms)
+ GET /?example=1 200 in 251ms (next.js: 107ms, application-code: 144ms)
+ GET /workloads?example=1 200 in 128ms (next.js: 65ms, application-code: 63ms)
+ GET /models?example=1 200 in 114ms (next.js: 64ms, application-code: 49ms)
+ GET /hardware?example=1 200 in 137ms (next.js: 91ms, application-code: 46ms)
+ GET /mix?example=1 200 in 175ms (next.js: 94ms, application-code: 81ms)
+ GET /crossover?example=1 200 in 171ms (next.js: 98ms, application-code: 73ms)
+ GET /experiments?example=1 200 in 175ms (next.js: 124ms, application-code: 51ms)
+ GET /report/brief?example=1 200 in 135ms (next.js: 85ms, application-code: 50ms)
+ GET /report?example=1 200 in 186ms (next.js: 125ms, application-code: 61ms)
+ GET /report?example=1 200 in 303ms (next.js: 112ms, application-code: 192ms)
+ GET /enterprise/00000000-0000-4000-8000-000000000201/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1/workspace?dataMode=demo&contractVersion=token-supply-chain%2F1&evaluationRunId=9cefd256-2ac3-8a3c-8476-aeab6ed5bf76&fingerprint=2b267e5aaca8f8e706dec29634c04485ea1be46d25f16cd2adac08eb56c712d5 200 in 123ms (next.js: 82ms, application-code: 41ms)
+○ Compiling /projects ...
+ GET /projects 404 in 4.1s (next.js: 3.7s, application-code: 415ms)
+[browser] Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozilla.org/en-US/docs/Web/HTML/Element/template). 
+ GET /enterprise/00000000-0000-4000-8000-000000000201/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1/workspace?dataMode=demo&contractVersion=token-supply-chain/1&evaluationRunId=9cefd256-2ac3-8a3c-8476-aeab6ed5bf76&fingerprint=2b267e5aaca8f8e706dec29634c04485ea1be46d25f16cd2adac08eb56c712d5 200 in 243ms (next.js: 104ms, application-code: 138ms)
+ GET /api/me 200 in 3.0s (next.js: 612ms, proxy.ts: 11ms, application-code: 2.4s)
+○ Compiling /account ...
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo 200 in 5.7s (next.js: 889ms, proxy.ts: 602ms, application-code: 4.2s)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo&evaluationRunId=9cefd256-2ac3-8a3c-8476-aeab6ed5bf76&contractVersion=token-supply-chain%2F1 200 in 5.7s (next.js: 4.3s, proxy.ts: 602ms, application-code: 881ms)
+ GET /account 404 in 13.0s (next.js: 7.4s, application-code: 5.6s)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo 200 in 243ms (next.js: 23ms, proxy.ts: 12ms, application-code: 207ms)
+[browser] Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozilla.org/en-US/docs/Web/HTML/Element/template). 
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1/decisions/8668fd39-dea1-80c0-84a0-4b27b4a2c533?dataMode=demo 200 in 1533ms (next.js: 921ms, proxy.ts: 19ms, application-code: 593ms)
+ GET /enterprise/00000000-0000-4000-8000-000000000201/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1/workspace?dataMode=demo&contractVersion=token-supply-chain/1&evaluationRunId=9cefd256-2ac3-8a3c-8476-aeab6ed5bf76&fingerprint=2b267e5aaca8f8e706dec29634c04485ea1be46d25f16cd2adac08eb56c712d5 200 in 1758ms (next.js: 119ms, application-code: 1639ms)
+○ Compiling /settings/organization ...
+ GET /settings/organization 404 in 5.2s (next.js: 4.8s, application-code: 386ms)
+[browser] Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozilla.org/en-US/docs/Web/HTML/Element/template). 
+ GET /api/me 200 in 1917ms (next.js: 387ms, proxy.ts: 12ms, application-code: 1519ms)
+○ Compiling /settings/audit ...
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo 200 in 4.5s (next.js: 411ms, proxy.ts: 588ms, application-code: 3.5s)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo&evaluationRunId=9cefd256-2ac3-8a3c-8476-aeab6ed5bf76&contractVersion=token-supply-chain%2F1 200 in 4.5s (next.js: 3.1s, proxy.ts: 588ms, application-code: 805ms)
+ GET /settings/audit 404 in 12.1s (next.js: 7.7s, application-code: 4.4s)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo 200 in 196ms (next.js: 11ms, proxy.ts: 13ms, application-code: 171ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1/decisions/8668fd39-dea1-80c0-84a0-4b27b4a2c533?dataMode=demo 200 in 1182ms (next.js: 505ms, proxy.ts: 24ms, application-code: 654ms)
+[browser] Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozilla.org/en-US/docs/Web/HTML/Element/template). 
+ GET /enterprise/00000000-0000-4000-8000-000000000201/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1/workspace?dataMode=demo&contractVersion=token-supply-chain/1&evaluationRunId=9cefd256-2ac3-8a3c-8476-aeab6ed5bf76&fingerprint=2b267e5aaca8f8e706dec29634c04485ea1be46d25f16cd2adac08eb56c712d5 200 in 551ms (next.js: 128ms, application-code: 423ms)
+○ Compiling /settings/data ...
+ GET /settings/data 404 in 6.2s (next.js: 5.7s, application-code: 494ms)
+[browser] Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozilla.org/en-US/docs/Web/HTML/Element/template). 
+ GET /api/me 200 in 1625ms (next.js: 450ms, proxy.ts: 11ms, application-code: 1164ms)
+○ Compiling /settings/platform ...
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo 200 in 2.9s (next.js: 360ms, proxy.ts: 499ms, application-code: 2.0s)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo&evaluationRunId=9cefd256-2ac3-8a3c-8476-aeab6ed5bf76&contractVersion=token-supply-chain%2F1 200 in 2.9s (next.js: 1663ms, proxy.ts: 499ms, application-code: 745ms)
+ GET /settings/platform 404 in 10.2s (next.js: 7.4s, application-code: 2.8s)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo 200 in 221ms (next.js: 14ms, proxy.ts: 12ms, application-code: 195ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1/decisions/8668fd39-dea1-80c0-84a0-4b27b4a2c533?dataMode=demo 200 in 1379ms (next.js: 736ms, proxy.ts: 20ms, application-code: 623ms)
+[browser] Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozilla.org/en-US/docs/Web/HTML/Element/template). 
+ GET /enterprise/00000000-0000-4000-8000-000000000201/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1/workspace?dataMode=demo&contractVersion=token-supply-chain/1&evaluationRunId=9cefd256-2ac3-8a3c-8476-aeab6ed5bf76&fingerprint=2b267e5aaca8f8e706dec29634c04485ea1be46d25f16cd2adac08eb56c712d5 200 in 1700ms (next.js: 135ms, application-code: 1565ms)
+○ Compiling /privacy ...
+ GET /privacy 200 in 6.3s (next.js: 6.0s, application-code: 343ms)
+ GET /api/me 200 in 1171ms (next.js: 341ms, proxy.ts: 9ms, application-code: 820ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo 200 in 1711ms (next.js: 361ms, proxy.ts: 12ms, application-code: 1339ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo&evaluationRunId=9cefd256-2ac3-8a3c-8476-aeab6ed5bf76&contractVersion=token-supply-chain%2F1 200 in 1713ms (next.js: 978ms, proxy.ts: 12ms, application-code: 723ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo 200 in 174ms (next.js: 10ms, proxy.ts: 10ms, application-code: 154ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1/decisions/8668fd39-dea1-80c0-84a0-4b27b4a2c533?dataMode=demo 200 in 1072ms (next.js: 504ms, proxy.ts: 10ms, application-code: 558ms)
+ GET /enterprise/00000000-0000-4000-8000-000000000201/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1/workspace?dataMode=demo&contractVersion=token-supply-chain%2F1&evaluationRunId=9cefd256-2ac3-8a3c-8476-aeab6ed5bf76&fingerprint=2b267e5aaca8f8e706dec29634c04485ea1be46d25f16cd2adac08eb56c712d5 200 in 1028ms (next.js: 220ms, application-code: 808ms)
+ GET /privacy 200 in 1294ms (next.js: 131ms, application-code: 1162ms)
+ GET /enterprise/00000000-0000-4000-8000-000000000201/decision-home?dataMode=demo 200 in 684ms (next.js: 175ms, application-code: 509ms)
+ GET /api/me 200 in 1781ms (next.js: 488ms, proxy.ts: 12ms, application-code: 1281ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/decision-home?dataMode=demo&filter=all&limit=25 200 in 1393ms (next.js: 379ms, proxy.ts: 7ms, application-code: 1008ms)
+ GET /enterprise/00000000-0000-4000-8000-000000000201/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1/workspace?dataMode=demo&contractVersion=token-supply-chain%2F1&evaluationRunId=9cefd256-2ac3-8a3c-8476-aeab6ed5bf76&fingerprint=2b267e5aaca8f8e706dec29634c04485ea1be46d25f16cd2adac08eb56c712d5 200 in 126ms (next.js: 15ms, application-code: 111ms)
+ GET /api/me 200 in 436ms (next.js: 31ms, proxy.ts: 75ms, application-code: 329ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo 200 in 637ms (next.js: 434ms, proxy.ts: 13ms, application-code: 190ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo&evaluationRunId=9cefd256-2ac3-8a3c-8476-aeab6ed5bf76&contractVersion=token-supply-chain%2F1 200 in 1477ms (next.js: 1058ms, proxy.ts: 13ms, application-code: 405ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo 200 in 184ms (next.js: 11ms, proxy.ts: 10ms, application-code: 163ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1/decisions/8668fd39-dea1-80c0-84a0-4b27b4a2c533?dataMode=demo 200 in 982ms (next.js: 505ms, proxy.ts: 10ms, application-code: 467ms)
+ GET /enterprise/00000000-0000-4000-8000-000000000201/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1/review?dataMode=demo&contractVersion=token-supply-chain%2F1&evaluationRunId=9cefd256-2ac3-8a3c-8476-aeab6ed5bf76&fingerprint=2b267e5aaca8f8e706dec29634c04485ea1be46d25f16cd2adac08eb56c712d5 200 in 357ms (next.js: 253ms, application-code: 104ms)
+ GET /api/me 200 in 55ms (next.js: 8ms, proxy.ts: 13ms, application-code: 34ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1/review?dataMode=demo&evaluationRunId=9cefd256-2ac3-8a3c-8476-aeab6ed5bf76&fingerprint=2b267e5aaca8f8e706dec29634c04485ea1be46d25f16cd2adac08eb56c712d5&contractVersion=token-supply-chain%2F1 200 in 3.2s (next.js: 569ms, proxy.ts: 11ms, application-code: 2.6s)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo 200 in 266ms (next.js: 29ms, proxy.ts: 65ms, application-code: 172ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1/review-requests?dataMode=demo&evaluationRunId=9cefd256-2ac3-8a3c-8476-aeab6ed5bf76&contractVersion=token-supply-chain%2F1 200 in 1692ms (next.js: 706ms, proxy.ts: 65ms, application-code: 920ms)
+ GET /enterprise/00000000-0000-4000-8000-000000000201/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1/follow-up?dataMode=demo&contractVersion=token-supply-chain%2F1&decisionRecordId=8668fd39-dea1-80c0-84a0-4b27b4a2c533&supplyChainEvaluationId=9cefd256-2ac3-8a3c-8476-aeab6ed5bf76&supplyChainFingerprint=2b267e5aaca8f8e706dec29634c04485ea1be46d25f16cd2adac08eb56c712d5&alternativeRevisionId=aa93a715-0876-898c-89db-122a5a25b3b6&observationEvidenceRevisionId=8fb019ba-9718-4a76-837f-4ed1dae948d1 200 in 1870ms (next.js: 123ms, application-code: 1748ms)
+ GET /api/me 200 in 49ms (next.js: 7ms, proxy.ts: 13ms, application-code: 29ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1/follow-up?dataMode=demo&decisionRecordId=8668fd39-dea1-80c0-84a0-4b27b4a2c533&contractVersion=token-supply-chain%2F1&supplyChainEvaluationId=9cefd256-2ac3-8a3c-8476-aeab6ed5bf76&supplyChainFingerprint=2b267e5aaca8f8e706dec29634c04485ea1be46d25f16cd2adac08eb56c712d5&alternativeRevisionId=aa93a715-0876-898c-89db-122a5a25b3b6&observationEvidenceRevisionId=8fb019ba-9718-4a76-837f-4ed1dae948d1 200 in 3.0s (next.js: 710ms, proxy.ts: 13ms, application-code: 2.2s)
+ GET /enterprise/00000000-0000-4000-8000-000000000201/portfolios/a0259262-21bb-419d-a054-044b4a5b0196/decision?dataMode=demo&evaluationId=b5bebc7c-1872-4c48-bf8a-e66682ede58b&fingerprint=5c7f05a117f516991e74270ee8d835a84794742a57cc40655dad8ca0b833b0b7 200 in 278ms (next.js: 164ms, application-code: 113ms)
+ GET /api/me 200 in 42ms (next.js: 5ms, proxy.ts: 12ms, application-code: 25ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/portfolios/a0259262-21bb-419d-a054-044b4a5b0196?dataMode=demo&evaluationId=b5bebc7c-1872-4c48-bf8a-e66682ede58b&fingerprint=5c7f05a117f516991e74270ee8d835a84794742a57cc40655dad8ca0b833b0b7 200 in 916ms (next.js: 506ms, proxy.ts: 11ms, application-code: 398ms)
+ GET /enterprise/00000000-0000-4000-8000-000000000201/portfolios/a0259262-21bb-419d-a054-044b4a5b0196/decision?dataMode=demo&evaluationId=b5bebc7c-1872-4c48-bf8a-e66682ede58b&fingerprint=5c7f05a117f516991e74270ee8d835a84794742a57cc40655dad8ca0b833b0b7 200 in 60ms (next.js: 16ms, application-code: 44ms)
+○ Compiling /enterprise/synthetic-server/screens/[screenId] ...
+ GET /enterprise/synthetic-server/screens/portfolio?portfolio=a0259262-21bb-419d-a054-044b4a5b0196&portfolioRun=b5bebc7c-1872-4c48-bf8a-e66682ede58b&portfolioFingerprint=5c7f05a117f516991e74270ee8d835a84794742a57cc40655dad8ca0b833b0b7 200 in 8.7s (next.js: 8.2s, application-code: 563ms)
+ GET /enterprise/00000000-0000-4000-8000-000000000201/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1/workspace?dataMode=demo&contractVersion=token-supply-chain/1&evaluationRunId=9cefd256-2ac3-8a3c-8476-aeab6ed5bf76&fingerprint=2b267e5aaca8f8e706dec29634c04485ea1be46d25f16cd2adac08eb56c712d5 200 in 254ms (next.js: 99ms, application-code: 155ms)
+○ Compiling /api/organizations/[organizationId]/enterprise/portfolios/[portfolioId] ...
+ GET /enterprise/demo/services/support/actuals 200 in 12.3s (next.js: 11.6s, application-code: 681ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases?dataMode=demo&limit=20 200 in 12.7s (proxy.ts: 15ms)
+⚠ Fast Refresh had to perform a full reload. Read more: https://nextjs.org/docs/messages/fast-refresh-reload
+ GET /api/projects/e497ad6b-2ab8-4820-9ebe-e51ad9f89ceb/budget-baselines 200 in 12.7s (proxy.ts: 15ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/a0259262-21bb-419d-a054-044b4a5b0196?dataMode=demo 200 in 12.7s (proxy.ts: 15ms)
+ GET /api/me 200 in 2.8s (next.js: 1082ms, proxy.ts: 17ms, application-code: 1658ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo 200 in 551ms (next.js: 333ms, proxy.ts: 11ms, application-code: 207ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo&evaluationRunId=9cefd256-2ac3-8a3c-8476-aeab6ed5bf76&contractVersion=token-supply-chain%2F1 200 in 1502ms (next.js: 943ms, proxy.ts: 11ms, application-code: 548ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo 200 in 204ms (next.js: 16ms, proxy.ts: 10ms, application-code: 178ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1/decisions/8668fd39-dea1-80c0-84a0-4b27b4a2c533?dataMode=demo 200 in 1080ms (next.js: 408ms, proxy.ts: 9ms, application-code: 662ms)
+ GET /enterprise/demo/services/commercial/commercial 200 in 213ms (next.js: 107ms, application-code: 106ms)
+ GET /enterprise/demo/services/commercial/commercial 200 in 577ms (next.js: 353ms, application-code: 224ms)
+ GET /enterprise/00000000-0000-4000-8000-000000000201/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1/workspace?dataMode=demo&contractVersion=token-supply-chain%2F1&evaluationRunId=9cefd256-2ac3-8a3c-8476-aeab6ed5bf76&fingerprint=2b267e5aaca8f8e706dec29634c04485ea1be46d25f16cd2adac08eb56c712d5 200 in 371ms (next.js: 271ms, application-code: 100ms)
+ GET /enterprise/demo/services/commercial/commercial 200 in 387ms (next.js: 254ms, application-code: 132ms)
+ GET /enterprise/00000000-0000-4000-8000-000000000201/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1/workspace?dataMode=demo&contractVersion=token-supply-chain%2F1&evaluationRunId=9cefd256-2ac3-8a3c-8476-aeab6ed5bf76&fingerprint=2b267e5aaca8f8e706dec29634c04485ea1be46d25f16cd2adac08eb56c712d5 200 in 243ms (next.js: 198ms, application-code: 45ms)
+ GET /enterprise/00000000-0000-4000-8000-000000000201/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1/review?dataMode=demo&contractVersion=token-supply-chain%2F1&evaluationRunId=9cefd256-2ac3-8a3c-8476-aeab6ed5bf76&fingerprint=2b267e5aaca8f8e706dec29634c04485ea1be46d25f16cd2adac08eb56c712d5 200 in 814ms (next.js: 215ms, application-code: 599ms)
+ GET /api/me 200 in 1916ms (next.js: 526ms, proxy.ts: 13ms, application-code: 1378ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1/review?dataMode=demo&evaluationRunId=9cefd256-2ac3-8a3c-8476-aeab6ed5bf76&fingerprint=2b267e5aaca8f8e706dec29634c04485ea1be46d25f16cd2adac08eb56c712d5&contractVersion=token-supply-chain%2F1 200 in 4.4s (next.js: 476ms, proxy.ts: 7ms, application-code: 3.9s)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1?dataMode=demo 200 in 581ms (next.js: 441ms, proxy.ts: 12ms, application-code: 127ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1/review-requests?dataMode=demo&evaluationRunId=9cefd256-2ac3-8a3c-8476-aeab6ed5bf76&contractVersion=token-supply-chain%2F1 200 in 1790ms (next.js: 1024ms, proxy.ts: 12ms, application-code: 753ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1/decisions/8668fd39-dea1-80c0-84a0-4b27b4a2c533?dataMode=demo 200 in 1911ms (next.js: 1330ms, proxy.ts: 12ms, application-code: 569ms)
+ GET /enterprise/00000000-0000-4000-8000-000000000201/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1/follow-up?dataMode=demo&contractVersion=token-supply-chain%2F1&decisionRecordId=8668fd39-dea1-80c0-84a0-4b27b4a2c533&supplyChainEvaluationId=9cefd256-2ac3-8a3c-8476-aeab6ed5bf76&supplyChainFingerprint=2b267e5aaca8f8e706dec29634c04485ea1be46d25f16cd2adac08eb56c712d5&alternativeRevisionId=aa93a715-0876-898c-89db-122a5a25b3b6&observationEvidenceRevisionId=8fb019ba-9718-4a76-837f-4ed1dae948d1 200 in 1909ms (next.js: 151ms, application-code: 1758ms)
+ GET /api/me 200 in 70ms (next.js: 10ms, proxy.ts: 19ms, application-code: 41ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/decision-cases/45ed572d-1a46-85b9-8778-96a26785e5d1/follow-up?dataMode=demo&decisionRecordId=8668fd39-dea1-80c0-84a0-4b27b4a2c533&contractVersion=token-supply-chain%2F1&supplyChainEvaluationId=9cefd256-2ac3-8a3c-8476-aeab6ed5bf76&supplyChainFingerprint=2b267e5aaca8f8e706dec29634c04485ea1be46d25f16cd2adac08eb56c712d5&alternativeRevisionId=aa93a715-0876-898c-89db-122a5a25b3b6&observationEvidenceRevisionId=8fb019ba-9718-4a76-837f-4ed1dae948d1 200 in 3.8s (next.js: 736ms, proxy.ts: 15ms, application-code: 3.1s)
+ GET /enterprise/synthetic-server/screens/portfolio?portfolio=a0259262-21bb-419d-a054-044b4a5b0196&portfolioRun=b5bebc7c-1872-4c48-bf8a-e66682ede58b&portfolioFingerprint=5c7f05a117f516991e74270ee8d835a84794742a57cc40655dad8ca0b833b0b7 200 in 358ms (next.js: 145ms, application-code: 213ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases?dataMode=demo&limit=20 200 in 1081ms (next.js: 600ms, proxy.ts: 25ms, application-code: 456ms)
+ GET /api/projects/e497ad6b-2ab8-4820-9ebe-e51ad9f89ceb/budget-baselines 200 in 1602ms (next.js: 1553ms, proxy.ts: 25ms, application-code: 23ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/portfolios/a0259262-21bb-419d-a054-044b4a5b0196?dataMode=demo 200 in 3.1s (next.js: 2.7s, proxy.ts: 25ms, application-code: 309ms)
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases?dataMode=demo&limit=20 200 in 575ms (next.js: 24ms, proxy.ts: 15ms, application-code: 536ms)
+○ Compiling /api/organizations/[organizationId]/enterprise/portfolios/[portfolioId]/budget-links ...
+
+<--- Last few GCs --->
+
+[253684:0000018A64267000]  1287484 ms: Mark-Compact 5934.8 (6163.9) -> 5933.4 (6152.4) MB, pooled: 24 MB, 690.82 / 0.00 ms  (average mu = 0.637, current mu = 0.496) allocation failure; scavenge might not succeed
+[253684:0000018A64267000]  1289101 ms: Mark-Compact 6027.4 (6246.5) -> 6027.4 (6239.7) MB, pooled: 31 MB, 1235.83 / 0.00 ms  (average mu = 0.455, current mu = 0.235) allocation failure; GC in old space requested
+
+
+<--- JS stacktrace --->
+
+FATAL ERROR: Reached heap limit Allocation failed - JavaScript heap out of memory
+----- Native stack trace -----
+
+ 1: 00007FF7F91D70F7 node::SetCppgcReference+18039
+ 2: 00007FF7F913AA18 v8::base::CPU::num_virtual_address_bits+102920
+ 3: 00007FF7F9D3F151 v8::Isolate::ReportExternalAllocationLimitReached+65
+ 4: 00007FF7F9D2BCD6 v8::Function::Experimental_IsNopFunction+3302
+ 5: 00007FF7F9B88420 v8::internal::StrongRootAllocatorBase::StrongRootAllocatorBase+33904
+ 6: 00007FF7F9B84AAA v8::internal::StrongRootAllocatorBase::StrongRootAllocatorBase+19194
+ 7: 00007FF7F9B9B08C v8::Isolate::GetHeapProfiler+8012
+ 8: 00007FF7F9B9B90A v8::Isolate::GetHeapProfiler+10186
+ 9: 00007FF7F9BA69F1 v8::Isolate::GetHeapProfiler+55473
+10: 00007FF7F9BBD403 v8::Isolate::GetHeapProfiler+148163
+11: 00007FF7F9942147 v8::MemorySpan<std::basic_string_view<char,std::char_traits<char> > const >::end+48727
+12: 00007FF7F9BB6249 v8::Isolate::GetHeapProfiler+119049
+13: 00007FF7F9D1A37A v8::SharedValueConveyor::SharedValueConveyor+494554
+14: 00007FF7F990C02D v8::base::Thread::StartSynchronously+164253
+15: 00007FF7F991F81D v8::base::Thread::StartSynchronously+244109
+16: 00007FF7F9904D3C v8::base::Thread::StartSynchronously+134828
+17: 00007FF7F9CA7200 v8::SharedValueConveyor::SharedValueConveyor+23136
+18: 00007FF7F9CACD24 v8::SharedValueConveyor::SharedValueConveyor+46468
+19: 00007FF7F9D2685D v8::ScriptCompiler::CompileFunctionInternal+669
+20: 00007FF7F9D265B4 v8::ScriptCompiler::CompileFunction+84
+21: 00007FF7F91482BD node::OnFatalError+55405
+22: 00007FF7F91487F4 node::OnFatalError+56740
+23: 00007FF799D0FA64 

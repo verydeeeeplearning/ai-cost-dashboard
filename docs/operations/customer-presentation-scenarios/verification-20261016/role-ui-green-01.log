@@ -1,0 +1,17 @@
+ROLE_UI {"output":"C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\docs\\operations\\customer-presentation-scenarios\\verification-20261016\\role-ui-623232db-b242-463b-ae17-ad1d0412d824.json","success":false}
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+locator.waitFor: Timeout 30000ms exceeded.
+Call log:
+  - waiting for getByRole('heading', { name: /^CS-H02 ·/, level: 1 }) to be visible
+
+    at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\support\presentation-role-qa.mjs:86:70 {
+  log: [
+    "  - waiting for getByRole('heading', { name: /^CS-H02 ·/, level: 1 }) to be visible"
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v22.20.0

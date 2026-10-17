@@ -17,9 +17,11 @@ import { investmentToJson } from '../dtos/investment-json'
 import type { DecisionPortfolioJson } from '../dtos/decision-portfolio'
 import { evidenceTargets, requireEvidenceReferenceAccess } from '../evidence-reference-access'
 import { EnterpriseDecisions } from './decisions'
-import { ManageDecisionReview } from './manage-decision-review'
+import { ManageDecisionReview, readDecisionReviewEvaluation } from './manage-decision-review'
 import { ReadDecisionPortfolio } from './read-decision-portfolio'
 import { ReadDecisionWorkspace } from './read-decision-workspace'
+import { ManagePaymentClassification } from './manage-payment-classification'
+import { summarizePaymentClassification } from '@/domain/enterprise/payment-classification'
 
 export type DecisionReviewDependencies = ConstructorParameters<typeof ManageDecisionReview>[0]
 const same = (a: string, b: string) => a.toLowerCase() === b.toLowerCase()
@@ -96,7 +98,7 @@ export class ReadDecisionReview {
         organizationId: input.scope.organizationId,
         action,
       })
-      await this.decisions.readDecisionEvaluationInSnapshot(c, input, tx, 'process')
+      await readDecisionReviewEvaluation(this.decisions, c, input, tx, 'process')
       return { allowed: true, reasonCode: null }
     } catch (error) {
       if (
@@ -120,7 +122,7 @@ export class ReadDecisionReview {
     tx: ObservationReadPorts,
     reviewRequests: DecisionReviewView['reviewRequests'],
   ): Promise<DecisionReviewView> {
-    const evaluation = await this.decisions.readDecisionEvaluationInSnapshot(c, input, tx)
+    const evaluation = await readDecisionReviewEvaluation(this.decisions, c, input, tx, 'read')
     if (evaluation.document.fingerprint !== input.fingerprint)
       throw new PlatformError('FINGERPRINT_CHANGED')
     const caseRevision = present(await tx.cases.getRevision(input.scope, evaluation.caseRevisionId))
@@ -129,10 +131,19 @@ export class ReadDecisionReview {
     const alternatives = await tx.cases.listAlternativeRevisions(input.scope, caseRevision.id)
     const currentDecision = await tx.evaluations.getCurrentDecisionRecord(input.scope, input.caseId)
     if (currentDecision)
-      await this.decisions.readDecisionEvaluationInSnapshot(
+      await readDecisionReviewEvaluation(
+        this.decisions,
         c,
-        { ...input, evaluationRunId: currentDecision.evaluationRunId },
+        {
+          scope: input.scope,
+          caseId: input.caseId,
+          evaluationRunId: currentDecision.evaluationRunId,
+          ...(currentDecision.evaluationContractVersion
+            ? { contractVersion: currentDecision.evaluationContractVersion }
+            : {}),
+        },
         tx,
+        'read',
       )
     const page = await tx.portfolios.listEvaluations(input.scope, {
       portfolioId: null,
@@ -235,9 +246,88 @@ export class ReadDecisionReview {
         allowed: false,
         reasonCode: 'CURRENT_INVESTMENT_SELECTION_REQUIRED',
       })
+    if (
+      evaluation.document.format === 'ai-cost-dashboard/token-supply-chain-evaluation' &&
+      approveInvestment.allowed
+    ) {
+      const selectedInvestment = relatedInvestments.find(
+        (view) =>
+          view.current.matchesSelectedEvaluation &&
+          (view.current.decision?.disposition ?? 'selected') === 'selected',
+      )
+      const result = selectedInvestment?.evaluation?.document.result
+      if (!result || result.status !== 'feasible' || result.costScope !== 'full_tca')
+        Object.assign(approveInvestment, {
+          allowed: false,
+          reasonCode: 'FULL_FEASIBLE_TCA_REQUIRED',
+        })
+      else if (!Object.values(result.costs).some((cost) => cost.status === 'calculated'))
+        Object.assign(approveInvestment, { allowed: false, reasonCode: 'CALCULATED_COST_REQUIRED' })
+    }
+    const classifications = new ManagePaymentClassification(this.deps)
+    const candidates = tx.paymentClassifications
+      ? (await classifications.listInSnapshot(c, input, tx)).candidates
+      : []
+    const selected = input.paymentClassificationId
+      ? await classifications.readInSnapshot(
+          c,
+          { ...input, classificationId: input.paymentClassificationId },
+          tx,
+        )
+      : null
+    const cashAlternatives = alternatives.map((alternative) => {
+      const change = packets.get(alternative.id) ?? []
+      const timeline =
+        change.length && keep.length
+          ? contractTransitionResultDto(
+              evaluateContractTransitionTimeline({
+                ...input.scope,
+                currency: caseRevision.currency,
+                period: caseRevision.period,
+                asOf: evaluation.createdAt,
+                keep,
+                change,
+              }),
+            )
+          : null
+      return {
+        alternativeRevisionId: alternative.id,
+        contracts: json(change.map((packet) => packet.contract)),
+        timeline,
+        reasonCode: !change.length || !keep.length ? 'FIXED_CONTRACT_SCHEDULE_UNAVAILABLE' : null,
+        paymentClassification: json(
+          summarizePaymentClassification(
+            input.scope,
+            caseRevision.period,
+            caseRevision.currency,
+            change.map((packet) => packet.contract),
+            selected,
+          ),
+        ),
+      }
+    })
+    const chosen =
+      currentDecision?.evaluationRunId === evaluation.id &&
+      currentDecision.selectionType === 'select'
+        ? cashAlternatives.find(
+            (alternative) =>
+              alternative.alternativeRevisionId === currentDecision.selectedAlternativeRevisionId,
+          )
+        : undefined
+    const unselected = {
+      status: 'unknown' as const,
+      reasonCode: 'ALTERNATIVE_SELECTION_REQUIRED',
+      missingFields: ['selectedAlternativeRevisionId'],
+    }
     return {
       ...input.scope,
       workspace: null,
+      ...(evaluation.document.format === 'ai-cost-dashboard/token-supply-chain-evaluation'
+        ? {
+            contractVersion: 'token-supply-chain/1' as const,
+            supplyChain: evaluation.document.result,
+          }
+        : {}),
       caseId: input.caseId,
       caseRevision,
       evaluation,
@@ -250,40 +340,24 @@ export class ReadDecisionReview {
       g06: {
         basis: 'fixed_contract_payment_events',
         sourceLedgers,
-        initialExpenditure: {
-          status: 'unknown',
-          reasonCode: 'INITIAL_PAYMENT_CLASSIFICATION_UNFIXED',
-        },
-        capitalExpenditure: { status: 'unknown', reasonCode: 'CAPITAL_PAYMENT_SCHEDULE_UNFIXED' },
-        alternatives: alternatives.map((alternative) => {
-          const change = packets.get(alternative.id) ?? []
-          return {
-            alternativeRevisionId: alternative.id,
-            contracts: json(change.map((packet) => packet.contract)),
-            timeline:
-              change.length && keep.length
-                ? contractTransitionResultDto(
-                    evaluateContractTransitionTimeline({
-                      ...input.scope,
-                      currency: caseRevision.currency,
-                      period: caseRevision.period,
-                      asOf: evaluation.createdAt,
-                      keep,
-                      change,
-                    }),
-                  )
-                : null,
-            reasonCode:
-              !change.length || !keep.length ? 'FIXED_CONTRACT_SCHEDULE_UNAVAILABLE' : null,
-          }
-        }),
+        ...(evaluation.document.format === 'ai-cost-dashboard/token-supply-chain-evaluation'
+          ? { sourceLedgerReason: 'TCA_SOURCE_UNCONFIRMED' as const }
+          : {}),
+        initialExpenditure: chosen?.paymentClassification.initialExpenditure ?? unselected,
+        capitalExpenditure: chosen?.paymentClassification.capitalExpenditure ?? unselected,
+        paymentClassifications: { selected, candidates },
+        alternatives: cashAlternatives,
       },
       actions: {
         recordSelection: selection,
         createReviewRequest: {
           allowed: reviewRequests.canCreate && current,
           reasonCode:
-            reviewRequests.canCreate && current ? null : !current ? 'STALE_REVISION' : 'FORBIDDEN',
+            reviewRequests.canCreate && current
+              ? null
+              : !current
+                ? 'STALE_REVISION'
+                : (reviewRequests.canCreateReasonCode ?? 'FORBIDDEN'),
         },
         selectInvestment,
         approveInvestment,
@@ -298,6 +372,8 @@ export class ReadDecisionReview {
     assertEnterpriseScope(input.scope)
     assertEnterpriseUuid(input.caseId, 'caseId')
     assertEnterpriseUuid(input.evaluationRunId, 'evaluationRunId')
+    if (input.paymentClassificationId)
+      assertEnterpriseUuid(input.paymentClassificationId, 'paymentClassificationId')
     if (!/^[a-f0-9]{64}$/.test(input.fingerprint)) throw new PlatformError('MALFORMED_REQUEST')
     const reviews = await this.reviews.list(c, input)
     if (reviews.evaluationFingerprint !== input.fingerprint)
@@ -305,16 +381,16 @@ export class ReadDecisionReview {
     const first = await this.deps.unitOfWork.readSnapshot((tx) =>
       this.project(c, input, tx, reviews),
     )
-    const freshContext = { ...c, now: this.deps.requestNow?.() ?? c.now }
+    const freshContext = { ...c, now: this.deps.requestNow?.() ?? new Date() }
     const workspace =
       first.evaluation.document.format === 'ai-cost-dashboard/decision-workflow-evaluation'
         ? await new ReadDecisionWorkspace(this.deps).execute(freshContext, input, {
-            now: () => (this.deps.requestNow?.() ?? c.now).toISOString(),
+            now: () => (this.deps.requestNow?.() ?? new Date()).toISOString(),
           })
         : null
     const freshReviews = await this.reviews.list(freshContext, input)
     const second = await this.deps.unitOfWork.readSnapshot((tx) =>
-      this.project({ ...c, now: this.deps.requestNow?.() ?? c.now }, input, tx, freshReviews),
+      this.project({ ...c, now: this.deps.requestNow?.() ?? new Date() }, input, tx, freshReviews),
     )
     if (canonicalJson(first) !== canonicalJson(second)) throw new PlatformError('STALE_REVISION')
     if (workspace && workspace.basis.fingerprint !== input.fingerprint)

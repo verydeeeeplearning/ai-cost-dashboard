@@ -68,9 +68,7 @@ describe('저장된 투자 조합 조회 세션', () => {
     const select = await screen.findByRole('combobox', { name: '고정 조합 평가' })
     expect(select).toHaveValue('')
     await user.selectOptions(select, f.dto.evaluation!.id)
-    expect(
-      await screen.findByRole('figure', { name: 'G08 비용 기준별 계획 총액' }),
-    ).toBeInTheDocument()
+    expect(await screen.findByRole('figure', { name: '비용 기준별 계획 총액' })).toBeInTheDocument()
     expect(f.request.mock.calls[1]![0]).toContain(
       `fingerprint=${f.dto.evaluation!.document.fingerprint}`,
     )
@@ -96,7 +94,7 @@ describe('저장된 투자 조합 조회 세션', () => {
         }}
       />,
     )
-    const figure = await screen.findByRole('figure', { name: 'G08 비용 기준별 계획 총액' })
+    const figure = await screen.findByRole('figure', { name: '비용 기준별 계획 총액' })
     await user.click(within(figure).getByRole('button', { name: '고정 원천·제약 근거 보기' }))
     expect(await screen.findByRole('dialog')).toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: '현재 권한으로 다시 조회' }))

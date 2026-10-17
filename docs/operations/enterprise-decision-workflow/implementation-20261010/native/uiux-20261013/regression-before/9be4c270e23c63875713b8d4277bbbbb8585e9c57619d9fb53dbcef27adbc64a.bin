@@ -1,0 +1,35 @@
+import assert from 'node:assert/strict'
+import { createInterface } from 'node:readline'
+import { pathToFileURL } from 'node:url'
+import { resolve } from 'node:path'
+import { writeFileSync } from 'node:fs'
+
+const entries = [
+  'enterprise-ui-server.ts', 'enterprise-ui-export-server.ts', 'enterprise-ui-v6v7-server.ts',
+  'enterprise-ui-next-http-entry.ts', 'enterprise-ui-canonical-next-entry.ts', 'enterprise-ui-lineage-next-entry.ts',
+]
+const entry = process.env.TSC_FIXTURE_ENTRY!
+assert.ok(entries.includes(entry), '기존 전용 진입점만 실행합니다.')
+assert.match(process.env.ENTERPRISE_UI_SERVER_PORT ?? '', /^330\d$/)
+assert.ok(process.env.ENTERPRISE_UI_RUN_ROOT)
+assert.equal(process.env.TSC_FIXTURE_STAGE_ROOT, process.env.ENTERPRISE_UI_RUN_ROOT)
+assert.ok(!process.env.TURBOPACK && !process.env.IS_TURBOPACK_TEST && !process.env.NEXT_RSPACK, '상속한 다른 bundler 설정은 허용하지 않습니다.')
+// Next 16.3.8 custom server의 selectWebpack 경계입니다. 기존 서버를 가져오기 전에 고정합니다.
+process.env.IS_WEBPACK_TEST = '1'
+assert.equal(process.env.IS_WEBPACK_TEST, '1')
+assert.equal(process.env.TSX_TSCONFIG_PATH, resolve('test/support/enterprise-ui-server-tsconfig.json'))
+writeFileSync(resolve(process.env.TSC_FIXTURE_STAGE_ROOT!, 'server-owner.json'), JSON.stringify({
+  pid: process.pid, ppid: process.ppid, utc: new Date().toISOString(), entry,
+  tsconfigPath: process.env.TSX_TSCONFIG_PATH, owningWebpackFlag: process.env.IS_WEBPACK_TEST,
+}, null, 2) + '\n', { flag: 'wx' })
+// Windows의 강제 SIGTERM 대신 이 프로세스가 가진 기존 종료 handler를 호출합니다.
+createInterface({ input: process.stdin }).on('line', (line) => {
+  if (line === 'shutdown') process.emit('SIGTERM')
+})
+async function main() {
+  await import(pathToFileURL(resolve('test/support', entry)).href)
+}
+void main().catch((error) => {
+  console.error(error)
+  process.exitCode = 1
+})

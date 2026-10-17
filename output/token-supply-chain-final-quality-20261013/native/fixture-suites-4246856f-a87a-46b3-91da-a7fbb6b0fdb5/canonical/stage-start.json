@@ -1,0 +1,70 @@
+{
+  "stage": "canonical",
+  "baselineSha256": "971d488cff386a5a3a38d25c146554f328de68f7f747912da4c2221c2fb63ed9",
+  "port": 3308,
+  "hostname": "localhost",
+  "origin": "http://localhost:3308",
+  "serverPid": 323048,
+  "serverParentPid": 3940,
+  "owner": {
+    "pid": 323048,
+    "ppid": 3940,
+    "utc": "2026-10-14T10:14:21.830Z",
+    "entry": "enterprise-ui-canonical-next-entry.ts",
+    "hostname": "localhost",
+    "port": 3308,
+    "origin": "http://localhost:3308",
+    "tsconfigPath": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\test\\support\\enterprise-ui-server-tsconfig.json",
+    "owningWebpackFlag": "1"
+  },
+  "serverArgv": [
+    "--require",
+    "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\node_modules\\.pnpm\\tsx@4.23.15\\node_modules\\tsx\\dist\\preflight.cjs",
+    "--import",
+    "file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/tsx@4.23.15/node_modules/tsx/dist/loader.mjs",
+    "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\output\\token-supply-chain-final-quality-20261013\\fixture-server-entry.ts"
+  ],
+  "expectedIds": [
+    "34025f3d2c72f56f81f487791c9cca0747f917632fb368f33f2811bdd5356b13",
+    "75d9e491f76d18bf5755a72c10c2bee23163c53b7844e9a94e77dfc768450933",
+    "2dd362e317d05fcfd47a6849839930eb86de443f74a148cce9484a3c7f45aaeb",
+    "6597877ea90dc6962a9954b7beab02bbe7382ec4b44d4cb604a89a55a0abe81a",
+    "a3dee2be84d5135728bb6a1745b5e3a822e3e7e01f4392466660736ec618d3ba"
+  ],
+  "preflight": {
+    "registeredDatabase": true,
+    "counts": {
+      "billing_native_ledgers": 0,
+      "billing_heads": 0,
+      "billing_imports": 0,
+      "billing_admissions": 0,
+      "billing_mapping_revisions": 0,
+      "review_signals": 0,
+      "customer_materials": 0,
+      "customer_evaluations": 0,
+      "customer_material_commands": 0,
+      "customer_reviews": 0,
+      "receipts": 0,
+      "artifacts": 0,
+      "shares": 0,
+      "share_events": 0,
+      "tca": 2,
+      "imports": 4,
+      "datasets": 4,
+      "economic": 0,
+      "revenue_imports": 1,
+      "revenue_datasets": 1,
+      "baselines": 0,
+      "audit": 54,
+      "completed_keys": 2
+    },
+    "durable": false,
+    "dataDirectory": null
+  },
+  "bundler": {
+    "requested": "webpack",
+    "owningWebpackFlag": "1",
+    "inheritedOtherBundler": false
+  },
+  "customerIntegration": "held"
+}

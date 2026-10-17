@@ -172,7 +172,7 @@ describe('저장한 무료 원문에서 HTTP·DB까지 연결한 신규 모델 �
     ).toBe(true)
     const raw = (
       await f.database.client.query<{ raw_bytes: Uint8Array }>(
-        'select raw_bytes from source_evidence where run_id=$1',
+        'select coalesce(e.raw_bytes,b.raw_bytes) as raw_bytes from source_evidence e left join source_evidence_blobs b on b.scope_key=e.scope_key and b.raw_hash=e.raw_blob_hash where e.run_id=$1',
         [runId],
       )
     ).rows[0]!
@@ -267,7 +267,7 @@ describe('저장한 무료 원문에서 HTTP·DB까지 연결한 신규 모델 �
         expect((await repository.findRun(runId))!.lastErrorCode).toBe('SOURCE_LIST_INCOMPLETE')
       const evidence = (
         await f.database.client.query<{ raw_hash: string; raw_bytes: Uint8Array }>(
-          'select raw_hash,raw_bytes from source_evidence where run_id=$1',
+          'select e.raw_hash,coalesce(e.raw_bytes,b.raw_bytes) as raw_bytes from source_evidence e left join source_evidence_blobs b on b.scope_key=e.scope_key and b.raw_hash=e.raw_blob_hash where e.run_id=$1',
           [runId],
         )
       ).rows[0]!

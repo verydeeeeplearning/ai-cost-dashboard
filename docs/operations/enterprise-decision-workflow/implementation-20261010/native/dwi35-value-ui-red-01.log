@@ -1,0 +1,350 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |dom| test/unit/presentation/enterprise/decision-followup-screen.test.tsx (5 tests | 1 failed) 325ms
+   × 합성 잠재 가치의 고정 검토와 현재 반려를 구분하고 실현 현금으로 합산하지 않습니다 42ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/decision-followup-screen.test.tsx > 합성 잠재 가치의 고정 검토와 현재 반려를 구분하고 실현 현금으로 합산하지 않습니다
+TestingLibraryElementError: Unable to find an accessible element with the role "table" and name "고정 가치 귀속과 현재 검토"
+
+Here are the accessible roles:
+
+  region:
+
+  Name "선택·승인·적용·관측":
+  [36m<section[39m
+    [33maria-label[39m=[32m"선택·승인·적용·관측"[39m
+    [33mclass[39m=[32m"_panel_ab6d17 "[39m
+  [36m/>[39m
+
+  Name "결정 이후의 진행 단계 가로 스크롤":
+  [36m<div[39m
+    [33maria-label[39m=[32m"결정 이후의 진행 단계 가로 스크롤"[39m
+    [33mclass[39m=[32m"_tableScroll_ab6d17"[39m
+    [33mrole[39m=[32m"region"[39m
+    [33mtabindex[39m=[32m"0"[39m
+  [36m/>[39m
+
+  Name "같은 범위의 계획과 관측 비교":
+  [36m<section[39m
+    [33maria-label[39m=[32m"같은 범위의 계획과 관측 비교"[39m
+    [33mclass[39m=[32m"_panel_ab6d17 "[39m
+  [36m/>[39m
+
+  Name "유지·확대·축소를 위한 후속 검토":
+  [36m<section[39m
+    [33maria-label[39m=[32m"유지·확대·축소를 위한 후속 검토"[39m
+    [33mclass[39m=[32m"_panel_ab6d17 "[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  heading:
+
+  Name "선택·승인·적용·관측":
+  [36m<h2 />[39m
+
+  Name "같은 범위의 계획과 관측 비교":
+  [36m<h2 />[39m
+
+  Name "유지·확대·축소를 위한 후속 검토":
+  [36m<h2 />[39m
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  Name "":
+  [36m<p />[39m
+
+  --------------------------------------------------
+  link:
+
+  Name "같은 결정의 검토 근거":
+  [36m<a[39m
+    [33mclass[39m=[32m"_button_ab6d17"[39m
+    [33mhref[39m=[32m"/review"[39m
+  [36m/>[39m
+
+  Name "후속 검토와 담당 업무 확인":
+  [36m<a[39m
+    [33mclass[39m=[32m"_button_ab6d17"[39m
+    [33mhref[39m=[32m"/home"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  table:
+
+  Name "결정 이후의 진행 단계":
+  [36m<table[39m
+    [33maria-label[39m=[32m"결정 이후의 진행 단계"[39m
+    [33mclass[39m=[32m"_table_ab6d17"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  rowgroup:
+
+  Name "":
+  [36m<thead />[39m
+
+  Name "":
+  [36m<tbody />[39m
+
+  --------------------------------------------------
+  row:
+
+  Name "단계 상태 확인 범위":
+  [36m<tr />[39m
+
+  Name "선택 2026. 10. 11. 오전 12:00 고정 합성 선택":
+  [36m<tr />[39m
+
+  Name "투자 승인 같은 평가의 승인 기록 없음 실제 적용과 별도 기록입니다.":
+  [36m<tr />[39m
+
+  --------------------------------------------------
+  columnheader:
+
+  Name "단계":
+  [36m<th[39m
+    [33mscope[39m=[32m"col"[39m
+  [36m/>[39m
+
+  Name "상태":
+  [36m<th[39m
+    [33mscope[39m=[32m"col"[39m
+  [36m/>[39m
+
+  Name "확인 범위":
+  [36m<th[39m
+    [33mscope[39m=[32m"col"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  rowheader:
+
+  Name "선택":
+  [36m<th[39m
+    [33mdata-label[39m=[32m"단계"[39m
+    [33mscope[39m=[32m"row"[39m
+  [36m/>[39m
+
+  Name "투자 승인":
+  [36m<th[39m
+    [33mdata-label[39m=[32m"단계"[39m
+    [33mscope[39m=[32m"row"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  cell:
+
+  Name "2026. 10. 11. 오전 12:00":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"상태"[39m
+  [36m/>[39m
+
+  Name "고정 합성 선택":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"확인 범위"[39m
+  [36m/>[39m
+
+  Name "같은 평가의 승인 기록 없음":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"상태"[39m
+  [36m/>[39m
+
+  Name "실제 적용과 별도 기록입니다.":
+  [36m<td[39m
+    [33mdata-label[39m=[32m"확인 범위"[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  combobox:
+
+  Name "고정 비교 자료":
+  [36m<select[39m
+    [33mdisabled[39m=[32m""[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+  option:
+
+  Name "비교 자료 선택 전 · 미확인":
+  [36m<option[39m
+    [33mvalue[39m=[32m""[39m
+  [36m/>[39m
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"_stack_ab6d17"[39m
+    [36m>[39m
+      [36m<section[39m
+        [33maria-label[39m=[32m"선택·승인·적용·관측"[39m
+        [33mclass[39m=[32m"_panel_ab6d17 "[39m
+      [36m>[39m
+        [36m<h2>[39m
+          [0m선택·승인·적용·관측[0m
+        [36m</h2>[39m
+        [36m<p>[39m
+          [0m대안 비교[0m
+        [36m</p>[39m
+        [36m<a[39m
+          [33mclass[39m=[32m"_button_ab6d17"[39m
+          [33mhref[39m=[32m"/review"[39m
+        [36m>[39m
+          [0m같은 결정의 검토 근거[0m
+        [36m</a>[39m
+        [36m<div[39m
+          [33maria-label[39m=[32m"결정 이후의 진행 단계 가로 스크롤"[39m
+          [33mclass[39m=[32m"_tableScroll_ab6d17"[39m
+          [33mrole[39m=[32m"region"[39m
+          [33mtabindex[39m=[32m"0"[39m
+        [36m>[39m
+          [36m<table[39m
+            [33maria-label[39m=[32m"결정 이후의 진행 단계"[39m
+            [33mclass[39m=[32m"_table_ab6d17"[39m
+          [36m>[39m
+            [36m<thead>[39m
+              [36m<tr>[39m
+                [36m<th[39m
+                  [33mscope[39m=[32m"col"[39m
+                [36m>[39m
+                  [0m단계[0m
+                [36m</th>[39m
+                [36m<th[39m
+                  [33mscope[39m=[32m"col"[39m
+                [36m>[39m
+                  [0m상태[0m
+                [36m</th>[39m
+                [36m<th[39m
+                  [33mscope[39m=[32m"col"[39m
+                [36m>[39m
+                  [0m확인 범위[0m
+                [36m</th>[39m
+              [36m</tr>[39m
+            [36m</thead>[39m
+            [36m<tbody>[39m
+              [36m<tr>[39m
+                [36m<th[39m
+                  [33mdata-label[39m=[32m"단계"[39m
+                  [33mscope[39m=[32m"row"[39m
+                [36m>[39m
+                  [0m선택[0m
+                [36m</th>[39m
+                [36m<td[39m
+                  [33mdata-label[39m=[32m"상태"[39m
+                [36m>[39m
+                  [0m2026. 10. 11. 오전 12:00[0m
+                [36m</td>[39m
+                [36m<td[39m
+                  [33mdata-label[39m=[32m"확인 범위"[39m
+                [36m>[39m
+                  [0m고정 합성 선택[0m
+                [36m</td>[39m
+              [36m</tr>[39m
+              [36m<tr>[39m
+                [36m<th[39m
+                  [33mdata-label[39m=[32m"단계"[39m
+                  [33mscope[39m=[32m"row"[39m
+                [36m>[39m
+                  [0m투자 승인[0m
+                [36m</th>[39m
+                [36m<td[39m
+                  [33mdata-label[39m=[32m"상태"[39m
+                [36m>[39m
+                  [0m같은 평가의 승인 기록 없음[0m
+                [36m</td>[39m
+                [36m<td[39m
+                  [33mdata-label[39m=[32m"확인 범위"[39m
+                [36m>[39m
+                  [0m실제 적용과 별도 기록입니다.[0m
+                [36m</td>[39m
+              [36m</tr>[39m
+            [36m</tbody>[39m
+          [36m</table>[39m
+        [36m</div>[39m
+        [36m<p>[39m
+          [0m실행 계획이 아직 없습니다.[0m
+        [36m</p>[39m
+      [36m</section>[39m
+      [36m<section[39m
+        [33maria-label[39m=[32m"같은 범위의 계획과 관측 비교"[39m
+        [33mclass[39m=[32m"_panel_ab6d17 "[39m
+      [36m>[39m
+        [36m<h2>[39m
+          [0m같은 범위의 계획과 관측 비교[0m
+        [36m</h2>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"_stack_8e1a84 _form_ab6d17"[39m
+        [36m>[39m
+          [36m<label>[39m
+            [0m고정 비교 자료[0m
+            [36m<select[39m
+              [33mdisabled[39m=[32m""[39m
+            [36m>[39m
+              [36m<option[39m
+                [33mvalue[39m=[32m""[39m
+              [36m>[39m
+                [0m비교 자료 선택 전 · 미확인[0m
+              [36m</option>[39m
+            [36m</select>[39m
+          [36m</label>[39m
+        [36m</div>[39m
+        [36m<p>[39m
+          [0m실행 시스템과 관측 자료에서 저장된 비교를 선택합니다. 아직 도착하지 않은 자료는 미확인 상태로 남습니다.[0m
+        [36m</p>[39m
+      [36m</section>[39m
+      [36m<section[39m
+        [33maria-label[39m=[32m"유지·확대·축소를 위한 후속 검토"[39m
+        [33mclass[39m=[32m"_panel_ab6d17 "[39m
+      [36m>[39m
+        [36m<h2>[39m
+          [0m유지·확대·축소를 위한 후속 검토[0m
+        [36m</h2>[39m
+        [36m<p>[39m
+          [0m현재 접근 가능한 후속 검토가 없습니다.[0m
+        [36m</p>[39m
+        [36m<a[39m
+          [33mclass[39m=[32m"_button_ab6d17"[39m
+          [33mhref[39m=[32m"/home"[39m
+        [36m>[39m
+          [0m후속 검토와 담당 업무 확인[0m
+        [36m</a>[39m
+        [36m<p>[39m
+          [0m조건 도달은 검토를 시작할 근거입니다. 이전 선택·투자 승인·실적을 바꾸지 않습니다.[0m
+        [36m</p>[39m
+      [36m</section>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ Object.getElementError node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ test/unit/presentation/enterprise/decision-followup-screen.test.tsx:79:22
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  00:50:41
+   Duration  2.11s (environment 43%, transform 21%, tests 16%, setup 13%, import 6%)
+

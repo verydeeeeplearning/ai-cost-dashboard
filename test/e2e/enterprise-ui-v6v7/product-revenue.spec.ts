@@ -1,3 +1,4 @@
+import { enterpriseUiOutputRoot } from '../../support/enterprise-ui-runtime-paths'
 import { test, expect } from '@playwright/test'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { randomUUID } from 'node:crypto'
@@ -168,7 +169,7 @@ test('상품 매출 mock: 실제 import·validate·취소·반복 확정·동일
   await expect(panel.getByTestId('product-revenue-dataset')).toContainText('MOCK-TWO 누락')
   await page.setViewportSize({ width: 390, height: 844 })
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
-  const out = `${process.env.ENTERPRISE_UI_REPAIR_OUTPUT}/product-revenue`
+  const out = `${enterpriseUiOutputRoot('output/enterprise-ui-v6v7/final')}/product-revenue`
   await mkdir(out, { recursive: true })
   await page.screenshot({ path: `${out}/partial-390.png`, fullPage: true })
   await writeFile(

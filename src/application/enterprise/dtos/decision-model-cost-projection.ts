@@ -1,3 +1,4 @@
+import type { calculateDecisionRoleLabor } from '@/domain/enterprise/decision-role-labor'
 import type { EnterpriseScope, EnterprisePeriod } from '@/domain/enterprise/context'
 import type { CostValue } from '@/domain/value-objects/cost-value'
 import type { Money } from '@/domain/value-objects/money'
@@ -28,6 +29,7 @@ export type DecisionModelCostLineDraft = Omit<
   | 'ownerRole'
 > & { readonly schemaVersion: 4; readonly sourceDecisionModel: DecisionModelCostSource }
 export interface DecisionModelAlternativeCostProjection {
+  readonly roleLaborRows?: ReturnType<typeof calculateDecisionRoleLabor>['rows']
   readonly alternativeRevisionId: string
   readonly projectionHash: string
   readonly status: 'projected' | 'incomplete' | 'unknown'

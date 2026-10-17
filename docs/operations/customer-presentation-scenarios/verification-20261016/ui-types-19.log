@@ -1,0 +1,9 @@
+
+> ai-cost-dashboard@0.1.0 typecheck C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> tsc --noEmit
+
+src/app/enterprise/presentation/followup-editor.tsx(71,33): error TS2322: Type '{ readonly policyVersion: "decision-followup-comparison/1"; readonly basis: { readonly populationId: string; readonly cohortId: string; readonly cohortBasis: "cohort_complete" | "period_operational"; ... 7 more ...; readonly dataMode: EnterpriseDataMode; }; ... 9 more ...; readonly redeployment?: { ...; } | ... 1 mo...' is not assignable to type '{ policyVersion: "decision-followup-comparison/1"; basis: DecisionFollowupBasis; originalPlan: { readonly evaluationRunId: string; readonly fingerprint: string; readonly caseRevisionId: string; readonly alternativeRevisionId: string; readonly period: EnterprisePeriod; readonly cost: ScopedCost | null; }; ... 7 more ...'.
+  Type '{ readonly policyVersion: "decision-followup-comparison/1"; readonly basis: { readonly populationId: string; readonly cohortId: string; readonly cohortBasis: "cohort_complete" | "period_operational"; ... 7 more ...; readonly dataMode: EnterpriseDataMode; }; ... 9 more ...; readonly redeployment?: { ...; } | ... 1 mo...' is not assignable to type '{ policyVersion: "decision-followup-comparison/1"; basis: DecisionFollowupBasis; originalPlan: { readonly evaluationRunId: string; readonly fingerprint: string; readonly caseRevisionId: string; readonly alternativeRevisionId: string; readonly period: EnterprisePeriod; readonly cost: ScopedCost | null; }; ... 7 more ...'.
+    Types of property 'restrictionCodes' are incompatible.
+      The type 'readonly string[]' is 'readonly' and cannot be assigned to the mutable type 'string[]'.
+ ELIFECYCLE  Command failed with exit code 2.

@@ -1,0 +1,70 @@
+.ranking {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+
+.heading {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr) auto auto;
+  gap: 10px;
+  align-items: center;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-md);
+  line-height: 1.45;
+  background: var(--surface);
+}
+
+.item[data-lowest='true'] {
+  border-color: var(--accent);
+  background: var(--accent-weak);
+}
+
+.swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+.name small {
+  display: block;
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.tag,
+.excluded {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  margin-left: 6px;
+}
+
+.tag {
+  color: var(--accent-ink);
+}
+
+.excluded {
+  color: var(--warn-ink);
+}
+
+.cost {
+  font-family: var(--font-num);
+  font-weight: 600;
+}

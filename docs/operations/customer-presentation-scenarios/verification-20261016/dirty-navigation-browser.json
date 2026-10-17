@@ -1,0 +1,29 @@
+{
+  "cancel": {
+    "sameUrl": true,
+    "value": "미저장 입력 보존 확인"
+  },
+  "back": {
+    "sameUrl": true,
+    "value": "미저장 입력 보존 확인"
+  },
+  "dialogs": [
+    {
+      "type": "confirm",
+      "message": "저장하지 않은 변경이 있습니다. 이동하면 입력이 사라집니다. 변경을 버리고 이동할까요?",
+      "choice": "dismiss"
+    },
+    {
+      "type": "beforeunload",
+      "message": "",
+      "choice": "dismiss"
+    }
+  ],
+  "accepted": [
+    {
+      "type": "confirm",
+      "message": "저장하지 않은 변경이 있습니다. 이동하면 입력이 사라집니다. 변경을 버리고 이동할까요?"
+    }
+  ],
+  "url": "http://localhost:56632/enterprise/presentation?organizationId=00000000-0000-4000-8000-000000000201&dataMode=demo&presentationSession=828ed404-1d8e-46c2-ae1e-8bdd94d52d64&dataset=enterprise-presentation%2F2026-10-v1"
+}

@@ -1,0 +1,35 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/infrastructure/decision-multi-axis-document.test.ts (3 tests | 1 failed) 138ms
+   × 임금 축의 기준점은 다른 고정 GPU 환율을 바꾸지 않습니다 40ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/infrastructure/decision-multi-axis-document.test.ts > 임금 축의 기준점은 다른 고정 GPU 환율을 바꾸지 않습니다
+TypeError: value.toJSON is not a function
+ ❯ Object.z.preprocess.z.strictObject.amount [as transform] src/infrastructure/persistence/decision-multi-axis-sensitivity-document-schema.ts:18:46
+     16|   hash = z.string().regex(/^[a-f0-9]{64}$/)
+     17| const money = z.preprocess(
+     18|   (value) => (value instanceof Money ? value.toJSON() : value),
+       |                                              ^
+     19|   z.strictObject({ amount: decimal, currency: z.string().regex(/^[A-Z]…
+     20| )
+ ❯ inst._zod.parse node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/classic/schemas.js:1218:28
+ ❯ Internals.wrapped node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/core/memoizer.js:213:24
+ ❯ Internals.inst._zod.parse node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/core/schemas.js:2281:34
+ ❯ eval node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/core/doc.js:35:25
+ ❯ Internals.inst._zod.parse node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/core/schemas.js:1187:23
+ ❯ Internals.inst._zod.parse node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/core/schemas.js:1411:29
+ ❯ Internals.inst._zod.parse node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/core/schemas.js:2281:34
+ ❯ eval node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/core/doc.js:35:25
+ ❯ Internals.inst._zod.parse node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/core/schemas.js:1187:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  10:45:56
+   Duration  875ms (transform 58%, import 22%, tests 19%, worker 1%)
+

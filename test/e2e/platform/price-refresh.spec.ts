@@ -75,7 +75,7 @@ test('저장 비교를 만들고 다시 조회하며, 종류 위반과 다른 �
   await page.goto(`/projects/${projectId}`)
   await expect(page.getByRole('heading', { name: '가격 변경 알림' })).toBeVisible()
   await expect(page.getByText(/가격이 바뀐 시나리오가 없다/)).toBeVisible()
-  const directory = resolve('captures/phase2c-3-6')
+  const directory = resolve(process.env.PLATFORM_TEST_CAPTURE_ROOT ?? 'captures', 'phase2c-3-6')
   await mkdir(directory, { recursive: true })
   await page.setViewportSize({ width: 1920, height: 1080 })
   await page.screenshot({

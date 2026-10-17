@@ -1,0 +1,35 @@
+{
+  "utc": "2026-10-16T00:02:15.373654+00:00",
+  "method": "primary agent source review; no independent reviewer or production execution claimed",
+  "files": [
+    {
+      "path": "src/application/reference-data/run-reference-data-pipeline.ts",
+      "sha256": "f9eabd3063cc054ff69376ba154c32dcbf5e34c241b807c87ee99297417abb29"
+    },
+    {
+      "path": "src/application/reference-data/publish-data-manifest.ts",
+      "sha256": "d24b7b91c25fbc343aad7228f2f8facdfdec01a80cb72c0f13bcd78a1c304504"
+    },
+    {
+      "path": "src/application/reference-data/read-reference-manifest.ts",
+      "sha256": "dbcd96afba15c94194db3834149e20d3ddbda1c062cb78446720593e84ee9b14"
+    },
+    {
+      "path": "src/infrastructure/db/repositories/published-manifest-store.ts",
+      "sha256": "c7978020b60d3bed59981f79adf1555c5e3479d513faca12c0aa7c84ef525c2a"
+    },
+    {
+      "path": "src/domain/reference-data/pipeline-policy.ts",
+      "sha256": "57792f4aee45e5a6aa5861d5243f4b1b534e997d123e11dea7163977cf402a25"
+    }
+  ],
+  "checks": [
+    "whole-run row and price-share validation before selection",
+    "existing publisher and candidate checkpoint reuse",
+    "current rights and reference checks inside pointer transaction",
+    "expected generation CAS and historical restore audit",
+    "checked date separate from observation/publication dates",
+    "budget checkpoint and repeated collection attempt accounting"
+  ],
+  "result": "no additional implementation change identified; full gate failures remain separately recorded"
+}

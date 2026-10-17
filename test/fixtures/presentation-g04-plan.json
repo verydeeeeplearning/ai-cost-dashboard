@@ -1,0 +1,188 @@
+{
+  "organizationId": "00000000-0000-4000-8000-000000000201",
+  "dataMode": "demo",
+  "ledgerId": "c116a713-1194-4590-9a73-42b3476197c4",
+  "generation": 1,
+  "boundary": {
+    "id": "385556aa-4bbe-4db3-9198-04577e017645",
+    "entityId": "82791761-7b0a-4cae-b797-1ab60d4c1ad4",
+    "revisionNo": 1,
+    "parentRevisionId": null,
+    "schemaVersion": 1,
+    "payloadHash": "13844d40a6b9c39a0b148637788e3cba5f9960fc3002d88a93b3f6595cb3ca60",
+    "createdAt": "2026-10-16T04:52:36.161Z",
+    "createdBy": "00000000-0000-4000-8000-000000000101",
+    "organizationId": "00000000-0000-4000-8000-000000000201",
+    "dataMode": "demo",
+    "target": {
+      "type": "service",
+      "serviceId": "bed11ae4-af65-4b2a-9143-6374883ec0f5",
+      "serviceRevisionId": "9f716bbf-6500-4e3e-9e02-994491d9bae1"
+    },
+    "period": {
+      "start": "2026-08-01T00:00:00+09:00",
+      "end": "2026-09-01T00:00:00+09:00",
+      "timeZone": "Asia/Seoul"
+    },
+    "reportingCurrency": "KRW",
+    "recognitionBasis": "period_cost",
+    "taxonomyVersion": "tca-taxonomy/1",
+    "taxPolicy": "exclude",
+    "fxPolicyRevisionId": null,
+    "allocationPolicyRevisionId": null,
+    "categoryScope": [
+      {
+        "categoryId": "model_api",
+        "status": "included",
+        "reason": null,
+        "ownerRole": "업무운영"
+      },
+      {
+        "categoryId": "ai_seats",
+        "status": "excluded",
+        "reason": "월별 공급 비용 집계의 범위 밖이며 전체 운영비가 없다는 뜻이 아닙니다.",
+        "ownerRole": "업무운영"
+      },
+      {
+        "categoryId": "compute",
+        "status": "excluded",
+        "reason": "월별 공급 비용 집계의 범위 밖이며 전체 운영비가 없다는 뜻이 아닙니다.",
+        "ownerRole": "업무운영"
+      },
+      {
+        "categoryId": "facility_energy",
+        "status": "excluded",
+        "reason": "월별 공급 비용 집계의 범위 밖이며 전체 운영비가 없다는 뜻이 아닙니다.",
+        "ownerRole": "업무운영"
+      },
+      {
+        "categoryId": "data_search",
+        "status": "excluded",
+        "reason": "월별 공급 비용 집계의 범위 밖이며 전체 운영비가 없다는 뜻이 아닙니다.",
+        "ownerRole": "업무운영"
+      },
+      {
+        "categoryId": "platform",
+        "status": "excluded",
+        "reason": "월별 공급 비용 집계의 범위 밖이며 전체 운영비가 없다는 뜻이 아닙니다.",
+        "ownerRole": "업무운영"
+      },
+      {
+        "categoryId": "personnel",
+        "status": "excluded",
+        "reason": "월별 공급 비용 집계의 범위 밖이며 전체 운영비가 없다는 뜻이 아닙니다.",
+        "ownerRole": "업무운영"
+      },
+      {
+        "categoryId": "security_controls",
+        "status": "excluded",
+        "reason": "월별 공급 비용 집계의 범위 밖이며 전체 운영비가 없다는 뜻이 아닙니다.",
+        "ownerRole": "업무운영"
+      },
+      {
+        "categoryId": "model_development",
+        "status": "excluded",
+        "reason": "월별 공급 비용 집계의 범위 밖이며 전체 운영비가 없다는 뜻이 아닙니다.",
+        "ownerRole": "업무운영"
+      },
+      {
+        "categoryId": "change_management",
+        "status": "excluded",
+        "reason": "월별 공급 비용 집계의 범위 밖이며 전체 운영비가 없다는 뜻이 아닙니다.",
+        "ownerRole": "업무운영"
+      },
+      {
+        "categoryId": "maintenance_support",
+        "status": "excluded",
+        "reason": "월별 공급 비용 집계의 범위 밖이며 전체 운영비가 없다는 뜻이 아닙니다.",
+        "ownerRole": "업무운영"
+      }
+    ],
+    "expectedInputs": [
+      {
+        "key": "monthly-supply-cost",
+        "categoryId": "model_api",
+        "required": true
+      }
+    ]
+  },
+  "revision": {
+    "id": "de6f7416-3481-454b-aa5b-1a9dda26f3ba",
+    "entityId": "c116a713-1194-4590-9a73-42b3476197c4",
+    "revisionNo": 1,
+    "parentRevisionId": null,
+    "schemaVersion": 1,
+    "payloadHash": "36d03cb368ba8dd4bb14daaf61e3623e89dbacbcfb8e6e93326491ae7e32c11d",
+    "createdAt": "2026-10-16T04:52:36.161Z",
+    "createdBy": "00000000-0000-4000-8000-000000000101",
+    "organizationId": "00000000-0000-4000-8000-000000000201",
+    "dataMode": "demo",
+    "boundaryRevisionId": "385556aa-4bbe-4db3-9198-04577e017645",
+    "lines": [
+      {
+        "id": "b1b60f5b-300c-4f36-94cc-0200f32e8695",
+        "entityId": "faeeabdf-b1fd-46d8-ac3b-dc91aa0df153",
+        "revisionNo": 1,
+        "parentRevisionId": null,
+        "schemaVersion": 1,
+        "payloadHash": "7bbe160d04777c5717356e94d7a9009ad6395ffd5c2c4d8292bca20c76e5fbae",
+        "createdAt": "2026-10-16T04:52:36.161Z",
+        "createdBy": "00000000-0000-4000-8000-000000000101",
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "dataMode": "demo",
+        "boundaryRevisionId": "385556aa-4bbe-4db3-9198-04577e017645",
+        "economicEventId": "67352ca3-5019-4cea-9aac-659d2ced6c81",
+        "sourceLineKey": "monthly-supply-cost",
+        "categoryId": "model_api",
+        "legacyComponent": "compute",
+        "tags": ["presentation-monthly/U06:2026-08", "basis/reported_model_api_period_cost"],
+        "origin": "manual_assumption",
+        "provenance": {
+          "sourceKind": "user_assumption",
+          "syntheticDependency": true
+        },
+        "evidenceLevel": "assumed",
+        "chargeType": "charge",
+        "originalAmount": {
+          "status": "calculated",
+          "value": {
+            "amount": "600000",
+            "currency": "KRW"
+          }
+        },
+        "fx": null,
+        "quantity": null,
+        "rate": null,
+        "rateUnitQuantity": null,
+        "servicePeriod": {
+          "start": "2026-08-01T00:00:00+09:00",
+          "end": "2026-09-01T00:00:00+09:00",
+          "timeZone": "Asia/Seoul"
+        },
+        "cashDate": null,
+        "recognitionPolicy": "as_reported",
+        "recurrence": "recurring",
+        "inclusion": "separate",
+        "includedInLineId": null,
+        "scope": {
+          "kind": "unallocated"
+        },
+        "ownerRole": "업무운영",
+        "taxRecoverable": null,
+        "evidence": [
+          {
+            "scope": "organization",
+            "organizationId": "00000000-0000-4000-8000-000000000201",
+            "dataMode": "demo",
+            "dataType": "user_assumption",
+            "revisionId": "4c1571bc-38e0-40f9-b41e-395859a7bdfe",
+            "applicabilityRevisionId": "bd95f814-831d-478f-b2d8-d302405dd446"
+          }
+        ],
+        "assumptions": [
+          "기간·업무에 한정한 공급 비용 집계 입력입니다. 실제 청구·원인 분해·전체 TCA·지급·실현 절감을 확인한 값이 아닙니다."
+        ]
+      }
+    ]
+  }
+}

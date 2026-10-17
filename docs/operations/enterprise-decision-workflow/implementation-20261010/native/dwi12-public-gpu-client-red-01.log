@@ -1,0 +1,24 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/infrastructure/api-client/public-gpu-api-client.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/infrastructure/api-client/public-gpu-api-client.test.ts [ test/unit/infrastructure/api-client/public-gpu-api-client.test.ts ]
+Error: Cannot find package '@/infrastructure/api-client/public-gpu-api-client' imported from C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/unit/infrastructure/api-client/public-gpu-api-client.test.ts
+ ❯ test/unit/infrastructure/api-client/public-gpu-api-client.test.ts:2:1
+      1| import { expect, it, vi } from 'vitest'
+      2| import { PublicGpuApiClient } from '@/infrastructure/api-client/public…
+       | ^
+      3| import { PlatformApiClient } from '@/infrastructure/api-client/platfor…
+      4| import { uid } from '../../domain/enterprise/decision-fixtures'
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  05:18:50
+   Duration  206ms (worker 96%, environment 4%)
+

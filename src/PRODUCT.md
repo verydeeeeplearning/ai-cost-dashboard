@@ -35,7 +35,9 @@ web
 
 ## Brand Commitments
 
-제품명은 'AI 비용 의사결정 대시보드'를 유지합니다. 현행 시각 체계는 저장소의 DESIGN.md와 실제 토큰·화면을 기준으로 확인합니다. 새 Enterprise 화면의 구조를 설계하되 기존 시각 체계의 전면 교체는 아직 선택하지 않았습니다. 화면·문서는 쉽고 담백한 한국어를 사용합니다.
+2026-10-12 사용자가 확정한 제품명은 **ACP Token Supply Chain Optimizer**입니다. ACP Cost Intelligence와 연결되는 제품이며 함께 도입했을 때 같은 관측 자료를 대안·투자 판단과 실행 후 확인에 재사용하는 방향입니다. Enterprise를 먼저 고도화하고 기존 Main 계산 화면에는 공통 디자인 체계를 연결합니다.
+
+현행 시각 체계는 저장소의 DESIGN.md와 실제 토큰·화면을 기준으로 확인합니다. 사용자의 후속 구현 지시에 따라 [ACP 설계](../docs/design/acp-token-supply-chain-optimizer/README.md)의 공통 색·셸·상단 도구와 Enterprise 정보 순서를 로컬 코드에 적용했습니다. Main의 기존 경로·계산을 보존하며 실제 제품 간 연결·운영 반영은 보류합니다. [검증 기록](../docs/operations/acp-ui-20261012/README.md)에서 확인 범위와 남은 작업을 구분합니다. 화면·문서는 쉽고 담백한 한국어를 사용합니다.
 
 ## Evidence on Hand
 

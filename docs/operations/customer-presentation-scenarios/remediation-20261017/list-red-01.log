@@ -1,0 +1,27 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/application/enterprise/presentation-cases.test.ts (14 tests | 1 failed) 59ms
+   ❯ 현재 권한으로 업무·검토 사례 조회 (14)
+     × 로컬 전체 목록은 한 번 조회하고 공개 페이지 크기 제한과 최종 재검사를 유지합니다 9ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/application/enterprise/presentation-cases.test.ts > 현재 권한으로 업무·검토 사례 조회 > 로컬 전체 목록은 한 번 조회하고 공개 페이지 크기 제한과 최종 재검사를 유지합니다
+TypeError: f.create(...).executeAll is not a function
+ ❯ test/unit/application/enterprise/presentation-cases.test.ts:86:37
+     84|   it('로컬 전체 목록은 한 번 조회하고 공개 페이지 크기 제한과 최종 재검사를 유지합니다', async () => {
+     85|     const f = setup()
+     86|     const result = await f.create().executeAll(context, { ...scope, se…
+       |                                     ^
+     87|     expect(result.items).toHaveLength(60)
+     88|     expect(new Set(result.items.map((row) => row.key)).size).toBe(60)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 13 passed (14)
+   Start at  09:02:25
+   Duration  1.61s (import 86%, transform 10%, tests 4%)
+

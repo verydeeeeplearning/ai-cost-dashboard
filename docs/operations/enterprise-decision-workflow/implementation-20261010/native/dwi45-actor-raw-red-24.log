@@ -1,0 +1,27 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/infrastructure/db/readonly-query-snapshot.test.ts (7 tests | 1 failed) 18ms
+   ❯ 읽기 전용 snapshot 질의 재사용 (7)
+     × 같은 RO snapshot의 actor raw행만 공유하며 action 판단과 새 snapshot 재조회는 유지한다 9ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/infrastructure/db/readonly-query-snapshot.test.ts > 읽기 전용 snapshot 질의 재사용 > 같은 RO snapshot의 actor raw행만 공유하며 action 판단과 새 snapshot 재조회는 유지한다
+AssertionError: expected "vi.fn()" to be called 1 times, but got 2 times
+ ❯ test/unit/infrastructure/db/readonly-query-snapshot.test.ts:17:21
+     15|     await expect(read('approve')).rejects.toThrow('forbidden')
+     16|     expect(guard).toHaveBeenCalledTimes(2)
+     17|     expect(execute).toHaveBeenCalledTimes(1)
+       |                     ^
+     18|     snapshot.close()
+     19|     await createReadonlyQuerySnapshot(db).database.execute(query)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (7)
+   Start at  05:54:25
+   Duration  660ms (import 82%, transform 13%, tests 4%, worker 1%)
+

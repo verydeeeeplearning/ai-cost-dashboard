@@ -1,0 +1,556 @@
+{
+  "source": ".data\\enterprise-test-runs\\20daec4b-8dde-4932-ac4e-69c9ae43148a\\public-results.json",
+  "sha256": "bccb5ac2fc89cb9802c8a2b63bd0e6a3742ea6f348fc7c15b7e165d51b8c778c",
+  "stats": {
+    "startTime": "2026-10-16T18:50:25.039Z",
+    "duration": 491615.02999999997,
+    "expected": 288,
+    "skipped": 17,
+    "unexpected": 75,
+    "flaky": 0
+  },
+  "failedCount": 75,
+  "byGroup": {
+    "enterprise-evidence-acceptance": 6,
+    "enterprise-local-shares": 4,
+    "enterprise-ui": 2,
+    "enterprise-ui-exports": 5,
+    "enterprise-ui-final": 6,
+    "enterprise-ui-server": 9,
+    "enterprise-ui-server-demo": 2,
+    "enterprise-ui-v6v7": 41
+  },
+  "byCategory": {
+    "制御APIが404": 29,
+    "試験サーバー接続拒否": 5,
+    "専用fixtureまたは期待画面の未準備。原因未確定": 41
+  },
+  "scope": "root Playwright config의 ordinary no-env server3100만 실행했습니다. 별도 fixture 환경에 의존하는 실패는 정상 전용 환경에서 재검증하기 전까지 제품 결함/환경 문제로 확정하지 않습니다. testIgnore·retries·timeout은 변경하지 않았습니다.",
+  "failures": [
+    {
+      "file": "enterprise-evidence-acceptance/v1.spec.ts",
+      "title": "V1: 민감 금액 양성 대조와 제한 CSV·PDF·화면 및 비인증 공유의 비노출",
+      "status": "failed",
+      "category": "制御APIが404",
+      "errorExcerpt": "Error: <!DOCTYPE html><html lang=\"ko\" class=\"__variable_fde3a9\"><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/><link rel=\"stylesheet\" href=\"/_next/static/css/fc39abe8c9853739.css\" data-precedence=\"next\"/><link rel=\"stylesheet\" href=\"/_next/static/css/b4acbe14924ecce1.css\" data-precedence=\"next\"/><link rel=\"stylesheet\" href=\"/_next/static/css/664c677cc07d5a2d.css\" data-precedence=\"next\"/><link rel=\"stylesheet\" href=\"/_next/static/css/80b0af1d7d752de6.css\" data-precedence=\"next\"/><link rel=\"preload\" as=\"script\" fetchPriority=\"low\" href=\"/_next/static/chunks/webpack-ae316247d3a7535e.js\"/><script src=\"/_next/static/chunks/5295914b-04af776df9934ad5.js\" async=\"\"></script><script src=\"/_next/static/chunks/77936-2f446eaa21be58df.js\" async=\"\"></script><script src=\"/_next/static/chunks/main-app-b1771fe0c0f21c11.js\" async=\"\"></script><script src=\"/_next/static/chunks/56405-4833424ad5941d6c.js\" async=\"\"></script><script src=\"/_next/static/chunks/5...[中間省略]...\\\"}]]\\n14:I[596,[],\\\"IconMark\\\"]\\nd:null\\n12:[[\\\"$\\\",\\\"title\\\",\\\"0\\\",{\\\"children\\\":\\\"ACP Token Supply Chain Optimizer\\\"}],[\\\"$\\\",\\\"meta\\\",\\\"1\\\",{\\\"name\\\":\\\"description\\\",\\\"content\\\":\\\"업무별 AI 공급 방식과 투자 대안을 비교하고, 비용·품질·예산 근거로 판단합니다.\\\"}],[\\\"$\\\",\\\"link\\\",\\\"2\\\",{\\\"rel\\\":\\\"icon\\\",\\\"href\\\":\\\"/icon.svg?b029c6fa81b46cee\\\",\\\"type\\\":\\\"image/svg+xml\\\",\\\"sizes\\\":\\\"any\\\"}],[\\\"$\\\",\\\"$L14\\\",\\\"3\\\",{}]]\\n\"])</script></body></html>\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: 200\nReceived: 404"
+    },
+    {
+      "file": "enterprise-evidence-acceptance/v1.spec.ts",
+      "title": "V1: 성공 뒤 권리 회수는 저장 파일·고정 hash를 보존하고 GET·download·replay·화면 캐시를 차단한다",
+      "status": "failed",
+      "category": "制御APIが404",
+      "errorExcerpt": "Error: <!DOCTYPE html><html lang=\"ko\" class=\"__variable_fde3a9\"><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/><link rel=\"stylesheet\" href=\"/_next/static/css/fc39abe8c9853739.css\" data-precedence=\"next\"/><link rel=\"stylesheet\" href=\"/_next/static/css/b4acbe14924ecce1.css\" data-precedence=\"next\"/><link rel=\"stylesheet\" href=\"/_next/static/css/664c677cc07d5a2d.css\" data-precedence=\"next\"/><link rel=\"stylesheet\" href=\"/_next/static/css/80b0af1d7d752de6.css\" data-precedence=\"next\"/><link rel=\"preload\" as=\"script\" fetchPriority=\"low\" href=\"/_next/static/chunks/webpack-ae316247d3a7535e.js\"/><script src=\"/_next/static/chunks/5295914b-04af776df9934ad5.js\" async=\"\"></script><script src=\"/_next/static/chunks/77936-2f446eaa21be58df.js\" async=\"\"></script><script src=\"/_next/static/chunks/main-app-b1771fe0c0f21c11.js\" async=\"\"></script><script src=\"/_next/static/chunks/56405-4833424ad5941d6c.js\" async=\"\"></script><script src=\"/_next/static/chunks/5...[中間省略]...\\\"}]]\\n14:I[596,[],\\\"IconMark\\\"]\\nd:null\\n12:[[\\\"$\\\",\\\"title\\\",\\\"0\\\",{\\\"children\\\":\\\"ACP Token Supply Chain Optimizer\\\"}],[\\\"$\\\",\\\"meta\\\",\\\"1\\\",{\\\"name\\\":\\\"description\\\",\\\"content\\\":\\\"업무별 AI 공급 방식과 투자 대안을 비교하고, 비용·품질·예산 근거로 판단합니다.\\\"}],[\\\"$\\\",\\\"link\\\",\\\"2\\\",{\\\"rel\\\":\\\"icon\\\",\\\"href\\\":\\\"/icon.svg?b029c6fa81b46cee\\\",\\\"type\\\":\\\"image/svg+xml\\\",\\\"sizes\\\":\\\"any\\\"}],[\\\"$\\\",\\\"$L14\\\",\\\"3\\\",{}]]\\n\"])</script></body></html>\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: 200\nReceived: 404"
+    },
+    {
+      "file": "enterprise-evidence-acceptance/v1.spec.ts",
+      "title": "V1: 역할 네 종류와 원천 이용권의 교집합을 실제 HTTP에서 확인한다",
+      "status": "failed",
+      "category": "制御APIが404",
+      "errorExcerpt": "Error: <!DOCTYPE html><html lang=\"ko\" class=\"__variable_fde3a9\"><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/><link rel=\"stylesheet\" href=\"/_next/static/css/fc39abe8c9853739.css\" data-precedence=\"next\"/><link rel=\"stylesheet\" href=\"/_next/static/css/b4acbe14924ecce1.css\" data-precedence=\"next\"/><link rel=\"stylesheet\" href=\"/_next/static/css/664c677cc07d5a2d.css\" data-precedence=\"next\"/><link rel=\"stylesheet\" href=\"/_next/static/css/80b0af1d7d752de6.css\" data-precedence=\"next\"/><link rel=\"preload\" as=\"script\" fetchPriority=\"low\" href=\"/_next/static/chunks/webpack-ae316247d3a7535e.js\"/><script src=\"/_next/static/chunks/5295914b-04af776df9934ad5.js\" async=\"\"></script><script src=\"/_next/static/chunks/77936-2f446eaa21be58df.js\" async=\"\"></script><script src=\"/_next/static/chunks/main-app-b1771fe0c0f21c11.js\" async=\"\"></script><script src=\"/_next/static/chunks/56405-4833424ad5941d6c.js\" async=\"\"></script><script src=\"/_next/static/chunks/5...[中間省略]...\\\"}]]\\n14:I[596,[],\\\"IconMark\\\"]\\nd:null\\n12:[[\\\"$\\\",\\\"title\\\",\\\"0\\\",{\\\"children\\\":\\\"ACP Token Supply Chain Optimizer\\\"}],[\\\"$\\\",\\\"meta\\\",\\\"1\\\",{\\\"name\\\":\\\"description\\\",\\\"content\\\":\\\"업무별 AI 공급 방식과 투자 대안을 비교하고, 비용·품질·예산 근거로 판단합니다.\\\"}],[\\\"$\\\",\\\"link\\\",\\\"2\\\",{\\\"rel\\\":\\\"icon\\\",\\\"href\\\":\\\"/icon.svg?b029c6fa81b46cee\\\",\\\"type\\\":\\\"image/svg+xml\\\",\\\"sizes\\\":\\\"any\\\"}],[\\\"$\\\",\\\"$L14\\\",\\\"3\\\",{}]]\\n\"])</script></body></html>\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: 200\nReceived: 404"
+    },
+    {
+      "file": "enterprise-evidence-acceptance/v1.spec.ts",
+      "title": "V1: 동일 명령 replay·본문 충돌·fingerprint와 조직/mode 은폐는 저장 수를 보존한다",
+      "status": "failed",
+      "category": "制御APIが404",
+      "errorExcerpt": "Error: <!DOCTYPE html><html lang=\"ko\" class=\"__variable_fde3a9\"><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/><link rel=\"stylesheet\" href=\"/_next/static/css/fc39abe8c9853739.css\" data-precedence=\"next\"/><link rel=\"stylesheet\" href=\"/_next/static/css/b4acbe14924ecce1.css\" data-precedence=\"next\"/><link rel=\"stylesheet\" href=\"/_next/static/css/664c677cc07d5a2d.css\" data-precedence=\"next\"/><link rel=\"stylesheet\" href=\"/_next/static/css/80b0af1d7d752de6.css\" data-precedence=\"next\"/><link rel=\"preload\" as=\"script\" fetchPriority=\"low\" href=\"/_next/static/chunks/webpack-ae316247d3a7535e.js\"/><script src=\"/_next/static/chunks/5295914b-04af776df9934ad5.js\" async=\"\"></script><script src=\"/_next/static/chunks/77936-2f446eaa21be58df.js\" async=\"\"></script><script src=\"/_next/static/chunks/main-app-b1771fe0c0f21c11.js\" async=\"\"></script><script src=\"/_next/static/chunks/56405-4833424ad5941d6c.js\" async=\"\"></script><script src=\"/_next/static/chunks/5...[中間省略]...\\\"}]]\\n14:I[596,[],\\\"IconMark\\\"]\\nd:null\\n12:[[\\\"$\\\",\\\"title\\\",\\\"0\\\",{\\\"children\\\":\\\"ACP Token Supply Chain Optimizer\\\"}],[\\\"$\\\",\\\"meta\\\",\\\"1\\\",{\\\"name\\\":\\\"description\\\",\\\"content\\\":\\\"업무별 AI 공급 방식과 투자 대안을 비교하고, 비용·품질·예산 근거로 판단합니다.\\\"}],[\\\"$\\\",\\\"link\\\",\\\"2\\\",{\\\"rel\\\":\\\"icon\\\",\\\"href\\\":\\\"/icon.svg?b029c6fa81b46cee\\\",\\\"type\\\":\\\"image/svg+xml\\\",\\\"sizes\\\":\\\"any\\\"}],[\\\"$\\\",\\\"$L14\\\",\\\"3\\\",{}]]\\n\"])</script></body></html>\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: 200\nReceived: 404"
+    },
+    {
+      "file": "enterprise-evidence-acceptance/v1.spec.ts",
+      "title": "V1: 시연 측정 계획을 저장하고 보호 서버 결과 정의의 역할을 별도 검사한다",
+      "status": "failed",
+      "category": "制御APIが404",
+      "errorExcerpt": "Error: <!DOCTYPE html><html lang=\"ko\" class=\"__variable_fde3a9\"><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/><link rel=\"stylesheet\" href=\"/_next/static/css/fc39abe8c9853739.css\" data-precedence=\"next\"/><link rel=\"stylesheet\" href=\"/_next/static/css/b4acbe14924ecce1.css\" data-precedence=\"next\"/><link rel=\"stylesheet\" href=\"/_next/static/css/664c677cc07d5a2d.css\" data-precedence=\"next\"/><link rel=\"stylesheet\" href=\"/_next/static/css/80b0af1d7d752de6.css\" data-precedence=\"next\"/><link rel=\"preload\" as=\"script\" fetchPriority=\"low\" href=\"/_next/static/chunks/webpack-ae316247d3a7535e.js\"/><script src=\"/_next/static/chunks/5295914b-04af776df9934ad5.js\" async=\"\"></script><script src=\"/_next/static/chunks/77936-2f446eaa21be58df.js\" async=\"\"></script><script src=\"/_next/static/chunks/main-app-b1771fe0c0f21c11.js\" async=\"\"></script><script src=\"/_next/static/chunks/56405-4833424ad5941d6c.js\" async=\"\"></script><script src=\"/_next/static/chunks/5...[中間省略]...\\\"}]]\\n14:I[596,[],\\\"IconMark\\\"]\\nd:null\\n12:[[\\\"$\\\",\\\"title\\\",\\\"0\\\",{\\\"children\\\":\\\"ACP Token Supply Chain Optimizer\\\"}],[\\\"$\\\",\\\"meta\\\",\\\"1\\\",{\\\"name\\\":\\\"description\\\",\\\"content\\\":\\\"업무별 AI 공급 방식과 투자 대안을 비교하고, 비용·품질·예산 근거로 판단합니다.\\\"}],[\\\"$\\\",\\\"link\\\",\\\"2\\\",{\\\"rel\\\":\\\"icon\\\",\\\"href\\\":\\\"/icon.svg?b029c6fa81b46cee\\\",\\\"type\\\":\\\"image/svg+xml\\\",\\\"sizes\\\":\\\"any\\\"}],[\\\"$\\\",\\\"$L14\\\",\\\"3\\\",{}]]\\n\"])</script></body></html>\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: 200\nReceived: 404"
+    },
+    {
+      "file": "enterprise-evidence-acceptance/v1.spec.ts",
+      "title": "V1: 과대 수입 요청은 확정 전에 거부하고 화면의 이전 요청은 이동 뒤 적용하지 않는다",
+      "status": "failed",
+      "category": "制御APIが404",
+      "errorExcerpt": "Error: <!DOCTYPE html><html lang=\"ko\" class=\"__variable_fde3a9\"><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/><link rel=\"stylesheet\" href=\"/_next/static/css/fc39abe8c9853739.css\" data-precedence=\"next\"/><link rel=\"stylesheet\" href=\"/_next/static/css/b4acbe14924ecce1.css\" data-precedence=\"next\"/><link rel=\"stylesheet\" href=\"/_next/static/css/664c677cc07d5a2d.css\" data-precedence=\"next\"/><link rel=\"stylesheet\" href=\"/_next/static/css/80b0af1d7d752de6.css\" data-precedence=\"next\"/><link rel=\"preload\" as=\"script\" fetchPriority=\"low\" href=\"/_next/static/chunks/webpack-ae316247d3a7535e.js\"/><script src=\"/_next/static/chunks/5295914b-04af776df9934ad5.js\" async=\"\"></script><script src=\"/_next/static/chunks/77936-2f446eaa21be58df.js\" async=\"\"></script><script src=\"/_next/static/chunks/main-app-b1771fe0c0f21c11.js\" async=\"\"></script><script src=\"/_next/static/chunks/56405-4833424ad5941d6c.js\" async=\"\"></script><script src=\"/_next/static/chunks/5...[中間省略]...\\\"}]]\\n14:I[596,[],\\\"IconMark\\\"]\\nd:null\\n12:[[\\\"$\\\",\\\"title\\\",\\\"0\\\",{\\\"children\\\":\\\"ACP Token Supply Chain Optimizer\\\"}],[\\\"$\\\",\\\"meta\\\",\\\"1\\\",{\\\"name\\\":\\\"description\\\",\\\"content\\\":\\\"업무별 AI 공급 방식과 투자 대안을 비교하고, 비용·품질·예산 근거로 판단합니다.\\\"}],[\\\"$\\\",\\\"link\\\",\\\"2\\\",{\\\"rel\\\":\\\"icon\\\",\\\"href\\\":\\\"/icon.svg?b029c6fa81b46cee\\\",\\\"type\\\":\\\"image/svg+xml\\\",\\\"sizes\\\":\\\"any\\\"}],[\\\"$\\\",\\\"$L14\\\",\\\"3\\\",{}]]\\n\"])</script></body></html>\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: 200\nReceived: 404"
+    },
+    {
+      "file": "enterprise-local-shares/shares.spec.ts",
+      "title": "공유 생성·취소·반복 클릭과 원본 파일 보존을 실제 브라우저에서 대사한다",
+      "status": "failed",
+      "category": "制御APIが404",
+      "errorExcerpt": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: 200\nReceived: 404"
+    },
+    {
+      "file": "enterprise-local-shares/shares.spec.ts",
+      "title": "링크는 인증을 부여하지 않으며 현재 권리 회수 뒤 작성자가 취소할 수 있다",
+      "status": "failed",
+      "category": "制御APIが404",
+      "errorExcerpt": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: 200\nReceived: 404"
+    },
+    {
+      "file": "enterprise-local-shares/shares.spec.ts",
+      "title": "공유 감사 실패는 전체 rollback하며 같은 명령 재시도가 하나의 참조와 취소 사건을 만든다",
+      "status": "failed",
+      "category": "制御APIが404",
+      "errorExcerpt": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: 200\nReceived: 404"
+    },
+    {
+      "file": "enterprise-local-shares/shares.spec.ts",
+      "title": "320px에서 대화상자 취소·재방문과 현재 조직 자격 회수를 처리한다",
+      "status": "failed",
+      "category": "制御APIが404",
+      "errorExcerpt": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: 200\nReceived: 404"
+    },
+    {
+      "file": "enterprise-ui/followup.spec.ts",
+      "title": "후속 패널의 실제 Chrome 200%·Tab/ShiftTab·모바일 폭·초점 복귀",
+      "status": "failed",
+      "category": "試験サーバー接続拒否",
+      "errorExcerpt": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:3184/enterprise/demo/commercial-contracts/contract-b\nCall log:\n  - navigating to \"http://127.0.0.1:3184/enterprise/demo/commercial-contracts/contract-b\", waiting until \"load\"\n"
+    },
+    {
+      "file": "enterprise-ui/screens.spec.ts",
+      "title": "11화면의 실제 브라우저 200% 확대·키보드·reduced motion",
+      "status": "failed",
+      "category": "試験サーバー接続拒否",
+      "errorExcerpt": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:3184/enterprise/demo\nCall log:\n  - navigating to \"http://127.0.0.1:3184/enterprise/demo\", waiting until \"load\"\n"
+    },
+    {
+      "file": "enterprise-ui-exports/exports.spec.ts",
+      "title": "S09/P01 PF-Q4 대사·취소·반복 클릭·실제 PDF/CSV 저장과 원본 복원",
+      "status": "failed",
+      "category": "制御APIが404",
+      "errorExcerpt": "Error: <!DOCTYPE html><html lang=\"ko\" class=\"__variable_fde3a9\"><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/><link rel=\"stylesheet\" href=\"/_next/static/css/fc39abe8c9853739.css\" data-precedence=\"next\"/><link rel=\"stylesheet\" href=\"/_next/static/css/b4acbe14924ecce1.css\" data-precedence=\"next\"/><link rel=\"stylesheet\" href=\"/_next/static/css/664c677cc07d5a2d.css\" data-precedence=\"next\"/><link rel=\"stylesheet\" href=\"/_next/static/css/80b0af1d7d752de6.css\" data-precedence=\"next\"/><link rel=\"preload\" as=\"script\" fetchPriority=\"low\" href=\"/_next/static/chunks/webpack-ae316247d3a7535e.js\"/><script src=\"/_next/static/chunks/5295914b-04af776df9934ad5.js\" async=\"\"></script><script src=\"/_next/static/chunks/77936-2f446eaa21be58df.js\" async=\"\"></script><script src=\"/_next/static/chunks/main-app-b1771fe0c0f21c11.js\" async=\"\"></script><script src=\"/_next/static/chunks/56405-4833424ad5941d6c.js\" async=\"\"></script><script src=\"/_next/static/chunks/5...[中間省略]...\\\"}]]\\n14:I[596,[],\\\"IconMark\\\"]\\nd:null\\n12:[[\\\"$\\\",\\\"title\\\",\\\"0\\\",{\\\"children\\\":\\\"ACP Token Supply Chain Optimizer\\\"}],[\\\"$\\\",\\\"meta\\\",\\\"1\\\",{\\\"name\\\":\\\"description\\\",\\\"content\\\":\\\"업무별 AI 공급 방식과 투자 대안을 비교하고, 비용·품질·예산 근거로 판단합니다.\\\"}],[\\\"$\\\",\\\"link\\\",\\\"2\\\",{\\\"rel\\\":\\\"icon\\\",\\\"href\\\":\\\"/icon.svg?b029c6fa81b46cee\\\",\\\"type\\\":\\\"image/svg+xml\\\",\\\"sizes\\\":\\\"any\\\"}],[\\\"$\\\",\\\"$L14\\\",\\\"3\\\",{}]]\\n\"])</script></body></html>\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: 200\nReceived: 404"
+    },
+    {
+      "file": "enterprise-ui-exports/exports.spec.ts",
+      "title": "현재 권리 회수는 화면·receipt·원본·성공 replay를 차단하고 명시 제한 파일은 확장하지 않는다",
+      "status": "failed",
+      "category": "制御APIが404",
+      "errorExcerpt": "Error: <!DOCTYPE html><html lang=\"ko\" class=\"__variable_fde3a9\"><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/><link rel=\"stylesheet\" href=\"/_next/static/css/fc39abe8c9853739.css\" data-precedence=\"next\"/><link rel=\"stylesheet\" href=\"/_next/static/css/b4acbe14924ecce1.css\" data-precedence=\"next\"/><link rel=\"stylesheet\" href=\"/_next/static/css/664c677cc07d5a2d.css\" data-precedence=\"next\"/><link rel=\"stylesheet\" href=\"/_next/static/css/80b0af1d7d752de6.css\" data-precedence=\"next\"/><link rel=\"preload\" as=\"script\" fetchPriority=\"low\" href=\"/_next/static/chunks/webpack-ae316247d3a7535e.js\"/><script src=\"/_next/static/chunks/5295914b-04af776df9934ad5.js\" async=\"\"></script><script src=\"/_next/static/chunks/77936-2f446eaa21be58df.js\" async=\"\"></script><script src=\"/_next/static/chunks/main-app-b1771fe0c0f21c11.js\" async=\"\"></script><script src=\"/_next/static/chunks/56405-4833424ad5941d6c.js\" async=\"\"></script><script src=\"/_next/static/chunks/5...[中間省略]...\\\"}]]\\n14:I[596,[],\\\"IconMark\\\"]\\nd:null\\n12:[[\\\"$\\\",\\\"title\\\",\\\"0\\\",{\\\"children\\\":\\\"ACP Token Supply Chain Optimizer\\\"}],[\\\"$\\\",\\\"meta\\\",\\\"1\\\",{\\\"name\\\":\\\"description\\\",\\\"content\\\":\\\"업무별 AI 공급 방식과 투자 대안을 비교하고, 비용·품질·예산 근거로 판단합니다.\\\"}],[\\\"$\\\",\\\"link\\\",\\\"2\\\",{\\\"rel\\\":\\\"icon\\\",\\\"href\\\":\\\"/icon.svg?b029c6fa81b46cee\\\",\\\"type\\\":\\\"image/svg+xml\\\",\\\"sizes\\\":\\\"any\\\"}],[\\\"$\\\",\\\"$L14\\\",\\\"3\\\",{}]]\\n\"])</script></body></html>\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: 200\nReceived: 404"
+    },
+    {
+      "file": "enterprise-ui-exports/exports.spec.ts",
+      "title": "오류·감사 실패 재시도는 입력과 같은 명령을 보존하고 반쪽 저장하지 않는다",
+      "status": "failed",
+      "category": "制御APIが404",
+      "errorExcerpt": "Error: <!DOCTYPE html><html lang=\"ko\" class=\"__variable_fde3a9\"><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/><link rel=\"stylesheet\" href=\"/_next/static/css/fc39abe8c9853739.css\" data-precedence=\"next\"/><link rel=\"stylesheet\" href=\"/_next/static/css/b4acbe14924ecce1.css\" data-precedence=\"next\"/><link rel=\"stylesheet\" href=\"/_next/static/css/664c677cc07d5a2d.css\" data-precedence=\"next\"/><link rel=\"stylesheet\" href=\"/_next/static/css/80b0af1d7d752de6.css\" data-precedence=\"next\"/><link rel=\"preload\" as=\"script\" fetchPriority=\"low\" href=\"/_next/static/chunks/webpack-ae316247d3a7535e.js\"/><script src=\"/_next/static/chunks/5295914b-04af776df9934ad5.js\" async=\"\"></script><script src=\"/_next/static/chunks/77936-2f446eaa21be58df.js\" async=\"\"></script><script src=\"/_next/static/chunks/main-app-b1771fe0c0f21c11.js\" async=\"\"></script><script src=\"/_next/static/chunks/56405-4833424ad5941d6c.js\" async=\"\"></script><script src=\"/_next/static/chunks/5...[中間省略]...\\\"}]]\\n14:I[596,[],\\\"IconMark\\\"]\\nd:null\\n12:[[\\\"$\\\",\\\"title\\\",\\\"0\\\",{\\\"children\\\":\\\"ACP Token Supply Chain Optimizer\\\"}],[\\\"$\\\",\\\"meta\\\",\\\"1\\\",{\\\"name\\\":\\\"description\\\",\\\"content\\\":\\\"업무별 AI 공급 방식과 투자 대안을 비교하고, 비용·품질·예산 근거로 판단합니다.\\\"}],[\\\"$\\\",\\\"link\\\",\\\"2\\\",{\\\"rel\\\":\\\"icon\\\",\\\"href\\\":\\\"/icon.svg?b029c6fa81b46cee\\\",\\\"type\\\":\\\"image/svg+xml\\\",\\\"sizes\\\":\\\"any\\\"}],[\\\"$\\\",\\\"$L14\\\",\\\"3\\\",{}]]\\n\"])</script></body></html>\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: 200\nReceived: 404"
+    },
+    {
+      "file": "enterprise-ui-exports/exports.spec.ts",
+      "title": "모바일 320/390 재방문·다운로드·권한 회수와 키보드 취소",
+      "status": "failed",
+      "category": "制御APIが404",
+      "errorExcerpt": "Error: <!DOCTYPE html><html lang=\"ko\" class=\"__variable_fde3a9\"><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/><link rel=\"stylesheet\" href=\"/_next/static/css/fc39abe8c9853739.css\" data-precedence=\"next\"/><link rel=\"stylesheet\" href=\"/_next/static/css/b4acbe14924ecce1.css\" data-precedence=\"next\"/><link rel=\"stylesheet\" href=\"/_next/static/css/664c677cc07d5a2d.css\" data-precedence=\"next\"/><link rel=\"stylesheet\" href=\"/_next/static/css/80b0af1d7d752de6.css\" data-precedence=\"next\"/><link rel=\"preload\" as=\"script\" fetchPriority=\"low\" href=\"/_next/static/chunks/webpack-ae316247d3a7535e.js\"/><script src=\"/_next/static/chunks/5295914b-04af776df9934ad5.js\" async=\"\"></script><script src=\"/_next/static/chunks/77936-2f446eaa21be58df.js\" async=\"\"></script><script src=\"/_next/static/chunks/main-app-b1771fe0c0f21c11.js\" async=\"\"></script><script src=\"/_next/static/chunks/56405-4833424ad5941d6c.js\" async=\"\"></script><script src=\"/_next/static/chunks/5...[中間省略]...\\\"}]]\\n14:I[596,[],\\\"IconMark\\\"]\\nd:null\\n12:[[\\\"$\\\",\\\"title\\\",\\\"0\\\",{\\\"children\\\":\\\"ACP Token Supply Chain Optimizer\\\"}],[\\\"$\\\",\\\"meta\\\",\\\"1\\\",{\\\"name\\\":\\\"description\\\",\\\"content\\\":\\\"업무별 AI 공급 방식과 투자 대안을 비교하고, 비용·품질·예산 근거로 판단합니다.\\\"}],[\\\"$\\\",\\\"link\\\",\\\"2\\\",{\\\"rel\\\":\\\"icon\\\",\\\"href\\\":\\\"/icon.svg?b029c6fa81b46cee\\\",\\\"type\\\":\\\"image/svg+xml\\\",\\\"sizes\\\":\\\"any\\\"}],[\\\"$\\\",\\\"$L14\\\",\\\"3\\\",{}]]\\n\"])</script></body></html>\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: 200\nReceived: 404"
+    },
+    {
+      "file": "enterprise-ui-exports/exports.spec.ts",
+      "title": "S09 고정 안건의 같은 실행을 P01 CSV로 출력하고 stale 지문은 409로 제한한다",
+      "status": "failed",
+      "category": "制御APIが404",
+      "errorExcerpt": "Error: <!DOCTYPE html><html lang=\"ko\" class=\"__variable_fde3a9\"><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/><link rel=\"stylesheet\" href=\"/_next/static/css/fc39abe8c9853739.css\" data-precedence=\"next\"/><link rel=\"stylesheet\" href=\"/_next/static/css/b4acbe14924ecce1.css\" data-precedence=\"next\"/><link rel=\"stylesheet\" href=\"/_next/static/css/664c677cc07d5a2d.css\" data-precedence=\"next\"/><link rel=\"stylesheet\" href=\"/_next/static/css/80b0af1d7d752de6.css\" data-precedence=\"next\"/><link rel=\"preload\" as=\"script\" fetchPriority=\"low\" href=\"/_next/static/chunks/webpack-ae316247d3a7535e.js\"/><script src=\"/_next/static/chunks/5295914b-04af776df9934ad5.js\" async=\"\"></script><script src=\"/_next/static/chunks/77936-2f446eaa21be58df.js\" async=\"\"></script><script src=\"/_next/static/chunks/main-app-b1771fe0c0f21c11.js\" async=\"\"></script><script src=\"/_next/static/chunks/56405-4833424ad5941d6c.js\" async=\"\"></script><script src=\"/_next/static/chunks/5...[中間省略]...\\\"}]]\\n14:I[596,[],\\\"IconMark\\\"]\\nd:null\\n12:[[\\\"$\\\",\\\"title\\\",\\\"0\\\",{\\\"children\\\":\\\"ACP Token Supply Chain Optimizer\\\"}],[\\\"$\\\",\\\"meta\\\",\\\"1\\\",{\\\"name\\\":\\\"description\\\",\\\"content\\\":\\\"업무별 AI 공급 방식과 투자 대안을 비교하고, 비용·품질·예산 근거로 판단합니다.\\\"}],[\\\"$\\\",\\\"link\\\",\\\"2\\\",{\\\"rel\\\":\\\"icon\\\",\\\"href\\\":\\\"/icon.svg?b029c6fa81b46cee\\\",\\\"type\\\":\\\"image/svg+xml\\\",\\\"sizes\\\":\\\"any\\\"}],[\\\"$\\\",\\\"$L14\\\",\\\"3\\\",{}]]\\n\"])</script></body></html>\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: 200\nReceived: 404"
+    },
+    {
+      "file": "enterprise-ui-final/screens.spec.ts",
+      "title": "업무 정의·요구 조건·활성화·작업량 매핑의 실제 저장과 정정",
+      "status": "failed",
+      "category": "専用fixtureまたは期待画面の未準備。原因未確定",
+      "errorExcerpt": "Error: expect(locator).toBeVisible() failed\n\nLocator: getByRole('table', { name: '실제 서버 업무 목록' })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" getByRole('table', { name: '실제 서버 업무 목록' }) with timeout 5000ms\n  - waiting for getByRole('table', { name: '실제 서버 업무 목록' })\n"
+    },
+    {
+      "file": "enterprise-ui-final/screens.spec.ts",
+      "title": "운영 공수·수요·재투입의 실제 저장과 정정",
+      "status": "failed",
+      "category": "専用fixtureまたは期待画面の未準備。原因未確定",
+      "errorExcerpt": "Error: expect(locator).toBeEnabled() failed\n\nLocator: getByRole('button', { name: '운영 공수 개정 저장', exact: true })\nExpected: enabled\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeEnabled\" getByRole('button', { name: '운영 공수 개정 저장', exact: true }) with timeout 5000ms\n  - waiting for getByRole('button', { name: '운영 공수 개정 저장', exact: true })\n"
+    },
+    {
+      "file": "enterprise-ui-final/screens.spec.ts",
+      "title": "자원·대안·조합·TC·상품의 실제 고정 저장",
+      "status": "timedOut",
+      "category": "専用fixtureまたは期待画面の未準備。原因未確定",
+      "errorExcerpt": "Test timeout of 30000ms exceeded."
+    },
+    {
+      "file": "enterprise-ui-final/screens.spec.ts",
+      "title": "현재 권리 회수·복원과 서버 실패는 화면 결과를 지우고 입력을 유지한다",
+      "status": "failed",
+      "category": "専用fixtureまたは期待画面の未準備。原因未確定",
+      "errorExcerpt": "Error: expect(locator).toBeEnabled() failed\n\nLocator: getByRole('button', { name: '운영 공수 개정 저장', exact: true })\nExpected: enabled\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeEnabled\" getByRole('button', { name: '운영 공수 개정 저장', exact: true }) with timeout 5000ms\n  - waiting for getByRole('button', { name: '운영 공수 개정 저장', exact: true })\n"
+    },
+    {
+      "file": "enterprise-ui-final/screens.spec.ts",
+      "title": "11개 실제 서버 화면의 320px 모바일·뒤로가기",
+      "status": "failed",
+      "category": "制御APIが404",
+      "errorExcerpt": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: 200\nReceived: 404"
+    },
+    {
+      "file": "enterprise-ui-final/screens.spec.ts",
+      "title": "가정 계약 strict 서버 저장·정정 계약",
+      "status": "failed",
+      "category": "専用fixtureまたは期待画面の未準備。原因未確定",
+      "errorExcerpt": "Error: expect(locator).toBeEnabled() failed\n\nLocator: getByRole('button', { name: '서버 계약 개정 저장', exact: true })\nExpected: enabled\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeEnabled\" getByRole('button', { name: '서버 계약 개정 저장', exact: true }) with timeout 5000ms\n  - waiting for getByRole('button', { name: '서버 계약 개정 저장', exact: true })\n"
+    },
+    {
+      "file": "enterprise-ui-server/server.spec.ts",
+      "title": "TC 실제 HTTP·DB 저장·취소·반복 클릭·재방문·CSV와 화면 고정 지문",
+      "status": "failed",
+      "category": "専用fixtureまたは期待画面の未準備。原因未確定",
+      "errorExcerpt": "Error: expect(locator).toBeEnabled() failed\n\nLocator: getByRole('button', { name: '서버 TC 미리보기', exact: true })\nExpected: enabled\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeEnabled\" getByRole('button', { name: '서버 TC 미리보기', exact: true }) with timeout 5000ms\n  - waiting for getByRole('button', { name: '서버 TC 미리보기', exact: true })\n"
+    },
+    {
+      "file": "enterprise-ui-server/server.spec.ts",
+      "title": "TC 현재 역할·read 회수 금액 제거와 제한 메타 CSV",
+      "status": "failed",
+      "category": "制御APIが404",
+      "errorExcerpt": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: 200\nReceived: 404"
+    },
+    {
+      "file": "enterprise-ui-server/server.spec.ts",
+      "title": "TC cached 전체 CSV는 서버 current 역할을 다시 확인하고 지문 불일치는409",
+      "status": "failed",
+      "category": "制御APIが404",
+      "errorExcerpt": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: 200\nReceived: 404"
+    },
+    {
+      "file": "enterprise-ui-server/server.spec.ts",
+      "title": "TC process 회수 성공 replay의 계약403 확인",
+      "status": "failed",
+      "category": "制御APIが404",
+      "errorExcerpt": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: 200\nReceived: 404"
+    },
+    {
+      "file": "enterprise-ui-server/server.spec.ts",
+      "title": "실적 실제 preview·validate·cancel·confirm·CAS 정정과 과거 개정 보존",
+      "status": "failed",
+      "category": "専用fixtureまたは期待画面の未準備。原因未確定",
+      "errorExcerpt": "Error: expect(locator).toBeEnabled() failed\n\nLocator: getByRole('button', { name: '서버 TC 미리보기', exact: true })\nExpected: enabled\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeEnabled\" getByRole('button', { name: '서버 TC 미리보기', exact: true }) with timeout 5000ms\n  - waiting for getByRole('button', { name: '서버 TC 미리보기', exact: true })\n"
+    },
+    {
+      "file": "enterprise-ui-server/server.spec.ts",
+      "title": "Economic1 동일 명령 replay·process 회수403·복원 후 고정 동일 결과",
+      "status": "failed",
+      "category": "専用fixtureまたは期待画面の未準備。原因未確定",
+      "errorExcerpt": "Error: expect(locator).toBeEnabled() failed\n\nLocator: getByRole('button', { name: '서버 TC 미리보기', exact: true })\nExpected: enabled\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeEnabled\" getByRole('button', { name: '서버 TC 미리보기', exact: true }) with timeout 5000ms\n  - waiting for getByRole('button', { name: '서버 TC 미리보기', exact: true })\n"
+    },
+    {
+      "file": "enterprise-ui-server/server.spec.ts",
+      "title": "서버503·감사실패 rollback 뒤 같은 키 재시도와 입력 보존",
+      "status": "failed",
+      "category": "専用fixtureまたは期待画面の未準備。原因未確定",
+      "errorExcerpt": "Error: expect(locator).toBeEnabled() failed\n\nLocator: getByRole('button', { name: '서버 TC 미리보기', exact: true })\nExpected: enabled\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeEnabled\" getByRole('button', { name: '서버 TC 미리보기', exact: true }) with timeout 5000ms\n  - waiting for getByRole('button', { name: '서버 TC 미리보기', exact: true })\n"
+    },
+    {
+      "file": "enterprise-ui-server/server.spec.ts",
+      "title": "실적 current read403은 화면 결과를 제거하고 복원 후 같은 개정을 다시 읽는다",
+      "status": "failed",
+      "category": "制御APIが404",
+      "errorExcerpt": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: 200\nReceived: 404"
+    },
+    {
+      "file": "enterprise-ui-server/server.spec.ts",
+      "title": "TC withdrawn 과거 고정 조회와 비회원404",
+      "status": "failed",
+      "category": "制御APIが404",
+      "errorExcerpt": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: 200\nReceived: 404"
+    },
+    {
+      "file": "enterprise-ui-server-demo/followup.spec.ts",
+      "title": "후속 패널의 실제 Chrome 200%·Tab/ShiftTab·모바일 폭·초점 복귀",
+      "status": "failed",
+      "category": "試験サーバー接続拒否",
+      "errorExcerpt": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:3188/enterprise/demo/commercial-contracts/contract-b\nCall log:\n  - navigating to \"http://127.0.0.1:3188/enterprise/demo/commercial-contracts/contract-b\", waiting until \"load\"\n"
+    },
+    {
+      "file": "enterprise-ui-server-demo/screens.spec.ts",
+      "title": "11화면의 실제 브라우저 200% 확대·키보드·reduced motion",
+      "status": "failed",
+      "category": "試験サーバー接続拒否",
+      "errorExcerpt": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:3188/enterprise/demo\nCall log:\n  - navigating to \"http://127.0.0.1:3188/enterprise/demo\", waiting until \"load\"\n"
+    },
+    {
+      "file": "enterprise-ui-v6v7/baseline-mapping.spec.ts",
+      "title": "기존 mapping GET: 고정 참조 적용·무쓰기·재방문·current read 회수 시 상세 숨김",
+      "status": "failed",
+      "category": "専用fixtureまたは期待画面の未準備。原因未確定",
+      "errorExcerpt": "SyntaxError: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON"
+    },
+    {
+      "file": "enterprise-ui-v6v7/billing-measurement-regression.spec.ts",
+      "title": "J07 기존 공수·품질 actual Next 저장·정정·재방문과 합성 계획",
+      "status": "timedOut",
+      "category": "専用fixtureまたは期待画面の未準備。原因未確定",
+      "errorExcerpt": "Test timeout of 30000ms exceeded."
+    },
+    {
+      "file": "enterprise-ui-v6v7/billing-scope.spec.ts",
+      "title": "J07 청구 서버 import·명시정정·mapping CAS·현재head 비교·과거보존·재방문·모바일",
+      "status": "failed",
+      "category": "専用fixtureまたは期待画面の未準備。原因未確定",
+      "errorExcerpt": "SyntaxError: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON"
+    },
+    {
+      "file": "enterprise-ui-v6v7/boundaries.spec.ts",
+      "title": "V6 U01: 11 실제 화면을 다섯 viewport로 읽고 본문 넘침을 계측한다",
+      "status": "failed",
+      "category": "専用fixtureまたは期待画面の未準備。原因未確定",
+      "errorExcerpt": "Error: expect(locator).toBeVisible() failed\n\nLocator: getByRole('heading', { level: 2 }).first()\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" getByRole('heading', { level: 2 }).first() with timeout 5000ms\n  - waiting for getByRole('heading', { level: 2 }).first()\n"
+    },
+    {
+      "file": "enterprise-ui-v6v7/boundaries.spec.ts",
+      "title": "V6 U04: 200% CSS 확대·긴 한국어·회색조에서 핵심 본문을 계측한다",
+      "status": "failed",
+      "category": "専用fixtureまたは期待画面の未準備。原因未確定",
+      "errorExcerpt": "Error: expect(locator).toBeVisible() failed\n\nLocator: getByRole('heading', { level: 2 }).first()\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" getByRole('heading', { level: 2 }).first() with timeout 5000ms\n  - waiting for getByRole('heading', { level: 2 }).first()\n"
+    },
+    {
+      "file": "enterprise-ui-v6v7/boundaries.spec.ts",
+      "title": "V6 UX02: 모바일 메뉴 Escape·현재 항목 재선택·초점 복귀 원래 oracle",
+      "status": "failed",
+      "category": "専用fixtureまたは期待画面の未準備。原因未確定",
+      "errorExcerpt": "Error: expect(locator).toBeVisible() failed\n\nLocator: getByRole('heading', { level: 2 }).first()\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" getByRole('heading', { level: 2 }).first() with timeout 5000ms\n  - waiting for getByRole('heading', { level: 2 }).first()\n"
+    },
+    {
+      "file": "enterprise-ui-v6v7/boundaries.spec.ts",
+      "title": "V6 TC: 키보드 취소·한 번 저장·재방문·비용 입력 오류·빈/부분/전체 행동 원래 oracle",
+      "status": "failed",
+      "category": "専用fixtureまたは期待画面の未準備。原因未確定",
+      "errorExcerpt": "Error: expect(locator).toBeVisible() failed\n\nLocator: getByRole('heading', { level: 2 }).first()\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" getByRole('heading', { level: 2 }).first() with timeout 5000ms\n  - waiting for getByRole('heading', { level: 2 }).first()\n"
+    },
+    {
+      "file": "enterprise-ui-v6v7/budget-link-journey.spec.ts",
+      "title": "J06 같은 USD 고정 원본: 두 독립 승인→명시적 canonical 기간 매핑→예약→연결→재방문·CAS·권한",
+      "status": "failed",
+      "category": "専用fixtureまたは期待画面の未準備。原因未確定",
+      "errorExcerpt": "SyntaxError: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON"
+    },
+    {
+      "file": "enterprise-ui-v6v7/counter-shared-native.spec.ts",
+      "title": "actuals: 실제 Next 고정 반사실 선택·CAS·정정·재방문·현재process 차단",
+      "status": "failed",
+      "category": "専用fixtureまたは期待画面の未準備。原因未確定",
+      "errorExcerpt": "SyntaxError: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON"
+    },
+    {
+      "file": "enterprise-ui-v6v7/counter-shared-native.spec.ts",
+      "title": "resources: 실제 Next 3M 공유 원천→.6/.3 배부→native TC·CSV·정정·모바일",
+      "status": "failed",
+      "category": "専用fixtureまたは期待画面の未準備。原因未確定",
+      "errorExcerpt": "SyntaxError: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON"
+    },
+    {
+      "file": "enterprise-ui-v6v7/customer-materials.spec.ts",
+      "title": "J08 부분 원장 교체·새 TC·과거 불변·응답유실·CAS 초안·현재권한·모바일",
+      "status": "failed",
+      "category": "専用fixtureまたは期待画面の未準備。原因未確定",
+      "errorExcerpt": "SyntaxError: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON"
+    },
+    {
+      "file": "enterprise-ui-v6v7/customer-materials.spec.ts",
+      "title": "J08 품질 일부 제출과 명시 제거는 미입수·합성 의존·과거 평가를 보존한다",
+      "status": "failed",
+      "category": "専用fixtureまたは期待画面の未準備。原因未確定",
+      "errorExcerpt": "Error: expect(locator).toBeEnabled() failed\n\nLocator:  getByRole('region', { name: '서버 초기 고객 입력서 저장', exact: true }).getByRole('button', { name: '새 서버 초기 입력서 저장 확인', exact: true })\nExpected: enabled\nReceived: disabled\nTimeout:  5000ms\n\nCall log:\n  - Expect \"toBeEnabled\" getByRole('region', { name: '서버 초기 고객 입력서 저장', exact: true }).getByRole('button', { name: '새 서버 초기 입력서 저장 확인', exact: true }) with timeout 5000ms\n  - waiting for getByRole('region', { name: '서버 초기 고객 입력서 저장', exact: true }).getByRole('button', { name: '새 서버 초기 입력서 저장 확인', exact: true })\n    14 × locator resolved to <button disabled type=\"button\" class=\"screens_button__HViWj\" aria-describedby=\"_R_balubsnpflb_\">새 서버 초기 입력서 저장 확인</button>\n       - unexpected value \"disabled\"\n"
+    },
+    {
+      "file": "enterprise-ui-v6v7/customer-preparation.spec.ts",
+      "title": "J08 준비 계약만 실행: 빈 식별자·미입수·부분 mock 브라우저 기록 · 취소/반복/모바일 재방문 · 서버 복제 미실행",
+      "status": "failed",
+      "category": "専用fixtureまたは期待画面の未準備。原因未確定",
+      "errorExcerpt": "SyntaxError: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON"
+    },
+    {
+      "file": "enterprise-ui-v6v7/customer-review-server.spec.ts",
+      "title": "J08 초기 입력서만 실제 서버 저장·응답유실 같은UUID재시도·현재권한·재방문·mock분리·모바일",
+      "status": "failed",
+      "category": "専用fixtureまたは期待画面の未準備。原因未確定",
+      "errorExcerpt": "SyntaxError: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON"
+    },
+    {
+      "file": "enterprise-ui-v6v7/fixed-tca-lineage.spec.ts",
+      "title": "UX07 실제 Next: 임의 TC 고정 행·E02·초점·재방문·철회·read 마스킹",
+      "status": "failed",
+      "category": "専用fixtureまたは期待画面の未準備。原因未確定",
+      "errorExcerpt": "SyntaxError: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON"
+    },
+    {
+      "file": "enterprise-ui-v6v7/journeys.spec.ts",
+      "title": "J02 정확 공수 260/3→−80시간과 J13 수요·J14 계획 저장의 actual HTTP 참조",
+      "status": "failed",
+      "category": "専用fixtureまたは期待画面の未準備。原因未確定",
+      "errorExcerpt": "Error: expect(locator).toBeEnabled() failed\n\nLocator: getByRole('button', { name: '운영 공수 개정 저장', exact: true })\nExpected: enabled\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeEnabled\" getByRole('button', { name: '운영 공수 개정 저장', exact: true }) with timeout 5000ms\n  - waiting for getByRole('button', { name: '운영 공수 개정 저장', exact: true })\n"
+    },
+    {
+      "file": "enterprise-ui-v6v7/journeys.spec.ts",
+      "title": "J01/J03/J04/J05/J06 원래 여정에 필요한 실제 조작 포트의 재현",
+      "status": "failed",
+      "category": "専用fixtureまたは期待画面の未準備。原因未確定",
+      "errorExcerpt": "Error: expect(locator).toBeEnabled() failed\n\nLocator: getByRole('button', { name: '서버 대안 평가 미리보기', exact: true })\nExpected: enabled\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeEnabled\" getByRole('button', { name: '서버 대안 평가 미리보기', exact: true }) with timeout 5000ms\n  - waiting for getByRole('button', { name: '서버 대안 평가 미리보기', exact: true })\n"
+    },
+    {
+      "file": "enterprise-ui-v6v7/journeys.spec.ts",
+      "title": "J07 일부 결과 실적 정정은 새 개정·경제 평가를 만들고 과거 결과를 보존한다",
+      "status": "timedOut",
+      "category": "専用fixtureまたは期待画面の未準備。原因未確定",
+      "errorExcerpt": "Test timeout of 30000ms exceeded."
+    },
+    {
+      "file": "enterprise-ui-v6v7/journeys.spec.ts",
+      "title": "J09 상품 수요·요금·한도·미확인 비용과 예상 매출의 actual 고정 개정",
+      "status": "failed",
+      "category": "専用fixtureまたは期待画面の未準備。原因未確定",
+      "errorExcerpt": "Error: expect(locator).toBeEnabled() failed\n\nLocator: getByRole('button', { name: '상품 조건 개정 저장', exact: true })\nExpected: enabled\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeEnabled\" getByRole('button', { name: '상품 조건 개정 저장', exact: true }) with timeout 5000ms\n  - waiting for getByRole('button', { name: '상품 조건 개정 저장', exact: true })\n"
+    },
+    {
+      "file": "enterprise-ui-v6v7/keyboard-fields.spec.ts",
+      "title": "소유 키보드·오류 복원: Goodput 음수/자릿수·작은 양수/빈 값, 상세 보기 Arrow/Home/End·재방문",
+      "status": "timedOut",
+      "category": "専用fixtureまたは期待画面の未準備。原因未確定",
+      "errorExcerpt": "Test timeout of 30000ms exceeded."
+    },
+    {
+      "file": "enterprise-ui-v6v7/native-zoom.spec.ts",
+      "title": "native Chrome 200%: 전용 persistent profile에서 실제 탭 zoom과 11화면 reflow",
+      "status": "failed",
+      "category": "試験サーバー接続拒否",
+      "errorExcerpt": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:3192/enterprise/synthetic-server/screens/overview\nCall log:\n  - navigating to \"http://127.0.0.1:3192/enterprise/synthetic-server/screens/overview\", waiting until \"load\"\n"
+    },
+    {
+      "file": "enterprise-ui-v6v7/operations-policy.spec.ts",
+      "title": "운영 수요: 대기·거절·대체와 변경 한도의 실제 고정 개정, 운영 적용 구분",
+      "status": "failed",
+      "category": "専用fixtureまたは期待画面の未準備。原因未確定",
+      "errorExcerpt": "Error: expect(locator).toBeVisible() failed\n\nLocator: getByRole('heading', { name: '서버 운영 공수·수요·재투입', level: 2 })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" getByRole('heading', { name: '서버 운영 공수·수요·재투입', level: 2 }) with timeout 5000ms\n  - waiting for getByRole('heading', { name: '서버 운영 공수·수요·재투입', level: 2 })\n"
+    },
+    {
+      "file": "enterprise-ui-v6v7/product-conditions.spec.ts",
+      "title": "J09 상품 전체 조건: 지원·증분·품질·요금 실제 저장/복원·고정 preview·유리/불리/미확인·invalid 무쓰기",
+      "status": "failed",
+      "category": "専用fixtureまたは期待画面の未準備。原因未確定",
+      "errorExcerpt": "Error: expect(locator).toBeVisible() failed\n\nLocator: getByRole('region', { name: '서버 상품 조건' })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" getByRole('region', { name: '서버 상품 조건' }) with timeout 5000ms\n  - waiting for getByRole('region', { name: '서버 상품 조건' })\n"
+    },
+    {
+      "file": "enterprise-ui-v6v7/product-revenue.spec.ts",
+      "title": "상품 매출 mock: 실제 import·validate·취소·반복 확정·동일자료 정정/재방문·부분 미산정·실매출 분리",
+      "status": "failed",
+      "category": "専用fixtureまたは期待画面の未準備。原因未確定",
+      "errorExcerpt": "Error: expect(locator).toBeEnabled() failed\n\nLocator: getByRole('region', { name: '서버 상품 조건', exact: true }).getByRole('button', { name: '상품 조건 개정 저장', exact: true })\nExpected: enabled\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeEnabled\" getByRole('region', { name: '서버 상품 조건', exact: true }).getByRole('button', { name: '상품 조건 개정 저장', exact: true }) with timeout 5000ms\n  - waiting for getByRole('region', { name: '서버 상품 조건', exact: true }).getByRole('button', { name: '상품 조건 개정 저장', exact: true })\n"
+    },
+    {
+      "file": "enterprise-ui-v6v7/project-budget.spec.ts",
+      "title": "독립 원래 계획 예산: 취소·중복 클릭·실제 CAS/read·재방문·Enterprise 승인 별도",
+      "status": "failed",
+      "category": "専用fixtureまたは期待画面の未準備。原因未確定",
+      "errorExcerpt": "SyntaxError: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON"
+    },
+    {
+      "file": "enterprise-ui-v6v7/public-api-candidates.spec.ts",
+      "title": "J01 문의2만·두 공개 가격 후보의 부분비용/공수 누락·서버 고정·정정·현재권리와 모바일",
+      "status": "failed",
+      "category": "専用fixtureまたは期待画面の未準備。原因未確定",
+      "errorExcerpt": "SyntaxError: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON"
+    },
+    {
+      "file": "enterprise-ui-v6v7/repair.spec.ts",
+      "title": "수리 TC: 900만×6개월·미확인1·0.001·작은 양수·큰 금액·drawer·과거 고정 보존",
+      "status": "failed",
+      "category": "制御APIが404",
+      "errorExcerpt": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: 200\nReceived: 404"
+    },
+    {
+      "file": "enterprise-ui-v6v7/repair.spec.ts",
+      "title": "수리 실적: 공수·품질 종류별 HTTP 저장·정정·재방문과 합성 계획",
+      "status": "failed",
+      "category": "制御APIが404",
+      "errorExcerpt": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: 200\nReceived: 404"
+    },
+    {
+      "file": "enterprise-ui-v6v7/repair.spec.ts",
+      "title": "수리 공유 자원: 300만 60/30 배부·중단·900만→700만 조직 비용",
+      "status": "failed",
+      "category": "制御APIが404",
+      "errorExcerpt": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: 200\nReceived: 404"
+    },
+    {
+      "file": "enterprise-ui-v6v7/repair.spec.ts",
+      "title": "수리 독립 승인: 완전 비용 고정 참조·취소·선택·승인·예약·해제·현재 재조회·과거 승인 불변",
+      "status": "failed",
+      "category": "制御APIが404",
+      "errorExcerpt": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: 200\nReceived: 404"
+    },
+    {
+      "file": "enterprise-ui-v6v7/repair.spec.ts",
+      "title": "수리 P01: A+C+S 1000만·130시간 → B+C+S 1100만·150시간과 선행 명시 포함",
+      "status": "failed",
+      "category": "制御APIが404",
+      "errorExcerpt": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: 200\nReceived: 404"
+    },
+    {
+      "file": "enterprise-ui-v6v7/repair.spec.ts",
+      "title": "수리 계약: 해지불가 3개월 가정 잔여 지급·전환 누락 의무·과거 고정 보존",
+      "status": "failed",
+      "category": "制御APIが404",
+      "errorExcerpt": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: 200\nReceived: 404"
+    },
+    {
+      "file": "enterprise-ui-v6v7/shell-context.spec.ts",
+      "title": "TC header 기준 전환: 취소 무쓰기·새 경계·서버 미리보기/고정/CSV·과거 불변·재방문",
+      "status": "timedOut",
+      "category": "専用fixtureまたは期待画面の未準備。原因未確定",
+      "errorExcerpt": "Test timeout of 30000ms exceeded."
+    },
+    {
+      "file": "enterprise-ui-v6v7/shell-context.spec.ts",
+      "title": "서버 고정 header 문맥 320/390/768/1440/1920·문맥 포함 링크·재방문",
+      "status": "failed",
+      "category": "専用fixtureまたは期待画面の未準備。原因未確定",
+      "errorExcerpt": "SyntaxError: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON"
+    },
+    {
+      "file": "enterprise-ui-v6v7/source-adoption.spec.ts",
+      "title": "UX09 actual TCP producer: empty·explicit mapping·preview cancel·single adoption·separate TC freeze·revisit preserve original",
+      "status": "failed",
+      "category": "専用fixtureまたは期待画面の未準備。原因未確定",
+      "errorExcerpt": "SyntaxError: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON"
+    },
+    {
+      "file": "enterprise-ui-v6v7/states.spec.ts",
+      "title": "V6 미입수 비용·작은 양수·Goodput·근거 상세의 원래 접근 조작 oracle",
+      "status": "timedOut",
+      "category": "専用fixtureまたは期待画面の未準備。原因未確定",
+      "errorExcerpt": "Test timeout of 30000ms exceeded."
+    },
+    {
+      "file": "enterprise-ui-v6v7/states.spec.ts",
+      "title": "EE-UX02 기존 일곱 URL과 UX11 고객 보류 화면은 demo 금액을 자동 주입하지 않는다",
+      "status": "failed",
+      "category": "制御APIが404",
+      "errorExcerpt": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: 200\nReceived: 404"
+    },
+    {
+      "file": "enterprise-ui-v6v7/states.spec.ts",
+      "title": "V6 UX12 새 탭 재방문 복원·C10 내부 자료 없는 측정 계획·UX14 충돌 복구 원래 oracle",
+      "status": "failed",
+      "category": "専用fixtureまたは期待画面の未準備。原因未確定",
+      "errorExcerpt": "Error: expect(locator).toBeVisible() failed\n\nLocator: getByRole('tab', { name: 'TC 고정', exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" getByRole('tab', { name: 'TC 고정', exact: true }) with timeout 5000ms\n  - waiting for getByRole('tab', { name: 'TC 고정', exact: true })\n"
+    },
+    {
+      "file": "enterprise-ui-v6v7/states.spec.ts",
+      "title": "C10 지원 시연 계획 재방문과 EE-UX09 상품 favorable/adverse/unknown 같은 엔진",
+      "status": "timedOut",
+      "category": "専用fixtureまたは期待画面の未準備。原因未確定",
+      "errorExcerpt": "Test timeout of 30000ms exceeded."
+    },
+    {
+      "file": "enterprise-ui-v6v7/tca-lineage.spec.ts",
+      "title": "TC 고정 원장 상세: 동일revision/hash의 담당·가정·수량단가·기간·세금·포함·배부, 정정 후 과거 상세 불변",
+      "status": "failed",
+      "category": "専用fixtureまたは期待画面の未準備。原因未確定",
+      "errorExcerpt": "Error: expect(locator).toBeVisible() failed\n\nLocator: getByRole('region', { name: '서버 비용 가정 원장 편집' })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" getByRole('region', { name: '서버 비용 가정 원장 편집' }) with timeout 5000ms\n  - waiting for getByRole('region', { name: '서버 비용 가정 원장 편집' })\n"
+    },
+    {
+      "file": "enterprise-ui-v6v7/zz-current-rights.spec.ts",
+      "title": "J10 현재 권리·타 조직·실패·철회와 회색조 제한 상태를 실제 read로 확인한다",
+      "status": "failed",
+      "category": "制御APIが404",
+      "errorExcerpt": "Error: expect(received).toBe(expected) // Object.is equality\n\nExpected: 200\nReceived: 404"
+    }
+  ]
+}

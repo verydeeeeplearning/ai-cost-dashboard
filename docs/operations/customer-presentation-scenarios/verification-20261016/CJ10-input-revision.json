@@ -1,0 +1,413 @@
+{
+  "status": 201,
+  "request": {
+    "url": "http://localhost:56632/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/435d70ac-c20d-8812-8ccc-4152fb72824c/revisions",
+    "body": {
+      "name": "자료를 준비 중인 초안",
+      "purpose": "필수 가정 일부 누락; 초안 저장; 담당자 미배정",
+      "decisionType": "operating_model",
+      "ownerRole": "업무 검토 담당",
+      "targets": [
+        {
+          "type": "service",
+          "serviceId": "74a0e68d-e48b-415e-a0b0-078db2bb1d25",
+          "serviceRevisionId": "09cc83cc-8eeb-444d-8de6-64fa3a08fb72"
+        }
+      ],
+      "period": {
+        "start": "2026-10-01T00:00:00+09:00",
+        "end": "2027-01-01T00:00:00+09:00",
+        "timeZone": "Asia/Seoul"
+      },
+      "currency": "KRW",
+      "costBasis": "period_cost",
+      "outcomeDefinitionRevisionId": null,
+      "requirementRevisionId": null,
+      "costBoundaryRevisionId": null,
+      "deadline": null,
+      "reviewPolicyRevisionId": null,
+      "constraints": [],
+      "baselineKey": "baseline",
+      "candidates": [
+        {
+          "key": "baseline",
+          "name": "현재 운영 유지",
+          "changeType": "defer",
+          "period": {
+            "start": "2026-10-01T00:00:00+09:00",
+            "end": "2027-01-01T00:00:00+09:00",
+            "timeZone": "Asia/Seoul"
+          },
+          "costCoverage": "direct_only",
+          "missingCostFields": [],
+          "qualityRatio": null,
+          "outcome": {
+            "status": "unknown",
+            "reasonCode": "OUTCOME_NOT_MEASURED"
+          },
+          "components": [
+            {
+              "target": {
+                "type": "service",
+                "serviceId": "74a0e68d-e48b-415e-a0b0-078db2bb1d25",
+                "serviceRevisionId": "09cc83cc-8eeb-444d-8de6-64fa3a08fb72"
+              },
+              "execution": null,
+              "period": {
+                "start": "2026-10-01T00:00:00+09:00",
+                "end": "2027-01-01T00:00:00+09:00",
+                "timeZone": "Asia/Seoul"
+              },
+              "humanMinutes": "8000",
+              "costLines": [
+                {
+                  "economicEventKey": "435d70ac-c20d-8812-8ccc-4152fb72824c:baseline:manual",
+                  "sourceLineKey": "435d70ac-c20d-8812-8ccc-4152fb72824c:baseline:manual",
+                  "recognitionBasis": "period_cost",
+                  "period": {
+                    "start": "2026-10-01T00:00:00+09:00",
+                    "end": "2027-01-01T00:00:00+09:00",
+                    "timeZone": "Asia/Seoul"
+                  },
+                  "inclusion": "included",
+                  "exclusionReason": null,
+                  "includedInEconomicEventKey": null,
+                  "cost": {
+                    "status": "calculated",
+                    "value": {
+                      "amount": "1000000",
+                      "currency": "KRW"
+                    }
+                  }
+                }
+              ]
+            }
+          ],
+          "assumptions": [
+            {
+              "field": "manual_inputs",
+              "statement": "검토자가 입력한 직접비·공수·품질 계획입니다. 전체 원가·실측 품질·실현 성과를 뜻하지 않습니다."
+            }
+          ],
+          "evidence": []
+        },
+        {
+          "key": "alternative",
+          "name": "업무 지원 적용",
+          "changeType": "api",
+          "period": {
+            "start": "2026-10-01T00:00:00+09:00",
+            "end": "2027-01-01T00:00:00+09:00",
+            "timeZone": "Asia/Seoul"
+          },
+          "costCoverage": "direct_only",
+          "missingCostFields": [],
+          "qualityRatio": null,
+          "outcome": {
+            "status": "unknown",
+            "reasonCode": "OUTCOME_NOT_MEASURED"
+          },
+          "components": [
+            {
+              "target": {
+                "type": "service",
+                "serviceId": "74a0e68d-e48b-415e-a0b0-078db2bb1d25",
+                "serviceRevisionId": "09cc83cc-8eeb-444d-8de6-64fa3a08fb72"
+              },
+              "execution": null,
+              "period": {
+                "start": "2026-10-01T00:00:00+09:00",
+                "end": "2027-01-01T00:00:00+09:00",
+                "timeZone": "Asia/Seoul"
+              },
+              "humanMinutes": "6000",
+              "costLines": [
+                {
+                  "economicEventKey": "435d70ac-c20d-8812-8ccc-4152fb72824c:alternative:manual",
+                  "sourceLineKey": "435d70ac-c20d-8812-8ccc-4152fb72824c:alternative:manual",
+                  "recognitionBasis": "period_cost",
+                  "period": {
+                    "start": "2026-10-01T00:00:00+09:00",
+                    "end": "2027-01-01T00:00:00+09:00",
+                    "timeZone": "Asia/Seoul"
+                  },
+                  "inclusion": "included",
+                  "exclusionReason": null,
+                  "includedInEconomicEventKey": null,
+                  "cost": {
+                    "status": "calculated",
+                    "value": {
+                      "amount": "700000",
+                      "currency": "KRW"
+                    }
+                  }
+                }
+              ]
+            }
+          ],
+          "assumptions": [
+            {
+              "field": "manual_inputs",
+              "statement": "검토자가 입력한 직접비·공수·품질 계획입니다. 전체 원가·실측 품질·실현 성과를 뜻하지 않습니다."
+            }
+          ],
+          "evidence": []
+        }
+      ],
+      "dataMode": "demo",
+      "expectedRevisionId": "f353129e-2c27-8961-8091-4233a97060cb",
+      "expectedGeneration": 1
+    },
+    "key": "852921b2-742d-4aaa-a4f6-da0be220a1cf"
+  },
+  "saved": {
+    "decisionCase": {
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "dataMode": "demo",
+      "id": "435d70ac-c20d-8812-8ccc-4152fb72824c",
+      "currentRevisionId": "979bee21-cf43-85af-8838-396032c5cdc3",
+      "generation": 2,
+      "createdAt": "2026-10-16T04:53:23.541Z",
+      "updatedAt": "2026-10-16T14:04:19.226Z",
+      "createdBy": "00000000-0000-4000-8000-000000000101",
+      "archivedAt": null
+    },
+    "revision": {
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "dataMode": "demo",
+      "name": "자료를 준비 중인 초안",
+      "purpose": "필수 가정 일부 누락; 초안 저장; 담당자 미배정",
+      "decisionType": "operating_model",
+      "ownerRole": "업무 검토 담당",
+      "targets": [
+        {
+          "organizationId": "00000000-0000-4000-8000-000000000201",
+          "dataMode": "demo",
+          "type": "service",
+          "serviceId": "74a0e68d-e48b-415e-a0b0-078db2bb1d25",
+          "serviceRevisionId": "09cc83cc-8eeb-444d-8de6-64fa3a08fb72"
+        }
+      ],
+      "period": {
+        "start": "2026-10-01T00:00:00+09:00",
+        "end": "2027-01-01T00:00:00+09:00",
+        "timeZone": "Asia/Seoul"
+      },
+      "currency": "KRW",
+      "costBasis": "period_cost",
+      "outcomeDefinitionRevisionId": null,
+      "requirementRevisionId": null,
+      "costBoundaryRevisionId": null,
+      "deadline": null,
+      "reviewPolicyRevisionId": null,
+      "constraints": [],
+      "id": "979bee21-cf43-85af-8838-396032c5cdc3",
+      "entityId": "435d70ac-c20d-8812-8ccc-4152fb72824c",
+      "revisionNo": 2,
+      "parentRevisionId": "f353129e-2c27-8961-8091-4233a97060cb",
+      "schemaVersion": 1,
+      "payloadHash": "a9e913d737f3f0eb1bf268b6edf7eb2147bb6c855b14849a63c407cb23adcdab",
+      "createdAt": "2026-10-16T14:04:19.226Z",
+      "createdBy": "00000000-0000-4000-8000-000000000101",
+      "state": "reviewing",
+      "baselineAlternativeRevisionId": "7f13eb62-e830-8e45-8597-b072b146c90d",
+      "alternativeRevisionIds": [
+        "7f13eb62-e830-8e45-8597-b072b146c90d",
+        "a23a12ed-53a7-82bd-8491-bae4c2455e33"
+      ]
+    },
+    "alternatives": [
+      {
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "dataMode": "demo",
+        "id": "7f13eb62-e830-8e45-8597-b072b146c90d",
+        "entityId": "ce25fda8-b1b2-8dc3-8d0b-bce81cf60716",
+        "revisionNo": 1,
+        "parentRevisionId": null,
+        "schemaVersion": 1,
+        "payloadHash": "8468b9994ca453b652d4f97ba0c27eb933fcb7a9e88a89ecbc7499b76b011d86",
+        "createdAt": "2026-10-16T14:04:19.226Z",
+        "createdBy": "00000000-0000-4000-8000-000000000101",
+        "caseRevisionId": "979bee21-cf43-85af-8838-396032c5cdc3",
+        "name": "현재 운영 유지",
+        "changeType": "defer",
+        "period": {
+          "start": "2026-10-01T00:00:00+09:00",
+          "end": "2027-01-01T00:00:00+09:00",
+          "timeZone": "Asia/Seoul"
+        },
+        "currency": "KRW",
+        "outcomeDefinitionRevisionId": null,
+        "requirementRevisionId": null,
+        "costCoverage": "direct_only",
+        "missingCostFields": [],
+        "qualityRatio": null,
+        "outcome": {
+          "status": "unknown",
+          "reasonCode": "OUTCOME_NOT_MEASURED"
+        },
+        "components": [
+          {
+            "id": "6d9765ee-0af7-87ec-8fcf-4290ecdce4bc",
+            "target": {
+              "organizationId": "00000000-0000-4000-8000-000000000201",
+              "dataMode": "demo",
+              "type": "service",
+              "serviceId": "74a0e68d-e48b-415e-a0b0-078db2bb1d25",
+              "serviceRevisionId": "09cc83cc-8eeb-444d-8de6-64fa3a08fb72"
+            },
+            "execution": null,
+            "period": {
+              "start": "2026-10-01T00:00:00+09:00",
+              "end": "2027-01-01T00:00:00+09:00",
+              "timeZone": "Asia/Seoul"
+            },
+            "humanMinutes": "8000",
+            "appliedEffectRefs": [],
+            "costLines": [
+              {
+                "id": "b29e80a7-9e5b-8527-8187-833a8ffc0282",
+                "economicEventId": "650aaca7-ae3a-8b82-8be3-86dce9d3084f",
+                "sourceLineKey": "435d70ac-c20d-8812-8ccc-4152fb72824c:baseline:manual",
+                "recognitionBasis": "period_cost",
+                "period": {
+                  "start": "2026-10-01T00:00:00+09:00",
+                  "end": "2027-01-01T00:00:00+09:00",
+                  "timeZone": "Asia/Seoul"
+                },
+                "inclusion": "included",
+                "exclusionReason": null,
+                "includedInEconomicEventId": null,
+                "cost": {
+                  "status": "calculated",
+                  "value": {
+                    "amount": "1000000",
+                    "currency": "KRW"
+                  }
+                },
+                "provenance": {
+                  "sourceKind": "synthetic_fixture",
+                  "syntheticDependency": true
+                }
+              }
+            ]
+          }
+        ],
+        "assumptions": [
+          {
+            "field": "manual_inputs",
+            "statement": "사용자가 입력한 비용·공수 가정입니다."
+          },
+          {
+            "field": "manual_inputs",
+            "statement": "검토자가 입력한 직접비·공수·품질 계획입니다. 전체 원가·실측 품질·실현 성과를 뜻하지 않습니다."
+          }
+        ],
+        "evidence": [],
+        "syntheticDependency": true
+      },
+      {
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "dataMode": "demo",
+        "id": "a23a12ed-53a7-82bd-8491-bae4c2455e33",
+        "entityId": "6faf4b9c-3902-88b1-8082-8c59e57b3bfd",
+        "revisionNo": 1,
+        "parentRevisionId": null,
+        "schemaVersion": 1,
+        "payloadHash": "e4caeae70f529843324d5faeb1afe78cce82b607acbcf0b33158fe68514cfc8a",
+        "createdAt": "2026-10-16T14:04:19.226Z",
+        "createdBy": "00000000-0000-4000-8000-000000000101",
+        "caseRevisionId": "979bee21-cf43-85af-8838-396032c5cdc3",
+        "name": "업무 지원 적용",
+        "changeType": "api",
+        "period": {
+          "start": "2026-10-01T00:00:00+09:00",
+          "end": "2027-01-01T00:00:00+09:00",
+          "timeZone": "Asia/Seoul"
+        },
+        "currency": "KRW",
+        "outcomeDefinitionRevisionId": null,
+        "requirementRevisionId": null,
+        "costCoverage": "direct_only",
+        "missingCostFields": [],
+        "qualityRatio": null,
+        "outcome": {
+          "status": "unknown",
+          "reasonCode": "OUTCOME_NOT_MEASURED"
+        },
+        "components": [
+          {
+            "id": "1b6673b7-4d59-8152-8d6c-619456966775",
+            "target": {
+              "organizationId": "00000000-0000-4000-8000-000000000201",
+              "dataMode": "demo",
+              "type": "service",
+              "serviceId": "74a0e68d-e48b-415e-a0b0-078db2bb1d25",
+              "serviceRevisionId": "09cc83cc-8eeb-444d-8de6-64fa3a08fb72"
+            },
+            "execution": null,
+            "period": {
+              "start": "2026-10-01T00:00:00+09:00",
+              "end": "2027-01-01T00:00:00+09:00",
+              "timeZone": "Asia/Seoul"
+            },
+            "humanMinutes": "6000",
+            "appliedEffectRefs": [],
+            "costLines": [
+              {
+                "id": "ce431575-f016-8e29-8a0b-b76719be69cc",
+                "economicEventId": "8d752dc3-4b39-8b83-8b03-f452cbad28a9",
+                "sourceLineKey": "435d70ac-c20d-8812-8ccc-4152fb72824c:alternative:manual",
+                "recognitionBasis": "period_cost",
+                "period": {
+                  "start": "2026-10-01T00:00:00+09:00",
+                  "end": "2027-01-01T00:00:00+09:00",
+                  "timeZone": "Asia/Seoul"
+                },
+                "inclusion": "included",
+                "exclusionReason": null,
+                "includedInEconomicEventId": null,
+                "cost": {
+                  "status": "calculated",
+                  "value": {
+                    "amount": "700000",
+                    "currency": "KRW"
+                  }
+                },
+                "provenance": {
+                  "sourceKind": "synthetic_fixture",
+                  "syntheticDependency": true
+                }
+              }
+            ]
+          }
+        ],
+        "assumptions": [
+          {
+            "field": "manual_inputs",
+            "statement": "사용자가 입력한 비용·공수 가정입니다."
+          },
+          {
+            "field": "manual_inputs",
+            "statement": "검토자가 입력한 직접비·공수·품질 계획입니다. 전체 원가·실측 품질·실현 성과를 뜻하지 않습니다."
+          }
+        ],
+        "evidence": [],
+        "syntheticDependency": true
+      }
+    ],
+    "currentDecisionRecordId": null,
+    "readiness": {
+      "scope": "baseline_selection",
+      "draftDisposition": "preserve",
+      "status": "ready",
+      "reasonCode": null,
+      "baselineAlternativeRevisionId": "7f13eb62-e830-8e45-8597-b072b146c90d",
+      "nextInput": null,
+      "fixedEvaluation": {
+        "status": "baseline_ready",
+        "reasonCode": null
+      }
+    }
+  }
+}

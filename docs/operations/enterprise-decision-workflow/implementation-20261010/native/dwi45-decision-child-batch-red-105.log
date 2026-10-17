@@ -1,0 +1,33 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/infrastructure/db/decision-case-child-batch.test.ts (7 tests | 1 failed) 95ms
+   × 목록은 개별 고정 조회와 값·표시순서·서로 다른 개정 ID를 보존하며 child SELECT는3개입니다 53ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/infrastructure/db/decision-case-child-batch.test.ts > 목록은 개별 고정 조회와 값·표시순서·서로 다른 개정 ID를 보존하며 child SELECT는3개입니다
+AssertionError: expected [ …(6) ] to have a length of 3 but got 6
+
+- Expected
++ Received
+
+- 3
++ 6
+
+ ❯ test/unit/infrastructure/db/decision-case-child-batch.test.ts:63:27
+     61|  expect(list).toEqual(individual)
+     62|  expect(list.map(v => [v.id, v.entityId, v.revisionNo, v.payloadHash])…
+     63|  expect(f.childQueries()).toHaveLength(3)
+       |                           ^
+     64|  expect(f.source).toHaveBeenCalledTimes(2)
+     65|  expect(f.target).toHaveBeenCalledTimes(4)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (7)
+   Start at  12:50:42
+   Duration  8.62s (transform 63%, import 36%, tests 1%)
+

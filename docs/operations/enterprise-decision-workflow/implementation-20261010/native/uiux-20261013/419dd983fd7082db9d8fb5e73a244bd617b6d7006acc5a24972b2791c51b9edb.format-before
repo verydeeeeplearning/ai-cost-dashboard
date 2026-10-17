@@ -1,0 +1,40 @@
+.navigation {
+  min-width: 0;
+}
+.summary {
+  cursor: pointer;
+  padding-block: 0.75rem;
+  overflow-wrap: anywhere;
+}
+.summary:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+.groups {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-block-start: 0.5rem;
+}
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+}
+.group > a {
+  min-height: 44px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+.group > a[aria-current='page'] {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+@media (max-width: 768px) {
+  .groups {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

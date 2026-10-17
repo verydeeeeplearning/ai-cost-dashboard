@@ -1,0 +1,44 @@
+
+Running 2 tests using 1 worker
+
+(node:237680) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 [chromium] › test\e2e\enterprise-ui-v6v7\billing-measurement-regression.spec.ts:34:5 › J07 기존 공수·품질 actual Next 저장·정정·재방문과 합성 계획 (2.2m)
+(node:326496) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 2 [chromium] › test\e2e\enterprise-ui-v6v7\billing-scope.spec.ts:72:5 › J07 청구 서버 import·명시정정·mapping CAS·현재head 비교·과거보존·재방문·모바일 (2.1m)
+
+
+  1) [chromium] › test\e2e\enterprise-ui-v6v7\billing-measurement-regression.spec.ts:34:5 › J07 기존 공수·품질 actual Next 저장·정정·재방문과 합성 계획 
+
+    TimeoutError: locator.inputValue: Timeout 30000ms exceeded.
+    Call log:
+      - waiting for getByRole('region', { name: '서버 실적 확인·정정', exact: true }).getByLabel('실적 JSON 입력', { exact: true })
+
+
+      70 |     await expect(saved).toContainText(oldRevision)
+      71 |     const text = JSON.parse(
+    > 72 |       await measurement.getByLabel('실적 JSON 입력', { exact: true }).inputValue(),
+         |                                                                   ^
+      73 |     )
+      74 |     if (kind === 'labor') text[1].value.quantity = '900'
+      75 |     else text[0].jointPassedCount = '85'
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\enterprise-ui-v6v7\billing-measurement-regression.spec.ts:72:67
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-5c2c96bc-7080-41f8-9bb4-9d091e405f34\billing\browser\enterprise-ui-v6v7-billing-a5ea6-ctual-Next-저장·정정·재방문과-합성-계획-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\token-supply-chain-final-quality-20261013\native\fixture-suites-5c2c96bc-7080-41f8-9bb4-9d091e405f34\billing\browser\enterprise-ui-v6v7-billing-a5ea6-ctual-Next-저장·정정·재방문과-합성-계획-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-5c2c96bc-7080-41f8-9bb4-9d091e405f34\billing\browser\enterprise-ui-v6v7-billing-a5ea6-ctual-Next-저장·정정·재방문과-합성-계획-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\token-supply-chain-final-quality-20261013\native\fixture-suites-5c2c96bc-7080-41f8-9bb4-9d091e405f34\billing\browser\enterprise-ui-v6v7-billing-a5ea6-ctual-Next-저장·정정·재방문과-합성-계획-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [chromium] › test\e2e\enterprise-ui-v6v7\billing-measurement-regression.spec.ts:34:5 › J07 기존 공수·품질 actual Next 저장·정정·재방문과 합성 계획 
+  1 passed (4.3m)

@@ -19,6 +19,82 @@ export class ReadDecisionLaborOptions {
       readonly capabilities: EnterpriseCapabilities
     },
   ) {}
+  async preparationInSnapshot(
+    context: RequestContext,
+    input: {
+      scope: EnterpriseScope
+      caseId: string
+      evaluationRunId: string
+      evaluationFingerprint: string
+    },
+    tx: EnterpriseReadPorts,
+  ) {
+    const evaluation = await this.deps.decisions.readWorkflowEvaluationInSnapshot(
+      context,
+      input,
+      { now: () => context.now.toISOString() },
+      tx,
+      'process',
+    )
+    if (evaluation.document.fingerprint !== input.evaluationFingerprint)
+      throw new PlatformError('FINGERPRINT_CHANGED')
+    const current = await tx.cases.getById(input.scope, input.caseId)
+    if (
+      !current ||
+      current.archivedAt !== null ||
+      current.currentRevisionId !== evaluation.caseRevisionId
+    )
+      throw new PlatformError('STALE_REVISION')
+    if (!tx.analysisModels || !tx.operations) throw new PlatformError('UNSUPPORTED_SCHEMA_VERSION')
+    if (await tx.analysisModels.getByEvaluation(input.scope, evaluation.id))
+      throw new PlatformError('VALIDATION_REQUIRED', 'MODEL_ALREADY_FIXED')
+    const origins = new Set<string>()
+    for (const ref of evaluation.document.result.inputManifest.tcaInputs) {
+      const tca = await tx.tcaEvaluations.getById(input.scope, ref.runId)
+      const ledger = tca
+        ? await tx.costLedgers.getLedgerRevision(
+            input.scope,
+            tca.document.inputManifest.ledgerRevisionId,
+          )
+        : null
+      if (!ledger) throw new PlatformError('INTEGRITY_VIOLATION')
+      for (const line of ledger.lines)
+        if (line.sourceDecisionModel) origins.add(line.sourceDecisionModel.model.sourceManifestHash)
+    }
+    if (origins.size !== 1) throw new PlatformError('VALIDATION_REQUIRED', 'MODEL_SOURCE_AMBIGUOUS')
+    const model = await tx.analysisModels.getByManifestHash(input.scope, [...origins][0]!)
+    if (
+      !model ||
+      model.selection.caseId !== input.caseId ||
+      model.selection.caseRevisionId !== evaluation.caseRevisionId
+    )
+      throw new PlatformError('INTEGRITY_VIOLATION')
+    await this.deps.hydrator.requireFixedAccess(context, model, tx, 'process')
+    const pins: NonNullable<DecisionLaborOptions['rolePhasePreparation']>[number][] = []
+    for (const alternative of model.selection.alternatives) {
+      if (
+        !alternative.operatingRevisionId ||
+        alternative.alternativeRevisionId ===
+          evaluation.document.result.inputManifest.caseInput.baselineAlternativeRevisionId
+      )
+        continue
+      const op = await tx.operations.getRevision(input.scope, alternative.operatingRevisionId)
+      if (!op || op.kind !== 'operating_model') throw new PlatformError('INTEGRITY_VIOLATION')
+      const roles = new Set(
+        op.model.steps
+          .filter((step) => step.executionMode !== 'automated')
+          .map((step) => step.roleId),
+      )
+      if (roles.size > 1)
+        pins.push({
+          serviceId: op.serviceId,
+          period: op.model.period,
+          operatingRevisionId: op.id,
+          operatingHash: op.payloadHash,
+        })
+    }
+    return pins
+  }
   async execute(
     context: RequestContext,
     input: { scope: EnterpriseScope; caseId: string; evaluationRunId: string },
@@ -117,6 +193,9 @@ export class ReadDecisionLaborOptions {
         reasons.push('CURRENT_PROCESS_PERMISSION_REQUIRED')
       }
       const alternatives: DecisionLaborOptions['alternatives'][number][] = []
+      const rolePhasePreparation: NonNullable<
+        DecisionLaborOptions['rolePhasePreparation']
+      >[number][] = []
       for (const binding of model.selection.alternatives) {
         const alternative = await tx.cases.getAlternativeRevision(
           input.scope,
@@ -136,11 +215,63 @@ export class ReadDecisionLaborOptions {
                 ),
               ]
             : []
+        let rolePhaseBinding: DecisionLaborOptions['alternatives'][number]['rolePhaseBinding']
+        let roleBindingReason: string | undefined
+        if (op?.kind === 'operating_model' && roles.length > 1) {
+          const current = await tx.rolePhaseBindings?.read(
+            context,
+            input.scope,
+            {
+              serviceId: op.serviceId,
+              operatingRevisionId: op.id,
+              operatingHash: op.payloadHash,
+              period: op.model.period,
+            },
+            'process',
+          )
+          if (current) {
+            const { dataReferences, ...source } = current
+            if (
+              source.phases.some((item) => !roles.includes(item.roleId)) ||
+              new Set(source.phases.map((item) => item.phase)).size !== source.phases.length
+            )
+              throw new PlatformError('INTEGRITY_VIOLATION')
+            await tx.currentAccess.requireReadAccess({
+              actor: context.actor,
+              organizationId: input.scope.organizationId,
+              action: 'enterprise.read',
+              references: dataReferences,
+            })
+            rolePhaseBinding = source
+          } else {
+            roleBindingReason = 'ROLE_PHASE_SOURCE_UNAVAILABLE'
+            rolePhasePreparation.push({
+              serviceId: op.serviceId,
+              operatingRevisionId: op.id,
+              operatingHash: op.payloadHash,
+              period: op.model.period,
+            })
+          }
+        }
         alternatives.push({
           alternativeRevisionId: alternative.id,
           name: alternative.name,
           isBaseline: alternative.id === manifest.caseInput.baselineAlternativeRevisionId,
           roleId: roles.length === 1 ? roles[0]! : null,
+          ...(rolePhaseBinding
+            ? {
+                rolePhaseBinding,
+                roles: [...new Set(rolePhaseBinding.phases.map((item) => item.roleId))].map(
+                  (roleId) => ({
+                    roleId,
+                    phases: rolePhaseBinding!.phases
+                      .filter((item) => item.roleId === roleId)
+                      .map((item) => item.phase),
+                  }),
+                ),
+              }
+            : {}),
+          ...(roleBindingReason ? { roleBindingReason } : {}),
         })
       }
       const references: DecisionLaborOptions['references'][number][] = []
@@ -192,12 +323,15 @@ export class ReadDecisionLaborOptions {
         }
       }
       if (!references.length) reasons.push('PUBLIC_LABOR_UNAVAILABLE')
-      if (!alternatives.some((a) => !a.isBaseline && a.roleId !== null))
+      if (
+        !alternatives.some((a) => !a.isBaseline && (a.roleId !== null || Boolean(a.roles?.length)))
+      )
         reasons.push('SINGLE_ROLE_UNAVAILABLE')
       return {
         ...base,
         alternatives,
         references,
+        ...(rolePhasePreparation.length ? { rolePhasePreparation } : {}),
         reasonCodes: reasons,
         selection: reasons.length
           ? null

@@ -1,0 +1,114 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/token-supply-chain-demo-journey.test.ts (2 tests | 2 failed) 6919ms
+   ❯ 세 업무의 등록 공급망 시연 저장 (2)
+     × 한 DB의 세 실제 안건이 등록→job→고정→선택→적용→후속 원천을 고정 ID로 이어갑니다 5713ms
+     × 고정 예상과 적용 뒤 등록한 관측을 구분하며 실제 고객·현금 절감 확인으로 표시하지 않습니다 1204ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/token-supply-chain-demo-journey.test.ts > 세 업무의 등록 공급망 시연 저장 > 한 DB의 세 실제 안건이 등록→job→고정→선택→적용→후속 원천을 고정 ID로 이어갑니다
+ZodError: [
+  {
+    "code": "unrecognized_keys",
+    "keys": [
+      "concurrency",
+      "definitionHash",
+      "definitionRevisionId",
+      "engineKey",
+      "inputTokens",
+      "modelKey",
+      "outputTokens",
+      "precisionKey",
+      "requirementHash",
+      "requirementRevisionId",
+      "resultBinding"
+    ],
+    "path": [
+      "canonicalInput",
+      "capacity",
+      0,
+      "evaluation",
+      "inputManifest",
+      "alternatives",
+      0,
+      "capacity",
+      "allocationContext"
+    ],
+    "message": "Unrecognized keys: \"concurrency\", \"definitionHash\", \"definitionRevisionId\", \"engineKey\", \"inputTokens\", \"modelKey\", \"outputTokens\", \"precisionKey\", \"requirementHash\", \"requirementRevisionId\", \"resultBinding\""
+  },
+  {
+    "code": "custom",
+    "message": "초안의 같은 안건·모드·원천 manifest 고정이 필요합니다.",
+    "path": []
+  }
+]
+ ❯ Object.parseInput src/infrastructure/http/routes/enterprise-decision-analysis-jobs-api.ts:91:68
+     89|     clock: { now: () => (deps.requestNow?.() ?? new Date()).toISOStrin…
+     90|     codec: {
+     91|       parseInput: (v: unknown) => decisionAnalysisFixedInputSchema.par…
+       |                                                                    ^
+     92|       parseResult: parseDecisionAnalysisJobResult,
+     93|     },
+ ❯ DecisionAnalysisJobs.enqueue src/application/enterprise/use-cases/run-decision-analysis-job.ts:250:35
+ ❯ createTokenSupplyChainDemoJourney test/support/token-supply-chain-demo-journey.ts:237:34
+ ❯ test/integration/http/enterprise/token-supply-chain-demo-journey.test.ts:8:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |db| test/integration/http/enterprise/token-supply-chain-demo-journey.test.ts > 세 업무의 등록 공급망 시연 저장 > 고정 예상과 적용 뒤 등록한 관측을 구분하며 실제 고객·현금 절감 확인으로 표시하지 않습니다
+ZodError: [
+  {
+    "code": "unrecognized_keys",
+    "keys": [
+      "concurrency",
+      "definitionHash",
+      "definitionRevisionId",
+      "engineKey",
+      "inputTokens",
+      "modelKey",
+      "outputTokens",
+      "precisionKey",
+      "requirementHash",
+      "requirementRevisionId",
+      "resultBinding"
+    ],
+    "path": [
+      "canonicalInput",
+      "capacity",
+      0,
+      "evaluation",
+      "inputManifest",
+      "alternatives",
+      0,
+      "capacity",
+      "allocationContext"
+    ],
+    "message": "Unrecognized keys: \"concurrency\", \"definitionHash\", \"definitionRevisionId\", \"engineKey\", \"inputTokens\", \"modelKey\", \"outputTokens\", \"precisionKey\", \"requirementHash\", \"requirementRevisionId\", \"resultBinding\""
+  },
+  {
+    "code": "custom",
+    "message": "초안의 같은 안건·모드·원천 manifest 고정이 필요합니다.",
+    "path": []
+  }
+]
+ ❯ Object.parseInput src/infrastructure/http/routes/enterprise-decision-analysis-jobs-api.ts:91:68
+     89|     clock: { now: () => (deps.requestNow?.() ?? new Date()).toISOStrin…
+     90|     codec: {
+     91|       parseInput: (v: unknown) => decisionAnalysisFixedInputSchema.par…
+       |                                                                    ^
+     92|       parseResult: parseDecisionAnalysisJobResult,
+     93|     },
+ ❯ DecisionAnalysisJobs.enqueue src/application/enterprise/use-cases/run-decision-analysis-job.ts:250:35
+ ❯ createTokenSupplyChainDemoJourney test/support/token-supply-chain-demo-journey.ts:237:34
+ ❯ test/integration/http/enterprise/token-supply-chain-demo-journey.test.ts:29:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  07:46:29
+   Duration  16.08s (transform 44%, tests 43%, import 13%)
+

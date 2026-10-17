@@ -1,0 +1,11 @@
+
+> ai-cost-dashboard@0.1.0 typecheck C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> tsc --noEmit
+
+src/application/enterprise/use-cases/hydrate-decision-sensitivity.ts(882,9): error TS2345: Argument of type '"read" | "process" | "internal_report"' is not assignable to parameter of type '"read" | "process" | undefined'.
+  Type '"internal_report"' is not assignable to type '"read" | "process" | undefined'.
+src/application/enterprise/use-cases/hydrate-decision-sensitivity.ts(896,9): error TS2345: Argument of type '"read" | "process" | "internal_report"' is not assignable to parameter of type '"read" | "process" | undefined'.
+  Type '"internal_report"' is not assignable to type '"read" | "process" | undefined'.
+test/integration/http/enterprise/synthetic-company-settings.test.ts(5,54): error TS2307: Cannot find module '@/infrastructure/http/routes/enterprise-synthetic-company-settings-api' or its corresponding type declarations.
+test/integration/http/enterprise/synthetic-company-settings.test.ts(33,41): error TS2339: Property 'db' does not exist on type '{ planning: { service: { service: { id: string; }; revision: { id: string; }; }; definition: OutcomeDefinitionRevision; requirement: WorkloadRequirementRevision; ... 11 more ...; analysisJobs: { ...; }; }; ... 43 more ...; bootstrap: { ...; }; }'.
+ ELIFECYCLE  Command failed with exit code 2.

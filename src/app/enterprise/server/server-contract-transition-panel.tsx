@@ -1,5 +1,6 @@
 'use client'
 import { useEffect, useRef, useState } from 'react'
+import { usePresentationNavigation } from '@/presentation/enterprise/presentation-navigation-context'
 import {
   EnterpriseInvestmentWorkflowsApiClient,
   type InvestmentContractTransition,
@@ -35,16 +36,22 @@ export function ServerContractTransitionPanel({
   scope,
   contract,
   parentBusy = false,
+  options,
+  initialAsOf,
 }: {
   readonly scope: EnterpriseScopeDto
   readonly contract: Contract
   readonly parentBusy?: boolean
+  readonly options?: readonly Contract[]
+  readonly initialAsOf?: string
 }) {
-  const [asOf, setAsOf] = useState(contract.effectivePeriod.start),
+  const presentation = usePresentationNavigation()
+  const counterpart = options?.find((v) => v.entityId !== contract.entityId)
+  const [asOf, setAsOf] = useState(initialAsOf ?? contract.effectivePeriod.start),
     [keepId, setKeepId] = useState(contract.entityId),
     [keepRevision, setKeepRevision] = useState(contract.id),
-    [changeId, setChangeId] = useState(''),
-    [changeRevision, setChangeRevision] = useState(''),
+    [changeId, setChangeId] = useState(counterpart?.entityId ?? ''),
+    [changeRevision, setChangeRevision] = useState(counterpart?.id ?? ''),
     [retainKeep, setRetainKeep] = useState(true)
   const [result, setResult] = useState<{
       key: string
@@ -167,38 +174,91 @@ export function ServerContractTransitionPanel({
         전환 시점 (ISO)
         <input value={asOf} onChange={(e) => dateChange(e.target.value)} disabled={parentBusy} />
       </label>
-      <label className={styles.form}>
-        유지 계약 ID
-        <input
-          value={keepId}
-          onChange={(e) => refChange(() => setKeepId(e.target.value))}
-          disabled={parentBusy}
-        />
-      </label>
-      <label className={styles.form}>
-        유지 계약 고정 개정
-        <input
-          value={keepRevision}
-          onChange={(e) => refChange(() => setKeepRevision(e.target.value))}
-          disabled={parentBusy}
-        />
-      </label>
-      <label className={styles.form}>
-        전환 계약 ID
-        <input
-          value={changeId}
-          onChange={(e) => refChange(() => setChangeId(e.target.value))}
-          disabled={parentBusy}
-        />
-      </label>
-      <label className={styles.form}>
-        전환 계약 고정 개정
-        <input
-          value={changeRevision}
-          onChange={(e) => refChange(() => setChangeRevision(e.target.value))}
-          disabled={parentBusy}
-        />
-      </label>
+      {options ? (
+        <>
+          <label className={styles.form}>
+            유지 계약
+            <select
+              value={keepId}
+              disabled={parentBusy}
+              onChange={(event) =>
+                refChange(() => {
+                  const v = options.find((c) => c.entityId === event.target.value)
+                  if (v) {
+                    setKeepId(v.entityId)
+                    setKeepRevision(v.id)
+                  }
+                })
+              }
+            >
+              {options.map((v) => (
+                <option key={v.id} value={v.entityId}>
+                  {v.name} · 개정 {v.revisionNo}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className={styles.form}>
+            전환 계약
+            <select
+              value={changeId}
+              disabled={parentBusy}
+              onChange={(event) =>
+                refChange(() => {
+                  const v = options.find((c) => c.entityId === event.target.value)
+                  if (v) {
+                    setChangeId(v.entityId)
+                    setChangeRevision(v.id)
+                  }
+                })
+              }
+            >
+              <option value="">비교할 계약을 선택하세요</option>
+              {options.map((v) => (
+                <option key={v.id} value={v.entityId}>
+                  {v.name} · 개정 {v.revisionNo}
+                </option>
+              ))}
+            </select>
+          </label>
+        </>
+      ) : (
+        <>
+          {' '}
+          <label className={styles.form}>
+            유지 계약 ID
+            <input
+              value={keepId}
+              onChange={(e) => refChange(() => setKeepId(e.target.value))}
+              disabled={parentBusy}
+            />
+          </label>
+          <label className={styles.form}>
+            유지 계약 고정 개정
+            <input
+              value={keepRevision}
+              onChange={(e) => refChange(() => setKeepRevision(e.target.value))}
+              disabled={parentBusy}
+            />
+          </label>
+          <label className={styles.form}>
+            전환 계약 ID
+            <input
+              value={changeId}
+              onChange={(e) => refChange(() => setChangeId(e.target.value))}
+              disabled={parentBusy}
+            />
+          </label>
+          <label className={styles.form}>
+            전환 계약 고정 개정
+            <input
+              value={changeRevision}
+              onChange={(e) => refChange(() => setChangeRevision(e.target.value))}
+              disabled={parentBusy}
+            />
+          </label>
+        </>
+      )}
       <label>
         <input
           type="checkbox"
@@ -237,7 +297,11 @@ export function ServerContractTransitionPanel({
             · {contract.effectivePeriod.timeZone}
           </p>
           {document.result.syntheticDependency && (
-            <p>합성·가정 자료에 의존한 계산 미리보기입니다.</p>
+            <p>
+              {presentation
+                ? '입력한 계약 가정에 따른 미리보기이며 체결·지급 기록과 구분합니다.'
+                : '합성·가정 자료에 의존한 계산 미리보기입니다.'}
+            </p>
           )}
           <ScreenTable label="같은 전환 시점의 네 지표" headings={['지표', '유지', '전환']}>
             <tr data-testid="transition-cash">

@@ -92,10 +92,33 @@ describe('결정 검토 페이지의 고정 평가 진입 경계', () => {
     { ...fixed, fingerprint: [fixed.fingerprint, 'b'.repeat(64)] },
     { ...fixed, dataMode: 'invalid' },
     { ...fixed, dataMode: ['demo', 'customer'] },
+    { ...fixed, paymentClassificationId: 'bad-id' },
+    { ...fixed, paymentClassificationId: [uid(610), uid(611)] },
+    { ...fixed, macroPolicyId: uid(810) },
+    { ...fixed, macroAlternativeId: 'bad-id' },
+    { ...fixed, macroAlternativeId: [uid(2), uid(3)] },
+    { ...fixed, macroAlternativeId: uid(2), macroPolicyId: [uid(810), uid(811)] },
   ])('빠짐·오류·중복 query를 안내 화면보다 먼저 거절합니다: %j', async (query) => {
     await expect(Page({ params, searchParams: Promise.resolve(query) })).rejects.toThrow(
       'NOT_FOUND',
     )
+  })
+
+  it('명시 투자 정책과 대안을 같은 평가의 조회 문맥으로 복원합니다', async () => {
+    config.auth = true
+    render(
+      await Page({
+        params,
+        searchParams: Promise.resolve({
+          ...fixed,
+          macroAlternativeId: uid(2),
+          macroPolicyId: uid(810),
+        }),
+      }),
+    )
+    expect(
+      JSON.parse(screen.getByTestId('review-client').textContent!).initialMacroSelection,
+    ).toEqual({ alternativeRevisionId: uid(2), policyId: uid(810) })
   })
 
   it.each([

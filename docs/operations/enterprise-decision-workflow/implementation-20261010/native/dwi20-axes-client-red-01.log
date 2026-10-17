@@ -1,0 +1,26 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/infrastructure/api-client/decision-sensitivity-axes-api-client.test.ts (1 test | 1 failed) 5ms
+   × 축 정책 조회와 준비는 고정 평가·모델 해시만 전달하고 범위 수치를 입력받지 않습니다 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/infrastructure/api-client/decision-sensitivity-axes-api-client.test.ts > 축 정책 조회와 준비는 고정 평가·모델 해시만 전달하고 범위 수치를 입력받지 않습니다
+TypeError: client.sensitivityAxes is not a function
+ ❯ test/unit/infrastructure/api-client/decision-sensitivity-axes-api-client.test.ts:11:16
+      9|   const input = { organizationId: uid(100), dataMode: 'demo' as const,…
+     10|   const client = new DecisionAnalysisApiClient(api)
+     11|   await client.sensitivityAxes(input, signal)
+       |                ^
+     12|   expect(vi.mocked(api.request).mock.calls[0]![1]).toEqual({signal})
+     13|   const fixed = {...input, caseRevisionId: uid(103), modelSourceManife…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  06:57:12
+   Duration  263ms (transform 69%, import 23%, worker 4%, tests 4%)
+

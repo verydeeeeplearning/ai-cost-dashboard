@@ -1,0 +1,34 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |dom| test/unit/presentation/enterprise/decision-supply-chain-expired-lease.test.tsx (5 tests | 1 failed) 361ms
+   ❯ 공급망 running 작업의 만료 lease 복구 (5)
+     × 만료 running은 같은 작업의 서버 run을 호출해 완료하고 새 접수를 추가하지 않습니다 187ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/decision-supply-chain-expired-lease.test.tsx > 공급망 running 작업의 만료 lease 복구 > 만료 running은 같은 작업의 서버 run을 호출해 완료하고 새 접수를 추가하지 않습니다
+AssertionError: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ test/unit/presentation/enterprise/decision-supply-chain-expired-lease.test.tsx:128:33
+    126|       await vi.advanceTimersByTimeAsync(2000)
+    127|     })
+    128|     expect(runCalls(f.fetcher)).toHaveLength(1)
+       |                                 ^
+    129|     expect(String(runCalls(f.fetcher)[0]?.[0])).toContain(f.expired.jo…
+    130|     expect(screen.getByRole('table', { name: '같은 업무의 공급망 대안 비교' })).to…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  18:55:58
+   Duration  6.59s (transform 46%, environment 27%, import 12%, setup 9%, tests 6%)
+

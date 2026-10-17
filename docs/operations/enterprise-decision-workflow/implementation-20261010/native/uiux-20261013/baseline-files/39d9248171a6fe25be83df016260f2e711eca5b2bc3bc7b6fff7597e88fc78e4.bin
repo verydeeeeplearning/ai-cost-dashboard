@@ -1,0 +1,42 @@
+.row {
+  display: flex;
+  flex: 1 0 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  min-width: 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  font-size: var(--text-sm);
+}
+.path {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.path a {
+  color: var(--accent-ink);
+  overflow-wrap: anywhere;
+}
+.row button {
+  padding: 7px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+.row button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.note {
+  flex: 1 0 100%;
+  margin: 0;
+}
+.note p {
+  margin: 4px 0 0;
+}

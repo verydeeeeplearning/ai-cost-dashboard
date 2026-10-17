@@ -1,7 +1,11 @@
+import {
+  enterpriseUiOrigin,
+  enterpriseUiOutputRoot,
+} from '../../support/enterprise-ui-runtime-paths'
 import { test, expect, type Page, type APIRequestContext } from '@playwright/test'
 import { laborUnknown, decimalGoodput } from './repair-flows'
 import { mkdir, writeFile } from 'node:fs/promises'
-const output = `${process.env.ENTERPRISE_UI_REPAIR_OUTPUT ?? 'output/enterprise-ui-v6v7/final'}/evidence`,
+const output = `${enterpriseUiOutputRoot('output/enterprise-ui-v6v7/final')}/evidence`,
   root = '/enterprise/synthetic-server/screens',
   headers = { Authorization: 'Bearer synthetic-session' },
   org = '00000000-0000-4000-8000-000000000201'
@@ -115,7 +119,7 @@ test('EE-UX02 기존 일곱 URL과 UX11 고객 보류 화면은 demo 금액을 �
     const response = await page.goto(route)
     expect(response?.status()).toBe(200)
     await expect(page.locator('main')).toBeVisible()
-    expect(await page.locator('body').innerText()).toContain('AI 비용 의사결정 대시보드')
+    expect(await page.locator('body').innerText()).toContain('ACP Token Supply Chain Optimizer')
     expect(await page.getByRole('dialog').filter({ hasText: '업무 연결 필수' }).count()).toBe(0)
     await evidence(page, `legacy-${route.slice(1)}`, { status: response?.status() })
   }
@@ -179,7 +183,7 @@ test('V6 UX12 새 탭 재방문 복원·C10 내부 자료 없는 측정 계획·
   const updated = await request.post(`${base}/revisions`, {
     headers: {
       ...headers,
-      Origin: 'http://127.0.0.1:3192',
+      Origin: enterpriseUiOrigin(3192),
       'Idempotency-Key': 'v6-conflict-' + Date.now(),
     },
     data: {
@@ -196,7 +200,9 @@ test('V6 UX12 새 탭 재방문 복원·C10 내부 자료 없는 측정 계획·
   expect(updated.status(), await updated.text()).toBe(201)
   await page.getByLabel('수용 비율').fill('0.62')
   await page.getByRole('button', { name: '운영 공수 개정 저장', exact: true }).click()
-  await expect(page.locator('p[role=alert]')).toContainText('409')
+  await expect(page.locator('p[role=alert]')).toHaveText(
+    '다른 변경이 있습니다. 표시 결과를 초기화했습니다. 최신 내용을 다시 조회하고 남은 입력과 비교하세요.',
+  )
   await expect(page.getByLabel('수용 비율')).toHaveValue('0.62')
   await evidence(page, 'state-conflict', {
     staleRevision: current.revision.id,
@@ -226,10 +232,15 @@ test('C10 지원 시연 계획 재방문과 EE-UX09 상품 favorable/adverse/unk
   await expect(page.getByLabel('첫 확인일')).toBeVisible()
   await page.getByLabel('첫 확인일').fill('2026-11-01')
   await page.getByLabel('자료 담당 역할').fill('검증 담당')
-  await page.getByRole('button', { name: '시연 측정 계획 저장', exact: true }).click()
-  await expect(page.getByText('저장된 시연 계획:', { exact: false })).toContainText('2026-11-01')
+  const planPanel = page.getByRole('region', { name: '실적 측정 계획', exact: true })
+  await planPanel.getByRole('button', { name: '측정 계획 저장', exact: true }).click()
+  await expect(planPanel.getByText('저장된 측정 계획:', { exact: false })).toContainText(
+    '2026-11-01',
+  )
   await page.reload()
-  await expect(page.getByText('저장된 시연 계획:', { exact: false })).toContainText('검증 담당')
+  await expect(planPanel.getByText('저장된 측정 계획:', { exact: false })).toContainText(
+    '검증 담당',
+  )
   await evidence(page, 'C10-demo-plan', {
     storage: 'synthetic browser persistence, server/customer planning unrun',
   })

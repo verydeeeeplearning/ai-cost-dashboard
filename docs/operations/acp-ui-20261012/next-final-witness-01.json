@@ -1,0 +1,113 @@
+{
+  "containerReads": 15,
+  "databaseReads": 12,
+  "requests": [
+    {
+      "path": "/models",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 15340
+    },
+    {
+      "path": "/icon.svg?b029c6fa81b46cee",
+      "method": "GET",
+      "status": 304,
+      "durationMs": 2
+    },
+    {
+      "path": "/workloads?_rsc=DZLTrGJuqCpU2Voy",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 1738
+    },
+    {
+      "path": "/models?_rsc=s55mAu_ugK4-ZID1",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 92
+    },
+    {
+      "path": "/favicon.ico",
+      "method": "GET",
+      "status": 404,
+      "durationMs": 20
+    },
+    {
+      "path": "/enterprise/demo?_rsc=DZLTrGJuqCpU2Voy",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 4502
+    },
+    {
+      "path": "/enterprise/00000000-0000-4000-8000-000000000201/decision-cases/94a12bc4-efae-8866-837c-074798d32671/workspace?dataMode=demo&evaluationRunId=2dc3ffea-7721-8b44-8081-f087141f6b0e",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 4304
+    },
+    {
+      "path": "/api/me",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 20907
+    },
+    {
+      "path": "/api/me",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 38
+    },
+    {
+      "path": "/enterprise/00000000-0000-4000-8000-000000000201/decision-cases/94a12bc4-efae-8866-837c-074798d32671/workspace?dataMode=demo&evaluationRunId=2dc3ffea-7721-8b44-8081-f087141f6b0e&_rsc=Z0mCkv_S24-QVhkU",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 347
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/decision-cases/94a12bc4-efae-8866-837c-074798d32671?dataMode=demo&evaluationRunId=2dc3ffea-7721-8b44-8081-f087141f6b0e",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 11125
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/94a12bc4-efae-8866-837c-074798d32671/review-requests?dataMode=demo&evaluationRunId=2dc3ffea-7721-8b44-8081-f087141f6b0e",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 12463
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/94a12bc4-efae-8866-837c-074798d32671?dataMode=demo",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 12463
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/94a12bc4-efae-8866-837c-074798d32671/analysis-jobs?dataMode=demo&evaluationRunId=2dc3ffea-7721-8b44-8081-f087141f6b0e",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 12465
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/views/decision-home?dataMode=demo&filter=all&limit=25",
+      "method": "GET",
+      "status": 200,
+      "durationMs": 5753
+    }
+  ],
+  "before": {
+    "audits": 13,
+    "evaluations": 1,
+    "decisions": 0,
+    "tca": 1,
+    "ledgers": 1,
+    "evidence": 1
+  },
+  "after": {
+    "audits": 13,
+    "evaluations": 1,
+    "decisions": 0,
+    "tca": 1,
+    "ledgers": 1,
+    "evidence": 1
+  },
+  "auth": "synthetic actor and Clerk hook; external Clerk not tested"
+}

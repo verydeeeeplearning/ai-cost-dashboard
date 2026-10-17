@@ -1,0 +1,40 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/synthetic-company-execution-producer.test.ts (1 test | 1 failed) 137026ms
+   × 합성 실행 fact를 정상 plan·관측·coverage·비교로 소비하고 반복 자료는 재사용합니다 137025ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/synthetic-company-execution-producer.test.ts > 합성 실행 fact를 정상 plan·관측·coverage·비교로 소비하고 반복 자료는 재사용합니다
+AssertionError: expected { status: 'unknown', …(1) } to match object { status: 'calculated', …(4) }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "actual": "9000",
+-   "baseline": "12000",
+-   "cashSaving": null,
+-   "saved": "3000",
+-   "status": "calculated",
++   "status": "unknown",
+  }
+
+ ❯ test/integration/http/enterprise/synthetic-company-execution-producer.test.ts:477:44
+    475|       denominator: '1000',
+    476|     })
+    477|     expect(after.comparison?.result.labor).toMatchObject({
+       |                                            ^
+    478|       status: 'calculated',
+    479|       baseline: '12000',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  05:53:08
+   Duration  144.64s (tests 95%, transform 4%, import 1%)
+

@@ -1,0 +1,45 @@
+{
+  "status": "in_progress",
+  "sourceStatus": "uncommitted_working_tree",
+  "sourceHashes": {
+    "src/application/enterprise/use-cases/hydrate-decision-service-quality.ts": "a7de3c767c3c6b3483546265989a35d03216eb962cfa7eff3bd20c3bdf208082",
+    "src/application/enterprise/use-cases/read-decision-workspace.ts": "8847f0e0c3cb766e0b1a2825b62ae446f8f939d3da9c1543422b05cc1cf99185",
+    "src/application/enterprise/use-cases/read-decision-comparison-graphs.ts": "7dc2e45e0340df43f5525304ce3f1fe6cf7a9fb57cfbe85730b7eb52e816ec99",
+    "src/application/enterprise/mappers/decision-comparison-graphs.ts": "a0a7b3482a5e7b85498b6fc50a4543e21ff4664f7a6fad7a3dcc60d9ac82a39f",
+    "src/infrastructure/http/routes/enterprise-decision-comparison-graphs-api.ts": "02cae91cc4d196bd06d9310c28a557a6e87fef17210edc30440a2339fb262886",
+    "test/unit/application/enterprise/decision-comparison-qualities.test.ts": "52fd4003f1b7a730105f1b64c07b0906c88eacfd563b30df7822f044e328a739",
+    "test/integration/application/enterprise/hydrate-decision-service-quality.test.ts": "7705baf0f4ed0f27faefcb4592dc0de23745b0e00a895138e24e5c7967a8d03b",
+    "src/infrastructure/db/backup.ts": "fc3377c9ba1b3b805fe8997cf33ce928e204b4ced7f437f99f50005ee874887b",
+    "test/integration/db/enterprise/decision-workflow-restore.test.ts": "383d80239cc7cc6d3da09cd0c09ff1dc45a8a1884b07e5cb0b64aaa11df4069b",
+    "vitest.config.mts": "e830a5622731bf4179c0787d392dbcbb25d39fcff7f2de2a5eabdc9d89c82771",
+    "src/infrastructure/api-client/synthetic-company-api-client.ts": "be420c35f8bf9f550fbd34ca8c8d1af6dbf18a027bc33a802dc76c8904039d7b",
+    "src/app/enterprise/decision-synthetic-sync.tsx": "d4fbce49a2a6b6f250c4c9865dc3032a9c05f4202e4c7cec175b28fd5275b6fc",
+    "src/app/enterprise/decision-followup-client.tsx": "8a0fc4f84ce5ffb990ed5d9ce26cad9837966f2858a618b21f53dcaca86e4bf9",
+    "src/application/enterprise/use-cases/read-decision-followup.ts": "24ea13b6e23056ea7ebc69f170da00b3217ec3fda3de542b3c0683b3236f1ec4",
+    "src/application/enterprise/dtos/decision-followup.ts": "886a1988b08e524a0b6ac7cdd0160954a82de7192dbe5f1681ba47e085c20dde",
+    "test/support/decision-followup-ui.ts": "6851867e851779d7ed135482d5b91e62b2d21bb495f7c99372a895f3eeebd39b",
+    "test/unit/application/enterprise/read-decision-followup.test.ts": "5b99ca4ba5a247d2c7c62066589ba87300af24d5eadd8c6dfb5bbfa0babefe64",
+    "test/unit/presentation/enterprise/decision-synthetic-sync.test.tsx": "3ab4b6a1195e1f1c0c59421cedb09107994e5b67353dee05a393ddeec2ec4a3d",
+    "src/infrastructure/http/routes/enterprise-composition.ts": "9401d80ad93e3ba800fe77e6e061062948a48dbcb8666e78999f2e271481b2dc",
+    "src/infrastructure/http/routes/enterprise-decision-analysis-jobs-api.ts": "0c252863aef5c2e005b6120a48de3b079e437cbed23218074ec8120090a5bdf7",
+    "src/app/api/organizations/[organizationId]/enterprise/decision-cases/[caseId]/evaluations/[evaluationRunId]/labor-role-bindings/from-profile/route.ts": "2a8643567c130cfd91bf0b29cc76241b8bdfa09de5d191485337411614f01023"
+  },
+  "passed": [
+    "dwi19-quality-sql-green-03",
+    "dwi19-quality-http-regression-01",
+    "dwi19-alternative-quality-green-01",
+    "dwi32-sync-ui-green-04",
+    "dwi46-execution-restore-green-04",
+    "enterprise-ui-regression-dom-01",
+    "enterprise-node-regression-01",
+    "enterprise-role-composition-type-03"
+  ],
+  "remaining": [
+    "C sync HTTP/Next/automatic producer integration",
+    "0077 full regression and current schema restore",
+    "DWI19 final browser",
+    "full coverage and all quality gates",
+    "actual Next/Clerk tests"
+  ],
+  "evidenceDirectory": "docs\\operations\\enterprise-decision-workflow\\implementation-20261010\\native"
+}

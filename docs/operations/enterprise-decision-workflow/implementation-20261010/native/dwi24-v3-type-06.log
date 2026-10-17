@@ -1,0 +1,17 @@
+
+> ai-cost-dashboard@0.1.0 typecheck C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> tsc --noEmit
+
+src/infrastructure/http/routes/enterprise-decision-commercial-api.ts(25,81): error TS2345: Argument of type 'Readonly<Record<string, string | string[]>>' is not assignable to parameter of type 'Readonly<Record<string, string>>'.
+  'string' index signatures are incompatible.
+    Type 'string | string[]' is not assignable to type 'string'.
+      Type 'string[]' is not assignable to type 'string'.
+src/infrastructure/http/routes/enterprise-decision-commercial-api.ts(33,30): error TS2345: Argument of type 'Readonly<Record<string, string | string[]>>' is not assignable to parameter of type 'Readonly<Record<string, string>>'.
+  'string' index signatures are incompatible.
+    Type 'string | string[]' is not assignable to type 'string'.
+      Type 'string[]' is not assignable to type 'string'.
+src/infrastructure/http/routes/enterprise-decision-commercial-api.ts(38,30): error TS2345: Argument of type 'Readonly<Record<string, string | string[]>>' is not assignable to parameter of type 'Readonly<Record<string, string>>'.
+  'string' index signatures are incompatible.
+    Type 'string | string[]' is not assignable to type 'string'.
+      Type 'string[]' is not assignable to type 'string'.
+ ELIFECYCLE  Command failed with exit code 2.

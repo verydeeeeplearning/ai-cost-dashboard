@@ -1,0 +1,25 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/integration/application/enterprise/decision-followup-monitor-consumer.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/integration/application/enterprise/decision-followup-monitor-consumer.test.ts [ test/integration/application/enterprise/decision-followup-monitor-consumer.test.ts ]
+Error: Cannot find package '@/infrastructure/enterprise/decision-followup-monitor-consumer' imported from C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/integration/application/enterprise/decision-followup-monitor-consumer.test.ts
+ ❯ test/integration/application/enterprise/decision-followup-monitor-consumer.test.ts:5:1
+      3| import { ManageDecisionFollowupComparison } from '@/application/enterp…
+      4| import { ConsumeDecisionMonitorSamples } from '@/application/enterpris…
+      5| import { createDecisionFollowupMonitorConsumer } from '@/infrastructur…
+       | ^
+      6| import { enterpriseCapabilities } from '@/application/enterprise/capab…
+      7| import type { CreateDecisionFollowupComparison, DecisionFollowupCompar…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  23:31:58
+   Duration  395ms (worker 94%, environment 6%)
+

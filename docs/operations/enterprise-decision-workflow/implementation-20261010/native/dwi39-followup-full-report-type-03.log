@@ -1,0 +1,9 @@
+
+> ai-cost-dashboard@0.1.0 typecheck C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> tsc --noEmit
+
+src/application/tca/ledger-read-access.ts(84,38): error TS2551: Property 'requireCurrentReporting' does not exist on type 'Pick<LegacyPlanProjectionRepository, "getById" | "requireCurrentProcessing" | "requiredAccessReferences">'. Did you mean 'requireCurrentProcessing'?
+src/application/tca/ledger-read-access.ts(85,40): error TS2551: Property 'requireCurrentReporting' does not exist on type 'Pick<LegacyPlanProjectionRepository, "getById" | "requireCurrentProcessing" | "requiredAccessReferences">'. Did you mean 'requireCurrentProcessing'?
+src/application/tca/support-charge-access.ts(90,41): error TS2551: Property 'requireCurrentReporting' does not exist on type 'Pick<LegacyPlanProjectionRepository, "getById" | "requireCurrentProcessing" | "requiredAccessReferences">'. Did you mean 'requireCurrentProcessing'?
+src/application/tca/support-charge-access.ts(91,43): error TS2551: Property 'requireCurrentReporting' does not exist on type 'Pick<LegacyPlanProjectionRepository, "getById" | "requireCurrentProcessing" | "requiredAccessReferences">'. Did you mean 'requireCurrentProcessing'?
+ ELIFECYCLE  Command failed with exit code 2.

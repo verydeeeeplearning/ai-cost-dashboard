@@ -1,0 +1,10 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+{"syntheticStepTimings":[{"name":"command-options GET","durationMs":11804,"queries":13786,"reads":13784,"topQueries":[{"sql":"select * from \"provider_offering_revisions\" where organization_id=$1::uuid and data_mode=$2 and id=$3::uuid","count":2112},{"sql":"select * from \"enterprise_evidence_source_revisions\" where id=$1 and scope_key=$2","count":1178},{"sql":"select * from \"enterprise_evidence_rights_revisions\" where id=$1 and scope_key=$2","count":1178},{"sql":"select * from provider_offerings where organization_id=$1::uuid and data_mode=$2 and id=$3::uuid","count":960},{"sql":"select * from business_service_revisions where id=$1 and organization_id=$2 and data_mode=$3","count":864}]}]}
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  23:45:58
+   Duration  38.63s (tests 81%, transform 14%, import 5%)
+

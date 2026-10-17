@@ -1,0 +1,67 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |dom| test/unit/presentation/components/model-performance-metr-reference-slot.test.tsx (4 tests | 3 failed) 250ms
+   × snapshot ID 대기 중 unmount하면 뒤늦게 ID가 와도 비교 조회를 시작하지 않습니다 60ms
+   × snapshot ID 대기 중 닫으면 뒤늦게 ID가 와도 비교 조회를 시작하지 않습니다 47ms
+   × 입력 변경 뒤 현재 읽기가 거부되면 이전 성공 응답이 나중에 와도 제한 표시를 덮지 않습니다 49ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/components/model-performance-metr-reference-slot.test.tsx > snapshot ID 대기 중 unmount하면 뒤늦게 ID가 와도 비교 조회를 시작하지 않습니다
+TypeError: fireEvent.toggle is not a function
+ ❯ test/unit/presentation/components/model-performance-metr-reference-slot.test.tsx:17:15
+     15|   await act(async () => {
+     16|     details.open = open
+     17|     fireEvent.toggle(details)
+       |               ^
+     18|     await Promise.resolve()
+     19|   })
+ ❯ node_modules/.pnpm/@testing-library+react@16.3_7c75ab20cc4ac7e43eae238a37408170/node_modules/@testing-library/react/dist/act-compat.js:47:24
+ ❯ process.env.NODE_ENV.exports.act node_modules/.pnpm/react@19.3.0/node_modules/react/cjs/react.development.js:890:22
+ ❯ node_modules/.pnpm/@testing-library+react@16.3_7c75ab20cc4ac7e43eae238a37408170/node_modules/@testing-library/react/dist/act-compat.js:46:25
+ ❯ toggle test/unit/presentation/components/model-performance-metr-reference-slot.test.tsx:15:9
+ ❯ test/unit/presentation/components/model-performance-metr-reference-slot.test.tsx:40:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |dom| test/unit/presentation/components/model-performance-metr-reference-slot.test.tsx > snapshot ID 대기 중 닫으면 뒤늦게 ID가 와도 비교 조회를 시작하지 않습니다
+TypeError: fireEvent.toggle is not a function
+ ❯ test/unit/presentation/components/model-performance-metr-reference-slot.test.tsx:17:15
+     15|   await act(async () => {
+     16|     details.open = open
+     17|     fireEvent.toggle(details)
+       |               ^
+     18|     await Promise.resolve()
+     19|   })
+ ❯ node_modules/.pnpm/@testing-library+react@16.3_7c75ab20cc4ac7e43eae238a37408170/node_modules/@testing-library/react/dist/act-compat.js:47:24
+ ❯ process.env.NODE_ENV.exports.act node_modules/.pnpm/react@19.3.0/node_modules/react/cjs/react.development.js:890:22
+ ❯ node_modules/.pnpm/@testing-library+react@16.3_7c75ab20cc4ac7e43eae238a37408170/node_modules/@testing-library/react/dist/act-compat.js:46:25
+ ❯ toggle test/unit/presentation/components/model-performance-metr-reference-slot.test.tsx:15:9
+ ❯ test/unit/presentation/components/model-performance-metr-reference-slot.test.tsx:54:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |dom| test/unit/presentation/components/model-performance-metr-reference-slot.test.tsx > 입력 변경 뒤 현재 읽기가 거부되면 이전 성공 응답이 나중에 와도 제한 표시를 덮지 않습니다
+TypeError: fireEvent.toggle is not a function
+ ❯ test/unit/presentation/components/model-performance-metr-reference-slot.test.tsx:17:15
+     15|   await act(async () => {
+     16|     details.open = open
+     17|     fireEvent.toggle(details)
+       |               ^
+     18|     await Promise.resolve()
+     19|   })
+ ❯ node_modules/.pnpm/@testing-library+react@16.3_7c75ab20cc4ac7e43eae238a37408170/node_modules/@testing-library/react/dist/act-compat.js:47:24
+ ❯ process.env.NODE_ENV.exports.act node_modules/.pnpm/react@19.3.0/node_modules/react/cjs/react.development.js:890:22
+ ❯ node_modules/.pnpm/@testing-library+react@16.3_7c75ab20cc4ac7e43eae238a37408170/node_modules/@testing-library/react/dist/act-compat.js:46:25
+ ❯ toggle test/unit/presentation/components/model-performance-metr-reference-slot.test.tsx:15:9
+ ❯ test/unit/presentation/components/model-performance-metr-reference-slot.test.tsx:67:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 1 passed (4)
+   Start at  11:53:30
+   Duration  3.78s (environment 63%, setup 17%, transform 9%, tests 7%, import 3%)
+

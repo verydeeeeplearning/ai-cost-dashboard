@@ -43,6 +43,7 @@ export interface CatalogSourceSummary extends CatalogSourceRecord {
 }
 
 export interface IngestionRunRecord {
+  readonly attemptCount?: number
   readonly modelMappingAliasIds?: readonly string[] | null
   readonly cursor?: string | null
   /** 실행을 만들 때 고정한 대응 릴리스다. 없으면 현재 대응으로 자동 대체하지 않는다. */

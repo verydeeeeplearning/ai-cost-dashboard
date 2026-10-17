@@ -1,0 +1,82 @@
+{
+  "journey": "CJ08",
+  "status": 201,
+  "request": {
+    "expectedImportGeneration": 1,
+    "validationHash": "81c6f6d7db53908568958e11e1ad737a45ec55d4ec1b16e2dd457e00a1e2023d",
+    "datasetId": "3fc3a3ee-6d17-4ff7-b03f-40a571918b33",
+    "expectedRevisionId": "3cb06373-44db-4484-ad2b-d36fe4062032",
+    "expectedGeneration": 1,
+    "dataMode": "demo"
+  },
+  "value": {
+    "revision": {
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "dataMode": "demo",
+      "id": "a93cef29-2d0e-4c69-a341-70fea0cf918a",
+      "entityId": "3fc3a3ee-6d17-4ff7-b03f-40a571918b33",
+      "revisionNo": 2,
+      "parentRevisionId": "3cb06373-44db-4484-ad2b-d36fe4062032",
+      "schemaVersion": 1,
+      "payloadHash": "98eb297d2e46c9bd87ffef7d445a2e71093218d37559651dbc579522a896abb9",
+      "createdBy": "00000000-0000-4000-8000-000000000101",
+      "createdAt": "2026-10-16T08:41:01.924Z",
+      "serviceId": "f59f2042-946e-42fb-b5b1-2c96aa2d4d46",
+      "definitionRevisionId": "734026c3-86ad-4448-8426-5a1aeb7a6e56",
+      "sourceImportId": "7bc71659-9d43-4951-b1c3-817e65bb2701",
+      "sourceHash": "ed2ccd43eb5179324a374d503f7d794ea9706ad863e8677516c630c6d06698a7",
+      "mappingRevisionId": "95160ab6-f25b-84e1-a947-592a41fc62e7",
+      "measurementKind": "quality",
+      "period": {
+        "start": "2026-09-01T00:00:00+09:00",
+        "end": "2026-10-01T00:00:00+09:00",
+        "timeZone": "Asia/Seoul"
+      },
+      "populationId": "828ed404-1d8e-46c2-ae1e-8bdd94d52d64:U01:2026-09:h01",
+      "unit": "request",
+      "cohort": {
+        "cohortId": "828ed404-1d8e-46c2-ae1e-8bdd94d52d64:U01:2026-09:h01",
+        "basis": "cohort_complete",
+        "closed": true,
+        "observedUntil": "2026-10-01T00:00:00+09:00",
+        "expectedPopulationCount": "1000"
+      },
+      "datumBasis": "assumed",
+      "provenance": {
+        "sourceKind": "user_assumption",
+        "syntheticDependency": true
+      },
+      "supersedesRevisionId": "3cb06373-44db-4484-ad2b-d36fe4062032",
+      "completeness": {
+        "kind": "complete"
+      },
+      "records": [
+        {
+          "sourceRecordKey": "CS-H01:h01:quality",
+          "serviceId": "f59f2042-946e-42fb-b5b1-2c96aa2d4d46",
+          "definitionRevisionId": "734026c3-86ad-4448-8426-5a1aeb7a6e56",
+          "populationId": "828ed404-1d8e-46c2-ae1e-8bdd94d52d64:U01:2026-09:h01",
+          "period": {
+            "start": "2026-09-01T00:00:00+09:00",
+            "end": "2026-10-01T00:00:00+09:00",
+            "timeZone": "Asia/Seoul"
+          },
+          "occurredAt": "2026-09-30T17:00:00+09:00",
+          "kind": "quality",
+          "evaluationStage": "joint_quality_slo",
+          "populationCount": "1000",
+          "eligibleCount": "1000",
+          "missingCount": "0",
+          "qualityPassedCount": "970",
+          "sloPassedCount": "1000",
+          "jointPassedCount": "970",
+          "jointBasis": "direct_joint",
+          "sampleMethod": "full_population"
+        }
+      ]
+    },
+    "generation": 2,
+    "syntheticDependency": true
+  },
+  "outcome": "고정 실적의 공동 통과 결과: 970건"
+}

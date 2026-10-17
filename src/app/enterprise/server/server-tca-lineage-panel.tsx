@@ -54,6 +54,7 @@ function LineagePanel({
   const controller = useRef<AbortController | null>(null),
     input = useRef<HTMLInputElement>(null),
     buttons = useRef(new Map<string, HTMLButtonElement>()),
+    returnFocus = useRef<string | null>(null),
     projection = useRef(onProjection)
   useEffect(() => {
     projection.current = onProjection
@@ -64,6 +65,14 @@ function LineagePanel({
     },
     [],
   )
+  useEffect(() => {
+    const restore = returnFocus.current
+    if (busy || target !== null || restore === null) return
+    returnFocus.current = null
+    const active = document.activeElement
+    if (active && active !== document.body && !active.closest('dialog')) return
+    ;(buttons.current.get(restore) ?? input.current)?.focus({ preventScroll: true })
+  }, [busy, target])
   const referenceKey = `enterprise-tca-lineage-run:${scope.organizationId}:${scope.dataMode}`
   useEffect(() => {
     const saved = sessionStorage.getItem(referenceKey)
@@ -187,16 +196,10 @@ function LineagePanel({
     }
   }
   function close() {
-    const restore = target
-    controller.current?.abort()
-    controller.current = null
-    setBusy(false)
+    // 창을 닫아도 진행 중인 현재 권리 조회는 마쳐야 안전하게 이전 고정 표시를 복구합니다.
+    returnFocus.current = target
     setTarget(null)
     setSource(null)
-    queueMicrotask(() => {
-      ;(restore ? buttons.current.get(restore) : null)?.focus({ preventScroll: true })
-      if (!restore || !buttons.current.has(restore)) input.current?.focus({ preventScroll: true })
-    })
   }
   const view = snapshot?.view,
     doc = view?.document
@@ -237,7 +240,11 @@ function LineagePanel({
           }}
         />
       </label>
-      <ScreenAction unavailable={busy || !runId.trim()} onClick={() => void request('read')}>
+      <ScreenAction
+        unavailable={busy || !runId.trim()}
+        unavailableReason={busy ? '요청을 처리하고 있습니다.' : '고정 계산 ID를 먼저 확인하세요.'}
+        onClick={() => void request('read')}
+      >
         현재 권한으로 고정 TC 근거 조회
       </ScreenAction>
       {busy && target === null && <p role="status">현재 권한과 고정 원장을 조회합니다.</p>}
@@ -284,11 +291,18 @@ function LineagePanel({
         <div className={styles.actions}>
           <ScreenAction
             unavailable={busy || view.access !== 'available'}
+            unavailableReason={
+              busy ? '요청을 처리하고 있습니다.' : '현재 권한으로 고정 자료를 확인할 수 없습니다.'
+            }
             onClick={() => void request('csv-full')}
           >
             고정 TC 전체 CSV 다운로드
           </ScreenAction>
-          <ScreenAction unavailable={busy} onClick={() => void request('csv-restricted')}>
+          <ScreenAction
+            unavailable={busy}
+            unavailableReason={'요청을 처리하고 있습니다.'}
+            onClick={() => void request('csv-restricted')}
+          >
             고정 TC 제한 메타 CSV 다운로드
           </ScreenAction>
         </div>

@@ -1,0 +1,545 @@
+.screen {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  container: hardware-screen / inline-size;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* 비교 조건은 화면 위쪽의 띠다. 넓은 화면에서는 조건 항목과 읽은 값을 한 줄로 둔다. */
+.conditions {
+  display: grid;
+  /* 조건 6개(선택 5개와 운영점)가 넓은 화면에서 한 줄을 채우고, 좁은 화면에서는 160px 단위로 줄을 바꾼다. */
+  grid-template-columns: repeat(auto-fit, minmax(max(160px, calc((100% - 100px) / 6)), 1fr));
+  gap: 14px 20px;
+  align-items: end;
+  padding: 16px 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--card-radius);
+  box-shadow: var(--shadow-1);
+  min-width: 0;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  font-size: var(--text-sm);
+}
+
+.field > span {
+  font-weight: 600;
+}
+
+.field select,
+.field input {
+  min-width: 0;
+  font: inherit;
+  font-size: var(--text-md);
+  padding: 6px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  width: 100%;
+  min-width: 0;
+}
+
+.pointField {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.slider {
+  width: 100%;
+  accent-color: var(--accent);
+  margin: 2px 0;
+}
+
+.readouts {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+}
+
+.readouts p {
+  margin: 0;
+}
+
+/*
+ * 그래프와 운영점 값은 한 패널이다. 넓은 화면에서는 그래프 오른쪽에 운영점 값을 두고, 좁은 화면에서는 그래프 아래에
+ * 둔다. 운영점 값은 그래프의 운영점에서 읽은 값이므로, 그래프와 떨어뜨리지 않는다(SC8).
+ */
+.panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    'chart'
+    'values'
+    'sources';
+  gap: 20px;
+  padding: 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--card-radius);
+  box-shadow: var(--shadow-1);
+  min-width: 0;
+}
+
+.panel[data-stale='true'] .chartArea,
+.panel[data-stale='true'] .values {
+  opacity: 0.6;
+}
+
+@container hardware-screen (min-width: 1100px) {
+  .panel {
+    grid-template-columns: minmax(0, 1fr) 440px;
+    grid-template-areas:
+      'chart values'
+      'sources sources';
+  }
+
+  /* 운영점 값 목록이 그래프보다 길면, 목록을 내리는 동안 그래프를 문맥 막대 아래에 고정한다. */
+  .chartArea {
+    position: sticky;
+    top: calc(var(--bar-offset) + 12px);
+  }
+
+  .values {
+    border-left: 1px solid var(--line);
+    padding-left: 20px;
+  }
+}
+
+.chartArea {
+  grid-area: chart;
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  min-width: 0;
+}
+
+.chartHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+.metrics {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 3px;
+  background: var(--surface-2);
+  border-radius: 10px;
+}
+
+.metric {
+  font: inherit;
+  font-size: var(--text-sm);
+  padding: 6px 12px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+
+.metric[aria-pressed='true'] {
+  background: var(--surface);
+  color: var(--accent-ink);
+  font-weight: 600;
+  box-shadow: 0 0 0 1px var(--line-strong);
+}
+
+.metric:focus-visible,
+.evidence:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.statusIdle {
+  display: inline-block;
+}
+
+.status {
+  display: inline-block;
+  font-size: var(--text-sm);
+  color: var(--warn-ink);
+  background: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  border-radius: 999px;
+  padding: 2px 10px;
+}
+
+.note {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+.band {
+  display: grid;
+  gap: 6px;
+}
+
+.bandHeading {
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.bandList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bandItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: var(--text-sm);
+  padding: 3px 10px 3px 8px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--ink-2);
+}
+
+/* 구간의 하드웨어는 그래프 계열 색 견본으로 구분한다. 측정이 없는 구간은 점선 견본으로 표시한다. */
+.bandItem::before {
+  content: '';
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: var(--swatch, var(--line-strong));
+}
+
+.bandItem[data-empty='true'] {
+  color: var(--muted);
+}
+
+.bandItem[data-empty='true']::before {
+  border: 1.5px dashed var(--line-strong);
+  background: transparent;
+}
+
+.values {
+  grid-area: values;
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  min-width: 0;
+}
+
+.valuesHeading {
+  margin: 0;
+  font-size: var(--text-base);
+  font-weight: 700;
+}
+
+.baseline {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-weak);
+}
+
+.rows {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: grid;
+  gap: 3px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  min-width: 0;
+}
+
+.row[data-status='out_of_range'] {
+  border-style: dashed;
+}
+
+.rowHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.swatch {
+  display: inline-block;
+  width: 18px;
+  height: 0;
+  border-top: 3px solid var(--swatch);
+}
+
+.swatch[data-line='dashed'] {
+  border-top-style: dashed;
+}
+
+.rowName {
+  font-size: var(--text-md);
+}
+
+.chip {
+  font-size: var(--text-sm);
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--surface-3);
+  color: var(--ink-2);
+}
+
+/* GPU 수와 월 비용은 이름 줄의 오른쪽에 둔다. 좁으면, 다음 줄로 내린다. */
+.rowFigures {
+  margin-left: auto;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 2px 10px;
+}
+
+.rowDetail {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+/* 측정일(YYYY-MM-DD)은 좁은 화면에서도 줄의 중간에서 나누지 않는다. */
+.keepLine {
+  white-space: nowrap;
+}
+
+.rowActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+}
+
+.rowActions .settings[open] {
+  flex-basis: 100%;
+}
+
+.gpus {
+  font-size: var(--text-md);
+  font-weight: 600;
+}
+
+.total {
+  font-size: var(--text-base);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.outOfRange {
+  font-size: var(--text-sm);
+  color: var(--warn-ink);
+}
+
+.settings {
+  font-size: var(--text-sm);
+}
+
+.settings summary {
+  cursor: pointer;
+  color: var(--accent-ink);
+  width: fit-content;
+}
+
+.settings[open] {
+  display: grid;
+  gap: 8px;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--text-sm);
+}
+
+.evidence {
+  order: 2;
+  font: inherit;
+  font-size: var(--text-sm);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent-ink);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* 조합에 적용 버튼은 근거 보기 다음에 둔다. */
+.apply {
+  order: 3;
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  padding: 3px 10px;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--accent-ink);
+  cursor: pointer;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .apply:hover:not(:disabled) {
+    background: var(--accent-weak);
+  }
+}
+
+.apply:disabled {
+  cursor: progress;
+  opacity: 0.6;
+}
+
+/*
+ * 적용 결과 상태 영역은 화면 낭독기가 적용 결과를 읽도록 항상 둔다. 문구가 없으면, 높이가 0이므로, 운영점 값 영역의
+ * 간격(10px)만큼 올려 행 간격이 늘지 않게 한다. 단가 조건 안내는 적용 문구와 같은 영역에 두지만, 경고로 구분한다.
+ */
+.applyStatus {
+  display: grid;
+  gap: 8px;
+  font-size: var(--text-sm);
+  color: var(--good-ink);
+}
+
+.applyStatus:empty {
+  margin-top: -10px;
+}
+
+.applyStatus p {
+  margin: 0;
+}
+
+.applyStatus .applyNotice {
+  padding: 8px 12px;
+  border: 1px solid color-mix(in srgb, var(--warn) 40%, transparent);
+  border-radius: var(--radius-sm);
+  background: var(--warn-weak);
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.applyStatus a {
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+.applyError {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--crit-ink);
+}
+
+.dismiss {
+  font: inherit;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent-ink);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.sources {
+  grid-area: sources;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+.sources p {
+  margin: 0;
+}
+
+.drawerSources {
+  display: grid;
+  gap: 6px;
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+}
+
+.drawerSources h3 {
+  margin: 0;
+  font-size: var(--text-md);
+}
+
+.drawerSources p {
+  margin: 0;
+}
+
+/* 비교 결론은 조건 띠 위의 1줄이다. 곡선을 읽기 전에 API와 측정 하드웨어의 월 비용 비교를 먼저 보여준다. */
+.conclusion {
+  padding: 18px 22px;
+  border-radius: var(--card-radius);
+  background: var(--rail);
+  color: var(--on-rail);
+  box-shadow: var(--shadow-2);
+  font-size: var(--text-lg);
+  font-weight: 800;
+  line-height: 1.45;
+}
+
+.conclusion p {
+  margin: 0;
+}
+
+/* 선택 상자의 문구가 잘려도 선택한 조건 전체를 읽을 수 있도록 요약 줄에 표시한다. */
+.summaryLine {
+  font-weight: 600;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.estimated {
+  display: grid;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--line-strong);
+}
+
+.estimatedHeading {
+  margin: 0;
+  font-size: var(--text-md);
+  font-weight: 700;
+}

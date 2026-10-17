@@ -21,7 +21,7 @@ const previous = z.strictObject({
   expectedRevisionId: uuid,
   expectedGeneration: z.number().int().positive(),
 })
-const createSchema = z.strictObject({
+const legacyCreateSchema = z.strictObject({
   dataMode: mode,
   evaluationRunId: uuid,
   evaluationFingerprint: z.string().regex(/^[a-f0-9]{64}$/),
@@ -31,7 +31,7 @@ const createSchema = z.strictObject({
   initialState: z.enum(['draft', 'submitted']).default('draft'),
   supersedes: previous.nullable().default(null),
 })
-const transitionSchema = z.strictObject({
+const legacyTransitionSchema = z.strictObject({
   dataMode: mode,
   expectedRevisionId: uuid,
   expectedGeneration: z.number().int().positive(),
@@ -42,9 +42,9 @@ const transitionSchema = z.strictObject({
     .nullable()
     .default(null),
 })
-const readSchema = z.strictObject({ dataMode: mode }),
-  listSchema = readSchema.extend({ evaluationRunId: uuid.optional() })
-const assignmentSchema = z.strictObject({
+const legacyReadSchema = z.strictObject({ dataMode: mode }),
+  legacyListSchema = legacyReadSchema.extend({ evaluationRunId: uuid.optional() })
+const legacyAssignmentSchema = z.strictObject({
   dataMode: mode,
   expectedRevisionId: uuid,
   expectedGeneration: z.number().int().positive(),
@@ -52,6 +52,16 @@ const assignmentSchema = z.strictObject({
   assigneeUserId: uuid.nullable(),
   reason,
 })
+const namespace = { contractVersion: z.literal('token-supply-chain/1') }
+const createSchema = z.union([legacyCreateSchema, legacyCreateSchema.extend(namespace)])
+const transitionSchema = z.union([legacyTransitionSchema, legacyTransitionSchema.extend(namespace)])
+const assignmentSchema = z.union([legacyAssignmentSchema, legacyAssignmentSchema.extend(namespace)])
+const readSchema = z.union([legacyReadSchema, legacyReadSchema.extend(namespace)])
+const listSchema = z.union([legacyListSchema, legacyListSchema.extend(namespace)])
+const version = (body: object) =>
+  'contractVersion' in body && body.contractVersion === 'token-supply-chain/1'
+    ? { contractVersion: 'token-supply-chain/1' as const }
+    : {}
 function id(params: RouteParams, key: string) {
   const parsed = uuid.safeParse(params[key])
   if (!parsed.success) throw new PlatformError('MALFORMED_REQUEST')
@@ -91,7 +101,11 @@ export function createDecisionReviewRoutes(
           if (!c.transaction) throw new PlatformError('INTEGRITY_VIOLATION')
           await service.authorizeReplay(
             c,
-            { ...target(c.params, c.body.dataMode), requestId: id(c.params, 'requestId') },
+            {
+              ...target(c.params, c.body.dataMode),
+              ...version(c.body),
+              requestId: id(c.params, 'requestId'),
+            },
             c.transaction,
           )
           if (c.body.assigneeUserId)
@@ -141,12 +155,13 @@ export function createDecisionReviewRoutes(
         route: base + '/:requestId',
         requires: ['database', 'auth'],
         handle: async (c) => {
-          const { dataMode } = query(c.request, readSchema)
+          const { dataMode, ...input } = query(c.request, readSchema)
           return {
             status: 200,
             headers: { 'Cache-Control': 'private, no-store' },
             body: await service.read(await context(c.requestId), {
               ...target(c.params, dataMode),
+              ...input,
               requestId: id(c.params, 'requestId'),
             }),
           }
@@ -196,6 +211,7 @@ export function createDecisionReviewRoutes(
               ...target(c.params, c.body.dataMode),
               requestId: id(c.params, 'requestId'),
               state: c.body.state,
+              ...version(c.body),
             },
             c.transaction,
           )

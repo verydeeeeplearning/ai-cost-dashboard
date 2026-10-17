@@ -1,0 +1,27 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/public-macro.test.ts (1 test | 1 failed) 41650ms
+   × 정상 ECOS capture와 명시 고정 현금흐름 정책을 읽고 새 평가에서도 이전 정책 선택을 보존합니다 33503ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/public-macro.test.ts > 정상 ECOS capture와 명시 고정 현금흐름 정책을 읽고 새 평가에서도 이전 정책 선택을 보존합니다
+Error: Test timed out in 30000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ test/integration/http/enterprise/public-macro.test.ts:14:1
+     12|   await f?.close()
+     13| })
+     14| it('정상 ECOS capture와 명시 고정 현금흐름 정책을 읽고 새 평가에서도 이전 정책 선택을 보존합니다', async…
+       | ^
+     15|   const s = f.selection,
+     16|     org = { organizationId: s.organizationId }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  05:53:38
+   Duration  53.76s (tests 78%, transform 17%, import 5%)
+

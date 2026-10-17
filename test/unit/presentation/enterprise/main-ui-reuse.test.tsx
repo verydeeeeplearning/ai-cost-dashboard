@@ -104,7 +104,7 @@ describe('전사 화면의 Main 공통 탭 연결', () => {
         <PortfolioScreen {...props} />
       </>,
     )
-    const lists = screen.getAllByRole('tablist', { name: '합성 근거 자료 종류' })
+    const lists = screen.getAllByRole('tablist', { name: '근거 자료 종류' })
     const second = within(lists[1]!)
     const cost = second.getByRole('tab', { name: /원가·계약/ })
     cost.focus()

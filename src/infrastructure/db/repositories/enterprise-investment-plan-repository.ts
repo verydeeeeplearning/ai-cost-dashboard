@@ -25,6 +25,8 @@ import {
   sameInvestmentId,
 } from './investment-repository-support'
 import { DrizzleEnterpriseCommercialContractRepository } from './enterprise-commercial-contract-repository'
+import { readOwnedPlanningEvidence } from './owned-planning-evidence'
+import type { EnterpriseSourceUse } from '@/domain/enterprise/source-rights'
 /** 소비·자본은 불변 개정·scope FK·head CAS와 별도 사건 claim으로 보존한다. */
 export class DrizzleEnterpriseInvestmentPlanRepository implements InvestmentPlanRepository {
   constructor(
@@ -41,7 +43,18 @@ export class DrizzleEnterpriseInvestmentPlanRepository implements InvestmentPlan
     refs: readonly EnterpriseEvidenceRef[],
     targetRevisionId: string,
     writing: boolean,
+    ownedPlanning = false,
+    uses: readonly EnterpriseSourceUse[] = writing ? ['read', 'store', 'process'] : ['read'],
   ) {
+    if (
+      ownedPlanning &&
+      scope.dataMode === 'demo' &&
+      refs.every((ref) => ref.scope === 'organization' && ref.dataType === 'user_assumption')
+    ) {
+      if (!this.evidence) throw new PlatformError('UNSUPPORTED_SCHEMA_VERSION')
+      await readOwnedPlanningEvidence(this.database, this.evidence, scope, refs, uses, this.now())
+      return
+    }
     for (const ref of refs) {
       if (ref.scope === 'public') continue
       assertSameEnterpriseScope(scope, ref)
@@ -66,12 +79,7 @@ export class DrizzleEnterpriseInvestmentPlanRepository implements InvestmentPlan
         binding.applicability,
       ])
         assertSameEvidenceContext(context, value.context)
-      await this.evidence.requireCurrentRights(
-        context,
-        binding.source.id,
-        writing ? ['read', 'store', 'process'] : ['read'],
-        this.now(),
-      )
+      await this.evidence.requireCurrentRights(context, binding.source.id, uses, this.now())
     }
   }
   insertCapitalPlan(identity: BusinessService) {
@@ -103,7 +111,17 @@ export class DrizzleEnterpriseInvestmentPlanRepository implements InvestmentPlan
   getConsumption(scope: EnterpriseScope, id: string) {
     return readInvestmentIdentity(this.database, 'enterprise_contract_consumptions', scope, id)
   }
-  async getCapitalRevision(scope: EnterpriseScope, id: string) {
+  getCapitalRevision(scope: EnterpriseScope, id: string) {
+    return this.readCapitalRevision(scope, id, ['read'])
+  }
+  getCapitalRevisionForProcessing(scope: EnterpriseScope, id: string) {
+    return this.readCapitalRevision(scope, id, ['read', 'process', 'internal_report'])
+  }
+  private async readCapitalRevision(
+    scope: EnterpriseScope,
+    id: string,
+    uses: readonly EnterpriseSourceUse[],
+  ) {
     const row = (
       await this.database.execute(
         sql`select * from enterprise_capital_plan_revisions where id=${id} and organization_id=${scope.organizationId} and data_mode=${scope.dataMode}`,
@@ -120,6 +138,8 @@ export class DrizzleEnterpriseInvestmentPlanRepository implements InvestmentPlan
       ],
       value.id,
       false,
+      value.plan.confidence === 'hypothesis',
+      uses,
     )
     return value
   }
@@ -157,6 +177,7 @@ export class DrizzleEnterpriseInvestmentPlanRepository implements InvestmentPlan
       ],
       revision.id,
       true,
+      revision.plan.confidence === 'hypothesis',
     )
     if (revision.plan.confidence === 'confirmed')
       throw new PlatformError(

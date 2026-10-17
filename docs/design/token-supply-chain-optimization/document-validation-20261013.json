@@ -1,0 +1,327 @@
+{
+  "schemaVersion": "tso-design-document-validation/2",
+  "asOf": "2026-10-13",
+  "status": "current_scope_document_checks_passed_not_runtime",
+  "scopeAuthority": "scope-decisions.json",
+  "independentViews": [
+    "reviews/enterprise-value.md",
+    "reviews/operating-burden.md",
+    "reviews/decision-ux.md"
+  ],
+  "finalIntegrationReview": "08-design-review-and-open-decisions.md",
+  "counts": {
+    "currentDesignMarkdown": 10,
+    "independentViewReports": 3,
+    "inputJSON": 5,
+    "originalFeatureIds": 16,
+    "currentCoreResponsibilities": 9,
+    "mergedCandidates": 4,
+    "excludedNewCandidates": 2,
+    "reuseExistingOnly": 1,
+    "analysisPresentationPurposes": 7,
+    "existingSurfaces": 7,
+    "researchQuestions": 24,
+    "activeQuestions": 14,
+    "partialQuestions": 7,
+    "outOfNewScopeQuestions": 3,
+    "newHTTPProposals": 4,
+    "sourceInventoryFamilies": 12,
+    "activeAcceptance": 64,
+    "retiredAcceptance": 16,
+    "originalAcceptanceIds": 80,
+    "commonGuardrails": 16,
+    "traceCsvRows": 16,
+    "numericDesignChecks": 16,
+    "localLinks": 119,
+    "anchors": 6,
+    "sourceLines": 0,
+    "fencedJSON": 0
+  },
+  "checks": [
+    {
+      "check": "9_core_16_original_dispositions",
+      "passed": true
+    },
+    {
+      "check": "7_presentations_no_per_feature_chart_mandate",
+      "passed": true
+    },
+    {
+      "check": "7_existing_surfaces",
+      "passed": true
+    },
+    {
+      "check": "4_new_APIs_existing_requirement_X01",
+      "passed": true
+    },
+    {
+      "check": "24_questions_truthful_14_active_7_partial_3_out",
+      "passed": true
+    },
+    {
+      "check": "64_planned_16_retired_original80IDs",
+      "passed": true
+    },
+    {
+      "check": "current_acceptance_references_common16",
+      "passed": true
+    },
+    {
+      "check": "07_all64_actions_expected_match_JSON",
+      "passed": true
+    },
+    {
+      "check": "aggregate_only_cache_expiry_guardrails",
+      "passed": true
+    },
+    {
+      "check": "dependency_DAG_no_new_validation_plan",
+      "passed": true
+    },
+    {
+      "check": "CSV16_trace_rows_with9_current_owners",
+      "passed": true
+    },
+    {
+      "check": "12_source_inventory_scoped_no_full_activation",
+      "passed": true
+    },
+    {
+      "check": "mode_adapter_source_axes",
+      "passed": true
+    },
+    {
+      "check": "3_demo_workloads_11E_5V",
+      "passed": true
+    },
+    {
+      "check": "original_ZIP_SHA256_preserved",
+      "passed": true
+    },
+    {
+      "check": "15_original_file_bytes_and80criteria",
+      "passed": true
+    },
+    {
+      "check": "18_product_invariants_unchanged",
+      "passed": true
+    },
+    {
+      "check": "V01_V05_numeric_fixtures_unchanged",
+      "passed": true
+    },
+    {
+      "check": "16_current_numeric_design_checks",
+      "passed": true
+    },
+    {
+      "check": "10_design_docs_3_independent_views",
+      "passed": true
+    },
+    {
+      "check": "current_links_JSON_examples_encoding",
+      "passed": true,
+      "detail": {
+        "localLinks": 119,
+        "anchors": 6,
+        "sourceLines": 0,
+        "fencedJSON": 0
+      }
+    },
+    {
+      "check": "design_docs_no_trailing_whitespace",
+      "passed": true
+    }
+  ],
+  "numericChecks": [
+    {
+      "oracle": "V01_direct_joint_all_attempts_reconciled_credit",
+      "passed": true
+    },
+    {
+      "oracle": "V02_token_subsets_unrounded_cost",
+      "passed": true
+    },
+    {
+      "oracle": "V03_zero_denominator_null",
+      "passed": true
+    },
+    {
+      "oracle": "V04_integer_resource_power_boundary",
+      "passed": true
+    },
+    {
+      "oracle": "V05_tri_state_feasibility_unknown_packet",
+      "passed": true
+    },
+    {
+      "oracle": "E01",
+      "passed": true
+    },
+    {
+      "oracle": "E02",
+      "passed": true
+    },
+    {
+      "oracle": "E03",
+      "passed": true
+    },
+    {
+      "oracle": "E04",
+      "passed": true
+    },
+    {
+      "oracle": "E06",
+      "passed": true
+    },
+    {
+      "oracle": "E07",
+      "passed": true
+    },
+    {
+      "oracle": "E08",
+      "passed": true
+    },
+    {
+      "oracle": "E09",
+      "passed": true
+    },
+    {
+      "oracle": "E10",
+      "passed": true
+    },
+    {
+      "oracle": "E11",
+      "passed": true
+    },
+    {
+      "oracle": "E12",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "fileManifest": [
+    {
+      "path": "01-product-and-decision-contracts.md",
+      "bytes": 17311,
+      "sha256": "16f886ba168464135d77d4f58a890d3292371ab6ec306259def08037c0fd4dc6"
+    },
+    {
+      "path": "02-screen-and-interaction-design.md",
+      "bytes": 46596,
+      "sha256": "ae296543ec00616df6f5b94cf69ccee54f1b6cdf0f0ff7a0d9969d0ea083f2d5"
+    },
+    {
+      "path": "03-data-and-evidence-contracts.md",
+      "bytes": 30133,
+      "sha256": "ef95bbb50cd237632b3b033fd2dc95023b4253a0a7b3c30e1398a9e29233d7ee"
+    },
+    {
+      "path": "04-decision-calculation-spec.md",
+      "bytes": 54414,
+      "sha256": "718394ef6af8f5f5b49cbad1b3c5ceccf266c1d12c763c47a20dda439496737e"
+    },
+    {
+      "path": "05-api-storage-state-security.md",
+      "bytes": 23303,
+      "sha256": "9dfcb4eb084ff9312a600da32c7c2498bcf14793126e1403c6cf24c16b03914d"
+    },
+    {
+      "path": "06-synthetic-scenario-and-validation.md",
+      "bytes": 18338,
+      "sha256": "c28b1995ec62da3c6f4af8bc4ed873eaa1906f4385fd3d9b67af6a150a50e424"
+    },
+    {
+      "path": "07-delivery-traceability-acceptance.md",
+      "bytes": 49221,
+      "sha256": "60f3b8d8f662aebe23514facc25c408d83c09f042575cf0dba25d20dd18f2876"
+    },
+    {
+      "path": "08-design-review-and-open-decisions.md",
+      "bytes": 13525,
+      "sha256": "5ebd94b47f40856e458914308e2e568626a260cdd0bc46b9306920cce80111bf"
+    },
+    {
+      "path": "09-enterprise-scope-reduction.md",
+      "bytes": 12669,
+      "sha256": "21768737391a59b44a1ddb75fe847d53d90b5c9acc9125666c9bb561ef4bff97"
+    },
+    {
+      "path": "acceptance.json",
+      "bytes": 106743,
+      "sha256": "50a3ebec1b89aa51b2d3a2664cc4315e6c23903d6b2b54051d932dbf7caa75c0"
+    },
+    {
+      "path": "design-coverage.csv",
+      "bytes": 7522,
+      "sha256": "4a40cf07db7cbacd1712eab136c04bb089f56a453e6538d1bd0ae242cc4ef4cf"
+    },
+    {
+      "path": "history/20261013-full-design-v1.zip",
+      "bytes": 169027,
+      "sha256": "73ea836418b77d49ea2304d30bd30f621c5488cf7d7ab9a3b4cd498d56ee3b9a"
+    },
+    {
+      "path": "history/README.md",
+      "bytes": 832,
+      "sha256": "89c88c01c33d3de797f1a0f8d22be762bdfc4c47a3aa240e277cdb2517c920af"
+    },
+    {
+      "path": "README.md",
+      "bytes": 9800,
+      "sha256": "719694ad1fb5c53bac4f2a1caba39bec20077eb230137b800b6aa3fa9099b0d0"
+    },
+    {
+      "path": "reviews/decision-ux.md",
+      "bytes": 15166,
+      "sha256": "f4657787628795859b7ac0c710afc859c2e7e5673b41e4b430839c95d5ba68dd"
+    },
+    {
+      "path": "reviews/enterprise-value.md",
+      "bytes": 13575,
+      "sha256": "c918037f5013473632e31d34c6fa9b1d1abd172318a2ff257aa10ddfeef6b1b3"
+    },
+    {
+      "path": "reviews/operating-burden.md",
+      "bytes": 13068,
+      "sha256": "d41a1ed28841dfbf8cd9e489d65b8947e9fee2a747bb474b797ffbf580dd1d5e"
+    },
+    {
+      "path": "scope-decisions.json",
+      "bytes": 5984,
+      "sha256": "04024439a1d03a25b5444a5a8b8a99ff0656b3eb35691bd8d6dd19f55339bc2d"
+    },
+    {
+      "path": "source-contracts.json",
+      "bytes": 28196,
+      "sha256": "3f07cdd35f31d19cf3a923296792534822479830870bb79c0a3ef31a6459926e"
+    },
+    {
+      "path": "synthetic-scenarios.json",
+      "bytes": 6928,
+      "sha256": "3603f1769cd77fb5548213c4aeadd11f51caf6b0a27e3946036272f0f93d522d"
+    },
+    {
+      "path": "ux-spec.json",
+      "bytes": 62420,
+      "sha256": "72f670c47e2e62960b77ae3cc26bd2a8bc7e52c4ab08eb8c20757122e6ffc8e9"
+    }
+  ],
+  "verificationBoundary": {
+    "productCodeChangedByScopeTrim": false,
+    "productTestsRun": false,
+    "buildRun": false,
+    "browserOrServerRun": false,
+    "customerConnection": false,
+    "newSourceCalls": false,
+    "physicalDbMigration": false,
+    "pushDeployment": false,
+    "trialArchiveDeletedOrCapChanged": false
+  },
+  "limitations": [
+    "Independent views are design inferences, not observed customer frequency or measured savings.",
+    "Numeric cases are design oracles, not engine execution.",
+    "Acceptance remains planned and original/product records are preserved.",
+    "Narrow result binding, draft-input codecs and current source conditions still require implementation and verification."
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "utc": "2026-10-15T17:05:21.403608+00:00",
+  "reason": "오프라인 권리 만료의 시간대 비교를 회귀 시험으로 재현해 실제 시각 비교로 수정했습니다. 해당 broad-run의 data-sync 시험은 수정 전 아직 실행되지 않았습니다. 최종 보고서에서 시작/종료 소스 차이를 구분합니다.",
+  "changes": [
+    {
+      "path": "src/infrastructure/enterprise/presentation-operating-inputs.ts",
+      "before": "d8fcda72487bb385c0ed5a90a51466125da4f037249c57dddaf8d2eef3fb95a4",
+      "after": "9f127d5f8112cf40121d73c5984b00322cb1940031b71b4b3642292b7bb8e92d",
+      "pipelineOwned": false
+    },
+    {
+      "path": "src/infrastructure/enterprise/presentation-service-seed.ts",
+      "before": "a9f8297f3cc8589e4ee73a42397ca0f4969e60375ca4dfa325c789b974e24662",
+      "after": "e9f2248657b58331d493e5573662f3bbfafc2e96f8d36770cf6ec87595bde498",
+      "pipelineOwned": false
+    },
+    {
+      "path": "src/infrastructure/reference-data/local-reference-manifest.ts",
+      "before": "d1315621520237a856576a21dff44d836547818264ba0228ceb6db48a92484fa",
+      "after": "b20c013d8059ee9c8aad224a783e5b1627ed4accc9e8802c24d57517fc9c0b2b",
+      "pipelineOwned": true
+    },
+    {
+      "path": "test/unit/application/enterprise/presentation-cases.test.ts",
+      "before": "6c07b5aecd0fdde6c8f85eb019f31451478978c481b246dcc4c640eefd471209",
+      "after": "272840b69630e44ea32f2bc895401bb7c9beb7a2853ba7dcf2d363fd7f9c83f2",
+      "pipelineOwned": false
+    },
+    {
+      "path": "test/unit/infrastructure/enterprise/presentation-operating-inputs.test.ts",
+      "before": "be7acb78793f25c7292a20d545a90df6bfe5434385339beb51d37576cb2e3a68",
+      "after": "61dc319d8f1c5ac42b52bd5cb41db778ce7f003e39603bb96a8fd93f685e9d08",
+      "pipelineOwned": false
+    },
+    {
+      "path": "test/unit/infrastructure/reference-data/data-sync.test.ts",
+      "before": "8ff149a3bd20ca23609060fbbb46860cdd5797b3d4a62dc49f5dcd028780edc6",
+      "after": "422b6152fc429301fa8def0eedeebb2ac14f2510bfc85429adb9ed4a71f78fd9",
+      "pipelineOwned": true
+    }
+  ],
+  "affectedBroadTestExecutedBeforeFix": false
+}

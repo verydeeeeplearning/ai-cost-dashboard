@@ -1,0 +1,106 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/application/enterprise/supply-chain-analysis-job.test.ts (3 tests | 1 failed) 68ms
+   ❯ 기존 lease를 재사용하는 공급망 초안 작업 (3)
+     × omitted를 정규화 중 []로 바꾸지 않고 같은 key의 explicit[] 변경은 거부합니다 48ms
+ ❯ |node| test/unit/application/enterprise/resolve-supply-chain-analysis-job.test.ts (5 tests | 3 failed) 50ms
+   ❯ 초안의 기존 등록 공급안 자동 참조 (3)
+     × omitted는 같은 현재 head의 저장된 IDs만 다시 확인하고 실제 fixed input에 고정합니다 11ms
+     × 명시 []는 저장된 IDs를 사용하지 않고 explicit selector로 고정합니다 6ms
+     × 다른 head와 저장 job 부재는 자동 공급안을 만들어 넣지 않습니다 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/application/enterprise/resolve-supply-chain-analysis-job.test.ts > 초안의 기존 등록 공급안 자동 참조 > omitted는 같은 현재 head의 저장된 IDs만 다시 확인하고 실제 fixed input에 고정합니다
+AssertionError: expected [ [] ] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+  [
+-   [
+-     "11111111-1111-4111-8111-000000000300",
+-   ],
++   [],
+  ]
+
+ ❯ test/unit/application/enterprise/resolve-supply-chain-analysis-job.test.ts:91:24
+     89|     const f = await setup()
+     90|     const fixed = await f.resolver.prepare(f.context, f.input)
+     91|     expect(f.selected).toEqual([[uid(300)]])
+       |                        ^
+     92|     expect(fixed).toMatchObject({ scenarioIds: [uid(300)], scenarioSel…
+     93|     expect(f.latest).toHaveBeenCalledWith(f.input.scope, { caseId: f.i…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |node| test/unit/application/enterprise/resolve-supply-chain-analysis-job.test.ts > 초안의 기존 등록 공급안 자동 참조 > 명시 []는 저장된 IDs를 사용하지 않고 explicit selector로 고정합니다
+AssertionError: expected { …(18) } to match object { scenarioIds: [], …(1) }
+(29 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "scenarioIds": [],
+-   "scenarioSelection": "explicit",
+  }
+
+ ❯ test/unit/application/enterprise/resolve-supply-chain-analysis-job.test.ts:101:19
+     99|     expect(f.selected).toEqual([[]])
+    100|     expect(f.latest).not.toHaveBeenCalled()
+    101|     expect(fixed).toMatchObject({ scenarioIds: [], scenarioSelection: …
+       |                   ^
+    102|   })
+    103|   it('다른 head와 저장 job 부재는 자동 공급안을 만들어 넣지 않습니다', async () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |node| test/unit/application/enterprise/resolve-supply-chain-analysis-job.test.ts > 초안의 기존 등록 공급안 자동 참조 > 다른 head와 저장 job 부재는 자동 공급안을 만들어 넣지 않습니다
+AssertionError: expected { …(18) } to match object { scenarioIds: [], …(1) }
+(29 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "scenarioIds": [],
+-   "scenarioSelection": "automatic",
+  }
+
+ ❯ test/unit/application/enterprise/resolve-supply-chain-analysis-job.test.ts:108:21
+    106|       const fixed = await f.resolver.prepare(f.context, f.input)
+    107|       expect(f.selected).toEqual([[]])
+    108|       expect(fixed).toMatchObject({ scenarioIds: [], scenarioSelection…
+       |                     ^
+    109|       expect(f.getRevision).not.toHaveBeenCalled()
+    110|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  |node| test/unit/application/enterprise/supply-chain-analysis-job.test.ts > 기존 lease를 재사용하는 공급망 초안 작업 > omitted를 정규화 중 []로 바꾸지 않고 같은 key의 explicit[] 변경은 거부합니다
+AssertionError: expected { scope: { …(2) }, …(7) } to not have property "scenarioIds"
+
+- Expected:
+undefined
+
++ Received:
+[]
+
+ ❯ test/unit/application/enterprise/supply-chain-analysis-job.test.ts:70:31
+     68|     const queued = await f.jobs.enqueue(f.context, f.request)
+     69|     const calls: readonly unknown[][] = f.prepare.mock.calls
+     70|     expect(calls[0]?.[1]).not.toHaveProperty('scenarioIds')
+       |                               ^
+     71|     await expect(f.jobs.enqueue(f.context, { ...f.request, scenarioIds…
+     72|     expect((await f.jobs.enqueue(f.context, f.request)).job.jobId).toB…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  4 failed | 4 passed (8)
+   Start at  06:52:38
+   Duration  1.70s (transform 58%, import 33%, tests 8%, worker 1%)
+

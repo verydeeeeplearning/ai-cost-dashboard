@@ -1,0 +1,123 @@
+{
+  "journey": "CJ07",
+  "case": "CS-G01",
+  "stage": "corrected-import",
+  "preview": {
+    "status": 201,
+    "value": {
+      "import": {
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "dataMode": "demo",
+        "serviceId": "f59f2042-946e-42fb-b5b1-2c96aa2d4d46",
+        "definitionRevisionId": "8b768176-e372-4738-9ddd-a2b7e3758bda",
+        "measurementKind": "quality",
+        "sourceHash": "d620dedcae8d0aa6187610f5c46a11e494bc399fe2be43ba5e7876d7e9703de0",
+        "mappingRevisionId": "010e2747-1858-8a9d-ad2d-f71ee228798f",
+        "period": {
+          "start": "2026-09-01T00:00:00+09:00",
+          "end": "2026-10-01T00:00:00+09:00",
+          "timeZone": "Asia/Seoul"
+        },
+        "populationId": "828ed404-1d8e-46c2-ae1e-8bdd94d52d64:U01:2026-09",
+        "unit": "request",
+        "cohort": {
+          "cohortId": "828ed404-1d8e-46c2-ae1e-8bdd94d52d64:U01:2026-09",
+          "basis": "cohort_complete",
+          "closed": true,
+          "observedUntil": "2026-10-01T00:00:00+09:00",
+          "expectedPopulationCount": "20000"
+        },
+        "datumBasis": "assumed",
+        "provenance": {
+          "sourceKind": "user_assumption",
+          "syntheticDependency": true
+        },
+        "completeness": {
+          "kind": "complete"
+        },
+        "records": [
+          {
+            "sourceRecordKey": "U01:2026-09:quality",
+            "serviceId": "f59f2042-946e-42fb-b5b1-2c96aa2d4d46",
+            "definitionRevisionId": "8b768176-e372-4738-9ddd-a2b7e3758bda",
+            "populationId": "828ed404-1d8e-46c2-ae1e-8bdd94d52d64:U01:2026-09",
+            "period": {
+              "start": "2026-09-01T00:00:00+09:00",
+              "end": "2026-10-01T00:00:00+09:00",
+              "timeZone": "Asia/Seoul"
+            },
+            "occurredAt": "2026-09-30T14:59:59.999Z",
+            "kind": "quality",
+            "evaluationStage": "joint_quality_slo",
+            "populationCount": "20000",
+            "eligibleCount": "20000",
+            "missingCount": "0",
+            "qualityPassedCount": "19200",
+            "sloPassedCount": "20000",
+            "jointPassedCount": "19200",
+            "jointBasis": "direct_joint",
+            "sampleMethod": "full_population"
+          }
+        ],
+        "id": "d83b2677-3b8a-4473-a9b8-d99da62a448f",
+        "sourceRevisionId": "5a831222-bd39-4eb4-b9d6-65236ab3376b",
+        "parserVersion": "enterprise-measurement-json/1",
+        "capture": {
+          "mode": "stored",
+          "sourceLocation": "업무 실적 입력",
+          "storageLocation": "measurement-import:d83b2677-3b8a-4473-a9b8-d99da62a448f",
+          "bodyStored": true,
+          "rawBytesHash": "d620dedcae8d0aa6187610f5c46a11e494bc399fe2be43ba5e7876d7e9703de0",
+          "capturedAt": "2026-10-16T08:49:43.874Z",
+          "mimeType": "application/json",
+          "encoding": "utf-8",
+          "byteLength": 633
+        },
+        "rights": {
+          "id": "f926957e-cb29-46cc-b4ab-4bdeef89d4fc",
+          "entityId": "219d187e-9d95-4773-9c70-7027c557142f",
+          "revisionNo": 1,
+          "parentRevisionId": null,
+          "schemaVersion": 1,
+          "payloadHash": "dd5c8b15dc556328120c97905d9749c28db0d3a366ee4531d1e76a43c77a498a",
+          "createdAt": "2026-10-16T04:52:23.916Z",
+          "createdBy": "00000000-0000-4000-8000-000000000101",
+          "sourceKind": "user_assumption",
+          "sourceRevisionId": "5a831222-bd39-4eb4-b9d6-65236ab3376b",
+          "checkedAt": "2026-10-16T04:52:23.916Z",
+          "evidenceLocation": "document:presentation:da23d4d5be459f959921848f1a72a7f6",
+          "permissions": {
+            "read": "allowed",
+            "store": "allowed",
+            "process": "allowed",
+            "internal_report": "allowed",
+            "external_report": "allowed",
+            "redistribute": "allowed"
+          },
+          "validFrom": null,
+          "validUntil": null,
+          "attribution": "한빛서비스 계획 입력",
+          "restrictions": [
+            "자체 작성한 계획 입력에만 적용합니다. 외부 자료나 실제 고객 원문 이용권을 포함하지 않습니다."
+          ]
+        },
+        "state": "preview",
+        "generation": 0,
+        "validationHash": null,
+        "createdAt": "2026-10-16T08:49:43.874Z",
+        "createdBy": "00000000-0000-4000-8000-000000000101",
+        "errors": []
+      },
+      "outcomeConfirmed": false,
+      "syntheticDependency": true
+    }
+  },
+  "validation": {
+    "status": 200,
+    "value": {
+      "importId": "d83b2677-3b8a-4473-a9b8-d99da62a448f",
+      "generation": 1,
+      "validationHash": "22d699dc1bdea58bd5b65fe92fe19d29f27c7022206b5f5c481288215efac5ad"
+    }
+  }
+}

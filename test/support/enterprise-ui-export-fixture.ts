@@ -1,3 +1,4 @@
+import { enterpriseUiPort } from './enterprise-ui-runtime-paths'
 // 통합 b1333cd의 합성 고정 fixture를 UI 전용 DB 경로로 복제했습니다. 원본은 수정하지 않습니다.
 import { randomUUID } from 'node:crypto'
 import { createEnterpriseTestPglite } from './enterprise-test-storage'
@@ -205,7 +206,7 @@ export async function createUiExportFixture() {
       recordObservationAudit: recordEnterpriseObservationAudit,
     }
     const parsed = parsePlatformConfig({
-      DATABASE_URL: 'postgresql://postgres@localhost:3188/postgres?sslmode=disable',
+      DATABASE_URL: `postgresql://postgres@localhost:${enterpriseUiPort(3188)}/postgres?sslmode=disable`,
       NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: 'pk_test_fixture',
       CLERK_SECRET_KEY: 'sk_test_fixture',
     })

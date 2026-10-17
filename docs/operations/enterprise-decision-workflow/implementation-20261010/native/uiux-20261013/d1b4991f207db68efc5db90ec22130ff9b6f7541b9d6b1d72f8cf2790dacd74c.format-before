@@ -1,0 +1,68 @@
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
+import { defineConfig } from '@playwright/test'
+import { enterpriseUiHostname, enterpriseUiOrigin } from '../../test/support/enterprise-ui-runtime-paths'
+import main from '../../playwright.config'
+import demo from '../../test/support/enterprise-ui-playwright.config'
+import security from '../../test/support/enterprise-evidence-security-playwright.config'
+import evidence from '../../test/support/enterprise-evidence-acceptance-playwright.config'
+import shares from '../../test/support/enterprise-local-share-playwright.config'
+import exportConfig from '../../test/support/enterprise-ui-export-playwright.config'
+import final from '../../test/support/enterprise-ui-final-playwright.config'
+import server from '../../test/support/enterprise-ui-server-playwright.config'
+import serverDemo from '../../test/support/enterprise-ui-server-demo-playwright.config'
+import v6 from '../../test/support/enterprise-ui-v6v7-playwright.config'
+import native from '../../test/support/enterprise-ui-j01-playwright.config'
+import canonical from '../../test/support/enterprise-ui-canonical-playwright.config'
+import lineage from '../../test/support/enterprise-ui-lineage-playwright.config'
+import billing from '../../test/support/enterprise-ui-j07-playwright.config'
+import materials from '../../test/support/enterprise-ui-j08-material-playwright.config'
+import fullFollowup from '../../test/support/enterprise-ui-j07-j08-native-playwright.config'
+import counter from '../../test/support/enterprise-ui-counter-shared-playwright.config'
+
+const root = process.cwd()
+const plan = JSON.parse(readFileSync(process.env.TSC_FIXTURE_PLAN!, 'utf8'))
+const stage = plan.stages.find((item: { name: string }) => item.name === process.env.TSC_FIXTURE_STAGE)
+assert.ok(stage, '배정된 전용 stage가 필요합니다.')
+assert.equal(stage.root, process.env.TSC_FIXTURE_STAGE_ROOT)
+assert.equal(plan.requiredCount, 380)
+const hostname = enterpriseUiHostname()
+assert.equal(stage.env.ENTERPRISE_UI_SERVER_HOSTNAME, hostname)
+assert.equal(stage.env.ENTERPRISE_UI_NEXT_HTTP, process.env.ENTERPRISE_UI_NEXT_HTTP)
+assert.equal(String(stage.port), process.env.ENTERPRISE_UI_SERVER_PORT)
+const bases = { main, api: main, demo, security, evidence, shares, exports: exportConfig, final, server,
+  'server-demo': serverDemo, v6, native, canonical, lineage, billing, materials,
+  'full-followup': fullFollowup, counter, disabled: v6 }
+assert.ok(Object.hasOwn(bases, stage.name))
+const base = bases[stage.name as keyof typeof bases]
+const selectedFile = process.env.TSC_FIXTURE_FILE || null
+const rows = plan.rows.filter((row: { stage: string; file: string }) =>
+  row.stage === stage.name && (!selectedFile || row.file === selectedFile))
+assert.ok(rows.length, '선택한 원 파일은 해당 stage에 배정돼 있어야 합니다.')
+const files = [...new Set<string>(rows.map((row: { file: string }) => row.file))]
+const escape = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+const titles = new RegExp('(?:' + rows.map((row: { title: string }) => escape(row.title)).join('|') + ')$')
+assert.ok(main.projects)
+const projects = main.projects.filter((project) => rows.some((row: { project: string }) => row.project === project.name))
+assert.ok(files.length && projects.length)
+
+export default defineConfig({
+  ...base,
+  testDir: resolve(root, 'test/e2e'),
+  testMatch: files,
+  // 기존 config의 겹치는 testMatch를 원 380 ID의 정확한 문맥으로 분할합니다.
+  grep: titles,
+  fullyParallel: false,
+  workers: 1,
+  retries: 0,
+  projects,
+  webServer: undefined,
+  outputDir: resolve(stage.root, 'browser'),
+  reporter: [['list'], ['json', { outputFile: resolve(stage.root, 'playwright-results.json') }]],
+  use: { ...base.use, baseURL: enterpriseUiOrigin(stage.port),
+    ...(stage.env.ENTERPRISE_UI_NEXT_HTTP === 'true' ? {
+      extraHTTPHeaders: { ...base.use?.extraHTTPHeaders, 'x-ui-next-http': '1' },
+    } : {}),
+  },
+})

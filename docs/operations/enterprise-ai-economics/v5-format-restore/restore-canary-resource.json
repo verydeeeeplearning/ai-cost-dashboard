@@ -4,15 +4,15 @@
   "data": "synthetic demo",
   "ordinaryReader": "reject",
   "oracle": "restore must reject strict invalid payload",
-  "restoreAccepted": true,
-  "status": "FAIL",
-  "error": null,
+  "restoreAccepted": false,
+  "status": "PASS",
+  "error": "INTEGRITY_VIOLATION",
   "outerSnapshot": {
     "schema": "public",
     "name": "enterprise_resource_pool_revisions",
     "count": 1,
-    "contentHash": "b5d3b2dc7bf5c525094487d129b0f0d1e59779e48c4b47d40f1143913eead7c0"
+    "contentHash": "aa14b839ea59dbf3bf813da734a1b9c9d77fe19290198df6c9f6cf25b71049c1"
   },
-  "archiveHash": "8a0ab3977a35504b84c72a79a813f181cf1e085ad59b11513865a2aec3a151c4",
+  "archiveHash": "660a11ce3542e0394846813cb5d62be3e3adbc5f42ad9ab4391500277e2a49e3",
   "boundary": "own in-memory PGlite; no product SQL or common backup code changes"
 }

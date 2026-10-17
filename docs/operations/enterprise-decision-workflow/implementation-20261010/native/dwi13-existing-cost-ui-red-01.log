@@ -1,0 +1,32 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |dom| test/unit/presentation/enterprise/decision-workspace-electricity.test.tsx (5 tests | 1 failed) 631ms
+   × 이미 비용을 고정한 대안은 근거만 조회하고 추가 전력비를 별도 저장하지 않습니다 26ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/decision-workspace-electricity.test.tsx > 이미 비용을 고정한 대안은 근거만 조회하고 추가 전력비를 별도 저장하지 않습니다
+Error: expect(element).toBeDisabled()
+
+Received element is not disabled:
+  <button
+  class="_button_ab6d17"
+  type="button"
+/>
+ ❯ test/unit/presentation/enterprise/decision-workspace-electricity.test.tsx:139:67
+    137|   api.request = vi.fn()
+    138|   render(<DecisionWorkspaceElectricity api={api} view={view} canEvalua…
+    139|   expect(screen.getByRole('button', { name: '회사 전력 설정으로 새 평가' })).toBe…
+       |                                                                   ^
+    140|   expect(screen.getByRole('button', { name: '국내 전력 가정 확인' })).toBeEnab…
+    141|   expect(screen.getByText(/이미 비용을 고정한 대안/)).toBeInTheDocument()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  05:21:47
+   Duration  27.46s (environment 67%, setup 21%, import 6%, transform 4%, tests 2%)
+

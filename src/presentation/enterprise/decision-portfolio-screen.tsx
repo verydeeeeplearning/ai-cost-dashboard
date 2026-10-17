@@ -18,8 +18,9 @@ import {
   formatScreenAmount,
 } from './screen-primitives'
 import chart from '@/presentation/components/period-cost-chart.module.css'
-import shared from './screens.module.css'
 import styles from './decision-portfolio-screen.module.css'
+import acp from './acp-decision-review.module.css'
+import { stableEvaluationReference } from './portfolio-choice-draft'
 
 export interface DecisionPortfolioScreenProps {
   readonly dto: DecisionPortfolioView
@@ -29,6 +30,19 @@ export interface DecisionPortfolioScreenProps {
   readonly onRefresh: () => void
   readonly onNext?: () => void
   readonly onCheckAccess: () => Promise<void>
+}
+function evaluationLabel(
+  item: {
+    readonly id: string
+    readonly createdAt: string
+    readonly display: DecisionPortfolioEvaluationView['display']
+  },
+  ids: readonly string[],
+) {
+  return `${item.display.portfolioName} · ${item.display.period.start} ~ ${item.display.period.end} · ${item.display.period.timeZone} · 종료 제외 · 저장 ${item.createdAt} · 개정 ${item.display.portfolioRevisionNo} · 평가 ${stableEvaluationReference(item.id, ids)}`
+}
+function choiceLabel(choice: DecisionPortfolioEvaluationView['choices'][number], index: number) {
+  return `${choice.display.caseName} · ${choice.display.alternativeName} (후보 ${index + 1})`
 }
 const basisNames: Readonly<Record<string, string>> = {
   cash: '현금 지출',
@@ -192,17 +206,41 @@ function EvaluationGraphs({
   readonly onOpen: () => void
 }) {
   return (
-    <div className={shared.stack}>
+    <div className={acp.analysis}>
       <ScreenPanel title={title}>
+        <ScreenTable
+          label="조합의 선택 후보와 포함 조건"
+          headings={['후보', '선택', '포함 조건', '선행 의존']}
+        >
+          {evaluation.choices.map((choice, index) => (
+            <tr key={choice.id}>
+              <th scope="row">
+                <span className={styles.selectionText}>{choiceLabel(choice, index)}</span>
+              </th>
+              <td>{choice.selected ? '포함' : '제외'}</td>
+              <td>{choice.required ? '필수' : '선택 가능'}</td>
+              <td>
+                {choice.dependsOnChoiceIds
+                  .map((id) => {
+                    const dependency = evaluation.choices.findIndex((row) => row.id === id)
+                    return dependency < 0
+                      ? '근거에서 확인'
+                      : choiceLabel(evaluation.choices[dependency]!, dependency)
+                  })
+                  .join(', ') || '없음'}
+              </td>
+            </tr>
+          ))}
+        </ScreenTable>
         <p>
           {period(evaluation.g08.period)} · {evaluation.g08.currency} · 고정 평가
         </p>
         <p>
-          판정 {statuses[evaluation.document.result.status]} · 합성 의존{' '}
+          판정 {statuses[evaluation.document.result.status]} · 예시 입력 의존{' '}
           {evaluation.document.result.syntheticDependency ? '있음' : '없음'}
         </p>
         <Plot
-          label="G08 비용 기준별 계획 총액"
+          label="비용 기준별 계획 총액"
           onOpen={onOpen}
           rows={Object.entries(evaluation.g08.costs).map(([id, cost]) => ({
             id,
@@ -222,7 +260,27 @@ function EvaluationGraphs({
           추정하지 않습니다.
         </p>
       </ScreenPanel>
-      <ScreenPanel title="G09 공유 자원과 역할 시간">
+      <ScreenPanel title="공유 자원과 역할 시간">
+        <ScreenTable label="고정 제약 판정" headings={['제약', '판정', '사유']}>
+          {evaluation.g08.constraints.map((constraint, index) => (
+            <tr key={`${constraint.id}:${index}`}>
+              <th scope="row">
+                {constraintLabel(evaluation, constraint.id, constraint.reasonCode)}
+              </th>
+              <td>{statuses[constraint.status]}</td>
+              <td>
+                {constraint.reasonCode
+                  ? (reasons[constraint.reasonCode] ??
+                    '판정에 필요한 조건을 확인해야 합니다. 고정 근거에서 원문을 확인하세요.')
+                  : constraint.status === 'violated'
+                    ? '고정한 한도 또는 기준을 충족하지 못했습니다.'
+                    : constraint.status === 'feasible'
+                      ? '고정한 조건을 충족합니다.'
+                      : '판정에 필요한 조건을 확인해야 합니다.'}
+              </td>
+            </tr>
+          ))}
+        </ScreenTable>
         {evaluation.g09.resources.length === 0 && (
           <p>고정 평가에 연결한 공유 자원이 없습니다. 확보 용량은 미확인입니다.</p>
         )}
@@ -252,7 +310,7 @@ function EvaluationGraphs({
         ))}
         <ScreenTable
           label="자원 사용 원천 상태"
-          headings={['사용 구분', '원천 성격', '확인 범위', '합성 의존']}
+          headings={['사용 구분', '원천 성격', '확인 범위', '예시 입력 의존']}
         >
           {evaluation.g09.usageSources.map((source) => (
             <tr key={source.id}>
@@ -272,26 +330,6 @@ function EvaluationGraphs({
             <tr key={role}>
               <th scope="row">{role}</th>
               <td>{quantity(minutes, '분')}</td>
-            </tr>
-          ))}
-        </ScreenTable>
-        <ScreenTable label="고정 제약 판정" headings={['제약', '판정', '사유']}>
-          {evaluation.g08.constraints.map((constraint, index) => (
-            <tr key={`${constraint.id}:${index}`}>
-              <th scope="row">
-                {constraintLabel(evaluation, constraint.id, constraint.reasonCode)}
-              </th>
-              <td>{statuses[constraint.status]}</td>
-              <td>
-                {constraint.reasonCode
-                  ? (reasons[constraint.reasonCode] ??
-                    '판정에 필요한 조건을 확인해야 합니다. 고정 근거에서 원문을 확인하세요.')
-                  : constraint.status === 'violated'
-                    ? '고정한 한도 또는 기준을 충족하지 못했습니다.'
-                    : constraint.status === 'feasible'
-                      ? '고정한 조건을 충족합니다.'
-                      : '판정에 필요한 조건을 확인해야 합니다.'}
-              </td>
             </tr>
           ))}
         </ScreenTable>
@@ -327,17 +365,20 @@ export function DecisionPortfolioScreen({
   const selected = dto.evaluation,
     compare = dto.comparison?.evaluation,
     evidence = detail === 'selected' ? selected : detail === 'comparison' ? compare : null
+  const ids = [
+    ...dto.evaluations.items.map((item) => item.id),
+    ...(selected ? [selected.id] : []),
+    ...(compare ? [compare.id] : []),
+  ]
   const evaluationHref = (entry: DecisionPortfolioEvaluationView) =>
     `/enterprise/${dto.organizationId}/portfolios/${dto.portfolio.identity.id}/decision?${new URLSearchParams({ dataMode: dto.dataMode, evaluationId: entry.id, fingerprint: entry.document.fingerprint })}`
   return (
-    <div className={shared.stack}>
+    <div className={acp.surface}>
       <PageHeader
         title={dto.portfolio.revision.name}
         description="저장된 투자 조합의 비용·공유 자원·제약과 현재 선택·승인·배정을 확인합니다."
       />
-      <ScreenNotice
-        title={dto.dataMode === 'demo' ? '합성 시연 · 저장 평가 조회' : '저장 평가 조회'}
-      >
+      <ScreenNotice title="저장 평가 조회">
         실제 고객 연동은 보류합니다. 계획 비용과 투자 선택, 한도 승인, 예산 배정, 지급은 서로 다른
         사건입니다. 최적 투자·실현 ROI·기술 SLO를 보장하지 않습니다.
       </ScreenNotice>
@@ -347,42 +388,80 @@ export function DecisionPortfolioScreen({
           <label>
             고정 조합 평가
             <select
+              aria-label="고정 조합 평가"
               value={selected?.id ?? ''}
               disabled={busy || checking}
               onChange={(event) => onSelect(event.target.value)}
             >
               <option value="">평가를 선택하세요</option>
-              {selected && !dto.evaluations.items.some((item) => item.id === selected.id) && (
-                <option value={selected.id}>현재 고정 평가 · {selected.createdAt}</option>
-              )}
-              {dto.evaluations.items.map((item, index) => (
-                <option key={item.id} value={item.id}>
-                  저장 평가 {index + 1} · {item.createdAt} · {item.document.engineVersion}
-                </option>
-              ))}
+              {selected &&
+                !dto.evaluations.items.some(
+                  (item) =>
+                    item.id === selected.id &&
+                    item.document.fingerprint === selected.document.fingerprint,
+                ) && (
+                  <option value={selected.id}>
+                    {evaluationLabel(selected, ids)} · 현재 목록 밖
+                  </option>
+                )}
+              {dto.evaluations.items
+                .filter(
+                  (item) =>
+                    item.id !== selected?.id ||
+                    item.document.fingerprint === selected.document.fingerprint,
+                )
+                .map((item) => (
+                  <option key={item.id} value={item.id}>
+                    {evaluationLabel(item, ids)}
+                  </option>
+                ))}
             </select>
+            {selected && (
+              <span className={styles.selectionText}>{evaluationLabel(selected, ids)}</span>
+            )}
           </label>
           <label>
             명시적으로 비교할 평가
             <select
+              aria-label="명시적으로 비교할 평가"
               value={compare?.id ?? ''}
               disabled={!selected || busy || checking}
               onChange={(event) => onCompare(event.target.value)}
             >
               <option value="">비교하지 않음</option>
-              {compare && !dto.evaluations.items.some((item) => item.id === compare.id) && (
-                <option value={compare.id}>현재 비교 평가 · {compare.createdAt}</option>
-              )}
+              {compare &&
+                !dto.evaluations.items.some(
+                  (item) =>
+                    item.id === compare.id &&
+                    item.document.fingerprint === compare.document.fingerprint,
+                ) && (
+                  <option value={compare.id}>{evaluationLabel(compare, ids)} · 현재 목록 밖</option>
+                )}
               {dto.evaluations.items
-                .filter((item) => item.id !== selected?.id)
-                .map((item, index) => (
+                .filter(
+                  (item) =>
+                    item.id !== selected?.id &&
+                    (item.id !== compare?.id ||
+                      item.document.fingerprint === compare.document.fingerprint),
+                )
+                .map((item) => (
                   <option key={item.id} value={item.id}>
-                    비교 평가 {index + 1} · {item.createdAt}
+                    {evaluationLabel(item, ids)}
                   </option>
                 ))}
             </select>
+            {!selected && <span>먼저 고정 조합 평가를 선택하세요.</span>}
+            {compare && (
+              <span className={styles.selectionText}>{evaluationLabel(compare, ids)}</span>
+            )}
           </label>
-          <ScreenAction unavailable={busy || checking} onClick={onRefresh}>
+          <ScreenAction
+            unavailable={busy || checking}
+            unavailableReason={
+              checking ? '현재 조회 권한을 확인하고 있습니다.' : '평가 자료를 조회하고 있습니다.'
+            }
+            onClick={onRefresh}
+          >
             현재 권한으로 다시 조회
           </ScreenAction>
         </div>
@@ -391,13 +470,24 @@ export function DecisionPortfolioScreen({
         )}
         {!selected && (
           <p>
-            고정 평가를 선택하면 그 평가의 G08·G09를 표시합니다. 최신 평가를 자동 선택하지 않습니다.
+            고정 평가를 선택하면 비용 기준별 계획 총액과 공유 자원·역할 시간을 표시합니다. 최신
+            평가를 자동 선택하지 않습니다.
           </p>
         )}
         {dto.evaluations.nextCursor && (
           <>
             <p>저장 평가 목록은 일부 범위입니다.</p>
-            <ScreenAction unavailable={busy || checking || !onNext} onClick={onNext}>
+            <ScreenAction
+              unavailable={busy || checking || !onNext}
+              unavailableReason={
+                checking
+                  ? '현재 조회 권한을 확인하고 있습니다.'
+                  : busy
+                    ? '평가 자료를 조회하고 있습니다.'
+                    : '다음 목록 조회 기능이 현재 연결되지 않았습니다.'
+              }
+              onClick={onNext}
+            >
               저장 평가 다음 목록
             </ScreenAction>
           </>
@@ -432,49 +522,54 @@ export function DecisionPortfolioScreen({
           />
         </>
       )}
-      <ScreenPanel title="현재 선택·승인·예산 배정">
-        <p>
-          투자 선택:{' '}
-          {dto.current.decision
-            ? `${statuses[dto.current.decision.disposition ?? 'selected']} · ${dto.current.decision.recordedAt}`
-            : '기록 없음'}
-        </p>
-        <p>
-          한도 승인:{' '}
-          {dto.current.authorization
-            ? `${money(dto.current.authorization.limit)} · ${basisNames[dto.current.authorization.budgetBasis]} · ${period(dto.current.authorization.period)}`
-            : '기록 없음'}
-        </p>
-        <p>
-          {dto.current.matchesSelectedEvaluation
-            ? '선택 기록이 선택한 고정 평가를 참조합니다.'
-            : '선택 기록과 고정 평가의 일치 미확인'}
-        </p>
-        <p>
-          {dto.current.matchesAuthorizedEvaluation
-            ? '승인 기록이 선택한 고정 평가를 참조합니다.'
-            : '승인 기록과 고정 평가의 일치 미확인'}
-        </p>
-        {dto.current.budget ? (
-          <ScreenTable label="승인 한도와 배정 대사" headings={['구분', '현재 기록 금액']}>
-            {Object.entries(dto.current.budget.summary).map(([key, value]) => (
-              <tr key={key}>
-                <th scope="row">
-                  {{
-                    limit: '승인 한도',
-                    limitUsed: '배정 사용액',
-                    cashPaid: '지급 기록',
-                    remaining: '잔액',
-                  }[key] ?? key}
-                </th>
-                <td>{money(value)}</td>
-              </tr>
-            ))}
-          </ScreenTable>
-        ) : (
-          <p>예산 배정 자료 미확인</p>
-        )}
-      </ScreenPanel>
+      <details className={acp.disclosure}>
+        <summary>현재 선택·승인·예산 배정 기록</summary>
+        <div className={acp.content}>
+          <ScreenPanel title="현재 선택·승인·예산 배정">
+            <p>
+              투자 선택:{' '}
+              {dto.current.decision
+                ? `${statuses[dto.current.decision.disposition ?? 'selected']} · ${dto.current.decision.recordedAt}`
+                : '기록 없음'}
+            </p>
+            <p>
+              한도 승인:{' '}
+              {dto.current.authorization
+                ? `${money(dto.current.authorization.limit)} · ${basisNames[dto.current.authorization.budgetBasis]} · ${period(dto.current.authorization.period)}`
+                : '기록 없음'}
+            </p>
+            <p>
+              {dto.current.matchesSelectedEvaluation
+                ? '선택 기록이 선택한 고정 평가를 참조합니다.'
+                : '선택 기록과 고정 평가의 일치 미확인'}
+            </p>
+            <p>
+              {dto.current.matchesAuthorizedEvaluation
+                ? '승인 기록이 선택한 고정 평가를 참조합니다.'
+                : '승인 기록과 고정 평가의 일치 미확인'}
+            </p>
+            {dto.current.budget ? (
+              <ScreenTable label="승인 한도와 배정 대사" headings={['구분', '현재 기록 금액']}>
+                {Object.entries(dto.current.budget.summary).map(([key, value]) => (
+                  <tr key={key}>
+                    <th scope="row">
+                      {{
+                        limit: '승인 한도',
+                        limitUsed: '배정 사용액',
+                        cashPaid: '지급 기록',
+                        remaining: '잔액',
+                      }[key] ?? key}
+                    </th>
+                    <td>{money(value)}</td>
+                  </tr>
+                ))}
+              </ScreenTable>
+            ) : (
+              <p>예산 배정 자료 미확인</p>
+            )}
+          </ScreenPanel>
+        </div>
+      </details>
       {checking && <p role="status">고정 원천의 현재 권한을 확인합니다.</p>}
       {evidence && (
         <SideDrawer
@@ -484,8 +579,11 @@ export function DecisionPortfolioScreen({
             setDetail(null)
           }}
         >
-          <p>평가 지문 {evidence.document.fingerprint}</p>
-          <p>
+          <p className={styles.selectionText}>평가 지문 {evidence.document.fingerprint}</p>
+          <p className={styles.selectionText}>
+            추적 화면 ID: G08 비용 기준별 계획 총액 · G09 공유 자원과 역할 시간
+          </p>
+          <p className={styles.selectionText}>
             기간 {period(evidence.g08.period)} · {evidence.g08.currency}
           </p>
           <ScreenTable label="고정 원천 비용" headings={['비용 기준', '전체와 확인 부분']}>
@@ -508,7 +606,7 @@ export function DecisionPortfolioScreen({
             ))}
           </ScreenTable>
           {detail === 'comparison' && dto.comparison?.reasonCode && (
-            <p>비교 제한 원문: {dto.comparison.reasonCode}</p>
+            <p className={styles.selectionText}>비교 제한 원문: {dto.comparison.reasonCode}</p>
           )}
           <ScreenTable
             label="고정 후보 의존과 배제"
@@ -517,7 +615,7 @@ export function DecisionPortfolioScreen({
             {evidence.choices.map((choice, index) => (
               <tr key={choice.id}>
                 <th scope="row">
-                  후보 {index + 1}
+                  <span className={styles.selectionText}>{choiceLabel(choice, index)}</span>
                   <details>
                     <summary>고정 안건 참조</summary>
                     <p>{choice.id}</p>
@@ -534,8 +632,10 @@ export function DecisionPortfolioScreen({
               </tr>
             ))}
           </ScreenTable>
-          <p>경제 원천 {evidence.document.result.sourceEconomicEventIds.join(', ') || '없음'}</p>
-          <p>
+          <p className={styles.selectionText}>
+            경제 원천 {evidence.document.result.sourceEconomicEventIds.join(', ') || '없음'}
+          </p>
+          <p className={styles.selectionText}>
             누락 선행 {evidence.document.result.missingDependencyChoiceIds.join(', ') || '없음'}
           </p>
         </SideDrawer>

@@ -166,6 +166,8 @@ export class ValidateChangeSet {
       ...result,
       issues,
       classification: classifyCandidates({
+        throughputItems: result.throughputItems,
+        throughputBaseKeys: base.throughput.map((curve) => curve.logicalKey),
         base: base.prices,
         changes: priceChangesOf(revision.changes),
         validation: { ...result, issues },

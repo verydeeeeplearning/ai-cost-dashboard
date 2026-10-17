@@ -1,0 +1,358 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |dom| test/unit/presentation/enterprise/decision-supply-chain-comparison.test.tsx (8 tests | 4 failed) 752ms
+   ❯ 서버 공급망 비교표·근거·다음 행동 (8)
+     × 전체 TCA가 미확인이어도 등록 제공원가 5와 직접 공동 결과 2의 서버 단가 2.5를 표시합니다 316ms
+     × 직접 공동 분모를 요청 수나 0 단가로 대체하지 않습니다: 0 58ms
+     × 직접 공동 분모를 요청 수나 0 단가로 대체하지 않습니다: null 63ms
+     × 부분 자료는 확인된 부분합과 원 통화를 표시하고 미확인 제공원가·청구 대사를 0으로 채우지 않습니다 68ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/decision-supply-chain-comparison.test.tsx > 서버 공급망 비교표·근거·다음 행동 > 전체 TCA가 미확인이어도 등록 제공원가 5와 직접 공동 결과 2의 서버 단가 2.5를 표시합니다
+TestingLibraryElementError: Unable to find an element with the text: 등록 제공원가: 5 USD. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<tr>[39m
+  [36m<th[39m
+    [33mdata-label[39m=[32m"대안·판정"[39m
+    [33mscope[39m=[32m"row"[39m
+  [36m>[39m
+    [0m미확인 후보[0m
+    [36m<div>[39m
+      [0m조건 확인 필요[0m
+    [36m</div>[39m
+  [36m</th>[39m
+  [36m<td[39m
+    [33mdata-confirm[39m=[32m"대안 원가"[39m
+    [33mdata-label[39m=[32m"원가·포함 범위"[39m
+  [36m>[39m
+    [36m<span[39m
+      [33mclass[39m=[32m"_value_331e76"[39m
+      [33mdata-status[39m=[32m"unknown"[39m
+    [36m>[39m
+      [36m<span[39m
+        [33mclass[39m=[32m"_state_331e76"[39m
+      [36m>[39m
+        [36m<span[39m
+          [33maria-hidden[39m=[32m"true"[39m
+          [33mclass[39m=[32m"_icon_331e76"[39m
+          [33mdata-icon[39m=[32m"unknown"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"_icon_a9a990"[39m
+            [33mfocusable[39m=[32m"false"[39m
+            [33mviewBox[39m=[32m"0 0 16 16"[39m
+          [36m>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M8 1.9a6.1 6.1 0 1 0 0 12.2A6.1 6.1 0 0 0 8 1.9Z M6.3 6.4a1.8 1.8 0 1 1 2.4 1.7c-.5.2-.7.6-.7 1.1v.3 M8 11.4v.1"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+        [36m</span>[39m
+        [36m<span>[39m
+          [0m미산정[0m
+        [36m</span>[39m
+      [36m</span>[39m
+      [36m<span[39m
+        [33mclass[39m=[32m"_reason_331e76"[39m
+      [36m>[39m
+        [0mCOST_FIELDS_MISSING: human_review[0m
+      [36m</span>[39m
+    [36m</span>[39m
+    [36m<div>[39m
+      [0m비용 범위 미확인[0m
+    [36m</div>[39m
+  [36m</td>[39m
+  [36m<td[39m
+    [33mdata-confirm[39m=[32m"동일 모집단 공동 결과"[39m
+    [33mdata-label[39m=[32m"공동 결과·단가"[39m
+  [36m>[39m
+    [36m<div>[39m
+      [0m등록 결과 미확인[0m
+    [36m</div>[39m
+    [36m<div>[39m
+      [0m동등 결과 단가 미확인[0m
+    [36m</div>[39m
+  [36m</td>[39m
+  [36m<td[39m
+    [33mdata-label[39m=[32m"품질"[39m
+  [36m>[39m
+    [36m<div>[39m
+      [0m미확인[0m
+    [36m</div>[39m
+  [36m</td>[39m
+  [36m<td[39m
+    [33mdata-label[39m=[32m"SLO"[39m
+  [36m>[39m
+    [0m미확인[0m
+  [36m</td>[39m
+  [36m<td[39m
+    [33mdata-label[39m=[32m"능력·언어"[39m
+  [36m>[39m
+    [0m미확인[0m
+  [36m</td>[39m
+  [36m<td[39m
+    [33mdata-label[39m=[32m"정책"[39m
+  [36m>[39m
+    [0m미확인[0m
+  [36m</td>[39m
+  [36m<td[39m
+    [33mdata-label[39m=[32m"근거"[39m
+  [36m>[39m
+    [36m<button[39m
+      [33mclass[39m=[32m"_button_ab6d17"[39m
+      [33mtype[39m=[32m"button"[39m
+    [36m>[39m
+      [0m조건과 근거 보기[0m
+    [36m</button>[39m
+  [36m</td>[39m
+[36m</tr>[39m
+ ❯ Object.getElementError node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ test/unit/presentation/enterprise/decision-supply-chain-comparison.test.tsx:122:30
+    120|     const table = screen.getByRole('table', { name: '같은 업무의 공급망 대안 비교'…
+    121|     const candidate = within(table).getByRole('row', { name: /미확인 후보/ …
+    122|     expect(within(candidate).getByText('등록 제공원가: 5 USD')).toBeInTheDoc…
+       |                              ^
+    123|     expect(within(candidate).getByText('제공 범위 공동 단가: 2.5 USD/요청')).toB…
+    124|     expect(within(candidate).getByText('비용 범위 미확인')).toBeInTheDocument…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/decision-supply-chain-comparison.test.tsx > 서버 공급망 비교표·근거·다음 행동 > 직접 공동 분모를 요청 수나 0 단가로 대체하지 않습니다: 0
+ FAIL  |dom| test/unit/presentation/enterprise/decision-supply-chain-comparison.test.tsx > 서버 공급망 비교표·근거·다음 행동 > 직접 공동 분모를 요청 수나 0 단가로 대체하지 않습니다: null
+TestingLibraryElementError: Unable to find an element with the text: 등록 제공원가: 5 USD. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<tr>[39m
+  [36m<th[39m
+    [33mdata-label[39m=[32m"대안·판정"[39m
+    [33mscope[39m=[32m"row"[39m
+  [36m>[39m
+    [0m미확인 후보[0m
+    [36m<div>[39m
+      [0m조건 확인 필요[0m
+    [36m</div>[39m
+  [36m</th>[39m
+  [36m<td[39m
+    [33mdata-confirm[39m=[32m"대안 원가"[39m
+    [33mdata-label[39m=[32m"원가·포함 범위"[39m
+  [36m>[39m
+    [36m<span[39m
+      [33mclass[39m=[32m"_value_331e76"[39m
+      [33mdata-status[39m=[32m"unknown"[39m
+    [36m>[39m
+      [36m<span[39m
+        [33mclass[39m=[32m"_state_331e76"[39m
+      [36m>[39m
+        [36m<span[39m
+          [33maria-hidden[39m=[32m"true"[39m
+          [33mclass[39m=[32m"_icon_331e76"[39m
+          [33mdata-icon[39m=[32m"unknown"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"_icon_a9a990"[39m
+            [33mfocusable[39m=[32m"false"[39m
+            [33mviewBox[39m=[32m"0 0 16 16"[39m
+          [36m>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M8 1.9a6.1 6.1 0 1 0 0 12.2A6.1 6.1 0 0 0 8 1.9Z M6.3 6.4a1.8 1.8 0 1 1 2.4 1.7c-.5.2-.7.6-.7 1.1v.3 M8 11.4v.1"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+        [36m</span>[39m
+        [36m<span>[39m
+          [0m미산정[0m
+        [36m</span>[39m
+      [36m</span>[39m
+      [36m<span[39m
+        [33mclass[39m=[32m"_reason_331e76"[39m
+      [36m>[39m
+        [0mCOST_FIELDS_MISSING: human_review[0m
+      [36m</span>[39m
+    [36m</span>[39m
+    [36m<div>[39m
+      [0m비용 범위 미확인[0m
+    [36m</div>[39m
+  [36m</td>[39m
+  [36m<td[39m
+    [33mdata-confirm[39m=[32m"동일 모집단 공동 결과"[39m
+    [33mdata-label[39m=[32m"공동 결과·단가"[39m
+  [36m>[39m
+    [36m<div>[39m
+      [0m등록 결과 미확인[0m
+    [36m</div>[39m
+    [36m<div>[39m
+      [0m동등 결과 단가 미확인[0m
+    [36m</div>[39m
+  [36m</td>[39m
+  [36m<td[39m
+    [33mdata-label[39m=[32m"품질"[39m
+  [36m>[39m
+    [36m<div>[39m
+      [0m미확인[0m
+    [36m</div>[39m
+  [36m</td>[39m
+  [36m<td[39m
+    [33mdata-label[39m=[32m"SLO"[39m
+  [36m>[39m
+    [0m미확인[0m
+  [36m</td>[39m
+  [36m<td[39m
+    [33mdata-label[39m=[32m"능력·언어"[39m
+  [36m>[39m
+    [0m미확인[0m
+  [36m</td>[39m
+  [36m<td[39m
+    [33mdata-label[39m=[32m"정책"[39m
+  [36m>[39m
+    [0m미확인[0m
+  [36m</td>[39m
+  [36m<td[39m
+    [33mdata-label[39m=[32m"근거"[39m
+  [36m>[39m
+    [36m<button[39m
+      [33mclass[39m=[32m"_button_ab6d17"[39m
+      [33mtype[39m=[32m"button"[39m
+    [36m>[39m
+      [0m조건과 근거 보기[0m
+    [36m</button>[39m
+  [36m</td>[39m
+[36m</tr>[39m
+ ❯ Object.getElementError node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ test/unit/presentation/enterprise/decision-supply-chain-comparison.test.tsx:147:30
+    145|     const candidate = within(screen.getByRole('table', { name: '같은 업무의…
+    146|       .getByRole('row', { name: /미확인 후보/ })
+    147|     expect(within(candidate).getByText('등록 제공원가: 5 USD')).toBeInTheDoc…
+       |                              ^
+    148|     expect(within(candidate).getByText('제공 범위 공동 단가: 미확인')).toBeInTheD…
+    149|     expect(within(candidate).queryByText('제공 범위 공동 단가: 0 USD/요청')).not…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/decision-supply-chain-comparison.test.tsx > 서버 공급망 비교표·근거·다음 행동 > 부분 자료는 확인된 부분합과 원 통화를 표시하고 미확인 제공원가·청구 대사를 0으로 채우지 않습니다
+TestingLibraryElementError: Unable to find an element with the text: 등록 제공원가: 미확인. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<tr>[39m
+  [36m<th[39m
+    [33mdata-label[39m=[32m"대안·판정"[39m
+    [33mscope[39m=[32m"row"[39m
+  [36m>[39m
+    [0m미확인 후보[0m
+    [36m<div>[39m
+      [0m조건 확인 필요[0m
+    [36m</div>[39m
+  [36m</th>[39m
+  [36m<td[39m
+    [33mdata-confirm[39m=[32m"대안 원가"[39m
+    [33mdata-label[39m=[32m"원가·포함 범위"[39m
+  [36m>[39m
+    [36m<span[39m
+      [33mclass[39m=[32m"_value_331e76"[39m
+      [33mdata-status[39m=[32m"unknown"[39m
+    [36m>[39m
+      [36m<span[39m
+        [33mclass[39m=[32m"_state_331e76"[39m
+      [36m>[39m
+        [36m<span[39m
+          [33maria-hidden[39m=[32m"true"[39m
+          [33mclass[39m=[32m"_icon_331e76"[39m
+          [33mdata-icon[39m=[32m"unknown"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"_icon_a9a990"[39m
+            [33mfocusable[39m=[32m"false"[39m
+            [33mviewBox[39m=[32m"0 0 16 16"[39m
+          [36m>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M8 1.9a6.1 6.1 0 1 0 0 12.2A6.1 6.1 0 0 0 8 1.9Z M6.3 6.4a1.8 1.8 0 1 1 2.4 1.7c-.5.2-.7.6-.7 1.1v.3 M8 11.4v.1"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+        [36m</span>[39m
+        [36m<span>[39m
+          [0m미산정[0m
+        [36m</span>[39m
+      [36m</span>[39m
+      [36m<span[39m
+        [33mclass[39m=[32m"_reason_331e76"[39m
+      [36m>[39m
+        [0mCOST_FIELDS_MISSING: human_review[0m
+      [36m</span>[39m
+    [36m</span>[39m
+    [36m<div>[39m
+      [0m비용 범위 미확인[0m
+    [36m</div>[39m
+  [36m</td>[39m
+  [36m<td[39m
+    [33mdata-confirm[39m=[32m"동일 모집단 공동 결과"[39m
+    [33mdata-label[39m=[32m"공동 결과·단가"[39m
+  [36m>[39m
+    [36m<div>[39m
+      [0m등록 결과 미확인[0m
+    [36m</div>[39m
+    [36m<div>[39m
+      [0m동등 결과 단가 미확인[0m
+    [36m</div>[39m
+  [36m</td>[39m
+  [36m<td[39m
+    [33mdata-label[39m=[32m"품질"[39m
+  [36m>[39m
+    [36m<div>[39m
+      [0m미확인[0m
+    [36m</div>[39m
+  [36m</td>[39m
+  [36m<td[39m
+    [33mdata-label[39m=[32m"SLO"[39m
+  [36m>[39m
+    [0m미확인[0m
+  [36m</td>[39m
+  [36m<td[39m
+    [33mdata-label[39m=[32m"능력·언어"[39m
+  [36m>[39m
+    [0m미확인[0m
+  [36m</td>[39m
+  [36m<td[39m
+    [33mdata-label[39m=[32m"정책"[39m
+  [36m>[39m
+    [0m미확인[0m
+  [36m</td>[39m
+  [36m<td[39m
+    [33mdata-label[39m=[32m"근거"[39m
+  [36m>[39m
+    [36m<button[39m
+      [33mclass[39m=[32m"_button_ab6d17"[39m
+      [33mtype[39m=[32m"button"[39m
+    [36m>[39m
+      [0m조건과 근거 보기[0m
+    [36m</button>[39m
+  [36m</td>[39m
+[36m</tr>[39m
+ ❯ Object.getElementError node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ test/unit/presentation/enterprise/decision-supply-chain-comparison.test.tsx:165:30
+    163|     const candidate = within(screen.getByRole('table', { name: '같은 업무의…
+    164|       .getByRole('row', { name: /미확인 후보/ })
+    165|     expect(within(candidate).getByText('등록 제공원가: 미확인')).toBeInTheDocum…
+       |                              ^
+    166|     expect(within(candidate).getByText('확인된 부분합: 5 USD')).toBeInTheDoc…
+    167|     await userEvent.click(within(candidate).getByRole('button', { name…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 4 passed (8)
+   Start at  14:34:45
+   Duration  30.85s (environment 67%, setup 20%, import 7%, transform 3%, tests 2%)
+

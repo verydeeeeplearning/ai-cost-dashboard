@@ -32,4 +32,22 @@ describe('안건 검토 URL과 고객 연결 보류', () => {
       Page({ params, searchParams: Promise.resolve({ evaluationRunId: [uid(10), uid(11)] }) }),
     ).rejects.toThrow('NOT_FOUND')
   })
+  it.each([
+    { paymentClassificationId: uid(610) },
+    { evaluationRunId: uid(10), paymentClassificationId: 'invalid' },
+    { evaluationRunId: uid(10), paymentClassificationId: [uid(610), uid(611)] },
+    { macroAlternativeId: uid(2) },
+    { evaluationRunId: uid(10), macroAlternativeId: uid(2) },
+    { evaluationRunId: uid(10), fingerprint: 'a'.repeat(64), macroPolicyId: uid(810) },
+    {
+      evaluationRunId: uid(10),
+      fingerprint: 'a'.repeat(64),
+      macroAlternativeId: uid(2),
+      macroPolicyId: [uid(810), uid(811)],
+    },
+  ])('평가에 묶이지 않거나 잘못된 지급 분류 query를 거부한다: %j', async (query) => {
+    await expect(Page({ params, searchParams: Promise.resolve(query) })).rejects.toThrow(
+      'NOT_FOUND',
+    )
+  })
 })

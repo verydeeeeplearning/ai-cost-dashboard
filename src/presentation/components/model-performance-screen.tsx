@@ -1,15 +1,20 @@
 'use client'
 
 import Link from 'next/link'
+import { ModelPerformanceMetrReferenceSlot } from './model-performance-metr-reference-slot'
+import { MetrTimeHorizonReference } from './metr-time-horizon-reference'
+import type { ModelPerformanceV3ViewDto } from '@/application/dtos/model-performance-view'
 import { useEffect, useId, useMemo, useState, useRef } from 'react'
 import { CURRENT_DATA_POLL_MS } from '@/presentation/state/current-data-watch'
 import type { ModelPerformanceSource } from '@/application/reference-data/model-performance-snapshot'
 import type { ModelWeights } from '@/application/dtos/model-catalog'
+import type { SupplyChainEvidenceSelection } from '@/application/enterprise/dtos/supply-chain-evidence-selection'
 import type { HardwareComparisonSettings } from '@/application/dtos/hardware-comparison-view'
 import type {
   ModelPerformanceSettings,
   ModelPerformanceViewDto,
   ApplicableOptionDto,
+  ModelPerformancePointDto,
 } from '@/application/dtos/model-performance-view'
 import type {
   ApplyApiCandidateRequest,
@@ -52,6 +57,11 @@ import { ConfirmDialog } from './platform/confirm-dialog'
 
 /** 모델 성능 비교 화면이 사용하는 유스케이스다. 화면은 계산 규칙을 직접 호출하지 않는다. */
 export interface ModelPerformanceServices<T = ScenarioInput> {
+  readonly metrSnapshotId?: (suite: 'TH1.0' | 'TH1.1') => Promise<string>
+  readonly compareVersionedModelPerformance?: (
+    input: T,
+    settings: ModelPerformanceSettings,
+  ) => Promise<Result<ModelPerformanceViewDto | ModelPerformanceV3ViewDto>>
   readonly adoptPerformance?: (
     input: T,
     selection: ModelPerformanceSelectionInput,
@@ -81,9 +91,12 @@ interface ModelPerformanceScreenProps<T extends ScenarioInput | DecisionDraft> {
   /** 모델을 조합에 적용해 바뀐 시나리오를 받는다. 없으면, 적용 버튼을 표시하지 않는다. */
   readonly onScenarioChange?: (scenario: T) => void
   readonly onComparisonChange?: (scenario: T) => void | Promise<void>
+  /** 고정 공개 참조를 읽기로 선택합니다. null은 이전 출처의 선택 해제입니다. */
+  readonly onEvidenceSelection?: (selection: SupplyChainEvidenceSelection | null) => void
   /** 적용한 시나리오로 조합 화면을 여는 주소를 만든다. */
   readonly mixHrefFor?: (scenario: T) => string
   readonly hardwareHrefFor?: (settings: HardwareComparisonSettings) => string
+  readonly workloadsHref?: string
 }
 
 interface Request<T> {
@@ -101,6 +114,54 @@ const SORT_DIRECTION: Readonly<Record<ModelsSort, 'ascending' | 'descending'>> =
 /** 등급 역전은 많을 수 있으므로 처음 몇 쌍만 표시하고, 나머지는 건수로 알린다. */
 const INVERSION_LIMIT = 5
 
+function isVersionedReference(
+  value: ModelPerformanceViewDto | ModelPerformanceV3ViewDto,
+): value is ModelPerformanceV3ViewDto {
+  return 'schemaVersion' in value && value.schemaVersion === 3
+}
+
+function modelEvidenceSelection(
+  view: ModelPerformanceViewDto,
+  point: Pick<ModelPerformancePointDto, 'modelId'>,
+  option: ApplicableOptionDto,
+): Extract<SupplyChainEvidenceSelection, { kind: 'model_endpoint' }> | undefined {
+  const sourceKey =
+    view.source.key ??
+    (view.source.name === 'Epoch AI'
+      ? 'epoch'
+      : view.source.name === 'Artificial Analysis'
+        ? 'artificial-analysis'
+        : undefined)
+  const snapshotHash = view.source.snapshotHash
+  if (
+    view.source.scope?.kind === 'organization' ||
+    view.source.withdrawal !== undefined ||
+    (sourceKey !== 'epoch' && sourceKey !== 'artificial-analysis') ||
+    snapshotHash === undefined ||
+    !/^[a-f0-9]{64}$/.test(snapshotHash) ||
+    option.priceRevisionId === undefined ||
+    (option.modelId !== undefined && option.modelId !== point.modelId) ||
+    [
+      view.source.snapshotId,
+      view.price.releaseId,
+      point.modelId,
+      option.optionId,
+      option.priceRevisionId,
+    ].some((value) => value.trim().length === 0)
+  )
+    return undefined
+  return {
+    kind: 'model_endpoint',
+    performance: { sourceKey, snapshotId: view.source.snapshotId, snapshotHash },
+    catalog: {
+      releaseId: view.price.releaseId,
+      modelId: point.modelId,
+      sourceOptionId: option.optionId,
+      priceRevisionId: option.priceRevisionId,
+    },
+  }
+}
+
 /**
  * 모델 성능 비교 화면이다(N-11). 기준 업무의 요청당 토큰으로 계산한 혼합 단가와 공개 벤치마크 지수를 산점도와 표로
  * 비교하고, 모델을 사용하는 API 대안을 업무별 조합에 적용한다. 조작 값이 바뀌면, 유스케이스로 다시 계산하고, 계산
@@ -115,8 +176,10 @@ export function ModelPerformanceScreen<T extends ScenarioInput | DecisionDraft>(
   onStartWithDefault,
   onScenarioChange,
   onComparisonChange,
+  onEvidenceSelection,
   mixHrefFor,
   hardwareHrefFor,
+  workloadsHref = '/workloads',
 }: ModelPerformanceScreenProps<T>) {
   const copy = COPY.modelsPage
   const pinnedSnapshotId = useRef(initialState?.settings?.snapshotId)
@@ -144,6 +207,27 @@ export function ModelPerformanceScreen<T extends ScenarioInput | DecisionDraft>(
     [initialScenario, settings],
   )
   const [calculated, setCalculated] = useState<ModelPerformanceViewDto>()
+  const [versionedReference, setVersionedReference] = useState<ModelPerformanceV3ViewDto>()
+  const [evidenceRead, setEvidenceRead] = useState<{
+    request: Request<T>
+    services: ModelPerformanceServices<T>
+  }>()
+  const [selectedEvidence, setSelectedEvidence] = useState<{
+    selection: Extract<SupplyChainEvidenceSelection, { kind: 'model_endpoint' }>
+    services: ModelPerformanceServices<T>
+  }>()
+  const evidenceLifetime = useRef({
+    request,
+    services,
+    listener: onEvidenceSelection,
+    active: true,
+  })
+  useEffect(() => {
+    evidenceLifetime.current = { request, services, listener: onEvidenceSelection, active: true }
+    return () => {
+      evidenceLifetime.current.active = false
+    }
+  }, [request, services, onEvidenceSelection])
   const [outcome, setOutcome] = useState<{
     request: Request<T>
     error?: ScreenErrorDto
@@ -166,11 +250,14 @@ export function ModelPerformanceScreen<T extends ScenarioInput | DecisionDraft>(
           (await services.currentReleaseId?.())
         if (!cancelled && explorationReleaseId !== undefined)
           pinnedReleaseId.current = explorationReleaseId
-        return services.compareModelPerformance(request.scenario, {
-          ...request.settings,
-          ...(explorationReleaseId === undefined ? {} : { explorationReleaseId }),
-          ...(snapshotId === undefined ? {} : { snapshotId }),
-        })
+        return (services.compareVersionedModelPerformance ?? services.compareModelPerformance)(
+          request.scenario,
+          {
+            ...request.settings,
+            ...(explorationReleaseId === undefined ? {} : { explorationReleaseId }),
+            ...(snapshotId === undefined ? {} : { snapshotId }),
+          },
+        )
       })(),
     ).then((result) => {
       if (cancelled) {
@@ -178,12 +265,21 @@ export function ModelPerformanceScreen<T extends ScenarioInput | DecisionDraft>(
       }
       if (result.ok) {
         pinnedSnapshotId.current = result.value.source.snapshotId
+        if (isVersionedReference(result.value)) {
+          setVersionedReference(result.value)
+          setCalculated(undefined)
+          setEvidenceRead(undefined)
+          setOutcome({ request })
+          return
+        }
+        setVersionedReference(undefined)
         if (
           services.currentReleaseId !== undefined ||
           request.settings.explorationReleaseId !== undefined
         )
           pinnedReleaseId.current = result.value.price.releaseId
         setCalculated(result.value)
+        setEvidenceRead({ request, services })
         setOutcome({ request })
       } else {
         setOutcome({ request, error: result.error, explorationReleaseId: pinnedReleaseId.current })
@@ -193,6 +289,49 @@ export function ModelPerformanceScreen<T extends ScenarioInput | DecisionDraft>(
       cancelled = true
     }
   }, [request, services])
+
+  useEffect(() => {
+    if (selectedEvidence === undefined) return
+    const selection = selectedEvidence.selection
+    const ready = evidenceRead?.request === request && evidenceRead.services === services
+    const invalidated =
+      versionedReference !== undefined ||
+      selectedEvidence.services !== services ||
+      (settings.snapshotId !== undefined &&
+        settings.snapshotId !== selection.performance.snapshotId) ||
+      (settings.explorationReleaseId !== undefined &&
+        settings.explorationReleaseId !== selection.catalog.releaseId) ||
+      (ready &&
+        calculated !== undefined &&
+        !modelPerformanceRows(calculated, '', 'score').some((point) =>
+          point.applicableOptions?.some(
+            (option) =>
+              JSON.stringify(modelEvidenceSelection(calculated, point, option)) ===
+              JSON.stringify(selection),
+          ),
+        ))
+    if (onEvidenceSelection === undefined || invalidated) {
+      let active = true
+      queueMicrotask(() => {
+        if (!active) return
+        setSelectedEvidence((current) => (current === selectedEvidence ? undefined : current))
+        if (invalidated) onEvidenceSelection?.(null)
+      })
+      return () => {
+        active = false
+      }
+    }
+  }, [
+    selectedEvidence,
+    services,
+    request,
+    evidenceRead,
+    calculated,
+    versionedReference,
+    settings.snapshotId,
+    settings.explorationReleaseId,
+    onEvidenceSelection,
+  ])
 
   const source = calculated?.source,
     currentSnapshotId = services.currentSnapshotId
@@ -259,6 +398,36 @@ export function ModelPerformanceScreen<T extends ScenarioInput | DecisionDraft>(
     })
   }, [calculated, rows])
 
+  if (versionedReference !== undefined) {
+    if (outcome?.error)
+      return <CalculationFailure text={outcome.error.message} error={outcome.error} />
+    if (outcome?.request !== request)
+      return <p role="status">고정 외부 참고를 다시 읽는 중입니다.</p>
+    if (versionedReference.source.key === 'metr')
+      return <MetrTimeHorizonReference reference={versionedReference} />
+    return (
+      <section>
+        <h2>{versionedReference.source.title}</h2>
+        <p>출처 조건의 지표 참고입니다. 품질·원가 순위나 기업 적격 판정으로 전환하지 않습니다.</p>
+        {versionedReference.models.map((model) => (
+          <section key={model.key}>
+            <h3>{model.sourceModel}</h3>
+            {model.measurements.map((value) => {
+              const metric = versionedReference.metrics.find((item) => item.id === value.metric)
+              return (
+                <p key={value.metric}>
+                  {metric?.name ?? value.metric}: {value.value ?? '미확인'}{' '}
+                  {metric?.unit ?? '미확인 단위'} · {metric?.basis} · CI {value.low ?? '미제공'}–
+                  {value.high ?? '미제공'} · CI 수준 {value.confidence?.level ?? '미확인'}
+                </p>
+              )
+            })}
+          </section>
+        ))}
+        <p>이용 권리: {versionedReference.source.referenceRights}</p>
+      </section>
+    )
+  }
   if (calculated === undefined || spec === undefined) {
     if (outcome?.error !== undefined) {
       if (
@@ -272,7 +441,7 @@ export function ModelPerformanceScreen<T extends ScenarioInput | DecisionDraft>(
             <CatalogScreen
               services={services.catalog}
               releaseId={outcome.explorationReleaseId ?? initialScenario.releaseId}
-              crossoverHref="/workloads"
+              crossoverHref={workloadsHref}
             />
           </>
         )
@@ -297,6 +466,25 @@ export function ModelPerformanceScreen<T extends ScenarioInput | DecisionDraft>(
     onScenarioChange === undefined ||
     (calculated.catalogSchemaVersion === 3 && services.applyApiCandidate === undefined) ||
     calculated.costBasis === 'model_listing'
+  const evidenceReady =
+    evidenceRead?.request === request &&
+    evidenceRead.services === services &&
+    outcome?.error === undefined
+  const selectEvidence = (
+    selection: Extract<SupplyChainEvidenceSelection, { kind: 'model_endpoint' }>,
+  ) => {
+    const lifetime = evidenceLifetime.current
+    if (
+      !evidenceReady ||
+      !lifetime.active ||
+      lifetime.request !== request ||
+      lifetime.services !== services ||
+      lifetime.listener === undefined
+    )
+      return
+    setSelectedEvidence({ selection, services })
+    lifetime.listener(selection)
+  }
   const update = (patch: ModelPerformanceSettings) =>
     setSettings((current) => ({ ...current, ...patch }))
   const apply = (optionId: string, optionName: string) => {
@@ -515,12 +703,13 @@ export function ModelPerformanceScreen<T extends ScenarioInput | DecisionDraft>(
 
       <section aria-label={COPY.hardwarePage.conclusion.label} className={styles.conclusion}>
         <p>
+          {search.trim() === '' ? null : '검색 전 후보 기준: '}
           {calculated.costBasis === 'model_listing'
             ? '업무 수요를 입력하면 후보의 참고 비용을 비교할 수 있다.'
             : conclusionOf(calculated)}
         </p>
         {calculated.costBasis === 'model_listing' ? (
-          <Link href="/workloads">업무·조건 입력</Link>
+          <Link href={workloadsHref}>업무·조건 입력</Link>
         ) : null}
         {calculated.costBasis === 'workload_reference' ? (
           <p>대상 업무 수요의 참고 비용이다. 전체 견적 금액이나 기준 대비 절감액은 아니다.</p>
@@ -536,32 +725,9 @@ export function ModelPerformanceScreen<T extends ScenarioInput | DecisionDraft>(
       {(calculated.inputIssues?.length ?? 0) === 0 ? null : (
         <p role="alert">
           대상 업무 입력 {calculated.inputIssues!.length}개를 확인해야 참고 비용을 계산할 수 있다.{' '}
-          <Link href="/workloads">업무·조건 확인</Link>
+          <Link href={workloadsHref}>업무·조건 확인</Link>
         </p>
       )}
-      {calculated.currentSelection === undefined ? null : (
-        <p>
-          현재 선택: {calculated.currentSelection.name} · {calculated.currentSelection.model}
-          {calculated.currentSelection.inCandidates &&
-          (search.trim() === '' || rows.some((row) => row.selected))
-            ? ''
-            : ' · 현재 후보 필터나 탐색 목록 밖에 있다.'}
-        </p>
-      )}
-      <p role="status">
-        후보 표 {rows.length}개 · 검색·공개 조건 제외{' '}
-        {Math.max(0, (calculated.totalModels ?? rows.length) - rows.length)}개 · 그래프{' '}
-        {spec.points.length}개 · 그래프 제외 {rows.length - spec.points.length}개. 가격·성능·수요가
-        없거나 로그 축의 양수 조건을 충족하지 않은 행은 표에서 확인한다.
-      </p>
-
-      {applied === undefined ? null : (
-        <div role="status" className={styles.applied}>
-          <p>{applied.text}</p>
-          {applied.href === undefined ? null : <Link href={applied.href}>{copy.openMix}</Link>}
-        </div>
-      )}
-
       {view !== 'chart' ? null : spec.points.length === 0 ? (
         <section className={styles.chartEmpty} aria-label={copy.chartEmpty.label}>
           <h2>{copy.chartEmpty.title}</h2>
@@ -589,7 +755,7 @@ export function ModelPerformanceScreen<T extends ScenarioInput | DecisionDraft>(
                 {copy.chartEmpty.resetFilters}
               </button>
             ) : calculated.costBasis === 'model_listing' ? (
-              <Link href="/workloads">{copy.chartEmpty.enterDemand}</Link>
+              <Link href={workloadsHref}>{copy.chartEmpty.enterDemand}</Link>
             ) : null}
             <button type="button" onClick={() => setView('table')}>
               {copy.chartEmpty.showTable}
@@ -603,7 +769,37 @@ export function ModelPerformanceScreen<T extends ScenarioInput | DecisionDraft>(
         />
       )}
 
-      <div className={styles.tableFrame} data-testid="model-candidates">
+      {calculated.currentSelection === undefined ? null : (
+        <p>
+          현재 선택: {calculated.currentSelection.name} · {calculated.currentSelection.model}
+          {calculated.currentSelection.inCandidates &&
+          (search.trim() === '' || rows.some((row) => row.selected))
+            ? ''
+            : ' · 현재 후보 필터나 탐색 목록 밖에 있다.'}
+        </p>
+      )}
+      <p role="status">
+        후보 표 {rows.length}개 · 검색·공개 조건 제외{' '}
+        {Math.max(0, (calculated.totalModels ?? rows.length) - rows.length)}개 · 그래프{' '}
+        {spec.points.length}개 · 그래프 제외 {rows.length - spec.points.length}개. 가격·성능·수요가
+        없거나 로그 축의 양수 조건을 충족하지 않은 행은 표에서 확인한다.
+      </p>
+
+      {applied === undefined ? null : (
+        <div role="status" className={styles.applied}>
+          <p>{applied.text}</p>
+          {applied.href === undefined ? null : <Link href={applied.href}>{copy.openMix}</Link>}
+        </div>
+      )}
+
+      <p>표를 좌우로 이동하면 성능·단가·후보를 함께 볼 수 있습니다.</p>
+      <div
+        className={styles.tableFrame}
+        data-testid="model-candidates"
+        tabIndex={0}
+        role="region"
+        aria-label="모델 비교 표 가로 스크롤"
+      >
         <table aria-label={copy.table.label} className={styles.table}>
           <thead>
             <tr>
@@ -644,13 +840,13 @@ export function ModelPerformanceScreen<T extends ScenarioInput | DecisionDraft>(
                     <small className={styles.identifier}>{point.externalIds!.join(', ')}</small>
                   )}
                 </th>
-                <td>
+                <td className={styles.company}>
                   {point.company} ·{' '}
                   {point.weights === null
                     ? COPY.catalogPage.unconfirmedWeights
                     : COPY.catalogPage.weights[point.weights]}
                 </td>
-                <td>{tierLabel(point.qualityTier)}</td>
+                <td className={styles.tier}>{tierLabel(point.qualityTier)}</td>
                 <td className={styles.number}>
                   {point.score === undefined
                     ? '성능 미확인'
@@ -750,6 +946,27 @@ export function ModelPerformanceScreen<T extends ScenarioInput | DecisionDraft>(
                   >
                     {candidateIds.includes(point.modelId) ? '후보에서 제거' : '후보에 추가'}
                   </button>
+                  {onEvidenceSelection === undefined
+                    ? null
+                    : point.applicableOptions?.map((option) => {
+                        const selection = modelEvidenceSelection(calculated, point, option)
+                        return selection === undefined ? null : (
+                          <button
+                            key={`evidence:${option.optionId}:${option.priceRevisionId}`}
+                            type="button"
+                            className={styles.apply}
+                            aria-label={`${point.name} · ${option.name} 검토 근거 선택`}
+                            aria-pressed={
+                              JSON.stringify(selectedEvidence?.selection) ===
+                              JSON.stringify(selection)
+                            }
+                            disabled={!evidenceReady || applying}
+                            onClick={() => selectEvidence(selection)}
+                          >
+                            {option.name} 검토 근거 선택
+                          </button>
+                        )
+                      })}
                   {services.adoptPerformance === undefined ||
                   point.modelRevisionId === undefined ||
                   calculated.source.snapshotHash === undefined ||
@@ -857,6 +1074,11 @@ export function ModelPerformanceScreen<T extends ScenarioInput | DecisionDraft>(
           <p>{copy.sources.price(calculated.price.title, calculated.price.priceAsOf)}</p>
           <p className={styles.muted}>{copy.sources.limitation}</p>
         </section>
+        <ModelPerformanceMetrReferenceSlot
+          input={initialScenario}
+          snapshotId={services.metrSnapshotId}
+          compare={services.compareVersionedModelPerformance}
+        />
       </div>
       {application === undefined ? null : (
         <ConfirmDialog

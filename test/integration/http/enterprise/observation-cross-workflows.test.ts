@@ -169,6 +169,20 @@ describe('E06 실제 E02·관측 UoW·등록 감사 HTTP 교차검증', () => {
     const corrected = await confirmMeasurement(2, first.dataset)
     expect(corrected.dataset.revision.supersedesRevisionId).toBe(first.dataset.revision.id)
     expect(corrected.dataset.revision.records).toHaveLength(2)
+    const beforeRead = await totals()
+    const current = await http(f.routes.datasetHeadRead, undefined, {
+      datasetId: first.dataset.revision.entityId,
+    })
+    expect(current.status).toBe(200)
+    expect(current.body).toMatchObject({
+      revision: { id: corrected.dataset.revision.id, revisionNo: 2 },
+    })
+    const foreign = await http(f.routes.datasetHeadRead, undefined, {
+      datasetId: first.dataset.revision.entityId,
+      organizationId: SECOND_ORG_ID,
+    })
+    expect([403, 404]).toContain(foreign.status)
+    expect(await totals()).toEqual(beforeRead)
     const historical = await http(f.routes.datasetRead, undefined, {
       revisionId: first.dataset.revision.id,
     })

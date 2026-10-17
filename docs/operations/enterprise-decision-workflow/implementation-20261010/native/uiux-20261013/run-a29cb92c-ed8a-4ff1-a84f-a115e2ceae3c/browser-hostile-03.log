@@ -1,0 +1,92 @@
+
+Running 2 tests using 1 worker
+
+(node:85288) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 test\e2e\uiux\hostile.spec.ts:12:7 › J09 320px 원래 그래프의 겹침·표 touch·키보드·큰 원값을 표시 stub으로 확인합니다 (1.3m)
+(node:96076) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  2 test\e2e\uiux\hostile.spec.ts:12:7 › J09 390px 원래 그래프의 겹침·표 touch·키보드·큰 원값을 표시 stub으로 확인합니다 (33.9s)
+
+
+  1) test\e2e\uiux\hostile.spec.ts:12:7 › J09 320px 원래 그래프의 겹침·표 touch·키보드·큰 원값을 표시 stub으로 확인합니다 ───
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByRole('table', { name: '수요별 고정 비용 표', exact: true }).getByRole('row').filter({ has: getByRole('cell', { name: '아시아 고객 상담 품질 검토와 야간 운영 인수 조건을 포함한 공동 운영 전환 비용 분석 검토 자료 최종본 — 서울센터', exact: true }) }).filter({ has: getByRole('rowheader', { name: '100,000', exact: true }) })
+    Expected: 1
+    Received: 0
+    Timeout:  30000ms
+
+    Call log:
+      - Expect "toHaveCount" getByRole('table', { name: '수요별 고정 비용 표', exact: true }).getByRole('row').filter({ has: getByRole('cell', { name: '아시아 고객 상담 품질 검토와 야간 운영 인수 조건을 포함한 공동 운영 전환 비용 분석 검토 자료 최종본 — 서울센터', exact: true }) }).filter({ has: getByRole('rowheader', { name: '100,000', exact: true }) }) with timeout 30000ms
+      - waiting for getByRole('table', { name: '수요별 고정 비용 표', exact: true }).getByRole('row').filter({ has: getByRole('cell', { name: '아시아 고객 상담 품질 검토와 야간 운영 인수 조건을 포함한 공동 운영 전환 비용 분석 검토 자료 최종본 — 서울센터', exact: true }) }).filter({ has: getByRole('rowheader', { name: '100,000', exact: true }) })
+        62 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      151 |         .filter({ has: page.getByRole('cell', { name, exact: true }) })
+      152 |         .filter({ has: page.getByRole('rowheader', { name: '100,000', exact: true }) })
+    > 153 |       await expect(row).toHaveCount(1)
+          |                         ^
+      154 |       await expect(row.getByRole('cell', { name, exact: true })).toBeVisible()
+      155 |       const button = row.getByRole('button', { name: '근거 보기', exact: true })
+      156 |       await button.scrollIntoViewIfNeeded()
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\uiux\hostile.spec.ts:153:25
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\playwright\a29cb92c-ed8a-4ff1-a84f-a115e2ceae3c\uiux\browser\hostile-J09-320px-원래-그래프의--4c708-h·키보드·큰-원값을-표시-stub으로-확인합니다\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\playwright\a29cb92c-ed8a-4ff1-a84f-a115e2ceae3c\uiux\browser\hostile-J09-320px-원래-그래프의--4c708-h·키보드·큰-원값을-표시-stub으로-확인합니다\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\playwright\a29cb92c-ed8a-4ff1-a84f-a115e2ceae3c\uiux\browser\hostile-J09-320px-원래-그래프의--4c708-h·키보드·큰-원값을-표시-stub으로-확인합니다\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\playwright\a29cb92c-ed8a-4ff1-a84f-a115e2ceae3c\uiux\browser\hostile-J09-320px-원래-그래프의--4c708-h·키보드·큰-원값을-표시-stub으로-확인합니다\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) test\e2e\uiux\hostile.spec.ts:12:7 › J09 390px 원래 그래프의 겹침·표 touch·키보드·큰 원값을 표시 stub으로 확인합니다 ───
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByRole('table', { name: '수요별 고정 비용 표', exact: true }).getByRole('row').filter({ has: getByRole('cell', { name: '아시아 고객 상담 품질 검토와 야간 운영 인수 조건을 포함한 공동 운영 전환 비용 분석 검토 자료 최종본 — 서울센터', exact: true }) }).filter({ has: getByRole('rowheader', { name: '100,000', exact: true }) })
+    Expected: 1
+    Received: 0
+    Timeout:  30000ms
+
+    Call log:
+      - Expect "toHaveCount" getByRole('table', { name: '수요별 고정 비용 표', exact: true }).getByRole('row').filter({ has: getByRole('cell', { name: '아시아 고객 상담 품질 검토와 야간 운영 인수 조건을 포함한 공동 운영 전환 비용 분석 검토 자료 최종본 — 서울센터', exact: true }) }).filter({ has: getByRole('rowheader', { name: '100,000', exact: true }) }) with timeout 30000ms
+      - waiting for getByRole('table', { name: '수요별 고정 비용 표', exact: true }).getByRole('row').filter({ has: getByRole('cell', { name: '아시아 고객 상담 품질 검토와 야간 운영 인수 조건을 포함한 공동 운영 전환 비용 분석 검토 자료 최종본 — 서울센터', exact: true }) }).filter({ has: getByRole('rowheader', { name: '100,000', exact: true }) })
+        62 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      151 |         .filter({ has: page.getByRole('cell', { name, exact: true }) })
+      152 |         .filter({ has: page.getByRole('rowheader', { name: '100,000', exact: true }) })
+    > 153 |       await expect(row).toHaveCount(1)
+          |                         ^
+      154 |       await expect(row.getByRole('cell', { name, exact: true })).toBeVisible()
+      155 |       const button = row.getByRole('button', { name: '근거 보기', exact: true })
+      156 |       await button.scrollIntoViewIfNeeded()
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\uiux\hostile.spec.ts:153:25
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\playwright\a29cb92c-ed8a-4ff1-a84f-a115e2ceae3c\uiux\browser\hostile-J09-390px-원래-그래프의--d35cc-h·키보드·큰-원값을-표시-stub으로-확인합니다\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\playwright\a29cb92c-ed8a-4ff1-a84f-a115e2ceae3c\uiux\browser\hostile-J09-390px-원래-그래프의--d35cc-h·키보드·큰-원값을-표시-stub으로-확인합니다\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\playwright\a29cb92c-ed8a-4ff1-a84f-a115e2ceae3c\uiux\browser\hostile-J09-390px-원래-그래프의--d35cc-h·키보드·큰-원값을-표시-stub으로-확인합니다\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\playwright\a29cb92c-ed8a-4ff1-a84f-a115e2ceae3c\uiux\browser\hostile-J09-390px-원래-그래프의--d35cc-h·키보드·큰-원값을-표시-stub으로-확인합니다\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    test\e2e\uiux\hostile.spec.ts:12:7 › J09 320px 원래 그래프의 겹침·표 touch·키보드·큰 원값을 표시 stub으로 확인합니다 ────
+    test\e2e\uiux\hostile.spec.ts:12:7 › J09 390px 원래 그래프의 겹침·표 touch·키보드·큰 원값을 표시 stub으로 확인합니다 ────

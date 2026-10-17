@@ -1,0 +1,61 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ × |node| test/unit/presentation/enterprise/portfolio-choice-draft.test.ts > 투자 후보 임시 편집 > 품질 제약이 참조하는 후보는 제약을 수정하기 전에 제거하지 않습니다 4ms
+   → the given combination of arguments (null and string) is invalid for this assertion. You can use an array, a map, an object, a set, a string, or a weakset instead of a string
+ × |node| test/unit/presentation/enterprise/portfolio-choice-draft.test.ts > 투자 후보 임시 편집 > 응답의 잘못된 UUID는 저장 후보로 변환하지 않습니다 3ms
+   → expected { …(13) } to be null
+ ✓ |node| test/unit/presentation/enterprise/portfolio-choice-draft.test.ts > 투자 후보 임시 편집 > 현재 권리로 확인한 동일 네 참조 표시만 목록 밖 저장 후보로 복원합니다 1ms
+ ✓ |node| test/unit/presentation/enterprise/portfolio-choice-draft.test.ts > 투자 후보 임시 편집 > 빈 후보는 평가 참조를 만들어 내거나 저장 후보로 변환하지 않습니다 0ms
+ ✓ |node| test/unit/presentation/enterprise/portfolio-choice-draft.test.ts > 투자 후보 임시 편집 > 대안이 하나여도 평가 선택만으로 저장 참조가 완성되지 않습니다 1ms
+ ✓ |node| test/unit/presentation/enterprise/portfolio-choice-draft.test.ts > 투자 후보 임시 편집 > 평가를 바꾸면 대안을 비우고 기존 자원 참조를 재확인하게 합니다 0ms
+ ✓ |node| test/unit/presentation/enterprise/portfolio-choice-draft.test.ts > 투자 후보 임시 편집 > 다른 후보가 의존하는 후보는 관계를 해제하기 전까지 제거하지 않습니다 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/presentation/enterprise/portfolio-choice-draft.test.ts > 투자 후보 임시 편집 > 품질 제약이 참조하는 후보는 제약을 수정하기 전에 제거하지 않습니다
+AssertionError: the given combination of arguments (null and string) is invalid for this assertion. You can use an array, a map, an object, a set, a string, or a weakset instead of a string
+ ❯ test/unit/presentation/enterprise/portfolio-choice-draft.test.ts:35:100
+     33|   it('품질 제약이 참조하는 후보는 제약을 수정하기 전에 제거하지 않습니다', () => {
+     34|     const row = emptyPortfolioChoiceDraft('first', option.period.start)
+     35|     expect(portfolioChoiceRemovalReason([row], 'first', [{ kind: 'qual…
+       |                                                                                                    ^
+     36|   })
+     37|   it('응답의 잘못된 UUID는 저장 후보로 변환하지 않습니다', () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |node| test/unit/presentation/enterprise/portfolio-choice-draft.test.ts > 투자 후보 임시 편집 > 응답의 잘못된 UUID는 저장 후보로 변환하지 않습니다
+AssertionError: expected { …(13) } to be null
+
+- Expected:
+null
+
++ Received:
+{
+  "alternativeRevisionId": "00000000-0000-4000-8000-000000000002",
+  "caseRevisionId": "00000000-0000-4000-8000-000000000001",
+  "dependsOnChoiceIds": [],
+  "evaluationFingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "evaluationRunId": "invalid-id",
+  "exclusiveGroupId": null,
+  "id": "00000000-0000-4000-8000-000000000004",
+  "laborRoleId": "담당자",
+  "readyAt": null,
+  "required": false,
+  "resourceUsageRevisionIds": [],
+  "scale": "1",
+  "startsAt": "2026-10-01T00:00:00Z",
+}
+
+ ❯ test/unit/presentation/enterprise/portfolio-choice-draft.test.ts:39:83
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 5 passed (7)
+   Start at  23:45:46
+   Duration  547ms (transform 37%, import 28%, worker 22%, tests 13%)
+

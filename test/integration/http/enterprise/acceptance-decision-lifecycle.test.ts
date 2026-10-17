@@ -1,3 +1,4 @@
+import { prepareSyntheticBaselineMappingProof } from '../../../support/enterprise-baseline-mapping-proof'
 import { recordEvidence } from '../../../support/enterprise-acceptance/record-evidence'
 import { randomUUID } from 'node:crypto'
 import { afterEach, describe, expect, it } from 'vitest'
@@ -110,6 +111,7 @@ describe('V4 실제 고정 조합·선택·승인·예산 사건의 독립 검�
     })
     expect(await fixedBytes()).toEqual(original)
     const authorizationId = (approved.body as { id: string }).id
+    const mappingProof = await prepareSyntheticBaselineMappingProof(f)
     const mapping = await callRoute(
       routes.baselineMappingCreate,
       f.request(base + '/baseline-mappings', 'POST', {
@@ -122,14 +124,7 @@ describe('V4 실제 고정 조합·선택·승인·예산 사건의 독립 검�
           period: f.period,
           budgetBasis: 'period_cost',
           interpretation: '고정 합성 예산 기간을 명시적으로 연결합니다.',
-          evidence: [
-            {
-              scope: 'public',
-              dataType: 'user_assumption',
-              revisionId: 'numeric-baseline-v1',
-              applicabilityRevisionId: 'demo-only-v1',
-            },
-          ],
+          evidence: [mappingProof],
         },
       }),
       { organizationId: ORG_ID },

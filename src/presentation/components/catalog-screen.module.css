@@ -135,6 +135,34 @@
   container: catalog-results / inline-size;
 }
 
+.asOf {
+  padding: 10px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--card-radius);
+  background: var(--surface);
+}
+
+.asOf dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 32px;
+  margin: 0;
+}
+
+.asOf dt {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.asOf dd {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
 .board {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

@@ -1,0 +1,30 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/presentation/platform/platform-error.test.ts (3 tests | 1 failed) 10ms
+   × 공개 근거 미준비 코드는 조치 안내로 표시하고 요청 식별자는 보존합니다 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/presentation/platform/platform-error.test.ts > 공개 근거 미준비 코드는 조치 안내로 표시하고 요청 식별자는 보존합니다
+AssertionError: expected 'PUBLIC_MACRO_CAPTURE_NOT_READY' to contain '공개 금리 근거'
+
+Expected: "공개 금리 근거"
+Received: "PUBLIC_MACRO_CAPTURE_NOT_READY"
+
+ ❯ test/unit/presentation/platform/platform-error.test.ts:39:26
+     37|   Object.assign(error, { code: 'VALIDATION_REQUIRED', requestId: 'requ…
+     38|   const result = platformScreenError(error)
+     39|   expect(result.message).toContain('공개 금리 근거')
+       |                          ^
+     40|   expect(result.message).toContain('게시 담당자')
+     41|   expect(result.requestId).toBe('request-reference')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  06:21:13
+   Duration  270ms (transform 68%, import 21%, tests 8%, worker 3%)
+

@@ -1,3 +1,4 @@
+import type { PortfolioRevision } from '@/domain/enterprise/portfolio'
 import type { RequestContext } from '@/application/platform/request-context'
 import { PlatformError } from '@/application/platform/platform-errors'
 import { canonicalJson } from '@/application/mappers/canonical-json'
@@ -16,6 +17,7 @@ import type {
 import { investmentToJson } from '../dtos/investment-json'
 import { EnterpriseInvestments } from './investments'
 import { requireEvidenceReferenceAccess } from '../evidence-reference-access'
+import { projectPortfolioChoiceDisplays } from '../mappers/portfolio-choice-display'
 
 export interface ReadDecisionPortfolioInput {
   readonly scope: EnterpriseScope
@@ -48,24 +50,10 @@ export class ReadDecisionPortfolio {
   private async evaluation(
     context: RequestContext,
     input: ReadDecisionPortfolioInput,
-    record: StoredPortfolioEvaluation,
+    fixed: StoredPortfolioEvaluation,
+    revision: PortfolioRevision,
     tx: EnterpriseReadPorts,
   ): Promise<DecisionPortfolioEvaluationView> {
-    const fixed = await this.investments.readEvaluationInSnapshot(
-      context,
-      {
-        scope: input.scope,
-        portfolioId: input.portfolioId,
-        evaluationRunId: record.id,
-        fingerprint: record.document.fingerprint,
-      },
-      tx,
-    )
-    const revision = await this.investments.readPortfolioInSnapshot(
-      context,
-      { scope: input.scope, portfolioId: input.portfolioId, revisionId: fixed.portfolioRevisionId },
-      tx,
-    )
     const manifest = fixed.document.result.inputManifest
     if (
       !same(manifest.portfolioRevisionId, revision.id) ||
@@ -97,15 +85,27 @@ export class ReadDecisionPortfolio {
       })
     }
     const selected = new Set(revision.selectedChoiceIds.map((id) => id.toLowerCase()))
+    const choices = await projectPortfolioChoiceDisplays(input.scope, revision.choices, tx)
+    const byChoice = new Map(choices.map((choice) => [choice.choiceId.toLowerCase(), choice]))
     return {
       id: fixed.id,
       portfolioRevisionId: fixed.portfolioRevisionId,
       createdAt: fixed.createdAt,
       document: fixed.document,
-      choices: revision.choices.map((choice) => ({
-        ...choice,
-        selected: selected.has(choice.id.toLowerCase()),
-      })),
+      display: this.display(revision),
+      choices: revision.choices.map((choice) => {
+        const value = byChoice.get(choice.id.toLowerCase())
+        if (!value) throw new PlatformError('INTEGRITY_VIOLATION')
+        return {
+          ...choice,
+          selected: selected.has(choice.id.toLowerCase()),
+          display: {
+            caseId: value.caseId,
+            caseName: value.frozenCaseName,
+            alternativeName: value.frozenAlternativeName,
+          },
+        }
+      }),
       g08: {
         period: manifest.period,
         currency: manifest.currency,
@@ -119,6 +119,15 @@ export class ReadDecisionPortfolio {
         usageSources: json(usageSources),
         technicalSloValidated: false,
       },
+    }
+  }
+  private display(revision: PortfolioRevision) {
+    return {
+      portfolioName: revision.name,
+      portfolioRevisionNo: revision.revisionNo,
+      period: revision.period,
+      currency: revision.currency,
+      selectedChoiceCount: revision.selectedChoiceIds.length,
     }
   }
   async readInSnapshot(
@@ -141,27 +150,53 @@ export class ReadDecisionPortfolio {
       },
       tx,
     )
+    const readRevisions = new Map<string, PortfolioRevision>([
+      [revision.id.toLowerCase(), revision],
+    ])
+    const readEvaluations = new Map<string, StoredPortfolioEvaluation>()
+    const fixed = async (id: string, fingerprint: string) => {
+      const key = `${id.toLowerCase()}:${fingerprint}`
+      const cached = readEvaluations.get(key)
+      if (cached) return cached
+      const record = await this.investments.readEvaluationInSnapshot(
+        context,
+        { scope: input.scope, portfolioId: identity.id, evaluationRunId: id, fingerprint },
+        tx,
+      )
+      readEvaluations.set(key, record)
+      return record
+    }
     const page = await tx.portfolios.listEvaluations(input.scope, {
       portfolioId: identity.id,
       limit: input.limit ?? 25,
       cursor: input.cursor ?? null,
     })
-    for (const item of page.items)
-      await this.investments.readEvaluationInSnapshot(
-        context,
-        {
-          scope: input.scope,
-          portfolioId: identity.id,
-          evaluationRunId: item.id,
-          fingerprint: item.document.fingerprint,
-        },
-        tx,
-      )
+    const displays = new Map<string, ReturnType<ReadDecisionPortfolio['display']>>()
+    for (const item of page.items) {
+      const record = await fixed(item.id, item.document.fingerprint)
+      let frozenRevision = readRevisions.get(record.portfolioRevisionId.toLowerCase())
+      if (!frozenRevision) {
+        frozenRevision = await this.investments.readPortfolioInSnapshot(
+          context,
+          { scope: input.scope, portfolioId: identity.id, revisionId: record.portfolioRevisionId },
+          tx,
+        )
+        readRevisions.set(record.portfolioRevisionId.toLowerCase(), frozenRevision)
+      }
+      displays.set(item.id.toLowerCase(), this.display(frozenRevision))
+    }
     const load = async (id: string, fingerprint: string) => {
-      const record = present(await tx.portfolios.getEvaluation(input.scope, id))
-      if (record.document.fingerprint !== fingerprint)
-        throw new PlatformError('FINGERPRINT_CHANGED')
-      return this.evaluation(context, input, record, tx)
+      const record = await fixed(id, fingerprint)
+      let selectedRevision = readRevisions.get(record.portfolioRevisionId.toLowerCase())
+      if (!selectedRevision) {
+        selectedRevision = await this.investments.readPortfolioInSnapshot(
+          context,
+          { scope: input.scope, portfolioId: identity.id, revisionId: record.portfolioRevisionId },
+          tx,
+        )
+        readRevisions.set(record.portfolioRevisionId.toLowerCase(), selectedRevision)
+      }
+      return this.evaluation(context, input, record, selectedRevision, tx)
     }
     const evaluation = input.evaluationId
       ? await load(input.evaluationId, input.fingerprint!)
@@ -172,17 +207,7 @@ export class ReadDecisionPortfolio {
     const decision = await tx.portfolios.getCurrentDecision(input.scope, identity.id)
     const authorization = await tx.portfolios.getCurrentAuthorization(input.scope, identity.id)
     for (const ref of [decision, authorization])
-      if (ref)
-        await this.investments.readEvaluationInSnapshot(
-          context,
-          {
-            scope: input.scope,
-            portfolioId: identity.id,
-            evaluationRunId: ref.evaluationRunId,
-            fingerprint: ref.fingerprint,
-          },
-          tx,
-        )
+      if (ref) await fixed(ref.evaluationRunId, ref.fingerprint)
     let budget: DecisionPortfolioView['current']['budget'] = null
     if (authorization) {
       const links = await tx.budgetLinks.listAuthorizationLinks(input.scope, authorization.id)
@@ -259,12 +284,11 @@ export class ReadDecisionPortfolio {
       ...input.scope,
       portfolio: { identity, revision: json(revision) },
       evaluations: {
-        items: page.items.map(({ id, portfolioRevisionId, createdAt, document }) => ({
-          id,
-          portfolioRevisionId,
-          createdAt,
-          document,
-        })),
+        items: page.items.map(({ id, portfolioRevisionId, createdAt, document }) => {
+          const display = displays.get(id.toLowerCase())
+          if (!display) throw new PlatformError('INTEGRITY_VIOLATION')
+          return { id, portfolioRevisionId, createdAt, document, display }
+        }),
         nextCursor: page.nextCursor,
       },
       evaluation,
@@ -317,7 +341,7 @@ export class ReadDecisionPortfolio {
       this.readInSnapshot(context, input, tx),
     )
     await this.deps.unitOfWork.readSnapshot(async (tx) => {
-      const freshContext = { ...context, now: this.deps.requestNow?.() ?? context.now }
+      const freshContext = { ...context, now: this.deps.requestNow?.() ?? new Date() }
       const fresh = await this.readInSnapshot(freshContext, input, tx)
       if (canonicalJson(view) !== canonicalJson(fresh)) throw new PlatformError('STALE_REVISION')
     })

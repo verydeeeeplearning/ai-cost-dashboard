@@ -1,5 +1,6 @@
 import type { EnterpriseScope } from './context'
 import type { EnterpriseRevision } from './revision'
+import type { SupplyChainDraftCanonicalInput } from './supply-chain-draft'
 
 export const ANALYSIS_JOB_POLICY = 'decision-analysis-jobs/1' as const
 export const ANALYSIS_JOB_MAX_ATTEMPTS = 3
@@ -11,14 +12,26 @@ export const ANALYSIS_JOB_STATES = [
   'failed',
   'cancelled',
 ] as const
-export type DecisionAnalysisKind = 'cost_graphs' | 'sensitivity'
+export type DecisionAnalysisKind = 'cost_graphs' | 'sensitivity' | 'supply_chain_comparison'
 export interface DecisionAnalysisParameters {
-  readonly axis: 'none' | 'monthly_demand'
+  readonly axis:
+    | 'none'
+    | 'monthly_demand'
+    | 'wage_multiplier'
+    | 'fx_rate'
+    | 'gpu_utilization'
+    | 'assumption_scenarios'
   readonly values: readonly string[]
   readonly searchResolution: string | null
+  readonly scenarioIds?: readonly string[]
+}
+export interface DecisionAxisPolicyPin {
+  readonly evidenceRevisionId: string
+  readonly payloadHash: string
+  readonly modelSourceManifestHash: string
 }
 /** 참조와 허용 시나리오만 저장하며 원천 금액·URL·사용자 지정 엔진을 받지 않습니다. */
-export interface DecisionAnalysisFixedInput extends EnterpriseScope {
+export interface LegacyDecisionAnalysisFixedInput extends EnterpriseScope {
   readonly caseId: string
   readonly caseRevisionId: string
   readonly evaluationRunId: string
@@ -29,14 +42,41 @@ export interface DecisionAnalysisFixedInput extends EnterpriseScope {
   readonly engineArtifactHash: string
   readonly engineVersion: string
   readonly policyVersion: string
-  readonly analysisKind: DecisionAnalysisKind
+  readonly analysisKind: Exclude<DecisionAnalysisKind, 'supply_chain_comparison'>
   readonly parameters: DecisionAnalysisParameters
+  readonly axisPolicyPin?: DecisionAxisPolicyPin
 }
+export interface DecisionSupplyChainDraftInput extends EnterpriseScope {
+  readonly format: 'token-supply-chain-draft'
+  readonly version: 1
+  readonly caseId: string
+  readonly caseRevisionId: string
+  readonly evaluationRunId: null
+  readonly evaluationFingerprint: null
+  readonly comparisonEvaluationRunId: null
+  readonly comparisonEvaluationFingerprint: null
+  readonly sourceManifestHash: string
+  readonly engineArtifactHash: string
+  readonly engineVersion: 'token-supply-chain/1'
+  readonly policyVersion: 'token-supply-chain/1'
+  readonly analysisKind: 'supply_chain_comparison'
+  readonly parameters: {
+    readonly axis: 'none'
+    readonly values: readonly []
+    readonly searchResolution: null
+  }
+  readonly axisPolicyPin?: never
+  readonly scenarioIds: readonly string[]
+  readonly scenarioSelection: 'automatic' | 'explicit'
+  readonly canonicalInput: SupplyChainDraftCanonicalInput
+}
+export type DecisionAnalysisFixedInput =
+  LegacyDecisionAnalysisFixedInput | DecisionSupplyChainDraftInput
 export interface DecisionAnalysisJobRevision extends EnterpriseScope, EnterpriseRevision {
   readonly schemaVersion: 2
   readonly kind: 'analysis_job'
   readonly caseRevisionId: string
-  readonly evaluationRunId: string
+  readonly evaluationRunId: string | null
   readonly decisionRecordId: null
   readonly syntheticDependency: boolean
   readonly fields: {

@@ -8,6 +8,6 @@ export interface DecisionModelCostAccessReader {
     context: RequestContext,
     boundary: CostBoundaryRevision,
     lines: readonly CostLineRevision[],
-    purpose: 'read' | 'process',
+    purpose: 'read' | 'process' | 'internal_report',
   ): Promise<void>
 }

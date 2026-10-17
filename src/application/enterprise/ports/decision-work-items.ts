@@ -5,6 +5,10 @@ import type {
 } from '@/domain/enterprise/decision-workflow'
 import type { DecisionWorkAssigneeOptions } from '../dtos/decision-work-items'
 export interface DecisionWorkItemReader {
+  prepareListReferences?(
+    scope: EnterpriseScope,
+    revisions: readonly Extract<LegacyDecisionWorkflowRevision, { kind: 'work_item' }>[],
+  ): Promise<void>
   getCommand(
     scope: EnterpriseScope,
     workItemId: string,

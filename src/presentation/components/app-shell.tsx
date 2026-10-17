@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { COPY } from '@/presentation/copy'
 import styles from './app-shell.module.css'
+import { AcpHeaderTools } from './acp-header-tools'
 
 interface AppShellProps {
   /** 왼쪽 이동 막대다. */
@@ -10,6 +11,7 @@ interface AppShellProps {
   /** 본문 끝의 다음 단계 링크다. */
   readonly next?: ReactNode
   readonly children: ReactNode
+  readonly showHeaderTools?: boolean
 }
 
 /**
@@ -19,7 +21,7 @@ interface AppShellProps {
 /** 본문 바로가기 링크가 가리키는 main 영역의 ID다. */
 const MAIN_ID = 'main-content'
 
-export function AppShell({ nav, bar, next, children }: AppShellProps) {
+export function AppShell({ nav, bar, next, children, showHeaderTools = true }: AppShellProps) {
   return (
     <div className={styles.shell}>
       <a href={`#${MAIN_ID}`} className={styles.skipLink}>
@@ -29,6 +31,11 @@ export function AppShell({ nav, bar, next, children }: AppShellProps) {
         <div className={styles.nav}>{nav}</div>
       </div>
       <div className={styles.column}>
+        {showHeaderTools && (
+          <div className={styles.utilityHeader}>
+            <AcpHeaderTools mode="main" screen="main" scopeKey="main" />
+          </div>
+        )}
         {bar}
         <main id={MAIN_ID} tabIndex={-1} className={styles.main}>
           {children}

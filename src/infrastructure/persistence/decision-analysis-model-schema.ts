@@ -1,3 +1,4 @@
+import { decisionRolePhaseBindingSchema } from './decision-role-phase-binding-schema'
 import { z } from 'zod'
 import { createHash } from 'node:crypto'
 import { canonicalJson } from '@/application/mappers/canonical-json'
@@ -14,6 +15,7 @@ import {
 import {
   DECISION_ANALYSIS_MODEL_POLICY,
   DECISION_ANALYSIS_LABOR_MODEL_POLICY,
+  DECISION_ANALYSIS_ROLE_LABOR_MODEL_POLICY,
   type DecisionAnalysisModel,
 } from '@/domain/enterprise/decision-analysis-model'
 import {
@@ -57,7 +59,8 @@ export const decisionAnalysisModelSelectionSchema = z.strictObject({
   temporalPolicy: z.literal('snapshot_reference'),
   demandDomain: z.strictObject({ min: decimal, max: decimal }),
   demandMultiplier: decimal,
-  laborSelections: z.array(decisionAnalysisLaborSelectionSchema).min(1).max(16).optional(),
+  laborSelections: z.array(decisionAnalysisLaborSelectionSchema).min(1).max(64).optional(),
+  rolePhaseBindings: z.array(decisionRolePhaseBindingSchema).min(1).max(16).optional(),
 })
 const discount = z.discriminatedUnion('kind', [
   z.strictObject({
@@ -132,6 +135,8 @@ export const decisionDemandModelSchema = z
                 fixedCash: cash.nullable(),
                 capacity,
                 laborBasis: decisionAnalysisLaborBasisSchema.optional(),
+                roleLaborBases: z.array(decisionAnalysisLaborBasisSchema).min(1).max(4).optional(),
+                rolePhaseBinding: decisionRolePhaseBindingSchema.optional(),
               }),
             )
             .min(2)
@@ -236,7 +241,7 @@ export const decisionEstimationPolicySchema = z
 export const decisionAnalysisModelSchema = z.strictObject({
   ...scope.shape,
   format: z.literal('ai-cost-dashboard/decision-analysis-model'),
-  version: z.union([z.literal(1), z.literal(2)]),
+  version: z.union([z.literal(1), z.literal(2), z.literal(3)]),
   id: uuid,
   createdAt: z.iso.datetime({ offset: true }),
   createdBy: uuid,
@@ -245,7 +250,14 @@ export const decisionAnalysisModelSchema = z.strictObject({
   sourcePins: z
     .array(
       z.strictObject({
-        kind: z.enum(['operating', 'alternative', 'public_price', 'public_fx', 'public_labor']),
+        kind: z.enum([
+          'operating',
+          'alternative',
+          'public_price',
+          'public_fx',
+          'public_labor',
+          'role_phase_binding',
+        ]),
         id: text,
         hash,
       }),
@@ -292,7 +304,11 @@ export const decisionAnalysisModelSchema = z.strictObject({
     )
     .min(1)
     .max(32),
-  modelPolicy: z.enum([DECISION_ANALYSIS_MODEL_POLICY, DECISION_ANALYSIS_LABOR_MODEL_POLICY]),
+  modelPolicy: z.enum([
+    DECISION_ANALYSIS_MODEL_POLICY,
+    DECISION_ANALYSIS_LABOR_MODEL_POLICY,
+    DECISION_ANALYSIS_ROLE_LABOR_MODEL_POLICY,
+  ]),
   model: decisionDemandModelSchema,
   policy: decisionEstimationPolicySchema,
   sourceManifestHash: hash,
@@ -336,16 +352,33 @@ export function parseDecisionAnalysisModel(raw: unknown): DecisionAnalysisModel 
     { payloadHash, ...payload } = v
   const selections = v.selection.laborSelections ?? []
   const labor = v.model.segments.flatMap((segment) =>
-    segment.alternatives.flatMap((alternative) =>
-      alternative.laborBasis ? [alternative.laborBasis] : [],
+    segment.alternatives.flatMap(
+      (alternative) =>
+        alternative.roleLaborBases ?? (alternative.laborBasis ? [alternative.laborBasis] : []),
     ),
   )
   if (
-    v.version !== (selections.length ? 2 : 1) ||
+    v.version !== 3 &&
+    (v.selection.rolePhaseBindings !== undefined ||
+      selections.some((selection) => selection.phases !== undefined) ||
+      v.model.segments.some((segment) =>
+        segment.alternatives.some(
+          (alternative) =>
+            alternative.roleLaborBases !== undefined || alternative.rolePhaseBinding !== undefined,
+        ),
+      ))
+  )
+    throw new PlatformError('INTEGRITY_VIOLATION')
+  if (
+    v.version !== (v.selection.rolePhaseBindings?.length ? 3 : selections.length ? 2 : 1) ||
     v.modelPolicy !==
-      (selections.length ? DECISION_ANALYSIS_LABOR_MODEL_POLICY : DECISION_ANALYSIS_MODEL_POLICY) ||
-    new Set(selections.map((selection) => selection.alternativeRevisionId)).size !==
-      selections.length ||
+      (v.selection.rolePhaseBindings?.length
+        ? DECISION_ANALYSIS_ROLE_LABOR_MODEL_POLICY
+        : selections.length
+          ? DECISION_ANALYSIS_LABOR_MODEL_POLICY
+          : DECISION_ANALYSIS_MODEL_POLICY) ||
+    new Set(selections.map((selection) => `${selection.alternativeRevisionId}:${selection.roleId}`))
+      .size !== selections.length ||
     labor.length !== selections.length * v.model.segments.length ||
     labor.some((basis) => {
       const { pinHash, ...body } = basis
@@ -357,7 +390,8 @@ export function parseDecisionAnalysisModel(raw: unknown): DecisionAnalysisModel 
         canonicalJson(
           selections.find(
             (selection) =>
-              selection.alternativeRevisionId === basis.selection.alternativeRevisionId,
+              selection.alternativeRevisionId === basis.selection.alternativeRevisionId &&
+              selection.roleId === basis.selection.roleId,
           ),
         ) !== canonicalJson(basis.selection) ||
         basis.sourceRevisionId !== basis.source.sourceRevisionId ||

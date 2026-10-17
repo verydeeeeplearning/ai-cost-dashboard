@@ -45,14 +45,14 @@ describe('독립 계획 패널의 실제 조작 의미', () => {
         onPreview={previewDemoTransition}
       />,
     )
-    await u.click(screen.getByRole('button', { name: '합성 전환 미리보기' }))
+    await u.click(screen.getByRole('button', { name: '전환 미리보기' }))
     expect(screen.getAllByText('6,100,000원')).toHaveLength(2)
     await u.click(screen.getByRole('button', { name: '전환 조건 고정 · 브라우저' }))
     await u.click(screen.getByRole('button', { name: '취소' }))
     expect(s.save).not.toHaveBeenCalled()
-    await u.selectOptions(screen.getByLabelText('합성 해지 조건'), 'unknown')
+    await u.selectOptions(screen.getByLabelText('해지 조건'), 'unknown')
     expect(screen.getByRole('button', { name: '전환 조건 고정 · 브라우저' })).toBeDisabled()
-    await u.click(screen.getByRole('button', { name: '합성 전환 미리보기' }))
+    await u.click(screen.getByRole('button', { name: '전환 미리보기' }))
     expect(screen.getByText('전환 결과 미산정 · 조건 확인 필요')).toBeInTheDocument()
   })
   it('대체 경로와 품질 미확인을 표시하고 거부·대기량을 임의로 지우지 않는다', async () => {

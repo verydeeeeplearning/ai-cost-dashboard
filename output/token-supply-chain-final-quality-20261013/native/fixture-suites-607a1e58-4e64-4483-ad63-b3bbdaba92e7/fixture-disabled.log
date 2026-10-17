@@ -1,0 +1,130 @@
+
+Running 3 tests using 1 worker
+
+(node:315204) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 [chromium] › test\e2e\enterprise-ui-v6v7\billing-scope.spec.ts:30:5 › J07 writer 비활성 actual Next422는 청구 저장을 만들지 않는다 (33.0s)
+(node:282784) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  2 [chromium] › test\e2e\enterprise-ui-v6v7\customer-materials.spec.ts:87:5 › J08 자료 writer 비활성 actual Next 422는 native 자료·평가를 만들지 않는다 (34.6s)
+(node:286828) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  3 [chromium] › test\e2e\enterprise-ui-v6v7\customer-review-server.spec.ts:20:5 › J08 초기 입력서 writer 비활성은 actual Next 422이며 서버·브라우저 내부값을 만들지 않는다 (31.7s)
+
+
+  1) [chromium] › test\e2e\enterprise-ui-v6v7\billing-scope.spec.ts:30:5 › J07 writer 비활성 actual Next422는 청구 저장을 만들지 않는다 
+
+    Error: expect(locator).toBeEnabled() failed
+
+    Locator: getByRole('region', { name: '합성 청구 · 제한범위 비교', exact: true }).getByRole('button', { name: '청구 미리보기 저장 확인', exact: true })
+    Expected: enabled
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeEnabled" getByRole('region', { name: '합성 청구 · 제한범위 비교', exact: true }).getByRole('button', { name: '청구 미리보기 저장 확인', exact: true }) with timeout 30000ms
+      - waiting for getByRole('region', { name: '합성 청구 · 제한범위 비교', exact: true }).getByRole('button', { name: '청구 미리보기 저장 확인', exact: true })
+
+
+      36 |   await expect(
+      37 |     panel.getByRole('button', { name: '청구 미리보기 저장 확인', exact: true }),
+    > 38 |   ).toBeEnabled()
+         |     ^
+      39 |   await panel.getByRole('button', { name: '청구 미리보기 저장 확인', exact: true }).click()
+      40 |   const rejected = page.waitForResponse(
+      41 |     (response) =>
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\enterprise-ui-v6v7\billing-scope.spec.ts:38:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-607a1e58-4e64-4483-ad63-b3bbdaba92e7\disabled\browser\enterprise-ui-v6v7-billing-93a0d-ual-Next422는-청구-저장을-만들지-않는다-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\token-supply-chain-final-quality-20261013\native\fixture-suites-607a1e58-4e64-4483-ad63-b3bbdaba92e7\disabled\browser\enterprise-ui-v6v7-billing-93a0d-ual-Next422는-청구-저장을-만들지-않는다-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-607a1e58-4e64-4483-ad63-b3bbdaba92e7\disabled\browser\enterprise-ui-v6v7-billing-93a0d-ual-Next422는-청구-저장을-만들지-않는다-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\token-supply-chain-final-quality-20261013\native\fixture-suites-607a1e58-4e64-4483-ad63-b3bbdaba92e7\disabled\browser\enterprise-ui-v6v7-billing-93a0d-ual-Next422는-청구-저장을-만들지-않는다-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [chromium] › test\e2e\enterprise-ui-v6v7\customer-materials.spec.ts:87:5 › J08 자료 writer 비활성 actual Next 422는 native 자료·평가를 만들지 않는다 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByRole('region', { name: '고정 자료 부분 교체·새 평가', exact: true })
+    Expected substring: "초기 원본은 audit_only"
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" getByRole('region', { name: '고정 자료 부분 교체·새 평가', exact: true }) with timeout 30000ms
+      - waiting for getByRole('region', { name: '고정 자료 부분 교체·새 평가', exact: true })
+
+
+       98 |   await expect(
+       99 |     page.getByRole('region', { name: '고정 자료 부분 교체·새 평가', exact: true }),
+    > 100 |   ).toContainText('초기 원본은 audit_only')
+          |     ^
+      101 |   const responses = []
+      102 |   for (const [path, body] of [
+      103 |     [
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\enterprise-ui-v6v7\customer-materials.spec.ts:100:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-607a1e58-4e64-4483-ad63-b3bbdaba92e7\disabled\browser\enterprise-ui-v6v7-custome-149ef--422는-native-자료·평가를-만들지-않는다-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\token-supply-chain-final-quality-20261013\native\fixture-suites-607a1e58-4e64-4483-ad63-b3bbdaba92e7\disabled\browser\enterprise-ui-v6v7-custome-149ef--422는-native-자료·평가를-만들지-않는다-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-607a1e58-4e64-4483-ad63-b3bbdaba92e7\disabled\browser\enterprise-ui-v6v7-custome-149ef--422는-native-자료·평가를-만들지-않는다-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\token-supply-chain-final-quality-20261013\native\fixture-suites-607a1e58-4e64-4483-ad63-b3bbdaba92e7\disabled\browser\enterprise-ui-v6v7-custome-149ef--422는-native-자료·평가를-만들지-않는다-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [chromium] › test\e2e\enterprise-ui-v6v7\customer-review-server.spec.ts:20:5 › J08 초기 입력서 writer 비활성은 actual Next 422이며 서버·브라우저 내부값을 만들지 않는다 
+
+    Error: expect(locator).toBeEnabled() failed
+
+    Locator: getByRole('region', { name: '서버 초기 고객 입력서 저장', exact: true }).getByRole('button', { name: '새 서버 초기 입력서 저장 확인', exact: true })
+    Expected: enabled
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeEnabled" getByRole('region', { name: '서버 초기 고객 입력서 저장', exact: true }).getByRole('button', { name: '새 서버 초기 입력서 저장 확인', exact: true }) with timeout 30000ms
+      - waiting for getByRole('region', { name: '서버 초기 고객 입력서 저장', exact: true }).getByRole('button', { name: '새 서버 초기 입력서 저장 확인', exact: true })
+
+
+      29 |   await expect(
+      30 |     panel.getByRole('button', { name: '새 서버 초기 입력서 저장 확인', exact: true }),
+    > 31 |   ).toBeEnabled()
+         |     ^
+      32 |   await panel.getByRole('button', { name: '새 서버 초기 입력서 저장 확인', exact: true }).click()
+      33 |   await page.getByRole('button', { name: '서버 초기 입력서 생성', exact: true }).click()
+      34 |   await expectServerErrorDetails(panel, 'HTTP 422')
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration\test\e2e\enterprise-ui-v6v7\customer-review-server.spec.ts:31:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-607a1e58-4e64-4483-ad63-b3bbdaba92e7\disabled\browser\enterprise-ui-v6v7-custome-956dd--422이며-서버·브라우저-내부값을-만들지-않는다-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: output\token-supply-chain-final-quality-20261013\native\fixture-suites-607a1e58-4e64-4483-ad63-b3bbdaba92e7\disabled\browser\enterprise-ui-v6v7-custome-956dd--422이며-서버·브라우저-내부값을-만들지-않는다-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\token-supply-chain-final-quality-20261013\native\fixture-suites-607a1e58-4e64-4483-ad63-b3bbdaba92e7\disabled\browser\enterprise-ui-v6v7-custome-956dd--422이며-서버·브라우저-내부값을-만들지-않는다-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\token-supply-chain-final-quality-20261013\native\fixture-suites-607a1e58-4e64-4483-ad63-b3bbdaba92e7\disabled\browser\enterprise-ui-v6v7-custome-956dd--422이며-서버·브라우저-내부값을-만들지-않는다-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3 failed
+    [chromium] › test\e2e\enterprise-ui-v6v7\billing-scope.spec.ts:30:5 › J07 writer 비활성 actual Next422는 청구 저장을 만들지 않는다 
+    [chromium] › test\e2e\enterprise-ui-v6v7\customer-materials.spec.ts:87:5 › J08 자료 writer 비활성 actual Next 422는 native 자료·평가를 만들지 않는다 
+    [chromium] › test\e2e\enterprise-ui-v6v7\customer-review-server.spec.ts:20:5 › J08 초기 입력서 writer 비활성은 actual Next 422이며 서버·브라우저 내부값을 만들지 않는다 
+실제 Next handler·동일 SQL·container 전송 증거가 부족합니다.

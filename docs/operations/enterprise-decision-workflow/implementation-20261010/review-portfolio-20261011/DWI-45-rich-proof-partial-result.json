@@ -1,0 +1,629 @@
+{
+  "run": "dwi45-rich-pg-proof-21",
+  "status": "failed",
+  "passedFixtures": 1,
+  "failedFixtures": 2,
+  "failure": "D02/D04 public ECOS license sourceLocation setup rejected; B changed it to fixed opaque document identity after source module was captured",
+  "rawLogSha256": "f22371715e17a0ba4bd6aa2350748529c7a040b88233b906996d8336070c9206",
+  "measurementStatus": "D03/P06 normal200 plus current-membership denial and no-write passed; D02/D04 unmeasured",
+  "targetSatisfied": false,
+  "complete50BusinessPerformance": false,
+  "metrics": [
+    {
+      "profile": "rich-d03-approval-budget",
+      "label": "D03 fixed workflow/current approval-budget",
+      "index": 0,
+      "at": "2026-10-11T20:50:43.683Z",
+      "durationMs": 4053.8286000000007,
+      "status": 200,
+      "executedSqlCount": 1065
+    },
+    {
+      "profile": "rich-d03-approval-budget",
+      "label": "D03 fixed workflow/current approval-budget",
+      "index": 1,
+      "at": "2026-10-11T20:50:47.715Z",
+      "durationMs": 4029.11589999999,
+      "status": 200,
+      "executedSqlCount": 1065
+    },
+    {
+      "profile": "rich-d03-approval-budget",
+      "label": "D03 fixed workflow/current approval-budget",
+      "index": 2,
+      "at": "2026-10-11T20:50:51.643Z",
+      "durationMs": 3926.5244999999995,
+      "status": 200,
+      "executedSqlCount": 1065
+    },
+    {
+      "profile": "rich-d03-approval-budget",
+      "label": "D03 fixed workflow/current approval-budget",
+      "index": 3,
+      "at": "2026-10-11T20:50:55.275Z",
+      "durationMs": 3630.0815000000002,
+      "status": 200,
+      "executedSqlCount": 1065
+    },
+    {
+      "profile": "rich-d03-approval-budget",
+      "label": "P06 current command options",
+      "index": 0,
+      "at": "2026-10-11T20:50:56.792Z",
+      "durationMs": 1515.7517999999982,
+      "status": 200,
+      "executedSqlCount": 248
+    },
+    {
+      "profile": "rich-d03-approval-budget",
+      "label": "P06 current command options",
+      "index": 1,
+      "at": "2026-10-11T20:50:58.353Z",
+      "durationMs": 1560.0809000000008,
+      "status": 200,
+      "executedSqlCount": 248
+    },
+    {
+      "profile": "rich-d03-approval-budget",
+      "label": "P06 current command options",
+      "index": 2,
+      "at": "2026-10-11T20:51:00.085Z",
+      "durationMs": 1731.4860999999946,
+      "status": 200,
+      "executedSqlCount": 248
+    },
+    {
+      "profile": "rich-d03-approval-budget",
+      "label": "P06 current command options",
+      "index": 3,
+      "at": "2026-10-11T20:51:01.713Z",
+      "durationMs": 1626.9467999999906,
+      "status": 200,
+      "executedSqlCount": 248
+    }
+  ],
+  "profiles": [
+    {
+      "profile": "rich-d03-approval-budget",
+      "postgresDatabase": "dwi44_f8c3d9afa2934e0dae777126ee419394",
+      "cpus": 22,
+      "cpuModel": "Intel(R) Core(TM) Ultra 9 185H",
+      "totalMemoryBytes": 33827123200,
+      "freeMemoryBytes": 4277264384,
+      "actualCustomer": false,
+      "coldMeaning": "first factory GET after seed; no OS/DB cache flush",
+      "concurrency": 1,
+      "warmSamplesPerEndpoint": 3,
+      "targetSatisfied": false,
+      "complete50BusinessPerformance": false,
+      "noWrites": true,
+      "currentMembershipRemovalDenied": true,
+      "metrics": [
+        {
+          "label": "D03 fixed workflow/current approval-budget",
+          "phase": "first_after_seed",
+          "durationMs": 4053.8286000000007,
+          "payloadBytes": 64938,
+          "snapshots": 15,
+          "hits": 25204,
+          "misses": 776,
+          "executedSqlCount": 1065,
+          "fixedProofHits": 200,
+          "fixedProofMisses": 36,
+          "topSqlSignatures": [
+            {
+              "sql": "select u.id, u.email, u.deleted_at, m.roles from users u left join organizations o on o.id = $1 left join memberships m on m.organization_id = o.id and m.user_id = u.id and m.status = 'active' where u.id = $2",
+              "count": 239
+            },
+            {
+              "sql": "select * from \"provider_application_revisions\" where organization_id=$1::uuid and data_mode=$2 and id=$3::uuid",
+              "count": 48
+            },
+            {
+              "sql": "select id,service_id,service_revision_id,execution_kind,calculation_run_id,scenario_revision_id,execution_result_hash from enterprise_decision_alternative_components where alternative_revision_id=$1 and organization_id=$2 and data_mode=$3 order by id",
+              "count": 26
+            },
+            {
+              "sql": "select component_id,binding_revision_id from enterprise_decision_run_classification_refs where alternative_revision_id=$1 and organization_id=$2 and data_mode=$3 order by component_id,binding_revision_id",
+              "count": 26
+            },
+            {
+              "sql": "select component_id,id,economic_event_id,source_line_key,recognition_basis,inclusion,included_in_economic_event_id from enterprise_decision_alternative_cost_refs where alternative_revision_id=$1 and organization_id=$2 and data_mode=$3 order by id",
+              "count": 26
+            },
+            {
+              "sql": "select * from enterprise_decision_alternative_revisions where id=$1 and organization_id=$2 and data_mode=$3",
+              "count": 24
+            },
+            {
+              "sql": "select * from tca_evaluations where organization_id=$1 and data_mode=$2 and id=$3",
+              "count": 24
+            },
+            {
+              "sql": "select * from tca_ledger_revisions where id=$1 and organization_id=$2 and data_mode=$3",
+              "count": 24
+            },
+            {
+              "sql": "select l.*,w.project_workload_id as link_workload_id,m.position,m.line_entity_id,m.parent_line_entity_id,m.source_line_key as member_source,m.economic_event_id as member_event,m.inclusion as member_inclusion from tca_ledger_lines m join tca_cost_line_revisions l on l.id=m.line_revision_id left join tca_cost_line_workloads w on w.line_revision_id=l.id where m.ledger_revision_id=$1 and m.organization_id=$2 and m.data_mode=$3 order by m.position",
+              "count": 24
+            },
+            {
+              "sql": "select * from \"provider_frozen_inputs\" where organization_id=$1::uuid and data_mode=$2 and id=$3::uuid",
+              "count": 24
+            },
+            {
+              "sql": "select * from provider_offerings where organization_id=$1::uuid and data_mode=$2 and id=$3::uuid",
+              "count": 24
+            },
+            {
+              "sql": "select * from \"provider_offering_revisions\" where organization_id=$1::uuid and data_mode=$2 and id=$3::uuid",
+              "count": 24
+            }
+          ],
+          "cacheResetSignatures": []
+        },
+        {
+          "label": "D03 fixed workflow/current approval-budget",
+          "phase": "warm_sequential",
+          "durationMs": 4029.11589999999,
+          "payloadBytes": 64938,
+          "snapshots": 15,
+          "hits": 25204,
+          "misses": 776,
+          "executedSqlCount": 1065,
+          "fixedProofHits": 200,
+          "fixedProofMisses": 36,
+          "topSqlSignatures": [
+            {
+              "sql": "select u.id, u.email, u.deleted_at, m.roles from users u left join organizations o on o.id = $1 left join memberships m on m.organization_id = o.id and m.user_id = u.id and m.status = 'active' where u.id = $2",
+              "count": 239
+            },
+            {
+              "sql": "select * from \"provider_application_revisions\" where organization_id=$1::uuid and data_mode=$2 and id=$3::uuid",
+              "count": 48
+            },
+            {
+              "sql": "select id,service_id,service_revision_id,execution_kind,calculation_run_id,scenario_revision_id,execution_result_hash from enterprise_decision_alternative_components where alternative_revision_id=$1 and organization_id=$2 and data_mode=$3 order by id",
+              "count": 26
+            },
+            {
+              "sql": "select component_id,binding_revision_id from enterprise_decision_run_classification_refs where alternative_revision_id=$1 and organization_id=$2 and data_mode=$3 order by component_id,binding_revision_id",
+              "count": 26
+            },
+            {
+              "sql": "select component_id,id,economic_event_id,source_line_key,recognition_basis,inclusion,included_in_economic_event_id from enterprise_decision_alternative_cost_refs where alternative_revision_id=$1 and organization_id=$2 and data_mode=$3 order by id",
+              "count": 26
+            },
+            {
+              "sql": "select * from enterprise_decision_alternative_revisions where id=$1 and organization_id=$2 and data_mode=$3",
+              "count": 24
+            },
+            {
+              "sql": "select * from tca_evaluations where organization_id=$1 and data_mode=$2 and id=$3",
+              "count": 24
+            },
+            {
+              "sql": "select * from tca_ledger_revisions where id=$1 and organization_id=$2 and data_mode=$3",
+              "count": 24
+            },
+            {
+              "sql": "select l.*,w.project_workload_id as link_workload_id,m.position,m.line_entity_id,m.parent_line_entity_id,m.source_line_key as member_source,m.economic_event_id as member_event,m.inclusion as member_inclusion from tca_ledger_lines m join tca_cost_line_revisions l on l.id=m.line_revision_id left join tca_cost_line_workloads w on w.line_revision_id=l.id where m.ledger_revision_id=$1 and m.organization_id=$2 and m.data_mode=$3 order by m.position",
+              "count": 24
+            },
+            {
+              "sql": "select * from \"provider_frozen_inputs\" where organization_id=$1::uuid and data_mode=$2 and id=$3::uuid",
+              "count": 24
+            },
+            {
+              "sql": "select * from provider_offerings where organization_id=$1::uuid and data_mode=$2 and id=$3::uuid",
+              "count": 24
+            },
+            {
+              "sql": "select * from \"provider_offering_revisions\" where organization_id=$1::uuid and data_mode=$2 and id=$3::uuid",
+              "count": 24
+            }
+          ],
+          "cacheResetSignatures": []
+        },
+        {
+          "label": "D03 fixed workflow/current approval-budget",
+          "phase": "warm_sequential",
+          "durationMs": 3926.5244999999995,
+          "payloadBytes": 64938,
+          "snapshots": 15,
+          "hits": 25204,
+          "misses": 776,
+          "executedSqlCount": 1065,
+          "fixedProofHits": 200,
+          "fixedProofMisses": 36,
+          "topSqlSignatures": [
+            {
+              "sql": "select u.id, u.email, u.deleted_at, m.roles from users u left join organizations o on o.id = $1 left join memberships m on m.organization_id = o.id and m.user_id = u.id and m.status = 'active' where u.id = $2",
+              "count": 239
+            },
+            {
+              "sql": "select * from \"provider_application_revisions\" where organization_id=$1::uuid and data_mode=$2 and id=$3::uuid",
+              "count": 48
+            },
+            {
+              "sql": "select id,service_id,service_revision_id,execution_kind,calculation_run_id,scenario_revision_id,execution_result_hash from enterprise_decision_alternative_components where alternative_revision_id=$1 and organization_id=$2 and data_mode=$3 order by id",
+              "count": 26
+            },
+            {
+              "sql": "select component_id,binding_revision_id from enterprise_decision_run_classification_refs where alternative_revision_id=$1 and organization_id=$2 and data_mode=$3 order by component_id,binding_revision_id",
+              "count": 26
+            },
+            {
+              "sql": "select component_id,id,economic_event_id,source_line_key,recognition_basis,inclusion,included_in_economic_event_id from enterprise_decision_alternative_cost_refs where alternative_revision_id=$1 and organization_id=$2 and data_mode=$3 order by id",
+              "count": 26
+            },
+            {
+              "sql": "select * from enterprise_decision_alternative_revisions where id=$1 and organization_id=$2 and data_mode=$3",
+              "count": 24
+            },
+            {
+              "sql": "select * from tca_evaluations where organization_id=$1 and data_mode=$2 and id=$3",
+              "count": 24
+            },
+            {
+              "sql": "select * from tca_ledger_revisions where id=$1 and organization_id=$2 and data_mode=$3",
+              "count": 24
+            },
+            {
+              "sql": "select l.*,w.project_workload_id as link_workload_id,m.position,m.line_entity_id,m.parent_line_entity_id,m.source_line_key as member_source,m.economic_event_id as member_event,m.inclusion as member_inclusion from tca_ledger_lines m join tca_cost_line_revisions l on l.id=m.line_revision_id left join tca_cost_line_workloads w on w.line_revision_id=l.id where m.ledger_revision_id=$1 and m.organization_id=$2 and m.data_mode=$3 order by m.position",
+              "count": 24
+            },
+            {
+              "sql": "select * from \"provider_frozen_inputs\" where organization_id=$1::uuid and data_mode=$2 and id=$3::uuid",
+              "count": 24
+            },
+            {
+              "sql": "select * from provider_offerings where organization_id=$1::uuid and data_mode=$2 and id=$3::uuid",
+              "count": 24
+            },
+            {
+              "sql": "select * from \"provider_offering_revisions\" where organization_id=$1::uuid and data_mode=$2 and id=$3::uuid",
+              "count": 24
+            }
+          ],
+          "cacheResetSignatures": []
+        },
+        {
+          "label": "D03 fixed workflow/current approval-budget",
+          "phase": "warm_sequential",
+          "durationMs": 3630.0815000000002,
+          "payloadBytes": 64938,
+          "snapshots": 15,
+          "hits": 25204,
+          "misses": 776,
+          "executedSqlCount": 1065,
+          "fixedProofHits": 200,
+          "fixedProofMisses": 36,
+          "topSqlSignatures": [
+            {
+              "sql": "select u.id, u.email, u.deleted_at, m.roles from users u left join organizations o on o.id = $1 left join memberships m on m.organization_id = o.id and m.user_id = u.id and m.status = 'active' where u.id = $2",
+              "count": 239
+            },
+            {
+              "sql": "select * from \"provider_application_revisions\" where organization_id=$1::uuid and data_mode=$2 and id=$3::uuid",
+              "count": 48
+            },
+            {
+              "sql": "select id,service_id,service_revision_id,execution_kind,calculation_run_id,scenario_revision_id,execution_result_hash from enterprise_decision_alternative_components where alternative_revision_id=$1 and organization_id=$2 and data_mode=$3 order by id",
+              "count": 26
+            },
+            {
+              "sql": "select component_id,binding_revision_id from enterprise_decision_run_classification_refs where alternative_revision_id=$1 and organization_id=$2 and data_mode=$3 order by component_id,binding_revision_id",
+              "count": 26
+            },
+            {
+              "sql": "select component_id,id,economic_event_id,source_line_key,recognition_basis,inclusion,included_in_economic_event_id from enterprise_decision_alternative_cost_refs where alternative_revision_id=$1 and organization_id=$2 and data_mode=$3 order by id",
+              "count": 26
+            },
+            {
+              "sql": "select * from enterprise_decision_alternative_revisions where id=$1 and organization_id=$2 and data_mode=$3",
+              "count": 24
+            },
+            {
+              "sql": "select * from tca_evaluations where organization_id=$1 and data_mode=$2 and id=$3",
+              "count": 24
+            },
+            {
+              "sql": "select * from tca_ledger_revisions where id=$1 and organization_id=$2 and data_mode=$3",
+              "count": 24
+            },
+            {
+              "sql": "select l.*,w.project_workload_id as link_workload_id,m.position,m.line_entity_id,m.parent_line_entity_id,m.source_line_key as member_source,m.economic_event_id as member_event,m.inclusion as member_inclusion from tca_ledger_lines m join tca_cost_line_revisions l on l.id=m.line_revision_id left join tca_cost_line_workloads w on w.line_revision_id=l.id where m.ledger_revision_id=$1 and m.organization_id=$2 and m.data_mode=$3 order by m.position",
+              "count": 24
+            },
+            {
+              "sql": "select * from \"provider_frozen_inputs\" where organization_id=$1::uuid and data_mode=$2 and id=$3::uuid",
+              "count": 24
+            },
+            {
+              "sql": "select * from provider_offerings where organization_id=$1::uuid and data_mode=$2 and id=$3::uuid",
+              "count": 24
+            },
+            {
+              "sql": "select * from \"provider_offering_revisions\" where organization_id=$1::uuid and data_mode=$2 and id=$3::uuid",
+              "count": 24
+            }
+          ],
+          "cacheResetSignatures": []
+        },
+        {
+          "label": "P06 current command options",
+          "phase": "first_after_seed",
+          "durationMs": 1515.7517999999982,
+          "payloadBytes": 16609,
+          "snapshots": 2,
+          "hits": 12496,
+          "misses": 172,
+          "executedSqlCount": 248,
+          "fixedProofHits": 142,
+          "fixedProofMisses": 6,
+          "topSqlSignatures": [
+            {
+              "sql": "select u.id, u.email, u.deleted_at, m.roles from users u left join organizations o on o.id = $1 left join memberships m on m.organization_id = o.id and m.user_id = u.id and m.status = 'active' where u.id = $2",
+              "count": 58
+            },
+            {
+              "sql": "select * from \"enterprise_applicability_revisions\" where id=$1 and scope_key=$2",
+              "count": 8
+            },
+            {
+              "sql": "select * from \"provider_application_revisions\" where organization_id=$1::uuid and data_mode=$2 and id=$3::uuid",
+              "count": 8
+            },
+            {
+              "sql": "select * from budget_baselines where id=$1 and organization_id=$2",
+              "count": 8
+            },
+            {
+              "sql": "select * from \"enterprise_evidence_revisions\" where id=$1 and scope_key=$2",
+              "count": 6
+            },
+            {
+              "sql": "select * from \"enterprise_evidence_source_revisions\" where id=$1 and scope_key=$2",
+              "count": 6
+            },
+            {
+              "sql": "select * from \"enterprise_evidence_capture_revisions\" where id=$1 and scope_key=$2",
+              "count": 6
+            },
+            {
+              "sql": "select * from \"enterprise_evidence_rights_revisions\" where id=$1 and scope_key=$2",
+              "count": 6
+            },
+            {
+              "sql": "select * from enterprise_evidence_source_controls where scope_key=$1 and source_revision_id=$2",
+              "count": 6
+            },
+            {
+              "sql": "select * from \"enterprise_evidence_source_states\" where id=$1 and scope_key=$2",
+              "count": 6
+            },
+            {
+              "sql": "select * from enterprise_decision_alternative_revisions where id=$1 and organization_id=$2 and data_mode=$3",
+              "count": 4
+            },
+            {
+              "sql": "select id,service_id,service_revision_id,execution_kind,calculation_run_id,scenario_revision_id,execution_result_hash from enterprise_decision_alternative_components where alternative_revision_id=$1 and organization_id=$2 and data_mode=$3 order by id",
+              "count": 4
+            }
+          ],
+          "cacheResetSignatures": [
+            {
+              "sql": "select payload from enterprise_applicability_revisions where scope_key='public' and id::text=lower($1)",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "label": "P06 current command options",
+          "phase": "warm_sequential",
+          "durationMs": 1560.0809000000008,
+          "payloadBytes": 16609,
+          "snapshots": 2,
+          "hits": 12496,
+          "misses": 172,
+          "executedSqlCount": 248,
+          "fixedProofHits": 142,
+          "fixedProofMisses": 6,
+          "topSqlSignatures": [
+            {
+              "sql": "select u.id, u.email, u.deleted_at, m.roles from users u left join organizations o on o.id = $1 left join memberships m on m.organization_id = o.id and m.user_id = u.id and m.status = 'active' where u.id = $2",
+              "count": 58
+            },
+            {
+              "sql": "select * from \"enterprise_applicability_revisions\" where id=$1 and scope_key=$2",
+              "count": 8
+            },
+            {
+              "sql": "select * from \"provider_application_revisions\" where organization_id=$1::uuid and data_mode=$2 and id=$3::uuid",
+              "count": 8
+            },
+            {
+              "sql": "select * from budget_baselines where id=$1 and organization_id=$2",
+              "count": 8
+            },
+            {
+              "sql": "select * from \"enterprise_evidence_revisions\" where id=$1 and scope_key=$2",
+              "count": 6
+            },
+            {
+              "sql": "select * from \"enterprise_evidence_source_revisions\" where id=$1 and scope_key=$2",
+              "count": 6
+            },
+            {
+              "sql": "select * from \"enterprise_evidence_capture_revisions\" where id=$1 and scope_key=$2",
+              "count": 6
+            },
+            {
+              "sql": "select * from \"enterprise_evidence_rights_revisions\" where id=$1 and scope_key=$2",
+              "count": 6
+            },
+            {
+              "sql": "select * from enterprise_evidence_source_controls where scope_key=$1 and source_revision_id=$2",
+              "count": 6
+            },
+            {
+              "sql": "select * from \"enterprise_evidence_source_states\" where id=$1 and scope_key=$2",
+              "count": 6
+            },
+            {
+              "sql": "select * from enterprise_decision_alternative_revisions where id=$1 and organization_id=$2 and data_mode=$3",
+              "count": 4
+            },
+            {
+              "sql": "select id,service_id,service_revision_id,execution_kind,calculation_run_id,scenario_revision_id,execution_result_hash from enterprise_decision_alternative_components where alternative_revision_id=$1 and organization_id=$2 and data_mode=$3 order by id",
+              "count": 4
+            }
+          ],
+          "cacheResetSignatures": [
+            {
+              "sql": "select payload from enterprise_applicability_revisions where scope_key='public' and id::text=lower($1)",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "label": "P06 current command options",
+          "phase": "warm_sequential",
+          "durationMs": 1731.4860999999946,
+          "payloadBytes": 16609,
+          "snapshots": 2,
+          "hits": 12496,
+          "misses": 172,
+          "executedSqlCount": 248,
+          "fixedProofHits": 142,
+          "fixedProofMisses": 6,
+          "topSqlSignatures": [
+            {
+              "sql": "select u.id, u.email, u.deleted_at, m.roles from users u left join organizations o on o.id = $1 left join memberships m on m.organization_id = o.id and m.user_id = u.id and m.status = 'active' where u.id = $2",
+              "count": 58
+            },
+            {
+              "sql": "select * from \"enterprise_applicability_revisions\" where id=$1 and scope_key=$2",
+              "count": 8
+            },
+            {
+              "sql": "select * from \"provider_application_revisions\" where organization_id=$1::uuid and data_mode=$2 and id=$3::uuid",
+              "count": 8
+            },
+            {
+              "sql": "select * from budget_baselines where id=$1 and organization_id=$2",
+              "count": 8
+            },
+            {
+              "sql": "select * from \"enterprise_evidence_revisions\" where id=$1 and scope_key=$2",
+              "count": 6
+            },
+            {
+              "sql": "select * from \"enterprise_evidence_source_revisions\" where id=$1 and scope_key=$2",
+              "count": 6
+            },
+            {
+              "sql": "select * from \"enterprise_evidence_capture_revisions\" where id=$1 and scope_key=$2",
+              "count": 6
+            },
+            {
+              "sql": "select * from \"enterprise_evidence_rights_revisions\" where id=$1 and scope_key=$2",
+              "count": 6
+            },
+            {
+              "sql": "select * from enterprise_evidence_source_controls where scope_key=$1 and source_revision_id=$2",
+              "count": 6
+            },
+            {
+              "sql": "select * from \"enterprise_evidence_source_states\" where id=$1 and scope_key=$2",
+              "count": 6
+            },
+            {
+              "sql": "select * from enterprise_decision_alternative_revisions where id=$1 and organization_id=$2 and data_mode=$3",
+              "count": 4
+            },
+            {
+              "sql": "select id,service_id,service_revision_id,execution_kind,calculation_run_id,scenario_revision_id,execution_result_hash from enterprise_decision_alternative_components where alternative_revision_id=$1 and organization_id=$2 and data_mode=$3 order by id",
+              "count": 4
+            }
+          ],
+          "cacheResetSignatures": [
+            {
+              "sql": "select payload from enterprise_applicability_revisions where scope_key='public' and id::text=lower($1)",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "label": "P06 current command options",
+          "phase": "warm_sequential",
+          "durationMs": 1626.9467999999906,
+          "payloadBytes": 16609,
+          "snapshots": 2,
+          "hits": 12496,
+          "misses": 172,
+          "executedSqlCount": 248,
+          "fixedProofHits": 142,
+          "fixedProofMisses": 6,
+          "topSqlSignatures": [
+            {
+              "sql": "select u.id, u.email, u.deleted_at, m.roles from users u left join organizations o on o.id = $1 left join memberships m on m.organization_id = o.id and m.user_id = u.id and m.status = 'active' where u.id = $2",
+              "count": 58
+            },
+            {
+              "sql": "select * from \"enterprise_applicability_revisions\" where id=$1 and scope_key=$2",
+              "count": 8
+            },
+            {
+              "sql": "select * from \"provider_application_revisions\" where organization_id=$1::uuid and data_mode=$2 and id=$3::uuid",
+              "count": 8
+            },
+            {
+              "sql": "select * from budget_baselines where id=$1 and organization_id=$2",
+              "count": 8
+            },
+            {
+              "sql": "select * from \"enterprise_evidence_revisions\" where id=$1 and scope_key=$2",
+              "count": 6
+            },
+            {
+              "sql": "select * from \"enterprise_evidence_source_revisions\" where id=$1 and scope_key=$2",
+              "count": 6
+            },
+            {
+              "sql": "select * from \"enterprise_evidence_capture_revisions\" where id=$1 and scope_key=$2",
+              "count": 6
+            },
+            {
+              "sql": "select * from \"enterprise_evidence_rights_revisions\" where id=$1 and scope_key=$2",
+              "count": 6
+            },
+            {
+              "sql": "select * from enterprise_evidence_source_controls where scope_key=$1 and source_revision_id=$2",
+              "count": 6
+            },
+            {
+              "sql": "select * from \"enterprise_evidence_source_states\" where id=$1 and scope_key=$2",
+              "count": 6
+            },
+            {
+              "sql": "select * from enterprise_decision_alternative_revisions where id=$1 and organization_id=$2 and data_mode=$3",
+              "count": 4
+            },
+            {
+              "sql": "select id,service_id,service_revision_id,execution_kind,calculation_run_id,scenario_revision_id,execution_result_hash from enterprise_decision_alternative_components where alternative_revision_id=$1 and organization_id=$2 and data_mode=$3 order by id",
+              "count": 4
+            }
+          ],
+          "cacheResetSignatures": [
+            {
+              "sql": "select payload from enterprise_applicability_revisions where scope_key='public' and id::text=lower($1)",
+              "count": 2
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

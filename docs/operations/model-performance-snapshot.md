@@ -15,6 +15,17 @@ pnpm models:snapshot --mapping <고정 대응 JSON 경로> --archive <보존한 
 
 ECI 없는 모델도 선택한 개별 벤치마크를 기록한다. 없는 지표·출시일은 생성하지 않으며, 미대응·지표 없음은 제외 사유로 남긴다. 범위 밖·모호한 대응, 잘못된 점수·신뢰 구간, 같은 지표의 상충하는 평가 조건은 검토해야 한다. 로컬 파일 생성과 DB의 발행 검토는 별도 절차다.
 
+## 번들 성능 스냅숏을 형식 1로 갱신한다
+
+번들 모드와 로컬 시연 화면은 `model-benchmarks/<조회일>-epoch.json`(형식 1)을 읽는다. 형식 2 도구는 DB에서 승인한 모델 개정 ID를 요구하므로, 승인 ID가 없는 로컬 번들은 형식 1 생성기(`buildModelPerformanceSnapshot`)와 이름 대응표(`model-mapping.json`)로 갱신한다. 이름 대응표는 이름이 정확히 일치하는 모델만 연결한다. 따라서 DB 발행과 별개이며, 운영의 현재 포인터를 바꾸지 않는다.
+
+1. 사용자 승인을 받아 `https://epoch.ai/data/benchmark_data.zip`을 새 빈 폴더에 보존하고 SHA-256을 계산한다. 번들 최신 스냅숏의 `source.request.sha256`과 같으면 갱신하지 않는다.
+2. `EpochBenchmarkConnector.parseArchive`로 ZIP을 검증하고, `mappingCoverageIssues`로 대응표가 모델 목록과 자체 운영 후보를 모두 포함하는지 확인한다. 다음으로 `buildModelPerformanceSnapshot`의 결과를 `modelPerformanceSnapshotSchema`로 검사하고, `writeJsonFile(path, snapshot, true)`로 새 파일을 만든다. 배타 생성이므로 기존 스냅숏을 덮어쓰지 않는다. 원래 생성기는 커밋 3589282e의 `scripts/model-performance-snapshot.ts`에 있다.
+3. `bundled-model-performance-documents.ts`의 `MODEL_PERFORMANCE_LOADERS`에 새 ID를 추가하고 `LATEST_MODEL_PERFORMANCE_SNAPSHOT_ID`를 바꾼다. 배포한 이전 ID의 항목은 삭제하지 않는다.
+4. 최신 ID나 최신 ECI 값을 기대하는 시험을 새 값으로 갱신한다. 2026-10-15 갱신에서는 `current-data`, `catalog`, `container`, `public-analysis-services` 시험이 해당했다.
+
+2026-10-15 갱신 결과는 다음과 같다. 원문 ZIP은 2,408,606바이트(ECI 277행, 벤치마크 2,987행)이며 SHA-256은 `8424887f11ff5d5faec1bcec1be11d598313e506caf2453b8326ffcd19f02316`이다. 이전 스냅숏(`epoch-2026-09-30`, 2,321,616바이트, ECI 268행)과 대응 모델 25개는 같지만, 25개 중 24개의 ECI 값이 Epoch AI의 개정으로 달라졌다. 예를 들어 Claude Fable 5는 163.6에서 162.13으로 바뀌었다. 주소에 이전 스냅숏 ID를 고정한 화면은 이전 값을 유지하며, '새 성능 자료 조회' 버튼을 선택하면 최신 스냅숏으로 이동한다.
+
 ## 성능 후보를 검토하고 발행한다
 
 | 요청 | 경로                                                                                      | 확인할 내용                                                                                                                     |

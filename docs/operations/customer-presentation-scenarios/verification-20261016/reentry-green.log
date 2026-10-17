@@ -1,0 +1,99 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |dom| test/unit/presentation/enterprise/presentation-reentry.test.tsx (3 tests | 1 failed) 176ms
+   × 정정으로 교체된 원장의 과거 비교를 보존하면서 현재 원장 편집을 복원합니다 125ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |dom| test/unit/presentation/enterprise/presentation-reentry.test.tsx > 정정으로 교체된 원장의 과거 비교를 보존하면서 현재 원장 편집을 복원합니다
+TestingLibraryElementError: Unable to find an element with the text: /실적 원장의 새 개정/. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-label="실적 입력·정정"
+      class="_panel_ab6d17 "
+    >
+      <h2>
+        실적 입력·정정
+      </h2>
+      <div
+        class="_notice_ab6d17"
+      >
+        <svg
+          aria-hidden="true"
+          fill="none"
+          height="24"
+          stroke="currentColor"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="1.5"
+          viewBox="0 0 24 24"
+          width="24"
+        >
+          <circle
+            cx="12"
+            cy="12"
+            r="10"
+          />
+          <path
+            d="M12 11v6m0-10v1"
+          />
+        </svg>
+        <div>
+          <strong>
+            과거 관측 보존
+          </strong>
+          <div
+            class="_noticeBody_ab6d17"
+          >
+            원가와 실적을 새 개정으로 저장한 뒤 새 비교를 고정합니다. 원래 관측과 비교 결과는 유지됩니다.
+          </div>
+        </div>
+      </div>
+      <button
+        class="_button_ab6d17"
+        type="button"
+      >
+        현재 비교 다시 조회
+      </button>
+    </section>
+    <p>
+      관측 비용 편집 준비
+    </p>
+    <p>
+      관측 결과가 없어 완료 기준 비교는 미확인입니다.
+    </p>
+    <button
+      class="_button_ab6d17"
+      type="button"
+    >
+      현재 원가·실적으로 새 비교 고정
+    </button>
+    <p>
+      과거 고정 비교
+    </p>
+  </div>
+</body>
+ ❯ Object.getElementError node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ test/unit/presentation/enterprise/presentation-reentry.test.tsx:54:17
+     52|   expect(head).toHaveBeenCalledWith(scope, id(4), undefined, expect.an…
+     53|   expect(screen.getByText('과거 고정 비교')).toBeVisible()
+     54|   expect(screen.getByText(/실적 원장의 새 개정/)).toBeVisible()
+       |                 ^
+     55| })
+     56| it('취소·충돌한 원천 상태를 단순 정정으로 간주해 편집을 열지 않습니다', async () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 5 passed (6)
+   Start at  04:10:57
+   Duration  2.12s (environment 48%, transform 21%, setup 14%, tests 9%, import 7%, worker 1%)
+

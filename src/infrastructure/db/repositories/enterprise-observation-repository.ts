@@ -1,6 +1,7 @@
 import { DrizzleProviderInputReader } from './provider-input-reader'
 import { parseEconomicEvaluationResult1 } from '@/infrastructure/persistence/economic-evaluation-schema'
 import 'server-only'
+import { memoReadonlyFixedProof } from '../readonly-query-snapshot'
 import { createHash } from 'node:crypto'
 import { sql } from 'drizzle-orm'
 import { canonicalJson } from '@/application/mappers/canonical-json'
@@ -43,6 +44,19 @@ export class DrizzleEnterpriseObservationRepository implements EnterpriseObserva
     )
     const row = result.rows[0]
     if (!row) return null
+    return memoReadonlyFixedProof(
+      this.database,
+      'observation',
+      {
+        scope: { organizationId: scope.organizationId, dataMode: scope.dataMode },
+        kind,
+        id,
+        row,
+      },
+      () => this.readRevisionProof(row),
+    )
+  }
+  private async readRevisionProof(row: Record<string, unknown>): Promise<ObservationRevision> {
     const parsed = observationRevisionSchema.safeParse(row.payload)
     if (!parsed.success) throw new PlatformError('INTEGRITY_VIOLATION')
     const value = parsed.data
@@ -143,6 +157,18 @@ export class DrizzleEnterpriseObservationRepository implements EnterpriseObserva
     )
       throw new PlatformError('INTEGRITY_VIOLATION')
     return { revision, generation: Number(row.generation) }
+  }
+  async lockCurrent(
+    scope: EnterpriseScope,
+    kind: ObservationKind,
+    id: string,
+  ): Promise<ObservationHead | null> {
+    this.write()
+    const result = await this.database.execute(
+      sql`select id from observation_entities where organization_id=${scope.organizationId} and data_mode=${scope.dataMode} and record_kind=${kind} and id=${id} for update`,
+    )
+    if (!result.rows[0]) return null
+    return this.current(scope, kind, id)
   }
   async findSignal(
     scope: EnterpriseScope,

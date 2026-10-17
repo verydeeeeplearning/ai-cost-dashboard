@@ -2,10 +2,18 @@ import 'server-only'
 import { sql } from 'drizzle-orm'
 import type { DecisionWorkItemStore } from '@/application/enterprise/ports/decision-work-items'
 import type { EnterpriseScope } from '@/domain/enterprise/context'
+import type { LegacyDecisionWorkflowRevision } from '@/domain/enterprise/decision-workflow'
+import { enterpriseEvidenceScopeKey } from '@/domain/enterprise/evidence-source'
 import { ORGANIZATION_ROLES, type OrganizationRole } from '@/domain/platform/access/roles'
 import { PlatformError } from '@/application/platform/platform-errors'
 import { DrizzleDecisionWorkflowRepository } from './decision-workflow-repository'
 import type { PlatformDatabase } from './platform-database'
+import { prepareReadonlyDecisionGraph } from '../readonly-decision-graph'
+import {
+  hasReadonlyEvidenceSourceBatch,
+  prepareReadonlyEvidenceSourceBatch,
+  type ReadonlyEvidenceSourceReference,
+} from '../readonly-evidence-source-batch'
 export class DrizzleDecisionWorkItemReader implements DecisionWorkItemStore {
   constructor(
     private readonly db: PlatformDatabase,
@@ -50,23 +58,104 @@ export class DrizzleDecisionWorkItemReader implements DecisionWorkItemStore {
     )
   }
   async scan(scope: EnterpriseScope) {
-    const rows = await this.db.execute(
-      sql`select id from enterprise_workflow_records where organization_id=${scope.organizationId}::uuid and data_mode=${scope.dataMode} and kind='work_item' and current_revision_id is not null order by id limit 501`,
-    )
-    if (rows.rows.length > 500)
-      throw new PlatformError('VALIDATION_REQUIRED', 'WORK_ITEM_LIST_LIMIT')
-    const workflow = new DrizzleDecisionWorkflowRepository(this.db)
-    return Promise.all(
-      rows.rows.map(async (row) => {
-        const identity = await workflow.getById(scope, String(row.id))
-        const revision = identity?.currentRevisionId
-          ? await workflow.getRevision(scope, identity.currentRevisionId)
-          : null
-        if (!identity || !revision || revision.kind !== 'work_item' || revision.schemaVersion !== 1)
-          throw new PlatformError('INTEGRITY_VIOLATION')
-        return { identity, revision }
-      }),
-    )
+    return new DrizzleDecisionWorkflowRepository(this.db).currentWorkItems(scope)
+  }
+  async prepareListReferences(
+    scope: EnterpriseScope,
+    revisions: readonly Extract<LegacyDecisionWorkflowRevision, { kind: 'work_item' }>[],
+  ) {
+    if (!hasReadonlyEvidenceSourceBatch(this.db)) return
+    await prepareReadonlyDecisionGraph(this.db, scope, revisions)
+    const caseIds = [
+      ...new Set(revisions.flatMap((row) => (row.caseRevisionId ? [row.caseRevisionId] : []))),
+    ]
+    const refs = new Map<string, ReadonlyEvidenceSourceReference>()
+    const uuid = (value: unknown): value is string =>
+      typeof value === 'string' && /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(value)
+    const add = (scopeKey: string, source: unknown, rights?: unknown, state?: unknown) => {
+      if (!uuid(source)) return
+      const ref: ReadonlyEvidenceSourceReference = {
+        scopeKey,
+        sourceRevisionId: source,
+        ...(uuid(rights) ? { rightsRevisionId: rights } : {}),
+        ...(uuid(state) ? { sourceStateRevisionId: state } : {}),
+      }
+      refs.set(
+        JSON.stringify([
+          scopeKey,
+          source.toLowerCase(),
+          ref.rightsRevisionId?.toLowerCase(),
+          ref.sourceStateRevisionId?.toLowerCase(),
+        ]),
+        ref,
+      )
+    }
+    for (let start = 0; start < caseIds.length; start += 128) {
+      const chunk = caseIds.slice(start, start + 128)
+      const result = await this.db.execute(
+        sql`select a.payload->'workloadResultBindings' as bindings from enterprise_decision_alternative_revisions a join enterprise_decision_case_alternatives r on r.alternative_revision_id=a.id and r.case_revision_id=a.case_revision_id and r.organization_id=a.organization_id and r.data_mode=a.data_mode where a.organization_id=${scope.organizationId} and a.data_mode=${scope.dataMode} and a.case_revision_id in (${sql.join(
+          chunk.map((id) => sql`${id}::uuid`),
+          sql`,`,
+        )})`,
+      )
+      for (const row of result.rows) {
+        // 힌트가 손상됐으면 미리 해석하지 않고 기존 소비 지점의 검증에 맡깁니다.
+        if (!Array.isArray(row.bindings) || row.bindings.length > 100) continue
+        for (const binding of row.bindings) {
+          if (!binding || typeof binding !== 'object' || !uuid(binding.sourceRevisionId)) continue
+          const context = binding.sourceContext
+          if (!context || typeof context !== 'object') continue
+          const scopeKey =
+            context.scope === 'public'
+              ? 'public'
+              : context.scope === 'organization' &&
+                  typeof context.organizationId === 'string' &&
+                  context.organizationId.toLowerCase() === scope.organizationId.toLowerCase() &&
+                  context.dataMode === scope.dataMode
+                ? enterpriseEvidenceScopeKey({ scope: 'organization', ...scope })
+                : null
+          if (scopeKey === null) continue
+          add(
+            scopeKey,
+            binding.sourceRevisionId,
+            binding.rightsRevisionId,
+            binding.sourceStateRevisionId,
+          )
+        }
+      }
+    }
+    const evaluationIds = [
+      ...new Set(revisions.flatMap((row) => (row.evaluationRunId ? [row.evaluationRunId] : []))),
+    ]
+    const scenarioIds = new Set<string>()
+    for (let start = 0; start < evaluationIds.length; start += 128) {
+      const chunk = evaluationIds.slice(start, start + 128)
+      const result = await this.db.execute(
+        sql`select payload#>'{inputManifest,input,scenarioIds}' as scenarios from enterprise_decision_evaluations where organization_id=${scope.organizationId} and data_mode=${scope.dataMode} and format='ai-cost-dashboard/token-supply-chain-evaluation' and id in (${sql.join(
+          chunk.map((id) => sql`${id}::uuid`),
+          sql`,`,
+        )})`,
+      )
+      for (const row of result.rows) {
+        if (!Array.isArray(row.scenarios) || row.scenarios.length > 16) continue
+        for (const id of row.scenarios) if (uuid(id)) scenarioIds.add(id.toLowerCase())
+      }
+    }
+    // scenario ID는 evidence 개정입니다. 원천 ID로 바꾸는 조회만 공유합니다.
+    const evidenceIds = [...scenarioIds]
+    const organizationKey = enterpriseEvidenceScopeKey({ scope: 'organization', ...scope })
+    for (let start = 0; start < evidenceIds.length; start += 128) {
+      const chunk = evidenceIds.slice(start, start + 128)
+      const result = await this.db.execute(
+        sql`select source_revision_id,rights_revision_id from enterprise_evidence_revisions where scope_key=${organizationKey} and id in (${sql.join(
+          chunk.map((id) => sql`${id}::uuid`),
+          sql`,`,
+        )})`,
+      )
+      for (const row of result.rows)
+        add(organizationKey, row.source_revision_id, row.rights_revision_id)
+    }
+    await prepareReadonlyEvidenceSourceBatch(this.db, [...refs.values()])
   }
   async assignees(scope: EnterpriseScope) {
     const rows = await this.db.execute(

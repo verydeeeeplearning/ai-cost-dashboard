@@ -2,6 +2,7 @@ import 'server-only'
 import {
   KNOWN_TCA_ARTIFACT_HASHES,
   ARCHIVED_11A_TCA_ARTIFACT_HASH,
+  ARCHIVED_63_TCA_ARTIFACT_HASH,
   normalizeScenarioForTcaArtifact,
 } from '@/infrastructure/tca/engine-artifact-registry'
 import { createHash } from 'node:crypto'
@@ -165,9 +166,11 @@ export function parseTcaResultDocument(raw: unknown): ResultDocument3 {
   } else if (
     !tail ||
     !tailManifest ||
-    ![TCA_ENGINE_ARTIFACT_HASH, ARCHIVED_11A_TCA_ARTIFACT_HASH].includes(
-      document.engineArtifactHash ?? '',
-    ) ||
+    ![
+      TCA_ENGINE_ARTIFACT_HASH,
+      ARCHIVED_11A_TCA_ARTIFACT_HASH,
+      ARCHIVED_63_TCA_ARTIFACT_HASH,
+    ].includes(document.engineArtifactHash ?? '') ||
     canonicalJson(plan.publicTailLatency) !== canonicalJson(tailManifest.request) ||
     canonicalJson(tail.source) !== canonicalJson(tailManifest.source) ||
     tail.source.revisionId !== plan.publicTailLatency.revisionId ||

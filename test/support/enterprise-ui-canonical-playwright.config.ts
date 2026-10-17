@@ -1,3 +1,4 @@
+import { enterpriseUiOrigin } from './enterprise-ui-runtime-paths'
 import { defineConfig } from '@playwright/test'
 import base from './enterprise-ui-v6v7-playwright.config'
 export default defineConfig({
@@ -12,7 +13,7 @@ export default defineConfig({
   timeout: 300000,
   use: {
     ...base.use,
-    baseURL: `http://localhost:${process.env.ENTERPRISE_UI_SERVER_PORT ?? '3193'}`,
+    baseURL: enterpriseUiOrigin(3193, 'localhost'),
     extraHTTPHeaders: { 'x-ui-next-http': '1' },
     trace: 'retain-on-failure',
   },

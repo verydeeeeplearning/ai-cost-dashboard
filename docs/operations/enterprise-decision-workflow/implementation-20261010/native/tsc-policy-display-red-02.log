@@ -1,0 +1,52 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/application/enterprise/supply-chain-comparison.test.ts (12 tests | 2 failed) 52ms
+   ❯ 공통 공급망 비교 fragment (12)
+     × 같은 고정 원문에 연결한 정책 문서는 결합 행의 미확인을 해소하며 QA packet을 덮어쓰지 않습니다 6ms
+     × 같은 대안의 복수 공급 조건은 임의로 하나를 골라 실행 적격으로 표시하지 않습니다 9ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/application/enterprise/supply-chain-comparison.test.ts > 공통 공급망 비교 fragment > 같은 고정 원문에 연결한 정책 문서는 결합 행의 미확인을 해소하며 QA packet을 덮어쓰지 않습니다
+AssertionError: expected [ 'ENDPOINT_POLICY_NOT_CHECKED', …(1) ] to not include 'ENDPOINT_POLICY_NOT_CHECKED'
+ ❯ test/unit/application/enterprise/supply-chain-comparison.test.ts:231:51
+    229|       evidence: value.alternatives.map((row) => ({ alternativeRevision…
+    230|         checks: [{ condition: 'policy', state: 'pass', basis: 'synthet…
+    231|     expect(document.rows[0]?.missingEvidence).not.toContain('ENDPOINT_…
+       |                                                   ^
+    232|     expect(document.rows[0]?.missingEvidence).toContain('MEASURED_SUBS…
+    233|     expect(packet.missingConditions).toEqual(['ENDPOINT_POLICY_NOT_CHE…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |node| test/unit/application/enterprise/supply-chain-comparison.test.ts > 공통 공급망 비교 fragment > 같은 대안의 복수 공급 조건은 임의로 하나를 골라 실행 적격으로 표시하지 않습니다
+AssertionError: expected { …(16) } to match object { …(2) }
+(75 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "eligibility": "pending_validation",
+-   "executionEligible": false,
++   "eligibility": "eligible",
++   "executionEligible": true,
+  }
+
+ ❯ test/unit/application/enterprise/supply-chain-comparison.test.ts:298:31
+    296|     expect((await createSupplyChainComparison(hasher, { ...common, cap…
+    297|     const ambiguous = await createSupplyChainComparison(hasher, { ...c…
+    298|     expect(ambiguous.rows[0]).toMatchObject({ eligibility: 'pending_va…
+       |                               ^
+    299|     expect(ambiguous.rows[0]?.capacity).toHaveLength(2)
+    300|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 10 passed (12)
+   Start at  06:25:29
+   Duration  572ms (transform 72%, import 15%, tests 12%, worker 1%)
+

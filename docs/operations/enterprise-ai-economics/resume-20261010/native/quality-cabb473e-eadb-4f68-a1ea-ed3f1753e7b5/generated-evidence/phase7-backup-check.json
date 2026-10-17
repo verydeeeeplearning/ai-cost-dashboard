@@ -1,0 +1,856 @@
+{
+  "verified": true,
+  "sha256": "5fc63079194358d9888791c852258543a6cd9b2c15687b22dd73d89c3f567f9e",
+  "tables": [
+    {
+      "schema": "drizzle",
+      "name": "__drizzle_migrations",
+      "count": 55
+    },
+    {
+      "schema": "public",
+      "name": "actual_period_mappings",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "audit_events",
+      "count": 4
+    },
+    {
+      "schema": "public",
+      "name": "billing_connections",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "billing_dataset_heads",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "billing_imports",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "billing_ledger_materializations",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "billing_project_mappings",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "billing_records",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "budget_baselines",
+      "count": 1
+    },
+    {
+      "schema": "public",
+      "name": "business_service_outcome_definitions",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "business_service_requirements",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "business_service_revisions",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "business_services",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "calculation_runs",
+      "count": 1
+    },
+    {
+      "schema": "public",
+      "name": "catalog_approvals",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "catalog_change_set_candidates",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "catalog_change_set_revisions",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "catalog_change_sets",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "catalog_release_heads",
+      "count": 1
+    },
+    {
+      "schema": "public",
+      "name": "catalog_release_items",
+      "count": 1
+    },
+    {
+      "schema": "public",
+      "name": "catalog_release_manifests",
+      "count": 1
+    },
+    {
+      "schema": "public",
+      "name": "catalog_release_withdrawals",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "catalog_sources",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "comparison_runs",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "comparisons",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "customer_review_evaluation_links",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "customer_review_material_commands",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "customer_review_material_heads",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "customer_review_material_revisions",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "customer_review_native_runs",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "enterprise_allocation_cash_refs",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "enterprise_applicability_revisions",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "enterprise_baseline_mapping_revisions",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "enterprise_baseline_mapping_sources",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "enterprise_baseline_mappings",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "enterprise_billing_admissions",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "enterprise_billing_mapping_revisions",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "enterprise_billing_mappings",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "enterprise_budget_allocations",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "enterprise_budget_links",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "enterprise_capital_plan_revisions",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "enterprise_capital_plans",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "enterprise_commercial_cash_events",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "enterprise_commercial_contract_revisions",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "enterprise_commercial_contracts",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "enterprise_commercial_source_refs",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "enterprise_contract_consumption_event_claims",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "enterprise_contract_consumption_revisions",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "enterprise_contract_consumptions",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "enterprise_contract_recognition_policy_revisions",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "enterprise_customer_review_creations",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "enterprise_decision_alternative_components",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "enterprise_decision_alternative_cost_refs",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "enterprise_decision_alternative_revisions",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "enterprise_decision_alternatives",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "enterprise_decision_case_alternatives",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "enterprise_decision_case_external_targets",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "enterprise_decision_case_revisions",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "enterprise_decision_case_service_targets",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "enterprise_decision_cases",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "enterprise_decision_component_external_targets",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "enterprise_decision_evaluation_alternatives",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "enterprise_decision_evaluations",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "enterprise_decision_records",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "enterprise_decision_run_classification_refs",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "enterprise_evidence_capture_revisions",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "enterprise_evidence_raw_blobs",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "enterprise_evidence_raw_expiry_events",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "enterprise_evidence_retention_heads",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "enterprise_evidence_retention_policy_revisions",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "enterprise_evidence_revisions",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "enterprise_evidence_rights_revisions",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "enterprise_evidence_source_controls",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "enterprise_evidence_source_revisions",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "enterprise_evidence_source_states",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "enterprise_evidence_sources",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "enterprise_operating_records",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "enterprise_operating_revisions",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "enterprise_portfolio_authorization_heads",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "enterprise_portfolio_authorizations",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "enterprise_portfolio_choices",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "enterprise_portfolio_decisions",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "enterprise_portfolio_dependencies",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "enterprise_portfolio_evaluations",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "enterprise_portfolio_resource_refs",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "enterprise_portfolio_revisions",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "enterprise_portfolio_usage_refs",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "enterprise_portfolios",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "enterprise_redeployment_events",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "enterprise_resource_allocation_recipients",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "enterprise_resource_allocation_revisions",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "enterprise_resource_allocation_sources",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "enterprise_resource_allocations",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "enterprise_resource_cost_lines",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "enterprise_resource_pool_revisions",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "enterprise_resource_pools",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "enterprise_resource_usage_identities",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "enterprise_resource_usage_revisions",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "enterprise_resource_usage_source_refs",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "enterprise_resource_usage_sources",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "enterprise_review_export_artifacts",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "enterprise_review_export_receipts",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "enterprise_review_share_events",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "enterprise_review_shares",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "idempotency_keys",
+      "count": 4
+    },
+    {
+      "schema": "public",
+      "name": "ingestion_runs",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "invitations",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "measurement_dataset_revisions",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "measurement_datasets",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "measurement_imports",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "memberships",
+      "count": 3
+    },
+    {
+      "schema": "public",
+      "name": "model_aliases",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "model_catalogs",
+      "count": 1
+    },
+    {
+      "schema": "public",
+      "name": "model_performance_heads",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "model_performance_publications",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "model_performance_withdrawals",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "observation_economic_value_revisions",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "observation_entities",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "observation_revenue_imports",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "observation_revisions",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "organization_fx_policies",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "organization_usage",
+      "count": 2
+    },
+    {
+      "schema": "public",
+      "name": "organizations",
+      "count": 2
+    },
+    {
+      "schema": "public",
+      "name": "outcome_definition_revisions",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "platform_roles",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "project_workload_mappings",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "project_workload_registration_revisions",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "project_workloads",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "projects",
+      "count": 1
+    },
+    {
+      "schema": "public",
+      "name": "provider_application_heads",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "provider_application_revisions",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "provider_frozen_inputs",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "provider_offering_revisions",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "provider_offerings",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "provider_price_revisions",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "public_links",
+      "count": 1
+    },
+    {
+      "schema": "public",
+      "name": "reference_releases",
+      "count": 1
+    },
+    {
+      "schema": "public",
+      "name": "reference_revision_evidence",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "reference_revisions",
+      "count": 1
+    },
+    {
+      "schema": "public",
+      "name": "scenario_revisions",
+      "count": 1
+    },
+    {
+      "schema": "public",
+      "name": "scenarios",
+      "count": 1
+    },
+    {
+      "schema": "public",
+      "name": "scheduled_checks",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "service_workload_allocations",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "service_workload_binding_revisions",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "service_workload_bindings",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "source_evidence",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "staged_records",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "tca_boundary_revisions",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "tca_boundary_workloads",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "tca_cost_line_revisions",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "tca_cost_line_workloads",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "tca_evaluations",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "tca_ledger_lines",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "tca_ledger_revisions",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "tca_ledgers",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "tca_legacy_plan_projections",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "tca_legacy_projection_classifications",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "tca_legacy_projection_rows",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "tca_support_charge_base_lines",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "tca_support_charge_calculations",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "tca_support_charge_dependencies",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "tca_support_charge_policies",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "tca_support_charge_policy_revisions",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "users",
+      "count": 2
+    },
+    {
+      "schema": "public",
+      "name": "webhook_events",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "workload_requirement_revisions",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "workload_split_allocations",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "workload_split_policies",
+      "count": 0
+    },
+    {
+      "schema": "public",
+      "name": "workload_split_policy_revisions",
+      "count": 0
+    }
+  ]
+}

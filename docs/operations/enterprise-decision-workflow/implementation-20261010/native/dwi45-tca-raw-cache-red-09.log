@@ -1,0 +1,27 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/infrastructure/db/readonly-query-snapshot.test.ts (6 tests | 1 failed) 17ms
+   ❯ 읽기 전용 snapshot 질의 재사용 (6)
+     × 고정 TCA 평가·원장·비용 항목의 동일 SELECT는 RO snapshot 안에서만 재사용한다 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/infrastructure/db/readonly-query-snapshot.test.ts > 읽기 전용 snapshot 질의 재사용 > 고정 TCA 평가·원장·비용 항목의 동일 SELECT는 RO snapshot 안에서만 재사용한다
+AssertionError: expected "vi.fn()" to be called 3 times, but got 6 times
+ ❯ test/unit/infrastructure/db/readonly-query-snapshot.test.ts:20:21
+     18|       await snapshot.database.execute(query)
+     19|     }
+     20|     expect(execute).toHaveBeenCalledTimes(3)
+       |                     ^
+     21|     snapshot.close()
+     22|     const next = createReadonlyQuerySnapshot(db)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Start at  04:59:19
+   Duration  649ms (import 84%, transform 11%, tests 3%, worker 1%)
+

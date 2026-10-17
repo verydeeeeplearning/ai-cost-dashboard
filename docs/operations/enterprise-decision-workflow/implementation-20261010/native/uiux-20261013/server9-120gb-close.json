@@ -1,0 +1,82 @@
+{
+  "utc": "2026-10-14T13:08:41.182143+00:00",
+  "status": "requested_two_failures_fixed_and_server9_verified",
+  "executionHandle": 93654,
+  "terminal": true,
+  "targetExitCode": 0,
+  "wrapperExitCode": 1,
+  "wrapperExitExplanation": "partial stage: server9 PASS; remaining371 original IDs not run in this diagnostic",
+  "passed": 9,
+  "failed": 0,
+  "skipped": 0,
+  "flaky": 0,
+  "original9IdsPreserved": true,
+  "priorServerTwoFixSourceHashUnchanged": true,
+  "ownedSourceCount": 185,
+  "source185Unchanged": true,
+  "protected156Unchanged": true,
+  "configsRestored": true,
+  "server": {
+    "pid": 288252,
+    "exitCode": 0,
+    "transportVerified": true,
+    "failure": null
+  },
+  "performanceExcluded": true,
+  "capBytes": 120000000000,
+  "minFreeBytes": 17179869184,
+  "serverReservationBytes": 1073741824,
+  "preflightBytes": 78995041485,
+  "postflightBytes": 79245363037,
+  "freeBytesAfter": 100045549568,
+  "staticChecks": [
+    {
+      "name": "cap120-typecheck",
+      "result": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/run-cd922b8b-fce1-442b-8c6e-e6ae2b401fc9/cap120-typecheck-result.json",
+      "exitCode": 0,
+      "same185SourceHashes": true
+    },
+    {
+      "name": "cap120-eslint",
+      "result": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/run-d44c8ad0-b1a7-4a6c-afd8-ab23ca6e586a/cap120-eslint-result.json",
+      "exitCode": 0,
+      "same185SourceHashes": true
+    },
+    {
+      "name": "cap120-format-check",
+      "result": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/run-b15c42aa-2590-4b74-b2a2-7baab27b15d7/cap120-format-check-result.json",
+      "exitCode": 0,
+      "same185SourceHashes": true
+    }
+  ],
+  "unitBoundaryCheck": {
+    "passed": 7,
+    "failed": 0,
+    "result": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/run-ab712d36-6aa9-4f7e-8b2b-f00f6db40271/cap120-green-result.json"
+  },
+  "wrapper": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/quality-required-e2e-c253bcd9-5b74-45b0-8b90-8d67ca509381",
+  "suite": "output/token-supply-chain-final-quality-20261013/native/fixture-suites-0fcc4e9f-10f3-4ba6-8eaf-fbaaa19571cf",
+  "approval": "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/storage-120gb-9640b8f0-c765-44c7-90cd-a804bd8466cc/approval.json",
+  "cleanupExecuted": false,
+  "cleanupReason": "automatic approval review blocked deletion by policy",
+  "currentParentQaRunning": false,
+  "fullRequired380Passed": false,
+  "previousFull380": {
+    "passed": 346,
+    "failed": 34,
+    "unchangedHistoricalResult": true
+  },
+  "globalUiuxCompletionClaimed": false,
+  "acceptanceVerified": 69,
+  "acceptanceTotal": 78,
+  "tasksVerified": 21,
+  "tasksTotal": 26,
+  "commitPushDeployExecuted": false,
+  "evidenceHashes": {
+    "docs/operations/enterprise-decision-workflow/implementation-20261010/native/uiux-20261013/quality-required-e2e-c253bcd9-5b74-45b0-8b90-8d67ca509381/result.json": "8e62c121fbbc3c4cb2f1d97c90a354acd39090353abc670ca89bef130e83fbde",
+    "output/token-supply-chain-final-quality-20261013/native/fixture-suites-0fcc4e9f-10f3-4ba6-8eaf-fbaaa19571cf/server/playwright-results.json": "63350d3b30b0aa298cf58fe6e1d2e78038d2a1618946e4ce829d947982d7bd9c",
+    "output/token-supply-chain-final-quality-20261013/native/fixture-suites-0fcc4e9f-10f3-4ba6-8eaf-fbaaa19571cf/server/stage-proof.json": "ae0330bb2d3f9c8df9f523b2485f5a0e7fee461d164f1b422588107d1fb1fc2e",
+    "output/token-supply-chain-final-quality-20261013/native/fixture-suites-0fcc4e9f-10f3-4ba6-8eaf-fbaaa19571cf/fixture-server-result.json": "883db6ef843b32f8f57a661bdde78c5c4d5e625a68556b580654e6c3e271cc17",
+    "output/token-supply-chain-final-quality-20261013/native/fixture-suites-0fcc4e9f-10f3-4ba6-8eaf-fbaaa19571cf/preserved/preservation.json": "f65bb3674f5b1c4d8eaf5a6d159616e5ce688f1395a157057b84cbff9f6197f0"
+  }
+}
