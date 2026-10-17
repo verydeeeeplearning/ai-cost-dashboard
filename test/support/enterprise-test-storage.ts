@@ -191,6 +191,8 @@ export async function writeEnterpriseTestEvidence(purpose: string, contents: str
 type StorageFixture = { client: PGlite; close(): Promise<void>; runId: string }
 type MemoryFixture = StorageFixture & { directory: null; storage: 'memory' }
 type DiskFixture = StorageFixture & { directory: string; storage: 'disk' }
+// 생성 때의 전량 preflight는 매번 실행하고, 같은 실행의 manifest 초기화만 공유합니다.
+const fixtureBudgets = new Map<string, EnterpriseDiskFixtureBudget>()
 export async function createEnterpriseTestPglite(
   purpose: string,
   options: { durable: true; loadDataDir?: Blob },
@@ -203,8 +205,12 @@ export async function createEnterpriseTestPglite(
   purpose: string,
   options: { durable?: boolean; loadDataDir?: Blob } = {},
 ): Promise<MemoryFixture | DiskFixture> {
-  const runId = enterpriseTestRunId(),
+  const runId = enterpriseTestRunId()
+  let budget = fixtureBudgets.get(runId)
+  if (!budget) {
     budget = new EnterpriseDiskFixtureBudget(runId)
+    fixtureBudgets.set(runId, budget)
+  }
   await budget.preflight()
   const directory = options.durable ? await budget.reserve(purpose) : null
   const client = directory

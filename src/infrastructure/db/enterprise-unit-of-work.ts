@@ -3,7 +3,7 @@ import { createDecisionCostScopeReadPorts } from '@/infrastructure/enterprise/de
 import type { FixedDecisionRolePhaseBinding } from '@/application/enterprise/dtos/decision-role-phase-binding'
 import type { EnterprisePeriod, EnterpriseScope } from '@/domain/enterprise/context'
 import type { RequestContext } from '@/application/platform/request-context'
-import { createReadonlyQuerySnapshot } from './readonly-query-snapshot'
+import { createReadonlyQuerySnapshot, type ReadonlyQueryPlan } from './readonly-query-snapshot'
 import { DrizzleContractRecognitionPolicyRepository } from './repositories/contract-recognition-policy-repository'
 import { DrizzlePaymentClassificationRepository } from './repositories/payment-classification-repository'
 import { DrizzleLegacyPlanReplayReader } from './repositories/legacy-plan-replay-reader'
@@ -434,36 +434,56 @@ export function createEnterpriseTransactionalPorts(
 
 /** 평가 입력·결과·감사·멱등 완료를 같은 쓰기 snapshot에서 처리한다. */
 export class DrizzleEnterpriseUnitOfWork implements EnterpriseUnitOfWork {
+  private readonly queryPlans = new Map<string, ReadonlyQueryPlan>()
   constructor(
     private readonly database: PlatformDatabase,
     private readonly now?: () => string,
     private readonly rolePhaseExtension?: EnterpriseRolePhaseReadExtensions,
+    private readonly queryPlanOptions?: { readonly enabled: true },
   ) {}
 
-  /** 묶음 안의 중첩 조회만 같은 읽기 snapshot을 사용하며 다음 요청에는 재사용하지 않습니다. */
-  readGroup<T>(work: (unitOfWork: EnterpriseUnitOfWork) => Promise<T>): Promise<T> {
+  /** 모든 묶음은 새 snapshot을 엽니다. 선택한 조회 계획도 현재 행을 다시 읽어 검증합니다. */
+  readGroup<T>(
+    work: (unitOfWork: EnterpriseUnitOfWork) => Promise<T>,
+    options?: { readonly queryPlanKey: string },
+  ): Promise<T> {
+    const planKey =
+      !this.rolePhaseExtension && this.queryPlanOptions?.enabled && options?.queryPlanKey
+    if (planKey && !/^[a-f0-9]{64}$/.test(planKey))
+      throw new Error('읽기 계획의 범위 키가 다릅니다.')
     return this.retryTransaction(() =>
       this.database.transaction(async (transaction) => {
         const db = transaction as unknown as PlatformDatabase
         await db.execute(sql`set transaction isolation level repeatable read read only`)
-        const snapshot = createReadonlyQuerySnapshot(db)
+        const snapshot = createReadonlyQuerySnapshot(db, { trackQueries: !!planKey })
+        const previous = planKey ? this.queryPlans.get(planKey) : undefined
+        if (previous) await snapshot.warm(previous)
         const rejectWrite = async (): Promise<never> => {
           throw new Error('읽기 묶음에서 저장할 수 없습니다.')
         }
-        let ports: EnterpriseReadPorts
         const group: EnterpriseUnitOfWork = {
           readSnapshot: (callback) => callback(ports),
           run: rejectWrite,
           writeSnapshot: rejectWrite,
         }
-        ports = createEnterpriseReadPorts(
+        const ports = createEnterpriseReadPorts(
           snapshot.database,
           this.now,
           group,
           this.rolePhaseExtension,
         )
         try {
-          return await work(group)
+          const value = await work(group)
+          if (planKey) {
+            const plan = await snapshot.capturePlan()
+            this.queryPlans.delete(planKey)
+            if (plan) {
+              if (this.queryPlans.size >= 8)
+                this.queryPlans.delete(this.queryPlans.keys().next().value!)
+              this.queryPlans.set(planKey, plan)
+            }
+          }
+          return value
         } finally {
           snapshot.close()
         }

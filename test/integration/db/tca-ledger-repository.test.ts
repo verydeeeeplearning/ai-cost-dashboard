@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { sql } from 'drizzle-orm'
 import { DrizzleCostLedgerRepository } from '@/infrastructure/db/repositories/tca-ledger-repository'
+import { createPresentationReadUnitOfWork } from '../../support/presentation-read-unit-of-work'
 import { computeTcaRevisionHash } from '@/infrastructure/persistence/tca-ledger-schema'
 import { fixture, id, money } from '../../unit/domain/tca/ledger-fixture'
 import { createTestDatabase, type TestDatabase } from '../../support/db'
@@ -69,6 +70,42 @@ describe('TCA 비용 원장의 고정 저장과 원자 head', () => {
       ).toBe(true)
       return value
     })
+  it('RO 범위의 원장 복제는 분리하며 다음 범위에서는 같은 원장의 정규화 훼손을 다시 검사합니다', async () => {
+    const value = await seed(),
+      uow = createPresentationReadUnitOfWork(database.db)
+    const options = { queryPlanKey: 'a'.repeat(64) }
+    await uow.readGroup(
+      (group) =>
+        group.readSnapshot(async (tx) => {
+          const first = await tx.costLedgers.getLedgerRevision(scope, value.revision.id)
+          expect(first).not.toBeNull()
+          ;(first!.lines as unknown[]).length = 0
+          const second = await tx.costLedgers.getLedgerRevision(scope, value.revision.id)
+          expect(second!.lines.length).toBe(value.revision.lines.length)
+        }),
+      options,
+    )
+    await uow.readGroup(
+      (group) =>
+        group.readSnapshot(async (tx) => {
+          expect(
+            (await tx.costLedgers.getLedgerRevision(scope, value.revision.id))!.lines.length,
+          ).toBe(value.revision.lines.length)
+        }),
+      options,
+    )
+    await database.client.exec('ALTER TABLE tca_ledger_lines DISABLE TRIGGER USER')
+    await database.client.query('DELETE FROM tca_ledger_lines WHERE ledger_revision_id=$1', [
+      value.revision.id,
+    ])
+    await expect(
+      uow.readGroup(
+        (group) =>
+          group.readSnapshot((tx) => tx.costLedgers.getLedgerRevision(scope, value.revision.id)),
+        options,
+      ),
+    ).rejects.toMatchObject({ code: 'INTEGRITY_VIOLATION' })
+  })
   it('실제 서비스의 exact 개정만 경계로 채택한다', async () => {
     const value = input(),
       serviceId = id(981),

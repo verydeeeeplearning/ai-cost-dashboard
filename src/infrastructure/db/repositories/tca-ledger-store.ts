@@ -3,6 +3,7 @@ import { DrizzleLegacyServiceMappingReader } from './tca-legacy-service-mapping-
 import { readLegacyServiceAllocation } from '@/domain/tca/legacy-service-allocation'
 import { DrizzleLegacyPlanProjectionRepository } from './legacy-plan-projection-repository'
 import 'server-only'
+import { memoReadonlyFixedProof } from '../readonly-query-snapshot'
 import { sql } from 'drizzle-orm'
 import type {
   CostLedgerIdentity,
@@ -672,6 +673,15 @@ export class DrizzleCostLedgerStore implements CostLedgerRepository {
       ),
       row = result.rows[0]
     if (row === undefined) return null
+    return memoReadonlyFixedProof(this.database, 'tca_ledger', { scope, revisionId, row }, () =>
+      this.ledgerProof(scope, revisionId, row),
+    )
+  }
+  private async ledgerProof(
+    scope: EnterpriseScope,
+    revisionId: string,
+    row: Row,
+  ): Promise<CostLedgerRevision> {
     const parsed = costLedgerRevisionSchema.safeParse(row.payload)
     if (!parsed.success) throw new PlatformError('INTEGRITY_VIOLATION')
     const value = parsed.data

@@ -1,5 +1,8 @@
 import 'server-only'
-import { SQL } from 'drizzle-orm'
+import { createHash } from 'node:crypto'
+import { sql } from 'drizzle-orm'
+import { readReadonlyQueryFingerprints, type ReadonlyQueryRecipe } from './readonly-query-batch'
+import { SQL, Param, Name, StringChunk } from 'drizzle-orm'
 import { PgDialect } from 'drizzle-orm/pg-core'
 import type { PlatformDatabase } from './repositories/platform-database'
 import { installReadonlyEvidenceSourceBatch } from './readonly-evidence-source-batch'
@@ -13,11 +16,23 @@ export const readonlyQuerySnapshotDiagnostics: {
     fixedProofHits: number
     fixedProofMisses: number
     resets: { sql: string; count: number }[]
+    batchQueries?: number
+    batchFallbacks?: number
+    proofsReused?: boolean
+    queryPlanComplete?: boolean
+    queryPlanMismatches?: { sql: string }[]
   }) => void
 } = {}
 function key(statement: unknown, trustedTablesOnly = true): string | null {
   if (!(statement instanceof SQL)) return null
   const query = dialect.sqlToQuery(statement)
+  // 이 고정 스키마 조회는 상태를 변경하지 않습니다. SET·DDL·다른 함수는 아래에서 계속 초기화합니다.
+  if (
+    query.params.length === 0 &&
+    query.sql.trim().replace(/\s+/g, ' ') ===
+      "select to_regclass('enterprise_decision_case_external_targets') as cases, to_regclass('enterprise_decision_component_external_targets') as components"
+  )
+    return JSON.stringify(['decision-target-schema', query.sql])
   // 저장소가 생성한 일반 SELECT만 재사용합니다. 함수·잠금·세션 값과 복수 문장은 제외합니다.
   const text = query.sql.replace(/'(?:''|[^'])*'/g, "''").replace(/"([a-z_][a-z_0-9]*)"/g, '$1')
   if (
@@ -94,6 +109,23 @@ function clone<T>(value: T): T {
   return result
 }
 
+/** 이전 요청의 Date·배열·SQL 조각을 나중에 바꿔도 재조회 계획은 같은 매개변수를 사용합니다. */
+function fixedQuery(statement: SQL): SQL {
+  function chunk(value: unknown): unknown {
+    if (value instanceof SQL) {
+      const chunks = value.queryChunks.map(chunk)
+      return Object.assign(new SQL(chunks as SQL['queryChunks']), value, { queryChunks: chunks })
+    }
+    if (value instanceof Param) return new Param(clone(value.value), value.encoder)
+    if (value instanceof Name) return new Name(value.value)
+    if (value instanceof StringChunk) return new StringChunk([...value.value])
+    if (Array.isArray(value)) return value.map(chunk)
+    parameterKey(value)
+    return clone(value)
+  }
+  return chunk(statement) as SQL
+}
+
 interface FixedProofSnapshot {
   active: boolean
   values: Map<string, Promise<unknown>>
@@ -109,6 +141,9 @@ interface QueryPrimer {
   active(): boolean
   epoch(): number
   cache: Map<string, Promise<unknown>>
+  derived?: Set<string>
+  read?: (statement: SQL) => Promise<{ rows: Record<string, unknown>[] }>
+  markUntracked?: () => void
 }
 const queryPrimers = new WeakMap<PlatformDatabase, QueryPrimer>()
 
@@ -123,10 +158,12 @@ export async function primeReadonlyQueries(
   if (!primer) return false
   if (!primer.active()) throw new Error('Readonly snapshot closed')
   const epoch = primer.epoch()
+  let reads = 0
   const seeds = await prepare(async (statement) => {
     if (!primer.active()) throw new Error('Readonly snapshot closed')
     if (!key(statement)) throw new PlatformError('INTEGRITY_VIOLATION')
-    const result = await primer.backend.execute(statement)
+    reads++
+    const result = await (primer.read ? primer.read(statement) : primer.backend.execute(statement))
     if (!primer.active()) throw new Error('Readonly snapshot closed')
     return result
   })
@@ -138,8 +175,12 @@ export async function primeReadonlyQueries(
   }
   if (!primer.active()) throw new Error('Readonly snapshot closed')
   if (primer.epoch() !== epoch) return false
+  if (prepared.size && reads === 0) primer.markUntracked?.()
   for (const [identity, result] of prepared)
-    if (!primer.cache.has(identity)) primer.cache.set(identity, Promise.resolve(result))
+    if (!primer.cache.has(identity)) {
+      primer.cache.set(identity, Promise.resolve(result))
+      primer.derived?.add(identity)
+    }
   return true
 }
 const fixedProofSnapshots = new WeakMap<PlatformDatabase, FixedProofSnapshot>()
@@ -154,6 +195,8 @@ export async function memoReadonlyFixedProof<T>(
     | 'alternative'
     | 'observation'
     | 'tca'
+    | 'tca_ledger'
+    | 'portfolio'
     | 'provider'
     | 'measurement'
     | 'evidence'
@@ -188,13 +231,66 @@ export async function memoReadonlyFixedProof<T>(
 }
 
 /** READ ONLY 설정 뒤에만 생성하며 한 snapshot 콜백에서만 사용합니다. */
-export function createReadonlyQuerySnapshot(database: PlatformDatabase) {
+export interface ReadonlyQueryPlan {
+  readonly queries: readonly CapturedQueryRecipe[]
+  readonly fingerprint: string
+  readonly proofs: ReadonlyMap<string, Promise<unknown>>
+}
+type CapturedQueryRecipe = ReadonlyQueryRecipe & {
+  readonly fingerprint: string
+}
+const planHash = (queries: readonly CapturedQueryRecipe[]) => {
+  const hash = createHash('sha256')
+  for (const query of [...queries].sort((a, b) => a.key.localeCompare(b.key)))
+    hash.update(query.key).update('\0').update(query.fingerprint).update('\0')
+  return hash.digest('hex')
+}
+export function createReadonlyQuerySnapshot(
+  database: PlatformDatabase,
+  options?: { trackQueries: boolean },
+) {
   let active = true
   let epoch = 0
   let hits = 0,
     misses = 0
   const resets = new Map<string, number>()
   const cache = new Map<string, Promise<unknown>>()
+  let planComplete = options?.trackQueries === true
+  let batchQueries = 0,
+    batchFallbacks = 0,
+    proofsReused = false
+  const queryPlanMismatches: { sql: string }[] = []
+  const recipes = new Map<string, CapturedQueryRecipe>()
+  const used = new Set<string>()
+  const derived = new Set<string>()
+  const remember = (cacheKey: string, statement: SQL, result: unknown) => {
+    if (!planComplete) return
+    const value = result as { rows?: unknown; fields?: unknown }
+    if (
+      !Array.isArray(value.rows) ||
+      !Array.isArray(value.fields) ||
+      !value.fields.length ||
+      value.fields.some(
+        (field) => !field || typeof field.name !== 'string' || !Number.isInteger(field.dataTypeID),
+      ) ||
+      new Set(value.fields.map((field) => field.name)).size !== value.fields.length
+    ) {
+      planComplete = false
+      return
+    }
+    try {
+      const fixed = fixedQuery(statement)
+      if (key(fixed) !== cacheKey) throw new Error('읽기 계획의 매개변수가 다릅니다.')
+      recipes.set(cacheKey, {
+        key: cacheKey,
+        statement: fixed,
+        fields: value.fields,
+        fingerprint: recipes.get(cacheKey)?.fingerprint ?? '',
+      })
+    } catch {
+      planComplete = false
+    }
+  }
   const wrapped = new Proxy(database, {
     get(target, name) {
       if (name === 'execute')
@@ -202,6 +298,10 @@ export function createReadonlyQuerySnapshot(database: PlatformDatabase) {
           if (!active) throw new Error('Readonly snapshot closed')
           const cacheKey = key(statement)
           if (!cacheKey) {
+            if (options?.trackQueries) {
+              planComplete = false
+              proofSnapshot.values.clear()
+            }
             if (!key(statement, false)) {
               cache.clear()
               epoch++
@@ -216,10 +316,14 @@ export function createReadonlyQuerySnapshot(database: PlatformDatabase) {
             if (!active) throw new Error('Readonly snapshot closed')
             return value
           }
+          if (!derived.has(cacheKey)) used.add(cacheKey)
           let result = cache.get(cacheKey)
           if (!result) {
             misses++
-            result = Promise.resolve(target.execute(statement as SQL)).then(clone)
+            result = Promise.resolve(target.execute(statement as SQL)).then((value) => {
+              remember(cacheKey, statement as SQL, value)
+              return clone(value)
+            })
             cache.set(cacheKey, result)
             result.catch(() => {
               if (cache.get(cacheKey) === result) cache.delete(cacheKey)
@@ -235,10 +339,95 @@ export function createReadonlyQuerySnapshot(database: PlatformDatabase) {
   })
   const proofSnapshot: FixedProofSnapshot = { active: true, values: new Map(), hits: 0, misses: 0 }
   fixedProofSnapshots.set(wrapped, proofSnapshot)
-  const evidenceBatch = installReadonlyEvidenceSourceBatch(wrapped, database)
-  queryPrimers.set(wrapped, { backend: database, active: () => active, epoch: () => epoch, cache })
+  const evidenceBatch = installReadonlyEvidenceSourceBatch(
+    wrapped,
+    options?.trackQueries ? wrapped : database,
+  )
+  queryPrimers.set(wrapped, {
+    backend: database,
+    active: () => active,
+    epoch: () => epoch,
+    cache,
+    ...(options?.trackQueries
+      ? {
+          derived,
+          read: (statement: SQL) => wrapped.execute(statement),
+          markUntracked: () => {
+            planComplete = false
+            proofSnapshot.values.clear()
+          },
+        }
+      : {}),
+  })
   return {
     database: wrapped,
+    async warm(plan: ReadonlyQueryPlan) {
+      if (!active) throw new Error('Readonly snapshot closed')
+      if (!options?.trackQueries) return
+      await database.execute(sql`savepoint readonly_query_prefetch`)
+      try {
+        if (plan.queries.some((recipe) => key(recipe.statement) !== recipe.key))
+          throw new Error('이전 읽기 계획의 원문이 바뀌었습니다.')
+        const results = await readReadonlyQueryFingerprints(database, plan.queries)
+        batchQueries = plan.queries.length
+        for (const recipe of plan.queries) {
+          const result = results.get(recipe.key)
+          if (!result) throw new Error('읽기 묶음의 결과가 누락되었습니다.')
+          recipes.set(recipe.key, { ...recipe, fingerprint: result })
+        }
+        // 모든 의존 SELECT의 현재 행이 같을 때만 고정 본문·산술 proof를 재사용합니다.
+        // actor 권한·현재 시점의 원천 권리·출력 목적 판단은 원래 use case에서 계속 실행합니다.
+        if (planComplete && planHash([...recipes.values()]) === plan.fingerprint) {
+          for (const [identity, value] of plan.proofs) proofSnapshot.values.set(identity, value)
+          for (const recipe of plan.queries) used.add(recipe.key)
+          proofsReused = true
+        } else if (readonlyQuerySnapshotDiagnostics.report) {
+          for (const recipe of plan.queries) {
+            const current = recipes.get(recipe.key)
+            if (current?.fingerprint === recipe.fingerprint) continue
+            queryPlanMismatches.push({ sql: dialect.sqlToQuery(recipe.statement).sql })
+            if (queryPlanMismatches.length === 3) break
+          }
+        }
+        await database.execute(sql`release savepoint readonly_query_prefetch`)
+      } catch {
+        await database.execute(sql`rollback to savepoint readonly_query_prefetch`)
+        await database.execute(sql`release savepoint readonly_query_prefetch`)
+        batchFallbacks++
+        cache.clear()
+        recipes.clear()
+        proofSnapshot.values.clear()
+        proofsReused = false
+      }
+    },
+    async capturePlan(): Promise<ReadonlyQueryPlan | null> {
+      if (!active) throw new Error('Readonly snapshot closed')
+      if (!planComplete) return null
+      const queries = [...recipes.values()].filter((recipe) => used.has(recipe.key))
+      if (!queries.length || queries.length !== used.size) return null
+      await database.execute(sql`savepoint readonly_query_capture`)
+      try {
+        const missing = queries.filter((recipe) => !recipe.fingerprint)
+        const fingerprints = await readReadonlyQueryFingerprints(database, missing)
+        batchQueries += missing.length
+        const verified = queries.map((recipe) => {
+          const fingerprint = recipe.fingerprint || fingerprints.get(recipe.key)
+          if (!fingerprint) throw new Error('현재 읽기 지문이 누락되었습니다.')
+          return { ...recipe, fingerprint }
+        })
+        await database.execute(sql`release savepoint readonly_query_capture`)
+        return {
+          queries: verified,
+          fingerprint: planHash(verified),
+          proofs: new Map(proofSnapshot.values),
+        }
+      } catch {
+        await database.execute(sql`rollback to savepoint readonly_query_capture`)
+        await database.execute(sql`release savepoint readonly_query_capture`)
+        batchFallbacks++
+        return null
+      }
+    },
     close() {
       active = false
       proofSnapshot.active = false
@@ -250,6 +439,11 @@ export function createReadonlyQuerySnapshot(database: PlatformDatabase) {
         misses,
         fixedProofHits: proofSnapshot.hits,
         fixedProofMisses: proofSnapshot.misses,
+        batchQueries,
+        batchFallbacks,
+        proofsReused,
+        queryPlanComplete: planComplete,
+        queryPlanMismatches,
         resets: [...resets]
           .map(([sql, count]) => ({ sql, count }))
           .sort((a, b) => b.count - a.count)

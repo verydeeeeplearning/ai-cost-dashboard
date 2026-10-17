@@ -1,0 +1,68 @@
+import 'server-only'
+import { sql, type SQL } from 'drizzle-orm'
+import type { PlatformDatabase } from './repositories/platform-database'
+
+export interface ReadonlyQueryRecipe {
+  readonly key: string
+  readonly statement: SQL
+  readonly fields: readonly { name: string; dataTypeID: number }[]
+  readonly metadata: Record<string, unknown>
+}
+export type ReadonlyCellParser = (value: string | null, typeId: number) => unknown
+
+/** SQL·매개변수는 Drizzle이 결합하고, 값은 해당 DB 드라이버의 원래 parser로 복원합니다. */
+export async function readReadonlyQueryBatch(
+  database: PlatformDatabase,
+  recipes: readonly ReadonlyQueryRecipe[],
+  parseCell: ReadonlyCellParser,
+) {
+  const results = new Map<string, Record<string, unknown> & { rows: Record<string, unknown>[] }>()
+  for (let offset = 0; offset < recipes.length; offset += 32) {
+    const chunk = recipes.slice(offset, offset + 32)
+    const statement = sql.join(
+      chunk.map(
+        (recipe, index) => sql`
+      select ${index}::int as slot,
+        coalesce(json_agg(array[${sql.join(
+          recipe.fields.map(
+            (field) => sql`${sql.identifier('warm_row')}.${sql.identifier(field.name)}::text`,
+          ),
+          sql`, `,
+        )}]), '[]'::json) as data
+      from (${recipe.statement}) as warm_row
+    `,
+      ),
+      sql` union all `,
+    )
+    const response = await database.execute(statement)
+    if (response.rows.length !== chunk.length) throw new Error('읽기 묶음의 응답 수가 다릅니다.')
+    const slots = new Set<number>()
+    for (const row of response.rows) {
+      const index = Number(row.slot),
+        recipe = chunk[index]
+      if (!recipe || slots.has(index) || !Array.isArray(row.data))
+        throw new Error('읽기 묶음의 응답 참조가 다릅니다.')
+      slots.add(index)
+      const rows = row.data.map((cells: unknown) => {
+        if (
+          !Array.isArray(cells) ||
+          cells.length !== recipe.fields.length ||
+          cells.some((cell) => cell !== null && typeof cell !== 'string')
+        )
+          throw new Error('읽기 묶음의 값 형식이 다릅니다.')
+        return Object.fromEntries(
+          recipe.fields.map((field, column) => [
+            field.name,
+            parseCell(cells[column] as string | null, field.dataTypeID),
+          ]),
+        )
+      })
+      results.set(recipe.key, {
+        ...recipe.metadata,
+        rows,
+        ...(Object.hasOwn(recipe.metadata, 'rowCount') ? { rowCount: rows.length } : {}),
+      })
+    }
+  }
+  return results
+}

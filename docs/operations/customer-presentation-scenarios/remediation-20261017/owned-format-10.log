@@ -1,0 +1,10 @@
+src/infrastructure/db/readonly-query-snapshot.ts 132ms
+test/integration/db/enterprise/presentation-query-plan.test.ts 20ms
+[error] test/integration/db/enterprise/presentation-read-group.test.ts: SyntaxError: Argument expression expected. (48:7)
+[error]   46 |           }),
+[error]   47 |         ),
+[error] > 48 |       , options),
+[error]      |       ^
+[error]   49 |     ).rejects.toMatchObject({ code: 'FORBIDDEN' })
+[error]   50 |   } finally {
+[error]   51 |     readonlyQuerySnapshotDiagnostics.report = undefined

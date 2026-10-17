@@ -1,0 +1,43 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/db/enterprise/presentation-query-plan.test.ts (2 tests | 1 failed) 4930ms
+   × DB 묶음은 금액·JSON·배열·날짜·bytes·NULL을 원래 드라이버와 같은 값과 타입으로 복원합니다 4270ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/db/enterprise/presentation-query-plan.test.ts > DB 묶음은 금액·JSON·배열·날짜·bytes·NULL을 원래 드라이버와 같은 값과 타입으로 복원합니다
+AssertionError: expected { fields: [ …(7) ], …(4) } to deeply equal { rows: [ { id: 1, …(6) } ], …(4) }
+
+- Expected
++ Received
+
+@@ -50,9 +50,9 @@
+          "nested": [
+            true,
+            null,
+          ],
+        },
+-       "stamp": "2026-10-17 09:00:00+09",
++       "stamp": 2026-10-17T00:00:00.000Z,
+      },
+    ],
+  }
+
+ ❯ test/integration/db/enterprise/presentation-query-plan.test.ts:32:36
+     30|         (value, oid) => types.parseType(value, oid, database.client.pa…
+     31|       )
+     32|       expect(result.get('values')).toEqual(expected)
+       |                                    ^
+     33|       expect(result.get('values')!.rows[0]!.amount).toBe('123456789012…
+     34|     })
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/base.ts:514:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 5 passed (6)
+      Tests  1 failed | 28 passed (29)
+   Start at  10:25:38
+   Duration  20.98s (tests 46%, transform 33%, import 20%)
+

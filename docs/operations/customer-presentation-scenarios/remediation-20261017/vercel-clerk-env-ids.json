@@ -1,0 +1,36 @@
+[
+  {
+    "id": "cTkffm2ChOUKgAYB",
+    "key": "CLERK_SECRET_KEY",
+    "target": [
+      "production"
+    ],
+    "type": "sensitive"
+  },
+  {
+    "id": "9fFpIiiGbew7kOqf",
+    "key": "NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY",
+    "target": [
+      "production"
+    ],
+    "type": "encrypted"
+  },
+  {
+    "id": "knrumGlhy3Q01C5l",
+    "key": "NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY",
+    "target": [
+      "development",
+      "preview"
+    ],
+    "type": "encrypted"
+  },
+  {
+    "id": "j5WvfZElgBYdJzlJ",
+    "key": "CLERK_SECRET_KEY",
+    "target": [
+      "development",
+      "preview"
+    ],
+    "type": "encrypted"
+  }
+]

@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { DrizzleEnterprisePortfolioRepository } from '@/infrastructure/db/repositories/enterprise-portfolio-repository'
+import { createPresentationReadUnitOfWork } from '../../../support/presentation-read-unit-of-work'
 import type { PlatformDatabase } from '@/infrastructure/db/repositories/platform-database'
 import { createInvestmentFixture } from '../../../support/enterprise-investments'
 import { USER_ID, SECOND_ORG_ID } from '../../../support/platform-db'
@@ -40,6 +41,47 @@ describe('조합 고정 평가·선택·승인 DB', () => {
     })
     return value
   }
+  it('RO 범위의 조합 복제는 분리하며 다음 범위에서는 선택 행의 훼손을 다시 검사합니다', async () => {
+    await saved()
+    const uow = createPresentationReadUnitOfWork(fixture.database.db)
+    const options = { queryPlanKey: 'b'.repeat(64) }
+    await uow.readGroup(
+      (group) =>
+        group.readSnapshot(async (tx) => {
+          const first = await tx.portfolios.getRevision(fixture.scope, fixture.portfolio.id)
+          expect(first).not.toBeNull()
+          ;(first!.choices as unknown[]).length = 0
+          const second = await tx.portfolios.getRevision(fixture.scope, fixture.portfolio.id)
+          expect(second!.choices.length).toBe(fixture.portfolio.choices.length)
+        }),
+      options,
+    )
+    await uow.readGroup(
+      (group) =>
+        group.readSnapshot(async (tx) => {
+          expect(
+            (await tx.portfolios.getRevision(fixture.scope, fixture.portfolio.id))!.choices.length,
+          ).toBe(fixture.portfolio.choices.length)
+        }),
+      options,
+    )
+    await fixture.database.client.exec(
+      'ALTER TABLE enterprise_portfolio_choices DISABLE TRIGGER USER',
+    )
+    await fixture.database.client.query(
+      'UPDATE enterprise_portfolio_choices SET selected=NOT selected WHERE portfolio_revision_id=$1',
+      [fixture.portfolio.id],
+    )
+    await expect(
+      uow.readGroup(
+        (group) =>
+          group.readSnapshot((tx) =>
+            tx.portfolios.getRevision(fixture.scope, fixture.portfolio.id),
+          ),
+        options,
+      ),
+    ).rejects.toMatchObject({ code: 'INTEGRITY_VIOLATION' })
+  })
   it('고정 원본을 검증해 평가를 저장하고 선택·승인은 독립 append 사건으로 보존한다', async () => {
     const evaluation = await saved(),
       repository = new DrizzleEnterprisePortfolioRepository(fixture.database.db)

@@ -1,0 +1,24 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/infrastructure/db/readonly-fixed-proof-key.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/infrastructure/db/readonly-fixed-proof-key.test.ts [ test/unit/infrastructure/db/readonly-fixed-proof-key.test.ts ]
+Error: Cannot find package '@/infrastructure/db/readonly-fixed-proof-key' imported from C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/unit/infrastructure/db/readonly-fixed-proof-key.test.ts
+ ❯ test/unit/infrastructure/db/readonly-fixed-proof-key.test.ts:2:1
+      1| import { expect, it } from 'vitest'
+      2| import { readonlyFixedProofKey } from '@/infrastructure/db/readonly-fi…
+       | ^
+      3|
+      4| it('같은 원문의 복제만 같은 키를 갖고 ID와 해시를 유지한 본문 정정도 구분합니다', () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  10:05:31
+   Duration  701ms (worker 99%, environment 1%)
+

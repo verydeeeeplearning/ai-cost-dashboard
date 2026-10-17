@@ -1,0 +1,278 @@
+{
+  "profile": "docs\\operations\\customer-presentation-scenarios\\remediation-20261017\\list-eb4f826d-f97c-4a6b-9682-ab3d665639b4.cpuprofile",
+  "totalMs": 4411.551,
+  "hot": [
+    {
+      "name": "ir",
+      "file": "file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/index.cjs",
+      "line": 4,
+      "selfMs": 511.03
+    },
+    {
+      "name": "",
+      "file": "file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/src/application/mappers/canonical-json.ts",
+      "line": 2,
+      "selfMs": 344.0
+    },
+    {
+      "name": "canonicalJson",
+      "file": "file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/src/application/mappers/canonical-json.ts",
+      "line": 2,
+      "selfMs": 243.42
+    },
+    {
+      "name": "post",
+      "file": "node:inspector",
+      "line": 118,
+      "selfMs": 236.81
+    },
+    {
+      "name": "clone",
+      "file": "file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/src/infrastructure/db/readonly-query-snapshot.ts",
+      "line": 2,
+      "selfMs": 226.09
+    },
+    {
+      "name": "(garbage collector)",
+      "file": "",
+      "line": 0,
+      "selfMs": 149.97
+    },
+    {
+      "name": "fstat",
+      "file": "",
+      "line": 0,
+      "selfMs": 132.1
+    },
+    {
+      "name": "parse",
+      "file": "file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/index.cjs",
+      "line": 4,
+      "selfMs": 122.02
+    },
+    {
+      "name": "",
+      "file": "file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/index.cjs",
+      "line": 4,
+      "selfMs": 115.75
+    },
+    {
+      "name": "key",
+      "file": "file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/src/infrastructure/db/readonly-query-snapshot.ts",
+      "line": 2,
+      "selfMs": 100.45
+    },
+    {
+      "name": "(program)",
+      "file": "",
+      "line": 0,
+      "selfMs": 82.21
+    },
+    {
+      "name": "",
+      "file": "",
+      "line": 3,
+      "selfMs": 80.28
+    },
+    {
+      "name": "inst._zod.parse",
+      "file": "file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/core/schemas.cjs",
+      "line": 1215,
+      "selfMs": 75.85
+    },
+    {
+      "name": "memoReadonlyFixedProof",
+      "file": "file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/src/infrastructure/db/readonly-query-snapshot.ts",
+      "line": 2,
+      "selfMs": 62.26
+    },
+    {
+      "name": "bytes",
+      "file": "file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/index.cjs",
+      "line": 4,
+      "selfMs": 56.81
+    },
+    {
+      "name": "assertEnterpriseTimestamp",
+      "file": "file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/src/domain/enterprise/context.ts",
+      "line": 2,
+      "selfMs": 56.64
+    },
+    {
+      "name": "",
+      "file": "file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/src/infrastructure/db/readonly-query-snapshot.ts",
+      "line": 2,
+      "selfMs": 54.87
+    },
+    {
+      "name": "inst._zod.run",
+      "file": "file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/core/schemas.cjs",
+      "line": 140,
+      "selfMs": 50.02
+    },
+    {
+      "name": "assertEnterpriseUuid",
+      "file": "file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/src/domain/enterprise/context.ts",
+      "line": 2,
+      "selfMs": 46.66
+    },
+    {
+      "name": "enterpriseEvidenceRevisionHash",
+      "file": "file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/src/infrastructure/persistence/enterprise-evidence-schema.ts",
+      "line": 2,
+      "selfMs": 35.29
+    },
+    {
+      "name": "p",
+      "file": "file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/index.cjs",
+      "line": 1,
+      "selfMs": 29.0
+    },
+    {
+      "name": "update",
+      "file": "",
+      "line": 0,
+      "selfMs": 27.58
+    },
+    {
+      "name": "Hash",
+      "file": "",
+      "line": 0,
+      "selfMs": 27.18
+    },
+    {
+      "name": "assertMeasurementObservation",
+      "file": "file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/src/domain/enterprise/measurement-dataset.ts",
+      "line": 2,
+      "selfMs": 24.03
+    },
+    {
+      "name": "handleCatchall",
+      "file": "file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/core/schemas.cjs",
+      "line": 967,
+      "selfMs": 23.95
+    },
+    {
+      "name": "localDate",
+      "file": "file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/src/domain/enterprise/contract-transition-timeline.ts",
+      "line": 2,
+      "selfMs": 20.23
+    },
+    {
+      "name": "promiseInitHook",
+      "file": "node:internal/async_hooks",
+      "line": 328,
+      "selfMs": 20.1
+    },
+    {
+      "name": "Nr",
+      "file": "file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/index.cjs",
+      "line": 1,
+      "selfMs": 18.46
+    },
+    {
+      "name": "PglitePreparedQuery",
+      "file": "file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/drizzle-orm@0.45.3_@electri_fdc20887411c2fe976489391090b9dcc/node_modules/drizzle-orm/pglite/session.cjs",
+      "line": 35,
+      "selfMs": 17.92
+    },
+    {
+      "name": "wasm-function[13294]",
+      "file": "wasm://wasm/0267bb86",
+      "line": 1,
+      "selfMs": 16.72
+    },
+    {
+      "name": "runChecks",
+      "file": "file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/core/schemas.cjs",
+      "line": 77,
+      "selfMs": 15.9
+    },
+    {
+      "name": "Va",
+      "file": "file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/index.cjs",
+      "line": 4,
+      "selfMs": 15.86
+    },
+    {
+      "name": "get",
+      "file": "file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "line": 2,
+      "selfMs": 15.52
+    },
+    {
+      "name": "",
+      "file": "file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/index.cjs",
+      "line": 11,
+      "selfMs": 15.13
+    },
+    {
+      "name": "wasm-to-js",
+      "file": "wasm://wasm/0267bb86",
+      "line": 1,
+      "selfMs": 15.1
+    }
+  ],
+  "files": [
+    {
+      "file": "file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/index.cjs",
+      "selfMs": 1085.26
+    },
+    {
+      "file": "file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/src/application/mappers/canonical-json.ts",
+      "selfMs": 587.43
+    },
+    {
+      "file": "",
+      "selfMs": 555.34
+    },
+    {
+      "file": "wasm://wasm/0267bb86",
+      "selfMs": 490.54
+    },
+    {
+      "file": "file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/src/infrastructure/db/readonly-query-snapshot.ts",
+      "selfMs": 457.31
+    },
+    {
+      "file": "node:inspector",
+      "selfMs": 236.81
+    },
+    {
+      "file": "file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/zod@4.6.5/node_modules/zod/v4/core/schemas.cjs",
+      "selfMs": 188.06
+    },
+    {
+      "file": "file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/src/domain/enterprise/context.ts",
+      "selfMs": 127.48
+    },
+    {
+      "file": "file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "selfMs": 73.44
+    },
+    {
+      "file": "node:internal/async_hooks",
+      "selfMs": 45.1
+    },
+    {
+      "file": "file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/src/infrastructure/persistence/enterprise-evidence-schema.ts",
+      "selfMs": 40.98
+    },
+    {
+      "file": "file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/node_modules/.pnpm/drizzle-orm@0.45.3_@electri_fdc20887411c2fe976489391090b9dcc/node_modules/drizzle-orm/sql/sql.cjs",
+      "selfMs": 28.9
+    },
+    {
+      "file": "file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/src/infrastructure/db/repositories/decision-case-repository.ts",
+      "selfMs": 28.59
+    },
+    {
+      "file": "file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/src/domain/enterprise/contract-transition-timeline.ts",
+      "selfMs": 26.28
+    },
+    {
+      "file": "file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/src/domain/enterprise/measurement-dataset.ts",
+      "selfMs": 25.6
+    }
+  ]
+}

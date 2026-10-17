@@ -12,15 +12,14 @@ expected = json.loads(oracle.read_text(encoding='utf-8'))
 assert expected['whole60NumericVerified'] and min(expected['caseChecks'].values()) > 0
 labels = dict(re.findall(r"^\s*([A-Za-z_][A-Za-z_0-9]*): '([^']*)',", Path('src/presentation/enterprise/presentation-values.ts').read_text(encoding='utf-8'), re.M))
 browser = {}
-for file in sorted(base.glob('browser-final07-?.json')):
+browser_manifests = ([Path(sys.argv[3]).resolve()] if len(sys.argv) > 3 else
+    [*sorted(base.glob('browser-final07-?.json')), *sorted(base.glob('browser-final09-overlay*.json')),
+     *sorted(base.glob('browser-final10-H-*.json'), key=lambda p:p.stat().st_mtime)])
+assert browser_manifests and all(file.is_relative_to(base) for file in browser_manifests)
+for file in browser_manifests:
     for row in json.loads(file.read_text(encoding='utf-8'))['rows']:
         browser[row['key']] = row
-for file in sorted(base.glob('browser-final09-overlay*.json')):
-    for row in json.loads(file.read_text(encoding='utf-8'))['rows']:
-        browser[row['key']] = row
-for file in sorted(base.glob('browser-final10-H-*.json'), key=lambda p:p.stat().st_mtime):
-    for row in json.loads(file.read_text(encoding='utf-8'))['rows']:
-        browser[row['key']] = row
+assert set(browser) == {f'CS-{family}{n:02d}' for family in 'ABCDEFGHIJ' for n in range(1,7)}
 errors, checks, files, skipped = [], [], [], []
 digest = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
 with localcontext() as context:

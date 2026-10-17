@@ -233,7 +233,6 @@ function PresentationHubContent({ bootstrap }: { readonly bootstrap: Presentatio
           method: 'POST',
           headers: {
             Authorization: 'Bearer synthetic-session',
-            'Idempotency-Key': crypto.randomUUID(),
           },
           cache: 'no-store',
         },
@@ -269,7 +268,6 @@ function PresentationHubContent({ bootstrap }: { readonly bootstrap: Presentatio
           method: 'POST',
           headers: {
             Authorization: 'Bearer synthetic-session',
-            'Idempotency-Key': crypto.randomUUID(),
           },
           cache: 'no-store',
           signal: controller.signal,

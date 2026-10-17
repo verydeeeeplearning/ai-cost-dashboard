@@ -1,7 +1,8 @@
 import { spawn } from 'node:child_process'
 import { createRequire } from 'node:module'
 import assert from 'node:assert/strict'
-const [runId, buildId] = process.argv.slice(2)
+const [runId, buildId, mode] = process.argv.slice(2)
+assert.ok(mode === undefined || mode === '--queries-only')
 for (const id of [runId, buildId])
   assert.match(id ?? '', /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/)
 const env = {}
@@ -20,6 +21,7 @@ Object.assign(env, {
   ENTERPRISE_TEST_STORAGE_RUN_ID: runId,
   ENTERPRISE_PRESENTATION_ACTION: '--resume',
   ENTERPRISE_PRESENTATION_BUILD_ID: buildId,
+  ENTERPRISE_PRESENTATION_PROFILE_CPU: mode === '--queries-only' ? '0' : '1',
 })
 const require = createRequire(import.meta.url)
 const child = spawn(

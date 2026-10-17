@@ -1,0 +1,43 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/db/enterprise/presentation-query-plan.test.ts (3 tests | 1 failed) 5863ms
+   × DB 묶음은 금액·JSON·배열·날짜·bytes·NULL을 원래 드라이버와 같은 값과 타입으로 복원합니다 4590ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/db/enterprise/presentation-query-plan.test.ts > DB 묶음은 금액·JSON·배열·날짜·bytes·NULL을 원래 드라이버와 같은 값과 타입으로 복원합니다
+AssertionError: expected { fields: [ …(9) ], …(4) } to deeply equal { rows: [ { id: 1, …(8) } ], …(4) }
+
+- Expected
++ Received
+
+@@ -60,9 +60,9 @@
+            true,
+            null,
+          ],
+        },
+        "stamp": "2026-10-17 09:00:00+09",
+-       "truth": true,
++       "truth": false,
+      },
+    ],
+  }
+
+ ❯ test/integration/db/enterprise/presentation-query-plan.test.ts:33:36
+     31|         createPresentationCellParser(database.client),
+     32|       )
+     33|       expect(result.get('values')).toEqual(expected)
+       |                                    ^
+     34|       expect(result.get('values')!.rows[0]!.amount).toBe('123456789012…
+     35|     })
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/base.ts:514:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  10:55:18
+   Duration  23.95s (transform 47%, import 28%, tests 25%)
+

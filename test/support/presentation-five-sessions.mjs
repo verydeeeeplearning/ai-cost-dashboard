@@ -69,6 +69,7 @@ for (const [i, s] of sessions.entries()) {
   assert.equal(own.status, 200)
   assert.equal(own.value.service.organizationId, s.organizationId)
   assert.equal(own.value.service.id, ids[i])
+  s.own = { status: own.status, service: own.value.service }
 }
 await writeFile(
   resolve(base, `five-sessions-${executionId}-before.json`),
@@ -144,6 +145,7 @@ const summary = sessions.map((s) => ({
   runId: s.runId,
   organizationId: s.organizationId,
   sessionId: s.descriptor.sessionId,
+  own: s.own,
   origin: s.origin,
   samples: s.samples,
   foreign: s.foreign,

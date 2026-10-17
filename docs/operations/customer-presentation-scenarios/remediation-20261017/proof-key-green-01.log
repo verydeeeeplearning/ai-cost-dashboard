@@ -1,0 +1,30 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/infrastructure/db/readonly-fixed-proof-key.test.ts (3 tests | 1 failed) 14ms
+   × 같은 원문의 복제만 같은 키를 갖고 ID와 해시를 유지한 본문 정정도 구분합니다 11ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/infrastructure/db/readonly-fixed-proof-key.test.ts > 같은 원문의 복제만 같은 키를 갖고 ID와 해시를 유지한 본문 정정도 구분합니다
+AssertionError: expected '["tca","/w9vIgJpZCIFZml4ZWQiBGhhc2giB…' to be '["tca","/w9vIgJpZCIFZml4ZWQiBGhhc2giB…' // Object.is equality
+
+Expected: "["tca","/w9vIgJpZCIFZml4ZWQiBGhhc2giB2NsYWltZWQiB3BheWxvYWRvIgZhbW91bnQiAzEwMCIEcm93c2ECSQBJAkkCSQRAAgJ7AnsD"]"
+Received: "["tca","/w9vIgJpZCIFZml4ZWQiBGhhc2giB2NsYWltZWQiB3BheWxvYWRvIgZhbW91bnQiAzEwMCIEcm93c0ECSQJJBCQAAnsCewM="]"
+
+ ❯ test/unit/infrastructure/db/readonly-fixed-proof-key.test.ts:6:45
+      4| it('같은 원문의 복제만 같은 키를 갖고 ID와 해시를 유지한 본문 정정도 구분합니다', () => {
+      5|   const row = { id: 'fixed', hash: 'claimed', payload: { amount: '100'…
+      6|   expect(readonlyFixedProofKey('tca', row)).toBe(readonlyFixedProofKey…
+       |                                             ^
+      7|   expect(readonlyFixedProofKey('tca', row)).not.toBe(
+      8|     readonlyFixedProofKey('tca', { ...row, payload: { ...row.payload, …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 7 passed (8)
+      Tests  1 failed | 45 passed (46)
+   Start at  10:06:52
+   Duration  53.30s (tests 66%, import 17%, transform 16%)
+

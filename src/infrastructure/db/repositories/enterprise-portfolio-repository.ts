@@ -1,4 +1,5 @@
 import 'server-only'
+import { memoReadonlyFixedProof } from '../readonly-query-snapshot'
 import { sql } from 'drizzle-orm'
 import { z } from 'zod'
 import { canonicalJson } from '@/application/mappers/canonical-json'
@@ -189,6 +190,15 @@ export class DrizzleEnterprisePortfolioRepository implements PortfolioRepository
     )
     const row = rows.rows[0]
     if (!row) return null
+    return memoReadonlyFixedProof(this.database, 'portfolio', { scope, id, row }, () =>
+      this.revisionProof(scope, id, row),
+    )
+  }
+  private async revisionProof(
+    scope: EnterpriseScope,
+    id: string,
+    row: Record<string, unknown>,
+  ): Promise<PortfolioRevision> {
     const value = parseInvestmentRevision(row, portfolioRevisionSchema)
     if (
       row.currency !== value.currency ||

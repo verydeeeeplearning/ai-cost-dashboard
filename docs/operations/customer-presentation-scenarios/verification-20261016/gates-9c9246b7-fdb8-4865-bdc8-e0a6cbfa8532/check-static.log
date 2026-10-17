@@ -1,0 +1,90 @@
+
+> ai-cost-dashboard@0.1.0 check:static C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-integration
+> node scripts/check-static-routes.mjs && node scripts/check-client-bundle.mjs && node scripts/tca-engine-artifact.mjs && node scripts/archive-tca-engine.mjs && node scripts/archive-tca-95fe-engine.mjs && node scripts/archive-tca-979377-engine.mjs && node scripts/archive-legacy-projection-92e21d.mjs && node scripts/legacy-plan-projection-artifact.mjs && node scripts/archive-tca-953320-engine.mjs && node scripts/archive-legacy-projection-aaa49a.mjs && node scripts/archive-tca-11a0b9-engine.mjs && node scripts/archive-tca-63f660-engine.mjs && node scripts/archive-legacy-projection-7bf631.mjs && node scripts/billing-parser-artifact.mjs && node scripts/decision-workflow-artifact.mjs && node scripts/archive-tca-a9065b-engine.mjs && node scripts/archive-legacy-projection-b93c41.mjs && node scripts/archive-tca-5aca7d-engine.mjs && node scripts/archive-legacy-projection-735568.mjs && node scripts/archive-tca-e2b887-engine.mjs && node scripts/archive-legacy-projection-aed0b3.mjs && node scripts/decision-analysis-artifact.mjs && node scripts/decision-multi-axis-artifact.mjs && node scripts/archive-decision-analysis-b03f-engine.mjs && node scripts/archive-tca-c613be-engine.mjs && node scripts/archive-legacy-projection-789f16.mjs && node scripts/archive-decision-analysis-f411-engine.mjs --check && node scripts/archive-decision-analysis-72a3-engine.mjs && node scripts/archive-decision-analysis-2bfe-engine.mjs && node scripts/archive-decision-analysis-f999-engine.mjs && node scripts/archive-tca-b37661-engine.mjs && node scripts/archive-tca-44ec57-engine.mjs && node scripts/archive-legacy-projection-47ffee.mjs && node scripts/archive-legacy-projection-475de5.mjs && node scripts/portfolio-engine-artifact.mjs && node scripts/archive-enterprise-portfolio-v1-engine.mjs && node scripts/supply-chain-artifact.mjs && node scripts/archive-decision-analysis-e6ea-engine.mjs && node scripts/archive-decision-workflow-f22c-engine.mjs && node scripts/archive-enterprise-portfolio-e5787-engine.mjs && node scripts/archive-decision-multi-axis-26e4-engine.mjs && node scripts/archive-token-supply-chain-format-pins.mjs && node scripts/archive-legacy-projection-78258.mjs && node scripts/archive-decision-workflow-6a1082-engine.mjs && node scripts/archive-response-time-predecessors.mjs
+
+조회 화면 10개가 정적 경로이고, 초기 JS에 번들 자료와 그래프 라이브러리가 없다.
+클라이언트 코드에 서버 비밀 값과 허용하지 않은 변수 이름이 없다.
+TC source artifact 0b237b632bc8876c29f00a04b24ca050aa880f721f4a5c3c54af7191614a7721: 69 pinned files
+TC archive a57e3c1473717a42e4fb4e4ff3adcac48d598530960df32ed2523a3f136146c1: 49 source files, bundle 7985770cb857737fec16477793df808be8a39fa56896741ad4699ae64c9df172
+TC archive 95fe799e6dd1df97f220770cea85ada3b581120b59c059346b5ce0127b5a7968: 49 source files, bundle 4632db120c0b303dff23adeeb09bf3901e43a29238a5dd21bb90289d59e56148
+TC archive 97937767c6163a749f9a8df19c634ee4bf4d578e9e3526f9952373a02c8874ed: 51 source files, bundle 60e81a203c5db8358f17d21ad3fdaf00b2c6b45f3fc2fe866d94444a929fd497
+TC archive 92e21d7b0987ae19ac216565af5f1fde6e41b646c482c413b28400c56d2d5f0e: 105 source files, bundle 91de9043d6ba4cf144df34bc21391a748469a0c46a64c4b1c841e26a433e0795
+Legacy-plan projection artifact ed13a0046649160ffe799a3c7634e36e28be3da8504b61d96423eb11b4f30062: 112 pinned files
+TC archive 953320efdaa5d103627c2935ffcf7110e483638a797f27ee76b7cbb4bede1441: 57 source files, bundle c67966521b5010f8ff4630b21413d8307f34405554266118a52daef639598c8c
+TC archive aaa49ae40373e5fb3599083a2cf3a3ce1d86ff1457198ecc298cc76c3a63f788: 105 source files, bundle 7308893b0a63dd9a135085e8146245c882b1ea91796340a290dbc7af97edc9c7
+TC archive 11a0b9c3f12b5b933bebd5461c3963c303c916ad171d5647a34379576b40f42b: 61 source files, bundle 88e1bd307282ab50ae5fea4d7701c8fe6c19876439e3480943d3e25b6974a74d
+TC archive 63f660212a7cc4428d640dd9a96fc3da4acea8a60efa371f79df1caa59f781e3: 66 source files, bundle 007d3f135b688147facb5513183d8b47b976530116ac17fb48c132f40e86d9e8
+TC archive 7bf63192abff77e9a6ebbe6c4c7a8c714c2c6e6e1a2ab9768dbd7f95b1279a8e: 105 source files, bundle dfd39279180d6784b258f338b43f951086b6945718781a7fdba999b61311e3cf
+billing-csv/1 고정 3개 source와 artifact hash 일치: 93bfcbfc41f810e6acf10f27ae073d8a7bce6fb8a1c375d402e13996a82a4003
+Decision workflow source artifact 806e41dbe5d8a600e9790114b5e655f128e253785f6c8743da3240c87cfb9757: 21 pinned files
+TC archive a9065b954d6d256d6a8f87edf749da0d70d6f1652f275ce8dc10c659c7050e9c: 63 source files, bundle 7a0fa29a09b1dd919b7089193da85618d8596d64dbd6ae70d41d007e1a655a07
+TC archive b93c41f9a1e1924a2eb912c48c45b310edeafc79ccc05e8afcfcda469756a066: 108 source files, bundle 8546101a88d1be0cd003c8bc50b9fd04358dad32772a4a2bb3c8a272b7a6c5ed
+TC archive 5aca7d3702b53dcf11930e7772e6a44d83ebccd0d51c4f153fd90ba3dec9d786: 63 source files, bundle bad68115da823a130568b5a6e87f987bdebaad1db0ddaf983b53a71cb0ca8384
+TC archive 7355685c0b622137b09714332641408827ac178b986bb15ac25688bc04942f77: 108 source files, bundle 831de3df0e99d7a8e23462363cdac735eeda463ace463bcc20bd2331ebbaf572
+TC archive e2b887b09c54fe6b3ace2cfcc1fbff32588d161740f7054df4046612ff924ff5: 65 source files, bundle 800e6badeae7e5ce7428f947dbaa17b7986cbfb12249560b65221555509ada37
+TC archive aed0b33b1ab58487b7b26ee2fa7664a558d1aca48d0459c87e0e585b5e39abd5: 110 source files, bundle 7ff2c4a58bce5dbe12549035420109cc9dd4ea4901bd67f04a3d7f398683739b
+Decision analysis source artifact 95e0d0a41a0a1dc0a59ce154a6b955910b2a77926e822f2b1be9fcb8aa0e55aa: 64 pinned files
+Decision analysis source artifact b25e821cd7c91549b6478fe126a4e19dc32d96e168de1c543bb94f74574fc5e9: 33 pinned files
+Decision analysis archive b03f0e7f62405e224888fb751ea330f655775572bc863b31ed85d16296ea085c: 48 source files, bundle 3d3137333399d532d4644d07ffadb3f830153264e70edd4eba2051a6e3d362a2
+TC archive c613be657d102d873a4a080caa21adfda831a82f3627e0df09d0168ea0aef48f: 65 source files, bundle 149e52ebe7aaeaad730963c516eb05d01a06d212f5cbf8920b94b3d3a41a9a61
+TC archive 789f16eae67dfa507cdb3848c103968cb094b35242ffa27dd2a67f27efae795b: 110 source files, bundle a46e8e0be507ce079c0aa02315652f2df2280abd83dc9fcc1c70440c43c2e625
+Decision analysis archive f411bb7041a360d53e017bc5c2f7becc0036b573dd048d585bc7204e6fd499f4: 48 source files, bundle 4aa9df4894defa2831c450ceb447928c0d920cab5e7413ac5b33be1dfdfc299a
+Decision analysis archive 72a3c78ba9f20c4ee9937c2e42553d0c4715097c24c2a3faec38e3e55d2d8ada: 57 source files, bundle 347df010ec36e4b5045d2cd2b5e6f83c1aca154ac283fd0dcd72857acd0b4465
+Decision analysis archive 2bfe763cd658eba67f9ddcd9f7219275b230ec6fd57b9dbc1442b35415f3c2cd: 57 source files, bundle e9639b9032994d10648845d60986b283fda96b2fc82eb8f96fc4e49941c3232f
+Decision analysis archive f999b2b86fae790ee6816cb1c06d5a212f4b433277effc0c01038d9c4a3d0d99: 59 source files, bundle 2437b99ad8adeb1ce133a85dce56ce9c3575883c57b8f6c0eeb416a28c7cf972
+TC archive b376610380b918c5be8a91f334d9fad9d9cce5e24dcc409c1534e644b2156ac8: 66 source files, bundle 3ed3367d84e0609eb04c607b7b6fe82444ddeca3cdaf674889027b3013c2ccbb
+TC archive 44ec57a65310b69275d2d4c41b47585677b7ae17ff213bdba27b0a20331fd050: 66 source files, bundle 9507ae68543cdfc056b28e89374b5fc99db2ee4eda1f82bab64d5f626ac0e1a3
+TC archive 47ffee8bcef61c2618ad6e018e3c51753ad108e575cd99b7302394830a1365cb: 112 source files, bundle a5b5df0ae5e3e41c51b791b212f8e1138334a2774be8f47121c491e8e045ccea
+TC archive 475de53450ccc9af5067d51479215814c9a2874134885df0b0833608cf501627: 112 source files, bundle a25e92cd2b0e087bd4929b5d3cdb1535116ee5495e10a901714e5f6a997fdffe
+Portfolio source artifact 3873c9644c69a9fe6555d5975bac046c4018536803637135aea1b3173671eace: 23 pinned files
+portfolio v1 archive verified: 22 sources
+Token supply chain source artifact 8b461a5f29e47315dd345548beadc4e9ffeacc57e2ea3666faacedbb72dc2623: 72 pinned files
+Decision analysis archive e6ea0e49351a83f61d8662b6ae8bf51d32184a25bc0ad54cba30cd414644bc83: 61 source files, bundle c742c98b402f641343bd61cda9e4ba04444a29a6451fc78df1bb946be4e095c0
+Decision workflow archive f22c72c21c7a7b1e5ef1d14667b62f1af87a1b820cd348722a869b8a4f24d2d6: 18 source files, bundle 44832dbd8bc16b0955f56d05006eb3a85df245b6f3163bfad498fe10e2c6efdc
+Enterprise portfolio archive e5787ac1f7995ee00a66dc0f06d98aaa21d11931fbb7b88bbea3636179dc4293: 20 source files, bundle 5298c27138f9f7df3420a99a457ddca27ebc2aebe75c3605810b3b4a29d5f201
+Decision multi axis archive 26e483ad545bde266fd1681d8d289602f74b895d2cb2d90e49b815a75ec302d5: 30 source files, bundle b6b08536b3449ef83ad07b1a140e18096bfed7a397b30812b5661754d53492bd
+[
+  {
+    "name": "supply-chain-f0536f",
+    "artifactHash": "f0536f4a272cf243ba52ebce1baa86a49891a149a58f25f50cb98743238b0d88",
+    "files": 72,
+    "bundleHash": "87de23c6fcb1d7432f483f68ff27cfc18f53f83700ed4c2cf424e670401080f7"
+  },
+  {
+    "name": "decision-analysis-b7b562",
+    "artifactHash": "b7b562afbc7e1531b7380b4261b35d67371eec3171b2e27ae6eb34b6d1df7ef4",
+    "files": 64,
+    "bundleHash": "0566ef00f9b9a1ee1035c6aa8f83a20f1ca658e3d95ffd98fb6ee7c834261f1d"
+  },
+  {
+    "name": "decision-workflow-5c73a4",
+    "artifactHash": "5c73a454f797f0a1b54e2d8bc78356c9451179cbe5e9bb220dbf16134b88cf6a",
+    "files": 21,
+    "bundleHash": "951cb364e28e3acdb9d48beb54b9d6a05156daba4de5d85087e760b0f49a0eca"
+  },
+  {
+    "name": "enterprise-portfolio-bc4e16",
+    "artifactHash": "bc4e160fdf0b298367897cedd00c1d2a91beec2c84671051dcdf55dacfe16fbe",
+    "files": 23,
+    "bundleHash": "b0e6826fc8dcb1b374f2ec6f88eea6c2b29b4f5e7933e5225486c126d2b39104"
+  },
+  {
+    "name": "decision-multi-axis-a64160",
+    "artifactHash": "a64160e8dc4ea2a52a6bb18b2ff577688b4f824963d70b7f746284baa28c37a8",
+    "files": 33,
+    "bundleHash": "89298f21e9f5a8bf98531a33c00aaf639d66aaa704120818a81807d81d64b9fa"
+  },
+  {
+    "name": "supply-chain-6e7e61",
+    "artifactHash": "6e7e617693c90dc52e42c36600ea5c97146e62e2fa79380279f4b43d86109382",
+    "files": 72,
+    "bundleHash": "8d7365c363da8fe3db3e64ce4dc43cd6b321aa2389f9da583ef92a5eec88cc7d"
+  }
+]
+TC archive 78258dacb94c8d4c00c7856263ec1da458df63c8dd3002c096c485f54b962a30: 112 source files, bundle 0442888ee01f6af31900ab247ff582ef44255ce5648a33a4d5092c51479ab7b8
+Decision workflow archive 6a10824356da286de8c2510b692ae36fc8f939e65b8ac4c8be55a35e1e8fdf87: de38147b0bf2e6abc711a02b38860f20c6170a302f4b45d1c914be5f61f3c4aa
+src/infrastructure/tca/archives/tca-449971: 449971f17ad5ec5757bea2ec0a7404999e00e5f1436cc4a696f0e832bdc27447 / 68da07bd40cbd41e6cc7eae3c8d4fb0eb8e8feadc3b83ee83b072f9f946e1cb6
+src/infrastructure/enterprise/archives/decision-analysis-042230: 042230ee10c9decd8c2e5058ff9795cdb5853322b5680696953626348fe40000 / 8fcb26d1b763b1f7d911f8e880292c1fb81e5ee1e86442d1c85a9ab1aa937110
+src/infrastructure/enterprise/archives/decision-multi-axis-184699: 184699cbe3c656042c3f07195c34a63c0da9575cfbe784a8b3dd0de3e1302ad5 / d0d8413d736f1448cfb64716d05aa685a7d31bf1d0bb95cef8a35a04b54c2031
+src/infrastructure/enterprise/archives/enterprise-portfolio-eb4e4c: eb4e4c67d68242c63dc74fbdf462048a466326b6c0e594d82d77c6f81a962fe2 / 4230b6ad521e1885f785637be15ee6cb88598cdbd7edeac66f2f54a67b0ca859
+src/infrastructure/enterprise/archives/supply-chain-e77b60: e77b60e6ce52e71433f0ff8b0510b0be53c9a4e48348d20e5b265f5d808c3c79 / d17856a8d6c203421a1b4ddab551caa9b73ff0a726ab8bb49161bbe28adca617

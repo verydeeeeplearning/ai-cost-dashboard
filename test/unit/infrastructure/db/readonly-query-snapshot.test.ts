@@ -4,6 +4,31 @@ import { createReadonlyQuerySnapshot } from '@/infrastructure/db/readonly-query-
 import type { PlatformDatabase } from '@/infrastructure/db/repositories/platform-database'
 
 describe('읽기 전용 snapshot 질의 재사용', () => {
+  it('정확한 외부 대상 스키마 조회는 같은 범위에서 공유하고 다른 함수와 세션 변경은 초기화합니다', async () => {
+    const execute = vi.fn(async () => ({ rows: [{ roles: ['viewer'] }] }))
+    const db = { execute } as unknown as PlatformDatabase
+    const snapshot = createReadonlyQuerySnapshot(db)
+    const roles = sql`select * from memberships where user_id=${'actor'}`
+    const schema = sql`select to_regclass('enterprise_decision_case_external_targets') as cases, to_regclass('enterprise_decision_component_external_targets') as components`
+    await snapshot.database.execute(roles)
+    await snapshot.database.execute(schema)
+    await snapshot.database.execute(roles)
+    await snapshot.database.execute(schema)
+    expect(execute).toHaveBeenCalledTimes(2)
+    await snapshot.database.execute(sql`select to_regclass('unlisted_table')`)
+    await snapshot.database.execute(roles)
+    expect(execute).toHaveBeenCalledTimes(4)
+    await snapshot.database.execute(sql`set search_path = public`)
+    await snapshot.database.execute(schema)
+    await snapshot.database.execute(roles)
+    expect(execute).toHaveBeenCalledTimes(7)
+    snapshot.close()
+    const next = createReadonlyQuerySnapshot(db)
+    await next.database.execute(schema)
+    await next.database.execute(roles)
+    expect(execute).toHaveBeenCalledTimes(9)
+    next.close()
+  })
   it('측정 수입의 동일 조회만 공유하고 다른 범위·잠금·새 snapshot은 다시 읽습니다', async () => {
     const execute = vi.fn(async () => ({ rows: [{ state: 'preview', generation: 0 }] }))
     const db = { execute } as unknown as PlatformDatabase

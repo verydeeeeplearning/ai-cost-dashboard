@@ -1,4 +1,4 @@
-import { randomUUID, createHash } from 'node:crypto'
+import { randomUUID } from 'node:crypto'
 import { fetchPresentationSource } from '@/infrastructure/enterprise/presentation-upstream'
 import { z } from 'zod'
 import { ReadPresentationCases } from '@/application/enterprise/use-cases/read-presentation-cases'
@@ -208,27 +208,16 @@ export function installFullPresentationHub(
         : {}),
     }
   }
-  async function reportRights(
-    key: string,
-    document: PresentationHubDetail,
-    native = true,
-    command?: string,
-  ) {
+  async function reportRights(key: string, document: PresentationHubDetail, native = true) {
     const binding = receipt.bindings.find((r) => r.catalogKey === key)!
     for (const plan of plansFor(binding))
       if (plan.report && native) {
-        if (!command) throw new PlatformError('MALFORMED_REQUEST')
-        const h = createHash('sha256')
-          .update(command + ':' + plan.key)
-          .digest('hex')
-        const nativeCommand = `${h.slice(0, 8)}-${h.slice(8, 12)}-4${h.slice(13, 16)}-a${h.slice(17, 20)}-${h.slice(20, 32)}`
         const response = await fetchPresentationSource(new URL(plan.report.path, origin), {
           method: 'POST',
           headers: {
             Origin: origin,
             Authorization: 'Bearer synthetic-session',
             'Content-Type': 'application/json',
-            'Idempotency-Key': nativeCommand,
           },
           body: JSON.stringify(plan.report.body),
           redirect: 'error',
@@ -306,7 +295,7 @@ export function installFullPresentationHub(
       )
     })
   }
-  async function handle(request: Request, command?: string) {
+  async function handle(request: Request) {
     const url = new URL(request.url),
       key = url.searchParams.get('case'),
       csv = url.searchParams.get('format') === 'csv'
@@ -383,7 +372,7 @@ export function installFullPresentationHub(
       ),
     ]
     const content = presentationCsv(rows)
-    await reportRights(key, value, true, command)
+    await reportRights(key, value, true)
     await f.targets.read(
       await context(),
       scope,
@@ -429,10 +418,9 @@ export function installFullPresentationHub(
         url.searchParams.getAll('action').length === 1 &&
         url.searchParams.getAll('case').length <= 1 &&
         url.searchParams.getAll('format').length === 1 &&
-        url.searchParams.get('format') === 'csv' &&
-        z.uuid().safeParse(command).success
+        url.searchParams.get('format') === 'csv'
       )
-        return handle(request, command!)
+        return handle(request)
       if (
         url.searchParams.getAll('case').length !== 1 ||
         url.searchParams.getAll('action').length !== 1 ||

@@ -4,11 +4,15 @@ import { randomUUID } from 'node:crypto'
 import assert from 'node:assert/strict'
 
 const base = resolve('docs/operations/customer-presentation-scenarios/verification-20261016'),
-  input = resolve(base, 'readbacks-7ada1c0b-c28e-4ca9-90f0-7243e2d8701a'),
+  input = resolve(
+    process.argv[2] ?? resolve(base, 'readbacks-7ada1c0b-c28e-4ca9-90f0-7243e2d8701a'),
+  ),
   origin = 'http://localhost:56632',
   prefix = '/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/',
   documents = {},
   requests = []
+assert.ok(input.startsWith(base + '/') || input.startsWith(base + '\\'))
+assert.ok(/^readbacks-/.test(input.split(/[/\\]/).at(-1)))
 async function get(path) {
   if (documents[path]) return documents[path]
   const response = await fetch(new URL(path, origin), {

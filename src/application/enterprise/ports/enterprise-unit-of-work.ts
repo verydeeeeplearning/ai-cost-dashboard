@@ -216,7 +216,10 @@ export interface EnterpriseTransactionalPorts
 }
 
 export interface EnterpriseUnitOfWork extends UnitOfWork<EnterpriseTransactionalPorts> {
-  readGroup?<T>(work: (unitOfWork: EnterpriseUnitOfWork) => Promise<T>): Promise<T>
+  readGroup?<T>(
+    work: (unitOfWork: EnterpriseUnitOfWork) => Promise<T>,
+    options?: { readonly queryPlanKey: string },
+  ): Promise<T>
   readSnapshot<T>(work: (tx: EnterpriseReadPorts) => Promise<T>): Promise<T>
   writeSnapshot<T>(work: (tx: EnterpriseTransactionalPorts) => Promise<T>): Promise<T>
 }

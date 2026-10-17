@@ -1,0 +1,27 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/infrastructure/db/readonly-query-snapshot.test.ts (12 tests | 1 failed) 18ms
+   ❯ 읽기 전용 snapshot 질의 재사용 (10)
+     × 정확한 외부 대상 스키마 조회는 같은 범위에서 공유하고 다른 함수와 세션 변경은 초기화합니다 7ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/infrastructure/db/readonly-query-snapshot.test.ts > 읽기 전용 snapshot 질의 재사용 > 정확한 외부 대상 스키마 조회는 같은 범위에서 공유하고 다른 함수와 세션 변경은 초기화합니다
+AssertionError: expected "vi.fn()" to be called 2 times, but got 4 times
+ ❯ test/unit/infrastructure/db/readonly-query-snapshot.test.ts:17:21
+     15|     await snapshot.database.execute(roles)
+     16|     await snapshot.database.execute(schema)
+     17|     expect(execute).toHaveBeenCalledTimes(2)
+       |                     ^
+     18|     await snapshot.database.execute(sql`select to_regclass('unlisted_t…
+     19|     await snapshot.database.execute(roles)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 11 passed (12)
+   Start at  09:40:03
+   Duration  741ms (import 74%, transform 21%, tests 3%, worker 2%)
+

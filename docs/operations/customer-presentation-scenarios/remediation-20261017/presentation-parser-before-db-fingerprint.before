@@ -1,0 +1,45 @@
+import 'server-only'
+import { types, type PGlite } from '@electric-sql/pglite'
+import { DrizzleEnterpriseUnitOfWork } from '@/infrastructure/db/enterprise-unit-of-work'
+import type { PlatformDatabase } from '@/infrastructure/db/repositories/platform-database'
+
+/** 로컬 시연 DB의 공개 parser 계약만 사용하며 운영 연결은 구성하지 않습니다. */
+export function createPresentationReadUnitOfWork(
+  database: PlatformDatabase,
+  client: Pick<PGlite, 'parsers'>,
+) {
+  return new DrizzleEnterpriseUnitOfWork(database, undefined, undefined, {
+    parseCell: createPresentationCellParser(client),
+  })
+}
+
+/** Drizzle 0.45.3 PglitePreparedQuery.rawQueryConfig의 문자열 보존 계약을 맞춥니다. */
+export function createPresentationCellParser(client: Pick<PGlite, 'parsers'>) {
+  const textTypes = new Set([
+    types.TIMESTAMP,
+    types.TIMESTAMPTZ,
+    types.INTERVAL,
+    types.DATE,
+    1231,
+    1115,
+    1185,
+    1187,
+    1182,
+  ])
+  // PostgreSQL의 boolean::text는 true/false, wire parser 입력은 t/f입니다.
+  // 사용자 지정 parser에도 드라이버와 같은 wire 값을 전달합니다.
+  return (value: string | null, typeId: number): unknown =>
+    value === null || textTypes.has(typeId)
+      ? value
+      : types.parseType(
+          typeId === types.BOOL
+            ? value === 'true'
+              ? 't'
+              : value === 'false'
+                ? 'f'
+                : value
+            : value,
+          typeId,
+          client.parsers,
+        )
+}

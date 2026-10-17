@@ -1,6 +1,6 @@
 import { recordAuditEvent } from '@/application/platform/audit-recorder'
 import { enterpriseCapabilities } from '@/application/enterprise/capabilities'
-import { DrizzleEnterpriseUnitOfWork } from '@/infrastructure/db/enterprise-unit-of-work'
+import { createPresentationReadUnitOfWork } from './presentation-read-unit-of-work'
 import { DrizzleEnterpriseObservationUnitOfWork } from '@/infrastructure/db/enterprise-observation-unit-of-work'
 import { EnterpriseMeasurementParser } from '@/infrastructure/enterprise/measurement-parser'
 import { EnterpriseRevenueParser } from '@/infrastructure/enterprise/revenue-parser'
@@ -32,7 +32,7 @@ export async function createPresentationFixture(
 ) {
   const f = await createProjectHttpFixture(undefined, options)
   const dataset = readPresentationDataset()
-  const unitOfWork = new DrizzleEnterpriseUnitOfWork(f.database.db)
+  const unitOfWork = createPresentationReadUnitOfWork(f.database.db)
   const deps = {
     ...f.deps,
     unitOfWork,

@@ -1,0 +1,26 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/db/enterprise/presentation-query-plan.test.ts (3 tests | 1 failed) 6193ms
+   × 의존 행을 매번 대사하고 현재 권리를 다시 판단하여 자식 훼손과 시간 경과를 거부합니다 642ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/db/enterprise/presentation-query-plan.test.ts > 의존 행을 매번 대사하고 현재 권리를 다시 판단하여 자식 훼손과 시간 경과를 거부합니다
+AssertionError: expected "vi.fn()" to be called 1 times, but got 2 times
+ ❯ test/integration/db/enterprise/presentation-query-plan.test.ts:136:20
+    134|     const first = await read(),
+    135|       second = await read(first)
+    136|     expect(verify).toHaveBeenCalledTimes(1)
+       |                    ^
+    137|     expect(reports.at(-1)).toMatchObject({ batchFallbacks: 0, proofsRe…
+    138|     now = 100
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  11:33:16
+   Duration  15.95s (transform 46%, tests 39%, import 15%)
+

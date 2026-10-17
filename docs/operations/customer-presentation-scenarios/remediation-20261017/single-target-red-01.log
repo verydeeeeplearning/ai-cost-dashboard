@@ -1,0 +1,31 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/infrastructure/enterprise/presentation-target-reader.test.ts (2 tests | 1 failed) 16ms
+   × 단일 안건도 매번 새 읽기 범위에서 현재 권리를 검사하고 회수 뒤에는 거부합니다 10ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/infrastructure/enterprise/presentation-target-reader.test.ts > 단일 안건도 매번 새 읽기 범위에서 현재 권리를 검사하고 회수 뒤에는 거부합니다
+AssertionError: promise rejected "Error: 범위 밖 조회" instead of resolving
+ ❯ test/unit/infrastructure/enterprise/presentation-target-reader.test.ts:35:52
+     33|     }),
+     34|   })
+     35|   await expect(reader.read(context, scope, target)).resolves.toEqual(v…
+       |                                                    ^
+     36|   allowed = false
+     37|   await expect(reader.read(context, scope, target)).rejects.toMatchObj…
+
+Caused by: Error: 범위 밖 조회
+ ❯ Object.unavailable [as read] test/unit/infrastructure/enterprise/presentation-target-reader.test.ts:12:59
+ ❯ ExistingPresentationTargetReader.read src/infrastructure/enterprise/presentation-case-target-reader.ts:158:51
+ ❯ test/unit/infrastructure/enterprise/presentation-target-reader.test.ts:35:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  11:20:49
+   Duration  1.53s (transform 60%, worker 19%, import 17%, tests 4%)
+

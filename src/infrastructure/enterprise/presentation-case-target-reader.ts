@@ -1,4 +1,5 @@
 import 'server-only'
+import { createHash } from 'node:crypto'
 import { PlatformError } from '@/application/platform/platform-errors'
 import type { BusinessServices } from '@/application/enterprise/use-cases/services'
 import type { EnterpriseDecisions } from '@/application/enterprise/use-cases/decisions'
@@ -18,7 +19,12 @@ import type { RequestContext } from '@/application/platform/request-context'
 import type { TcaLedgerCommands } from '@/application/tca/ledger-commands'
 
 export const presentationTargetReadDiagnostics: {
-  report?: (value: { kind: PresentationTarget['kind']; ms: number; fulfilled: boolean }) => void
+  report?: (value: {
+    kind: PresentationTarget['kind']
+    ms: number
+    fulfilled: boolean
+    failureStack?: string
+  }) => void
 } = {}
 
 export function createPresentationCaseAccess(
@@ -62,16 +68,20 @@ export class ExistingPresentationTargetReader implements PresentationCaseTargetR
       for (const target of selected) {
         const started = performance.now()
         let fulfilled = false
+        let failureStack: string | undefined
         try {
           result.push({ status: 'fulfilled', value: await reader.read(context, scope, target) })
           fulfilled = true
         } catch (reason) {
           result.push({ status: 'rejected', reason })
+          if (presentationTargetReadDiagnostics.report && reason instanceof Error)
+            failureStack = reason.stack
         } finally {
           presentationTargetReadDiagnostics.report?.({
             kind: target.kind,
             ms: performance.now() - started,
             fulfilled,
+            ...(failureStack ? { failureStack } : {}),
           })
         }
       }
@@ -80,11 +90,22 @@ export class ExistingPresentationTargetReader implements PresentationCaseTargetR
     if (!this.batch?.unitOfWork.readGroup) return read(this)
     const independent = (target: PresentationTarget) =>
       target.kind === 'measurement' || target.kind === 'commercial_plan'
-    const grouped = await this.batch.unitOfWork.readGroup((group) =>
-      read(
-        this.batch!.create(group),
-        targets.filter((target) => !independent(target)),
-      ),
+    const queryPlanKey = createHash('sha256')
+      .update(
+        JSON.stringify([
+          scope,
+          context.actor.kind === 'user' ? context.actor.userId : context.actor.kind,
+          targets.filter((target) => !independent(target)),
+        ]),
+      )
+      .digest('hex')
+    const grouped = await this.batch.unitOfWork.readGroup(
+      (group) =>
+        read(
+          this.batch!.create(group),
+          targets.filter((target) => !independent(target)),
+        ),
+      { queryPlanKey },
     )
     const observed = await read(this, targets.filter(independent))
     let groupIndex = 0,
@@ -99,6 +120,16 @@ export class ExistingPresentationTargetReader implements PresentationCaseTargetR
     scope: EnterpriseScope,
     target: PresentationTarget,
   ): Promise<PresentationTargetView> {
+    if (
+      this.batch?.unitOfWork.readGroup &&
+      target.kind !== 'measurement' &&
+      target.kind !== 'commercial_plan'
+    ) {
+      const [result] = await this.readMany(context, scope, [target])
+      if (!result) throw new PlatformError('INTEGRITY_VIOLATION')
+      if (result.status === 'rejected') throw result.reason
+      return result.value
+    }
     const result = (
       revision: EnterpriseScope & { readonly entityId: string; readonly id: string },
       state: string,
