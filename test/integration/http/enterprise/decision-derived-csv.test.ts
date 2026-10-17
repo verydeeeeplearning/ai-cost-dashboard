@@ -64,12 +64,13 @@ it('정상 저장한 합성 매출 CSV는 정밀 고정 값을 보존하고 보�
     if (!rights) throw new Error('고정 권리가 필요합니다.')
     return { control, rights }
   })
-  await new ReviewEnterpriseSourceRights({
+  const reviewer = new ReviewEnterpriseSourceRights({
     uow: fixture.f.common,
     clock: { now: () => fixture.f.context.now.toISOString() },
     ids: fixture.deps.ids,
     hasher: fixture.deps.hasher,
-  }).execute(
+  })
+  const revoked = await reviewer.execute(
     fixture.f.context.actor,
     sourceContext,
     fixture.prepared.sourceRevisionId,
@@ -81,15 +82,27 @@ it('정상 저장한 합성 매출 CSV는 정밀 고정 값을 보존하고 보�
     recordKind: 'revenue_dataset',
     revisionId: revenue.id,
   })
-  expect(stored.revision.id).toBe(revenue.id)
+  expect(stored.revision).toEqual(revenue)
   // 이 경로는 고정 자료 열기가 아니라 상품·매출의 새 비교 계산입니다.
   expect((await fixture.read(revenue.id)).status).toBe(403)
   await expect(reader.execute(fixture.f.context, input)).rejects.toMatchObject({
     code: 'EVIDENCE_ACCESS_REVOKED',
   })
-  expect(
-    (await callRoute(routes.commercial, fixture.f.request(path), fixture.params)).status,
-  ).toBeGreaterThanOrEqual(400)
+  expect(await callRoute(routes.commercial, fixture.f.request(path), fixture.params)).toMatchObject(
+    {
+      status: 403,
+      body: { code: 'EVIDENCE_ACCESS_REVOKED', retryable: false },
+    },
+  )
+  await reviewer.execute(
+    fixture.f.context.actor,
+    sourceContext,
+    fixture.prepared.sourceRevisionId,
+    prior.rights,
+    { revisionId: revoked.id, generation: prior.control.rightsGeneration + 1 },
+  )
+  expect((await fixture.read(revenue.id)).status).toBe(200)
+  expect(await reader.execute(fixture.f.context, input)).toEqual(csv)
   expect(fixture.plan.payloadHash).toBe(input.expectedPlanHash)
   expect(revenue.payloadHash).toBe(input.expectedRevenueHash)
 }, 120_000)

@@ -741,5 +741,49 @@
     "testTimeoutsChanged": false
   },
   "ownedInventoryCount": 136,
-  "completionAnnotationBoundary": "only this validation record is annotated after the commands; executable source must remain unchanged"
+  "completionAnnotationBoundary": "only this validation record is annotated after the commands; executable source must remain unchanged",
+  "p05Followup20261017": {
+    "updatedAt": "2026-10-17T01:33:22.272522+00:00",
+    "contractCases": {
+      "runId": "38122797-195a-4a3f-a8a9-565d12a0f570",
+      "passed": 2,
+      "failed": 0,
+      "unselected": 29,
+      "durationSeconds": 65.6,
+      "meaning": "선택한 기존 계약 2건과 개정·권리 재검토 복구 단언이 통과했습니다. 전체 31건·전체 커버리지 통과가 아닙니다.",
+      "oldRevisionPreserved": true,
+      "explicitRightsReviewRestoresSameCsv": true,
+      "httpDeniedStatus": 403,
+      "httpDeniedCode": "EVIDENCE_ACCESS_REVOKED",
+      "otherSourceAmended": [
+        "src/infrastructure/db/presentation-read-unit-of-work.ts",
+        "src/infrastructure/db/readonly-query-snapshot.ts",
+        "test/integration/db/enterprise/presentation-query-plan.test.ts"
+      ],
+      "outerGuardExit": 0,
+      "guardStopped": false,
+      "postflightBytes": 118306318833,
+      "wholeFrozenSourceGate": false
+    },
+    "e2eDiscovery": {
+      "runId": "7816b452-52fc-4d80-a7cf-091ddd6e613a",
+      "current": 380,
+      "baseline": 380,
+      "missing": 0,
+      "added": 0,
+      "contexts": 19,
+      "execution": false
+    },
+    "e2eWorkspaceRunner": {
+      "prepared": true,
+      "actualWorkspaceRun": false,
+      "requiresOrdinaryBuild": true,
+      "keepsOriginal380Ids": true,
+      "cacheMeasurementRequired": true,
+      "same120GBGlobalGuard": true
+    },
+    "commonGates": "같은 통합 폴더의 최종 ordinary/light/static/coverage/platform 실행과 소스 지문을 대조합니다.",
+    "complete": false,
+    "operationalActions": false
+  }
 }

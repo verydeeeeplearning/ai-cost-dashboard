@@ -119,15 +119,51 @@ describe('E06 상품·매출 누락 branch의 production 저장 계약', () => {
     expect(await observationStoredState(f)).toEqual(before)
   })
   it('청구 단위 대응을 모르면 입력은 보존하고 유효완료 단가를 산정하지 않는다', async () => {
-    const { view } = await plan({ unit: 'credit' })
+    const { segment, view } = await plan({ unit: 'credit' })
     const before = await observationStoredState(f)
     const response = await coverageHttp(f, f.routes.commercialPreview, undefined, {
       revisionId: view.revision.id,
     })
-    expect(coveragePassed(response, 200)).toMatchObject({
-      result: { status: 'unknown', reasonCode: 'UNIT_MAPPING_UNKNOWN' },
-    })
+    const unknown = {
+      status: 'unknown',
+      reasonCode: 'UNIT_MAPPING_UNKNOWN',
+      observedRevenue: null,
+    }
+    expect(coveragePassed<{ result: unknown }>(response, 200).result).toEqual(unknown)
     expect(await observationStoredState(f)).toEqual(before)
+
+    const corrected = await coverageRevise(
+      f,
+      {
+        recordKind: 'commercial_plan',
+        serviceId: f.service.entityId,
+        segmentRevisionId: segment.revision.id,
+        definitionRevisionId: f.definition.id,
+        fields: coveragePlanFields(f, { unit: 'credit', outcomeUnitsPerBillingUnit: '0.5' }),
+        syntheticDependency: true,
+      },
+      view,
+    )
+    expect(corrected.revision.parentRevisionId).toBe(view.revision.id)
+    const afterCorrection = await observationStoredState(f)
+    const u = observations(f)
+    expect(await u.commercialPreview(f.context, f.scope, corrected.revision.id)).toMatchObject({
+      result: {
+        status: 'calculated',
+        effectiveCompletionUnits: '50',
+        costPerEffectiveCompletion: '600',
+      },
+    })
+    expect(await u.commercialPreview(f.context, f.scope, view.revision.id)).toMatchObject({
+      result: unknown,
+    })
+    const stored = await u.read(f.context, {
+      scope: f.scope,
+      recordKind: 'commercial_plan',
+      revisionId: view.revision.id,
+    })
+    expect(stored.revision).toEqual(view.revision)
+    expect(await observationStoredState(f)).toEqual(afterCorrection)
   })
   it('명시 단위 대응이 있는 credit 상품은 저장하고 매출 없는 GET을 반복해도 쓰지 않는다', async () => {
     const { view } = await plan({ unit: 'credit', outcomeUnitsPerBillingUnit: '0.5' })
