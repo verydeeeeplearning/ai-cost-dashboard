@@ -780,7 +780,8 @@
       "requiresOrdinaryBuild": true,
       "keepsOriginal380Ids": true,
       "cacheMeasurementRequired": true,
-      "same120GBGlobalGuard": true
+      "same120GBGlobalGuard": false,
+      "approvedGlobalMaximumBytes": 128000000000
     },
     "commonGates": "같은 통합 폴더의 최종 ordinary/light/static/coverage/platform 실행과 소스 지문을 대조합니다.",
     "complete": false,
@@ -805,9 +806,20 @@
       "overByBytes": 31998107,
       "startedTests": 0,
       "record": "output/reference-data-pipeline-p05-20261017/e2e-preflight-blocked-ef8832fc-4fff-4b43-99c8-c2294e249adf.json",
-      "userQuestionPending": true,
+      "userQuestionPending": false,
       "capChanged": false,
       "cleanup": false
+    },
+    "localQaBudgetApproval": {
+      "date": "2026-10-17",
+      "userReply": "로컬 QA 상한 128GB 허용",
+      "maxTotalBytes": 128000000000,
+      "minimumFreeBytes": 17179869184,
+      "serverReservationBytes": 1073741824,
+      "maxFixturesPerRun": 8,
+      "maxFixtureBytes": 536870912,
+      "preserveExistingArtifacts": true,
+      "operationsOrEnvironmentChange": false
     }
   }
 }

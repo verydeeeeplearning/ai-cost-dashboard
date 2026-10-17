@@ -547,6 +547,7 @@ def main():
         for key in list(os.environ):
             if key.upper() not in allowed:
                 os.environ.pop(key)
+        os.environ['UV_THREADPOOL_SIZE'] = '32'
     else:
         original_argv = sys.argv[:]
         try:

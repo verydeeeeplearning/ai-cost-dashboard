@@ -1,4 +1,5 @@
 from pathlib import Path
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import importlib.util
 import json
@@ -16,7 +17,8 @@ spec = importlib.util.spec_from_file_location('existing_quality_gates', root.par
 g = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(g)
 g.root = root
-g.cap = 120_000_000_000
+# 2026-10-17 사용자 승인: 로컬 QA 합계만 128GB로 변경합니다.
+g.cap = 128_000_000_000
 g.run_id = os.environ.get('REFERENCE_PIPELINE_QA_ID') or str(uuid.uuid4())
 g.report = base / 'quality' / g.run_id
 survey = root / 'docs/operations/customer-presentation-scenarios/verification-20261016/storage-union-edc71579-2f04-41c7-9b77-b262143c01e9.json'
@@ -27,7 +29,7 @@ for path in sorted(set(declared), key=lambda p: (len(p.parts), str(p).casefold()
     if not any(path == parent or parent in path.parents for parent in g.roots):
         g.roots.append(path)
 assert all(any(path == parent or parent in path.parents for parent in g.roots) for path in declared)
-assert g.cap == 120_000_000_000 and g.min_free == 16 * 1024**3
+assert g.cap == 128_000_000_000 and g.min_free == 16 * 1024**3
 
 # 이전 파이프라인의 실제 strict guard 범위를 그대로 유지합니다.
 # 전체 보존 영역은 추가 계측하되, 격리해 둔 기존 연결을 이동하거나 따라가지 않습니다.
@@ -46,37 +48,62 @@ assert len(approved_links) == 15
 
 def union_bytes():
     started = time.monotonic()
-    total = 0
     seen_links = set()
-    items = []
-    for directory in global_roots:
+    counts = [0] * len(global_roots)
+
+    def scan(item):
+        index, path = item
         count = 0
-        pending = [directory]
-        while pending:
-            path = pending.pop()
-            system = Path(chr(92) * 2 + '?' + chr(92) + str(path.absolute()))
-            try:
-                info = os.lstat(system)
-            except FileNotFoundError:
-                continue
+        links = set()
+        directories = []
+
+        def inspect(path, info):
+            nonlocal count
             tag = getattr(info, 'st_reparse_tag', 0)
             if stat.S_ISLNK(info.st_mode) or tag in [0xA000000C, 0xA0000003]:
                 key = os.path.normcase(str(path))
+                system = Path(chr(92) * 2 + '?' + chr(92) + str(path.absolute()))
                 prior = approved_links.get(key)
                 if prior is None or prior['target'] != os.readlink(system) or prior['tag'] != tag or prior['bytes'] != info.st_size:
                     raise RuntimeError('TEST_STORAGE_LINK: 등록하지 않은 보존 영역 연결: ' + str(path))
-                seen_links.add(key)
+                links.add(key)
                 count += info.st_size
             elif stat.S_ISDIR(info.st_mode):
-                with os.scandir(system) as entries:
-                    pending.extend(path / entry.name for entry in entries)
+                directories.append((index, path))
             else:
                 count += info.st_size
-        total += count
-        items.append({'root': str(directory), 'bytes': count})
+
+        system = Path(chr(92) * 2 + '?' + chr(92) + str(path.absolute()))
+        try:
+            info = os.lstat(system)
+        except FileNotFoundError:
+            return index, count, links, directories
+        inspect(path, info)
+        if directories:
+            directories.clear()
+            with os.scandir(system) as entries:
+                for entry in entries:
+                    try:
+                        info = entry.stat(follow_symlinks=False)
+                    except FileNotFoundError:
+                        continue
+                    inspect(path / entry.name, info)
+        return index, count, links, directories
+
+    pending = list(enumerate(global_roots))
+    # 경로별 논리 크기를 모두 읽으며 inode 중복 제거와 링크 탐색은 하지 않습니다.
+    with ThreadPoolExecutor(max_workers=16) as pool:
+        while pending:
+            batch = pending[-16:]
+            del pending[-16:]
+            for index, count, links, directories in pool.map(scan, batch):
+                counts[index] += count
+                seen_links.update(links)
+                pending.extend(directories)
     if seen_links != set(approved_links):
         raise RuntimeError('보존한 연결 목록이 바뀌었습니다.')
-    return {'roots': items, 'totalBytes': total, 'preservedReadOnlyLinks': len(seen_links),
+    items = [{'root': str(path), 'bytes': count} for path, count in zip(global_roots, counts)]
+    return {'roots': items, 'totalBytes': sum(counts), 'preservedReadOnlyLinks': len(seen_links),
             'linksFollowed': False, 'seconds': time.monotonic() - started}
 
 def guard(reservation=0):
