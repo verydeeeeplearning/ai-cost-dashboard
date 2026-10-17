@@ -1,0 +1,42 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/infrastructure/db/readonly-query-snapshot.test.ts (14 tests | 1 failed) 28ms
+   × 추적 질의의 네이티브 복제도 Date·Buffer·큰 정수와 특수 키·호출자 변형을 보존합니다 15ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/infrastructure/db/readonly-query-snapshot.test.ts > 추적 질의의 네이티브 복제도 Date·Buffer·큰 정수와 특수 키·호출자 변형을 보존합니다
+AssertionError: expected { Object (when, bytes, ...) } to deeply equal { Object (when, bytes, ...) }
+
+- Expected
++ Received
+
+@@ -1,9 +1,9 @@
+  {
+    "bytes": {
+      "data": [
+-       0,
++       99,
+        255,
+      ],
+      "type": "Buffer",
+    },
+    "integer": 9007199254740993n,
+
+ ❯ test/unit/infrastructure/db/readonly-query-snapshot.test.ts:30:35
+     28|   returned.nested.constructor = 'changed'
+     29|   const second = await snapshot.database.execute(query)
+     30|   expect(second.rows[0]!.payload).toEqual(payload)
+       |                                   ^
+     31|   expect(execute).toHaveBeenCalledTimes(1)
+     32|   snapshot.close()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 8 passed (9)
+      Tests  1 failed | 57 passed (58)
+   Start at  12:24:42
+   Duration  45.43s (tests 64%, import 18%, transform 17%)
+

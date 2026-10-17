@@ -3,6 +3,58 @@ import { sql } from 'drizzle-orm'
 import { createReadonlyQuerySnapshot } from '@/infrastructure/db/readonly-query-snapshot'
 import type { PlatformDatabase } from '@/infrastructure/db/repositories/platform-database'
 
+it('추적 질의의 네이티브 복제도 Date·Buffer·큰 정수와 특수 키·호출자 변형을 보존합니다', async () => {
+  const payload = {
+    when: new Date(0),
+    bytes: Buffer.from([0, 255]),
+    integer: 9007199254740993n,
+    nested: JSON.parse('{"__proto__":{"safe":true},"constructor":"data"}'),
+  }
+  const execute = vi.fn(async () => ({
+    rows: [{ payload }],
+    fields: [{ name: 'payload', dataTypeID: 3802 }],
+  }))
+  const snapshot = createReadonlyQuerySnapshot({ execute } as unknown as PlatformDatabase, {
+    trackQueries: true,
+  })
+  const query = sql`select * from enterprise_native_copy`
+  const first = await snapshot.database.execute(query)
+  const returned = first.rows[0]!.payload as typeof payload
+  const other = (await snapshot.database.execute(query)).rows[0]!.payload as typeof payload
+  expect(returned.bytes.buffer).not.toBe(other.bytes.buffer)
+  expect(Buffer.isBuffer(returned.bytes)).toBe(true)
+  expect(returned.when).toBeInstanceOf(Date)
+  expect(Object.hasOwn(returned.nested, '__proto__')).toBe(true)
+  returned.bytes[0] = 99
+  returned.when.setTime(1)
+  returned.nested.constructor = 'changed'
+  const second = await snapshot.database.execute(query)
+  expect(second.rows[0]!.payload).toEqual(payload)
+  expect(execute).toHaveBeenCalledTimes(1)
+  snapshot.close()
+})
+
+it('사용자 드라이버 타입은 추적 질의에서도 원래 prototype을 유지합니다', async () => {
+  class Scalar {
+    value = '100'
+  }
+  class DriverArray extends Array<string> {}
+  const execute = vi.fn(async () => ({
+    rows: [{ amount: new Scalar(), items: new DriverArray('a', 'b') }],
+    fields: [{ name: 'amount', dataTypeID: 1700 }],
+  }))
+  const snapshot = createReadonlyQuerySnapshot({ execute } as unknown as PlatformDatabase, {
+    trackQueries: true,
+  })
+  const query = sql`select * from enterprise_native_copy`
+  for (let i = 0; i < 2; i++) {
+    const value = await snapshot.database.execute(query)
+    expect(value.rows[0]!.amount).toBeInstanceOf(Scalar)
+    expect(value.rows[0]!.items).toBeInstanceOf(DriverArray)
+  }
+  snapshot.close()
+})
+
 describe('읽기 전용 snapshot 질의 재사용', () => {
   it('정확한 외부 대상 스키마 조회는 같은 범위에서 공유하고 다른 함수와 세션 변경은 초기화합니다', async () => {
     const execute = vi.fn(async () => ({ rows: [{ roles: ['viewer'] }] }))

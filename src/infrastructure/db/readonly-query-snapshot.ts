@@ -1,5 +1,6 @@
 import 'server-only'
 import { createHash } from 'node:crypto'
+import { serialize, deserialize } from 'node:v8'
 import { sql } from 'drizzle-orm'
 import { readReadonlyQueryFingerprints, type ReadonlyQueryRecipe } from './readonly-query-batch'
 import { SQL, Param, Name, StringChunk } from 'drizzle-orm'
@@ -107,6 +108,37 @@ function clone<T>(value: T): T {
       })
   }
   return result
+}
+
+const nativeQueryCopies = new WeakMap<object, Buffer | null>()
+function nativeQueryValue(value: unknown): boolean {
+  if (value === null || typeof value !== 'object')
+    return typeof value !== 'function' && typeof value !== 'symbol'
+  const prototype = Object.getPrototypeOf(value)
+  if ([Date.prototype, Buffer.prototype, Uint8Array.prototype].includes(prototype)) return true
+  if (Array.isArray(value)) {
+    if (prototype !== Array.prototype) return false
+    if (
+      Object.keys(value).some(
+        (key) => String(Number(key)) !== key || Number(key) < 0 || Number(key) >= value.length,
+      )
+    )
+      return false
+  } else if (prototype !== Object.prototype) return false
+  return Object.values(Object.getOwnPropertyDescriptors(value)).every(
+    (descriptor) => 'value' in descriptor && nativeQueryValue(descriptor.value),
+  )
+}
+/** 네이티브 DB 값만 V8로 복제하고 사용자 타입·prototype은 기존 복제를 유지합니다. */
+function cloneQuery<T>(value: T): T {
+  if (!value || typeof value !== 'object') return clone(value)
+  let bytes = nativeQueryCopies.get(value)
+  if (bytes === undefined) {
+    bytes = nativeQueryValue(value) ? serialize(value) : null
+    nativeQueryCopies.set(value, bytes)
+  }
+  // Buffer pool까지 공유하지 않는 독립 입력에서 복원합니다.
+  return bytes === null ? clone(value) : (deserialize(new Uint8Array(bytes)) as T)
 }
 
 /** 이전 요청의 Date·배열·SQL 조각을 나중에 바꿔도 재조회 계획은 같은 매개변수를 사용합니다. */
@@ -236,6 +268,11 @@ export interface ReadonlyQueryPlan {
   readonly fingerprint: string
   readonly proofs: ReadonlyMap<string, Promise<unknown>>
 }
+// 원래 드라이버 값을 보관하며, 새 snapshot의 DB 지문이 같을 때만 복제해 사용합니다.
+const queryPlanValues = new WeakMap<
+  ReadonlyQueryPlan,
+  ReadonlyMap<string, { readonly fingerprint: string; readonly value: unknown }>
+>()
 type CapturedQueryRecipe = ReadonlyQueryRecipe & {
   readonly fingerprint: string
 }
@@ -331,7 +368,7 @@ export function createReadonlyQuerySnapshot(
           } else hits++
           const value = await result
           if (!active) throw new Error('Readonly snapshot closed')
-          return clone(value)
+          return options?.trackQueries ? cloneQuery(value) : clone(value)
         }
       const value = Reflect.get(target, name, target)
       return typeof value === 'function' ? value.bind(target) : value
@@ -374,6 +411,9 @@ export function createReadonlyQuerySnapshot(
           const result = results.get(recipe.key)
           if (!result) throw new Error('읽기 묶음의 결과가 누락되었습니다.')
           recipes.set(recipe.key, { ...recipe, fingerprint: result })
+          const previous = queryPlanValues.get(plan)?.get(recipe.key)
+          if (previous && result === previous.fingerprint)
+            cache.set(recipe.key, Promise.resolve(previous.value))
         }
         // 모든 의존 SELECT의 현재 행이 같을 때만 고정 본문·산술 proof를 재사용합니다.
         // actor 권한·현재 시점의 원천 권리·출력 목적 판단은 원래 use case에서 계속 실행합니다.
@@ -415,12 +455,21 @@ export function createReadonlyQuerySnapshot(
           if (!fingerprint) throw new Error('현재 읽기 지문이 누락되었습니다.')
           return { ...recipe, fingerprint }
         })
-        await database.execute(sql`release savepoint readonly_query_capture`)
-        return {
+        const values = new Map<string, { fingerprint: string; value: unknown }>()
+        for (const recipe of verified) {
+          const value = (await cache.get(recipe.key)) as { rows?: unknown } | undefined
+          // 빈 결과에서는 pg_typeof 열 지문이 없으므로 기존 드라이버로 다시 읽습니다.
+          if (value && Array.isArray(value.rows) && value.rows.length)
+            values.set(recipe.key, { fingerprint: recipe.fingerprint, value })
+        }
+        const plan = {
           queries: verified,
           fingerprint: planHash(verified),
           proofs: new Map(proofSnapshot.values),
         }
+        queryPlanValues.set(plan, values)
+        await database.execute(sql`release savepoint readonly_query_capture`)
+        return plan
       } catch {
         await database.execute(sql`rollback to savepoint readonly_query_capture`)
         await database.execute(sql`release savepoint readonly_query_capture`)

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-10-16T00:28:18.013369+00:00",
+  "updatedAt": "2026-10-17T05:17:16.709341+00:00",
   "focusedRegression": {
     "runId": "fc91743f-28a1-4bef-a5fa-7adbf61026ff",
     "files": 30,
@@ -743,7 +743,7 @@
   "ownedInventoryCount": 136,
   "completionAnnotationBoundary": "only this validation record is annotated after the commands; executable source must remain unchanged",
   "p05Followup20261017": {
-    "updatedAt": "2026-10-17T04:35:39.951755+00:00",
+    "updatedAt": "2026-10-17T05:17:16.709341+00:00",
     "contractCases": {
       "runId": "38122797-195a-4a3f-a8a9-565d12a0f570",
       "passed": 2,
@@ -837,7 +837,7 @@
       }
     ],
     "e2eFullRun": {
-      "status": "running",
+      "status": "stopped-at-user-request",
       "suiteRunId": "ea0358f1-9568-4247-a1cd-430253279db1",
       "toolSession": 38667,
       "required": 380,
@@ -847,7 +847,12 @@
       "browserArtifactRoot": "output/playwright/ea0358f1-9568-4247-a1cd-430253279db1",
       "browserSourceMatchesAll7492BuildInputs": true,
       "complete": false,
-      "allRequiredPassed": false
+      "allRequiredPassed": false,
+      "passed": 286,
+      "failed": 0,
+      "unexecuted": 94,
+      "completedContexts": 6,
+      "cancellationRecord": "docs/operations/reference-data-pipeline-p05-20261017/e2e-user-cancellation.json"
     },
     "qaSetupRecoveries": {
       "externalConfigAssumptionSession": 22146,
@@ -886,6 +891,20 @@
       "fixtureServerNormalExit": true,
       "sameDatabaseShutdownPhases": 4,
       "testIdsOrAssertionsOrTimeoutChanged": false
+    },
+    "release20261017": {
+      "userInstruction": "그러면 그만하자 일단 MAIN에 반영하자 → 아니 원격에 배포해",
+      "authorized": true,
+      "status": "preparing-main-push",
+      "environmentConfigurationChanges": false,
+      "customerConnection": false,
+      "remainingValidation": [
+        "remaining 94 of original 380 E2E cases",
+        "fresh full coverage",
+        "platform E2E",
+        "final common gates and 5-session presentation verification"
+      ],
+      "deploymentIsNotQualityGateCompletion": true
     }
   }
 }

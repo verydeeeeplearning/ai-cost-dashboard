@@ -12,7 +12,8 @@ policy = root / "output/reference-data-pipeline-p05-20261017/run.py"
 spec = importlib.util.spec_from_file_location("presentation_shared_storage_policy", policy)
 module = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(module)
-module.g.cap = 120_000_000_000
+# 2026-10-17 사용자 승인: 공통 QA 합계만 128GB로 늘리고 나머지 보호 조건은 유지합니다.
+module.g.cap = 128_000_000_000
 additional = int(sys.argv[1]) if len(sys.argv) > 1 else 0
 assert additional >= 0
 server_reservation = 1024**3

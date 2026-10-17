@@ -131,3 +131,59 @@ types11 종료0, architecture04 종료0(2665modules/15579dependencies)입니다.
 최신 후보: docs/operations/customer-presentation-scenarios/remediation-20261017/source-candidate-942fa67c-03bf-401d-aadf-1b9309f56b67.json / sourceTreeHash=46a669e96bd0a4b858f4e68196492c498975ed67c8cbbf4af31cb5bd7438643a입니다. 보호 schema/Next 원문 해시와 tsconfig JSON 의미는 같습니다. 전체 소스4696파일의 working-tree 후보이며 base HEAD721ad038입니다. finalVerificationComplete=false입니다. README와 acceptance-progress.md/CSV의84기준 ID·순서·기존79확인·미완료5를 검증했고, 기존 근거 경로는 모두 존재합니다. 소스 변경으로 기존79를 이번 최종84완료로 확대하지 않습니다.
 
 공통 QA 상한120GB+서버예약1GiB가 약32MB초과해 무거운 새 실행은 보류합니다.128GB 질문 답변은 아직 없습니다. source-survey와 quality/platform준비는 기존 공통35루트/등록연결15개 guard를 직접 사용하며 hardlink경로를 빼지 않습니다. source-survey의 cap은 여전히120000000000B입니다. quality와platform은 전체논리512MiB빌드예약+서버1GiB를 검사하며 platform은DB서버를띄우기전에검사합니다. 승인 전 상한·예약을 바꾸거나 자료를삭제하지않습니다. 현재5개시연DB와모든빌드는보존했고서버는없습니다. 전체coverage/380E2E/실제Clerk플랫폼/새최종5세션/새60CSV+수치검산은미완료입니다.
+
+
+## 저장 상한 승인과 배포 오류 수정 — 2026-10-17T03:07:54.875155+00:00
+
+사용자가 공통 로컬 QA 합계128GB를 명시적으로 허용했습니다. presentation-storage-survey.py와 계획06을 반영했으며 원문 보존·논리 경로 합산·연결 비추적·16GiB 여유·fixture8개/각512MiB·서버1GiB 예약은 유지합니다. P05 실행기도 동일 승인으로128GB를 적용했습니다. 운영·push·배포·고객 연결 승인은 아닙니다.
+
+새 요청의 Vercel 로그22c48da는 .vercelignore의 captures/가 중첩 API2개까지 제거해 TS2307로 실패했습니다. .gitignore/.vercelignore/.prettierignore를 /captures/로 한정하고 새로 formatter가 포함하는 API2개의 서식만 정리했습니다. 정확한 NUL 구분 Git ignore 검사로 변경 전2API가 제외됨, 변경 후 제품/시험/스크립트 등4783개 추적 파일이 하나도 제외되지 않으며 루트 캡처2개는 계속 제외됨을 확인했습니다. 원문·전후 규칙·근거는 docs/operations/vercel-build-20261017에 보존합니다. 최신 소스로 ordinary 고정 빌드01을 시작했으며 결과와 ID는 위 경로 ordinary-build-01.log에 기록합니다. 현재는 빌드 중이며 통과 판정 전입니다.
+
+
+일반 빌드7d0e8b4a는 종료0(325600727B)입니다. retention/expiry 수정의4회귀와 root typecheck도 통과했습니다. primary profile은 구 compiled UI30986729와 최신 root를 사용한 혼합 진단이며 최종 판정이 아닙니다. 다른 검사 종료 후 quiet 목록2회는4997/4496ms, 상세1884/2018ms입니다. 지문 proof 재사용true여도 목록에서1076fresh지문 뒤788native SELECT를 추가 실행합니다. 매번 새 DB 지문이 같은 비어 있지 않은 질의 결과만 원래 드라이버 형태로 재사용하는 보완을 진행하므로7d0e8b4a를 최종 소스로 확정하지 않습니다. 380은 이 후속 보완·영향 회귀와 새 ordinary 빌드 뒤에 시작해야 합니다. 현재 profile을 정상 종료하고 다음 WORKING에 CLOSED를 기록합니다.
+
+
+profile hash-profile-01은 PRESENTATION_CLOSED와 종료0을 확인했습니다. 같은60개 receipt를 재사용했고 reseed/DB삭제는 없습니다. 목록 quiet4997/4496ms로 성능 보완이 필요합니다. 별도 native-row-reuse RED는1실패/3통과로 현재 같은행을 추가 SELECT하는 문제를 재현했습니다. 기존 드라이버 결과의 숨은 WeakMap은8개 계획 LRU의 생명주기에만 보존하고, 매번 새 snapshot에서1076개 원래 의존 SQL의 DB SHA를 대사한 뒤 같은 비어 있지 않은 행만 복제합니다. 빈 결과·지문 변경은 반드시 원래 드라이버로 읽고 현재 권리/시간 판단을 유지합니다. 별도 원시 파서나 응답 캐시는 없습니다. 현재3파일 영향 회귀를 실행 중입니다. 이 보완의 짧은 실제 계측과 새 ordinary 빌드가 끝나면 P05에 단일 최종 실행 창을 넘깁니다. 이왕 수정한 파일을 포함한 최신 고정 소스에서380을 한 번 검증하도록 아직 최종 검증용 소스를 동결하지 않았습니다.
+
+
+현재 native-row-reuse-green02는9파일56시험 통과, native-row-types01 종료0입니다. 비어 있지 않은 드라이버 결과를 매번 새 DB SHA로 확인해 재사용하면 quiet목록은2687/2566ms, A02상세1563/1537ms입니다(구 UI와 혼합한 진단). native SELECT는788개에서46개로 줄었고 값/권리 변경·행 훼손·시간·caller배열 변형은 계속 확인했습니다. 숨은 내부 값은 외부에 반환할 때만 복제해 이중 복사를 없애는 마지막 보완2줄을 적용했습니다. 이 내부 값에는 호출자가 접근할 수 없으며 caller 변형 회귀를 다시 확인합니다. 최종 후보의 기능 경계를 늘리지 않고 다음 고정본·전체검증으로 진행합니다.
+
+
+최종 후보 고정 준비: native-row-profile01은 PRESENTATION_CLOSED/종료0이며 현재 소유 시연 서버가 없습니다. 내부 값을 외부 반환 때만 복제하고, 추적된 원래 드라이버의 일반 값은 프로세스 안의 V8 serialize/deserialize로 복제합니다. Date/Buffer/Uint8Array/큰 정수/JSON 특수 키를 보존하고 사용자 타입·prototype은 기존 복제 함수로 돌아갑니다. 새 의존성·문자열 파서·실제 고객 경로 활성화는 없습니다. native-row-reuse-green04에서 이2개 계약을 추가한9파일58시험을 진행합니다. ordinary-build02를 같은 최신 소스로 시작했으며 로그는 docs/operations/vercel-build-20261017/ordinary-build-02.log입니다. 제품 src/test를 이 후보로 고정해 결과를 확인하고 P05 380→coverage, 이후 우리 platform/light/static/최종시연검증을 직렬로 진행합니다. 앞선 일반 빌드7d0은 배포 제외 수정의 통과 근거로 보존하고 최종 후보의 전체 통과로 확대하지 않습니다.
+
+
+V8 복제 계약 회귀에서 caller가 돌려받은 Buffer를 바꾸면 복원 입력 buffer도 공유되는 문제를 발견했습니다(green04:1실패/57통과). V8가 복원하는 byte 배열은 입력 바이트를 참조할 수 있으므로 입력Buffer를 복제한 뒤 deserialize하도록 수정했습니다. green05는 같은9파일58시험을 재실행합니다. 이를 제품 Agent 동작 실패로 분류하지 않습니다. 새 일반 build02는 준비 전량검사 동안 이 수정이 저장됐으며, 복사 manifest의 readonly-query-snapshot SHA를 현재와 반드시 대조한 뒤에만 최종본으로 넘깁니다. 아직 통과/현재소스일치 판정 전입니다.
+
+
+후속 green05는9파일58시험 모두 통과했습니다. build02는 readonly-query-snapshot을Buffer.from수정 전 SHA76b4ddf3로 먼저 복사했고 현재fc0874de와 달라 최종 검증 대상에서 제외합니다. 기존 작업 공간·실패 회귀·빌드는 삭제하지 않습니다. 현재 제품·시험 소스를 더 바꾸지 않고 build03을 새로 만들어 전체 copied manifest를 대조합니다. build02를 최신 수정 통과 근거로 쓰지 않습니다.
+
+
+독립 재현에서 Buffer.from의 작은 복제본끼리도 Node buffer pool의 backing ArrayBuffer를 공유하는 점을 확인했습니다. 추적 질의의 V8 복원 입력을 new Uint8Array(bytes)로 고정해 pool과도 분리했습니다. 서로 다른 반환 Buffer의 .buffer가 다름을 같은 단위 회귀에 추가했습니다. native-row-reuse-green06을9파일58시험으로 실행합니다. build03은 준비 중이므로 이 마지막2파일의 manifest SHA를 반드시 대조하고, 차이가 있으면 현재 소스 확인에 사용하지 않습니다. 최종 검증 source는 이 상태로 고정합니다.
+
+
+기존 복제 계약의 마지막 경계로 Array subclass와 추가 속성이 있는 배열도 V8 경로에서 제외했습니다. DriverArray prototype 보존을 기존 사용자 타입 회귀에 추가했습니다. 앞선58통과는직전후보이며 이 최종 조건을 포함한 회귀를 다시 실행합니다. build03도 복사 원문이 이 조건 전이면 최종본에서 제외합니다. 새 빌드 시작 전에 이 회귀와현재 소스해시를 먼저 확정합니다.
+
+
+최종 복제 조건의 green07은9파일58시험 전부 통과했고 types02도 종료0입니다. native-row-freeze 해시에 현재7개 핵심/보호 파일을 기록했습니다. build03은 이미 옛 소스를 복사했으므로 소유typecheck worker44672를 중단했고 wrapper가 종료1 결과를 보존했습니다. Next34384는 중단 전에 종료했으며 이를 소스 타입 오류로 분류하지 않습니다(ordinary03-interrupted.json). 현재최종소스로 ordinary-build04를 새로 시작했습니다. old UI30986729를 사용한 native-copy-profile01은next-prepare에서Unexpected end of JSON input으로 종료1했지만 DBclose finally가 끝났고 프로세스가 종료됐습니다. 원인을 단정하지 않으며 기존 빌드JSON372개를 읽은 결과 현재손상0입니다. 새 최종runtime빌드에서 초기화·복원을 검증해야 합니다. 과거artifact는 덮어쓰지 않습니다. 제품src/test를 더 바꾸지 않고 build04manifest/전체회귀 경계로 고정합니다.
+
+
+## 최종 후보 빌드04와 소스 고정
+
+빌드 ID는 `50a34962-a12a-4d86-b6c2-9a15e021987a`입니다. sourceTreeHash는 `5b9a8a0e0adf1d034f0ae784e5bf2b0a9608e9fd26aca028ee46587ebb06cd48`입니다. 복사한7,492개 입력의 SHA를 현재 root와 전부 대조해 차이0개를 확인했습니다(`docs/operations/vercel-build-20261017/ordinary04-source-check.json`). native-row-reuse-green07의9파일58시험과 types02는 같은 최종 복제 조건에서 통과했습니다. 보호한 회사 스키마와 Next 설정의 원문 해시도 같습니다.
+
+현재 소유 profile/runtime 프로세스는 없습니다. 빌드04의 최종 종료 코드를 확인하면 이 고정본을 P05의380개/19문맥 E2E와 root 전체 coverage에 순서대로 사용합니다. 해당 검사가 끝날 때까지 제품src/test와 공통 설정을 변경하거나 별도 무거운DB·플랫폼·5세션 검사를 겹치지 않습니다. sourceTreeHash와 실제 입력 일치를 확인했으나 현재는 전체 품질 완료 판정 전입니다. 저는 이후 같은 소스의 플랫폼/light/static과 최종 시연 빌드·5세션·CSV/수치 대사를 이어 수행합니다.
+
+
+빌드04는 최종 종료0, 논리 크기325,629,712B입니다. 같은 소스의 후보 기록은`source-candidate-build04-25408374-a049-4003-9ec6-de2bde3ba286.json`이며, 전체 입력 manifest도 별도 원문으로 보존했습니다. 현재 source-check가 모두 일치하고 소유 profile/runtime은 종료됐으므로 이 빌드로 P05 전체 E2E→coverage 실행 창을 넘깁니다. 검사 중 src/test·공통 설정을 변경하지 않습니다. 전체 완료 플래그는 false입니다.
+
+
+P05에서 최종50a34962 실행 창을 확인했고380/19문맥→root전체coverage를 담당합니다. 같은128GB 정책에 새 QA 기록3폴더도 추가해 총38개 전역 범위를 합산합니다. 기존35범위·strict범위·연결15개는 줄이지 않습니다. 해당 코드의11자가검사가 통과했으며 제품src/test와 공통 설정은 고정합니다. 이번84개 ID·28개 작업·원본 요구문구·기존79/5판정과 증거 경로 전부를 다시 검사했고 누락0입니다. 이는 최종기능 검증의 완료 판정이 아닙니다.
+
+
+Vercel 원문은Turbopack이고 현재 최종 일반 빌드04는webpack이므로 두 경계를 구분합니다. 현재 고정 source를 유지하며 추가 일반Turbopack 빌드 도구를`.data/enterprise-test-runs/0ac4edba-e4e9-4683-b3c1-8a5aac571d9b/presentation-turbopack-quality.mjs`에 준비했습니다. 기존도구SHA9adf7a06을실행전에검사하고,저장guard·화이트리스트복사·원문SHA·최대512MiB를유지합니다. private빌드의Turbopack filesystemcache만현재Next16.3.8설치문서대로끄며rootNext설정은바꾸지않습니다. runtime/platform옵션은거부합니다. `docs/operations/vercel-build-20261017/turbopack-qa-preparation.json`에변환SHA를기록했고node--check통과,아직실제빌드는실행하지않았습니다. P05 380/coverage가끝난뒤이도구에--source-build50a34962를주어defaultEngine도확인합니다.
+
+
+P05 현재 결과는 main252/API3 통과, demo18개 중16통과·2환경실패입니다. 원문fixture-demo.log에서 실제200%확대용Chrome의GPUPersistentCache 경로가너무길어기동하지못함을 확인했습니다. Zoom의성공판정이나 UI결함으로 바꾸지 않습니다. 같은workspace 안3문자 artifact디렉터리일 때의 최장Chrome캐시경로 길이를 읽기전용 계산해 Chrome-path진단에 남겼습니다. 파일을 만들거나기존경로를옮기지않았고src/test·시험·확대조건은그대로입니다. P05가 해당실행기의 복구를 담당합니다.
+
+
+P05의 직전738726f7은279통과/3환경실패/98미실행으로 중단했습니다. Chrome 프로필2건과 PyMuPDF1건 모두 Windows 긴 경로 문제입니다. 동일한70,322B PDF를169자 경로로 복사해 SHA일치·3페이지 추출을 확인했고 짧은 경로에서 실제Chrome200%/DPR2도 확인했습니다. evidence 서버는 journal_written→next_closed→fixture_budget_closed→normal_exit(exit0/signalnull)로 종료됐고7,492개 입력은 고정본과 같습니다. 제품·시험 원문을 바꾸지 않고 서버는 고정workspace, 브라우저는 같은SHA의 원래root에서 짧은 출력을 사용하도록 QA 도구를 보완했습니다. 전체380재실행은 ea0358f1-9568-4247-a1cd-430253279db1/세션38667이며 최종 판정 전입니다.

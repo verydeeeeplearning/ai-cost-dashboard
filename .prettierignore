@@ -22,7 +22,9 @@ output/enterprise-local-shares/
 output/enterprise-ui-exports/
 out/
 coverage/
-captures/
+/captures/
+# 빌드 오류 수정 전 원문은 바이트 그대로 보존합니다.
+docs/operations/vercel-build-20261017/preimages/
 playwright-report/
 test-results/
 test-results-platform/
@@ -346,3 +348,7 @@ docs/maintenance/repository-cleanup/**/*.json
 
 # 기계 생성한 공개 자료 계약 실행 원문은 SHA 검증을 위해 재서식하지 않습니다.
 docs/operations/reference-data-pipeline-p05-20261017/contract-run-*/*.json
+
+# 중단한 계약 실행의 원문은 같은 폴더의 manifest SHA256으로 검증합니다.
+docs/operations/reference-data-pipeline-p05-20261017/contract-run-4f9134b3-50c7-4d19-99d0-79b781ea2df2/contracts-start.json
+docs/operations/reference-data-pipeline-p05-20261017/contract-run-4f9134b3-50c7-4d19-99d0-79b781ea2df2/contracts-result.json

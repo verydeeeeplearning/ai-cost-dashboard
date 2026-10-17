@@ -1,0 +1,54 @@
+# 로컬 코드 탐색 캐시를 배포하지 않는다.
+graft/
+.graft/
+.codex/config.toml
+# 기존 Git 제외 정책을 유지하며 CLI 업로드에서 검토 자료를 제외한다.
+# dependencies
+node_modules/
+
+# next.js
+.next/
+.next-platform/
+out/
+next-env.d.ts
+
+# testing
+coverage/
+captures/
+playwright-report/
+test-results/
+test-results-platform/
+blob-report/
+
+# typescript
+*.tsbuildinfo
+
+# local tool state
+.pglite/
+playwright/.clerk/
+.omc/
+.claude/
+.vercel/
+.playwright-mcp/
+.playwright-cli/
+output/playwright/
+backups/
+.data/
+
+# os and editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# env
+.env*
+!.env.example
+
+# python
+__pycache__/
+*.pyc
+
+# 비활성 검토·복원 자료와 로컬 Ruff 캐시
+_DELETE_REVIEW/
+.ruff_cache/

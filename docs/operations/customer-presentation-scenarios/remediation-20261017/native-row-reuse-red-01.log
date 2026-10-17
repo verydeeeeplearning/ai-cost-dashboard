@@ -1,0 +1,33 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/db/enterprise/presentation-query-plan.test.ts (4 tests | 1 failed) 5803ms
+   × 새 DB 지문이 같은 비어 있지 않은 드라이버 값만 재사용하고 변경된 행과 빈 결과는 다시 읽습니다 4205ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/db/enterprise/presentation-query-plan.test.ts > 새 DB 지문이 같은 비어 있지 않은 드라이버 값만 재사용하고 변경된 행과 빈 결과는 다시 읽습니다
+AssertionError: expected 4 to be 3 // Object.is equality
+
+- Expected
++ Received
+
+- 3
++ 4
+
+ ❯ test/integration/db/enterprise/presentation-query-plan.test.ts:53:25
+     51|     expect(second.value).toEqual(first.value)
+     52|     expect(second.value.rows[0]).toMatchObject({ amount: '123456789012…
+     53|     expect(nativeReads).toBe(3)
+       |                         ^
+     54|     ;(second.value.rows[0]!.names as string[]).push('caller mutation')
+     55|     const third = await read(second.plan)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  12:17:06
+   Duration  7.10s (tests 88%, import 10%, transform 2%, worker 1%)
+

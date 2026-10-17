@@ -1,5 +1,7 @@
 # AI Cost Dashboard 작업 인수인계
 
+**2026-10-17 main 운영 배포 지시:** 사용자가 추가 검사를 중단하고 main 원격 반영·운영 배포를 지시했습니다. P05의 E2E 286건은 통과했고 나머지 94건·전체 coverage 재실행·플랫폼과 최종 공통 검증은 미완료입니다. 구현 반영과 품질 완료를 구분하며 [배포 기록](operations/reference-data-pipeline-p05-20261017/release-20261017.md)을 따릅니다. 환경 설정과 실제 고객 연결은 변경하지 않습니다. 아래의 운영 배포 보류 문구는 각 시점의 기록입니다.
+
 **2026-10-17 다른 PC 작업 인계:** 사용자가 원격 push를 승인했습니다. `codex/windows-enterprise-integration` 브랜치와 [새 PC 재개 안내](handoff/20261017-other-pc.md)를 기준으로 이어갑니다. 공개 자료 파이프라인 P05와 고객 시연 공통 품질 검증은 미완료이며 운영 반영·환경 변경·별도 배포·고객 연결은 계속 보류합니다. 아래 기록의 미커밋·push 미실행 표기는 당시 상태입니다.
 
 **2026-10-17 고객 시연 검증 확정:** 60개 사례의 화면·정상 API·CSV와 독립 수치 대사, 12개 대표 조작을 확인했습니다. 전체 84개 기준은 로컬 확인 완료 79개·미완료 5개이며 28개 작업은 25개 확인 완료·3개 미완료입니다. 미완료는 CDA-064·065·074·075·076(간헐 CSV 통신, GET 감사 쓰기, 성능, 최종 버전 5세션 부하, 공통 품질)입니다. 실제 고객·Clerk/운영 PG·외부 배포·실모델은 미검증이고 push·태그·운영 DB 이행은 하지 않았습니다. [검증 보고서](operations/customer-presentation-scenarios/verification-20261016/verification-report.md), [84개 기준표](operations/customer-presentation-scenarios/verification-20261016/acceptance-review.md), [남은 문제](operations/customer-presentation-scenarios/verification-20261016/remaining-issues.md), [실행 안내](operations/customer-presentation-scenarios/verification-20261016/execution-guide.md)를 먼저 확인합니다. 실제 구현은 통합 worktree이며 source-checkpoint-26과 최종 생산 build12를 사용합니다. 아래 기록은 각 시점의 이력입니다.

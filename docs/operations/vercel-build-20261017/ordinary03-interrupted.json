@@ -1,0 +1,26 @@
+{
+  "reason": "현재 최종 복제 계약 이전 소스를 포함한 중간 빌드를 중단하며 원문을 보존합니다.",
+  "at": "2026-10-17T03:32:48.1805537Z",
+  "helperId": 26612,
+  "deletedFiles": false,
+  "attemptedProcesses": [
+    {
+      "ProcessId": 34384,
+      "ParentProcessId": 26612,
+      "Name": "node.exe",
+      "CreationDate": "2026-10-17T12:30:15.780797+09:00"
+    },
+    {
+      "ProcessId": 44672,
+      "ParentProcessId": 34384,
+      "Name": "node.exe",
+      "CreationDate": "2026-10-17T12:31:54.016447+09:00"
+    }
+  ],
+  "confirmedStoppedWorkerIds": [44672],
+  "nextExitedBeforeExplicitStop": 34384,
+  "observedBuildResult": {
+    "code": 1,
+    "cause": "타입 검사 worker를 중단한 실행 취소입니다. 소스 타입 오류 판정으로 쓰지 않습니다."
+  }
+}

@@ -12,6 +12,68 @@ import {
 } from '@/infrastructure/db/readonly-query-snapshot'
 import { PlatformError } from '@/application/platform/platform-errors'
 
+it('새 DB 지문이 같은 비어 있지 않은 드라이버 값만 재사용하고 변경된 행과 빈 결과는 다시 읽습니다', async () => {
+  const database = await createTestDatabase()
+  try {
+    await database.client
+      .exec(`create table enterprise_native_reuse(id int primary key, amount numeric, truth boolean, stamp timestamptz, names text[], bytes bytea, payload jsonb);
+      insert into enterprise_native_reuse values(1,12345678901234567890.123456789012345678,true,'2026-10-17T00:00:00Z',array['a,b','quote"'],decode('00ff','hex'),'{"nested":[true,null]}')`)
+    const statement = sql`select * from enterprise_native_reuse where id=${1}`
+    const empty = sql`select * from enterprise_native_reuse where id=${2}`
+    let nativeReads = 0
+    async function read(plan?: ReadonlyQueryPlan) {
+      return database.db.transaction(async (transaction) => {
+        const db = transaction as unknown as PlatformDatabase
+        await db.execute(sql`set transaction isolation level repeatable read read only`)
+        const backend = new Proxy(db, {
+          get(target, name) {
+            if (name === 'execute')
+              return (query: unknown) => {
+                if (query === statement || query === empty) nativeReads++
+                return target.execute(query as typeof statement)
+              }
+            const value = Reflect.get(target, name, target)
+            return typeof value === 'function' ? value.bind(target) : value
+          },
+        })
+        const snapshot = createReadonlyQuerySnapshot(backend, { trackQueries: true })
+        try {
+          if (plan) await snapshot.warm(plan)
+          const value = await snapshot.database.execute(statement)
+          const absent = await snapshot.database.execute(empty)
+          expect(absent.rows).toEqual([])
+          return { value, plan: (await snapshot.capturePlan())! }
+        } finally {
+          snapshot.close()
+        }
+      })
+    }
+    const first = await read()
+    expect(first.plan).not.toBeNull()
+    expect(nativeReads).toBe(2)
+    const second = await read(first.plan)
+    expect(second.value).toEqual(first.value)
+    expect(second.value.rows[0]).toMatchObject({
+      amount: '12345678901234567890.123456789012345678',
+      truth: true,
+    })
+    expect(nativeReads).toBe(3)
+    ;(second.value.rows[0]!.names as string[]).push('caller mutation')
+    const third = await read(second.plan)
+    expect(third.value).toEqual(first.value)
+    expect(nativeReads).toBe(4)
+    await database.client.query(
+      'update enterprise_native_reuse set truth=false, amount=$1 where id=1',
+      ['999'],
+    )
+    const changed = await read(third.plan)
+    expect(changed.value.rows[0]).toMatchObject({ amount: '999', truth: false })
+    expect(nativeReads).toBe(6)
+  } finally {
+    await database.close()
+  }
+})
+
 it('DB 지문은 금액·JSON·배열·날짜·bytes·NULL·boolean을 대사하며 실제 값은 원래 드라이버로 읽습니다', async () => {
   const database = await createTestDatabase()
   try {
