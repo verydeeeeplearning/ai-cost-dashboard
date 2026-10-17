@@ -72,7 +72,11 @@ for (const [i, s] of sessions.entries()) {
 }
 await writeFile(
   resolve(base, `five-sessions-${executionId}-before.json`),
-  JSON.stringify({ buildId, sourceTreeHash: owner.sourceTreeHash, complete: false, sessions }, null, 2),
+  JSON.stringify(
+    { buildId, sourceTreeHash: owner.sourceTreeHash, complete: false, sessions },
+    null,
+    2,
+  ),
   { flag: 'wx' },
 )
 // 실제 프로세스 5개에 동시에 요청하고 30회분 응답을 모두 보존합니다.

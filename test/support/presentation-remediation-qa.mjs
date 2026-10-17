@@ -96,9 +96,15 @@ for (const row of rows) {
 const afterExports = await status(),
   changedTables = Object.keys(before.deepCounts)
     .filter((name) => before.deepCounts[name] !== afterExports.deepCounts[name])
-    .map((name) => ({ name, before: before.deepCounts[name], after: afterExports.deepCounts[name] }))
+    .map((name) => ({
+      name,
+      before: before.deepCounts[name],
+      after: afterExports.deepCounts[name],
+    }))
 assert.ok(changedTables.every((r) => ['audit_events', 'idempotency_keys'].includes(r.name)))
-assert.ok(changedTables.some((r) => r.name === 'audit_events' && Number(r.after) > Number(r.before)))
+assert.ok(
+  changedTables.some((r) => r.name === 'audit_events' && Number(r.after) > Number(r.before)),
+)
 // 같은 실제 출력 명령 키로 재전송합니다. 권리 검사는 반복하지만 감사·업무 행은 늘지 않습니다.
 for (const key of ['CS-A02', 'CS-G03', 'CS-J04']) {
   const previous = exports.find((r) => r.key === key),
@@ -115,7 +121,8 @@ await writeFile(
       runId,
       buildId,
       sourceTreeHash: owner.sourceTreeHash,
-      environment: 'localhost production; fixture identity; owned disk DB; native report rights and audit',
+      environment:
+        'localhost production; fixture identity; owned disk DB; native report rights and audit',
       rows,
       exports,
       before,

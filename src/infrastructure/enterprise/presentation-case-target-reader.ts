@@ -17,6 +17,10 @@ import type { EnterpriseScope } from '@/domain/enterprise/context'
 import type { RequestContext } from '@/application/platform/request-context'
 import type { TcaLedgerCommands } from '@/application/tca/ledger-commands'
 
+export const presentationTargetReadDiagnostics: {
+  report?: (value: { kind: PresentationTarget['kind']; ms: number; fulfilled: boolean }) => void
+} = {}
+
 export function createPresentationCaseAccess(
   unitOfWork: Pick<EnterpriseUnitOfWork, 'readSnapshot'>,
 ): PresentationCaseAccess {
@@ -56,10 +60,19 @@ export class ExistingPresentationTargetReader implements PresentationCaseTargetR
     const read = async (reader: PresentationCaseTargetReader, selected = targets) => {
       const result: PromiseSettledResult<PresentationTargetView>[] = []
       for (const target of selected) {
+        const started = performance.now()
+        let fulfilled = false
         try {
           result.push({ status: 'fulfilled', value: await reader.read(context, scope, target) })
+          fulfilled = true
         } catch (reason) {
           result.push({ status: 'rejected', reason })
+        } finally {
+          presentationTargetReadDiagnostics.report?.({
+            kind: target.kind,
+            ms: performance.now() - started,
+            fulfilled,
+          })
         }
       }
       return result
