@@ -1,0 +1,16 @@
+{
+  "format": "tool-output-extract/1",
+  "toolSession": 22146,
+  "exitCode": 1,
+  "ordinaryBuildId": "50a34962-a12a-4d86-b6c2-9a15e021987a",
+  "error": "FileNotFoundError",
+  "missingQaFile": "build-workspace/playwright.config.ts",
+  "meaning": "실행기가 외부 Main QA 설정도 Next 빌드 입력에 포함된다고 잘못 가정했습니다. 고정 Next 입력 검사는 통과한 뒤 QA 설정 대조에서 멈췄습니다.",
+  "startedTests": 0,
+  "startedServers": 0,
+  "productFailure": false,
+  "existingBuildModified": false,
+  "fix": "Main 설정은 기존 원문 SHA와 실행 전후 external pins로 고정하고, 실제 복사한 test/support 입력은 workspace SHA 대조를 유지합니다.",
+  "mainConfigSha256": "5f37358a56e5b1b622d71453376a26f035296d8e651917ef96b00eb17f675390",
+  "mainConfigMatchesCommit": "314835a2"
+}

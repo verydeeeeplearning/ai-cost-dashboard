@@ -50,3 +50,37 @@ ordinary02 `a1054d6a-2631-4c7b-8a66-9fe9bed82f0c`의 성공한 고정 workspace�
 실제 승인 후 preflight `approved-preflight-9bcf02d7-7e65-45c6-9ed6-3468b1139818.json`은 전체119,193,238,575바이트 + 서버예약1GiB로 통과했습니다. 전량 합산33.765초/strict 포함46.390초였으며 기존 범위·링크 비추적을 유지했습니다. 새 subprocess의 libuv pool만 기존 fixture와 같은32로 고정합니다. OS나 서비스 환경 설정은 바꾸지 않습니다.
 
 공통 소스는 ordinary02 이후 DB지문 방식으로 바뀌었으므로 최신 후보의 ordinary 빌드를 기다립니다. 다른 채팅은 `docs/operations/vercel-build-20261017/ordinary-build-01.log`의 `7d0e8b4a-24bd-4950-9c44-c3afa21c7cd5` 빌드를 진행 중입니다. 성공 여부와 입력을 확인한 뒤380/19문맥을 실제 실행하며 아직 E2E 통과는 없습니다.
+
+## 최종 공통 후보 대조 — 2026-10-17 12시 후속
+
+승인128GB와 전량 검사 보완은 로컬314835a2에 선택 커밋했습니다. 최신 일반 빌드7d0e8b4a는 종료0/sourceTreeHash ae1533d36ebc25de020824477ce28917a863dad4d48d19d8767d1ed0bf4189b8이지만 공통 DB 조회의 후속 보완 전입니다. 아직380개 E2E는 실행하지 않았습니다. 다른 채팅의 성능 계측 서버는 정상CLOSED를 확인했고, 현재는 복제 계약을 포함한 최종 후보 회귀·빌드 단계입니다.
+
+native-row-reuse-green04의1실패/57통과는 반환 Buffer의 내부 바이트 공유를 발견한 실제 복제 회귀입니다. green05의58통과 뒤에도 작은 Buffer.from 복제본끼리 backing ArrayBuffer가 공유됨을 이 채팅의 순수 메모리 Node22.20.0 재현으로 확인해 전달했습니다. 합성 입력의 두 번째 반환값0이99로 바뀌었고, new Uint8Array로 분리하면 Buffer타입과 다른 반환값0/255가 보존됐습니다. 재현 스크립트·결과는 `output/reference-data-pipeline-p05-20261017/buffer-isolation-probe-c32caa4a-d636-4394-8689-e27668171856.mjs`와 같은 이름.json이며 종료0입니다. 외부 공격이나 제품 Agent trace 실패로 확대하지 않습니다.
+
+기존 Array subclass의.map 복제는 prototype을 보존하지만 V8복제는 일반 Array로 바뀌는 점도 실제 Node에서 대조해 전달했습니다. 공통 작업은 사용자 배열 prototype·추가 속성을 기존 복제 경로로 돌리고 영향 회귀를 추가했습니다. 이 채팅은 공통 제품 파일을 직접 편집하지 않았습니다.
+
+build02/10701770의readonly-query-snapshot.ts 복사SHA76b4ddf3가수정SHAfc0874de와다름을 실제 대조해 최종 검증 대상에서 제외하도록 알렸습니다. build03/a392349d도 이후조건과전체copiedSHA를확인해야합니다. 현재영향회귀green07뒤최종빌드를고정할예정이며,미검증빌드를전체통과로집계하지않습니다.
+
+역할은 이 채팅의380개/19문맥 E2E→root전체coverage(P05 run.py coverage,128GBguard·1worker·원래threshold·전후source드리프트거부)와 공통 작업의platform/light/static/최종시연 부하로 정리했습니다. ordinary workspace에는vitest설정이없어그cwd에서coverage를임의실행하지않습니다. 최종후보의src/test를검사중에는고정하고무거운실행을겹치지않습니다.
+
+전체 coverage와 E2E가 같은 OS 정보만 상속하도록 P05 실행기의 기존 E2E 허용 목록을 공통 함수로 재사용합니다. 시험 프로세스에는 PATH 등의 OS 값과 UV_THREADPOOL_SIZE=32만 남깁니다. 시험 DB·Clerk 등의 외부 비밀 설정은 상속하지 않으며 실제 환경 파일·OS 환경·서비스 설정은 수정하지 않습니다. 기존 9개 보호 대조에 합성 환경의 비밀키 제거를 더한 10개 자가 검사가 통과했습니다(`guard-counter-self-check-60474c1f-a8eb-44f2-bdbc-5ee415e799da.json`). Windows 환경 키의 대소문자 정규화에 맞춰 시험 단언을 보정했으며 실제 키 값은 출력하지 않았습니다.
+
+build03/a392349d는컴파일90초뒤타입검사에서종료1이며최종검증에서제외합니다. 최종복제조건회귀green07은9파일58개통과였습니다.공통작업의타입진단과현재소스고정뒤새ordinary빌드가필요합니다.
+
+## 최종 고정본의 전체 E2E 재개
+
+공통 작업은 build03의 타입 단계 종료1이 구버전 소유 worker의 의도적 중단이라고 확인했습니다. 실제 소스 타입 오류로 분류하지 않습니다. 최종 관련 회귀는9파일58시험·root타입 검사 통과입니다.
+
+최종 ordinary build04는 `50a34962-a12a-4d86-b6c2-9a15e021987a`/종료0/325,629,712바이트이며 sourceTreeHash는 `5b9a8a0e0adf1d034f0ae784e5bf2b0a9608e9fd26aca028ee46587ebb06cd48`입니다. 입력7,492개, runtime=null/platform=false/webpack파일캐시false입니다. 다른 채팅이 현재 src/test·공통 설정의 고정과 profile/runtime 정상 종료를 확인해 실행 창을 넘겼습니다. 원래380개·19문맥 명령을 실행 세션22146으로 시작했습니다. 아직 실제 시험 통과를 집계하지 않습니다.
+
+기존 합산 범위에 새 공통 검증 기록3폴더(remediation-20261017, verification-20261016, vercel-build-20261017)가 포함되지 않은 점을 확인했습니다. 실제 기존 파일 약98.7MB를 삭제·이동하지 않고 추가 합산하도록 범위를 넓혔습니다. 기존35개 전역 범위를 모두 유지한38개 범위이며 strict43개·보존 연결15개·128GB/16GiB/서버예약1GiB 정책은 유지합니다. OS상속과 새 범위 포함까지11개 자가 검사 통과(`guard-counter-self-check-ba4f3819-bbc9-461c-beb5-87f71fa281c2.json`)를 확인했습니다.
+
+## 실제 브라우저 검사 시작 — 2026-10-17 후속
+
+실행 22146은 외부 Main 설정도 빌드에 복사됐다고 잘못 가정해 시험 0건에서 멈췄습니다. 실제 Main 원문 SHA `5f37358a56e5b1b622d71453376a26f035296d8e651917ef96b00eb17f675390`이 314835a2와 같음을 대조했습니다. 해당 설정은 원문 SHA와 실행 전후 external pin으로 고정하고, 실제로 복사한 test/support는 workspace SHA 대조를 유지합니다. 실제 외부 핀 24개 대조는 `e2e-qa-config-confirm-6205edfc-1d2c-43d7-8b36-fc63fabb64a2.json`에서 통과했습니다.
+
+다음 15018/df06948b 시도는 브라우저 준비에서 출력 경로가 고정 workspace 밖이라 기존 경로 보호가 차단했습니다. 실행기를 수정하면서 기존 external-pins 변경 감지가 다음 stage를 중단했고, 시험 0건·전체 380건 미실행으로 종료 1입니다. 원문 로그·중단·복원 기록은 기존 native 폴더에 보존했습니다. preserved/preservation.json의 설정 2개는 beforeHash와 restoredHash가 같음을 직접 확인했습니다. source 검증 오류는 의도된 실행기 핀 변경이며 제품 소스 변경으로 분류하지 않습니다.
+
+브라우저·서버 증거 위치를 `workspace/output/fixture-suites-<ID>/<stage>`로 맞췄습니다. 제어 plan과 outer guard 로그는 기존 canonical native 위치에 유지하고, 두 위치 모두 전량 128GB 합산에 포함합니다. 경로 보호 함수는 수정하지 않았습니다. 기존 runtime-path 함수로 workspace 안 출력을 허용하고 외부 경로를 거부하는 실제 검사를 통과했습니다. 첫 실험의 TSX CJS/ESM namespace 접근 오류는 시험 호출 오류로 바로잡았습니다. suite 자가 검사는 기존 380개 ID·19개 문맥·제한 시간과 종료·guard 조건을 유지하며, workspace 안 출력·외부 거부·Main 원문 고정도 확인합니다.
+
+현재 실제 실행은 `738726f7-de63-4cf3-b698-1e08bce6e39c`·세션 70045입니다. 제어 로그는 `output/token-supply-chain-final-quality-20261013/native/fixture-suites-738726f7-de63-4cf3-b698-1e08bce6e39c`에 있고, 실제 증거는 50a34962 build-workspace의 output 하위에 있습니다. main은 252건·1 worker로 실제 브라우저 검사를 시작했고 초기 통과를 확인했습니다. 전체 통과 판정은 아직 없으며, 이후 전체 coverage는 `P05 run.py coverage`로 진행합니다.

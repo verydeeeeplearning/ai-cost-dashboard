@@ -1,0 +1,60 @@
+{
+  "baselineCommit": "721ad038",
+  "results": [
+    {
+      "case": "regular-files-and-all-15-preserved-links",
+      "bytes": 41883,
+      "passed": true,
+      "oldSeconds": 0.0,
+      "newSeconds": 0.014999999999417923
+    },
+    {
+      "case": "missing-path-has-zero-bytes",
+      "bytes": 0,
+      "passed": true,
+      "oldSeconds": 0.0,
+      "newSeconds": 0.0
+    },
+    {
+      "case": "unregistered-link-rejected",
+      "passed": true
+    },
+    {
+      "case": "changed-link-target-rejected",
+      "passed": true
+    },
+    {
+      "case": "changed-link-tag-rejected",
+      "passed": true
+    },
+    {
+      "case": "changed-link-bytes-rejected",
+      "passed": true
+    },
+    {
+      "case": "missing-preserved-link-rejected",
+      "passed": true
+    },
+    {
+      "case": "same-inode-counts-both-logical-paths",
+      "bytes": 3546,
+      "passed": true,
+      "oldSeconds": 0.0,
+      "newSeconds": 0.0
+    },
+    {
+      "case": "read-error-rejected",
+      "passed": true
+    },
+    {
+      "case": "child-environment-allows-os-values-only",
+      "passed": true
+    }
+  ],
+  "maximumBytes": 128000000000,
+  "minimumFreeBytes": 17179869184,
+  "logicalPathAccounting": true,
+  "existingArtifactsChanged": false,
+  "newLinksCreated": false,
+  "linksFollowed": false
+}

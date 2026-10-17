@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
 BASELINE = HERE / 'native/9dff610b-30d1-41a9-a0f1-1f75df77e66d/playwright-results.json'
 BASELINE_SHA = '971d488cff386a5a3a38d25c146554f328de68f7f747912da4c2221c2fb63ed9'
+MAIN_CONFIG_SHA = '5f37358a56e5b1b622d71453376a26f035296d8e651917ef96b00eb17f675390'
 SUPPORT = 'test/support/'
 STAGES = {
     'main': ('playwright.config.ts', None, 3300),
@@ -211,7 +212,10 @@ def external_fixture_pins(workspace):
     pins = {}
     for name in sorted(set(names)):
         digest = sha((ROOT / name).read_bytes())
-        if (name.startswith('test/') or name == 'playwright.config.ts') and sha(system_path(workspace / name).read_bytes()) != digest:
+        # Main 설정은 빌드 입력에 없으므로 기존 원문을 별도로 고정합니다.
+        if name == 'playwright.config.ts' and digest != MAIN_CONFIG_SHA:
+            raise ValueError('기존 Main 시험 설정의 원문이 다릅니다.')
+        if name.startswith('test/') and sha(system_path(workspace / name).read_bytes()) != digest:
             raise ValueError('기존 설정·실행 helper와 고정 입력이 다릅니다: ' + name)
         pins[name] = digest
     return pins
@@ -226,12 +230,12 @@ def select_file_rows(rows, stage, file):
     return selected
 
 
-def stage_env(name, output, run_id, build):
+def stage_env(name, output, run_id, build, plan_path=None):
     port = STAGES[name][2]
     env = {'ENTERPRISE_TEST_STORAGE_RUN_ID': run_id, 'ENTERPRISE_UI_SERVER_PORT': str(port),
            'ENTERPRISE_UI_RUN_ROOT': str(output), 'ENTERPRISE_UI_OUTPUT_DIRECTORY': str(output / 'server'),
            'ENTERPRISE_UI_REPAIR_OUTPUT': str(output / 'evidence'), 'TSC_FIXTURE_STAGE': name,
-           'TSC_FIXTURE_STAGE_ROOT': str(output), 'TSC_FIXTURE_PLAN': str(output.parent / 'required-suite-plan.json'),
+           'TSC_FIXTURE_STAGE_ROOT': str(output), 'TSC_FIXTURE_PLAN': str(plan_path or output.parent / 'required-suite-plan.json'),
            'DATABASE_URL': '', 'DATABASE_URL_UNPOOLED': '', 'CLERK_SECRET_KEY': '',
            'NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY': '', 'CLERK_PUBLISHABLE_KEY': '',
            'CLERK_WEBHOOK_SIGNING_SECRET': '', 'VERCEL_OIDC_TOKEN': '', 'PLATFORM_REQUIRED': '',
@@ -261,23 +265,37 @@ def stage_env(name, output, run_id, build):
     return env
 
 
+def suite_artifacts(output, build):
+    if build.get('format') != 'ordinary-workspace-e2e-build/1':
+        return output
+    run_id = build.get('runId', '')
+    if not re.fullmatch(r'[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}', run_id):
+        raise ValueError('고정 workspace의 빌드 ID가 다릅니다.')
+    workspace = ROOT / '.data/enterprise-test-runs' / run_id / 'build-workspace'
+    if Path(build.get('workspace', '')) != workspace:
+        raise ValueError('시험 출력의 고정 workspace 범위가 다릅니다.')
+    return workspace / 'output' / output.name
+
+
 def prepare(output, run_id, build):
     rows = baseline_rows()
     stages = []
+    artifacts = suite_artifacts(output, build)
     for name, (config, entry, port) in STAGES.items():
         assigned = [r for r in rows if r['stage'] == name]
         if not assigned:
             raise ValueError('빈 stage는 실행하지 않습니다: ' + name)
         if not (ROOT / config).is_file() or (entry and entry != 'next-http-catalog' and not (ROOT / SUPPORT / entry).is_file()):
             raise ValueError('기존 실행 계약 파일이 없습니다: ' + name)
-        stage_root = output / name
+        stage_root = artifacts / name
         stage_root.mkdir(parents=True, exist_ok=False)
+        environment = stage_env(name, stage_root, run_id, build, output / 'required-suite-plan.json')
         stages.append({'name': name, 'config': config, 'entry': entry, 'port': port,
                        'root': str(stage_root), 'expectedIds': [r['id'] for r in assigned],
-                       'env': stage_env(name, stage_root, run_id, build)})
+                       'env': environment})
     plan = {'format': 'token-supply-chain-required-ui-suites/1', 'baseline': str(BASELINE),
             'baselineSha256': BASELINE_SHA, 'runId': run_id, 'build': build,
-            'requiredCount': 380, 'rows': rows, 'stages': stages,
+            'requiredCount': 380, 'rows': rows, 'stages': stages, 'artifactRoot': str(artifacts),
             'customerIntegration': 'held', 'existingPorts3192And3193': 'untouched',
             'policy': '원 ID별 단일 문맥 배정; skipped는 통과가 아니며 전체 완료를 막습니다.'}
     save(output / 'required-suite-plan.json', plan)
@@ -334,9 +352,12 @@ def aggregate(output, plan):
         raise ValueError('aggregate의 원장 ID·배정·원 line이 바뀌었습니다.')
     if [stage['name'] for stage in plan['stages']] != list(STAGES):
         raise ValueError('전체 stage 문맥이 보존되지 않았습니다.')
+    artifacts = suite_artifacts(output, plan['build'])
+    if Path(plan.get('artifactRoot', str(output))) != artifacts:
+        raise ValueError('시험 출력의 workspace 경계가 다릅니다.')
     for stage in plan['stages']:
         assigned = [r['id'] for r in plan['rows'] if r['stage'] == stage['name']]
-        if stage['expectedIds'] != assigned or Path(stage['root']) != output / stage['name']:
+        if stage['expectedIds'] != assigned or Path(stage['root']) != artifacts / stage['name']:
             raise ValueError('stage ID 또는 출력 배정이 다릅니다.')
     remaining, results, problems, guards = [], [], [], []
     interrupted = (output / 'suite-interruption.json').exists()
@@ -411,6 +432,25 @@ def main():
                           'runtime': None, 'bundler': 'webpack', 'filesystemBuildCache': False,
                           'platform': False, 'environment': 'isolated-no-env-files'}
         ordinary_result = {'code': 0, 'runId': test_id, 'workspace': str(expected_workspace)}
+        suite_output = HERE / 'native' / ('fixture-suites-' + test_id)
+        workspace_build = {'format': 'ordinary-workspace-e2e-build/1', 'runId': test_id,
+                           'workspace': str(expected_workspace), 'distDir': '.next'}
+        artifacts = suite_artifacts(suite_output, workspace_build)
+        assert artifacts == expected_workspace / 'output' / suite_output.name
+        assert suite_artifacts(suite_output, {'distDir': 'legacy'}) == suite_output
+        environment = stage_env('main', artifacts / 'main', test_id, workspace_build,
+                                suite_output / 'required-suite-plan.json')
+        assert Path(environment['ENTERPRISE_UI_RUN_ROOT']).is_relative_to(expected_workspace)
+        assert environment['TSC_FIXTURE_PLAN'] == str(suite_output / 'required-suite-plan.json')
+        for invalid in [{**workspace_build, 'workspace': str(ROOT)},
+                        {**workspace_build, 'runId': '../outside'}]:
+            try:
+                suite_artifacts(suite_output, invalid)
+            except ValueError:
+                pass
+            else:
+                raise AssertionError('workspace 밖 시험 출력이 통과했습니다.')
+        assert sha((ROOT / 'playwright.config.ts').read_bytes()) == MAIN_CONFIG_SHA
         assert workspace_identity(ordinary_owner, ordinary_result, test_id) == expected_workspace
         for owner, result, candidate_id in [({**ordinary_owner, 'runtime': {'fixture': True}}, ordinary_result, test_id),
                      (ordinary_owner, {**ordinary_result, 'code': 1}, test_id),
@@ -516,6 +556,9 @@ def main():
                           'all380PassStillRejectsInterruption': True,
                           'ordinaryWorkspaceRejectsFixtureFailedBuildOrEscape': True,
                           'ordinaryWorkspaceRequiresMeasuredZeroWebpackCache': True,
+                          'ordinaryArtifactsStayInWorkspace': True,
+                          'outsideWorkspaceArtifactsRejected': True,
+                          'externalMainConfigPinned': True,
                            'fileDiagnosticsPreserveRequired380': True,
                            'unassignedFileDiagnosticsRejected': True,
                           'noExecution': True}, ensure_ascii=False))
@@ -542,12 +585,7 @@ def main():
         spec.loader.exec_module(pipeline_quality)
         g = pipeline_quality.g
         g.root = workspace
-        allowed = {'PATH', 'PATHEXT', 'SYSTEMROOT', 'WINDIR', 'COMSPEC', 'TEMP', 'TMP', 'USERPROFILE',
-                   'HOME', 'APPDATA', 'LOCALAPPDATA', 'HOMEDRIVE', 'HOMEPATH', 'NUMBER_OF_PROCESSORS'}
-        for key in list(os.environ):
-            if key.upper() not in allowed:
-                os.environ.pop(key)
-        os.environ['UV_THREADPOOL_SIZE'] = '32'
+        pipeline_quality.isolate_environment()
     else:
         original_argv = sys.argv[:]
         try:

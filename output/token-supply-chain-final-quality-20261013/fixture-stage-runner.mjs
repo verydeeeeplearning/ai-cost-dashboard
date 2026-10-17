@@ -27,7 +27,13 @@ const expectedHostname = actualNext ? 'localhost' : '127.0.0.1'
 assert.equal(hostname, expectedHostname)
 assert.equal(process.env.ENTERPRISE_UI_SERVER_HOSTNAME, hostname)
 assert.equal(process.env.ENTERPRISE_UI_NEXT_HTTP, stage.env.ENTERPRISE_UI_NEXT_HTTP)
-const inside = relative(resolve(here, 'native'), resolve(stage.root))
+const ordinaryWorkspace = plan.build.format === 'ordinary-workspace-e2e-build/1'
+if (ordinaryWorkspace) assert.equal(resolve(plan.build.workspace), root)
+const artifactBase = ordinaryWorkspace ? resolve(root, 'output') : resolve(here, 'native')
+const expectedArtifactRoot = resolve(artifactBase, `fixture-suites-${plan.runId}`)
+assert.equal(resolve(plan.artifactRoot ?? expectedArtifactRoot), expectedArtifactRoot)
+assert.equal(resolve(stage.root), resolve(expectedArtifactRoot, stage.name))
+const inside = relative(artifactBase, resolve(stage.root))
 assert.ok(inside && !inside.startsWith('..') && !isAbsolute(inside))
 const output = stage.root, origin = `http://${hostname}:${stage.port}`
 const wx = (file, value) => writeFileSync(resolve(output, file), JSON.stringify(value, null, 2) + '\n', { flag: 'wx' })

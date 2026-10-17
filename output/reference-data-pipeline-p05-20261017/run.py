@@ -24,6 +24,10 @@ g.report = base / 'quality' / g.run_id
 survey = root / 'docs/operations/customer-presentation-scenarios/verification-20261016/storage-union-edc71579-2f04-41c7-9b77-b262143c01e9.json'
 declared = [Path(p['root']).absolute() for p in json.loads(survey.read_text(encoding='utf-8'))['roots']]
 declared.extend([base, root / 'docs/operations/reference-data-pipeline-p05-20261017', root / '.data/reference-data'])
+declared.extend(root / name for name in [
+    'docs/operations/customer-presentation-scenarios/remediation-20261017',
+    'docs/operations/customer-presentation-scenarios/verification-20261016',
+    'docs/operations/vercel-build-20261017'])
 g.roots = []
 for path in sorted(set(declared), key=lambda p: (len(p.parts), str(p).casefold())):
     if not any(path == parent or parent in path.parents for parent in g.roots):
@@ -121,6 +125,15 @@ def guard(reservation=0):
 
 g.guard = guard
 
+
+def isolate_environment():
+    allowed = {'PATH', 'PATHEXT', 'SYSTEMROOT', 'WINDIR', 'COMSPEC', 'TEMP', 'TMP', 'USERPROFILE',
+               'HOME', 'APPDATA', 'LOCALAPPDATA', 'HOMEDRIVE', 'HOMEPATH', 'NUMBER_OF_PROCESSORS'}
+    for key in list(os.environ):
+        if key.upper() not in allowed:
+            os.environ.pop(key)
+    os.environ['UV_THREADPOOL_SIZE'] = '32'
+
 def save(path, value):
     path.write_bytes((json.dumps(value, ensure_ascii=False, indent=2) + '\n').encode('utf-8'))
 
@@ -135,6 +148,7 @@ def source():
 
 def main():
     name, *args = sys.argv[1:]
+    isolate_environment()
     if name == 'self-check':
         assert any(path == root / 'output' for path in global_roots)
         assert any(path == root / '.data/enterprise-test-runs' for path in g.roots)

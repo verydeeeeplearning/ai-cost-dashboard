@@ -743,7 +743,7 @@
   "ownedInventoryCount": 136,
   "completionAnnotationBoundary": "only this validation record is annotated after the commands; executable source must remain unchanged",
   "p05Followup20261017": {
-    "updatedAt": "2026-10-17T02:23:45.234385+00:00",
+    "updatedAt": "2026-10-17T04:01:15.766953+00:00",
     "contractCases": {
       "runId": "38122797-195a-4a3f-a8a9-565d12a0f570",
       "passed": 2,
@@ -776,24 +776,28 @@
     },
     "e2eWorkspaceRunner": {
       "prepared": true,
-      "actualWorkspaceRun": false,
+      "actualWorkspaceRun": true,
       "requiresOrdinaryBuild": true,
       "keepsOriginal380Ids": true,
       "cacheMeasurementRequired": true,
       "same120GBGlobalGuard": false,
-      "approvedGlobalMaximumBytes": 128000000000
+      "approvedGlobalMaximumBytes": 128000000000,
+      "globalRoots": 38,
+      "workspacePathGuardPreserved": true,
+      "mainConfigOriginalSha256": "5f37358a56e5b1b622d71453376a26f035296d8e651917ef96b00eb17f675390"
     },
     "commonGates": "같은 통합 폴더의 최종 ordinary/light/static/coverage/platform 실행과 소스 지문을 대조합니다.",
     "complete": false,
     "operationalActions": false,
     "ordinaryFunctionalBaseline": {
-      "buildId": "a1054d6a-2631-4c7b-8a66-9fe9bed82f0c",
-      "sourceTreeHash": "24ee3fe1c64aca0fdbfb9be3c35c982404ab7e37ee792e5e3abeb2ed6f0c7c0b",
+      "buildId": "50a34962-a12a-4d86-b6c2-9a15e021987a",
+      "sourceTreeHash": "5b9a8a0e0adf1d034f0ae784e5bf2b0a9608e9fd26aca028ee46587ebb06cd48",
       "buildExitCode": 0,
       "runtime": null,
       "platform": false,
-      "verifiedInputs": 7487,
-      "boundary": "ordinary02 input validation passed; subsequent root parser-factory move and storage scanner differ"
+      "copiedInputs": 7492,
+      "verifiedInputs": 7489,
+      "boundary": "build04/current product source frozen; original QA configs pinned independently"
     },
     "e2ePreflight": {
       "status": "blocked-before-execution",
@@ -820,6 +824,38 @@
       "maxFixtureBytes": 536870912,
       "preserveExistingArtifacts": true,
       "operationsOrEnvironmentChange": false
+    },
+    "ordinaryFunctionalBaselineHistory": [
+      {
+        "buildId": "a1054d6a-2631-4c7b-8a66-9fe9bed82f0c",
+        "sourceTreeHash": "24ee3fe1c64aca0fdbfb9be3c35c982404ab7e37ee792e5e3abeb2ed6f0c7c0b",
+        "buildExitCode": 0,
+        "runtime": null,
+        "platform": false,
+        "verifiedInputs": 7487,
+        "boundary": "ordinary02 input validation passed; subsequent root parser-factory move and storage scanner differ"
+      }
+    ],
+    "e2eFullRun": {
+      "status": "running",
+      "suiteRunId": "738726f7-de63-4cf3-b698-1e08bce6e39c",
+      "toolSession": 70045,
+      "required": 380,
+      "contexts": 19,
+      "controlRoot": "output/token-supply-chain-final-quality-20261013/native/fixture-suites-738726f7-de63-4cf3-b698-1e08bce6e39c",
+      "artifactRoot": ".data/enterprise-test-runs/50a34962-a12a-4d86-b6c2-9a15e021987a/build-workspace/output/fixture-suites-738726f7-de63-4cf3-b698-1e08bce6e39c",
+      "complete": false,
+      "allRequiredPassed": false
+    },
+    "qaSetupRecoveries": {
+      "externalConfigAssumptionSession": 22146,
+      "artifactBoundarySuite": "df06948b-bae4-4835-a5b3-39db693ff4fb",
+      "testsExecuted": 0,
+      "previousSettingsExactlyRestored": 2,
+      "productSourceChanged": false,
+      "skipsOrTimeoutsIncreased": false,
+      "guardSelfCheckCases": 11,
+      "guardSelfCheckRecord": "output/reference-data-pipeline-p05-20261017/guard-counter-self-check-ba4f3819-bbc9-461c-beb5-87f71fa281c2.json"
     }
   }
 }

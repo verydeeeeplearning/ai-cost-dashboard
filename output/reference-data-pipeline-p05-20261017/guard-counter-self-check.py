@@ -79,6 +79,18 @@ try:
 finally:
     module.global_roots, module.approved_links = original_roots, original_links
 assert module.g.cap == 128_000_000_000 and module.g.min_free == 16 * 1024**3
+for name in ['docs/operations/customer-presentation-scenarios/remediation-20261017',
+        'docs/operations/customer-presentation-scenarios/verification-20261016',
+        'docs/operations/vercel-build-20261017']:
+    path = ROOT / name
+    assert any(path == parent or parent in path.parents for parent in module.global_roots)
+results.append({'case': 'new-common-qa-records-included', 'passed': True})
+with patch.dict(module.os.environ, {'Path': 'synthetic-path', 'APPDATA': 'synthetic-app',
+        'DATABASE_URL': 'synthetic-secret', 'CLERK_SECRET_KEY': 'synthetic-secret'}, clear=True):
+    module.isolate_environment()
+    assert {k.upper(): v for k, v in module.os.environ.items()} == {'PATH': 'synthetic-path', 'APPDATA': 'synthetic-app',
+        'UV_THREADPOOL_SIZE': '32'}
+    results.append({'case': 'child-environment-allows-os-values-only', 'passed': True})
 output = HERE / ('guard-counter-self-check-' + str(uuid.uuid4()) + '.json')
 record = {'baselineCommit': '721ad038', 'results': results, 'maximumBytes': module.g.cap,
     'minimumFreeBytes': module.g.min_free, 'logicalPathAccounting': True,
