@@ -743,7 +743,7 @@
   "ownedInventoryCount": 136,
   "completionAnnotationBoundary": "only this validation record is annotated after the commands; executable source must remain unchanged",
   "p05Followup20261017": {
-    "updatedAt": "2026-10-17T01:33:22.272522+00:00",
+    "updatedAt": "2026-10-17T02:23:45.234385+00:00",
     "contractCases": {
       "runId": "38122797-195a-4a3f-a8a9-565d12a0f570",
       "passed": 2,
@@ -784,6 +784,30 @@
     },
     "commonGates": "같은 통합 폴더의 최종 ordinary/light/static/coverage/platform 실행과 소스 지문을 대조합니다.",
     "complete": false,
-    "operationalActions": false
+    "operationalActions": false,
+    "ordinaryFunctionalBaseline": {
+      "buildId": "a1054d6a-2631-4c7b-8a66-9fe9bed82f0c",
+      "sourceTreeHash": "24ee3fe1c64aca0fdbfb9be3c35c982404ab7e37ee792e5e3abeb2ed6f0c7c0b",
+      "buildExitCode": 0,
+      "runtime": null,
+      "platform": false,
+      "verifiedInputs": 7487,
+      "boundary": "ordinary02 input validation passed; subsequent root parser-factory move and storage scanner differ"
+    },
+    "e2ePreflight": {
+      "status": "blocked-before-execution",
+      "toolSession": 49461,
+      "exitCode": 1,
+      "error": "TEST_STORAGE_TOTAL",
+      "totalBytes": 118958256283,
+      "reservationBytes": 1073741824,
+      "maxTotalBytes": 120000000000,
+      "overByBytes": 31998107,
+      "startedTests": 0,
+      "record": "output/reference-data-pipeline-p05-20261017/e2e-preflight-blocked-ef8832fc-4fff-4b43-99c8-c2294e249adf.json",
+      "userQuestionPending": true,
+      "capChanged": false,
+      "cleanup": false
+    }
   }
 }

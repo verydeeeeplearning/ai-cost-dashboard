@@ -16,3 +16,27 @@
 보강한 두 계약은 `38122797-195a-4a3f-a8a9-565d12a0f570`에서 모두 통과(2/2, 선택 밖29)했습니다. 79ff 실행의 CSV 실패는 제가 추가한 단언의 `body.error.code` 위치가 공통 응답 계약과 달랐던 시험 오류였으며 `body.code`와 `retryable=false`로 바로잡았습니다. 제품의 권리 차단·상태 코드는 바꾸지 않았습니다. 최종 선택 실행에서는 새 개정만 계산/과거 개정 보존, 권리 명시 재검토 후 같은 CSV 복구까지 확인했습니다. 외부 guard 종료0/후검사118306318833B/오류없음입니다. 공유 DB 소스3경로가 달라 원래 wrapper 전체 종료는source-check정책상1이며 전체 소스고정 통과가 아닙니다.
 
 기존 fixture-suite-run.py에 `--workspace-build`를 추가했습니다. 성공한 runtime=null ordinary 빌드의 입력·기본설정·생산artifact/hash를 검사하고 같은 고정 src/test를사용합니다. 공개380개 ID와 기존19문맥·권리/금액·시간제한/종료조건은 그대로이며 새개발dist/DB만생성합니다. outer120GB/여유16GiB/서버1GiB예약·8fixture상한은유지합니다. mutable tsconfig/nextenv만실행전원문보관후정확히복원합니다. 디스크webpackcache실측0과검사누락거부도aggregate조건에포함합니다. 자가검사와구문검사통과, 실제새workspace실행은ordinary준비후수행합니다. 실패/주입fixture/범위밖workspace는거부하며 실제production03도ordinary로쓰지못함을확인했습니다.
+
+계약 보강 하위 단계는 로컬 f58f2c60에 선택 커밋했습니다. 공통 작업에서 추가한 contract-run-* 기계 원문 보존 규칙을 유지하고 제가 중복 추가했던 정확한 두 파일 규칙만 제거했습니다. 모든 원문6개 SHA는 같고, 일반 JSON·제품·시험의 서식 검사는 유지합니다. 이후운영/추가push없습니다. 등록부 대조9704a48d는95정책/57출처군/허용0/권리확인0/FRED·AA보류가문서와동일하며외부수집·운영활성조회없음을확인했습니다.
+
+## 다음 실제 E2E 실행 위치
+
+ordinary01 `3d215996-4b68-465c-9f4a-da69e2737d63`의 성공 기록·입력7,485개·외부설정24개를 실제 대조해 통과했습니다. sourceTreeHash는 `7063b88e10d4fd255faa05436a64867974dcf8a591fadd4e69555fad51388de6`, 대조 원문은 `output/reference-data-pipeline-p05-20261017/ordinary-input-check-a808a699-ffce-415c-9d65-665b9a44ebcd.json`입니다. 실제 ordinary 입력으로 Windows 긴 경로 처리와 Node/Python 목록 SHA 일치도 확인했습니다. mutable tsconfig/nextenv는 실제 link count1이고, 같은 작업공간의 공유 hardlink 입력을 변경 대상으로 거부하는 것도 확인했습니다. 새 실행기는 실패/주입/플랫폼/범위밖 빌드와 결과의 잘못된 run ID를 거부합니다.
+
+아직 실제 380개 E2E는 실행하지 않았습니다. 공유 조회의 60개 목록 오류가 보완 중이어서 공통 작업에 소스 기준선과 빈 실행 시간을 확인하고 있습니다. 공통 작업은 `docs/operations/customer-presentation-scenarios/remediation-20261017/WORKING.md`와 다른 채팅 `01a13fb9-dc7c-71b2-bb1a-a802341f163e`의 compact wait 상태로 확인합니다. 사용자 조율 메시지 허가는 이 채팅의 request_user_input_async 답변에 있습니다. 신규 Agent를 생성하지 않았습니다.
+
+기준선 확정 뒤 명령은 `python output/token-supply-chain-final-quality-20261013/fixture-suite-run.py run --workspace-build <ordinary ID>`입니다. 원래 380개/19문맥을 모두 한 고정 workspace에서 실행하며, 각 원 ID·HTTP·금액·권리·기존 timeout과 8개 fixture/512MiB 한도는 유지합니다. 같은 글로벌 120GB·16GiB 여유·서버1GiB 예약·원문 보존을 적용합니다. 이전 cap 측정118306318833B 뒤 ordinary 약325MB가 추가돼 새 E2E 시작/진행 때 여유를 반드시 확인합니다. 초과하면 기존 자료를 삭제하거나 상한을 바꾸지 않고 실제 중단 원문을 남깁니다. 공통 작업에는 platform 새복사본 전에 E2E를 계측하는 순서를 제안했습니다.
+
+`output/reference-data-pipeline-p05-20261017/run.py`는 main 진입점만 import-safe로 바꿔 같은 guard를 재사용합니다. 원문은 `run-before-import-safe-57b46a98-8f86-4694-9d73-10067c32cb9c.py`입니다. 기존 fixture-suite-run.py/stage-runner.mjs의 수정 전 원문은 `e2e-driver-preimages-7b7649dc-3569-4880-a5fd-c44f08815c8f`에 있습니다. 기존 원문·발행본·DB·캐시는 지우지 않았습니다. 실행기와 Next진입점3개는 실제 E2E 전까지 WIP이며 아직 로컬 커밋하지 않았습니다. 원래 P05 wrapper는 이 PC의 기존 외부 guard 파일·저장 등록부를 사용하므로 새 PC용 범용 명령이라고 표시하지 않습니다.
+
+10:40 이후 공통 작업은 ordinary01 code0, 조회 정확성의 별도 재현/보완과 성능 진단을 이어갑니다. 저는 common light/static/coverage/platform을 중복 시작하지 않습니다. source 변경 뒤의 현재 작업을 이전 실행 통과로 덮어쓰지 않습니다. 원격은 bba48f41까지이고 새 로컬 계약 커밋은 f58f2c60입니다. 추가 push·배포·운영 환경·고객 연결은 하지 않았습니다.
+
+## 11:18 KST 전체 E2E 시작
+
+ordinary02 `a1054d6a-2631-4c7b-8a66-9fe9bed82f0c`의 성공한 고정 workspace로 원래 380개/19문맥 E2E 명령을 시작했습니다. 공통 작업은 boolean·조회 정합성 보완과 관련 55회귀가 통과한 기능 기준선이라고 기록했습니다. sourceTreeHash는 `24ee3fe1c64aca0fdbfb9be3c35c982404ab7e37ee792e5e3abeb2ed6f0c7c0b`입니다. 원래 timeout·ID·저장/권리/금액 단언을 유지합니다. 지금은 저장 preflight 단계이며 실제 시험 통과로 집계하지 않습니다. 해당 채팅에 coverage/platform/DB부하를 겹치지 않도록 조율 메시지를 보냈습니다.
+
+## 11:22 KST 저장 preflight 차단
+
+새 ordinary02의 입력 검사는 통과했으나, 전체 자료 합계 118,958,256,283바이트 + 필수 서버 예약 1,073,741,824바이트가 120GB 상한을 31,998,107바이트 넘겨 시험/서버 시작 전에 명령이 종료1로 차단됐습니다. 여유 공간은 69,924,130,816바이트이며 디스크 고갈이 아닌 지정한 QA 합계 상한의 차단입니다. 380개는 이번 실행에서 모두 미실행입니다. strict111,509,163,244바이트·보존 연결15개는 유지됐습니다. 도구 출력의 핵심 값을 추출한 기록은 `output/reference-data-pipeline-p05-20261017/e2e-preflight-blocked-ef8832fc-4fff-4b43-99c8-c2294e249adf.json`입니다. 원문 stderr 전체 파일로 오인하지 않도록 추출 형식을 표시했습니다.
+
+사용자에게 이 작업의 로컬 QA 상한만128GB로 허용할지 질문을 남겼습니다. 답변 전에는 상한·1GiB예약·보존 자료를 바꾸지 않습니다. 공통 작업에도 실제 차단값과 무거운 실행이 아직 없음을 알렸습니다. 독립 검사·기록은 계속합니다.

@@ -4,9 +4,12 @@ import argparse
 import contextlib
 import hashlib
 import io
+import importlib.util
 import json
+import os
 import re
 import runpy
+import stat
 import sys
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -39,6 +42,17 @@ STAGES = {
 
 def sha(data):
     return hashlib.sha256(data).hexdigest()
+
+
+def system_path(path):
+    return Path(chr(92) * 2 + '?' + chr(92) + str(path.absolute())) if os.name == 'nt' else path
+
+
+def private_setting_file(path):
+    info = os.lstat(system_path(path))
+    if (not stat.S_ISREG(info.st_mode) or info.st_nlink != 1
+            or getattr(info, 'st_reparse_tag', 0) in [0xA0000003, 0xA000000C]):
+        raise ValueError('공유·연결한 설정 파일을 변경하지 않습니다: ' + str(path))
 
 
 def save(path, value):
@@ -119,6 +133,88 @@ def baseline_rows():
         row['id'] = sha(identity(row, False).encode())
         row['stage'] = assign(row)
     return rows
+
+
+def workspace_identity(owner, result, run_id):
+    if not re.fullmatch(r'[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}', run_id):
+        raise ValueError('고정 ordinary build ID는 UUID여야 합니다.')
+    workspace = ROOT / '.data/enterprise-test-runs' / run_id / 'build-workspace'
+    if (Path(owner.get('root', '')) != ROOT or Path(owner.get('workspace', '')) != workspace
+            or owner.get('runId') != run_id or type(result.get('code')) is not int or result['code'] != 0
+            or result.get('runId') != run_id or Path(result.get('workspace', '')) != workspace
+            or 'runtime' not in owner or owner['runtime'] is not None or owner.get('bundler') != 'webpack'
+            or owner.get('platform') is not False or owner.get('environment') != 'isolated-no-env-files'
+            or owner.get('filesystemBuildCache') is not False):
+        raise ValueError('성공한 일반 생산 빌드와 고정 workspace가 필요합니다.')
+    return workspace
+
+
+def read_workspace_build(run_id):
+    if not re.fullmatch(r'[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}', run_id):
+        raise ValueError('고정 ordinary build ID는 UUID여야 합니다.')
+    run = ROOT / '.data/enterprise-test-runs' / run_id
+    owner = json.loads((run / 'build-owner.json').read_text(encoding='utf-8'))
+    result = json.loads((run / 'build-result.json').read_text(encoding='utf-8'))
+    workspace = workspace_identity(owner, result, run_id)
+    copied = owner['copied']
+    if sha(json.dumps(copied, ensure_ascii=False, separators=(',', ':')).encode()) != owner['sourceTreeHash']:
+        raise ValueError('고정 입력 목록의 지문이 다릅니다.')
+    verified = []
+    for item in copied:
+        name = item['path']
+        relative = Path(name)
+        if (relative.is_absolute() or relative.drive or '..' in relative.parts
+                or any(p.startswith('.env') or p in ['node_modules', '.git', '_DELETE_REVIEW'] for p in relative.parts)):
+            raise ValueError('고정 입력 경로의 범위가 다릅니다.')
+        path = workspace / relative
+        for ancestor in [workspace, path, *path.parents]:
+            if ancestor == ROOT:
+                break
+            info = os.lstat(system_path(ancestor))
+            if stat.S_ISLNK(info.st_mode) or getattr(info, 'st_reparse_tag', 0) in [0xA0000003, 0xA000000C]:
+                raise ValueError('고정 입력의 연결을 따라가지 않습니다.')
+        # Next가 생성한 설정은 실행 전 원문을 보관하고 실행 뒤 정확히 복원합니다.
+        if name in ['next.config.ts', 'tsconfig.json', 'next-env.d.ts']:
+            continue
+        if sha(system_path(path).read_bytes()) != item['sha256']:
+            raise ValueError('성공한 빌드의 고정 입력이 달라졌습니다: ' + name)
+        verified.append(name)
+    required = ['src/infrastructure/config/server-container.ts', 'test/support/enterprise-ui-runtime-paths.ts',
+                'test/support/enterprise-ui-next-http-entry.ts', 'test/support/enterprise-ui-canonical-next-entry.ts',
+                'test/support/enterprise-ui-lineage-next-entry.ts', 'package.json', 'pnpm-lock.yaml']
+    if not set(required).issubset(verified):
+        raise ValueError('현재 원문·fixture 입력이 누락됐습니다.')
+    if {item['path'] for item in owner['hashes']} != {'package.json', 'pnpm-lock.yaml', 'next.config.ts', 'tsconfig.json'}:
+        raise ValueError('일반 빌드의 설정 지문이 누락됐습니다.')
+    for item in owner['hashes']:
+        if item['path'] not in ['package.json', 'pnpm-lock.yaml', 'next.config.ts', 'tsconfig.json']:
+            raise ValueError('빌드 설정 지문 범위가 다릅니다.')
+        if sha((workspace / item['path']).read_bytes()) != item['sha256']:
+            raise ValueError('일반 빌드의 설정이 달라졌습니다: ' + item['path'])
+    original_config_pin = next(p['sha256'] for p in copied if p['path'] == 'next.config.ts')
+    if sha((workspace / 'presentation-original-next.config.ts').read_bytes()) != original_config_pin:
+        raise ValueError('일반 빌드의 원래 Next 설정이 달라졌습니다.')
+    artifacts = {name: sha((workspace / '.next' / name).read_bytes())
+                 for name in ['BUILD_ID', 'prerender-manifest.json', 'build-manifest.json']}
+    return workspace, {'format': 'ordinary-workspace-e2e-build/1', 'runId': run_id, 'distDir': '.next',
+                       'sourceTreeHash': owner['sourceTreeHash'], 'workspace': str(workspace),
+                       'filesystemBuildCache': False, 'verifiedInputs': len(verified), 'files': artifacts}
+
+
+def external_fixture_pins(workspace):
+    names = ['playwright.config.ts', 'test/support/enterprise-ui-runtime-paths.ts']
+    names.extend('test/support/' + name for name in ['enterprise-ui-next-http-entry.ts',
+                 'enterprise-ui-canonical-next-entry.ts', 'enterprise-ui-lineage-next-entry.ts'])
+    names.extend(config for config, _, _ in STAGES.values() if config != 'playwright.config.ts')
+    names.extend(str((HERE / name).relative_to(ROOT)) for name in
+                 ['fixture-stage-runner.mjs', 'fixture-stage.config.ts', 'fixture-server-entry.ts'])
+    pins = {}
+    for name in sorted(set(names)):
+        digest = sha((ROOT / name).read_bytes())
+        if (name.startswith('test/') or name == 'playwright.config.ts') and sha(system_path(workspace / name).read_bytes()) != digest:
+            raise ValueError('기존 설정·실행 helper와 고정 입력이 다릅니다: ' + name)
+        pins[name] = digest
+    return pins
 
 
 def select_file_rows(rows, stage, file):
@@ -227,6 +323,12 @@ def fixture_server_passed(stage, proof):
             and [row['utc'] for row in phases] == sorted(row['utc'] for row in phases))
 
 
+def workspace_cache_passed(build, stage, proof):
+    if build.get('filesystemBuildCache') is not False or stage['entry'] is None:
+        return True
+    return type(proof.get('filesystemWebpackCacheBytes')) is int and proof['filesystemWebpackCacheBytes'] == 0
+
+
 def aggregate(output, plan):
     if plan.get('rows') != baseline_rows() or plan.get('requiredCount') != 380:
         raise ValueError('aggregate의 원장 ID·배정·원 line이 바뀌었습니다.')
@@ -263,6 +365,8 @@ def aggregate(output, plan):
             problems.append({'stage': stage['name'], 'reason': '전송 경계 또는 실행 실패', 'proof': proof})
         if not fixture_server_passed(stage, proof):
             problems.append({'stage': stage['name'], 'reason': '소유 서버·같은 DB의 정상 종료 증거 없음'})
+        if not workspace_cache_passed(plan['build'], stage, proof):
+            problems.append({'stage': stage['name'], 'reason': '고정 workspace의 webpack 파일 캐시 검사 누락·실패'})
         actual = observations(json.loads(result_file.read_text(encoding='utf-8')))
         for row in actual:
             old = expected_keys.get(identity(row, False))
@@ -290,6 +394,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('action', choices=['self-check', 'run', 'aggregate'])
     parser.add_argument('--build-record')
+    parser.add_argument('--workspace-build', help='성공한 ordinary build의 고정 입력을 재사용합니다.')
     parser.add_argument('--root')
     parser.add_argument('--stage', choices=list(STAGES))
     parser.add_argument('--stages', nargs='+', choices=list(STAGES), help='원 ID를 보존해 여러 stage만 재검증하며 나머지는 미실행으로 남깁니다.')
@@ -300,6 +405,35 @@ def main():
     if args.file and (args.action != 'run' or not args.stage):
         parser.error('--file은 run --stage와 함께 사용합니다.')
     if args.action == 'self-check':
+        test_id = '00000000-0000-4000-8000-000000000000'
+        expected_workspace = ROOT / '.data/enterprise-test-runs' / test_id / 'build-workspace'
+        ordinary_owner = {'root': str(ROOT), 'workspace': str(expected_workspace), 'runId': test_id,
+                          'runtime': None, 'bundler': 'webpack', 'filesystemBuildCache': False,
+                          'platform': False, 'environment': 'isolated-no-env-files'}
+        ordinary_result = {'code': 0, 'runId': test_id, 'workspace': str(expected_workspace)}
+        assert workspace_identity(ordinary_owner, ordinary_result, test_id) == expected_workspace
+        for owner, result, candidate_id in [({**ordinary_owner, 'runtime': {'fixture': True}}, ordinary_result, test_id),
+                     (ordinary_owner, {**ordinary_result, 'code': 1}, test_id),
+                     (ordinary_owner, {**ordinary_result, 'code': False}, test_id),
+                     (ordinary_owner, {**ordinary_result, 'runId': 'different'}, test_id),
+                     (ordinary_owner, {**ordinary_result, 'workspace': str(ROOT.parent)}, test_id),
+                     ({**ordinary_owner, 'workspace': str(ROOT.parent)}, ordinary_result, test_id),
+                     ({**ordinary_owner, 'filesystemBuildCache': True}, ordinary_result, test_id),
+                     ({**ordinary_owner, 'bundler': 'turbopack'}, ordinary_result, test_id),
+                     ({**ordinary_owner, 'platform': True}, ordinary_result, test_id),
+                     ({**ordinary_owner, 'environment': 'unverified'}, ordinary_result, test_id),
+                     (ordinary_owner, ordinary_result, '../outside')]:
+            try:
+                workspace_identity(owner, result, candidate_id)
+            except ValueError:
+                pass
+            else:
+                raise AssertionError('실패·fixture·범위 밖 ordinary 빌드가 통과했습니다.')
+        uncached = {'filesystemBuildCache': False}
+        assert workspace_cache_passed(uncached, {'entry': None}, {})
+        assert workspace_cache_passed(uncached, {'entry': 'server'}, {'filesystemWebpackCacheBytes': 0})
+        for invalid in [None, False, 1]:
+            assert not workspace_cache_passed(uncached, {'entry': 'server'}, {'filesystemWebpackCacheBytes': invalid})
         rows = baseline_rows()
         assert len([r for r in rows if r['stage'] == 'disabled']) == 3
         assert len([r for r in rows if r['stage'] == 'api']) == 3
@@ -380,6 +514,8 @@ def main():
                           'all380PassStillRejectsOuterGuardFailure': True,
                           'all380PassStillRejectsPostflightFailure': True,
                           'all380PassStillRejectsInterruption': True,
+                          'ordinaryWorkspaceRejectsFixtureFailedBuildOrEscape': True,
+                          'ordinaryWorkspaceRequiresMeasuredZeroWebpackCache': True,
                            'fileDiagnosticsPreserveRequired380': True,
                            'unassignedFileDiagnosticsRejected': True,
                           'noExecution': True}, ensure_ascii=False))
@@ -392,20 +528,35 @@ def main():
         if plan['baselineSha256'] != BASELINE_SHA:
             raise ValueError('원장 SHA가 다릅니다.')
         return 0 if aggregate(output, plan)['allRequiredPassed'] else 1
-    if not args.build_record:
-        parser.error('run에는 실제 fresh build-ready.json이 필요합니다.')
+    if bool(args.build_record) == bool(args.workspace_build):
+        parser.error('실제 build-ready.json 또는 ordinary workspace ID 하나가 필요합니다.')
     selection = select_file_rows(baseline_rows(), args.stage, args.file) if args.file else None
     # 기존 root guard와 build 검증기를 재사용하며 모든 stage가 같은 run ID/DB 슬롯을 공유합니다.
-    original_argv = sys.argv[:]
-    try:
-        sys.argv = ['run-enterprise-resume-20261010.py', 'measure']
-        with contextlib.redirect_stdout(io.StringIO()):
-            inherited = runpy.run_path(str(ROOT.parent / 'run-enterprise-resume-20261010.py'))
-        adapter = runpy.run_path(str(HERE / 'run.py'))
-    finally:
-        sys.argv = original_argv
-    g = inherited['g']
-    _, build = adapter['read_build_record'](args.build_record)
+    adapter = runpy.run_path(str(HERE / 'run.py'))
+    external_pins = None
+    if args.workspace_build:
+        workspace, build = read_workspace_build(args.workspace_build)
+        external_pins = external_fixture_pins(workspace)
+        spec = importlib.util.spec_from_file_location('pipeline_quality', ROOT / 'output/reference-data-pipeline-p05-20261017/run.py')
+        pipeline_quality = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(pipeline_quality)
+        g = pipeline_quality.g
+        g.root = workspace
+        allowed = {'PATH', 'PATHEXT', 'SYSTEMROOT', 'WINDIR', 'COMSPEC', 'TEMP', 'TMP', 'USERPROFILE',
+                   'HOME', 'APPDATA', 'LOCALAPPDATA', 'HOMEDRIVE', 'HOMEPATH', 'NUMBER_OF_PROCESSORS'}
+        for key in list(os.environ):
+            if key.upper() not in allowed:
+                os.environ.pop(key)
+    else:
+        original_argv = sys.argv[:]
+        try:
+            sys.argv = ['run-enterprise-resume-20261010.py', 'measure']
+            with contextlib.redirect_stdout(io.StringIO()):
+                inherited = runpy.run_path(str(ROOT.parent / 'run-enterprise-resume-20261010.py'))
+        finally:
+            sys.argv = original_argv
+        g = inherited['g']
+        _, build = adapter['read_build_record'](args.build_record)
     output = HERE / 'native' / ('fixture-suites-' + g.run_id)
     if not any(HERE == path or path in HERE.parents for path in g.roots):
         g.roots.append(HERE)
@@ -413,6 +564,8 @@ def main():
     g.guard(1024**3)
     output.mkdir(parents=True, exist_ok=False)
     plan = prepare(output, g.run_id, build)
+    if external_pins:
+        save(output / 'external-fixture-pins.json', external_pins)
     if args.stages:
         save(output / 'diagnostic-stage-selection.json', {
             'stages': args.stages, 'requiredCount': 380, 'baselineSha256': BASELINE_SHA,
@@ -423,13 +576,19 @@ def main():
             'requiredCount': 380, 'baselineSha256': BASELINE_SHA,
             'policy': '선택 밖 원 ID는 미실행으로 남으며 부분 통과를 전체 통과로 바꾸지 않습니다.'})
     print('OUTPUT', output, flush=True)
-    snapshots = adapter['capture'](['tsconfig.json', 'next-env.d.ts'], output / 'preserved')
+    settings = [str((g.root / name).relative_to(ROOT)) for name in ['tsconfig.json', 'next-env.d.ts']]
+    if args.workspace_build:
+        for name in ['tsconfig.json', 'next-env.d.ts']:
+            private_setting_file(g.root / name)
+    snapshots = adapter['capture'](settings, output / 'preserved')
     try:
         for stage in plan['stages']:
             if args.stage and stage['name'] != args.stage:
                 continue
             if args.stages and stage['name'] not in args.stages:
                 continue
+            if external_pins and external_fixture_pins(g.root) != external_pins:
+                raise RuntimeError('검사 도중 기존 fixture·설정 입력이 달라졌습니다.')
             environment = {**stage['env'], 'TSC_FIXTURE_FILE': args.file or ''}
             code = g.execute('fixture-' + stage['name'], ['exec', 'node', str(HERE / 'fixture-stage-runner.mjs')],
                              1024**3, environment)
@@ -442,7 +601,20 @@ def main():
              'policy': 'guard 또는 준비 실패 뒤 나머지 ID는 미실행으로 남깁니다.'})
         print('SUITE_INTERRUPTED', str(error), flush=True)
     finally:
+        if args.workspace_build:
+            for name in ['tsconfig.json', 'next-env.d.ts']:
+                private_setting_file(g.root / name)
         adapter['restore'](snapshots, output / 'preserved')
+    if args.workspace_build:
+        try:
+            _, checked_build = read_workspace_build(args.workspace_build)
+            if checked_build != build or external_fixture_pins(g.root) != external_pins:
+                raise RuntimeError('전체 검사 뒤 고정 빌드·실행 입력이 달라졌습니다.')
+            save(output / 'workspace-validation.json', {'workspace': str(g.root),
+                 'sourceTreeHash': build['sourceTreeHash'], 'unchanged': True})
+        except Exception as error:
+            name = 'workspace-validation-error.json' if (output / 'suite-interruption.json').exists() else 'suite-interruption.json'
+            save(output / name, {'reason': str(error), 'allRequiredPassed': False})
     report = aggregate(output, plan)
     print('REQUIRED_AGGREGATE', report['observedUniqueCount'], report['allRequiredPassed'], flush=True)
     return 0 if report['allRequiredPassed'] else 1

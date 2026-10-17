@@ -64,6 +64,7 @@ const get = async (path) => {
   return response
 }
 let code = 1, ready = false, transportVerified = false, failure = null, preflight = null, nativeProof = null, owner = null
+let filesystemWebpackCacheBytes = null
 try {
   const until = Date.now() + 600000
   while (Date.now() < until) {
@@ -205,9 +206,17 @@ try {
     failure ??= '같은 DB의 종료 단계 증거가 부족합니다.'
     code = code || 1
   }
+  if (stage.entry && plan.build.filesystemBuildCache === false) {
+    const { enterpriseTestStorageBytes } = await import(pathToFileURL(resolve(root, 'test/support/enterprise-test-storage-budget.mjs')).href)
+    filesystemWebpackCacheBytes = await enterpriseTestStorageBytes(resolve(root, env.NEXT_DIST_DIR, 'cache/webpack'))
+    if (filesystemWebpackCacheBytes !== 0) {
+      failure ??= '고정 workspace의 webpack 파일 캐시 비활성화가 유지되지 않았습니다.'
+      code = code || 1
+    }
+  }
   wx('stage-proof.json', { stage: stage.name, hostname, origin, exitCode: code, ready, transportVerified,
     expectedIds, selectedFile, stageExpectedIds: stage.expectedIds, requiredCount: 380,
-    preflight, nativeProof, bundler, failure, serverExitCode: server.exitCode,
+    preflight, nativeProof, bundler, filesystemWebpackCacheBytes, failure, serverExitCode: server.exitCode,
     serverSignalCode: server.signalCode, serverPid: server.pid, serverParentPid: process.pid, owner, shutdownPhases,
     existingPorts3192And3193: 'untouched', customerIntegration: 'held' })
 }

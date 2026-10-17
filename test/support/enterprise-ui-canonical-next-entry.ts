@@ -10,6 +10,7 @@ const root = fileURLToPath(new URL('../../', import.meta.url))
 installUiNextHttpConfig(root, {
   ...nextConfig,
   webpack: (config, options) => {
+    config = nextConfig.webpack?.(config, options) ?? config
     process.stdout.write(`UI_NEXT_WEBPACK ${options.isServer} ${options.nextRuntime}\n`)
     if (options.isServer && options.nextRuntime !== 'edge') {
       for (const [stem, source, target] of [
