@@ -743,7 +743,7 @@
   "ownedInventoryCount": 136,
   "completionAnnotationBoundary": "only this validation record is annotated after the commands; executable source must remain unchanged",
   "p05Followup20261017": {
-    "updatedAt": "2026-10-17T04:01:15.766953+00:00",
+    "updatedAt": "2026-10-17T04:35:39.951755+00:00",
     "contractCases": {
       "runId": "38122797-195a-4a3f-a8a9-565d12a0f570",
       "passed": 2,
@@ -838,12 +838,14 @@
     ],
     "e2eFullRun": {
       "status": "running",
-      "suiteRunId": "738726f7-de63-4cf3-b698-1e08bce6e39c",
-      "toolSession": 70045,
+      "suiteRunId": "ea0358f1-9568-4247-a1cd-430253279db1",
+      "toolSession": 38667,
       "required": 380,
       "contexts": 19,
-      "controlRoot": "output/token-supply-chain-final-quality-20261013/native/fixture-suites-738726f7-de63-4cf3-b698-1e08bce6e39c",
-      "artifactRoot": ".data/enterprise-test-runs/50a34962-a12a-4d86-b6c2-9a15e021987a/build-workspace/output/fixture-suites-738726f7-de63-4cf3-b698-1e08bce6e39c",
+      "controlRoot": "output/token-supply-chain-final-quality-20261013/native/fixture-suites-ea0358f1-9568-4247-a1cd-430253279db1",
+      "serverArtifactRoot": ".data/enterprise-test-runs/50a34962-a12a-4d86-b6c2-9a15e021987a/build-workspace/q/ea0358f1-9568-4247-a1cd-430253279db1",
+      "browserArtifactRoot": "output/playwright/ea0358f1-9568-4247-a1cd-430253279db1",
+      "browserSourceMatchesAll7492BuildInputs": true,
       "complete": false,
       "allRequiredPassed": false
     },
@@ -856,6 +858,34 @@
       "skipsOrTimeoutsIncreased": false,
       "guardSelfCheckCases": 11,
       "guardSelfCheckRecord": "output/reference-data-pipeline-p05-20261017/guard-counter-self-check-ba4f3819-bbc9-461c-beb5-87f71fa281c2.json"
+    },
+    "e2eFullRunHistory": [
+      {
+        "status": "interrupted-environment",
+        "suiteRunId": "738726f7-de63-4cf3-b698-1e08bce6e39c",
+        "toolSession": 70045,
+        "required": 380,
+        "contexts": 19,
+        "controlRoot": "output/token-supply-chain-final-quality-20261013/native/fixture-suites-738726f7-de63-4cf3-b698-1e08bce6e39c",
+        "artifactRoot": ".data/enterprise-test-runs/50a34962-a12a-4d86-b6c2-9a15e021987a/build-workspace/output/fixture-suites-738726f7-de63-4cf3-b698-1e08bce6e39c",
+        "complete": false,
+        "allRequiredPassed": false,
+        "observedUniqueCount": 282,
+        "passed": 279,
+        "failed": 3,
+        "unexecuted": 98
+      }
+    ],
+    "windowsPathRecovery": {
+      "chromeProfileSource": "output/reference-data-pipeline-p05-20261017/chrome-profile-probe-bbfaa3f0-cedc-4e67-941a-d19fa4a5c41c.mjs",
+      "chromeProfileRecord": "output/reference-data-pipeline-p05-20261017/chrome-profile-probe-b8b4b8b8-c3ad-4809-ba8f-9aa61d628bab.json",
+      "actualChromeZoom": 200,
+      "devicePixelRatio": 2,
+      "pdfRecord": "output/reference-data-pipeline-p05-20261017/pdf-path-probe-31901050-bd42-4625-b390-4ed9b377d0bb.json",
+      "pdfOriginalAndCopyHashEqual": true,
+      "fixtureServerNormalExit": true,
+      "sameDatabaseShutdownPhases": 4,
+      "testIdsOrAssertionsOrTimeoutChanged": false
     }
   }
 }

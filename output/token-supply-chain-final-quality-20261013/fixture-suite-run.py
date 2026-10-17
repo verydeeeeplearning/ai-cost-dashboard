@@ -199,17 +199,35 @@ def read_workspace_build(run_id):
                  for name in ['BUILD_ID', 'prerender-manifest.json', 'build-manifest.json']}
     return workspace, {'format': 'ordinary-workspace-e2e-build/1', 'runId': run_id, 'distDir': '.next',
                        'sourceTreeHash': owner['sourceTreeHash'], 'workspace': str(workspace),
-                       'filesystemBuildCache': False, 'verifiedInputs': len(verified), 'files': artifacts}
+                       'filesystemBuildCache': False, 'verifiedInputs': len(verified), 'files': artifacts,
+                       'browserSourceRoot': str(ROOT)}
 
 
 def external_fixture_pins(workspace):
+    owner = json.loads((workspace.parent / 'build-owner.json').read_text(encoding='utf-8'))
+    if Path(owner['root']) != ROOT or Path(owner['workspace']) != workspace:
+        raise ValueError('브라우저 시험의 고정 원문 경로가 다릅니다.')
+    checked = set()
+    for item in owner['copied']:
+        path = ROOT / item['path']
+        for ancestor in [path, *path.parents]:
+            if ancestor in checked:
+                break
+            info = os.lstat(system_path(ancestor))
+            if stat.S_ISLNK(info.st_mode) or getattr(info, 'st_reparse_tag', 0) in [0xA0000003, 0xA000000C]:
+                raise ValueError('브라우저 시험 원문의 연결을 따라가지 않습니다.')
+            checked.add(ancestor)
+            if ancestor == ROOT:
+                break
+        if sha(system_path(path).read_bytes()) != item['sha256']:
+            raise ValueError('브라우저 시험 원문이 고정 빌드와 다릅니다: ' + item['path'])
     names = ['playwright.config.ts', 'test/support/enterprise-ui-runtime-paths.ts']
     names.extend('test/support/' + name for name in ['enterprise-ui-next-http-entry.ts',
                  'enterprise-ui-canonical-next-entry.ts', 'enterprise-ui-lineage-next-entry.ts'])
     names.extend(config for config, _, _ in STAGES.values() if config != 'playwright.config.ts')
     names.extend(str((HERE / name).relative_to(ROOT)) for name in
                  ['fixture-stage-runner.mjs', 'fixture-stage.config.ts', 'fixture-server-entry.ts'])
-    pins = {}
+    pins = {'@browser-source-tree': owner['sourceTreeHash']}
     for name in sorted(set(names)):
         digest = sha((ROOT / name).read_bytes())
         # Main 설정은 빌드 입력에 없으므로 기존 원문을 별도로 고정합니다.
@@ -274,7 +292,7 @@ def suite_artifacts(output, build):
     workspace = ROOT / '.data/enterprise-test-runs' / run_id / 'build-workspace'
     if Path(build.get('workspace', '')) != workspace:
         raise ValueError('시험 출력의 고정 workspace 범위가 다릅니다.')
-    return workspace / 'output' / output.name
+    return workspace / 'q' / output.name.removeprefix('fixture-suites-')
 
 
 def prepare(output, run_id, build):
@@ -436,7 +454,7 @@ def main():
         workspace_build = {'format': 'ordinary-workspace-e2e-build/1', 'runId': test_id,
                            'workspace': str(expected_workspace), 'distDir': '.next'}
         artifacts = suite_artifacts(suite_output, workspace_build)
-        assert artifacts == expected_workspace / 'output' / suite_output.name
+        assert artifacts == expected_workspace / 'q' / test_id
         assert suite_artifacts(suite_output, {'distDir': 'legacy'}) == suite_output
         environment = stage_env('main', artifacts / 'main', test_id, workspace_build,
                                 suite_output / 'required-suite-plan.json')

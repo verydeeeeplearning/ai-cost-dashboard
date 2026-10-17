@@ -29,8 +29,8 @@ assert.equal(process.env.ENTERPRISE_UI_SERVER_HOSTNAME, hostname)
 assert.equal(process.env.ENTERPRISE_UI_NEXT_HTTP, stage.env.ENTERPRISE_UI_NEXT_HTTP)
 const ordinaryWorkspace = plan.build.format === 'ordinary-workspace-e2e-build/1'
 if (ordinaryWorkspace) assert.equal(resolve(plan.build.workspace), root)
-const artifactBase = ordinaryWorkspace ? resolve(root, 'output') : resolve(here, 'native')
-const expectedArtifactRoot = resolve(artifactBase, `fixture-suites-${plan.runId}`)
+const artifactBase = ordinaryWorkspace ? resolve(root, 'q') : resolve(here, 'native')
+const expectedArtifactRoot = resolve(artifactBase, ordinaryWorkspace ? plan.runId : `fixture-suites-${plan.runId}`)
 assert.equal(resolve(plan.artifactRoot ?? expectedArtifactRoot), expectedArtifactRoot)
 assert.equal(resolve(stage.root), resolve(expectedArtifactRoot, stage.name))
 const inside = relative(artifactBase, resolve(stage.root))
@@ -52,6 +52,13 @@ const bundler = { requested: fixture || stage.entry === 'next-http-catalog' ? 'w
 if (stage.entry) assert.ok(!existsSync(resolve(process.env.NEXT_DIST_DIR)), '새 stage 빌드 경로만 허용합니다.')
 // 개발 컴파일과 누적 자료의 lstat가 기본 libuv pool을 공유합니다. 시험 프로세스에만 고정합니다.
 const env = { ...process.env, ...stage.env, UV_THREADPOOL_SIZE: '32', TSC_FIXTURE_ENTRY: stage.entry ?? '' }
+const browserRoot = ordinaryWorkspace ? resolve(plan.build.browserSourceRoot) : root
+if (ordinaryWorkspace) assert.equal(browserRoot, resolve(here, '../..'))
+const browserArtifactRoot = ordinaryWorkspace
+  ? resolve(browserRoot, 'output/playwright', plan.runId, stage.name)
+  : env.ENTERPRISE_UI_RUN_ROOT
+const browserEnv = { ...env, ENTERPRISE_UI_RUN_ROOT: browserArtifactRoot,
+  NEXT_DIST_DIR: resolve(root, env.NEXT_DIST_DIR) }
 if (fixture) env.TSX_TSCONFIG_PATH = resolve(root, 'test/support/enterprise-ui-server-tsconfig.json')
 const cli = stage.entry === null
   ? [require.resolve('next/dist/bin/next'), 'start', '--hostname', hostname, '--port', String(stage.port)]
@@ -174,10 +181,11 @@ try {
   }
   wx('stage-start.json', { stage: stage.name, baselineSha256: plan.baselineSha256, port: stage.port, hostname, origin,
     serverPid: server.pid, serverParentPid: process.pid, owner, serverArgv: cli, expectedIds, selectedFile,
-    stageExpectedIds: stage.expectedIds, requiredCount: 380, preflight, bundler, customerIntegration: 'held' })
+    stageExpectedIds: stage.expectedIds, requiredCount: 380, preflight, bundler, browserRoot, browserArtifactRoot,
+    customerIntegration: 'held' })
   const browser = spawn(process.execPath, [require.resolve('@playwright/test/cli'), 'test',
     ...(selectedFile ? [`test/e2e/${selectedFile}`] : []), '--config', resolve(here, 'fixture-stage.config.ts')],
-    { cwd: root, env, windowsHide: true, stdio: ['ignore', 'inherit', 'inherit'] })
+    { cwd: browserRoot, env: browserEnv, windowsHide: true, stdio: ['ignore', 'inherit', 'inherit'] })
   code = (await once(browser, 'exit'))[0] ?? 1
   if (fixture && env.ENTERPRISE_UI_NEXT_HTTP === 'true') {
     nativeProof = await (await get('/__ui-fixture/next-http-status')).json()
@@ -222,7 +230,7 @@ try {
   }
   wx('stage-proof.json', { stage: stage.name, hostname, origin, exitCode: code, ready, transportVerified,
     expectedIds, selectedFile, stageExpectedIds: stage.expectedIds, requiredCount: 380,
-    preflight, nativeProof, bundler, filesystemWebpackCacheBytes, failure, serverExitCode: server.exitCode,
+    preflight, nativeProof, bundler, browserRoot, browserArtifactRoot, filesystemWebpackCacheBytes, failure, serverExitCode: server.exitCode,
     serverSignalCode: server.signalCode, serverPid: server.pid, serverParentPid: process.pid, owner, shutdownPhases,
     existingPorts3192And3193: 'untouched', customerIntegration: 'held' })
 }

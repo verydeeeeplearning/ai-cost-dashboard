@@ -84,3 +84,15 @@ build03/a392349d는컴파일90초뒤타입검사에서종료1이며최종검증�
 브라우저·서버 증거 위치를 `workspace/output/fixture-suites-<ID>/<stage>`로 맞췄습니다. 제어 plan과 outer guard 로그는 기존 canonical native 위치에 유지하고, 두 위치 모두 전량 128GB 합산에 포함합니다. 경로 보호 함수는 수정하지 않았습니다. 기존 runtime-path 함수로 workspace 안 출력을 허용하고 외부 경로를 거부하는 실제 검사를 통과했습니다. 첫 실험의 TSX CJS/ESM namespace 접근 오류는 시험 호출 오류로 바로잡았습니다. suite 자가 검사는 기존 380개 ID·19개 문맥·제한 시간과 종료·guard 조건을 유지하며, workspace 안 출력·외부 거부·Main 원문 고정도 확인합니다.
 
 현재 실제 실행은 `738726f7-de63-4cf3-b698-1e08bce6e39c`·세션 70045입니다. 제어 로그는 `output/token-supply-chain-final-quality-20261013/native/fixture-suites-738726f7-de63-4cf3-b698-1e08bce6e39c`에 있고, 실제 증거는 50a34962 build-workspace의 output 하위에 있습니다. main은 252건·1 worker로 실제 브라우저 검사를 시작했고 초기 통과를 확인했습니다. 전체 통과 판정은 아직 없으며, 이후 전체 coverage는 `P05 run.py coverage`로 진행합니다.
+
+## Windows 긴 경로 보완과 새 전체 실행
+
+738726f7 시도는 279건 통과·3건 실패·98건 미실행으로 끝났습니다. 실패 3건은 Chrome persistent profile 2건과 PyMuPDF 파일 열기 1건입니다. Chrome 로그의 0xCE·캐시 경로 생성 실패와 281자 PDF 경로를 직접 확인했습니다. 같은 PDF 70,322바이트를 169자 경로에 복사해 SHA가 같고 3페이지·3,795자를 추출함을 확인했습니다. 내용은 출력하지 않았습니다. 근거 기록은 `pdf-path-probe-31901050-bd42-4625-b390-4ed9b377d0bb.json`입니다.
+
+짧은 프로필 경로로 실제 Chromium 153.0.8010.12를 실행하고 Chrome 설정의 200%를 선택한 뒤 합성 로컬 HTTP 페이지의 devicePixelRatio=2를 확인했습니다. 프로필은 157자, 캐시 경로 표본은 227자입니다. 원문 스크립트와 기록은 `chrome-profile-probe-bbfaa3f0-cedc-4e67-941a-d19fa4a5c41c.mjs`와 `chrome-profile-probe-b8b4b8b8-c3ad-4809-ba8f-9aa61d628bab.json`에 있습니다. 확대 검사를 CSS 배율로 대체하지 않았고 원래 시험·권리·금액·제한 시간도 바꾸지 않았습니다.
+
+서버는 고정 build-workspace에서 계속 실행합니다. 브라우저는 원래 통합 root에서 실행하되, 빌드에 복사한 7,492개 원문을 모두 SHA 대조합니다. 현재 변경 0개·sourceTreeHash 5b9a8a0e0adf1d034f0ae784e5bf2b0a9608e9fd26aca028ee46587ebb06cd48입니다. 각 문맥 전과 전체 종료 때도 이 대조를 유지합니다. 브라우저 증거는 `output/playwright/<runId>/<stage>`에, 서버 증거는 고정 workspace의 `q/<runId>/<stage>`에 둡니다. 두 위치 모두 기존 38개 전역 합산 범위 안이며 경로 보호 함수·공통 설정·src/test·기존 빌드 입력은 수정하지 않았습니다.
+
+이전 evidence 서버는 동일 DB의 journal_written→next_closed→fixture_budget_closed→normal_exit 네 단계를 모두 기록하고 exit=0/signal=null로 끝났습니다. 실행기 변경 감지로 이후 문맥을 중단했으며, 이전 일부 통과를 새 전체 통과로 합산하지 않습니다.
+
+새 전체 실행은 `ea0358f1-9568-4247-a1cd-430253279db1`·세션38667입니다. 제어 로그는 `output/token-supply-chain-final-quality-20261013/native/fixture-suites-ea0358f1-9568-4247-a1cd-430253279db1`에 있습니다. 같은50a34962 빌드의 원래380건·19문맥을 처음부터 검증하며, 전체 판정 뒤 root coverage를 이어갑니다.
