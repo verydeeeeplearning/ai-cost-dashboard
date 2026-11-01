@@ -58,43 +58,51 @@ const schema = z.object({
   data: z.array(rowSchema),
 })
 
+/** 내부 명령과 수집기가 같은 무료 응답·페이지 검증을 사용한다. */
+export async function fetchArtificialAnalysisFreePage(
+  http: SourceHttpClient,
+  cursor: string | null,
+) {
+  const page = cursor === null ? 1 : Number(cursor)
+  if (cursor !== null && (!/^[1-9]\d{0,3}$/.test(cursor) || !Number.isSafeInteger(page)))
+    throw new SourceConnectorError(
+      'SOURCE_CURSOR_INVALID',
+      'AA 페이지 번호를 확인해야 한다.',
+      false,
+    )
+  const { body, response } = await http.getJson(ARTIFICIAL_ANALYSIS_FREE_URL + '?page=' + page)
+  const parsed = schema.safeParse(body)
+  if (!parsed.success)
+    throw new SourceConnectorError(
+      'SOURCE_STRUCTURE_CHANGED',
+      'AA 무료 응답의 형식을 확인해야 한다.',
+      false,
+    )
+  const data = parsed.data,
+    pagination = data.pagination
+  if (
+    pagination.page !== page ||
+    page > pagination.total_pages ||
+    pagination.has_more !== page < pagination.total_pages ||
+    data.data.length > pagination.page_size ||
+    new Set(data.data.map((row) => row.id)).size !== data.data.length
+  )
+    throw new SourceConnectorError(
+      'SOURCE_STRUCTURE_CHANGED',
+      'AA 페이지 종료와 모델 ID를 확인해야 한다.',
+      false,
+    )
+  return { data, response, page }
+}
+
 /** 조직 내부의 무료 자료만 수집한다. 키·주소·유료 경로는 서버 등록부에서만 결정한다. */
 export class ArtificialAnalysisFreeConnector implements SourceConnector {
   readonly parserVersion = 'artificial-analysis-free/1'
   constructor(private readonly http: SourceHttpClient) {}
 
   async fetchPage(cursor: string | null): Promise<SourcePage> {
-    const page = cursor === null ? 1 : Number(cursor)
-    if (cursor !== null && (!/^[1-9]\d{0,3}$/.test(cursor) || !Number.isSafeInteger(page)))
-      throw new SourceConnectorError(
-        'SOURCE_CURSOR_INVALID',
-        'AA 페이지 번호를 확인해야 한다.',
-        false,
-      )
-    const { body, response } = await this.http.getJson(
-      ARTIFICIAL_ANALYSIS_FREE_URL + '?page=' + page,
-    )
-    const parsed = schema.safeParse(body)
-    if (!parsed.success)
-      throw new SourceConnectorError(
-        'SOURCE_STRUCTURE_CHANGED',
-        'AA 무료 응답의 형식을 확인해야 한다.',
-        false,
-      )
-    const data = parsed.data,
-      pagination = data.pagination
-    if (
-      pagination.page !== page ||
-      page > pagination.total_pages ||
-      pagination.has_more !== page < pagination.total_pages ||
-      data.data.length > pagination.page_size ||
-      new Set(data.data.map((row) => row.id)).size !== data.data.length
-    )
-      throw new SourceConnectorError(
-        'SOURCE_STRUCTURE_CHANGED',
-        'AA 페이지 종료와 모델 ID를 확인해야 한다.',
-        false,
-      )
+    const { data, response, page } = await fetchArtificialAnalysisFreePage(this.http, cursor)
+    const pagination = data.pagination
     const modelPerformanceRows = data.data.map((row, index) => ({
       location: `aa:page:${page}:row:${index + 1}`,
       providerModelId: row.id,

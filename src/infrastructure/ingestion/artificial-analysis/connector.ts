@@ -1,34 +1,32 @@
-import { z } from 'zod'
+import 'server-only'
+import { ARTIFICIAL_ANALYSIS_FREE_URL, fetchArtificialAnalysisFreePage } from './free-connector'
+import {
+  SourceHttpClient,
+  SourceHttpError,
+  type AddressLookup,
+  type FetchLike,
+} from '../http/source-http-client'
 
-/**
- * Artificial Analysis 모델 목록 API다. Data Platform Terms는 원자료를 공개 대시보드에 표시하거나 다른 출처와 결합해
- * 제3자에게 제공하는 것을 금지하므로, 이 어댑터는 로컬 내부 교차 확인 도구(pnpm models:cross-check)만 사용한다.
- * 응답은 저장소에 커밋하지 않는 .data/에만 저장한다.
- */
-export const ARTIFICIAL_ANALYSIS_MODELS_URL =
-  'https://artificialanalysis.ai/api/v2/data/llms/models'
-
-export type FetchLike = (url: string, init?: RequestInit) => Promise<Response>
+export type { FetchLike }
+export const ARTIFICIAL_ANALYSIS_MODELS_URL = ARTIFICIAL_ANALYSIS_FREE_URL
+const MAX_PAGES = 100
 
 export interface ArtificialAnalysisConnectorOptions {
-  /** API 키다. 값은 오류 문구, 로그, 저장 파일에 포함하지 않는다. */
   readonly apiKey: string | undefined
   readonly fetch?: FetchLike
+  readonly lookup?: AddressLookup
 }
-
 export interface ArtificialAnalysisModel {
   readonly slug: string
   readonly name: string
   readonly intelligenceIndex: number | undefined
 }
-
 export interface ArtificialAnalysisModels {
   readonly models: readonly ArtificialAnalysisModel[]
-  /** 원래 응답이다. 로컬 .data/에만 저장한다. */
-  readonly raw: unknown
+  readonly intelligenceIndexVersion: string
+  /** 페이지별 원래 응답이다. 내부 .data/에만 저장한다. */
+  readonly raw: { readonly pages: readonly unknown[] }
 }
-
-/** 키가 없거나 요청이 실패했음을 나타낸다. 문구에는 키 값을 포함하지 않는다. */
 export class ArtificialAnalysisRequestError extends Error {
   constructor(
     readonly code: 'API_KEY_MISSING' | 'REQUEST_FAILED' | 'INVALID_RESPONSE',
@@ -40,66 +38,75 @@ export class ArtificialAnalysisRequestError extends Error {
   }
 }
 
-const responseSchema = z.object({
-  data: z.array(
-    z.object({
-      slug: z.string().min(1),
-      name: z.string().min(1),
-      evaluations: z
-        .object({ artificial_analysis_intelligence_index: z.number().nullable().optional() })
-        .optional(),
-    }),
-  ),
-})
-
+/** 내부 교차 확인용이다. 무료 API만 사용하며 부분 목록은 성공으로 반환하지 않는다. */
 export class ArtificialAnalysisConnector {
-  private readonly apiKey: string | undefined
-  private readonly fetch: FetchLike
-
-  constructor(options: ArtificialAnalysisConnectorOptions) {
-    this.apiKey = options.apiKey
-    this.fetch = options.fetch ?? ((url, init) => globalThis.fetch(url, init))
-  }
+  constructor(private readonly options: ArtificialAnalysisConnectorOptions) {}
 
   async getModels(): Promise<ArtificialAnalysisModels> {
-    const apiKey = this.apiKey?.trim()
-    if (apiKey === undefined || apiKey === '') {
+    const apiKey = this.options.apiKey?.trim()
+    if (!apiKey)
       throw new ArtificialAnalysisRequestError(
         'API_KEY_MISSING',
-        'ARTIFICIAL_ANALYSIS_API_KEY가 설정되지 않았다. .env.local에 키를 저장해야 한다.',
+        'ARTIFICIAL_ANALYSIS_API_KEY가 필요하다.',
       )
-    }
-    let response: Response
+    const http = new SourceHttpClient(
+      {
+        origin: 'https://artificialanalysis.ai',
+        pathPrefixes: ['/api/v2/language/models/free'],
+        credential: { header: 'x-api-key', envVar: 'ARTIFICIAL_ANALYSIS_API_KEY' },
+      },
+      {
+        fetch: this.options.fetch,
+        lookup: this.options.lookup,
+        env: { ARTIFICIAL_ANALYSIS_API_KEY: apiKey },
+      },
+    )
+    const pages: unknown[] = [],
+      models: ArtificialAnalysisModel[] = []
+    const ids = new Set<string>(),
+      slugs = new Set<string>()
+    let cursor: string | null = null
+    let context: string | undefined
+    let version = ''
     try {
-      response = await this.fetch(ARTIFICIAL_ANALYSIS_MODELS_URL, {
-        headers: { accept: 'application/json', 'x-api-key': apiKey },
-      })
+      do {
+        if (pages.length >= MAX_PAGES) throw new Error('page limit')
+        const { data, response, page } = await fetchArtificialAnalysisFreePage(http, cursor)
+        if (data.pagination.total_pages > MAX_PAGES) throw new Error('page limit')
+        const current = JSON.stringify([
+          data.tier,
+          data.intelligence_index_version,
+          data.pagination.page_size,
+          data.pagination.total_pages,
+        ])
+        if (context !== undefined && context !== current) throw new Error('page context')
+        context = current
+        version = data.intelligence_index_version
+        pages.push(JSON.parse(new TextDecoder().decode(response.bytes)))
+        for (const row of data.data) {
+          if (ids.has(row.id) || slugs.has(row.slug)) throw new Error('duplicate model')
+          ids.add(row.id)
+          slugs.add(row.slug)
+          const value = row.evaluations.artificial_analysis_intelligence_index
+          models.push({
+            slug: row.slug,
+            name: row.name,
+            intelligenceIndex: value == null ? undefined : Number(value),
+          })
+        }
+        cursor = data.pagination.has_more ? String(page + 1) : null
+      } while (cursor !== null)
     } catch (error) {
-      // 네트워크 오류 문구에 요청 머리글이 포함될 수 있으므로, 오류 종류만 기록한다.
+      // 원래 예외·응답 본문은 인증 값을 포함할 수 있어 노출하지 않는다.
+      const requestFailed = error instanceof SourceHttpError
       throw new ArtificialAnalysisRequestError(
-        'REQUEST_FAILED',
-        `요청에 실패했다(${error instanceof Error ? error.name : 'unknown'}).`,
+        requestFailed ? 'REQUEST_FAILED' : 'INVALID_RESPONSE',
+        requestFailed
+          ? 'Artificial Analysis 요청에 실패했다.'
+          : 'Artificial Analysis 응답이나 페이지 구성이 올바르지 않다.',
+        requestFailed ? error.status : undefined,
       )
     }
-    if (!response.ok) {
-      throw new ArtificialAnalysisRequestError(
-        'REQUEST_FAILED',
-        `응답 상태가 ${response.status}이다.`,
-        response.status,
-      )
-    }
-    const raw: unknown = await response.json().catch(() => undefined)
-    const parsed = responseSchema.safeParse(raw)
-    if (!parsed.success) {
-      throw new ArtificialAnalysisRequestError('INVALID_RESPONSE', '응답이 스키마와 다르다.')
-    }
-    return {
-      raw,
-      models: parsed.data.data.map(({ slug, name, evaluations }) => ({
-        slug,
-        name,
-        intelligenceIndex: evaluations?.artificial_analysis_intelligence_index ?? undefined,
-      })),
-    }
+    return { models, intelligenceIndexVersion: version, raw: { pages } }
   }
 }
