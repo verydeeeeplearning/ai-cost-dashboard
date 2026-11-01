@@ -5,8 +5,12 @@
  * 출력하지 않는다. 실행: pnpm models:cross-check [스냅숏 파일 경로]
  */
 import { mkdir, readdir, readFile } from 'node:fs/promises'
+import { pathToFileURL } from 'node:url'
 import { ArtificialAnalysisConnector } from '@/infrastructure/ingestion/artificial-analysis/connector'
-import { orderInversions } from '@/infrastructure/ingestion/artificial-analysis/cross-check'
+import {
+  pairEpochScores,
+  orderInversions,
+} from '@/infrastructure/ingestion/artificial-analysis/cross-check'
 import mappingJson from '@/infrastructure/reference-data/model-benchmarks/model-mapping.json'
 import {
   modelMappingSchema,
@@ -17,16 +21,14 @@ import { writeJsonFile } from './lib/json-file'
 const SNAPSHOT_DIR = 'src/infrastructure/reference-data/model-benchmarks'
 const OUTPUT_DIR = '.data/artificial-analysis'
 
-async function main(): Promise<void> {
+export async function main(): Promise<void> {
   const snapshotPath = process.argv[2] ?? (await latestSnapshotPath())
   const snapshot = modelPerformanceSnapshotSchema.parse(
     JSON.parse(await readFile(snapshotPath, 'utf8')),
   )
-  if (snapshot.schemaVersion === 3)
-    throw new Error(
-      '이 교차 확인기는 형식 1·2만 지원합니다. 형식3의 원천 지표를 구형 점수로 변환하지 않습니다.',
-    )
   const mapping = modelMappingSchema.parse(mappingJson)
+  // 부적합한 입력은 API 요청 전에 거부한다.
+  pairEpochScores(snapshot, mapping, [])
   const result = await new ArtificialAnalysisConnector({
     apiKey: process.env.ARTIFICIAL_ANALYSIS_API_KEY,
   }).getModels()
@@ -34,34 +36,13 @@ async function main(): Promise<void> {
   const today = new Date().toISOString().slice(0, 10)
   await writeJsonFile(`${OUTPUT_DIR}/${today}-models.json`, result.raw)
 
-  const aaBySlug = new Map(result.models.map((model) => [model.slug, model]))
-  const slugOf = new Map<string, string | null | undefined>([
-    ...mapping.catalog.map(
-      ({ catalogModelId, artificialAnalysisSlug }) =>
-        [`catalog:${catalogModelId}`, artificialAnalysisSlug] as const,
-    ),
-    ...mapping.selfHostCandidates.map(
-      ({ benchmarkModelKey, artificialAnalysisSlug }) =>
-        [`self_host_candidate:${benchmarkModelKey}`, artificialAnalysisSlug] as const,
-    ),
-  ])
-  const paired = snapshot.models.map((model) => {
-    const key =
-      model.subject.kind === 'catalog'
-        ? `catalog:${model.subject.catalogModelId}`
-        : `self_host_candidate:${model.subject.benchmarkModelKey}`
-    const slug = slugOf.get(key)
-    const eci = model.scores.find(({ metric }) => metric === 'eci')
-    return {
-      name: model.sourceModel,
-      slug,
-      left: eci === undefined ? undefined : Number(eci.value),
-      right: slug == null ? undefined : aaBySlug.get(slug)?.intelligenceIndex,
-    }
-  })
-  const unmatched = paired.filter(({ slug }) => slug != null && !aaBySlug.has(slug))
+  const paired = pairEpochScores(snapshot, mapping, result.models)
+  const unmatched = paired.filter(
+    ({ slug }) => slug != null && !result.models.some((model) => model.slug === slug),
+  )
   const inversions = orderInversions(paired)
   const compared = paired.filter(({ left, right }) => left !== undefined && right !== undefined)
+  console.log(`Artificial Analysis Intelligence Index v${result.intelligenceIndexVersion}`)
   console.log(`비교 스냅숏: ${snapshot.snapshotId}(${snapshotPath})`)
   console.log(`원래 응답을 ${OUTPUT_DIR}/${today}-models.json에 저장했다(커밋하지 않는다).`)
   console.log(
@@ -84,7 +65,8 @@ async function latestSnapshotPath(): Promise<string> {
   return `${SNAPSHOT_DIR}/${latest}`
 }
 
-main().catch((error: unknown) => {
-  console.error(error instanceof Error ? error.message : error)
-  process.exitCode = 1
-})
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)
+  main().catch((error: unknown) => {
+    console.error(error instanceof Error ? error.message : error)
+    process.exitCode = 1
+  })
