@@ -1,6 +1,43 @@
 .analysis {
   min-width: 0;
 }
+.filter {
+  display: grid;
+  gap: 6px;
+  max-width: 30rem;
+  font-weight: 600;
+}
+.filter input {
+  min-height: 44px;
+  padding: 8px 12px;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  font: inherit;
+}
+.tableScroll {
+  overflow-x: auto;
+  margin: 12px 0;
+}
+.eciTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.eciTable th,
+.eciTable td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: start;
+}
+.eciTable thead {
+  background: var(--surface-2);
+}
+.eciTable tr > :nth-last-child(-n + 2) {
+  text-align: end;
+  white-space: nowrap;
+}
 .title {
   margin: 0 0 12px;
   color: var(--ink);

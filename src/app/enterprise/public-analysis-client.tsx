@@ -26,6 +26,7 @@ import {
   type PublicPerformanceSource,
 } from './public-analysis-services'
 import styles from '@/presentation/enterprise/public-analysis.module.css'
+import { PublicEciComparison } from './public-eci-comparison'
 
 const tabs = [
   ['models', '모델 성능'],
@@ -77,7 +78,7 @@ function AnalysisForOrganization({
     scenario: ScenarioInput
     workloads: DecisionWorkloadsDto
   }>()
-  const [error, setError] = useState('')
+  const [error, setError] = useState<{ message: string; code?: string } | null>(null)
   const [attempt, setAttempt] = useState(0)
   const [sourceResult, setSourceResult] = useState<{
     source: PublicPerformanceSource
@@ -97,13 +98,21 @@ function AnalysisForOrganization({
     let active = true
     void (async () => {
       const scenario = await services.initialScenario()
-      if (!scenario.ok) throw new Error(scenario.error.message)
+      if (!scenario.ok) {
+        if (active) setError(scenario.error)
+        return
+      }
       const workloads = await services.readWorkloads(scenario.value)
-      if (!workloads.ok) throw new Error(workloads.error.message)
+      if (!workloads.ok) {
+        if (active) setError(workloads.error)
+        return
+      }
       if (active) setReference({ scenario: scenario.value, workloads: workloads.value })
     })().catch((value: unknown) => {
       if (active)
-        setError(value instanceof Error ? value.message : '분석 기준을 불러오지 못했습니다.')
+        setError({
+          message: value instanceof Error ? value.message : '분석 기준을 불러오지 못했습니다.',
+        })
     })
     return () => {
       active = false
@@ -175,6 +184,15 @@ function AnalysisForOrganization({
     url.searchParams.delete('mp')
     window.history.replaceState(null, '', url)
   }
+  const publicScores =
+    !embedded &&
+    tab === 'models' &&
+    source === 'epoch' &&
+    error?.code === 'REFERENCE_DATA_UNAVAILABLE'
+  function retryReference() {
+    setError(null)
+    setAttempt((value) => value + 1)
+  }
   const content = (
     <div className={styles.analysis}>
       {embedded && (
@@ -203,7 +221,9 @@ function AnalysisForOrganization({
       </h2>
       <p className={styles.intro}>
         {tab === 'models'
-          ? '같은 수요 가정으로 모델 성능과 토큰 단가를 비교합니다.'
+          ? publicScores
+            ? '공개 벤치마크로 모델 성능을 비교합니다.'
+            : '같은 수요 가정으로 모델 성능과 토큰 단가를 비교합니다.'
           : tab === 'hardware'
             ? '응답 속도별 GPU 처리량과 비용을 비교합니다.'
             : '모델·공급사별 단가와 적용 조건을 확인합니다.'}
@@ -231,17 +251,26 @@ function AnalysisForOrganization({
           ))}
         </details>
       )}
-      {error ? (
+      {publicScores ? (
+        <>
+          <PublicEciComparison />
+          <details className={styles.assumptions}>
+            <summary>토큰 단가 비교 자료 상태</summary>
+            <p>{error.message}</p>
+            <button type="button" onClick={retryReference}>
+              분석 기준 다시 조회
+            </button>
+          </details>
+        </>
+      ) : error ? (
         <div role="alert">
-          <p>{error}</p>
-          <button
-            onClick={() => {
-              setError('')
-              setAttempt((value) => value + 1)
-            }}
-          >
-            분석 기준 다시 조회
-          </button>
+          <p>{error.message}</p>
+          <button onClick={retryReference}>분석 기준 다시 조회</button>
+          {!embedded && tab === 'models' && source === 'artificial-analysis' && (
+            <button type="button" onClick={() => changeSource('epoch')}>
+              Epoch AI로 비교
+            </button>
+          )}
         </div>
       ) : !reference ? (
         <p role="status">분석 기준을 불러오는 중입니다.</p>

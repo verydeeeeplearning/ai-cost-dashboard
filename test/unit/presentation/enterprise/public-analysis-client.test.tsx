@@ -84,9 +84,36 @@ vi.mock('@/presentation/components/hardware-comparison-screen', () => ({
 
 afterEach(() => {
   vi.unstubAllGlobals()
+  vi.unstubAllEnvs()
   vi.restoreAllMocks()
 })
 describe('Enterprise 공개 분석 진입', () => {
+  it('가격 묶음이 미발행이어도 모델 탭은 공개 ECI의 점수와 범위를 비교한다', async () => {
+    vi.stubEnv('NEXT_PUBLIC_CATALOG_MODE', 'http')
+    const fetcher = vi.fn(async (path: string) => ({
+      status: 200,
+      json: async () =>
+        path === '/api/reference-data/current'
+          ? { manifest: null, generation: 0 }
+          : { scope: { kind: 'public' }, heads: [] },
+    }))
+    vi.stubGlobal('fetch', fetcher)
+    query.value = 'tab=models&dataMode=demo'
+    render(<PublicAnalysisClient organizationId="demo" dataMode="demo" />)
+    const table = await screen.findByRole('table', { name: 'Epoch AI 공개 모델 성능 비교' })
+    await userEvent.type(screen.getByRole('searchbox'), 'Claude Fable 5.2,GPT-6.2 Astra')
+    expect(within(table).getAllByRole('rowheader')).toHaveLength(2)
+    const row = within(table).getByRole('row', { name: /Claude Fable 5.2/ })
+    expect(row).toHaveTextContent('172.87')
+    expect(row).toHaveTextContent('169.46')
+    expect(row).toHaveTextContent('176.52')
+    expect(screen.getByRole('link', { name: 'CC BY 4.0' })).toHaveAttribute(
+      'href',
+      'https://creativecommons.org/licenses/by/4.0/',
+    )
+    expect(fetcher.mock.calls.every(([path]) => !path.includes('/organizations/'))).toBe(true)
+  })
+
   it('이전 출처 화면의 뒤늦은 상태 기록은 전환 뒤 모델 설정을 덮지 않는다', async () => {
     query.value = 'tab=models&dataMode=demo&source=epoch&hw=retained'
     nextHistory()
